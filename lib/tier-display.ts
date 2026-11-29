@@ -24,10 +24,6 @@ export function tierStripStyle(tier: TierAccent): { background: string; boxShado
       return {
         background: "linear-gradient(180deg, #ffe9c4 0%, #e8a84a 55%, #c17a1a 100%)",
       };
-    case "bronze":
-      return {
-        background: "linear-gradient(180deg, #f0dcc8 0%, #c9956e 55%, #8b5a35 100%)",
-      };
     default:
       return { background: "transparent" };
   }
@@ -42,8 +38,6 @@ export function tierHeaderBorderClass(tier: CardTier | null | undefined): string
       return "border-l-[3px] border-l-[#6bb8ff]";
     case "gold":
       return "border-l-[3px] border-l-[#d4a034]";
-    case "bronze":
-      return "border-l-[3px] border-l-[#b8855c]";
     default:
       return "";
   }

@@ -13,11 +13,9 @@ export const CARD_TIER_LABEL: Record<CardTier, string> = {
   radiant: LEG_TIER_LABEL.radiant,
   diamond: LEG_TIER_LABEL.diamond,
   gold: LEG_TIER_LABEL.gold,
-  bronze: LEG_TIER_LABEL.bronze,
 };
 
 const POINTS_TO_CARD: Record<number, CardTier> = {
-  1: "bronze",
   2: "gold",
   3: "diamond",
   4: "radiant",
@@ -32,12 +30,12 @@ export function roundTierAverage(avg: number): number {
 }
 
 export function cardTierFromLegTiers(tiers: LegTier[]): CardTier | null {
-  const scored = tiers.filter((t) => t !== "none");
-  if (!scored.length) return null;
-  const sum = scored.reduce((acc, t) => acc + LEG_TIER_POINTS[t], 0);
-  const avg = sum / scored.length;
+  if (!tiers.length) return null;
+  const sum = tiers.reduce((acc, t) => acc + LEG_TIER_POINTS[t], 0);
+  const avg = sum / tiers.length;
   const points = roundTierAverage(avg);
-  return POINTS_TO_CARD[Math.min(4, Math.max(1, points))] ?? "bronze";
+  if (points < 2) return null;
+  return POINTS_TO_CARD[Math.min(4, points)] ?? null;
 }
 
 export function cardTierForLegs(

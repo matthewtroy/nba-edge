@@ -1,21 +1,25 @@
 import type { PickLeg } from "./types.js";
-import { legMeetsBookieEdge } from "./bookie-edge-pool.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 
-export type LegTier = "radiant" | "diamond" | "gold" | "bronze" | "none";
+export type LegTier = "radiant" | "diamond" | "gold" | "none";
+
+/** Exported leg-tier EV / probability gates (v2 — no Bronze). */
+export const LEG_TIER_THRESHOLDS = {
+  radiant: { minP: 0.55, minEv: 0.1 },
+  diamond: { minP: 0.45, minEv: 0.07 },
+  gold: { minP: 0.33, minEv: 0.04 },
+} as const;
 
 export const LEG_TIER_LABEL: Record<LegTier, string> = {
   radiant: "Radiant",
   diamond: "Diamond",
   gold: "Gold",
-  bronze: "Bronze",
   none: "",
 };
 
-/** Display / card averaging: Bronze=1 … Radiant=4; none excluded from averages. */
+/** Card averaging: none=1, Gold=2, Diamond=3, Radiant=4. */
 export const LEG_TIER_POINTS: Record<LegTier, number> = {
-  none: 0,
-  bronze: 1,
+  none: 1,
   gold: 2,
   diamond: 3,
   radiant: 4,
@@ -82,16 +86,17 @@ export function legTierEv(leg: PickLeg, bookie?: string): number | null {
 }
 
 function meetsTierThresholds(p: number, ev: number): LegTier {
-  if (p >= 0.6 && ev >= 0.15) return "radiant";
-  if (p >= 0.5 && ev >= 0.1) return "diamond";
-  if ((p >= 0.4 && ev >= 0.08) || (p >= 0.7 && ev >= 0.03)) return "gold";
+  const { radiant, diamond, gold } = LEG_TIER_THRESHOLDS;
+  if (p >= radiant.minP && ev >= radiant.minEv) return "radiant";
+  if (p >= diamond.minP && ev >= diamond.minEv) return "diamond";
+  if (p >= gold.minP && ev >= gold.minEv) return "gold";
   return "none";
 }
 
 export function classifyLegTier(
   leg: PickLeg,
   bookie?: string,
-  opts?: { minEdgeFraction?: number }
+  _opts?: { minEdgeFraction?: number }
 ): LegTier {
   const price = tierEvPrice(leg, bookie);
   const p = tierEffectiveProbability(leg);
@@ -99,10 +104,6 @@ export function classifyLegTier(
   if (ev != null) {
     const fromThresholds = meetsTierThresholds(p, ev);
     if (fromThresholds !== "none") return fromThresholds;
-  }
-  const edgeBookie = bookie ?? leg.bestBookie;
-  if (edgeBookie && legMeetsBookieEdge(leg, edgeBookie, opts?.minEdgeFraction)) {
-    return "bronze";
   }
   return "none";
 }

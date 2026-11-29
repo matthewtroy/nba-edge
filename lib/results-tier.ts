@@ -1,13 +1,21 @@
 import type { LegTier } from "./leg-tier.js";
 import type { CardTier } from "./card-tier.js";
-import { LEG_TIER_LABEL } from "./leg-tier.js";
 import { CARD_TIER_LABEL } from "./card-tier.js";
 import type { StatRow } from "./results-types.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 
-const SHOW_TIERS: CardTier[] = ["radiant", "diamond", "gold", "bronze"];
+export type ResultsTierKey = CardTier | "none";
+
+const SHOW_TIERS: ResultsTierKey[] = ["radiant", "diamond", "gold", "none"];
+
+const SHOW_TIER_LABEL: Record<ResultsTierKey, string> = {
+  radiant: CARD_TIER_LABEL.radiant,
+  diamond: CARD_TIER_LABEL.diamond,
+  gold: CARD_TIER_LABEL.gold,
+  none: "No tier",
+};
 
 function emptyStat(): StatRow {
   return { won: 0, lost: 0, void: 0, staked: 0, profit: 0, roi: null };
@@ -21,7 +29,7 @@ function finish(row: StatRow): StatRow {
 }
 
 export interface TierResultsRow {
-  tier: CardTier;
+  tier: ResultsTierKey;
   label: string;
   singles: StatRow & { legs: number; hitRate: number | null };
   bets: StatRow & { bets: number; hitRate: number | null };
@@ -35,7 +43,9 @@ export function summarizeResultsByTier(input: {
   return SHOW_TIERS.map((tier) => {
     const singles = { ...emptyStat(), legs: 0, hitRate: null as number | null };
     for (const leg of input.valueSingles) {
-      if (leg.legTier !== (tier as LegTier)) continue;
+      const legTier: LegTier = leg.legTier ?? "none";
+      const matches = tier === "none" ? legTier === "none" : legTier === tier;
+      if (!matches) continue;
       if (leg.result === "pending" || leg.result === "void") continue;
       singles.legs += 1;
       if (leg.result === "won") {
@@ -53,11 +63,13 @@ export function summarizeResultsByTier(input: {
     singles.hitRate = decidedSingles ? singles.won / decidedSingles : null;
 
     const bets = { ...emptyStat(), bets: 0, hitRate: null as number | null };
-    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null }> = [
-      ...input.officialBets.filter((b) => b.cardTier === tier),
-      ...input.gamesSgms.filter((b) => b.cardTier === tier),
+    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null; cardTier?: CardTier }> = [
+      ...input.officialBets,
+      ...input.gamesSgms,
     ];
     for (const bet of allBets) {
+      const matches = tier === "none" ? !bet.cardTier : bet.cardTier === tier;
+      if (!matches) continue;
       if (bet.result === "pending") continue;
       bets.bets += 1;
       if (bet.result === "won") bets.won += 1;
@@ -72,6 +84,6 @@ export function summarizeResultsByTier(input: {
     const decidedBets = bets.won + bets.lost;
     bets.hitRate = decidedBets ? bets.won / decidedBets : null;
 
-    return { tier, label: CARD_TIER_LABEL[tier], singles, bets };
+    return { tier, label: SHOW_TIER_LABEL[tier], singles, bets };
   });
 }
