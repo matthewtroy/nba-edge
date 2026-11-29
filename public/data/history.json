@@ -180652,6 +180652,159 @@
       "gameId": "401910059",
       "market": "reb",
       "line": 7
+    },
+    {
+      "id": "3945274-ast-3",
+      "date": "2026-11-30",
+      "probability": 0.945,
+      "playerId": "3945274",
+      "gameId": "401910051",
+      "market": "ast",
+      "line": 3
+    },
+    {
+      "id": "4397424-pts-20",
+      "date": "2026-11-30",
+      "probability": 0.092,
+      "playerId": "4397424",
+      "gameId": "401910052",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4397424-reb-15",
+      "date": "2026-11-30",
+      "probability": 0.079,
+      "playerId": "4397424",
+      "gameId": "401910052",
+      "market": "reb",
+      "line": 15
+    },
+    {
+      "id": "3136195-ast-10",
+      "date": "2026-11-30",
+      "probability": 0.067,
+      "playerId": "3136195",
+      "gameId": "401910056",
+      "market": "ast",
+      "line": 10
+    },
+    {
+      "id": "5211983-ast-3",
+      "date": "2026-11-30",
+      "probability": 0.086,
+      "playerId": "5211983",
+      "gameId": "401910056",
+      "market": "ast",
+      "line": 3
+    },
+    {
+      "id": "3934719-pts-10",
+      "date": "2026-11-30",
+      "probability": 0.934,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "pts",
+      "line": 10
+    },
+    {
+      "id": "3934719-pts-15",
+      "date": "2026-11-30",
+      "probability": 0.684,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "pts",
+      "line": 15
+    },
+    {
+      "id": "3934719-pts-20",
+      "date": "2026-11-30",
+      "probability": 0.322,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "3934719-reb-3",
+      "date": "2026-11-30",
+      "probability": 0.848,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "reb",
+      "line": 3
+    },
+    {
+      "id": "3934719-reb-5",
+      "date": "2026-11-30",
+      "probability": 0.552,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "3934719-reb-7",
+      "date": "2026-11-30",
+      "probability": 0.247,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "reb",
+      "line": 7
+    },
+    {
+      "id": "3934719-3pm-1",
+      "date": "2026-11-30",
+      "probability": 0.831,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "3934719-3pm-2",
+      "date": "2026-11-30",
+      "probability": 0.572,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "3934719-3pm-3",
+      "date": "2026-11-30",
+      "probability": 0.348,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "3934719-3pm-4",
+      "date": "2026-11-30",
+      "probability": 0.193,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "3934719-3pm-5",
+      "date": "2026-11-30",
+      "probability": 0.099,
+      "playerId": "3934719",
+      "gameId": "401910056",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "3032976-reb-13",
+      "date": "2026-11-30",
+      "probability": 0.189,
+      "playerId": "3032976",
+      "gameId": "401910060",
+      "market": "reb",
+      "line": 13
     }
   ],
   "multis": [
@@ -183709,6 +183862,39 @@
       "legIds": [
         "5104157-pts-30",
         "3992-pts-40"
+      ]
+    },
+    {
+      "id": "doubleUp-2026-11-30",
+      "type": "doubleUp",
+      "date": "2026-11-30",
+      "legIds": [
+        "3934719-pts-15"
+      ]
+    },
+    {
+      "id": "crossGameSgm-2026-11-30",
+      "type": "crossGameSgm",
+      "date": "2026-11-30",
+      "legIds": [
+        "3908809-pts-20",
+        "4601025-3pm-1",
+        "4903027-pts-10",
+        "3945274-pts-25",
+        "4845367-pts-10",
+        "5037871-pts-10",
+        "4566434-pts-20",
+        "4702382-pts-10",
+        "4869342-reb-5",
+        "3934719-pts-10",
+        "4433134-pts-20",
+        "4431767-pts-10",
+        "4395628-pts-15",
+        "4277956-pts-10",
+        "4709138-pts-10",
+        "4066648-pts-10",
+        "4594327-pts-10",
+        "5142620-ast-5"
       ]
     }
   ],

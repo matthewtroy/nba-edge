@@ -27,24 +27,25 @@
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "4278053-pts-15"
+        "3934719-pts-15"
       ],
-      "combinedProbability": 0.659,
-      "combinedFairPrice": 1.52,
-      "combinedTakeAt": 1.64,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 1.83,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 1.83,
+      "combinedProbability": 0.684,
+      "combinedFairPrice": 1.46,
+      "combinedTakeAt": 1.58,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2,
       "bookieTotals": {
-        "Sportsbet": 1.76,
-        "TAB": 1.75,
-        "Ladbrokes": 1.83,
-        "Neds": 1.83,
-        "PointsBet": 1.71,
-        "Betr": 1.71,
-        "Picklebet": 1.7,
-        "Bet Right": 1.7
+        "Sportsbet": 1.96,
+        "TAB": 1.95,
+        "Ladbrokes": 1.94,
+        "Neds": 1.94,
+        "PointsBet": 2,
+        "Unibet": 1.89,
+        "Betr": 1.95,
+        "Picklebet": 1.96,
+        "Bet Right": 1.96
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
@@ -73,6 +74,169 @@
       "stakeUnits": 0.05,
       "summary": "Main Play chain: +1 rung where offered (3 stepped @ Ladbrokes) · Trixie if treble ≥60",
       "cardTier": "diamond"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "legs": [
+        "3908809-pts-20",
+        "4601025-3pm-1",
+        "4903027-pts-10",
+        "3945274-pts-25",
+        "4845367-pts-10",
+        "5037871-pts-10",
+        "4566434-pts-20",
+        "4702382-pts-10",
+        "4869342-reb-5",
+        "3934719-pts-10",
+        "4433134-pts-20",
+        "4431767-pts-10",
+        "4395628-pts-15",
+        "4277956-pts-10",
+        "4709138-pts-10",
+        "4066648-pts-10",
+        "4594327-pts-10",
+        "5142620-ast-5"
+      ],
+      "combinedProbability": 0.04258319258120321,
+      "combinedFairPrice": 23.48,
+      "combinedTakeAt": 25.36,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 76.51,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 76.51,
+      "bookieTotals": {
+        "Ladbrokes": 76.51,
+        "Neds": 76.51
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910054",
+          "status": "included",
+          "legs": [
+            "3908809-pts-20",
+            "4601025-3pm-1"
+          ]
+        },
+        {
+          "gameId": "401910051",
+          "status": "included",
+          "legs": [
+            "4903027-pts-10",
+            "3945274-pts-25"
+          ]
+        },
+        {
+          "gameId": "401910052",
+          "status": "included",
+          "legs": [
+            "4845367-pts-10",
+            "5037871-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910053",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: PHX @ UTA"
+        },
+        {
+          "gameId": "401910055",
+          "status": "included",
+          "legs": [
+            "4566434-pts-20",
+            "4702382-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910056",
+          "status": "included",
+          "legs": [
+            "4869342-reb-5",
+            "3934719-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910057",
+          "status": "included",
+          "legs": [
+            "4433134-pts-20",
+            "4431767-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910058",
+          "status": "included",
+          "legs": [
+            "4395628-pts-15",
+            "4277956-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910059",
+          "status": "included",
+          "legs": [
+            "4709138-pts-10",
+            "4066648-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910060",
+          "status": "included",
+          "legs": [
+            "4594327-pts-10",
+            "5142620-ast-5"
+          ]
+        }
+      ],
+      "summary": "9 games @ Ladbrokes",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5104157-pts-30",
+        "3992-pts-40"
+      ],
+      "combinedProbability": 0.02585,
+      "combinedFairPrice": 38.68,
+      "combinedTakeAt": 41.77,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 102.5,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 107.01,
+      "bookieTotals": {
+        "Sportsbet": 102.5
+      },
+      "summary": "2 legs · EV-ranked @ Sportsbet",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "4278053-pts-15"
+      ],
+      "combinedProbability": 0.659,
+      "combinedFairPrice": 1.52,
+      "combinedTakeAt": 1.64,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 1.83,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 1.83,
+      "bookieTotals": {
+        "Sportsbet": 1.76,
+        "TAB": 1.75,
+        "Ladbrokes": 1.83,
+        "Neds": 1.83,
+        "PointsBet": 1.71,
+        "Betr": 1.71,
+        "Picklebet": 1.7,
+        "Bet Right": 1.7
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "crossGameSgm",
@@ -191,26 +355,6 @@
       "summary": "9 games @ Ladbrokes"
     },
     {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
-        "5104157-pts-30",
-        "3992-pts-40"
-      ],
-      "combinedProbability": 0.02585,
-      "combinedFairPrice": 38.68,
-      "combinedTakeAt": 41.77,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 102.5,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 107.01,
-      "bookieTotals": {
-        "Sportsbet": 102.5
-      },
-      "summary": "2 legs · EV-ranked @ Sportsbet",
-      "cardTier": "bronze"
-    },
-    {
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
@@ -230,7 +374,7 @@
         "Sportsbet": 16.66
       },
       "summary": "4 starter main lines",
-      "cardTier": "diamond"
+      "cardTier": "radiant"
     },
     {
       "type": "crossGameSgm",
@@ -368,10 +512,9 @@
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Clash rule: two pts same team: Victor Wembanyama, Stephon Castle",
+      "reason": "Clash rule: Tristan da Silva: same player twice",
       "players": [
-        "Victor Wembanyama",
-        "Stephon Castle"
+        "Tristan da Silva"
       ]
     }
   ]
