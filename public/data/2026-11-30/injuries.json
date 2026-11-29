@@ -7,8 +7,8 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4873201",
@@ -18,8 +18,8 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "2490149",
@@ -29,8 +29,16 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4397020",
+        "playerName": "Luguentz Dort",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "4712863",
@@ -40,8 +48,8 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5105571",
@@ -51,8 +59,8 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4351852",
@@ -62,8 +70,8 @@
     "gameId": "401910052",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "nae'qwan tomlin",
@@ -73,8 +81,8 @@
     "gameId": "401910054",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4432158",
@@ -84,20 +92,20 @@
     "gameId": "401910054",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
       {
         "playerId": "3908809",
         "playerName": "Donovan Mitchell",
         "stat": "pts",
-        "delta": 3.1
+        "delta": 3.2
       },
       {
         "playerId": "3992",
         "playerName": "James Harden",
         "stat": "pts",
-        "delta": 2.5
+        "delta": 2.8
       },
       {
         "playerId": "3934723",
@@ -109,24 +117,21 @@
         "playerId": "2995706",
         "playerName": "Mario Hezonja",
         "stat": "pts",
-        "delta": 1
+        "delta": 0.9
       },
       {
         "playerId": "5023693",
         "playerName": "Tyrese Proctor",
         "stat": "pts",
-        "delta": 0.8
+        "delta": 0.9
+      },
+      {
+        "playerId": "4683747",
+        "playerName": "Jaylon Tyson",
+        "stat": "pts",
+        "delta": 0.6
       }
     ]
-  },
-  {
-    "playerName": "Cade Cunningham",
-    "teamId": "8",
-    "teamName": "Detroit Pistons",
-    "gameId": "401910055",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-28T16:14Z"
   },
   {
     "playerId": "3157465",
@@ -136,40 +141,49 @@
     "gameId": "401910055",
     "status": "Doubtful",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
+      {
+        "playerId": "3908845",
+        "playerName": "John Collins",
+        "stat": "pts",
+        "delta": 1.5
+      },
+      {
+        "playerId": "2596112",
+        "playerName": "Javonte Green",
+        "stat": "pts",
+        "delta": 1.2
+      },
       {
         "playerId": "4278562",
         "playerName": "Paul Reed",
         "stat": "pts",
-        "delta": 2.4
-      },
-      {
-        "playerId": "4683771",
-        "playerName": "Ronald Holland II",
-        "stat": "pts",
-        "delta": 1.2
+        "delta": 1.1
       },
       {
         "playerId": "2596112",
         "playerName": "Javonte Green",
         "stat": "reb",
-        "delta": 1.1
-      },
-      {
-        "playerId": "3908845",
-        "playerName": "John Collins",
-        "stat": "pts",
         "delta": 1
       },
       {
-        "playerId": "2596112",
-        "playerName": "Javonte Green",
+        "playerId": "4683771",
+        "playerName": "Ronald Holland II",
         "stat": "pts",
-        "delta": 0.6
+        "delta": 1
       }
     ]
+  },
+  {
+    "playerName": "Cade Cunningham",
+    "teamId": "8",
+    "teamName": "Detroit Pistons",
+    "gameId": "401910055",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-29T00:27Z"
   },
   {
     "playerId": "4433621",
@@ -179,8 +193,8 @@
     "gameId": "401910055",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5258459",
@@ -190,8 +204,8 @@
     "gameId": "401910055",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "2990962",
@@ -201,44 +215,84 @@
     "gameId": "401910055",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "4997536",
     "playerName": "Gui Santos",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910059",
     "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-28T16:15Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "3975",
     "playerName": "Stephen Curry",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910059",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-28T00:47Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4997536",
+        "playerName": "Gui Santos",
+        "stat": "pts",
+        "delta": 2.5
+      },
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "stat": "ast",
+        "delta": 1
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "6589",
+        "playerName": "Draymond Green",
+        "stat": "pts",
+        "delta": 1
+      }
+    ]
   },
   {
+    "playerId": "3102531",
     "playerName": "Kristaps Porzingis",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910059",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-06T21:26Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "4432171",
     "playerName": "Moses Moody",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910059",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-16T16:14Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "Jimmy Butler III",
@@ -256,7 +310,7 @@
     "gameId": "401910059",
     "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-11-28T13:57Z"
+    "updatedAt": "2026-11-29T01:11Z"
   },
   {
     "playerName": "Bradley Beal",
@@ -268,13 +322,15 @@
     "updatedAt": "2026-10-15T01:03Z"
   },
   {
+    "playerId": "4396818",
     "playerName": "Jordan Miller",
     "teamId": "12",
     "teamName": "LA Clippers",
     "gameId": "401910059",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-08-26T20:04Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4432810",
@@ -284,8 +340,8 @@
     "gameId": "401910051",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4600663",
@@ -295,8 +351,8 @@
     "gameId": "401910051",
     "status": "Doubtful",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
       {
         "playerId": "4595400",
@@ -305,34 +361,22 @@
         "delta": 2.1
       },
       {
-        "playerId": "4684806",
-        "playerName": "Taylor Hendricks",
-        "stat": "pts",
-        "delta": 2
-      },
-      {
-        "playerId": "2991070",
-        "playerName": "Jerami Grant",
-        "stat": "pts",
-        "delta": 1.7
-      },
-      {
         "playerId": "4781746",
         "playerName": "Javon Small",
         "stat": "pts",
-        "delta": 1.5
+        "delta": 1.6
       },
       {
-        "playerId": "5105550",
-        "playerName": "GG Jackson",
+        "playerId": "4684806",
+        "playerName": "Taylor Hendricks",
         "stat": "pts",
-        "delta": 1.2
+        "delta": 1.5
       },
       {
         "playerId": "4903027",
         "playerName": "Cedric Coward",
         "stat": "pts",
-        "delta": 0.9
+        "delta": 1
       },
       {
         "playerId": "5112087",
@@ -341,10 +385,10 @@
         "delta": 0.9
       },
       {
-        "playerId": "4432810",
-        "playerName": "Isaiah Stewart",
+        "playerId": "2991070",
+        "playerName": "Jerami Grant",
         "stat": "pts",
-        "delta": 0.7
+        "delta": 0.8
       }
     ]
   },
@@ -374,8 +418,8 @@
     "gameId": "401910051",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
       {
         "playerId": "4065733",
@@ -408,8 +452,8 @@
         "delta": 0.9
       },
       {
-        "playerId": "4600663",
-        "playerName": "Zach Edey",
+        "playerId": "4684806",
+        "playerName": "Taylor Hendricks",
         "stat": "pts",
         "delta": 0.7
       },
@@ -426,8 +470,8 @@
         "delta": 0.7
       },
       {
-        "playerId": "4684806",
-        "playerName": "Taylor Hendricks",
+        "playerId": "4600663",
+        "playerName": "Zach Edey",
         "stat": "pts",
         "delta": 0.7
       },
@@ -447,14 +491,14 @@
     "gameId": "401910051",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
       {
         "playerId": "4903027",
         "playerName": "Cedric Coward",
         "stat": "pts",
-        "delta": 2.7
+        "delta": 2.8
       },
       {
         "playerId": "4600663",
@@ -463,22 +507,22 @@
         "delta": 2.4
       },
       {
-        "playerId": "5041935",
-        "playerName": "Cameron Boozer",
-        "stat": "pts",
-        "delta": 1.9
-      },
-      {
         "playerId": "4594326",
         "playerName": "Kris Murray",
         "stat": "pts",
         "delta": 1.6
       },
       {
+        "playerId": "5041935",
+        "playerName": "Cameron Boozer",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
         "playerId": "4433083",
         "playerName": "Cam Spencer",
         "stat": "pts",
-        "delta": 0.6
+        "delta": 1.1
       }
     ]
   },
@@ -490,71 +534,196 @@
     "gameId": "401910051",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "3032976",
+    "playerName": "Rudy Gobert",
+    "teamId": "16",
+    "teamName": "Minnesota Timberwolves",
+    "gameId": "401910060",
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "LaMelo Ball",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910060",
-    "status": "Questionable",
+    "status": "Out",
     "source": "ESPN",
-    "updatedAt": "2026-11-28T16:15Z"
+    "updatedAt": "2026-11-29T01:13Z"
   },
   {
+    "playerId": "3934673",
     "playerName": "Donte DiVincenzo",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910060",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-24T17:10Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "4432247",
     "playerName": "Jaylen Clark",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910060",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-15T22:40Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431671",
+        "playerName": "Jaden McDaniels",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4432847",
+        "playerName": "Terrence Shannon Jr.",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "4594268",
+        "playerName": "Anthony Edwards",
+        "stat": "pts",
+        "delta": 1.3
+      }
+    ]
   },
   {
+    "playerId": "4594268",
     "playerName": "Anthony Edwards",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910060",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-29T18:33Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4397002",
+        "playerName": "Ayo Dosunmu",
+        "stat": "pts",
+        "delta": 3.7
+      },
+      {
+        "playerId": "4431671",
+        "playerName": "Jaden McDaniels",
+        "stat": "pts",
+        "delta": 2.8
+      },
+      {
+        "playerId": "4592492",
+        "playerName": "Bones Hyland",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4432816",
+        "playerName": "LaMelo Ball",
+        "stat": "reb",
+        "delta": 1.3
+      },
+      {
+        "playerId": "4433247",
+        "playerName": "Jonathan Kuminga",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3136196",
+        "playerName": "Trey Lyles",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "3032976",
+        "playerName": "Rudy Gobert",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
+    "playerId": "4683634",
     "playerName": "Bennedict Mathurin",
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "gameId": "401910058",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-28T01:22Z"
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "4683742",
     "playerName": "Julian Reese",
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "gameId": "401910058",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-25T16:11Z"
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "3907497",
     "playerName": "Dejounte Murray",
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "gameId": "401910058",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-13T20:19Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4277956",
+        "playerName": "Jordan Poole",
+        "stat": "pts",
+        "delta": 4.3
+      },
+      {
+        "playerId": "4277813",
+        "playerName": "Herbert Jones",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "stat": "ast",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4395628",
+        "playerName": "Zion Williamson",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4397688",
+        "playerName": "Trey Murphy III",
+        "stat": "pts",
+        "delta": 1.2
+      }
+    ]
   },
   {
     "playerId": "6585",
@@ -564,8 +733,8 @@
     "gameId": "401910056",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
       {
         "playerId": "3136195",
@@ -595,8 +764,8 @@
     "gameId": "401910056",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "3062679",
@@ -606,8 +775,8 @@
     "gameId": "401910056",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4431823",
@@ -617,8 +786,8 @@
     "gameId": "401910056",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "OG Anunoby",
@@ -630,119 +799,49 @@
     "updatedAt": "2026-11-27T18:20Z"
   },
   {
-    "playerId": "4712849",
-    "playerName": "Anthony Black",
-    "teamId": "19",
-    "teamName": "Orlando Magic",
-    "gameId": "401910055",
-    "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
-    "teammateEffects": [
-      {
-        "playerId": "4566434",
-        "playerName": "Franz Wagner",
-        "stat": "pts",
-        "delta": 3.4
-      },
-      {
-        "playerId": "4066320",
-        "playerName": "Desmond Bane",
-        "stat": "pts",
-        "delta": 2.5
-      },
-      {
-        "playerId": "4702382",
-        "playerName": "Tristan da Silva",
-        "stat": "pts",
-        "delta": 1.8
-      },
-      {
-        "playerId": "4566434",
-        "playerName": "Franz Wagner",
-        "stat": "ast",
-        "delta": 1.5
-      },
-      {
-        "playerId": "4277847",
-        "playerName": "Wendell Carter Jr.",
-        "stat": "pts",
-        "delta": 1.5
-      },
-      {
-        "playerId": "4432165",
-        "playerName": "Jalen Suggs",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
-        "playerId": "3133635",
-        "playerName": "Jevon Carter",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "6478",
-        "playerName": "Nikola Vucevic",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "5239561",
-        "playerName": "Jase Richardson",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4348700",
-        "playerName": "Goga Bitadze",
-        "stat": "pts",
-        "delta": 0.6
-      }
-    ]
-  },
-  {
     "playerName": "Kevin Porter Jr.",
     "teamId": "19",
     "teamName": "Orlando Magic",
     "gameId": "401910055",
-    "status": "Out",
+    "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-11-27T21:08Z"
+    "updatedAt": "2026-11-29T00:52Z"
   },
   {
-    "playerId": "4065654",
+    "playerName": "Anthony Black",
+    "teamId": "19",
+    "teamName": "Orlando Magic",
+    "gameId": "401910055",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-11-29T00:52Z"
+  },
+  {
     "playerName": "Jonathan Isaac",
     "teamId": "19",
     "teamName": "Orlando Magic",
     "gameId": "401910055",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-11-21T21:09Z"
   },
   {
-    "playerId": "5107251",
     "playerName": "Izaiyah Nelson",
     "teamId": "19",
     "teamName": "Orlando Magic",
     "gameId": "401910055",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-11-18T17:25Z"
   },
   {
-    "playerId": "5214637",
     "playerName": "Noah Penda",
     "teamId": "19",
     "teamName": "Orlando Magic",
     "gameId": "401910055",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-11-14T17:33Z"
   },
   {
     "playerName": "Paolo Banchero",
@@ -763,22 +862,128 @@
     "updatedAt": "2026-09-11T16:03Z"
   },
   {
-    "playerName": "Damian Lillard",
+    "playerId": "4279888",
+    "playerName": "Ja Morant",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401910058",
     "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-28T16:13Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
-    "playerName": "Chris Youngblood",
+    "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401910058",
     "status": "Out",
     "source": "ESPN",
-    "updatedAt": "2026-11-27T00:56Z"
+    "updatedAt": "2026-11-29T01:16Z"
+  },
+  {
+    "playerId": "6606",
+    "playerName": "Damian Lillard",
+    "teamId": "22",
+    "teamName": "Portland Trail Blazers",
+    "gameId": "401910058",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "stat": "pts",
+        "delta": 4.8
+      },
+      {
+        "playerId": "3995",
+        "playerName": "Jrue Holiday",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4279888",
+        "playerName": "Ja Morant",
+        "stat": "pts",
+        "delta": 2.6
+      },
+      {
+        "playerId": "5105565",
+        "playerName": "Donovan Clingan",
+        "stat": "pts",
+        "delta": 2.3
+      },
+      {
+        "playerId": "4683678",
+        "playerName": "Scoot Henderson",
+        "stat": "pts",
+        "delta": 2.3
+      },
+      {
+        "playerId": "4431736",
+        "playerName": "Toumani Camara",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "5081727",
+        "playerName": "Sidy Cissoko",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4706557",
+        "playerName": "Chris Youngblood",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "stat": "ast",
+        "delta": 1
+      },
+      {
+        "playerId": "4703889",
+        "playerName": "Jayson Kent",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
+  },
+  {
+    "playerId": "4706557",
+    "playerName": "Chris Youngblood",
+    "teamId": "22",
+    "teamName": "Portland Trail Blazers",
+    "gameId": "401910058",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "stat": "pts",
+        "delta": 2.8
+      },
+      {
+        "playerId": "4683678",
+        "playerName": "Scoot Henderson",
+        "stat": "pts",
+        "delta": 1.6
+      }
+    ]
   },
   {
     "playerName": "Vit Krejci",
@@ -790,22 +995,15 @@
     "updatedAt": "2026-11-11T19:56Z"
   },
   {
-    "playerName": "Ja Morant",
-    "teamId": "22",
-    "teamName": "Portland Trail Blazers",
-    "gameId": "401910058",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-08T02:18Z"
-  },
-  {
+    "playerId": "4914336",
     "playerName": "Shaedon Sharpe",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401910058",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-08-24T20:23Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "Zach LaVine",
@@ -814,25 +1012,29 @@
     "gameId": "401910060",
     "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-11-26T05:33Z"
+    "updatedAt": "2026-11-29T01:29Z"
   },
   {
+    "playerId": "4898371",
     "playerName": "Maxime Raynaud",
     "teamId": "23",
     "teamName": "Sacramento Kings",
     "gameId": "401910060",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-25T21:38Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
+    "playerId": "3907387",
     "playerName": "Ben Simmons",
     "teamId": "23",
     "teamName": "Sacramento Kings",
     "gameId": "401910060",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-21T04:22Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4395723",
@@ -842,8 +1044,8 @@
     "gameId": "401910052",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "Tobias Harris",
@@ -862,8 +1064,30 @@
     "gameId": "401910052",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "4395724",
+    "playerName": "Immanuel Quickley",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "gameId": "401910057",
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "5093267",
+    "playerName": "Collin Murray-Boyles",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "gameId": "401910057",
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "ja'kobe walter",
@@ -873,8 +1097,8 @@
     "gameId": "401910057",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "6450",
@@ -884,8 +1108,8 @@
     "gameId": "401910057",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerName": "RJ Barrett",
@@ -904,8 +1128,8 @@
     "gameId": "401910053",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "3133602",
@@ -915,8 +1139,8 @@
     "gameId": "401910053",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4066336",
@@ -926,9 +1150,15 @@
     "gameId": "401910053",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z",
     "teammateEffects": [
+      {
+        "playerId": "5041955",
+        "playerName": "Darryn Peterson",
+        "stat": "pts",
+        "delta": 3.8
+      },
       {
         "playerId": "3133602",
         "playerName": "Svi Mykhailiuk",
@@ -936,34 +1166,28 @@
         "delta": 3
       },
       {
-        "playerId": "5041955",
-        "playerName": "Darryn Peterson",
-        "stat": "pts",
-        "delta": 2.9
-      },
-      {
         "playerId": "5105839",
         "playerName": "Brice Sensabaugh",
         "stat": "pts",
-        "delta": 2.6
-      },
-      {
-        "playerId": "4397077",
-        "playerName": "Jaxson Hayes",
-        "stat": "pts",
-        "delta": 2.6
+        "delta": 1.5
       },
       {
         "playerId": "4873138",
         "playerName": "Ace Bailey",
         "stat": "pts",
-        "delta": 1.8
+        "delta": 1.2
+      },
+      {
+        "playerId": "4397077",
+        "playerName": "Jaxson Hayes",
+        "stat": "pts",
+        "delta": 1.2
       },
       {
         "playerId": "5041955",
         "playerName": "Darryn Peterson",
         "stat": "reb",
-        "delta": 1.2
+        "delta": 1
       }
     ]
   },
@@ -977,17 +1201,6 @@
     "updatedAt": "2026-10-27T19:25Z"
   },
   {
-    "playerId": "4397204",
-    "playerName": "Colin Castleton",
-    "teamId": "19",
-    "teamName": "Orlando Magic",
-    "gameId": "401910055",
-    "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
-  },
-  {
     "playerId": "4837356",
     "playerName": "Tre Donaldson",
     "teamId": "14",
@@ -995,8 +1208,8 @@
     "gameId": "401910054",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "3899664",
@@ -1006,8 +1219,8 @@
     "gameId": "401910054",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4700818",
@@ -1017,8 +1230,8 @@
     "gameId": "401910054",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "3059319",
@@ -1028,8 +1241,8 @@
     "gameId": "401910054",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4997530",
@@ -1039,8 +1252,8 @@
     "gameId": "401910054",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5106283",
@@ -1050,8 +1263,8 @@
     "gameId": "401910052",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4702745",
@@ -1061,8 +1274,8 @@
     "gameId": "401910052",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4683774",
@@ -1072,8 +1285,8 @@
     "gameId": "401910051",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5231919",
@@ -1083,8 +1296,8 @@
     "gameId": "401910051",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4683736",
@@ -1094,8 +1307,8 @@
     "gameId": "401910053",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4433618",
@@ -1105,8 +1318,8 @@
     "gameId": "401910053",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4431714",
@@ -1116,8 +1329,8 @@
     "gameId": "401910056",
     "status": "Doubtful",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4565698",
@@ -1127,8 +1340,8 @@
     "gameId": "401910057",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5105592",
@@ -1138,8 +1351,8 @@
     "gameId": "401910057",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "4432586",
@@ -1149,30 +1362,8 @@
     "gameId": "401910057",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
-  },
-  {
-    "playerId": "5093267",
-    "playerName": "Collin Murray-Boyles",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "gameId": "401910057",
-    "status": "Questionable",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
-  },
-  {
-    "playerId": "4395724",
-    "playerName": "Immanuel Quickley",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "gameId": "401910057",
-    "status": "Questionable",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   },
   {
     "playerId": "5037878",
@@ -1182,7 +1373,73 @@
     "gameId": "401910055",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-29T00:15:00.000Z",
-    "reportTime": "2026-11-29T00:15:00.000Z"
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "4845363",
+    "playerName": "Cam Christie",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "gameId": "401910059",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "5105832",
+    "playerName": "Nick Martinelli",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "gameId": "401910059",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "5279133",
+    "playerName": "Joan Beringer",
+    "teamId": "16",
+    "teamName": "Minnesota Timberwolves",
+    "gameId": "401910060",
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "5157587",
+    "playerName": "Rocco Zikarsky",
+    "teamId": "16",
+    "teamName": "Minnesota Timberwolves",
+    "gameId": "401910060",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "5107897",
+    "playerName": "Jonathan Mogbo",
+    "teamId": "23",
+    "teamName": "Sacramento Kings",
+    "gameId": "401910060",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
+  },
+  {
+    "playerId": "4709131",
+    "playerName": "Sean Pedulla",
+    "teamId": "23",
+    "teamName": "Sacramento Kings",
+    "gameId": "401910060",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-29T06:15:00.000Z",
+    "reportTime": "2026-11-29T06:15:00.000Z"
   }
 ]
