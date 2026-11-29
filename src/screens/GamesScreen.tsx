@@ -28,6 +28,10 @@ import { useGamesRoughies } from "../hooks/useGamesRoughies";
 import { useGamesSgmStyle } from "../hooks/useGamesSgmStyle";
 import { GAMES_SGM_STYLE_LABELS } from "@lib/games-sgm-style";
 import { formatOddsBand } from "@lib/game-sgm-builder";
+import {
+  bestSgmGameIdFromMulti,
+  gameSgmCardMatchesBestSgm,
+} from "@lib/best-sgm-picker";
 import { formatGameOddsAge } from "@lib/odds-freshness-ui";
 import { injuriesForBadges } from "@lib/injury-display";
 import type { LiveGameBoard } from "@lib/live-source";
@@ -93,6 +97,14 @@ export function GamesScreen({
           )
         : new Map(data.picks.map((p) => [p.id, p])),
     [data.picks, useOfficial, data.officialCard, frozenGamesSgms]
+  );
+  const bestSgmMulti = useMemo(
+    () => multis.find((m) => m.type === "boostSgm"),
+    [multis]
+  );
+  const bestSgmGameId = useMemo(
+    () => bestSgmGameIdFromMulti(bestSgmMulti, picksById),
+    [bestSgmMulti, picksById]
   );
 
   const blocks = useMemo(
@@ -248,6 +260,9 @@ export function GamesScreen({
 
         {built.map(({ game, card }) => {
           if (!card) return null;
+          const isTabBestSgm =
+            game.id === bestSgmGameId &&
+            gameSgmCardMatchesBestSgm(card, bestSgmMulti);
           const multi = gameSgmAsMulti(card, game, data.picks);
           const gameLiveBetView = liveBetView(
             legStatesForMulti(multi, liveTracking.legViews)
@@ -274,6 +289,14 @@ export function GamesScreen({
                 {card.roughie && (
                   <span className="text-[10px] font-medium px-1.5 py-px rounded-full bg-amber-500/20 text-amber-200 ml-2 align-middle">
                     Roughie
+                  </span>
+                )}
+                {isTabBestSgm && (
+                  <span
+                    className="text-[10px] font-medium px-1.5 py-px rounded-full bg-violet-500/25 text-violet-100 ml-2 align-middle"
+                    data-testid="games-sgm-best-badge"
+                  >
+                    Best SGM
                   </span>
                 )}
                 {gameOddsAge ? (

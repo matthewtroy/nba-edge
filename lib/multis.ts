@@ -8,8 +8,6 @@ import {
 import {
   pickBestSameGameSgmCombo,
   pickCrossGameLegsForGame,
-  SGM_NO_ODDS_MIN,
-  SGM_NO_ODDS_MAX,
   CROSS_SGM_MIN_GAMES,
   CROSS_LEGS_PER_GAME,
   SGM_MIN_LEG_PRICE,
@@ -88,6 +86,7 @@ import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { cardTierForLegs } from "./card-tier.js";
+import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 
 export interface MultiBuildResult {
@@ -326,7 +325,13 @@ export function buildMultis(
   else notBuilt.push({ type: "crossGameSgm", label: LABELS.crossGameSgm, reason: cross.reason });
   logHeap("after crossGameSgm");
 
-  const boostSgm = buildBoostSgm(byP, minEdgeFraction, catalog, catalogIndex);
+  const boostSgm = buildBoostSgm(
+    supportivePicks,
+    minEdgeFraction,
+    catalog,
+    catalogIndex,
+    slateGames
+  );
   if (boostSgm.bet) multis.push(boostSgm.bet);
   else notBuilt.push({ type: "boostSgm", label: LABELS.boostSgm, reason: boostSgm.reason });
   logHeap("after boostSgm");
@@ -1387,134 +1392,29 @@ function buildBoostSgm(
   picks: PickLeg[],
   minEdgeFraction: number,
   catalog: PickLeg[],
-  index: CatalogMarketIndex
+  index: CatalogMarketIndex,
+  slateGames: SlateGame[]
 ): { bet: MultiBet | null; reason: string } {
-  const structural = picks.filter(
-    (l) =>
-      l.starterEligible === true &&
-      !l.market.startsWith("q1") &&
-      passesFormGuard(l)
+  const { bet, reason, picked } = buildBestSgmMultiFromTab(
+    slateGames,
+    picks,
+    minEdgeFraction,
+    catalog,
+    index
   );
-
-  let bestAcross: {
-    legs: PickLeg[];
-    bookie: string;
-    p: number;
-    total: number;
-    surplus: number;
-  } | null = null;
-  let maxEdge = 0;
-  let maxEdgeBookie = "";
-  let maxRange = 0;
-
-  for (const bookie of bookiesByCoverage(structural)) {
-    const edge = structural.filter(
-      (l) =>
-        legBookiePriceInBand(l, bookie, 1.5, 3.0) &&
-        qualifiesCrossBoostLeg(l, bookie) &&
-        legMeetsBookieEdge(l, bookie, minEdgeFraction)
-    );
-    const priced = edge
-      .map((l) => asBookieLeg(l, bookie, catalog, index))
-      .filter(Boolean) as PickLeg[];
-    if (priced.length > maxEdge) {
-      maxEdge = priced.length;
-      maxEdgeBookie = bookie;
-    }
-    const byGame = new Map<string, PickLeg[]>();
-    for (const l of priced) {
-      const arr = byGame.get(l.gameId) ?? [];
-      arr.push(l);
-      byGame.set(l.gameId, arr);
-    }
-
-    let bookieBest: {
-      legs: PickLeg[];
-      p: number;
-      total: number;
-      edge: number;
-      surplus: number;
-    } | null = null;
-    let rangeCands = 0;
-
-    for (const legs of byGame.values()) {
-      legs.sort(sortLegs);
-      const combo = pickBestSameGameSgmCombo(
-        legs.slice(0, 18),
-        bookie,
-        catalog,
-        SGM_NO_ODDS_MIN,
-        SGM_NO_ODDS_MAX
-      );
-      if (!combo) continue;
-      rangeCands += 1;
-      if (
-        !bookieBest ||
-        combo.surplus > bookieBest.surplus + 1e-12 ||
-        (Math.abs(combo.surplus - bookieBest.surplus) < 1e-12 &&
-          combo.p > bookieBest.p)
-      ) {
-        bookieBest = combo;
-      }
-    }
-    maxRange = Math.max(maxRange, rangeCands);
-    if (!bookieBest) continue;
-    if (
-      !bestAcross ||
-      bookieBest.surplus > bestAcross.surplus + 1e-12 ||
-      (Math.abs(bookieBest.surplus - bestAcross.surplus) < 1e-12 &&
-        bookieBest.p > bestAcross.p)
-    ) {
-      bestAcross = {
-        legs: bookieBest.legs,
-        bookie,
-        p: bookieBest.p,
-        total: bookieBest.total,
-        surplus: bookieBest.surplus,
-      };
-    }
-  }
-
-  if (!bestAcross) {
-    const reason = `No same-game SGM @ ≥$${SGM_NO_ODDS_MIN} + edge curve (eligible ${structural.length}, best pool ${maxEdgeBookie}=${maxEdge}, games ${maxRange})`;
-    pushMultiBuildTrace({
-      type: "boostSgm",
-      eligible: structural.length,
-      bestEdgePool: maxEdge,
-      bestBookie: maxEdgeBookie,
-      clashCandidates: 0,
-      rangeCandidates: maxRange,
-      built: false,
-      detail: reason,
-    });
-    return { bet: null, reason };
-  }
-
-  const { p, fair, takeAt } = combinedPrice(bestAcross.legs);
   pushMultiBuildTrace({
     type: "boostSgm",
-    eligible: structural.length,
-    bestEdgePool: maxEdge,
-    bestBookie: bestAcross.bookie,
+    eligible: picks.length,
+    bestEdgePool: picked ? picked.card.legs.length : 0,
+    bestBookie: picked?.card.bestBookie ?? "",
     clashCandidates: 0,
-    rangeCandidates: maxRange,
-    built: true,
-    detail: `${bestAcross.legs.length} legs @ ${bestAcross.bookie} $${bestAcross.total.toFixed(2)}`,
+    rangeCandidates: slateGames.length,
+    built: bet != null,
+    detail: bet
+      ? `${picked!.card.legs.length} legs @ ${picked!.card.bestBookie} $${picked!.card.bestTotal.toFixed(2)} (${picked!.style})`
+      : reason,
   });
-
-  return {
-    bet: {
-      type: "boostSgm",
-      label: "Best SGM",
-      legs: bestAcross.legs.map((l) => l.id),
-      combinedProbability: p,
-      combinedFairPrice: fair,
-      combinedTakeAt: takeAt,
-      ...overlayForBookie(bestAcross.legs, bestAcross.bookie, catalog, index),
-      summary: "Best 2–5 leg same-game multi · min $2 · edge curve",
-    },
-    reason: "",
-  };
+  return { bet, reason };
 }
 
 function longshotLegScore(l: PickLeg): number {
