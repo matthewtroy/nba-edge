@@ -14,7 +14,7 @@ export const TIER_LEG_BODY_TEXT = "#E7ECF3";
 export const TIER_NAME_STOPS: Record<TierMaterialKey, string[]> = {
   silver: ["#F2F4F7", "#B9C1CC"],
   diamond: ["#CFEFFF", "#4DB8FF"],
-  radiant: ["#FFF3CF", "#FFFFFF", "#FFC9D4"],
+  radiant: ["#FFF8E8", "#FFFFFF", "#FFD8E4"],
 };
 
 /** Strongest row-tint RGB at leading edge for body-text contrast. */
@@ -40,9 +40,9 @@ export const TIER_METAL_BRUSH_OPACITY: Record<TierMaterialKey, number> = {
 
 /** Shine sweep cycle length (seconds); travel segment is `TIER_SHINE_TRAVEL_S`. */
 export const TIER_SHINE_CYCLE_S: Record<TierMaterialKey, number> = {
-  silver: 16,
-  diamond: 14,
-  radiant: 12,
+  silver: 12,
+  diamond: 10,
+  radiant: 8,
 };
 
 export const TIER_SHINE_TRAVEL_S = 4.5;
@@ -212,7 +212,7 @@ export function tierLegShineDelayMs(legId: string): number {
     h ^= legId.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return (h >>> 0) % 6000;
+  return (h >>> 0) % 2000;
 }
 
 export function tierLegShineDelayStyle(legId: string): Record<string, string> | undefined {
