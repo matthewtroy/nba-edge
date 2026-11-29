@@ -72,7 +72,7 @@ describe("tier materials", () => {
     }
   });
 
-  it("metal surface + text scrim meets body text contrast", () => {
+  it("metal plate surface meets body text contrast (no text scrim)", () => {
     for (const tier of ["silver", "diamond", "radiant"] as const) {
       expect(tierLegMetalMeetsBodyContrast(tier)).toBe(true);
     }
@@ -93,27 +93,34 @@ describe("tier materials", () => {
     expect(tierLegShineDelayStyle("leg-a")?.["--tier-shine-delay"]).toMatch(/^\d+ms$/);
   });
 
-  it("index.css leg metal: banded gradient, noise, vignette, feather mask", () => {
+  it("index.css leg metal plate: 105deg band, specular, brush, inset plate, no scrim/mask", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).not.toMatch(/\.tier-leg-tile/);
     expect(css).not.toMatch(/\.tier-leg-wash/);
     expect(css).not.toMatch(/tier-leg-avatar-ring/);
+    expect(css).not.toMatch(/tier-leg-metal-vignette/);
+    expect(css).not.toMatch(/feather-mask/);
+    expect(css).not.toMatch(/\.tier-leg-glow[\s\S]*mask-composite/);
+    expect(css).not.toMatch(/tier-leg-text-col::before/);
     expect(css).not.toMatch(/\.tier-leg-glow-bleed\s*\{[\s\S]*margin-inline/);
     expect(css).toMatch(/\.tier-leg-glow--silver/);
     expect(css).toMatch(/\.tier-leg-glow--diamond/);
     expect(css).toMatch(/\.tier-leg-glow--radiant/);
     expect(css).toMatch(/feTurbulence/);
-    expect(css).toMatch(/linear-gradient\(\s*100deg/);
-    expect(css).toMatch(/ellipse\s+45%\s+50%/);
-    expect(css).toMatch(/#000\s+14px/);
-    expect(css).toMatch(/#000\s+8px/);
-    expect(css).toMatch(/#000\s+70%/);
-    expect(css).toMatch(/rgba\(238,\s*241,\s*245,\s*0\.16\)/);
-    expect(css).toMatch(/rgba\(56,\s*176,\s*255,\s*0\.2\)/);
-    expect(css).toMatch(/rgba\(245,\s*215,\s*142,\s*0\.24\)/);
-    expect(css).toMatch(/tier-leg-glow::before[\s\S]*left:\s*-1rem/);
-    expect(css).toMatch(/tier-leg-text-col/);
-    expect(css).toMatch(/rgba\(0,\s*0,\s*0,\s*0\.15\)/);
+    expect(css).toMatch(/linear-gradient\(\s*105deg/);
+    expect(css).not.toMatch(/linear-gradient\(\s*100deg/);
+    expect(css).toMatch(/slope='0\.05'/);
+    expect(css).toMatch(/tier-leg-specular-a/);
+    expect(css).toMatch(/30%\s*,\s*transparent\s+33%/);
+    expect(css).toMatch(/64%\s*,\s*transparent\s+67%/);
+    expect(css).toMatch(/tier-leg-glow::before[\s\S]*top:\s*3px/);
+    expect(css).toMatch(/tier-leg-glow::before[\s\S]*left:\s*6px/);
+    expect(css).toMatch(/border-radius:\s*14px/);
+    expect(css).toMatch(/tier-leg-plate-bevel/);
+    expect(css).toMatch(/leg-rows-stack\s*>\s*\.tier-leg-glow\s*\+\s*\.tier-leg-glow/);
+    expect(css).toMatch(/border-top-width:\s*0/);
+    expect(css).toMatch(/\.tier-leg-glow\.leg-row-live-won::before/);
+    expect(css).toMatch(/\.tier-leg-glow\.leg-row-live-lost::before/);
   });
 
   it("shine cycles 16/14/12s with ~4.5s travel keyframe stops", () => {
@@ -128,12 +135,12 @@ describe("tier materials", () => {
     expect(css).toMatch(/--tier-shine-duration:\s*12s/);
     expect(css).toMatch(/tier-leg-shine-sweep-16s/);
     expect(css).toMatch(/28\.125%/);
-    expect(css).toMatch(/110deg/);
+    expect(css).toMatch(/105deg/);
     expect(css).toMatch(/rgba\(255,\s*255,\s*255,\s*0\.06\)/);
     expect(css).toMatch(/rgba\(255,\s*255,\s*255,\s*0\.08\)/);
     expect(css).toMatch(/rgba\(255,\s*255,\s*255,\s*0\.1\)/);
-    expect(TIER_METAL_BRUSH_OPACITY.radiant).toBe(0.045);
-    expect(TIER_METAL_BRUSH_OPACITY.silver).toBe(0.035);
+    expect(TIER_METAL_BRUSH_OPACITY.radiant).toBe(0.05);
+    expect(TIER_METAL_BRUSH_OPACITY.silver).toBe(0.05);
   });
 });
 
@@ -328,7 +335,7 @@ describe("tier viewer UI", () => {
     host.remove();
   });
 
-  it("live won tier row drops tint, keeps name gradient", async () => {
+  it("live won tier row keeps plate class, live fill replaces metal, keeps name gradient", async () => {
     const leg: PickLeg = {
       id: "w-leg",
       gameId: "g1",
@@ -367,7 +374,7 @@ describe("tier viewer UI", () => {
       requestAnimationFrame(() => resolve());
     });
     const row = host.querySelector("[data-testid='pick-leg-row']") as HTMLElement;
-    expect(row.className).not.toMatch(/tier-leg-glow/);
+    expect(row.className).toContain("tier-leg-glow");
     expect(row.className).toContain("leg-row-live-won");
     expect(row.querySelector(".tier-leg-name--silver")).toBeTruthy();
     expect(row.querySelector(".tier-leg-avatar-ring")).toBeFalsy();
@@ -468,9 +475,10 @@ describe("tier styles admin sheet", () => {
     });
     const sheet = host.querySelector("[data-testid='tier-styles-sheet']");
     expect(sheet).toBeTruthy();
-    expect(host.querySelectorAll("[data-testid='leg-row']").length).toBe(5);
+    expect(host.querySelectorAll("[data-testid='leg-row']").length).toBe(6);
     expect(host.querySelector("[data-card-tier='radiant']")).toBeTruthy();
     expect(host.querySelector(".leg-row-live-won")).toBeTruthy();
+    expect(host.querySelector(".leg-row-live-lost")).toBeTruthy();
     window.localStorage.removeItem(ADMIN_STORAGE_KEY);
     root.unmount();
     host.remove();

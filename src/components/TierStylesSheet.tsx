@@ -33,21 +33,30 @@ function sampleLeg(tier: LegTier, name: string, id: string): PickLeg {
   };
 }
 
-const SAMPLE_LEG_ROWS: {
+const SAMPLE_LEG_ROWS: { tier: LegTier; name: string; id: string }[] = [
+  { tier: "none", name: "Sam Plain", id: "t-none" },
+  { tier: "silver", name: "Alex Silver", id: "t-silver" },
+  { tier: "diamond", name: "Jordan Gem", id: "t-diamond" },
+  { tier: "radiant", name: "Riley Radiant", id: "t-radiant" },
+];
+
+const SAMPLE_LIVE_STATES: {
   tier: LegTier;
   name: string;
   id: string;
-  liveView?: LiveLegView;
+  liveView: LiveLegView;
 }[] = [
-  { tier: "none", name: "Sam Plain", id: "t-none" },
-  { tier: "silver", name: "Alex Silver", id: "t-silver" },
-  { tier: "diamond", name: "Jordan Gem", id: "t-diamond-a" },
-  { tier: "diamond", name: "Casey Gem", id: "t-diamond-b" },
   {
     tier: "radiant",
     name: "Riley Radiant",
-    id: "t-radiant-live",
-    liveView: { state: "won", line: 24.5, actual: 30, progress: null },
+    id: "t-radiant-won",
+    liveView: { state: "won", line: 24.5, actual: 31, progress: null },
+  },
+  {
+    tier: "diamond",
+    name: "Jordan Gem",
+    id: "t-diamond-lost",
+    liveView: { state: "lost", line: 24.5, actual: 18, progress: null },
   },
 ];
 
@@ -57,7 +66,10 @@ export function TierStylesSheet({ open, onClose }: Props) {
   if (!open) return null;
 
   const injuries: never[] = [];
-  const picks = SAMPLE_LEG_ROWS.map((s) => sampleLeg(s.tier, s.name, s.id));
+  const picks = [
+    ...SAMPLE_LEG_ROWS.map((s) => sampleLeg(s.tier, s.name, s.id)),
+    ...SAMPLE_LIVE_STATES.map((s) => sampleLeg(s.tier, s.name, s.id)),
+  ];
 
   return (
     <div
@@ -90,6 +102,23 @@ export function TierStylesSheet({ open, onClose }: Props) {
             <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">Leg rows</p>
             <div className={ui.legRowsStack}>
               {SAMPLE_LEG_ROWS.map((s) => (
+                <MultiLegRow
+                  key={s.id}
+                  leg={sampleLeg(s.tier, s.name, s.id)}
+                  injuries={injuries}
+                  picks={picks}
+                  bookie="Ladbrokes"
+                  hideGameLine
+                  onTap={() => {}}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className={`${ui.card} overflow-hidden !mb-4 !p-0`} data-tier-static>
+            <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">Live states</p>
+            <div className={ui.legRowsStack}>
+              {SAMPLE_LIVE_STATES.map((s) => (
                 <MultiLegRow
                   key={s.id}
                   leg={sampleLeg(s.tier, s.name, s.id)}

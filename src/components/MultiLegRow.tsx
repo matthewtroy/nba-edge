@@ -19,7 +19,6 @@ import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui"
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { resolveLegTier } from "./TierStrip";
 import {
-  legTierGlowSuppressed,
   tierLegPlayerNameClass,
   tierLegRowAttrs,
   tierLegShineDelayStyle,
@@ -82,12 +81,10 @@ export function MultiLegRow({
   const valueAtBookie = bookie ? hasValueAtBookie(leg, bookie) : false;
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, bookie);
-  const tierRow = tierLegRowAttrs(legTier, {
-    glow: !legTierGlowSuppressed(liveView),
-  });
+  const tierRow = tierLegRowAttrs(legTier);
   const legNameClass = tierLegPlayerNameClass(legTier);
   const shineStyle =
-    legTier && legTier !== "none" && !legTierGlowSuppressed(liveView)
+    legTier && legTier !== "none" && (!liveView || liveView.state === "pending")
       ? tierLegShineDelayStyle(leg.id)
       : undefined;
   return (

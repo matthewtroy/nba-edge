@@ -31,11 +31,11 @@ export const TIER_METAL_OVERALL_ALPHA: Record<TierMaterialKey, number> = {
   radiant: 0.24,
 };
 
-/** Brushed noise overlay opacity on metal surface. */
+/** Brushed noise overlay opacity on metal surface (feFuncA slope). */
 export const TIER_METAL_BRUSH_OPACITY: Record<TierMaterialKey, number> = {
-  silver: 0.035,
-  diamond: 0.035,
-  radiant: 0.045,
+  silver: 0.05,
+  diamond: 0.05,
+  radiant: 0.05,
 };
 
 /** Shine sweep cycle length (seconds); travel segment is `TIER_SHINE_TRAVEL_S`. */
@@ -46,9 +46,6 @@ export const TIER_SHINE_CYCLE_S: Record<TierMaterialKey, number> = {
 };
 
 export const TIER_SHINE_TRAVEL_S = 4.5;
-
-/** Optional text-column scrim alpha for body contrast on metal. */
-export const TIER_LEG_TEXT_SCRIM_ALPHA = 0.15;
 
 /** feTurbulence brushed-metal tile (data URL). */
 export const TIER_METAL_BRUSH_NOISE_URL =
@@ -154,12 +151,11 @@ export function tierLegGlowMeetsBodyContrast(tier: TierMaterialKey): boolean {
   return contrastRatio(TIER_LEG_BODY_TEXT, blended) >= MIN_LEG_NAME_CONTRAST;
 }
 
-/** Body copy contrast on metal peak + optional text scrim. */
+/** Body copy contrast on metal peak (no text scrim — light stops darkened in CSS). */
 export function tierLegMetalMeetsBodyContrast(tier: TierMaterialKey): boolean {
   const { rgb } = TIER_GLOW_BLEND[tier];
   const metal = blendRgbOver(TIER_ROW_BACKGROUND, rgb, TIER_METAL_OVERALL_ALPHA[tier]);
-  const withScrim = blendRgbOver(metal, "0,0,0", TIER_LEG_TEXT_SCRIM_ALPHA);
-  return contrastRatio(TIER_LEG_BODY_TEXT, withScrim) >= MIN_LEG_NAME_CONTRAST;
+  return contrastRatio(TIER_LEG_BODY_TEXT, metal) >= MIN_LEG_NAME_CONTRAST;
 }
 
 export function tierLegShineTravelKeyframeEndPct(tier: TierMaterialKey): number {

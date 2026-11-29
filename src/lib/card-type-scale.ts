@@ -1,7 +1,7 @@
 /** Premium calm card tokens (390px-first). */
 export const ui = {
   card: "theme-adaptive-card bg-card rounded-card border border-white/[0.06] p-4 mb-3",
-  legRowsStack: "flex flex-col divide-y divide-white/[0.05]",
+  legRowsStack: "leg-rows-stack flex flex-col divide-y divide-white/[0.05]",
   divider: "border-white/[0.05]",
   headerTitle: "text-base font-semibold text-white theme-adaptive-title leading-snug",
   headerTotal: "text-[22px] font-bold text-price-green tabular-nums leading-none",

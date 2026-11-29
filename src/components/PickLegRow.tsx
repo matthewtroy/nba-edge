@@ -19,7 +19,6 @@ import { PRICES_PENDING_LABEL } from "@lib/slate-odds-ui";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { resolveLegTier } from "./TierStrip";
 import {
-  legTierGlowSuppressed,
   tierLegPlayerNameClass,
   tierLegRowAttrs,
   tierLegShineDelayStyle,
@@ -64,12 +63,10 @@ export function PickLegRow({
   const valueAtBookie = hasValueAtBookie(leg, myBookie);
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, myBookie);
-  const tierRow = tierLegRowAttrs(legTier, {
-    glow: !legTierGlowSuppressed(liveView),
-  });
+  const tierRow = tierLegRowAttrs(legTier);
   const legNameClass = tierLegPlayerNameClass(legTier);
   const shineStyle =
-    legTier && legTier !== "none" && !legTierGlowSuppressed(liveView)
+    legTier && legTier !== "none" && (!liveView || liveView.state === "pending")
       ? tierLegShineDelayStyle(leg.id)
       : undefined;
 
