@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T16:07:40.649Z",
+  "lastUpdated": "2026-11-29T00:25:52.193Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,11 @@
   "slateSize": 5,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Dennis Schroder (Charlotte Hornets): no redistribution reasons on slate legs"
+    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 105,
+  "modelSanityChecked": 95,
   "modelSanityFailures": 2,
-  "formGuardExcludedCount": 203,
+  "formGuardExcludedCount": 174,
   "gameOddsPriceAge": {
     "401910046": "Prices from 6:00 pm",
     "401910047": "Prices from 6:00 pm",
@@ -22,34 +22,5294 @@
   },
   "slateTipDate": "2026-11-29",
   "whatChanged": [
-    "Norman Powell out → Buddy Hield +3.7 pts",
-    "Caleb Wilson out → Buddy Hield +3.7 pts",
-    "Tyrese Haliburton out → Kelly Oubre Jr. +3.4 pts"
+    "Norman Powell out → Matas Buzelis +3.8 pts",
+    "Caleb Wilson out → Matas Buzelis +3.8 pts",
+    "Jaylin Williams out → Kenrich Williams +3.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_11_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_07_15PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 196,
-      "priced": 0
-    },
-    "reb": {
-      "total": 244,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 301,
+      "total": 171,
       "priced": 0
     },
     "ast": {
-      "total": 150,
+      "total": 130,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 267,
+      "priced": 0
+    },
+    "reb": {
+      "total": 222,
       "priced": 0
     },
     "q1reb": {
-      "total": 46,
+      "total": 28,
       "priced": 0
     }
   },
   "slatePublicationStatus": "draft",
   "slateStatusLabel": "Draft · updates until 9pm",
-  "injuriesAtTip": []
+  "injuriesAtTip": [
+    {
+      "playerId": "4997537",
+      "playerName": "Tristan Vukcevic",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910046",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerName": "Reece Beekman",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910046",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-02T18:22Z"
+    },
+    {
+      "playerId": "4432907",
+      "playerName": "Justin Champagnie",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910046",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "4606840",
+      "playerName": "Jamir Watkins",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910046",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "5105841",
+      "playerName": "Felix Okpara",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910046",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerName": "Michael Ajayi",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Questionable",
+      "source": "ESPN",
+      "updatedAt": "2026-11-28T15:46Z"
+    },
+    {
+      "playerId": "3032979",
+      "playerName": "Dennis Schroder",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "5061575",
+      "playerName": "Kon Knueppel",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "4684269",
+      "playerName": "Kylan Boswell",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "4701225",
+      "playerName": "PJ Hall",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerId": "4576060",
+      "playerName": "Ryan Kalkbrenner",
+      "teamId": "30",
+      "teamName": "Charlotte Hornets",
+      "gameId": "401910047",
+      "status": "Probable",
+      "source": "NBA Official",
+      "updatedAt": "2026-11-28T16:00:00.000Z",
+      "reportTime": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "playerName": "Moritz Wagner",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910047",
+      "status": "Questionable",
+      "source": "ESPN",
+      "updatedAt": "2026-11-28T13:58Z"
+    },
+    {
+      "playerName": "Nolan Traore",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910047",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-23T15:22Z"
+    }
+  ],
+  "reasonsAtTip": [
+    {
+      "id": "5238230-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 7.9 pts last 10 (season 7.2)"
+        }
+      ],
+      "reasonLine": "Avg 7.9 pts last 10 (season 7.2)"
+    },
+    {
+      "id": "5238230-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Magic · 2/10 at this line"
+    },
+    {
+      "id": "5238230-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10 (season 1.2)"
+        }
+      ],
+      "reasonLine": "Avg 1.3 3pm last 10 (season 1.2)"
+    },
+    {
+      "id": "5238230-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Magic · 4/10 at this line"
+    },
+    {
+      "id": "5238230-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Magic · 2/10 at this line"
+    },
+    {
+      "id": "5174563-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.3 pts last 10 (season 19.5)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6) · Avg 17.3 pts last 10 (season 19.5)"
+    },
+    {
+      "id": "5174563-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "5174563-pts-25",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "5174563-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.9 reb last 10 (season 4.7)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 4.9 reb last 10 (season 4.7)"
+    },
+    {
+      "id": "5174563-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 ast last 10 (season 4.4)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7) · 8/10 at this line · Avg 3.7 ast last 10 (season 4.4)"
+    },
+    {
+      "id": "5174563-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "5174563-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "5174563-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.6 3PA last 5 (7.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 8.6 3PA last 5 (7.2 season) · 10/10 at this line"
+    },
+    {
+      "id": "5174563-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.6 3PA last 5 (7.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 8.6 3PA last 5 (7.2 season) · 8/10 at this line"
+    },
+    {
+      "id": "5174563-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.6 3PA last 5 (7.2 season)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 8.6 3PA last 5 (7.2 season)"
+    },
+    {
+      "id": "5174563-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.6 3PA last 5 (7.2 season)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 8.6 3PA last 5 (7.2 season)"
+    },
+    {
+      "id": "5174563-3pm-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.6 3PA last 5 (7.2 season)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 8.6 3PA last 5 (7.2 season)"
+    },
+    {
+      "id": "5174563-q1reb-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.1 Q1 reb last 10"
+    },
+    {
+      "id": "5160992-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +1.3 pts"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 10+ in all 3 vs Magic (avg 12.0)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 11.8 pts, 14th of 50 centers"
+        }
+      ],
+      "reasonLine": "Champagnie out → +1.3 pts · Hit 10+ in all 3 vs Magic (avg 12.0) · Averages 11.8 pts, 14th of 50 centers"
+    },
+    {
+      "id": "5160992-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +1.3 pts"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Champagnie out → +1.3 pts · 3/10 at this line"
+    },
+    {
+      "id": "5160992-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 3+ in all 3 vs Magic (avg 6.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.8 reb last 10 (season 7.1)"
+        }
+      ],
+      "reasonLine": "Hit 3+ in all 3 vs Magic (avg 6.3) · 8/10 at this line · Avg 6.8 reb last 10 (season 7.1)"
+    },
+    {
+      "id": "5160992-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 5+ vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.8 reb last 10 (season 7.1)"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 5+ vs Magic · 6/10 at this line · Avg 6.8 reb last 10 (season 7.1)"
+    },
+    {
+      "id": "5160992-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "5160992-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #10 in allowing ast to centers (avg. 3.7)"
+        },
+        {
+          "type": "h2h",
+          "text": "Meeting avg 2.7 ast vs Magic (3 meetings)"
+        }
+      ],
+      "reasonLine": "Magic rank #10 in allowing ast to centers (avg. 3.7) · Meeting avg 2.7 ast vs Magic (3 meetings)"
+    },
+    {
+      "id": "5160992-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 1+ vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #10 in allowing 3s to centers (avg. 1.0) · 2 of 3 3pm 1+ vs Magic · 9/10 at this line"
+    },
+    {
+      "id": "5160992-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "5160992-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #10 in allowing 3s to centers (avg. 1.0) · 3/10 at this line"
+    },
+    {
+      "id": "5160992-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Magic rank #10 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "5160992-q1reb-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.0 Q1 reb last 10"
+    },
+    {
+      "id": "5160992-q1reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/18 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/18 Q1 at line"
+    },
+    {
+      "id": "5142718-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.4 pts last 10 (season 16.5)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6) · 8/10 at this line · Avg 17.4 pts last 10 (season 16.5)"
+    },
+    {
+      "id": "5142718-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "5142718-pts-25",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "5142718-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.9 reb, 9th of 111 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 7.9 reb, 9th of 111 forwards"
+    },
+    {
+      "id": "5142718-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.9 reb, 9th of 111 forwards"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 7.9 reb, 9th of 111 forwards"
+    },
+    {
+      "id": "5142718-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 ast last 10 (season 3.3)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7) · 6/10 at this line · Avg 3.5 ast last 10 (season 3.3)"
+    },
+    {
+      "id": "5142718-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "5142718-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "5142718-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · 7/10 at this line"
+    },
+    {
+      "id": "5142718-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+    },
+    {
+      "id": "5142718-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+    },
+    {
+      "id": "6583-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Champagnie out → +2.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6) · 9/10 at this line"
+    },
+    {
+      "id": "6583-pts-25",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Champagnie out → +2.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6) · 6/10 at this line"
+    },
+    {
+      "id": "6583-pts-30",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Champagnie out → +2.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "6583-pts-35",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Champagnie out → +2.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "6583-pts-40",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        }
+      ],
+      "reasonLine": "Champagnie out → +2.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+    },
+    {
+      "id": "6583-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 10.8 reb, 5th of 111 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 10.8 reb, 5th of 111 forwards"
+    },
+    {
+      "id": "6583-reb-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 10.8 reb, 5th of 111 forwards"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 10.8 reb, 5th of 111 forwards"
+    },
+    {
+      "id": "6583-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "6583-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "6583-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.4 3PA last 5 (2.0 season)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 2.4 3PA last 5 (2.0 season)"
+    },
+    {
+      "id": "6583-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.4 3PA last 5 (2.0 season)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 2 vs Magic"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 2.4 3PA last 5 (2.0 season) · Best this season: 2 vs Magic"
+    },
+    {
+      "id": "6583-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.4 3PA last 5 (2.0 season)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · More 3s: 2.4 3PA last 5 (2.0 season)"
+    },
+    {
+      "id": "6583-q1reb-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "11/11 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.6 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "11/11 Q1 at line · Avg 3.6 Q1 reb last 10"
+    },
+    {
+      "id": "6583-q1reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.6 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 3.6 Q1 reb last 10"
+    },
+    {
+      "id": "4277905-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 10+ in all 4 vs Magic (avg 17.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.4 pts last 10 (season 15.4)"
+        }
+      ],
+      "reasonLine": "Hit 10+ in all 4 vs Magic (avg 17.3) · 8/10 at this line · Avg 14.4 pts last 10 (season 15.4)"
+    },
+    {
+      "id": "4277905-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "3 of 4 pts 15+ vs Magic"
+        }
+      ],
+      "reasonLine": "3 of 4 pts 15+ vs Magic"
+    },
+    {
+      "id": "4277905-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 17.3 pts vs Magic (4 meetings)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Meeting avg 17.3 pts vs Magic (4 meetings) · 2/10 at this line"
+    },
+    {
+      "id": "4277905-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "3 of 4 reb 3+ vs Magic"
+        }
+      ],
+      "reasonLine": "3 of 4 reb 3+ vs Magic"
+    },
+    {
+      "id": "4277905-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 5+ in all 4 vs Magic (avg 8.0)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.4 ast, 4th of 209 guards"
+        }
+      ],
+      "reasonLine": "Hit 5+ in all 4 vs Magic (avg 8.0) · 8/10 at this line · Averages 8.4 ast, 4th of 209 guards"
+    },
+    {
+      "id": "4277905-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 8.0 ast vs Magic (4 meetings)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.4 ast, 4th of 209 guards"
+        }
+      ],
+      "reasonLine": "Meeting avg 8.0 ast vs Magic (4 meetings) · 7/10 at this line · Averages 8.4 ast, 4th of 209 guards"
+    },
+    {
+      "id": "4277905-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 1+ in all 4 vs Magic (avg 2.0)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.1 3pm last 10 (season 2.2)"
+        }
+      ],
+      "reasonLine": "Hit 1+ in all 4 vs Magic (avg 2.0) · 8/10 at this line · Avg 2.1 3pm last 10 (season 2.2)"
+    },
+    {
+      "id": "4277905-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "3 of 4 3pm 2+ vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.1 3pm last 10 (season 2.2)"
+        }
+      ],
+      "reasonLine": "3 of 4 3pm 2+ vs Magic · 6/10 at this line · Avg 2.1 3pm last 10 (season 2.2)"
+    },
+    {
+      "id": "4277905-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5104155-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.5 pts last 10"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 6.5 pts last 10"
+    },
+    {
+      "id": "5104155-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 12 vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 12 vs Magic · 3/10 at this line"
+    },
+    {
+      "id": "5104155-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.9 reb last 10 (season 4.3)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 4.9 reb last 10 (season 4.3)"
+    },
+    {
+      "id": "5104155-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "7/10 at this line"
+    },
+    {
+      "id": "5104155-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 4 vs Magic"
+        }
+      ],
+      "reasonLine": "Best this season: 4 vs Magic"
+    },
+    {
+      "id": "6609-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +1.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.3 season)"
+        }
+      ],
+      "reasonLine": "Champagnie out → +1.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6) · More shots: 4.6 FGA last 5 (3.3 season)"
+    },
+    {
+      "id": "6609-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Champagnie out → +1.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Magic rank #1 in allowing pts to forwards (avg. 19.6)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.3 season)"
+        }
+      ],
+      "reasonLine": "Champagnie out → +1.1 pts · Magic rank #1 in allowing pts to forwards (avg. 19.6) · More shots: 4.6 FGA last 5 (3.3 season)"
+    },
+    {
+      "id": "6609-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "6609-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+        }
+      ],
+      "reasonLine": "Magic rank #3 in allowing ast to forwards (avg. 3.7)"
+    },
+    {
+      "id": "6609-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 1+ vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "4/6 at this line"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · 2 of 3 3pm 1+ vs Magic · 4/6 at this line"
+    },
+    {
+      "id": "6609-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 2+ vs Magic"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4) · 2 of 3 3pm 2+ vs Magic"
+    },
+    {
+      "id": "6609-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+    },
+    {
+      "id": "6609-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+        }
+      ],
+      "reasonLine": "Magic rank #5 in allowing 3s to forwards (avg. 2.4)"
+    },
+    {
+      "id": "4845374-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 11.7 pts vs Magic (3 meetings)"
+        }
+      ],
+      "reasonLine": "Meeting avg 11.7 pts vs Magic (3 meetings)"
+    },
+    {
+      "id": "4845374-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 3+ vs Magic"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 3+ vs Magic"
+    },
+    {
+      "id": "4845374-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 ast 3+ vs Magic"
+        }
+      ],
+      "reasonLine": "2 of 3 ast 3+ vs Magic"
+    },
+    {
+      "id": "4845374-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 1+ vs Magic"
+        },
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 9"
+        }
+      ],
+      "reasonLine": "2 of 3 3pm 1+ vs Magic · 6/9 at this line · Avg 1.1 3pm last 9"
+    },
+    {
+      "id": "4845374-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 2.7 3pm vs Magic (3 meetings)"
+        }
+      ],
+      "reasonLine": "Meeting avg 2.7 3pm vs Magic (3 meetings)"
+    },
+    {
+      "id": "4845374-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 2.7 3pm vs Magic (3 meetings)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Meeting avg 2.7 3pm vs Magic (3 meetings) · 2/10 at this line"
+    },
+    {
+      "id": "4066320-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.4 pts last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 19.4 pts last 10"
+    },
+    {
+      "id": "4066320-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4066320-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 reb last 10 (season 3.6)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2) · 7/10 at this line · Avg 3.8 reb last 10 (season 3.6)"
+    },
+    {
+      "id": "4066320-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4066320-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4066320-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 ast last 10 (season 3.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3) · 8/10 at this line · Avg 3.3 ast last 10 (season 3.1)"
+    },
+    {
+      "id": "4066320-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066320-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066320-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 3pm last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 4.6 3pm last 10"
+    },
+    {
+      "id": "4066320-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 3pm last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 4.6 3pm last 10"
+    },
+    {
+      "id": "4066320-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 3pm last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 4.6 3pm last 10"
+    },
+    {
+      "id": "4712849-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.8 pts last 10 (season 15.5)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 14.8 pts last 10 (season 15.5)"
+    },
+    {
+      "id": "4712849-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4712849-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2) · 7/10 at this line · Avg 5.1 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "4712849-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2) · 6/10 at this line · Avg 5.1 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "4712849-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4712849-reb-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4712849-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 ast last 10 (season 5.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3) · 8/10 at this line · Avg 5.3 ast last 10 (season 5.1)"
+    },
+    {
+      "id": "4712849-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 ast last 10 (season 5.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3) · 8/10 at this line · Avg 5.3 ast last 10 (season 5.1)"
+    },
+    {
+      "id": "4712849-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4712849-ast-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4712849-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 3pm last 10 (season 1.7)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 1.8 3pm last 10 (season 1.7)"
+    },
+    {
+      "id": "4712849-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "7/10 at this line"
+    },
+    {
+      "id": "4712849-q1reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/14 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/14 Q1 at line"
+    },
+    {
+      "id": "3133635-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 pts 5+ vs Wizards"
+        },
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 pts last 9"
+        }
+      ],
+      "reasonLine": "2 of 3 pts 5+ vs Wizards · 6/9 at this line · Avg 6.0 pts last 9"
+    },
+    {
+      "id": "3133635-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "3133635-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3133635-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3133635-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 1+ in all 3 vs Wizards (avg 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 3pm last 9"
+        }
+      ],
+      "reasonLine": "Hit 1+ in all 3 vs Wizards (avg 1.3) · 9/9 at this line · Avg 1.8 3pm last 9"
+    },
+    {
+      "id": "3133635-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4348700-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 3.2 FGA last 5 (2.6 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 pts last 10 (season 4.6)"
+        }
+      ],
+      "reasonLine": "More shots: 3.2 FGA last 5 (2.6 season) · Avg 5.1 pts last 10 (season 4.6)"
+    },
+    {
+      "id": "4348700-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.8 reb last 10 (season 4.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1) · 9/10 at this line · Avg 4.8 reb last 10 (season 4.5)"
+    },
+    {
+      "id": "4348700-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+    },
+    {
+      "id": "4348700-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+    },
+    {
+      "id": "4277847-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 12.6 pts, 10th of 50 centers"
+        }
+      ],
+      "reasonLine": "Averages 12.6 pts, 10th of 50 centers"
+    },
+    {
+      "id": "4277847-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.8 reb, 11th of 50 centers"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1) · 9/10 at this line · Averages 8.8 reb, 11th of 50 centers"
+    },
+    {
+      "id": "4277847-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.8 reb, 11th of 50 centers"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1) · 8/10 at this line · Averages 8.8 reb, 11th of 50 centers"
+    },
+    {
+      "id": "4277847-reb-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+    },
+    {
+      "id": "4277847-reb-13",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1) · 2/10 at this line"
+    },
+    {
+      "id": "4277847-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Wizards"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Wizards · 3/10 at this line"
+    },
+    {
+      "id": "4277847-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.0)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0) · 7/10 at this line · Avg 1.1 3pm last 10 (season 1.0)"
+    },
+    {
+      "id": "4277847-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "4277847-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "4277847-q1reb-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.2 Q1 reb last 10"
+    },
+    {
+      "id": "4432165-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.8 reb last 6"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2) · 5/6 at this line · Avg 4.8 reb last 6"
+    },
+    {
+      "id": "4432165-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4432165-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4432165-reb-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4432165-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "4/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 ast last 6"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3) · 4/6 at this line · Avg 3.3 ast last 6"
+    },
+    {
+      "id": "4432165-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4432165-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4432165-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 6"
+        }
+      ],
+      "reasonLine": "4/6 at this line · Avg 1.7 3pm last 6"
+    },
+    {
+      "id": "4702382-pts-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.7 pts last 10"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · 9/10 at this line · Avg 14.7 pts last 10"
+    },
+    {
+      "id": "4702382-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4702382-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.4 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 4.4 reb last 10"
+    },
+    {
+      "id": "4702382-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4702382-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4702382-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4702382-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · 10/10 at this line · Avg 3.3 3pm last 10"
+    },
+    {
+      "id": "4702382-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · 10/10 at this line · Avg 3.3 3pm last 10"
+    },
+    {
+      "id": "4702382-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · 6/10 at this line · Avg 3.3 3pm last 10"
+    },
+    {
+      "id": "4702382-3pm-4",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4702382-3pm-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4566434-pts-15",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 27.0 pts, 4th of 111 forwards"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · 10/10 at this line · Averages 27.0 pts, 4th of 111 forwards"
+    },
+    {
+      "id": "4566434-pts-20",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 27.0 pts, 4th of 111 forwards"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · 8/10 at this line · Averages 27.0 pts, 4th of 111 forwards"
+    },
+    {
+      "id": "4566434-pts-25",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 27.0 pts, 4th of 111 forwards"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · 6/10 at this line · Averages 27.0 pts, 4th of 111 forwards"
+    },
+    {
+      "id": "4566434-pts-30",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4566434-pts-35",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · 3/10 at this line"
+    },
+    {
+      "id": "4566434-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.6 reb, 12th of 111 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 7.6 reb, 12th of 111 forwards"
+    },
+    {
+      "id": "4566434-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.6 reb, 12th of 111 forwards"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 7.6 reb, 12th of 111 forwards"
+    },
+    {
+      "id": "4566434-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.5 ast, 1st of 111 forwards"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5) · 9/10 at this line · Averages 8.5 ast, 1st of 111 forwards"
+    },
+    {
+      "id": "4566434-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.5 ast, 1st of 111 forwards"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5) · 7/10 at this line · Averages 8.5 ast, 1st of 111 forwards"
+    },
+    {
+      "id": "4566434-ast-10",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4566434-ast-13",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #8 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4566434-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · 6/10 at this line · Avg 1.3 3pm last 10"
+    },
+    {
+      "id": "4566434-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4566434-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · 3/10 at this line"
+    },
+    {
+      "id": "4566434-q1reb-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.0 Q1 reb last 10"
+    },
+    {
+      "id": "6478-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.4 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.6 FGA last 5 (3.4 season)"
+    },
+    {
+      "id": "6478-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        },
+        {
+          "type": "form",
+          "text": "7/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.3 reb last 8"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1) · 7/8 at this line · Avg 4.3 reb last 8"
+    },
+    {
+      "id": "6478-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+    },
+    {
+      "id": "6478-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+        }
+      ],
+      "reasonLine": "Wizards rank #7 in allowing reb to centers (avg. 12.1)"
+    },
+    {
+      "id": "6478-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Wizards"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Wizards"
+    },
+    {
+      "id": "6478-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.3 season)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0) · More 3s: 2.8 3PA last 5 (2.3 season)"
+    },
+    {
+      "id": "6478-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.3 season)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0) · More 3s: 2.8 3PA last 5 (2.3 season)"
+    },
+    {
+      "id": "6478-3pm-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #9 in allowing 3s to centers (avg. 1.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.3 season)"
+        }
+      ],
+      "reasonLine": "Wizards rank #9 in allowing 3s to centers (avg. 1.0) · More 3s: 2.8 3PA last 5 (2.3 season)"
+    },
+    {
+      "id": "4278572-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 10 vs Wizards"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.2 pts last 9"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.7) · Best this season: 10 vs Wizards · Avg 5.2 pts last 9"
+    },
+    {
+      "id": "4278572-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.9 reb last 9"
+        }
+      ],
+      "reasonLine": "6/9 at this line · Avg 3.9 reb last 9"
+    },
+    {
+      "id": "4278572-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4278572-3pm-1",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4278572-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 2 vs Wizards"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Wizards rank #1 in allowing 3s to forwards (avg. 2.5) · Best this season: 2 vs Wizards · 2/10 at this line"
+    },
+    {
+      "id": "4593034-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 5"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2) · Avg 3.2 reb last 5"
+    },
+    {
+      "id": "4593034-reb-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4593034-reb-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4593034-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5239561-pts-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.6 pts last 7"
+        }
+      ],
+      "reasonLine": "Avg 5.6 pts last 7"
+    },
+    {
+      "id": "5239561-reb-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Wizards rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5239561-ast-3",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5239561-ast-5",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 5 vs Wizards"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3) · Best this season: 5 vs Wizards"
+    },
+    {
+      "id": "5239561-ast-7",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Wizards rank #3 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5239561-3pm-2",
+      "gameId": "401910046",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4433249-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.4 pts last 8"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7) · 6/10 at this line · Avg 10.4 pts last 8"
+    },
+    {
+      "id": "4433249-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4433249-reb-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.5 reb last 10 (season 11.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 11.9 reb, 4th of 111 forwards"
+        }
+      ],
+      "reasonLine": "6/8 at this line · Avg 11.5 reb last 10 (season 11.9) · Averages 11.9 reb, 4th of 111 forwards"
+    },
+    {
+      "id": "4433249-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/8 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.0 Q1 reb last 8"
+        }
+      ],
+      "reasonLine": "8/8 Q1 at line · Avg 3.0 Q1 reb last 8"
+    },
+    {
+      "id": "4433249-q1reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.0 Q1 reb last 8"
+        }
+      ],
+      "reasonLine": "Avg 3.0 Q1 reb last 8"
+    },
+    {
+      "id": "4433249-q1reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/15 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/15 Q1 at line"
+    },
+    {
+      "id": "4396971-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 16.0 pts vs Nets (3 meetings)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 19.0 pts, 6th of 50 centers"
+        }
+      ],
+      "reasonLine": "Meeting avg 16.0 pts vs Nets (3 meetings) · 7/10 at this line · Averages 19.0 pts, 6th of 50 centers"
+    },
+    {
+      "id": "4396971-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 5+ vs Nets"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.1 reb, 15th of 50 centers"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 5+ vs Nets · 9/10 at this line · Averages 8.1 reb, 15th of 50 centers"
+    },
+    {
+      "id": "4396971-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.1 reb, 15th of 50 centers"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Averages 8.1 reb, 15th of 50 centers"
+    },
+    {
+      "id": "4396971-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4396971-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.8 3PA last 5 (7.4 season)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 1+ in all 3 vs Nets (avg 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "More 3s: 8.8 3PA last 5 (7.4 season) · Hit 1+ in all 3 vs Nets (avg 1.3) · 10/10 at this line"
+    },
+    {
+      "id": "4396971-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.8 3PA last 5 (7.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.5 3pm last 10"
+        }
+      ],
+      "reasonLine": "More 3s: 8.8 3PA last 5 (7.4 season) · 9/10 at this line · Avg 2.5 3pm last 10"
+    },
+    {
+      "id": "4396971-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.8 3PA last 5 (7.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.8 3PA last 5 (7.4 season)"
+    },
+    {
+      "id": "4396971-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.8 3PA last 5 (7.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.8 3PA last 5 (7.4 season)"
+    },
+    {
+      "id": "4396971-3pm-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.8 3PA last 5 (7.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.8 3PA last 5 (7.4 season)"
+    },
+    {
+      "id": "4396971-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.6 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "8/10 Q1 at line · Avg 2.6 Q1 reb last 10"
+    },
+    {
+      "id": "4396971-q1reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/17 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/17 Q1 at line"
+    },
+    {
+      "id": "5211176-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.0 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 3.0 reb last 10"
+    },
+    {
+      "id": "5211176-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5211176-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Nets"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Nets · 3/10 at this line"
+    },
+    {
+      "id": "4576060-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4576060-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 reb last 9"
+        }
+      ],
+      "reasonLine": "8/9 at this line · Avg 5.8 reb last 9"
+    },
+    {
+      "id": "4576060-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 reb last 9"
+        }
+      ],
+      "reasonLine": "6/9 at this line · Avg 5.8 reb last 9"
+    },
+    {
+      "id": "2583632-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 pts last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7) · Avg 5.1 pts last 10"
+    },
+    {
+      "id": "2583632-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 reb last 10"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 3.3 reb last 10"
+    },
+    {
+      "id": "2583632-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.4 3pm last 10"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 1.4 3pm last 10"
+    },
+    {
+      "id": "2583632-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4395651-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.2 pts last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 13.2 pts last 10 · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.0 ast last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · 6/10 at this line · Avg 4.0 ast last 10"
+    },
+    {
+      "id": "4395651-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-ast-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 6/10 at this line · Avg 1.3 3pm last 10"
+    },
+    {
+      "id": "4395651-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4395651-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 25 min last 5 (22 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · Playing more: 25 min last 5 (22 season)"
+    },
+    {
+      "id": "4066218-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/4 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.5 pts last 4"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7) · 3/4 at this line · Avg 8.5 pts last 4"
+    },
+    {
+      "id": "4066218-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/4 at this line"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7) · 3/4 at this line"
+    },
+    {
+      "id": "4066218-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/4 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 3pm last 4"
+        }
+      ],
+      "reasonLine": "3/4 at this line · Avg 1.8 3pm last 4"
+    },
+    {
+      "id": "4066218-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/4 at this line"
+        }
+      ],
+      "reasonLine": "3/4 at this line"
+    },
+    {
+      "id": "4433287-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.8 pts last 8"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7) · 5/8 at this line · Avg 17.8 pts last 8"
+    },
+    {
+      "id": "4433287-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4433287-pts-25",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4433287-pts-30",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to forwards (avg. 18.7)"
+    },
+    {
+      "id": "4433287-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.1 reb last 8"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 3.1 reb last 8"
+    },
+    {
+      "id": "4433287-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4433287-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        }
+      ],
+      "reasonLine": "5/8 at this line"
+    },
+    {
+      "id": "4433287-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 8"
+        }
+      ],
+      "reasonLine": "7/8 at this line · Avg 2.9 3pm last 8"
+    },
+    {
+      "id": "4433287-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 8"
+        }
+      ],
+      "reasonLine": "5/8 at this line · Avg 2.9 3pm last 8"
+    },
+    {
+      "id": "4433287-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.1 3pm last 10 (season 2.9)"
+        }
+      ],
+      "reasonLine": "5/8 at this line · Avg 3.1 3pm last 10 (season 2.9)"
+    },
+    {
+      "id": "4433287-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/15 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/15 Q1 at line"
+    },
+    {
+      "id": "5239590-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5239590-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 3/5 at this line"
+    },
+    {
+      "id": "5239590-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "4602025-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 7.1 pts last 10"
+    },
+    {
+      "id": "4602025-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 10 vs Nets"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 10 vs Nets · 4/10 at this line"
+    },
+    {
+      "id": "4602025-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.5 reb last 10"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 4.5 reb last 10"
+    },
+    {
+      "id": "4602025-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · 6/10 at this line"
+    },
+    {
+      "id": "4602025-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4602025-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4602025-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 7/10 at this line · Avg 1.3 3pm last 10"
+    },
+    {
+      "id": "4602025-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "4602025-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 3/10 at this line"
+    },
+    {
+      "id": "4602025-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "4602025-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/17 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/17 Q1 at line"
+    },
+    {
+      "id": "5060701-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (5.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 9"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (5.9 season) · Avg 11.0 pts last 9"
+    },
+    {
+      "id": "5060701-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (5.9 season)"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (5.9 season)"
+    },
+    {
+      "id": "5060701-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (5.9 season)"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (5.9 season)"
+    },
+    {
+      "id": "5060701-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5060701-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5060701-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5060701-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 9"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 7/9 at this line · Avg 2.3 3pm last 9"
+    },
+    {
+      "id": "5060701-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 9"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · Avg 2.3 3pm last 9"
+    },
+    {
+      "id": "5060701-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "5060701-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "5060701-3pm-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "3135045-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.3 pts last 6"
+        }
+      ],
+      "reasonLine": "5/6 at this line · Avg 14.3 pts last 6"
+    },
+    {
+      "id": "3135045-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 22 vs Nets"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 22 vs Nets · 3/10 at this line"
+    },
+    {
+      "id": "3135045-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "3135045-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 ast last 6"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · 5/6 at this line · Avg 3.8 ast last 6"
+    },
+    {
+      "id": "3135045-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3135045-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3135045-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 6"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 5/6 at this line · Avg 3.3 3pm last 6"
+    },
+    {
+      "id": "3135045-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 6"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 5/6 at this line · Avg 3.3 3pm last 6"
+    },
+    {
+      "id": "3135045-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        },
+        {
+          "type": "form",
+          "text": "4/6 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 3pm last 6"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6) · 4/6 at this line · Avg 3.3 3pm last 6"
+    },
+    {
+      "id": "3135045-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "3135045-3pm-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+        }
+      ],
+      "reasonLine": "Nets rank #7 in allowing 3s to guards (avg. 2.6)"
+    },
+    {
+      "id": "5281370-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.0 reb last 5"
+        }
+      ],
+      "reasonLine": "3/5 at this line · Avg 4.0 reb last 5"
+    },
+    {
+      "id": "4702670-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/3 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.0 reb last 3"
+        }
+      ],
+      "reasonLine": "2/3 at this line · Avg 4.0 reb last 3"
+    },
+    {
+      "id": "4702670-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/3 at this line"
+        }
+      ],
+      "reasonLine": "2/3 at this line"
+    },
+    {
+      "id": "4712896-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +2.1 pts"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.0 FGA last 5 (5.8 season)"
+        }
+      ],
+      "reasonLine": "Traore out → +2.1 pts · More shots: 7.0 FGA last 5 (5.8 season)"
+    },
+    {
+      "id": "4712896-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +2.1 pts"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.0 FGA last 5 (5.8 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Traore out → +2.1 pts · More shots: 7.0 FGA last 5 (5.8 season) · 3/10 at this line"
+    },
+    {
+      "id": "4712896-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 reb last 10 (season 3.7)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.8 reb last 10 (season 3.7)"
+    },
+    {
+      "id": "4712896-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4712896-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4712896-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.5 3pm last 10 (season 1.2)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 1.5 3pm last 10 (season 1.2)"
+    },
+    {
+      "id": "4712896-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4702177-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +0.6 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "Traore out → +0.6 pts · Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+    },
+    {
+      "id": "4702177-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+    },
+    {
+      "id": "4702177-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8) · 3/10 at this line"
+    },
+    {
+      "id": "4702177-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 6/10 at this line"
+    },
+    {
+      "id": "4702177-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 3/10 at this line"
+    },
+    {
+      "id": "4702177-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4432194-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +0.6 pts"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.2 pts last 10 (season 9.7)"
+        }
+      ],
+      "reasonLine": "Traore out → +0.6 pts · Avg 10.2 pts last 10 (season 9.7)"
+    },
+    {
+      "id": "4432194-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +0.6 pts"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Traore out → +0.6 pts · 3/10 at this line"
+    },
+    {
+      "id": "4432194-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.7 reb last 10 (season 7.8)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 7.7 reb last 10 (season 7.8)"
+    },
+    {
+      "id": "4432194-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 7.7 reb last 10 (season 7.8)"
+        }
+      ],
+      "reasonLine": "Avg 7.7 reb last 10 (season 7.8)"
+    },
+    {
+      "id": "4432194-reb-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4432194-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.1 ast, 3rd of 50 centers"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 5.1 ast, 3rd of 50 centers"
+    },
+    {
+      "id": "4432194-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.1 ast, 3rd of 50 centers"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 5.1 ast, 3rd of 50 centers"
+    },
+    {
+      "id": "4432194-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 8 vs Hornets"
+        }
+      ],
+      "reasonLine": "Best this season: 8 vs Hornets"
+    },
+    {
+      "id": "4432194-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+        }
+      ],
+      "reasonLine": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+    },
+    {
+      "id": "4432194-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+        }
+      ],
+      "reasonLine": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+    },
+    {
+      "id": "4432194-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/13 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "9/13 Q1 at line · Avg 2.3 Q1 reb last 10"
+    },
+    {
+      "id": "3064514-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.0 pts"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 22.6 pts, 9th of 111 forwards"
+        }
+      ],
+      "reasonLine": "Traore out → +1.0 pts · 9/10 at this line · Averages 22.6 pts, 9th of 111 forwards"
+    },
+    {
+      "id": "3064514-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.0 pts"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 22.6 pts, 9th of 111 forwards"
+        }
+      ],
+      "reasonLine": "Traore out → +1.0 pts · 6/10 at this line · Averages 22.6 pts, 9th of 111 forwards"
+    },
+    {
+      "id": "3064514-pts-25",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.0 pts"
+        }
+      ],
+      "reasonLine": "Traore out → +1.0 pts"
+    },
+    {
+      "id": "3064514-pts-30",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.0 pts"
+        }
+      ],
+      "reasonLine": "Traore out → +1.0 pts"
+    },
+    {
+      "id": "3064514-pts-35",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.0 pts"
+        }
+      ],
+      "reasonLine": "Traore out → +1.0 pts"
+    },
+    {
+      "id": "3064514-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 5.1 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "3064514-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "Avg 5.1 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "3064514-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 4.5 ast, 11th of 111 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 4.5 ast, 11th of 111 forwards"
+    },
+    {
+      "id": "3064514-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.4 3pm last 10 (season 1.5)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 1.4 3pm last 10 (season 1.5)"
+    },
+    {
+      "id": "3064514-q1reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/18 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/18 Q1 at line"
+    },
+    {
+      "id": "5107173-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "5107173-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.0 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 5.0 reb last 10"
+    },
+    {
+      "id": "5107173-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "5107173-reb-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5107173-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.9 3pm last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 1.9 3pm last 10"
+    },
+    {
+      "id": "5107173-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5101761-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.5 pts last 10"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing pts to guards (avg. 18.1) · 7/10 at this line · Avg 13.5 pts last 10"
+    },
+    {
+      "id": "5101761-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing pts to guards (avg. 18.1) · 6/10 at this line"
+    },
+    {
+      "id": "5101761-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+    },
+    {
+      "id": "5101761-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+    },
+    {
+      "id": "5101761-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+    },
+    {
+      "id": "5101761-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 ast last 10"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8) · 6/10 at this line · Avg 3.2 ast last 10"
+    },
+    {
+      "id": "5101761-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+    },
+    {
+      "id": "5101761-ast-7",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+    },
+    {
+      "id": "5101761-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 9/10 at this line · Avg 2.3 3pm last 10"
+    },
+    {
+      "id": "5101761-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 7/10 at this line · Avg 2.3 3pm last 10"
+    },
+    {
+      "id": "5101761-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5101761-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5101761-3pm-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5175643-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 12.0 FGA last 5 (9.6 season)"
+        }
+      ],
+      "reasonLine": "Traore out → +2.1 pts · Hornets rank #4 in allowing pts to guards (avg. 18.1) · More shots: 12.0 FGA last 5 (9.6 season)"
+    },
+    {
+      "id": "5175643-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 12.0 FGA last 5 (9.6 season)"
+        }
+      ],
+      "reasonLine": "Traore out → +2.1 pts · Hornets rank #4 in allowing pts to guards (avg. 18.1) · More shots: 12.0 FGA last 5 (9.6 season)"
+    },
+    {
+      "id": "5175643-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +2.1 pts"
+        },
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing pts to guards (avg. 18.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 12.0 FGA last 5 (9.6 season)"
+        }
+      ],
+      "reasonLine": "Traore out → +2.1 pts · Hornets rank #4 in allowing pts to guards (avg. 18.1) · More shots: 12.0 FGA last 5 (9.6 season)"
+    },
+    {
+      "id": "5175643-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        },
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9) · 5/8 at this line"
+    },
+    {
+      "id": "5175643-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+    },
+    {
+      "id": "5175643-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+    },
+    {
+      "id": "5175643-ast-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+    },
+    {
+      "id": "5175643-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/8 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.9 3pm last 8"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 6/8 at this line · Avg 1.9 3pm last 8"
+    },
+    {
+      "id": "5175643-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "5/8 at this line"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7) · 5/8 at this line"
+    },
+    {
+      "id": "5175643-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5175643-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5175643-3pm-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4278104-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.8 pts last 10 (season 18.3)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 17.8 pts last 10 (season 18.3)"
+    },
+    {
+      "id": "4278104-pts-15",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.8 pts last 10 (season 18.3)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 17.8 pts last 10 (season 18.3)"
+    },
+    {
+      "id": "4278104-pts-20",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 26 vs Hornets"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 26 vs Hornets · 4/10 at this line"
+    },
+    {
+      "id": "4278104-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.6 reb last 10 (season 6.7)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 6.6 reb last 10 (season 6.7)"
+    },
+    {
+      "id": "4278104-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.6 reb last 10 (season 6.7)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 6.6 reb last 10 (season 6.7)"
+    },
+    {
+      "id": "4278104-reb-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 10 vs Hornets"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 10 vs Hornets · 2/10 at this line"
+    },
+    {
+      "id": "4278104-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.6 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "4278104-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.6 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "4278104-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4278104-3pm-4",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 4 vs Hornets"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 4 vs Hornets · 3/10 at this line"
+    },
+    {
+      "id": "4278104-q1reb-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.2 Q1 reb last 10"
+    },
+    {
+      "id": "3150844-pts-10",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +1.5 pts"
+        }
+      ],
+      "reasonLine": "Traore out → +1.5 pts"
+    },
+    {
+      "id": "3150844-reb-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3150844-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3150844-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10"
+        }
+      ],
+      "reasonLine": "Hornets rank #8 in allowing 3s to centers (avg. 1.1) · 7/10 at this line · Avg 1.1 3pm last 10"
+    },
+    {
+      "id": "3150844-3pm-2",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+        }
+      ],
+      "reasonLine": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+    },
+    {
+      "id": "3150844-3pm-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+        }
+      ],
+      "reasonLine": "Hornets rank #8 in allowing 3s to centers (avg. 1.1)"
+    },
+    {
+      "id": "3907823-reb-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+        }
+      ],
+      "reasonLine": "Hornets rank #9 in allowing reb to guards (avg. 4.9)"
+    },
+    {
+      "id": "3907823-ast-3",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+        }
+      ],
+      "reasonLine": "Hornets rank #10 in allowing ast to guards (avg. 4.8)"
+    },
+    {
+      "id": "3907823-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Hornets rank #4 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5174655-pts-5",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → +0.6 pts"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Traore out → +0.6 pts · 2/10 at this line"
+    },
+    {
+      "id": "5174655-3pm-1",
+      "gameId": "401910047",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    }
+  ],
+  "reasonsFrozenFrom": {
+    "commit": "1759c6d42d4a95f075349a910ab3726694d7722e",
+    "committedAt": "2026-11-28T16:08:23Z",
+    "firstTipAt": "2026-11-28T22:00:00.000Z"
+  }
 }

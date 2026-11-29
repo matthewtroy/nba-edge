@@ -5,14 +5,13 @@
       "label": "Q1 Multi",
       "legs": [
         "4222252-q1reb-2",
-        "4432194-q1reb-2",
-        "6583-q1reb-3",
-        "4397189-q1reb-2",
-        "5124612-q1reb-2"
+        "4396971-q1reb-2",
+        "5174563-q1reb-2",
+        "4871144-q1reb-3"
       ],
-      "combinedProbability": 0.093514749964608,
-      "combinedFairPrice": 10.69,
-      "combinedTakeAt": 11.55,
+      "combinedProbability": 0.1659929895,
+      "combinedFairPrice": 6.02,
+      "combinedTakeAt": 6.5,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
     }
@@ -41,7 +40,7 @@
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No same-game SGM @ ≥$2 + edge curve (eligible 304, best pool =0, games 0)"
+      "reason": "No same-game SGM @ ≥$2 + edge curve (eligible 249, best pool =0, games 0)"
     },
     {
       "type": "longshot",
