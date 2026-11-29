@@ -24,6 +24,36 @@ export const TIER_GLOW_BLEND: Record<TierMaterialKey, { rgb: string; alpha: numb
   radiant: { rgb: "255,196,110", alpha: 0.15 },
 };
 
+/** Banded metal wash peak opacity (100° linear stack). */
+export const TIER_METAL_OVERALL_ALPHA: Record<TierMaterialKey, number> = {
+  silver: 0.16,
+  diamond: 0.2,
+  radiant: 0.24,
+};
+
+/** Brushed noise overlay opacity on metal surface. */
+export const TIER_METAL_BRUSH_OPACITY: Record<TierMaterialKey, number> = {
+  silver: 0.035,
+  diamond: 0.035,
+  radiant: 0.045,
+};
+
+/** Shine sweep cycle length (seconds); travel segment is `TIER_SHINE_TRAVEL_S`. */
+export const TIER_SHINE_CYCLE_S: Record<TierMaterialKey, number> = {
+  silver: 16,
+  diamond: 14,
+  radiant: 12,
+};
+
+export const TIER_SHINE_TRAVEL_S = 4.5;
+
+/** Optional text-column scrim alpha for body contrast on metal. */
+export const TIER_LEG_TEXT_SCRIM_ALPHA = 0.15;
+
+/** feTurbulence brushed-metal tile (data URL). */
+export const TIER_METAL_BRUSH_NOISE_URL =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72 0.14' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E\")";
+
 /** Card border / corner glow tokens. */
 export const TIER_CARD_BORDER: Record<TierMaterialKey, string> = {
   silver: "linear-gradient(135deg, #EEF1F5 0%, #B9C1CC 50%, #8A939E 100%)",
@@ -124,6 +154,18 @@ export function tierLegGlowMeetsBodyContrast(tier: TierMaterialKey): boolean {
   return contrastRatio(TIER_LEG_BODY_TEXT, blended) >= MIN_LEG_NAME_CONTRAST;
 }
 
+/** Body copy contrast on metal peak + optional text scrim. */
+export function tierLegMetalMeetsBodyContrast(tier: TierMaterialKey): boolean {
+  const { rgb } = TIER_GLOW_BLEND[tier];
+  const metal = blendRgbOver(TIER_ROW_BACKGROUND, rgb, TIER_METAL_OVERALL_ALPHA[tier]);
+  const withScrim = blendRgbOver(metal, "0,0,0", TIER_LEG_TEXT_SCRIM_ALPHA);
+  return contrastRatio(TIER_LEG_BODY_TEXT, withScrim) >= MIN_LEG_NAME_CONTRAST;
+}
+
+export function tierLegShineTravelKeyframeEndPct(tier: TierMaterialKey): number {
+  return (TIER_SHINE_TRAVEL_S / TIER_SHINE_CYCLE_S[tier]) * 100;
+}
+
 /** @deprecated Renamed tierLegGlowMeetsBodyContrast. */
 export const tierLegWashMeetsBodyContrast = tierLegGlowMeetsBodyContrast;
 
@@ -167,14 +209,14 @@ export function tierLegPlayerNameClass(tier: LegTier | null | undefined): string
   }
 }
 
-/** Stable per-leg shine stagger (0–4s) from leg id. */
+/** Stable per-leg shine stagger (0–6s) from leg id. */
 export function tierLegShineDelayMs(legId: string): number {
   let h = 2166136261;
   for (let i = 0; i < legId.length; i++) {
     h ^= legId.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return (h >>> 0) % 4000;
+  return (h >>> 0) % 6000;
 }
 
 export function tierLegShineDelayStyle(legId: string): Record<string, string> | undefined {

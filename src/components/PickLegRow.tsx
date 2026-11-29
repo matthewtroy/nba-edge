@@ -90,7 +90,7 @@ export function PickLegRow({
           className="w-8 h-8 rounded-full bg-page object-cover"
         />
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 tier-leg-text-col">
         <p className={`${ui.legTitle} break-words flex items-start gap-1.5`}>
           <span className="min-w-0 flex-1">
             <span className={legNameClass || undefined}>{leg.playerName}</span>{" "}
