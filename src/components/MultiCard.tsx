@@ -38,6 +38,9 @@ import type { BookiePriceOpts } from "@lib/single-bookie";
 import { multiCardBookieHeaderLabel } from "@lib/multi-card-bookie-header";
 import { slateMatchupAbbrev } from "@lib/team-abbrev";
 import { officialStakeUnits } from "@lib/pricing-config";
+import { tierHeaderBorderClass } from "@lib/tier-display";
+import { CardTierStrip } from "./TierStrip";
+import { cardTierForLegs } from "@lib/card-tier";
 
 interface Props {
   multi: MultiBet;
@@ -304,17 +307,24 @@ export function MultiCard({
     });
   }, [shareBlob, dispatchShare, runCapture]);
 
+  const displayCardTier =
+    multi.cardTier ??
+    (legs.length && legBookie ? cardTierForLegs(legs, legBookie) : null);
+
   return (
     <section
       ref={cardRef}
-      className={`${ui.card} ${compact ? "" : ""} ${liveBorder}`}
+      className={`relative ${ui.card} ${compact ? "" : ""} ${liveBorder} ${tierHeaderBorderClass(displayCardTier)}`}
       data-live-bet-state={liveBetView?.state}
+      data-card-tier={displayCardTier ?? undefined}
     >
+      <CardTierStrip tier={displayCardTier} />
       <MultiCardHeader
         title={displayTitle}
         total={headerTotal}
         bookie={headerBookie}
         stakeUnits={stakeUnits}
+        cardTier={displayCardTier}
       />
       <BetProgress
         legStates={betLegStates}

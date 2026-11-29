@@ -347,6 +347,30 @@ export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
+      {results.byTier?.length ? (
+        <section className="bg-card rounded-xl p-4 space-y-3" data-results="by-tier">
+          <h2 className="text-sm font-semibold">By tier</h2>
+          <ul className="space-y-2 text-xs">
+            {results.byTier.map((row) => (
+              <li key={row.tier} className="border-t border-white/5 pt-2 first:border-t-0 first:pt-0">
+                <p className="font-medium text-white/85 mb-1">{row.label}</p>
+                <div className="grid grid-cols-2 gap-2 text-white/60">
+                  <span>
+                    Singles {row.singles.won}–{row.singles.lost}
+                    {row.singles.legs ? ` · ${pct(row.singles.hitRate)}` : ""}
+                    {row.singles.legs ? ` · ${units(row.singles.profit, true)} flat` : ""}
+                  </span>
+                  <span>
+                    Bets {row.bets.won}–{row.bets.lost}
+                    {row.bets.bets ? ` · ${pct(row.bets.hitRate)}` : ""}
+                    {row.bets.bets ? ` · ${units(row.bets.profit, true)}` : ""}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {admin ? <AdminSection valueLegs={results.valueLegs} /> : null}
       {accountFooter}
     </div>

@@ -35,6 +35,7 @@ export interface OfficialBetRow {
   profitUnits: number | null;
   stakeUnits: number;
   publishedCombinedPrice?: number;
+  cardTier?: import("./card-tier.js").CardTier;
 }
 
 function publishedLegPrice(snap: OfficialLegSnapshot): number | undefined {
@@ -125,6 +126,7 @@ export function settleOfficialBets(
       profitUnits: profit,
       stakeUnits: trackUnits ? stake : 0,
       publishedCombinedPrice: combined,
+      ...(multi.cardTier ? { cardTier: multi.cardTier } : {}),
     });
   }
   return rows;

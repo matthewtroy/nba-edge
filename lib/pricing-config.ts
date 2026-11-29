@@ -1,5 +1,8 @@
 /** Single source for blend weights and feature gates (NBA Edge pricing). */
 
+import type { CardTier } from "./card-tier.js";
+import { TIER_RANK } from "./leg-tier.js";
+
 /** Main Play bookie combined total (decimal product at chosen AU bookie). */
 export const MAIN_PLAY_COMBINED_MIN = 5;
 export const MAIN_PLAY_COMBINED_MAX = 20;
@@ -12,11 +15,14 @@ export function mainPlayInSweetSpot(total: number): boolean {
   return total >= MAIN_PLAY_SWEET_MIN && total <= MAIN_PLAY_SWEET_MAX;
 }
 
-/** Rank Main Play: sweet band → EV (p×total) → fewer legs → surplus tie-break. */
+/** Rank Main Play: card tier → sweet band → EV (p×total) → fewer legs → surplus tie-break. */
 export function compareMainPlayCandidates(
-  a: { total: number; surplus: number; p: number; legCount?: number },
-  b: { total: number; surplus: number; p: number; legCount?: number }
+  a: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null },
+  b: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null }
 ): number {
+  const aRank = a.cardTier ? TIER_RANK[a.cardTier] : 0;
+  const bRank = b.cardTier ? TIER_RANK[b.cardTier] : 0;
+  if (aRank !== bRank) return bRank - aRank;
   const aSweet = mainPlayInSweetSpot(a.total);
   const bSweet = mainPlayInSweetSpot(b.total);
   if (aSweet !== bSweet) return aSweet ? -1 : 1;

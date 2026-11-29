@@ -3,6 +3,7 @@ import { qualifiesCrossBoostLeg, qualifiesMainPlayLeg } from "./main-play-eligib
 import { MIN_LEG_FAIR as MULTIS_MIN_FAIR } from "./multis.js";
 import { getMultiBuildTraces } from "./multi-build-trace.js";
 import { countQ1MultiFilters, formatQ1MultiFilterCounts } from "./q1-multi-filter-counts.js";
+import { cardTierForLegs, CARD_TIER_LABEL } from "./card-tier.js";
 
 const TYPE_LABEL: Record<MultiType, string> = {
   mainPlay: "Main Play",
@@ -65,6 +66,18 @@ export function logMultiBuildSummary(input: {
       b.bestBookieTotal != null && b.bestBookie
         ? `$${b.bestBookieTotal.toFixed(2)} @ ${b.bestBookie}`
         : "fair/take-at";
-    console.log(`multis filter [${key}]: built — ${b.legs.length} legs · ${total}`);
+    const bookie = b.bestBookie ?? "";
+    const tier =
+      b.cardTier ??
+      (bookie
+        ? cardTierForLegs(
+            b.legs
+              .map((id) => input.picks.find((p) => p.id === id))
+              .filter((l): l is PickLeg => l != null),
+            bookie
+          )
+        : null);
+    const tierNote = tier ? ` · card ${CARD_TIER_LABEL[tier]}` : "";
+    console.log(`multis filter [${key}]: built — ${b.legs.length} legs · ${total}${tierNote}`);
   }
 }

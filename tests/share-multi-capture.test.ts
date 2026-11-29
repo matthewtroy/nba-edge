@@ -242,9 +242,10 @@ describe("share multi capture", () => {
     });
     expect(host.textContent).toMatch(/\$11\.59/);
     expect(host.textContent).toMatch(/Ladbrokes/);
-    expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).toBe(
-      "Main Play@$11.59·Ladbrokes1u"
+    expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).toMatch(
+      /Main Play.*\$11\.59.*Ladbrokes/
     );
+    expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).toMatch(/Gold/);
     expect(host.textContent).not.toMatch(/Published/);
     const avatars = host.querySelectorAll("img");
     for (const img of avatars) {

@@ -37,6 +37,30 @@ body,
   }
 }
 
+@keyframes tier-radiant-shimmer {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.tier-strip[data-tier="radiant"] {
+  box-shadow: 0 0 16px rgba(255, 235, 160, 0.35);
+  animation: tier-radiant-shimmer 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-strip[data-tier="radiant"] {
+    animation: none;
+    box-shadow: 0 0 10px rgba(255, 235, 160, 0.22);
+  }
+}
+
 .skeleton {
   background: linear-gradient(
     90deg,

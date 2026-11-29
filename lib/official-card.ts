@@ -14,6 +14,7 @@ import type { PickLeg } from "./types.js";
 import { officialStakeUnits } from "./pricing-config.js";
 import { freezeGamesSgms } from "./games-sgm-freeze.js";
 import { freezeValueSingles } from "./value-leg-track.js";
+import { cardTierForLegs } from "./card-tier.js";
 
 export {
   OFFICIAL_CARD_BOOKIE,
@@ -45,10 +46,17 @@ export function writeOfficialCard(
   const nowIso = input.now.toISOString();
   const publishedAt = input.preservePublishedAt ?? nowIso;
   const picksById = new Map(input.picks.map((p) => [p.id, p]));
-  const multisWithStake = input.multis.map((m) => ({
+  const multisWithStake = input.multis.map((m) => {
+    const bookie = m.bestBookie ?? officialCardPrimaryBookie(input.multis);
+    const legObjs = m.legs
+      .map((id) => picksById.get(id))
+      .filter((l): l is PickLeg => l != null);
+  return {
     ...m,
     stakeUnits: m.stakeUnits ?? officialStakeUnits(m.type, m.bestBookieTotal ?? m.combinedFairPrice),
-  }));
+    cardTier: cardTierForLegs(legObjs, bookie) ?? undefined,
+  };
+  });
   const legSnapshots = freezeOfficialLegSnapshots(
     multisWithStake,
     picksById,

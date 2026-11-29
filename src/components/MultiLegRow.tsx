@@ -16,6 +16,7 @@ import { PlayerAvatar } from "./PlayerAvatar";
 import { injuryStatusForPlayer } from "./InjuryStatusBadge";
 import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui";
 import { hasValueAtBookie } from "@lib/value-at-bookie";
+import { TierStrip, resolveLegTier } from "./TierStrip";
 
 interface Props {
   leg: PickLeg;
@@ -73,13 +74,15 @@ export function MultiLegRow({
   const injStatus = injuryStatusForPlayer(injuries, leg.playerId);
   const valueAtBookie = bookie ? hasValueAtBookie(leg, bookie) : false;
   const rowLiveClass = legRowLiveTrackingClass(liveView);
+  const legTier = resolveLegTier(leg, bookie);
   return (
     <button
       type="button"
       data-testid="leg-row"
       onClick={() => onTap(leg)}
-      className={`w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${rowLiveClass}`}
+      className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${rowLiveClass}`}
     >
+      <TierStrip tier={legTier} />
       <PlayerAvatar
         name={leg.playerName}
         playerId={leg.playerId}

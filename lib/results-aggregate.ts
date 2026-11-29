@@ -8,6 +8,7 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import { edgeBand } from "./value-leg-track.js";
+import { summarizeResultsByTier } from "./results-tier.js";
 
 function emptyStat(): StatRow {
   return { won: 0, lost: 0, void: 0, staked: 0, profit: 0, roi: null };
@@ -194,6 +195,13 @@ export function buildResultsSlice(input: {
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([date, bets]) => ({ date, bets }));
 
+  const byTier = summarizeResultsByTier({
+    officialBets: input.officialBets,
+    valueSingles: input.valueLegRows,
+    gamesSgms: input.gamesSgmBets ?? [],
+  });
+  const hasTierRows = byTier.some((r) => r.singles.legs > 0 || r.bets.bets > 0);
+
   return {
     updatedAt: now.toISOString(),
     official: {
@@ -207,5 +215,6 @@ export function buildResultsSlice(input: {
     model: modelBlock(input.gradedLegs),
     gradedLegs: input.gradedLegs,
     ...(input.gamesSgmBets?.length ? { gamesSgm: { bets: input.gamesSgmBets } } : {}),
+    ...(hasTierRows ? { byTier } : {}),
   };
 }

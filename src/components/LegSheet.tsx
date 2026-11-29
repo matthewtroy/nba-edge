@@ -15,6 +15,7 @@ import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 import type { LiveLegView } from "@lib/live-leg";
 import { LegProgress } from "./LegProgress";
 import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
+import { LEG_TIER_LABEL, classifyLegTier } from "@lib/leg-tier";
 
 interface Props {
   leg: PickLeg | null;
@@ -206,6 +207,9 @@ export function LegSheet({
   const v = Number.isFinite(num) && num > 1 ? verdict(num, modelLeg.takeAt) : null;
 
   const whyLines = visibleLegReasons(modelLeg.reasons).slice(0, 4);
+  const legTier = leg.legTier ?? classifyLegTier(modelLeg, myBookie);
+  const tierLabel = legTier && legTier !== "none" ? LEG_TIER_LABEL[legTier] : null;
+
   const valuePills = sortLegRowBadgeTags(
     displayLegRowTags(modelLeg, myBookie).filter(
       (t) => t === "Value" || t === "High probability"
@@ -254,6 +258,11 @@ export function LegSheet({
             )}
           </h2>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+            {tierLabel ? (
+              <span className="text-[11px] font-medium text-white/65" data-testid="leg-sheet-tier">
+                {tierLabel}
+              </span>
+            ) : null}
             <LegProgress
               view={liveView}
               valueAtBookie={hasValueAtBookie(leg, myBookie)}

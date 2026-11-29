@@ -112,6 +112,7 @@ export interface SettledLegRow {
   bestBookie?: string;
   bestPrice?: number;
   tags: string[];
+  legTier?: import("./leg-tier.js").LegTier;
 }
 
 export function settleOfficialCard(
@@ -145,6 +146,7 @@ export function settleOfficialCard(
       bestPrice: best?.[1],
       tags: snap.tags ?? [],
       betType: "mainPlay",
+      ...(snap.legTier ? { legTier: snap.legTier } : {}),
     });
   }
 

@@ -17,6 +17,7 @@ import {
 } from "./settle-core.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { freezeOfficialLegSnapshots, pickLegFromSnapshot } from "./official-leg-snapshot.js";
+import { cardTierForLegs } from "./card-tier.js";
 import { profitUnitsForBet } from "./official-bet-settle.js";
 
 /** One Games-tab SGM frozen at publish for a game and price filter (Roughies off). */
@@ -31,6 +32,7 @@ export interface FrozenGamesSgm {
   takeAt: number;
   stakeUnits: number;
   style?: GamesSgmStyle;
+  cardTier?: import("./card-tier.js").CardTier;
 }
 
 export interface FrozenGamesSgmNotBuilt {
@@ -85,6 +87,7 @@ export function freezeGamesSgms(slate: SlateGame[], picks: PickLeg[]): FrozenGam
           takeAt: built.takeAt,
           stakeUnits: officialStakeUnits("gamesSgm", built.bestTotal),
           style,
+          cardTier: cardTierForLegs(built.legs, built.bestBookie) ?? undefined,
         });
         multis.push(gameSgmAsMulti(built, game));
       }
@@ -152,6 +155,7 @@ export interface GamesSgmBetRow {
   /** Price after void legs are divided out (only when a leg was void). */
   settledPrice?: number;
   style?: GamesSgmStyle;
+  cardTier?: import("./card-tier.js").CardTier;
 }
 
 export function settleGamesSgms(
@@ -178,6 +182,7 @@ export function settleGamesSgms(
       publishedCombinedPrice: b.total,
       ...(price != null && price !== b.total ? { settledPrice: price } : {}),
       ...(b.style ? { style: b.style } : {}),
+      ...(b.cardTier ? { cardTier: b.cardTier } : {}),
     };
   });
 }

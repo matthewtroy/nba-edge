@@ -87,6 +87,7 @@ import {
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
+import { cardTierForLegs } from "./card-tier.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -661,6 +662,7 @@ function buildMainPlay(
       surplus,
       p,
       legCount: found.legs.length,
+      cardTier: cardTierForLegs(found.legs, bookie),
     };
     if (
       best &&
@@ -669,6 +671,7 @@ function buildMainPlay(
         surplus: best.surplus,
         p: best.p,
         legCount: best.legs.length,
+        cardTier: cardTierForLegs(best.legs, best.bookie),
       }) >= 0
     ) {
       continue;
@@ -758,6 +761,7 @@ function findMainPlaySubset(
     actual: number;
     req: number;
     legCount: number;
+    cardTier: ReturnType<typeof cardTierForLegs>;
   };
   const ranked: { bestPassing: Ranked | null; worstShort: Ranked | null } = {
     bestPassing: null,
@@ -800,6 +804,7 @@ function findMainPlaySubset(
       actual,
       req,
       legCount: depth,
+      cardTier: cardTierForLegs(chosen, b),
     };
     if (actual + 1e-12 >= req) {
       if (

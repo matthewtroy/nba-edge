@@ -8,6 +8,7 @@ import {
 } from "./multi-combined.js";
 import { assertNoMixedBookieCopy } from "./multi-display.js";
 import { formatLegCardLine } from "./leg-card-odds.js";
+import { CARD_TIER_LABEL } from "./card-tier.js";
 
 export const FORBIDDEN_TODAY_STRINGS = [
   "~1 in",
@@ -46,7 +47,8 @@ export function renderMultiCardCopyText(
     if (subline) lines.push(subline);
   } else {
     const feed = resolveMultiFeedQuote(multi, legs);
-    lines.push(`${headline} @ $${feed.total.toFixed(2)} · ${feed.bookie}`);
+    const tier = multi.cardTier ? ` · ${CARD_TIER_LABEL[multi.cardTier]}` : "";
+    lines.push(`${headline} @ $${feed.total.toFixed(2)} · ${feed.bookie}${tier}`);
   }
   for (const leg of legs) {
   if (fairOnly) {

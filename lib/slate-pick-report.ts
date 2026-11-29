@@ -1,4 +1,5 @@
 import type { MultiBet, PickLeg } from "./types.js";
+import { cardTierForLegs, CARD_TIER_LABEL } from "./card-tier.js";
 
 function legEdgePp(leg: PickLeg): number {
   if (leg.bestPrice != null && leg.bestPrice > 1) {
@@ -17,8 +18,10 @@ export function logSlatePickReport(
     const legs = main.legs
       .map((id) => picksById.get(id))
       .filter((l): l is PickLeg => l != null);
+    const cardTier = cardTierForLegs(legs, main.bestBookie ?? "");
+    const tierLabel = cardTier ? CARD_TIER_LABEL[cardTier] : "—";
     console.log(
-      `mainPlay: ${legs.length} legs @ ${main.bestBookie ?? "?"} $${main.bestBookieTotal?.toFixed(2) ?? "?"}`
+      `mainPlay: ${legs.length} legs @ ${main.bestBookie ?? "?"} $${main.bestBookieTotal?.toFixed(2) ?? "?"} · card ${tierLabel}`
     );
     for (const l of legs) {
       const reason = l.reasonLine ?? l.reasons[0] ?? "";

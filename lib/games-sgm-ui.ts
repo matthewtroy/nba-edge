@@ -10,6 +10,7 @@ import { qualifiesGamesTabSgmLeg } from "./games-tab-sgm.js";
 import { GAMES_TAB_SGM_RULES } from "./games-tab-sgm.js";
 import { gameSgmRulesForFilter } from "./games-sgm.js";
 import { DEFAULT_MIN_EDGE } from "./multi-combined.js";
+import { cardTierForLegs } from "./card-tier.js";
 
 export function gameShortLabel(game: SlateGame): string {
   return slateMatchupAbbrev(game);
@@ -58,6 +59,7 @@ export function gameSgmAsMulti(
     bookieTotals,
     stakeUnits: officialStakeUnits("gamesSgm", bestTotal),
     summary: `Game SGM · bookie total $${card.oddsMin}–${card.oddsMax}`,
+    cardTier: cardTierForLegs(card.legs, bestBookie) ?? undefined,
   };
 }
 

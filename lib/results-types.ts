@@ -4,6 +4,7 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
+import type { TierResultsRow } from "./results-tier.js";
 
 export interface StatRow {
   won: number;
@@ -43,6 +44,8 @@ export interface ResultsSlice {
   gradedLegs: GradedProjectionLeg[];
   /** Games-tab SGMs frozen at publish, settled per price filter. */
   gamesSgm?: { bets: GamesSgmBetRow[] };
+  /** Flat singles (by leg tier) and multis (by card tier); only rows with frozen tiers. */
+  byTier?: TierResultsRow[];
 }
 
 /** Root aggregate written to public/data/results.json */

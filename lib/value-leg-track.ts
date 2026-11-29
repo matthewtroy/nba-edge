@@ -1,4 +1,6 @@
 import type { PickLeg } from "./types.js";
+import type { LegTier } from "./leg-tier.js";
+import { freezeLegTier } from "./leg-tier.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { AU_BOOKMAKERS } from "./types.js";
 import type { CardLegResult } from "./settle-core.js";
@@ -45,6 +47,7 @@ export interface FrozenValueSingle {
   bookie: string;
   fairPrice: number;
   probability: number;
+  legTier?: LegTier;
 }
 
 export function isValueSingle(leg: PickLeg): boolean {
@@ -85,6 +88,7 @@ export function freezeValueSingles(picks: PickLeg[]): FrozenValueSingle[] {
       bookie: best.bookie,
       fairPrice: leg.fairPrice,
       probability: leg.probability,
+      legTier: freezeLegTier(leg, best.bookie),
     });
   }
   return out;
@@ -102,6 +106,7 @@ export interface ValueLegRow {
   fairPrice: number;
   edgeVsFair: number;
   probability: number;
+  legTier?: LegTier;
 }
 
 export function valueLegRowsFromSingles(
@@ -126,6 +131,7 @@ export function valueLegRowsFromSingles(
       fairPrice: s.fairPrice,
       edgeVsFair: s.price / s.fairPrice - 1,
       probability: s.probability,
+      ...(s.legTier ? { legTier: s.legTier } : {}),
     });
   }
   return rows;
