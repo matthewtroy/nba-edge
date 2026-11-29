@@ -17,11 +17,11 @@ export const TIER_NAME_STOPS: Record<TierMaterialKey, string[]> = {
   radiant: ["#FFF3CF", "#FFFFFF", "#FFC9D4"],
 };
 
-/** Strongest glow RGB at centre for body-text contrast. */
+/** Strongest row-tint RGB at leading edge for body-text contrast. */
 export const TIER_GLOW_BLEND: Record<TierMaterialKey, { rgb: string; alpha: number }> = {
-  silver: { rgb: "200,210,225", alpha: 0.12 },
-  diamond: { rgb: "56,176,255", alpha: 0.22 },
-  radiant: { rgb: "255,200,110", alpha: 0.26 },
+  silver: { rgb: "210,218,230", alpha: 0.09 },
+  diamond: { rgb: "56,176,255", alpha: 0.13 },
+  radiant: { rgb: "255,196,110", alpha: 0.15 },
 };
 
 /** Card border / corner glow tokens. */
@@ -167,9 +167,19 @@ export function tierLegPlayerNameClass(tier: LegTier | null | undefined): string
   }
 }
 
-export function tierLegAvatarRingClass(tier: LegTier | null | undefined): string {
-  if (!tier || tier === "none") return "";
-  return `tier-leg-avatar-ring tier-leg-avatar-ring--${tier}`;
+/** Stable per-leg shine stagger (0–4s) from leg id. */
+export function tierLegShineDelayMs(legId: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < legId.length; i++) {
+    h ^= legId.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) % 4000;
+}
+
+export function tierLegShineDelayStyle(legId: string): Record<string, string> | undefined {
+  if (!legId) return undefined;
+  return { "--tier-shine-delay": `${tierLegShineDelayMs(legId)}ms` };
 }
 
 export function legTierGlowSuppressed(liveView: { state: string } | undefined): boolean {

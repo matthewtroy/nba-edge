@@ -19,10 +19,12 @@ import {
   tierCardShellClass,
   tierLegRowAttrs,
   tierLegPlayerNameClass,
-  tierLegAvatarRingClass,
+  tierLegShineDelayMs,
+  tierLegShineDelayStyle,
 } from "../lib/tier-materials";
 import { normalizeLegTier } from "../lib/leg-tier";
 import { legRowLiveTrackingClass } from "../lib/live-leg-ui";
+import type { LiveLegView } from "../lib/live-leg";
 import type { PickLeg } from "../lib/types";
 import { loadPublishedSlate } from "./public-data-fixture";
 import { picksByIdFromOfficialSnapshots } from "../lib/official-leg-snapshot";
@@ -65,7 +67,7 @@ describe("tier materials", () => {
     }
   });
 
-  it("maps card, leg glow bleed, and avatar ring hooks", () => {
+  it("maps card, leg tint bleed, and shine delay hooks", () => {
     expect(tierCardShellClass("silver")).toContain("tier-card-shell--silver");
     expect(tierCardShellClass(null)).toBe("");
     expect(tierLegPlayerNameClass("diamond")).toContain("tier-leg-name--diamond");
@@ -75,21 +77,33 @@ describe("tier materials", () => {
       "data-leg-tier": "silver",
       className: "tier-leg-glow tier-leg-glow--silver tier-leg-glow-bleed",
     });
-    expect(tierLegAvatarRingClass("radiant")).toContain("tier-leg-avatar-ring--radiant");
-    expect(tierLegAvatarRingClass("none")).toBe("");
+    expect(tierLegShineDelayMs("leg-a")).toBeGreaterThanOrEqual(0);
+    expect(tierLegShineDelayMs("leg-a")).toBeLessThan(4000);
+    expect(tierLegShineDelayStyle("leg-a")?.["--tier-shine-delay"]).toMatch(/^\d+ms$/);
   });
 
-  it("index.css has leg glow (no wash/tile/sparkle)", () => {
+  it("index.css uses row tint like live won/lost (no ring/radial/feather)", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).not.toMatch(/\.tier-leg-tile/);
     expect(css).not.toMatch(/\.tier-leg-wash/);
     expect(css).not.toMatch(/tier-leg-sparkle/);
     expect(css).not.toMatch(/leg-rows-stack/);
+    expect(css).not.toMatch(/tier-leg-avatar-ring/);
+    expect(css).not.toMatch(/tier-leg-glow-radial/);
+    expect(css).not.toMatch(/\.tier-leg-glow[\s\S]*radial-gradient/);
+    expect(css).not.toMatch(/\.tier-leg-glow[\s\S]*mask-image/);
+    expect(css).not.toMatch(/\.tier-leg-glow-bleed\s*\{[\s\S]*margin-inline/);
     expect(css).toMatch(/\.tier-leg-glow--silver/);
     expect(css).toMatch(/\.tier-leg-glow--diamond/);
     expect(css).toMatch(/\.tier-leg-glow--radiant/);
-    expect(css).toMatch(/\.tier-leg-glow-bleed/);
-    expect(css).toMatch(/mask-image[\s\S]*10px/);
+    expect(css).toMatch(/rgba\(210,\s*218,\s*230,\s*0\.09\)\s*0%/);
+    expect(css).toMatch(/rgba\(56,\s*176,\s*255,\s*0\.13\)\s*0%/);
+    expect(css).toMatch(/rgba\(255,\s*196,\s*110,\s*0\.15\)\s*0%/);
+    expect(css).toMatch(/linear-gradient\(\s*90deg/);
+    expect(css).toMatch(/--tier-shine-duration:\s*10s/);
+    expect(css).toMatch(/--tier-shine-duration:\s*8s/);
+    expect(css).toMatch(/--tier-shine-duration:\s*6s/);
+    expect(css).toMatch(/tier-leg-glow::before[\s\S]*left:\s*-1rem/);
   });
 });
 
@@ -163,7 +177,7 @@ describe("tier viewer UI", () => {
     host.remove();
   });
 
-  it("pick leg row applies tier glow bleed and avatar ring when legTier set", async () => {
+  it("pick leg row applies tier tint bleed when legTier set", async () => {
     const leg: PickLeg = {
       id: "t-leg",
       gameId: "g1",
@@ -199,7 +213,7 @@ describe("tier viewer UI", () => {
     expect(host.querySelector(".tier-leg-glow--diamond")).toBeTruthy();
     expect(host.querySelector(".tier-leg-glow-bleed")).toBeTruthy();
     expect(host.querySelector(".tier-leg-name--diamond")).toBeTruthy();
-    expect(host.querySelector(".tier-leg-avatar-ring--diamond")).toBeTruthy();
+    expect(host.querySelector(".tier-leg-avatar-ring")).toBeFalsy();
     expect(host.querySelector(".tier-leg-glow--silver")).toBeFalsy();
     hostTextExcludesTierWords(host.textContent ?? "");
     root.unmount();
@@ -284,7 +298,7 @@ describe("tier viewer UI", () => {
     host.remove();
   });
 
-  it("live won tier row drops glow, keeps ring and name gradient", async () => {
+  it("live won tier row drops tint, keeps name gradient", async () => {
     const leg: PickLeg = {
       id: "w-leg",
       gameId: "g1",
@@ -326,7 +340,7 @@ describe("tier viewer UI", () => {
     expect(row.className).not.toMatch(/tier-leg-glow/);
     expect(row.className).toContain("leg-row-live-won");
     expect(row.querySelector(".tier-leg-name--silver")).toBeTruthy();
-    expect(row.querySelector(".tier-leg-avatar-ring--silver")).toBeTruthy();
+    expect(row.querySelector(".tier-leg-avatar-ring")).toBeFalsy();
     expect(legRowLiveTrackingClass({ state: "won", line: 10, actual: 12, market: "pts" })).toBe(
       "leg-row-live-won"
     );
@@ -336,11 +350,77 @@ describe("tier viewer UI", () => {
 });
 
 describe("tier CSS reduced motion", () => {
-  it("index.css disables radiant shine drift under prefers-reduced-motion", () => {
+  it("index.css disables tier shine and radiant breathe under prefers-reduced-motion and share", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).toMatch(/prefers-reduced-motion: reduce/);
     expect(css).toMatch(/tier-card-shell--radiant::before[\s\S]*animation: none/);
-    expect(css).toMatch(/tier-leg-glow--radiant::after[\s\S]*animation: none/);
+    expect(css).toMatch(/\.tier-leg-glow::after[\s\S]*animation: none/);
+    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-glow::after[\s\S]*animation: none/);
+  });
+});
+
+describe("tier row layout parity", () => {
+  function renderPickRow(leg: PickLeg, liveView?: LiveLegView) {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    return {
+      host,
+      done: async () => {
+        root.unmount();
+        host.remove();
+      },
+      render: () =>
+        new Promise<void>((resolve) => {
+          root.render(
+            createElement(PickLegRow, {
+              leg,
+              injuries: [],
+              myBookie: "Ladbrokes",
+              onTap: () => {},
+              liveView,
+            })
+          );
+          requestAnimationFrame(() => resolve());
+        }),
+    };
+  }
+
+  const baseLeg = (overrides: Partial<PickLeg>): PickLeg => ({
+    id: "parity-leg",
+    gameId: "g1",
+    team: "A",
+    opponent: "B",
+    playerId: "1",
+    playerName: "Parity Player",
+    market: "pts",
+    line: 10,
+    probability: 0.6,
+    fairPrice: 1.4,
+    takeAt: 1.5,
+    tags: [],
+    reasons: [],
+    starterEligible: true,
+    ...overrides,
+  });
+
+  it("tiered row matches untiered avatar size and avatar column offset", async () => {
+    const untiered = renderPickRow(baseLeg({ id: "u", legTier: "none" }));
+    const tiered = renderPickRow(baseLeg({ id: "t", legTier: "diamond" }));
+    await untiered.render();
+    await tiered.render();
+
+    const uRow = untiered.host.querySelector("[data-testid='pick-leg-row']") as HTMLElement;
+    const tRow = tiered.host.querySelector("[data-testid='pick-leg-row']") as HTMLElement;
+    const uAvatar = uRow.querySelector("img, [class*='rounded-full']") as HTMLElement;
+    const tAvatar = tRow.querySelector("img, [class*='rounded-full']") as HTMLElement;
+    expect(uAvatar?.className).toBe(tAvatar?.className);
+    expect(uRow.className).toMatch(/grid-cols-\[32px_1fr_76px\]/);
+    expect(tRow.className).toMatch(/grid-cols-\[32px_1fr_76px\]/);
+    expect(tRow.className).not.toMatch(/margin-inline/);
+
+    await untiered.done();
+    await tiered.done();
   });
 });
 

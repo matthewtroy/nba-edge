@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
 import type { LiveLegView } from "@lib/live-leg";
 import { LegProgress } from "./LegProgress";
@@ -19,9 +20,9 @@ import { PlayerAvatar } from "./PlayerAvatar";
 import { resolveLegTier } from "./TierStrip";
 import {
   legTierGlowSuppressed,
-  tierLegAvatarRingClass,
   tierLegPlayerNameClass,
   tierLegRowAttrs,
+  tierLegShineDelayStyle,
 } from "@lib/tier-materials";
 
 interface Props {
@@ -67,7 +68,10 @@ export function PickLegRow({
     glow: !legTierGlowSuppressed(liveView),
   });
   const legNameClass = tierLegPlayerNameClass(legTier);
-  const avatarRingClass = tierLegAvatarRingClass(legTier);
+  const shineStyle =
+    legTier && legTier !== "none" && !legTierGlowSuppressed(liveView)
+      ? tierLegShineDelayStyle(leg.id)
+      : undefined;
 
   return (
     <button
@@ -75,9 +79,10 @@ export function PickLegRow({
       data-testid="pick-leg-row"
       data-leg-tier={tierRow["data-leg-tier"]}
       onClick={() => onTap(leg)}
+      style={shineStyle as CSSProperties | undefined}
       className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${tierRow.className} ${rowLiveClass}`}
     >
-      <span className={`inline-flex shrink-0 mt-0.5 ${avatarRingClass}`}>
+      <span className="inline-flex shrink-0 mt-0.5">
         <PlayerAvatar
           name={leg.playerName}
           playerId={leg.playerId}
