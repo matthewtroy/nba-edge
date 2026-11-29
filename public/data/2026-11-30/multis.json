@@ -1,85 +1,66 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
+      "type": "doubleUp",
+      "label": "Best Double Up",
       "legs": [
-        "4433083-ast-5",
-        "4277956-3pm-2",
-        "4278053-pts-15"
+        "5104157-pts-25",
+        "4396907-ast-5"
       ],
-      "combinedProbability": 0.31782718800000004,
-      "combinedFairPrice": 3.15,
-      "combinedTakeAt": 3.4,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 6.11,
+      "combinedProbability": 0.57833,
+      "combinedFairPrice": 1.73,
+      "combinedTakeAt": 1.87,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 1.87,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 1.87,
       "bookieTotals": {
-        "Sportsbet": 5.51,
-        "Ladbrokes": 6.11,
-        "Neds": 6.11
+        "Ladbrokes": 1.87,
+        "Neds": 1.87,
+        "Betr": 1.82,
+        "Picklebet": 1.81,
+        "Bet Right": 1.81
       },
-      "summary": "3 starter main lines",
-      "cardTier": "radiant"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "legs": [
-        "4433083-ast-7",
-        "4277956-3pm-3",
-        "4278053-pts-20"
-      ],
-      "combinedProbability": 0.061737998,
-      "combinedFairPrice": 16.2,
-      "combinedTakeAt": 17.5,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 39.9,
-      "bookieTotals": {
-        "TABtouch": 38.15,
-        "Ladbrokes": 39.9,
-        "Neds": 39.9,
-        "Unibet": 37.59
-      },
-      "summary": "Main Play +1 rung when Main leg ≤$4 at bookie, else same rung",
+      "summary": "2 legs · aim ~$2 @ one bookie",
       "cardTier": "bronze"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
       "legs": [
-        "4903027-pts-15",
-        "4433083-ast-5"
+        "5144091-ast-5",
+        "4277956-pts-10"
       ],
-      "combinedProbability": 0.58599,
-      "combinedFairPrice": 1.71,
-      "combinedTakeAt": 1.85,
+      "combinedProbability": 0.556023,
+      "combinedFairPrice": 1.8,
+      "combinedTakeAt": 1.94,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 3,
       "bestBookie": "Neds",
-      "bestBookieTotal": 2.54,
+      "bestBookieTotal": 3,
       "bookieTotals": {
-        "Sportsbet": 2.48,
-        "Ladbrokes": 2.54,
-        "Neds": 2.54,
-        "Betr": 2.42,
-        "Picklebet": 2.43,
-        "Bet Right": 2.43
+        "TABtouch": 2.82,
+        "Ladbrokes": 3,
+        "Neds": 3,
+        "Unibet": 2.76
       },
-      "summary": "Best 2–5 leg same-game multi · min $2 · edge curve",
-      "cardTier": "diamond"
+      "cardTier": "diamond",
+      "summary": "Pelicans @ Blazers · Value · bookie total $1.5–4"
     },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
       "legs": [
+        "3448-q1reb-2",
+        "3155942-q1reb-2",
         "5104157-q1reb-3",
-        "4066648-q1reb-2",
-        "3155942-q1reb-3",
-        "4066328-q1reb-2",
-        "4066383-q1reb-2",
-        "4433136-q1reb-2"
+        "3032977-q1reb-3",
+        "4433136-q1reb-2",
+        "4066383-q1reb-2"
       ],
-      "combinedProbability": 0.08033024373475449,
-      "combinedFairPrice": 12.45,
-      "combinedTakeAt": 13.45,
+      "combinedProbability": 0.09054986131729612,
+      "combinedFairPrice": 11.04,
+      "combinedTakeAt": 11.92,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "bronze"
@@ -87,47 +68,24 @@
   ],
   "notBuilt": [
     {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "Gate: Best Double Up: bookie total 2.36 not $1.8–$2.2 (legs: Cam Spencer Over 4.5 ast, Jamal Murray Over 19.5 pts)",
-      "players": [
-        "Cam Spencer",
-        "Jamal Murray"
-      ]
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "No 2–3 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=6, range-cands 0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Gate: Cross-Game: leg fails cross SGM eligibility (legs: Donovan Mitchell Over 19.5 pts, Bam Adebayo Over 14.5 pts, Luka Doncic Over 4.5 ast, Quentin Grimes Over 0.5 3PM, Jayson Tatum Over 19.5 pts, Stephon Castle Over 4.5 ast, Keyonte George Over 4.5 ast, Desmond Bane Over 2.5 3PM, Karl-Anthony Towns Over 14.5 pts, Jalen Brunson Over 19.5 pts, Christian Braun Over 9.5 pts, Jamal Murray Over 19.5 pts, Jeremiah Fears Over 4.5 ast, Zion Williamson Over 14.5 pts, Brook Lopez Over 0.5 3PM, Rui Hachimura Over 0.5 3PM, Darius Acuff Jr. Over 4.5 ast, Keegan Murray Over 9.5 pts)",
-      "players": [
-        "Donovan Mitchell",
-        "Bam Adebayo",
-        "Luka Doncic",
-        "Quentin Grimes",
-        "Jayson Tatum",
-        "Stephon Castle",
-        "Keyonte George",
-        "Desmond Bane",
-        "Karl-Anthony Towns",
-        "Jalen Brunson",
-        "Christian Braun",
-        "Jamal Murray",
-        "Jeremiah Fears",
-        "Zion Williamson",
-        "Brook Lopez",
-        "Rui Hachimura",
-        "Darius Acuff Jr.",
-        "Keegan Murray"
-      ]
+      "reason": "No cross-game SGM (no bookie covers all 10 games; pool Ladbrokes=33; missing @ Ladbrokes: PHX @ UTA)"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Gate: Longshot: take-at 25.58 not 30–150 (legs: James Harden Over 29.5 pts, Victor Wembanyama Over 39.5 pts)",
-      "players": [
-        "James Harden",
-        "Victor Wembanyama"
-      ]
+      "reason": "No angle longshot @ one bookie ($30–150, 2–4 legs, edge or narrative)"
     }
   ]
 }
