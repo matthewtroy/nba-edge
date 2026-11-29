@@ -1,4 +1,5 @@
 import type { PickLeg } from "./types.js";
+import { APP_NAME } from "../src/config/brand";
 import { isSameOriginHeadshotUrl } from "./headshot-display.js";
 
 export const SHARE_CAPTURE_WIDTH_PX = 430;
@@ -20,7 +21,7 @@ export function shareCaptureFooterText(slateDate?: string): string {
       month: "short",
       year: "numeric",
     });
-  return `NBA Edge · ${date} · 18+ · Gamble Responsibly`;
+  return `${APP_NAME} · ${date} · 18+ · Gamble Responsibly`;
 }
 
 export async function blobToDataUrl(blob: Blob): Promise<string> {

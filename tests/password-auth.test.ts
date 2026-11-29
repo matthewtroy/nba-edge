@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "fs";
 import path from "path";
 import { authGatePhase, profileOnboardingComplete } from "../lib/profile-onboarding";
+import { friendlyAuthError, FORGOT_PASSWORD_NEUTRAL_MESSAGE } from "../lib/auth-errors";
 
 describe("password auth — five checks", () => {
   it("1) premium password sign-in UI wiring", () => {
@@ -31,29 +32,33 @@ describe("password auth — five checks", () => {
     expect(hook).not.toMatch(/guestBrowse/);
   });
 
-  it("2) create account + onboarding age and terms", () => {
+  it("2) create validation, error map, forgot neutral, APP_NAME", () => {
     const signIn = fs.readFileSync(path.join(process.cwd(), "src/screens/SignInScreen.tsx"), "utf8");
     expect(signIn).toMatch(/create-age-checkbox/);
     expect(signIn).toMatch(/create-terms-checkbox/);
     expect(signIn).toMatch(/password-strength-hint/);
+    expect(signIn).toMatch(/\{APP_NAME\}/);
     const onboarding = fs.readFileSync(
       path.join(process.cwd(), "src/screens/OnboardingScreen.tsx"),
       "utf8"
     );
     expect(onboarding).toMatch(/age-checkbox/);
-    expect(onboarding).toMatch(/terms-checkbox/);
+    expect(onboarding).not.toMatch(/terms-checkbox/);
+    expect(friendlyAuthError("Invalid login credentials")).toMatch(/didn’t match|incorrect/i);
+    expect(friendlyAuthError("Email rate limit exceeded")).toMatch(/Too many attempts/);
+    expect(FORGOT_PASSWORD_NEUTRAL_MESSAGE).toMatch(/If an account exists/i);
+    const hook = fs.readFileSync(path.join(process.cwd(), "src/hooks/useAuth.ts"), "utf8");
+    expect(hook).toMatch(/FORGOT_PASSWORD_NEUTRAL_MESSAGE/);
+    expect(hook).not.toMatch(/signInWithOtp/);
     const terms = fs.readFileSync(path.join(process.cwd(), "src/components/TermsBody.tsx"), "utf8");
     expect(terms).toMatch(/1800 858 858/);
     expect(terms).toMatch(/gamblinghelponline\.org\.au/);
     expect(profileOnboardingComplete({ age_confirmed_at: null, terms_accepted_at: null })).toBe(
       false
     );
-    const hook = fs.readFileSync(path.join(process.cwd(), "src/hooks/useAuth.ts"), "utf8");
-    expect(hook).toMatch(/age_confirmed_at/);
-    expect(hook).toMatch(/terms_accepted_at/);
   });
 
-  it("3) confirmed profile reaches Home (ready phase)", () => {
+  it("3) confirmed profile reaches Home (ready phase); reset keeps session", () => {
     const complete = profileOnboardingComplete({
       age_confirmed_at: "2026-01-01T00:00:00Z",
       terms_accepted_at: "2026-01-01T00:00:00Z",
@@ -70,6 +75,10 @@ describe("password auth — five checks", () => {
     expect(app).toMatch(/auth\.phase === "onboarding"/);
     expect(app).toMatch(/OnboardingScreen/);
     expect(app).toMatch(/TabBar/);
+    const hook = fs.readFileSync(path.join(process.cwd(), "src/hooks/useAuth.ts"), "utf8");
+    expect(hook).toMatch(/updateUser\(\{ password \}\)/);
+    expect(hook).toMatch(/PASSWORD_RECOVERY/);
+    expect(hook).not.toMatch(/await sb\.auth\.signOut\(\);\s*\n\s*setSession\(null\)/);
   });
 
   it("4) sign out from Results footer account menu", () => {

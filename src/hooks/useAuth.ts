@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
+import { friendlyAuthError, FORGOT_PASSWORD_NEUTRAL_MESSAGE } from "@lib/auth-errors";
 import { profileOnboardingComplete } from "@lib/profile-onboarding";
 import {
   getSupabaseBrowserClient,
@@ -19,32 +20,6 @@ export type AuthScreenMode = "sign_in" | "create" | "forgot" | "reset";
 function authRedirectTo(): string | undefined {
   if (typeof window === "undefined") return undefined;
   return `${window.location.origin}${import.meta.env.BASE_URL}`;
-}
-
-function friendlyAuthError(raw: string): string {
-  const lower = raw.toLowerCase();
-  if (lower.includes("rate limit") || lower.includes("too many")) {
-    return "Too many attempts — wait a minute and try again.";
-  }
-  if (lower.includes("invalid login credentials")) {
-    return "Email or password didn’t match. Try again or reset your password.";
-  }
-  if (lower.includes("email not confirmed")) {
-    return "Confirm your email first — check your inbox for the link.";
-  }
-  if (lower.includes("invalid") && lower.includes("email")) {
-    return "Enter a valid email address.";
-  }
-  if (lower.includes("password") && (lower.includes("weak") || lower.includes("short"))) {
-    return "Use at least 8 characters for your password.";
-  }
-  if (lower.includes("already registered") || lower.includes("already been registered")) {
-    return "An account with this email already exists. Sign in instead.";
-  }
-  if (lower.includes("signup") && lower.includes("disabled")) {
-    return "Email sign-up is not enabled yet.";
-  }
-  return "Something went wrong. Try again.";
 }
 
 export function useAuth() {
@@ -226,9 +201,12 @@ export function useAuth() {
       redirectTo: authRedirectTo(),
     });
     if (error) {
-      return { ok: false as const, message: friendlyAuthError(error.message) };
+      const lower = error.message.toLowerCase();
+      if (lower.includes("rate limit") || lower.includes("too many")) {
+        return { ok: false as const, message: friendlyAuthError(error.message) };
+      }
     }
-    return { ok: true as const };
+    return { ok: true as const, message: FORGOT_PASSWORD_NEUTRAL_MESSAGE };
   };
 
   const updatePassword = async (password: string) => {
@@ -240,12 +218,17 @@ export function useAuth() {
     if (error) {
       return { ok: false as const, message: friendlyAuthError(error.message) };
     }
-    await sb.auth.signOut();
-    setSession(null);
-    setUser(null);
-    setProfile(null);
+    const {
+      data: { session: nextSession },
+    } = await sb.auth.getSession();
+    if (nextSession?.user) {
+      setSession(nextSession);
+      setUser(nextSession.user);
+      const row = await refreshProfile(nextSession.user);
+      setProfile(row);
+      syncPhase(nextSession, row);
+    }
     setAuthScreenMode("sign_in");
-    setPhase("signed_out");
     return { ok: true as const };
   };
 
