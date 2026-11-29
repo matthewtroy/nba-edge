@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { bookieWithMostCoverage } from "@lib/card-bookie";
 import { loadDataIndex, useData } from "./hooks/useData";
 import { useSlateDate } from "./hooks/useSlateDate";
+import { useAuth } from "./hooks/useAuth";
 import type { DataIndexFile } from "@lib/data-index";
 import { TabBar } from "./components/TabBar";
 import { LegSheet } from "./components/LegSheet";
@@ -10,6 +11,8 @@ import { PicksScreen } from "./screens/PicksScreen";
 import { InjuriesScreen } from "./screens/InjuriesScreen";
 import { ResultsScreen } from "./screens/ResultsScreen";
 import { GamesScreen } from "./screens/GamesScreen";
+import { SignInScreen } from "./screens/SignInScreen";
+import { OnboardingScreen } from "./screens/OnboardingScreen";
 import type { PickLeg } from "@lib/types";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { LoadingSkeleton } from "./components/LoadingSkeleton";
@@ -30,6 +33,7 @@ function PhoneShell({ children, className = "" }: { children: ReactNode; classNa
 }
 
 export default function App() {
+  const auth = useAuth();
   const [index, setIndex] = useState<DataIndexFile | null>(null);
   useEffect(() => {
     loadDataIndex().then(setIndex);
@@ -92,6 +96,29 @@ export default function App() {
     setTimeout(() => setToast(null), 2800);
   };
 
+  if (auth.authConfigured && auth.phase === "loading") {
+    return <LoadingSkeleton />;
+  }
+
+  if (auth.authConfigured && auth.phase === "signed_out") {
+    return (
+      <PhoneShell>
+        <SignInScreen
+          onSendLink={auth.sendMagicLink}
+          onContinueWithoutAccount={auth.continueAsGuest}
+        />
+      </PhoneShell>
+    );
+  }
+
+  if (auth.authConfigured && auth.phase === "onboarding") {
+    return (
+      <PhoneShell className="px-4 pt-4">
+        <OnboardingScreen onComplete={auth.completeOnboarding} />
+      </PhoneShell>
+    );
+  }
+
   if (!index && data.loading) {
     return <LoadingSkeleton />;
   }
@@ -116,6 +143,8 @@ export default function App() {
   if (data.loading) {
     return <LoadingSkeleton />;
   }
+
+  const accountEmail = auth.user?.email ?? auth.profile?.email ?? "";
 
   return (
     <PhoneShell className="px-4 pt-4">
@@ -201,7 +230,11 @@ export default function App() {
       )}
       {tab === "results" && (
         <ErrorBoundary name="ResultsScreen">
-          <ResultsScreen data={data} />
+          <ResultsScreen
+            data={data}
+            accountEmail={auth.session ? accountEmail : undefined}
+            onSignOut={auth.session ? () => void auth.signOut() : undefined}
+          />
         </ErrorBoundary>
       )}
       <TabBar active={tab} onChange={setTab} />

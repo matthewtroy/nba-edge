@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
+import { AccountMenu } from "../components/AccountMenu";
 import type { OfficialBetRow } from "@lib/official-bet-settle";
 import type { ResultsSlice } from "@lib/results-types";
 import {
@@ -35,6 +36,8 @@ interface TableRow {
 
 interface Props {
   data: DataBundle;
+  accountEmail?: string;
+  onSignOut?: () => void;
 }
 
 function pct(n: number | null): string {
@@ -282,9 +285,14 @@ function AdminSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
   );
 }
 
-export function ResultsScreen({ data }: Props) {
+export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
   const results = data.results;
   const admin = useAdminMode();
+
+  const accountFooter =
+    accountEmail && onSignOut ? (
+      <AccountMenu email={accountEmail} onSignOut={onSignOut} />
+    ) : null;
 
   if (!results || !results.official.bets.length) {
     return (
@@ -293,6 +301,7 @@ export function ResultsScreen({ data }: Props) {
         <p className="text-sm text-white/60">
           Official track record appears after the first settled official card.
         </p>
+        {accountFooter}
       </div>
     );
   }
@@ -339,6 +348,7 @@ export function ResultsScreen({ data }: Props) {
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
       {admin ? <AdminSection valueLegs={results.valueLegs} /> : null}
+      {accountFooter}
     </div>
   );
 }

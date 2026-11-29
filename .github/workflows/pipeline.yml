@@ -171,7 +171,11 @@ jobs:
           echo "Workflow pipeline (dual-slate) force_odds=${{ steps.mode.outputs.force_odds }} skip_odds=${{ steps.mode.outputs.skip_odds }} republish_card=${{ steps.mode.outputs.republish_card }} publish_now=${{ steps.mode.outputs.publish_now }} odds_games=${PIPELINE_ODDS_GAMES}"
           npm run pipeline
 
-      - run: npm run build
+      - name: Build site
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
+        run: npm run build
 
       - name: Upload odds coverage
         uses: actions/upload-artifact@v4
