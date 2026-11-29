@@ -9,6 +9,7 @@ import {
   applyMeasuredOutCombines,
   resolveOutInjuries,
 } from "./injury-combine-measured.js";
+import { applyCombinedAbsentStatPools } from "./stat-pool-redistribution.js";
 
 export interface AdjustmentReason {
   text: string;
@@ -242,6 +243,19 @@ export function applyInjuryRedistribution(
   }
 
   applyExplicitReboundRedistribution(team, adjusted, rates, reasons);
+  const stackedOut = team.injuries.filter(
+    (i) => i.status === "Out" || i.status === "Doubtful"
+  ).length;
+  if (stackedOut >= 2) {
+    applyCombinedAbsentStatPools({
+      players: team.players,
+      injuries: team.injuries,
+      adjusted,
+      rates,
+      gameLogsByPlayer: team.gameLogsByPlayer,
+      reasons,
+    });
+  }
   tagSharedRebounds(team, adjusted, boardsShared, reasons);
 
   return { adjusted, reasons, boardsShared, combineLog };

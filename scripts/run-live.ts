@@ -475,7 +475,11 @@ export async function runLivePipeline(
             logRaw,
             headshot,
             now,
-            task.teamId
+            task.teamId,
+            {
+              playerName: task.meta.displayName ?? task.meta.fullName,
+              position: task.meta.position?.abbreviation ?? "G",
+            }
           );
         }
         logs = normalizeLogsForPlayer(logs);

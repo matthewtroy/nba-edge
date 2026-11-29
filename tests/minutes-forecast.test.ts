@@ -36,6 +36,10 @@ describe("minutes forecast", () => {
       ["c", makeRotation("c", 26)],
       ["d", makeRotation("d", 24)],
       ["e", makeRotation("e", 22)],
+      ["f", makeRotation("f", 20)],
+      ["g", makeRotation("g", 18)],
+      ["h", makeRotation("h", 16)],
+      ["i", makeRotation("i", 14)],
       ["star", makeRotation("s", 30)],
     ]);
     const injuries: InjuryEntry[] = [
@@ -59,13 +63,17 @@ describe("minutes forecast", () => {
         { id: "c", name: "C", position: "C", gameLogs: logs.get("c")! },
         { id: "d", name: "D", position: "PF", gameLogs: logs.get("d")! },
         { id: "e", name: "E", position: "C", gameLogs: logs.get("e")! },
+        { id: "f", name: "F", position: "PF", gameLogs: logs.get("f")! },
+        { id: "g", name: "G", position: "SG", gameLogs: logs.get("g")! },
+        { id: "h", name: "H", position: "SF", gameLogs: logs.get("h")! },
+        { id: "i", name: "I", position: "G", gameLogs: logs.get("i")! },
         { id: "star", name: "Star", position: "C", gameLogs: logs.get("star")! },
       ],
       injuries,
       gameLogsByPlayer: logs,
     });
     const total = teamMinutesTotal(fc);
-    expect(total).toBeGreaterThan(170);
+    expect(total).toBeGreaterThan(235);
     expect(total).toBeLessThanOrEqual(240);
     const benef = fc.get("c");
     expect(benef && benef.delta).toBeGreaterThan(0);

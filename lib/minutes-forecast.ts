@@ -114,36 +114,80 @@ function depthPriorWeights(
 
 const MAX_PLAYER_MINUTES = 42;
 
+function availableForecasts(
+  forecasts: Map<string, PlayerMinutesForecast>
+): PlayerMinutesForecast[] {
+  return [...forecasts.values()].filter((f) => f.pPlayTonight > 0.01);
+}
+
 export function normalizeTeamMinutesTo240(
   forecasts: Map<string, PlayerMinutesForecast>
 ): void {
-  let total = 0;
   for (const f of forecasts.values()) {
+    if (f.pPlayTonight < 0.01) {
+      f.forecastMinutes = 0;
+      f.delta = -f.baselineMinutes;
+      continue;
+    }
     f.forecastMinutes = Math.min(MAX_PLAYER_MINUTES, Math.max(0, f.forecastMinutes));
-    total += f.forecastMinutes;
   }
-  if (total < 1) return;
-  if (total < TEAM_MINUTES_TOTAL - 0.5) {
-    const room = TEAM_MINUTES_TOTAL - total;
-    const pool = [...forecasts.values()].filter((f) => f.pPlayTonight > 0.01 && f.forecastMinutes > 0);
-    const base = pool.reduce((s, f) => s + f.forecastMinutes, 0);
-    for (const f of pool) {
-      const add = base > 0 ? (room * f.forecastMinutes) / base : 0;
-      f.forecastMinutes = Math.min(MAX_PLAYER_MINUTES, f.forecastMinutes + add);
+
+  const scaleAvailableTo240 = () => {
+    const pool = availableForecasts(forecasts);
+    let total = pool.reduce((s, f) => s + f.forecastMinutes, 0);
+    if (total < 1) return;
+
+    if (total < TEAM_MINUTES_TOTAL - 0.5) {
+      const room = TEAM_MINUTES_TOTAL - total;
+      for (const f of pool) {
+        const add = total > 0 ? (room * f.forecastMinutes) / total : room / pool.length;
+        f.forecastMinutes = Math.min(MAX_PLAYER_MINUTES, f.forecastMinutes + add);
+      }
+      total = pool.reduce((s, f) => s + f.forecastMinutes, 0);
     }
-    total = [...forecasts.values()].reduce((s, f) => s + f.forecastMinutes, 0);
-  }
-  if (total > TEAM_MINUTES_TOTAL + 0.5) {
-    const scale = TEAM_MINUTES_TOTAL / total;
-    for (const f of forecasts.values()) {
-      f.forecastMinutes = Math.min(
-        MAX_PLAYER_MINUTES,
-        Math.round(f.forecastMinutes * scale * 10) / 10
-      );
+
+    if (total > TEAM_MINUTES_TOTAL + 0.5) {
+      const scale = TEAM_MINUTES_TOTAL / total;
+      for (const f of pool) {
+        const scaled = Math.round(f.forecastMinutes * scale * 10) / 10;
+        if (f.situation === "absence_beneficiary") {
+          f.forecastMinutes = Math.max(scaled, f.baselineMinutes);
+        } else {
+          f.forecastMinutes = scaled;
+        }
+        f.forecastMinutes = Math.min(MAX_PLAYER_MINUTES, f.forecastMinutes);
+      }
+    }
+  };
+
+  scaleAvailableTo240();
+  scaleAvailableTo240();
+
+  let pool = availableForecasts(forecasts);
+  let total = pool.reduce((s, f) => s + f.forecastMinutes, 0);
+  if (total < TEAM_MINUTES_TOTAL - 0.01 && pool.length) {
+    let room = TEAM_MINUTES_TOTAL - total;
+    for (let pass = 0; pass < 8 && room > 0.05; pass++) {
+      const cap = pool.reduce((s, f) => s + Math.max(0, MAX_PLAYER_MINUTES - f.forecastMinutes), 0);
+      if (cap < 0.01) break;
+      for (const f of pool) {
+        const head = Math.min(room * ((MAX_PLAYER_MINUTES - f.forecastMinutes) / cap), MAX_PLAYER_MINUTES - f.forecastMinutes);
+        if (head > 0) {
+          f.forecastMinutes += head;
+          room -= head;
+        }
+      }
     }
   }
+
   for (const f of forecasts.values()) {
-    f.delta = f.forecastMinutes - f.baselineMinutes;
+    if (f.pPlayTonight < 0.01) {
+      f.forecastMinutes = 0;
+    }
+    if (f.situation === "absence_beneficiary" && f.forecastMinutes < f.baselineMinutes) {
+      f.forecastMinutes = f.baselineMinutes;
+    }
+    f.delta = Math.round((f.forecastMinutes - f.baselineMinutes) * 10) / 10;
   }
 }
 
@@ -197,20 +241,26 @@ export function buildTeamMinutesForecast(
     const out = isOutOrDoubtful(inj.status);
     const qPlay = pPlayTonight(inj, true);
     const effectiveOut = out || qPlay < 0.01;
-    if (!effectiveOut && inj.status !== "Questionable") continue;
+    if (!effectiveOut && inj.status !== "Questionable" && inj.status !== "Probable") continue;
     const absent = forecasts.get(inj.playerId);
     if (!absent) continue;
     const lost =
       out || inj.status === "Doubtful"
         ? absent.baselineMinutes
         : absent.baselineMinutes * (1 - qPlay);
-    if (lost < 2) continue;
-    absent.forecastMinutes = Math.max(0, absent.forecastMinutes - lost);
+    if (lost < 0.5) continue;
+    absent.forecastMinutes = 0;
+    absent.pPlayTonight = out ? 0 : qPlay;
     absent.delta = absent.forecastMinutes - absent.baselineMinutes;
 
     const pos = positionGroup(absent.position);
     const samePos = [...forecasts.entries()]
-      .filter(([id, f]) => id !== inj.playerId && positionGroup(f.position) === pos)
+      .filter(
+        ([id, f]) =>
+          id !== inj.playerId &&
+          f.pPlayTonight > 0.01 &&
+          positionGroup(f.position) === pos
+      )
       .map(([id, f]) => ({
         playerId: id,
         baseline: f.baselineMinutes,
@@ -255,7 +305,10 @@ export function buildTeamMinutesForecast(
       f.reasonChain.push(`Return ramp (${streak} missed): ${Math.round(ramp * 100)}% minutes`);
       const pos = positionGroup(f.position);
       const peers = [...forecasts.values()].filter(
-        (x) => x.playerId !== p.id && positionGroup(x.position) === pos
+        (x) =>
+          x.playerId !== p.id &&
+          x.pPlayTonight > 0.01 &&
+          positionGroup(x.position) === pos
       );
       const peerSum = peers.reduce((s, x) => s + x.forecastMinutes, 0);
       for (const peer of peers) {
@@ -266,7 +319,33 @@ export function buildTeamMinutesForecast(
     }
   }
 
+  const teamHasOut = teamInjuries.some((i) => isOutOrDoubtful(i.status));
+  if (teamHasOut) {
+    for (const f of forecasts.values()) {
+      if (f.pPlayTonight > 0.01 && f.situation !== "return_ramp") {
+        f.forecastMinutes = Math.max(f.forecastMinutes, f.baselineMinutes);
+      }
+    }
+  }
+
   normalizeTeamMinutesTo240(forecasts);
+
+  if (teamHasOut) {
+    for (const f of forecasts.values()) {
+      if (f.pPlayTonight > 0.01 && f.situation !== "return_ramp") {
+        f.forecastMinutes = Math.max(f.forecastMinutes, f.baselineMinutes);
+      }
+    }
+    normalizeTeamMinutesTo240(forecasts);
+  }
+
+  if (teamHasOut) {
+    for (const f of forecasts.values()) {
+      if (f.pPlayTonight > 0.01 && f.situation !== "return_ramp") {
+        f.forecastMinutes = Math.max(f.forecastMinutes, f.baselineMinutes);
+      }
+    }
+  }
 
   for (const f of forecasts.values()) {
     f.delta = Math.round((f.forecastMinutes - f.baselineMinutes) * 10) / 10;

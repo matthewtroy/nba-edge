@@ -1,0 +1,69 @@
+import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "./types.js";
+
+/** Earliest scheduled tip on slate date (UTC ISO). */
+export function firstTipOnSlate(slate: SlateGame[], slateDate: string): string {
+  const onDay = slate
+    .map((g) => g.startTime)
+    .filter((t) => t?.slice(0, 10) === slateDate)
+    .sort();
+  return onDay[0] ?? `${slateDate}T23:59:59.000Z`;
+}
+
+export function filterLogsPointInTime(logs: PlayerGameLog[], slateDate: string): PlayerGameLog[] {
+  return logs.filter((g) => {
+    const d = g.date?.slice(0, 10) ?? "";
+    return d < slateDate;
+  });
+}
+
+export type PitValidation = { ok: boolean; violations: string[] };
+
+export function assertPointInTimeInputs(input: {
+  slateDate: string;
+  slate: SlateGame[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+  injuries: InjuryEntry[];
+  picks: PickLeg[];
+}): PitValidation {
+  const violations: string[] = [];
+  const tip = firstTipOnSlate(input.slate, input.slateDate);
+
+  for (const [pid, logs] of input.logsByPlayer) {
+    for (const g of logs) {
+      const d = g.date?.slice(0, 10) ?? "";
+      if (d >= input.slateDate) {
+        violations.push(`log ${pid} date ${d} ≥ slate ${input.slateDate}`);
+        break;
+      }
+    }
+  }
+
+  for (const inj of input.injuries) {
+    const u = inj.updatedAt?.slice(0, 10) ?? "";
+    if (u > input.slateDate) {
+      violations.push(`injury ${inj.playerName} updatedAt ${u} > slate ${input.slateDate}`);
+    }
+  }
+
+  const pickOddsAfter = input.picks.find((p) => {
+    const o = p.oddsPulledAt ?? "";
+    return o.slice(0, 10) > input.slateDate;
+  });
+  if (pickOddsAfter) {
+    violations.push(`pick oddsPulledAt after slate: ${pickOddsAfter.id} ${pickOddsAfter.oddsPulledAt}`);
+  }
+
+  void tip;
+  return { ok: violations.length === 0, violations };
+}
+
+export function buildPitLogsMap(
+  cacheLogs: Map<string, PlayerGameLog[]>,
+  slateDate: string
+): Map<string, PlayerGameLog[]> {
+  const out = new Map<string, PlayerGameLog[]>();
+  for (const [id, logs] of cacheLogs) {
+    out.set(id, filterLogsPointInTime(logs, slateDate));
+  }
+  return out;
+}

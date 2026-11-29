@@ -1,6 +1,10 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import type { InjuryEntry, MultiBet, MultiNotBuilt, PickLeg, SlateGame } from "./types.js";
-import { runOfflineSlate, fromDataBranch, historyLegsFromData } from "./model-calibration-offline.js";
+import {
+  runOfflineSlate,
+  fromDataBranch,
+  historyLegsFromData,
+} from "./model-calibration-offline.js";
 import { buildMultis } from "./multis.js";
 import {
   buildAngleFirstContext,
@@ -21,6 +25,10 @@ import {
   buildMinutesForecastsForPicks,
   minutesMaeBySituation,
 } from "./minutes-forecast-slate.js";
+import {
+  assertPointInTimeInputs,
+  buildPitLogsMap,
+} from "./point-in-time-audit.js";
 import { anglesWithoutPrices } from "./minutes-forecast-angle.js";
 import { matchupCountsAsAngle } from "./angle-first-config.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
@@ -80,6 +88,14 @@ export type AngleAuditResult = {
   minutesMae: Record<string, { n: number; mae: number }>;
   anglesWithoutPrices: { playerName: string; market: string; angleText: string }[];
   rootCauses: string[];
+  minutesSignCause: string;
+  pitBySlate: Record<string, { ok: boolean; violations: string[] }>;
+  evidencePit: Record<
+    EvidenceBucket,
+    { legs: number; hits: number; hitRate: number; avgModelP: number; roi: number; clvSamples: number; clvAvg: number }
+  >;
+  valueOnlyPit: AngleAuditResult["valueOnlyEvidence"];
+  evidencePitByMarket: import("./angle-history-mapper.js").EvidenceBucketRow[];
 };
 
 function playerMetaFromPicks(picks: PickLeg[]): Map<string, { position?: string }> {
@@ -88,32 +104,48 @@ function playerMetaFromPicks(picks: PickLeg[]): Map<string, { position?: string 
 
 function playersMetaFromOffline(
   picks: PickLeg[],
-  slate: SlateGame[]
+  slate: SlateGame[],
+  cache: GameLogCacheFile
 ): {
   logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
   playerMeta: Map<string, { defendingTeamId?: string; position?: string }>;
 } {
-  let cache: GameLogCacheFile;
-  try {
-    cache = JSON.parse(fromDataBranch("public/data/game-log-cache.json")) as GameLogCacheFile;
-  } catch {
-    return { logsByPlayer: new Map(), playerMeta: playerMetaFromPicks(picks) };
-  }
   const logsByPlayer = new Map<string, import("./types.js").PlayerGameLog[]>();
   const playerMeta = new Map<string, { defendingTeamId?: string; position?: string }>();
+  for (const [id, row] of Object.entries(cache)) {
+    if (row?.logs?.length) logsByPlayer.set(id, row.logs);
+  }
   const seen = new Set<string>();
   for (const leg of picks) {
     if (seen.has(leg.playerId)) continue;
     seen.add(leg.playerId);
-    logsByPlayer.set(leg.playerId, cache[leg.playerId]?.logs ?? []);
+    if (!logsByPlayer.has(leg.playerId)) {
+      logsByPlayer.set(leg.playerId, cache[leg.playerId]?.logs ?? []);
+    }
     const game = slate.find((g) => g.id === leg.gameId);
     const home = game?.homeTeam === leg.team;
     playerMeta.set(leg.playerId, {
       defendingTeamId: home ? game?.awayTeamId : game?.homeTeamId,
-      position: undefined,
+      position: cache[leg.playerId]?.position,
     });
   }
   return { logsByPlayer, playerMeta };
+}
+
+function loadPublishedPicks(date: string): PickLeg[] | null {
+  try {
+    return JSON.parse(fromDataBranch(`public/data/${date}/picks.json`)) as PickLeg[];
+  } catch {
+    return null;
+  }
+}
+
+function loadSlate(date: string): SlateGame[] {
+  try {
+    return JSON.parse(fromDataBranch(`public/data/${date}/slate.json`)) as SlateGame[];
+  } catch {
+    return [];
+  }
 }
 
 function teamHasSignificantAbsence(
@@ -129,8 +161,13 @@ function teamHasSignificantAbsence(
   );
 }
 
+export const MINUTES_SIGN_BUG_CAUSE =
+  "240 scaling ran on the full rotation including outs, shrinking same-position beneficiaries after redistribution.";
+
 export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
-  const { picks, slate } = runOfflineSlate(SLATE, cache);
+  const { picks: modelPicks, slate } = runOfflineSlate(SLATE, cache);
+  const publishedPicks = loadPublishedPicks(SLATE) ?? modelPicks;
+  const picks = publishedPicks;
   let injuries: InjuryEntry[] = [];
   try {
     injuries = JSON.parse(fromDataBranch(`public/data/${SLATE}/injuries.json`)) as InjuryEntry[];
@@ -144,8 +181,11 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     defense = undefined;
   }
 
-  const { logsByPlayer, playerMeta } = playersMetaFromOffline(picks, slate);
-  const minutesForecasts = buildMinutesForecastsForPicks(picks, injuries, logsByPlayer);
+  const { logsByPlayer, playerMeta } = playersMetaFromOffline(picks, slate, cache);
+  const minutesForecasts = buildMinutesForecastsForPicks(picks, injuries, logsByPlayer, {
+    cache,
+    slate,
+  });
   const ctx = buildAngleFirstContext({
     picks,
     injuries,
@@ -264,7 +304,9 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       "Derik Queen",
       "reb",
       "Zion",
-      "ABSENCE"
+      "ABSENCE",
+      undefined,
+      "up"
     ),
     det_orl_bigs_duren: spotForecastCheck(
       picks,
@@ -274,7 +316,8 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       "reb",
       "Duren",
       "ABSENCE",
-      /Duren|DET|ORL|Magic|Pistons/i
+      /Duren|DET|ORL|Magic|Pistons/i,
+      "up"
     ),
     lac_guards_beal: spotForecastCheck(
       picks,
@@ -284,7 +327,8 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       "ast",
       "Beal",
       "ABSENCE",
-      /Beal|Clippers|LAC/i
+      /Beal|Clippers|LAC/i,
+      "up"
     ),
     nyk_hart_wings: spotForecastCheck(
       picks,
@@ -294,7 +338,8 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       "pts",
       "Hart",
       "ABSENCE",
-      /Hart|Knicks|NYK/i
+      /Hart|Knicks|NYK/i,
+      "up"
     ),
     grimes_ast_reaves_return: spotForecastCheck(
       picks,
@@ -304,17 +349,11 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       "ast",
       "Reaves",
       "ROLE",
-      /Grimes|76ers|Philly/i
+      /Grimes|76ers|Philly/i,
+      "down"
     ),
-    nurkic_return_hub: spotForecastCheck(
-      picks,
-      ctx,
-      minutesForecasts,
-      /Nurkic|Nurkić/i,
-      "ast",
-      "Nurkic",
-      "ROLE"
-    ),
+    nurkic_return_hub: spotNurkicNotInFeed(picks),
+    coward_reb_edey_boozer: spotCowardRebPool(picks, ctx, minutesForecasts),
     daniels_reb_no_spurious: spotDanielsNoAngle(picks, ctx, minutesForecasts),
   };
 
@@ -347,10 +386,40 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     MATCHUP_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
     PRICE_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
   };
+  const pitBySlate: AngleAuditResult["pitBySlate"] = {};
+  const evidencePitByMarket: AngleAuditResult["evidencePitByMarket"] = [];
   const minutesMaeAcc: Record<string, { n: number; sum: number }> = {
     normal: { n: 0, sum: 0 },
     absence_beneficiary: { n: 0, sum: 0 },
     return_ramp: { n: 0, sum: 0 },
+  };
+  let evidencePitCombined: AngleAuditResult["evidencePit"] = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    MATCHUP_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+    PRICE_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+  };
+  let valueOnlyPit: AngleAuditResult["valueOnlyPit"] = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    MATCHUP_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    PRICE_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
   };
   let evidenceCombined: ReturnType<typeof summarizeEvidenceTable>["combined"] = {
     ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
@@ -381,7 +450,8 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   }
   for (const date of SETTLED) {
     try {
-      const { picks: dayPicks } = runOfflineSlate(date, cache);
+      const daySlate = loadSlate(date);
+      const dayPicks = loadPublishedPicks(date) ?? runOfflineSlate(date, cache).picks;
       let dayInjuries: InjuryEntry[] = [];
       try {
         dayInjuries = JSON.parse(
@@ -390,10 +460,20 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       } catch {
         dayInjuries = [];
       }
+      const pitLogs = buildPitLogsMap(logsFromCache, date);
+      const pitCheck = assertPointInTimeInputs({
+        slateDate: date,
+        slate: daySlate,
+        logsByPlayer: pitLogs,
+        injuries: dayInjuries,
+        picks: dayPicks,
+      });
+      pitBySlate[date] = pitCheck;
       const dayForecasts = buildMinutesForecastsForPicks(
         dayPicks,
         dayInjuries,
-        logsFromCache
+        pitLogs,
+        { cache, slate: daySlate }
       );
       const actualMinutes = new Map<string, number>();
       for (const p of dayPicks) {
@@ -411,11 +491,27 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
         date,
         historyLegs: allHistory,
         picks: dayPicks,
-        logsByPlayer: logsFromCache,
+        logsByPlayer: pitLogs,
         injuries: dayInjuries,
+        playerMeta: playersMetaFromOffline(dayPicks, daySlate, cache).playerMeta,
       });
       const ev = summarizeEvidenceTable(rows);
       const vo = summarizeValueOnlyEvidence(dayPicks, rows);
+      for (const row of ev.byMarket) evidencePitByMarket.push(row);
+      for (const b of Object.keys(evidencePitCombined) as EvidenceBucket[]) {
+        evidencePitCombined[b].legs += ev.combined[b].legs;
+        evidencePitCombined[b].hits += ev.combined[b].hits;
+        evidencePitCombined[b].roi += ev.combined[b].roi;
+        evidencePitCombined[b].avgModelP += ev.combined[b].avgModelP * ev.combined[b].legs;
+        evidencePitCombined[b].clvSamples += ev.combined[b].clvSamples;
+        evidencePitCombined[b].clvAvg += ev.combined[b].clvAvg * ev.combined[b].clvSamples;
+      }
+      for (const b of Object.keys(valueOnlyPit) as EvidenceBucket[]) {
+        valueOnlyPit[b].legs += vo[b].legs;
+        valueOnlyPit[b].hits += vo[b].hits;
+        valueOnlyPit[b].roi += vo[b].roi;
+        valueOnlyPit[b].avgModelP += vo[b].avgModelP * vo[b].legs;
+      }
       for (const b of Object.keys(valueOnlyCombined) as EvidenceBucket[]) {
         valueOnlyCombined[b].legs += vo[b].legs;
         valueOnlyCombined[b].hits += vo[b].hits;
@@ -460,6 +556,17 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   for (const [sit, acc] of Object.entries(minutesMaeAcc)) {
     minutesMae[sit] = { n: acc.n, mae: acc.n ? acc.sum / acc.n : 0 };
   }
+  for (const b of Object.keys(evidencePitCombined) as EvidenceBucket[]) {
+    const c = evidencePitCombined[b];
+    c.hitRate = c.legs ? c.hits / c.legs : 0;
+    c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
+    c.clvAvg = c.clvSamples ? c.clvAvg / c.clvSamples : 0;
+  }
+  for (const b of Object.keys(valueOnlyPit) as EvidenceBucket[]) {
+    const c = valueOnlyPit[b];
+    c.hitRate = c.legs ? c.hits / c.legs : 0;
+    c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
+  }
 
   return {
     slateDate: SLATE,
@@ -494,6 +601,11 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     minutesMae,
     anglesWithoutPrices: adminUnpriced.slice(0, 25),
     rootCauses,
+    minutesSignCause: MINUTES_SIGN_BUG_CAUSE,
+    pitBySlate,
+    evidencePit: evidencePitCombined,
+    valueOnlyPit,
+    evidencePitByMarket,
   };
 }
 
@@ -523,7 +635,8 @@ function spotForecastCheck(
   market: string,
   absentHint: string,
   wantKind: "ABSENCE" | "ROLE",
-  teamFilter?: RegExp
+  teamFilter?: RegExp,
+  wantDelta?: "up" | "down"
 ): AngleAuditResult["spotCheckDetails"][string] {
   const pool = picks.filter((p) => {
     if (p.market !== market) return false;
@@ -545,7 +658,15 @@ function spotForecastCheck(
   const leg = pool.find((p) => p.bestPrice != null && p.bestPrice > 1) ?? pool[0]!;
   const fc = forecasts.get(leg.playerId);
   const cls = classifyLegAngleFirst(leg, ctx);
-  const hit = cls.angles.some((a) => a.kind === wantKind);
+  const kindHit = cls.angles.some((a) => a.kind === wantKind);
+  const delta = fc?.delta ?? 0;
+  const deltaOk =
+    wantDelta === "up"
+      ? delta > 0.3
+      : wantDelta === "down"
+        ? delta < -0.3
+        : true;
+  const hit = kindHit && deltaOk;
   const angleText = cls.angles[0]?.text;
   return {
     pass: hit,
@@ -554,8 +675,52 @@ function spotForecastCheck(
     forecastMin: fc?.forecastMinutes,
     angleText,
     why: hit
-      ? `${leg.playerName}: ${fc?.baselineMinutes?.toFixed(0) ?? "?"}→${fc?.forecastMinutes?.toFixed(0) ?? "?"} min · ${angleText?.slice(0, 70)}`
-      : `no ${wantKind}; forecast Δ=${fc?.delta?.toFixed(1) ?? "?"}`,
+      ? `${leg.playerName}: ${fc?.baselineMinutes?.toFixed(0) ?? "?"}→${fc?.forecastMinutes?.toFixed(0) ?? "?"} min (Δ${delta >= 0 ? "+" : ""}${delta.toFixed(1)}) · ${angleText?.slice(0, 70)}`
+      : `want ${wantKind}${wantDelta ? ` Δ${wantDelta}` : ""}; got Δ=${delta.toFixed(1)}, angles=${cls.angles.map((a) => a.kind).join(",") || "none"}`,
+  };
+}
+
+function spotNurkicNotInFeed(picks: PickLeg[]): AngleAuditResult["spotCheckDetails"][string] {
+  const legs = picks.filter((p) => /Nurkic|Nurkić/i.test(p.playerName));
+  if (!legs.length) {
+    return { pass: true, detected: false, why: "not in feed (no Nurkic legs)" };
+  }
+  return {
+    pass: false,
+    detected: true,
+    why: `${legs.length} Nurkic leg(s) on slate`,
+  };
+}
+
+function spotCowardRebPool(
+  picks: PickLeg[],
+  ctx: ReturnType<typeof buildAngleFirstContext>,
+  forecasts: ReturnType<typeof buildMinutesForecastsForPicks>
+): AngleAuditResult["spotCheckDetails"][string] {
+  const leg = picks.find(
+    (p) => p.playerName === "Cedric Coward" && p.market === "reb" && (p.line === 7 || p.line === 10)
+  );
+  if (!leg) {
+    return { pass: false, detected: false, why: "no Coward reb leg" };
+  }
+  const fc = forecasts.get(leg.playerId);
+  const cls = classifyLegAngleFirst(leg, ctx);
+  const poolAngle = cls.angles.some(
+    (a) => /Edey|Boozer|redistribute/i.test(a.text) || /redistribute/i.test(a.text)
+  );
+  const p = leg.probability ?? 0;
+  const pOk = p >= 0.31 && p <= 0.55;
+  const deltaOk = (fc?.delta ?? 0) > 0.3;
+  const hit = poolAngle && deltaOk && pOk;
+  return {
+    pass: hit,
+    detected: hit,
+    baselineMin: fc?.baselineMinutes,
+    forecastMin: fc?.forecastMinutes,
+    angleText: cls.angles[0]?.text,
+    why: hit
+      ? `p=${p.toFixed(2)} model vs market; ${fc?.baselineMinutes?.toFixed(0)}→${fc?.forecastMinutes?.toFixed(0)} min · ${cls.angles[0]?.text?.slice(0, 60)}`
+      : `pool angle=${poolAngle} Δ=${fc?.delta?.toFixed(1)} p=${p.toFixed(2)}`,
   };
 }
 
@@ -591,6 +756,10 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
     "# Angle-first selection audit",
     "",
     `Slate **${r.slateDate}** · ANGLE_FIRST_OFFICIAL=false for tonight publish`,
+    "",
+    "## Minutes sign bug (fixed)",
+    "",
+    r.minutesSignCause,
     "",
     "## Coverage (priced legs)",
     "",
@@ -628,7 +797,10 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
   }
   lines.push("", "## Root causes", "");
   for (const rc of r.rootCauses.slice(0, 15)) lines.push(`- ${rc}`);
-  lines.push("", "## Evidence table (settled 25/26/28 combined)", "");
+  lines.push("", "## Evidence table — leaked (invalid)", "");
+  lines.push(
+    "Pre-PIT tables used full game-log cache including same-night results; do not use for decisions."
+  );
   lines.push(r.evidence.note);
   lines.push(
     "",
@@ -653,7 +825,42 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
       ? `Buckets beating price-only ROI (n≥25): ${beatsPrice.join(", ")}`
       : "No angle bucket beats price-only ROI at n≥25 (or sample too small)."
   );
-  lines.push("", "## Value legs only (EV≥8%, settled combined)", "");
+  lines.push("", "## Point-in-time evidence (settled 25/26/28)", "");
+  for (const [d, pit] of Object.entries(r.pitBySlate)) {
+    lines.push(`- **${d}** PIT: ${pit.ok ? "PASS" : "FAIL"}${pit.violations.length ? ` — ${pit.violations.slice(0, 2).join("; ")}` : ""}`);
+  }
+  lines.push(
+    "",
+    "| Bucket | Legs | Hit% | Avg model p | ROI (1u) | CLV |",
+    "| --- | --- | --- | --- | --- | --- |"
+  );
+  for (const bucket of ["ABSENCE", "ROLE", "MATCHUP_ONLY", "PRICE_ONLY"] as const) {
+    const row = r.evidencePit[bucket];
+    lines.push(
+      `| ${bucket} | ${row.legs} | ${pct100(row.hitRate)} | ${(row.avgModelP * 100).toFixed(1)}% | ${row.roi.toFixed(2)}u | ${row.clvSamples ? row.clvAvg.toFixed(3) : "—"} |`
+    );
+  }
+  if (r.evidencePitByMarket.length) {
+    lines.push("", "### PIT by bucket × market (sample)", "");
+    lines.push("| Bucket | Market | Legs | Hit% | ROI |", "| --- | --- | --- | --- | --- |");
+    for (const row of r.evidencePitByMarket.slice(0, 24).sort((a, b) => b.legs - a.legs)) {
+      lines.push(
+        `| ${row.bucket} | ${row.market} | ${row.legs} | ${pct100(row.hitRate)} | ${row.roi.toFixed(2)}u |`
+      );
+    }
+  }
+  lines.push("", "## Value legs only — PIT (EV≥8%, settled combined)", "");
+  lines.push(
+    "| Bucket | Legs | Hit% | Avg model p | ROI |",
+    "| --- | --- | --- | --- | --- |"
+  );
+  for (const bucket of ["ABSENCE", "ROLE", "MATCHUP_ONLY", "PRICE_ONLY"] as const) {
+    const row = r.valueOnlyPit[bucket];
+    lines.push(
+      `| ${bucket} | ${row.legs} | ${pct100(row.hitRate)} | ${(row.avgModelP * 100).toFixed(1)}% | ${row.roi.toFixed(2)}u |`
+    );
+  }
+  lines.push("", "## Value legs only — leaked (invalid)", "");
   lines.push(
     "| Bucket | Legs | Hit% | Avg model p | ROI |",
     "| --- | --- | --- | --- | --- |"

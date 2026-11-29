@@ -11,13 +11,16 @@ import {
 export { modelRatesLogCount, normalizeLogsForPlayer, stampLegacyLogSources } from "./game-log-normalize.js";
 
 /** Bump when ESPN parse mapping changes (invalidates stale cached rows). */
-export const GAME_LOG_CACHE_VERSION = 4;
+export const GAME_LOG_CACHE_VERSION = 5;
 
 export interface CachedGameLog {
   fetchedAt: string;
   headshot: string;
   logs: PlayerGameLog[];
   version?: number;
+  playerName?: string;
+  position?: string;
+  teamId?: string;
 }
 
 export type GameLogCacheFile = Record<string, CachedGameLog>;
@@ -69,7 +72,8 @@ export function cacheLogsFromRaw(
   logRaw: unknown,
   headshot: string,
   now: Date,
-  playerTeamId?: string
+  playerTeamId?: string,
+  meta?: { playerName?: string; position?: string }
 ): PlayerGameLog[] {
   const logs = parseGameLogsFromEspn(logRaw, headshot, playerTeamId).map((g) => ({
     ...g,
@@ -80,6 +84,22 @@ export function cacheLogsFromRaw(
     headshot,
     logs,
     version: GAME_LOG_CACHE_VERSION,
+    teamId: playerTeamId,
+    playerName: meta?.playerName,
+    position: meta?.position,
   };
   return logs;
+}
+
+export function cachePlayerMeta(
+  cache: GameLogCacheFile,
+  athleteId: string,
+  meta: { playerName?: string; position?: string; teamId?: string }
+): void {
+  const row = cache[athleteId];
+  if (!row) return;
+  if (meta.playerName) row.playerName = meta.playerName;
+  if (meta.position) row.position = meta.position;
+  if (meta.teamId) row.teamId = meta.teamId;
+  row.version = Math.max(row.version ?? 1, GAME_LOG_CACHE_VERSION);
 }
