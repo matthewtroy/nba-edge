@@ -4,6 +4,7 @@ import { displayLegRowTags } from "@lib/value-at-bookie";
 import { marketLabel } from "../utils/format";
 import { legReasonLineUi } from "../lib/leg-reason-ui";
 import { PlayerAvatar } from "./PlayerAvatar";
+import { bookieShortDisplayName } from "@lib/bookie-display";
 
 interface Props {
   leg: PickLeg;
@@ -62,12 +63,13 @@ export function LegRow({ leg, slate, myBookie = "bet365", onTap }: Props) {
         <div>Take at {leg.takeAt.toFixed(2)}+</div>
         {leg.bestPrice != null && (
           <div className="text-price-green text-xs break-words tabular-nums">
-            Best: {leg.bestBookie} {leg.bestPrice.toFixed(2)}
+            Best: {leg.bestBookie ? bookieShortDisplayName(leg.bestBookie) : ""}{" "}
+            {leg.bestPrice.toFixed(2)}
           </div>
         )}
         {Number.isFinite(myNum) && myNum! > 1 && (
           <div className="text-white/60 text-xs">
-            My ({myBookie}): {myNum!.toFixed(2)}
+            My ({bookieShortDisplayName(myBookie)}): {myNum!.toFixed(2)}
           </div>
         )}
       </div>

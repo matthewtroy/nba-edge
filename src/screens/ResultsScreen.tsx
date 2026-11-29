@@ -3,6 +3,7 @@ import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
 import { isAdminDevice } from "@lib/is-admin-device";
 import { TierStylesSheet } from "../components/TierStylesSheet";
+import { bookieShortDisplayName } from "@lib/bookie-display";
 import { AccountMenu } from "../components/AccountMenu";
 import type { OfficialBetRow } from "@lib/official-bet-settle";
 import type { ResultsSlice } from "@lib/results-types";
@@ -101,7 +102,7 @@ function BetRow({ bet, results }: { bet: DisplayBet; results: ResultsSlice }) {
         <span className="text-white/60 tabular-nums">{shortDate(bet.slateDate)}</span>
         <span className="truncate text-white/80">
           {bet.game ? <span className="text-white/90">{bet.game} · </span> : null}
-          {bet.bookie ?? ""}
+          {bet.bookie ? bookieShortDisplayName(bet.bookie) : ""}
           {price != null && price > 1 ? (
             <span className="text-white/50 tabular-nums">
               {" "}· ${price.toFixed(2)}

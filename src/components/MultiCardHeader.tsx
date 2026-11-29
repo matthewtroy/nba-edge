@@ -1,4 +1,5 @@
 import type { CardTier } from "@lib/card-tier";
+import { bookieShortDisplayName } from "@lib/bookie-display";
 
 function formatUnits(units: number): string {
   return `${Number(units.toFixed(2))}u`;
@@ -38,7 +39,9 @@ export function MultiCardHeader({
         {bookie ? (
           <>
             <span className="text-white/35 font-normal theme-adaptive-muted">·</span>
-            <span className="text-sm text-white/55 theme-adaptive-muted">{bookie}</span>
+            <span className="text-sm text-white/55 theme-adaptive-muted">
+              {bookieShortDisplayName(bookie)}
+            </span>
           </>
         ) : null}
         {stakeUnits != null && stakeUnits > 0 ? (

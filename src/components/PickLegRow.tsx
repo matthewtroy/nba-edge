@@ -24,6 +24,8 @@ import {
   tierLegTitleLineClass,
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
+import { bestLineBookieChip } from "@lib/best-line-bookie";
+import { BestLineBookieChip } from "./BestLineBookieChip";
 
 interface Props {
   leg: PickLeg;
@@ -73,6 +75,8 @@ export function PickLegRow({
   const marketLabel = leg.feedLineNote
     ? leg.feedLineNote
     : bookieMarketLabel(leg.market, leg.line);
+  const bestBookie =
+    !pricesPending ? bestLineBookieChip(leg) : null;
 
   return (
     <button
@@ -151,6 +155,7 @@ export function PickLegRow({
           <p className="text-[11px] text-white/40">—</p>
         )}
         <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
+        {bestBookie ? <BestLineBookieChip label={bestBookie.label} /> : null}
         {pricesPending && (
           <p className={ui.legFair} data-testid="leg-model-prob">
             {Math.round(leg.probability * 100)}%

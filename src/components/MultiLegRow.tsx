@@ -18,6 +18,7 @@ import { injuryStatusForPlayer } from "./InjuryStatusBadge";
 import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui";
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { resolveLegTier } from "./TierStrip";
+import { bookieShortDisplayName } from "@lib/bookie-display";
 import {
   tierLegGlintDelayStyle,
   tierLegRowAttrs,
@@ -170,7 +171,9 @@ export function MultiLegRow({
                 ${price.toFixed(2)}
               </p>
             ) : bookie ? (
-              <p className="text-[11px] text-white/40">not at {bookie}</p>
+              <p className="text-[11px] text-white/40">
+                not at {bookieShortDisplayName(bookie)}
+              </p>
             ) : null}
             <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
           </>

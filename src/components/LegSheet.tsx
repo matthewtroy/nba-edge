@@ -17,6 +17,9 @@ import { LegProgress } from "./LegProgress";
 import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
 import { classifyLegTier, normalizeLegTier } from "@lib/leg-tier";
 import { tierLegTitleLineClass } from "@lib/tier-materials";
+import { bestLineBookieChip } from "@lib/best-line-bookie";
+import { bookieShortDisplayName } from "@lib/bookie-display";
+import { BestLineBookieChip } from "./BestLineBookieChip";
 
 interface Props {
   leg: PickLeg | null;
@@ -198,6 +201,8 @@ export function LegSheet({
     [];
   const last10Vals = modelLeg.lastTenStatValues ?? leg.lastTenStatValues;
   const feedPrice = bookieView.displayPrice;
+  const bestBookie = bestLineBookieChip(modelLeg);
+  const myBookieLabel = bookieShortDisplayName(myBookie);
 
   const savePrice = (v: string) => {
     setBookPrice(v);
@@ -290,7 +295,7 @@ export function LegSheet({
                 <p className="text-lg font-bold text-price-green tabular-nums leading-tight">
                   ${feedPrice.toFixed(2)}
                 </p>
-                <p className="text-[11px] text-white/50 mt-0.5">{myBookie}</p>
+                <p className="text-[11px] text-white/50 mt-0.5">{myBookieLabel}</p>
               </>
             ) : (
               <p className="text-sm text-white/45">—</p>
@@ -305,7 +310,7 @@ export function LegSheet({
               </div>
             )}
             {!bookieView.offered && (
-              <p className="text-[10px] text-red-400/90 mt-1">Not at {myBookie}</p>
+              <p className="text-[10px] text-red-400/90 mt-1">Not at {myBookieLabel}</p>
             )}
           </div>
           <StatCell label="Fair" value={`$${modelLeg.fairPrice.toFixed(2)}`} green />
@@ -336,6 +341,11 @@ export function LegSheet({
 
         <section className="mt-4">
           <p className="text-[11px] text-white/45 mb-2">Bookies</p>
+          {bestBookie ? (
+            <div className="mb-2">
+              <BestLineBookieChip label={bestBookie.label} />
+            </div>
+          ) : null}
           <ul className="space-y-1 max-h-32 overflow-y-auto">
             {bookies.map((b) => {
               const p = leg.bookiePrices?.[b];
@@ -345,7 +355,7 @@ export function LegSheet({
                   key={b}
                   className="flex justify-between text-xs text-white/70"
                 >
-                  <span>{b}</span>
+                  <span>{bookieShortDisplayName(b)}</span>
                   <span className="text-price-green tabular-nums">
                     ${p.toFixed(2)}
                   </span>
@@ -357,7 +367,7 @@ export function LegSheet({
 
         <section className="mt-4">
           <label className="block text-[11px] text-white/45 mb-1">
-            Your {myBookie} price
+            Your {myBookieLabel} price
           </label>
           <input
             type="number"

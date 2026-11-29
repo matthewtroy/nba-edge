@@ -1,4 +1,5 @@
 import type { PickLeg } from "./types.js";
+import { bookieShortDisplayName } from "./bookie-display.js";
 import { FEED_BOOKIES } from "./card-bookie.js";
 import {
   combinedPriceForBookieWithCatalog,
@@ -39,11 +40,12 @@ export function feedBookieOptionsForMulti(
 }
 
 export function formatFeedBookieOptionLabel(row: FeedBookieOption): string {
+  const name = bookieShortDisplayName(row.bookie);
   if (row.complete && row.total != null) {
-    return `${row.bookie} · $${row.total.toFixed(2)}`;
+    return `${name} · $${row.total.toFixed(2)}`;
   }
   if (row.missing > 0) {
-    return `${row.bookie} · missing ${row.missing}`;
+    return `${name} · missing ${row.missing}`;
   }
-  return row.bookie;
+  return name;
 }

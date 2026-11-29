@@ -1,5 +1,6 @@
 import type { AppSettings } from "@lib/types";
 import { FEED_BOOKIES } from "@lib/card-bookie";
+import { bookieShortDisplayName } from "@lib/bookie-display";
 
 interface Props {
   open: boolean;
@@ -25,7 +26,7 @@ export function SettingsSheet({ open, settings, onChange, onClose }: Props) {
         >
           {FEED_BOOKIES.map((b) => (
             <option key={b} value={b}>
-              {b}
+              {bookieShortDisplayName(b)}
             </option>
           ))}
         </select>

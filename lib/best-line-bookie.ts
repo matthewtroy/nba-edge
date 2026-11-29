@@ -1,0 +1,57 @@
+import type { PickLeg } from "./types.js";
+import { canonBookiePrices } from "./bookie-totals.js";
+import { bookieShortDisplayName, bookieTieKey, bookieTieRank } from "./bookie-display.js";
+import { AU_BOOKMAKERS } from "./types.js";
+
+export interface BestLineBookieChip {
+  bookie: string;
+  price: number;
+  label: string;
+  tieCount: number;
+}
+
+function pricedEntriesAtExactLine(leg: PickLeg): { key: string; price: number }[] {
+  const raw = leg.bookiePrices;
+  const out = new Map<string, number>();
+
+  const canon = canonBookiePrices(raw);
+  for (const book of AU_BOOKMAKERS) {
+    const price = canon[book];
+    if (price != null && price > 1) out.set(book, price);
+  }
+
+  if (raw) {
+    for (const [name, price] of Object.entries(raw)) {
+      if (price <= 1) continue;
+      const key = bookieTieKey(name);
+      if ((AU_BOOKMAKERS as readonly string[]).includes(key)) continue;
+      const prev = out.get(key);
+      if (prev == null || price > prev) out.set(key, price);
+    }
+  }
+
+  if (!out.size && leg.bestPrice != null && leg.bestPrice > 1 && leg.bestBookie) {
+    out.set(bookieTieKey(leg.bestBookie), leg.bestPrice);
+  }
+
+  return [...out.entries()].map(([key, price]) => ({ key, price }));
+}
+
+/** Best AU price at this leg's line; ties break on bookie order, label shows `Name +N`. */
+export function bestLineBookieChip(leg: PickLeg): BestLineBookieChip | null {
+  const entries = pricedEntriesAtExactLine(leg);
+  if (!entries.length) return null;
+  const max = Math.max(...entries.map((e) => e.price));
+  const tied = entries.filter((e) => e.price === max);
+  tied.sort((a, b) => bookieTieRank(a.key) - bookieTieRank(b.key));
+  const winner = tied[0]!;
+  const tieExtra = tied.length - 1;
+  const short = bookieShortDisplayName(winner.key);
+  const label = tieExtra > 0 ? `${short} +${tieExtra}` : short;
+  return {
+    bookie: winner.key,
+    price: max,
+    label,
+    tieCount: tieExtra,
+  };
+}
