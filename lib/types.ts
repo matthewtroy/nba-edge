@@ -136,6 +136,12 @@ export interface PickLeg {
   lastFiveAvg?: { pts: number; reb: number; ast: number; threes: number };
   /** Frozen at publish; recompute live only when absent. */
   legTier?: import("./leg-tier.js").StoredLegTier;
+  /** Best AU price stamped at ~evening publish (CLV open). */
+  openPrice?: number;
+  closingPrice?: number;
+  closingBestPrice?: number;
+  closingBestBookie?: string;
+  closingAt?: string;
   /** Admin-only notes (e.g. price outlier); never changes EV or gates. */
   adminNotes?: string[];
   /** Modeled minutes drop from no-history returner (0–1). */

@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import type { DataBundle } from "../hooks/useData";
+import type { OfficialLegSnapshot } from "@lib/official-card-time";
+import type { ClvStoreFile } from "@lib/clv-store";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { InjuryEntry, MultiBet, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
 import { MultiCard } from "./MultiCard";
@@ -15,6 +17,8 @@ import { liveMultiKey } from "@lib/live-tracking";
 interface Props {
   officialMulti: MultiBet;
   data: DataBundle;
+  legSnapshots?: Record<string, OfficialLegSnapshot>;
+  clvStore?: ClvStoreFile | null;
   picksById: Map<string, PickLeg>;
   injuries: InjuryEntry[];
   slate: SlateGame[];
@@ -38,6 +42,8 @@ interface Props {
 export function BestSgmHomeCard({
   officialMulti,
   data,
+  legSnapshots,
+  clvStore = null,
   picksById,
   injuries,
   slate,
@@ -130,6 +136,8 @@ export function BestSgmHomeCard({
           liveBetView={liveTracking.betViews.get(liveMultiKey(displayMulti))}
           liveSnapshot={liveTracking.snapshot}
           reasonsAtTip={reasonsAtTip}
+          legSnapshots={legSnapshots}
+          clvStore={clvStore}
         />
       )}
     </div>

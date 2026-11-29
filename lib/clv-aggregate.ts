@@ -3,6 +3,7 @@ import type { ClvLegRecord } from "./clv-store.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { PickLeg } from "./types.js";
 import { normalizeLegMarket } from "./odds.js";
+import { normalizeLegTier, type LegTier } from "./leg-tier.js";
 
 export interface ClvMarketRow {
   market: string;
@@ -18,17 +19,68 @@ export interface ClvBetTypeRow {
   avgClv: number | null;
 }
 
+export interface ClvSummarySlice {
+  label: string;
+  legs: number;
+  beatClosePct: number | null;
+  avgLegClv: number | null;
+  avgBestLineClv: number | null;
+}
+
 export interface ClosingLineResults {
   legsBeatClosePct: number | null;
   avgLegClv: number | null;
   byBetType: ClvBetTypeRow[];
   byMarket: ClvMarketRow[];
   adminByMarket: ClvMarketRow[];
+  allPriced?: ClvSummarySlice;
+  valueLegs?: ClvSummarySlice;
+  highProbability?: ClvSummarySlice;
+  officialBetLegs?: ClvSummarySlice;
+  byTier?: ClvSummarySlice[];
 }
 
 function avg(nums: number[]): number | null {
   if (!nums.length) return null;
   return nums.reduce((a, b) => a + b, 0) / nums.length;
+}
+
+function clvSummarySlice(
+  label: string,
+  recs: ClvLegRecord[]
+): ClvSummarySlice | null {
+  if (!recs.length) return null;
+  const clvValues: number[] = [];
+  const bestClv: number[] = [];
+  let beat = 0;
+  let withClose = 0;
+  for (const rec of recs) {
+    const close = rec.closingPrice ?? rec.closingBestPrice;
+    if (close == null || rec.publishedPrice <= 1) continue;
+    withClose += 1;
+    const clv = legClvRatio(rec.publishedPrice, close);
+    if (clv != null) clvValues.push(clv);
+    if (legBeatClose(rec.publishedPrice, close)) beat += 1;
+    if (rec.closingBestPrice != null && rec.closingBestPrice > 1) {
+      const bb = legClvRatio(rec.openPrice ?? rec.publishedPrice, rec.closingBestPrice);
+      if (bb != null) bestClv.push(bb);
+    }
+  }
+  if (!withClose) return null;
+  return {
+    label,
+    legs: withClose,
+    beatClosePct: beat / withClose,
+    avgLegClv: avg(clvValues),
+    avgBestLineClv: avg(bestClv),
+  };
+}
+
+function sliceForRecords(
+  clvLegs: Record<string, ClvLegRecord>,
+  pred: (rec: ClvLegRecord) => boolean
+): ClvLegRecord[] {
+  return Object.values(clvLegs).filter(pred);
 }
 
 export function aggregateClosingLine(
@@ -102,11 +154,41 @@ export function aggregateClosingLine(
       return acc;
     }, []);
 
+  const allPriced = clvSummarySlice("All priced legs", Object.values(clvLegs));
+  const valueLegs = clvSummarySlice(
+    "Value",
+    sliceForRecords(clvLegs, (r) => r.tags?.includes("Value") === true)
+  );
+  const highProbability = clvSummarySlice(
+    "High probability",
+    sliceForRecords(clvLegs, (r) => r.tags?.includes("High probability") === true)
+  );
+  const officialBetLegs = clvSummarySlice(
+    "Official bet legs",
+    sliceForRecords(clvLegs, (r) => r.officialBet === true)
+  );
+  const tierBuckets = new Map<LegTier, ClvLegRecord[]>();
+  for (const rec of Object.values(clvLegs)) {
+    const t = normalizeLegTier(rec.tier);
+    if (t === "none") continue;
+    const arr = tierBuckets.get(t) ?? [];
+    arr.push(rec);
+    tierBuckets.set(t, arr);
+  }
+  const byTier = [...tierBuckets.entries()]
+    .map(([tier, recs]) => clvSummarySlice(tier, recs))
+    .filter((s): s is ClvSummarySlice => s != null);
+
   return {
     legsBeatClosePct: withClose ? beat / withClose : null,
     avgLegClv: avg(clvValues),
     byBetType,
     byMarket: byMarketRows,
     adminByMarket: byMarketRows,
+    ...(allPriced ? { allPriced } : {}),
+    ...(valueLegs ? { valueLegs } : {}),
+    ...(highProbability ? { highProbability } : {}),
+    ...(officialBetLegs ? { officialBetLegs } : {}),
+    ...(byTier.length ? { byTier } : {}),
   };
 }

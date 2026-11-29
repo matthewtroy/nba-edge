@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
+import { OVERLAY_Z } from "@lib/overlay-z-index";
 
 export function ShareMultiFallbackSheet({
   open,
@@ -45,7 +46,8 @@ export function ShareMultiFallbackSheet({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex flex-col bg-black/95"
+      className="fixed inset-0 flex flex-col bg-black/95 pointer-events-auto"
+      style={{ zIndex: OVERLAY_Z.sheet }}
       data-testid="share-multi-fallback-sheet"
       role="dialog"
       aria-label="Share image"

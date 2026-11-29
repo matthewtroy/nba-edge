@@ -6,6 +6,8 @@ import { tierCardShellClass } from "@lib/tier-materials";
 import type { CardTier } from "@lib/card-tier";
 import { CARD_TIER_LABEL } from "@lib/card-tier";
 import { ui } from "../lib/card-type-scale";
+import { createPortal } from "react-dom";
+import { OVERLAY_Z } from "@lib/overlay-z-index";
 
 interface Props {
   open: boolean;
@@ -85,9 +87,12 @@ export function TierStylesSheet({ open, onClose }: Props) {
     ...SAMPLE_LIVE_STATES.map((s) => sampleLeg(s.tier, s.name, s.id)),
   ];
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-[220] pointer-events-auto"
+      className="fixed inset-0 pointer-events-auto"
+      style={{ zIndex: OVERLAY_Z.sheetNested }}
       role="dialog"
       aria-modal="true"
       aria-label="Tier styles"
@@ -165,6 +170,7 @@ export function TierStylesSheet({ open, onClose }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -29,6 +29,8 @@ import type { OddsCacheFile } from "../lib/odds-cache-file.js";
 import { gameOddsLabelsForUnpulled, gameOddsPriceAge } from "../lib/unpulled-odds.js";
 import { evaluateOfficialPublishGate } from "../lib/official-card-gate.js";
 import { logOfficialCard } from "../lib/official-card-log.js";
+import { loadClvStore, writeClvStore } from "../lib/clv-store.js";
+import { seedClvStoreFromPicks, stampPickOpenPrices } from "../lib/clv-seed.js";
 import { hasAuPropPrices, isEveningSydney } from "../lib/official-card-time.js";
 import { applySlateTipFreeze } from "../lib/slate-tip-freeze.js";
 import { dedupeQ1Multis } from "../lib/multis-q1-dedupe.js";
@@ -412,6 +414,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   injuries = persisted.injuries;
   writeInjuryStatusHistoryFile(historyPath, persisted.history);
   fs.writeFileSync(priorInjuriesPath, JSON.stringify(injuries, null, 2));
+  const officialAfterBuild = loadOfficialCard(outDir);
+  if (officialAfterBuild?.slateDate === tipDate) {
+    stampPickOpenPrices(picksOut);
+    const dataRoot = path.dirname(outDir);
+    const clvStore = loadClvStore(dataRoot);
+    seedClvStoreFromPicks(clvStore, picksOut, officialAfterBuild.multis, tipDate, input.now);
+    writeClvStore(dataRoot, clvStore);
+  }
   fs.writeFileSync(path.join(outDir, "picks.json"), JSON.stringify(picksOut, null, 2));
   fs.writeFileSync(
     path.join(outDir, "multis.json"),

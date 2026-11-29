@@ -22,6 +22,11 @@ import { bookieShortDisplayName } from "@lib/bookie-display";
 import { BestLineBookieChip } from "./BestLineBookieChip";
 import type { LiveGameBoard } from "@lib/live-source";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
+import type { OfficialLegSnapshot } from "@lib/official-card-time";
+import type { ClvStoreFile } from "@lib/clv-store";
+import { legLineMovement } from "@lib/clv-leg-display";
+import { LineMovementBadge } from "./LineMovementBadge";
+import { OVERLAY_Z } from "@lib/overlay-z-index";
 
 interface Props {
   leg: PickLeg | null;
@@ -33,6 +38,8 @@ interface Props {
   onSelectLeg?: (leg: PickLeg) => void;
   liveView?: LiveLegView;
   liveBoard?: LiveGameBoard;
+  legSnapshot?: OfficialLegSnapshot;
+  clvStore?: ClvStoreFile | null;
 }
 
 function LastTenBarChart({
@@ -191,6 +198,8 @@ export function LegSheet({
   onSelectLeg,
   liveView,
   liveBoard,
+  legSnapshot,
+  clvStore = null,
 }: Props) {
   const [bookPrice, setBookPrice] = useState("");
   const [dragY, setDragY] = useState(0);
@@ -257,6 +266,10 @@ export function LegSheet({
   const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
   const legNameClass = tierLegTitleLineClass(legTier);
 
+  const movement = legLineMovement(legSnapshot, modelLeg, clvStore, {
+    shownBookie: myBookie || undefined,
+  });
+
   const valuePills = sortLegRowBadgeTags(
     displayLegRowTags(modelLeg, myBookie).filter(
       (t) => t === "Value" || t === "High probability"
@@ -280,8 +293,7 @@ export function LegSheet({
   };
 
   if (typeof document === "undefined") return null;
-  const portalTarget =
-    document.getElementById("leg-sheet-portal") ?? document.body;
+  const portalTarget = document.body;
 
   return createPortal(
     <MotionOverlay onClose={onClose}>
@@ -343,6 +355,11 @@ export function LegSheet({
                   ${feedPrice.toFixed(2)}
                 </p>
                 <p className="text-[11px] text-white/50 mt-0.5">{myBookieLabel}</p>
+                {movement ? (
+                  <div className="mt-1">
+                    <LineMovementBadge badge={movement} testId="leg-sheet-line-movement" />
+                  </div>
+                ) : null}
               </>
             ) : (
               <p className="text-sm text-white/45">—</p>
@@ -471,7 +488,8 @@ function MotionOverlay({
 }) {
   return (
     <div
-      className="fixed inset-0 z-[200] pointer-events-auto"
+      className="fixed inset-0 pointer-events-auto"
+      style={{ zIndex: OVERLAY_Z.sheet }}
       role="dialog"
       aria-modal="true"
       data-testid="leg-sheet"

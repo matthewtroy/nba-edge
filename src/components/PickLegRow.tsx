@@ -90,7 +90,9 @@ export function PickLegRow({
   const bestBookie =
     !pricesPending ? bestLineBookieChip(leg) : null;
   const slateGame = slate?.find((g) => g.id === leg.gameId);
-  const movement = legLineMovement(legSnapshot, leg, clvStore);
+  const movement = legLineMovement(legSnapshot, leg, clvStore, {
+    shownBookie: myBookie || undefined,
+  });
 
   return (
     <button

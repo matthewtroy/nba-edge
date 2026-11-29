@@ -22,6 +22,7 @@ export interface OfficialLegSnapshot {
   laterAt?: string;
   closingPrice?: number;
   closingBestPrice?: number;
+  closingBestBookie?: string;
   closingAt?: string;
   fairPrice: number;
   takeAt: number;

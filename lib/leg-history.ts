@@ -80,12 +80,14 @@ export function q1SeasonHitFraction(
 }
 
 /** Opponent tricode for each of the last-10 stat rows (MEM or @BOS), most recent first. */
+export function opponentAbbrevForGameLog(g: PlayerGameLog): string {
+  const abbr = g.opponent?.trim() ? teamTricode(g.opponent) : "?";
+  return g.isHome === false ? `@${abbr}` : abbr;
+}
+
 export function lastTenOpponentAbbrevs(logs: PlayerGameLog[]): string[] {
   const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
-  return sorted.slice(0, 10).map((g) => {
-    const abbr = g.opponent ? teamTricode(g.opponent) : "?";
-    return g.isHome === false ? `@${abbr}` : abbr;
-  });
+  return sorted.slice(0, 10).map(opponentAbbrevForGameLog);
 }
 
 /** Last up to 10 full-game stat clears (✓/✗), most recent first. */

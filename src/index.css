@@ -19,9 +19,13 @@ body,
 }
 
 /* Leg sheet portal: outside #root so prod transforms on the phone shell cannot break fixed positioning */
-#leg-sheet-portal {
-  position: relative;
-  z-index: 0;
+#leg-sheet-portal,
+#bookie-sheet-portal,
+#overlay-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
 }
 
 .tabular-nums {
@@ -41,6 +45,7 @@ body,
 
 .tier-card-shell {
   border-color: transparent !important;
+  isolation: isolate;
 }
 
 .tier-card-shell--bronze::before,

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { OVERLAY_Z } from "@lib/overlay-z-index";
 
 export function BookieBottomSheet({
   open,
@@ -38,8 +39,7 @@ export function BookieBottomSheet({
   if (!open) return null;
 
   if (typeof document === "undefined") return null;
-  const portalTarget =
-    document.getElementById("bookie-sheet-portal") ?? document.body;
+  const portalTarget = document.body;
 
   return createPortal(
     <BookieSheetOverlay onClose={onClose}>
@@ -89,7 +89,12 @@ function BookieSheetOverlay({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-[210] pointer-events-auto" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 pointer-events-auto"
+      style={{ zIndex: OVERLAY_Z.sheetNested }}
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         type="button"
         className="absolute inset-0 bg-black/60"

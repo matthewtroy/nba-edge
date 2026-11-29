@@ -337,6 +337,11 @@ export function GamesScreen({
                 legViews={liveTracking.legViews}
                 liveBetView={gameLiveBetView}
                 reasonsAtTip={data.meta.reasonsAtTip}
+                legSnapshots={{
+                  ...frozenGamesSgms?.legSnapshots,
+                  ...data.officialCard?.legSnapshots,
+                }}
+                clvStore={data.clvStore}
                 liveSnapshot={liveTracking.snapshot}
               />
             </div>

@@ -94,6 +94,9 @@ export function TodayScreen({
   const slateFairOnly = !slateHasFeedOdds(data.picks);
   const slateOddsNote = slateOddsAvailabilityNote(data.meta, data.picks);
 
+  const legSnapshots = useOfficial && official?.legSnapshots ? official.legSnapshots : undefined;
+  const clvStore = data.clvStore;
+
   const multis = useMemo(
     () =>
       [...displayMultis]
@@ -172,6 +175,8 @@ export function TodayScreen({
                     key={`${m.type}-${m.legs.join()}`}
                     officialMulti={m}
                     data={data}
+                    legSnapshots={legSnapshots}
+                    clvStore={clvStore}
                     picksById={picksById}
                     injuries={badgeInjuries}
                     slate={data.slate}
@@ -227,6 +232,8 @@ export function TodayScreen({
                   liveBetView={liveTracking.betViews.get(liveMultiKey(m))}
                   liveSnapshot={liveTracking.snapshot}
                   reasonsAtTip={data.meta.reasonsAtTip}
+                  legSnapshots={legSnapshots}
+                  clvStore={clvStore}
                 />
               );
             })

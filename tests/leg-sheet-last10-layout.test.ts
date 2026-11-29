@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "fs";
 import path from "path";
-import { lastTenOpponentAbbrevs } from "../lib/leg-history";
+import { lastTenOpponentAbbrevs, opponentAbbrevForGameLog } from "../lib/leg-history";
 import type { PlayerGameLog } from "../lib/types";
 
 const legSheet = readFileSync(
@@ -41,5 +41,11 @@ describe("leg sheet last 10 layout", () => {
       },
     ];
     expect(lastTenOpponentAbbrevs(logs)).toEqual(["@BOS", "MEM"]);
+    expect(opponentAbbrevForGameLog(logs[0]!)).toBe("@BOS");
+    logs.forEach((g, i) => {
+      const row = lastTenOpponentAbbrevs([g])[0]!;
+      expect(row.length).toBeGreaterThan(0);
+      expect(row).not.toBe("?");
+    });
   });
 });

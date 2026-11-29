@@ -7,11 +7,18 @@ export interface ClvLegRecord {
   slateDate: string;
   publishedPrice: number;
   publishedBookie: string;
+  openPrice?: number;
   closingPrice?: number;
   closingBestPrice?: number;
+  closingBestBookie?: string;
   closingAt?: string;
   laterPrice?: number;
   laterAt?: string;
+  tags?: string[];
+  tier?: import("./leg-tier.js").StoredLegTier;
+  market?: string;
+  probability?: number;
+  officialBet?: boolean;
 }
 
 export interface ClvStoreFile {

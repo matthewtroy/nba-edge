@@ -15,6 +15,8 @@ import { officialStakeUnits } from "./pricing-config.js";
 import { freezeGamesSgms } from "./games-sgm-freeze.js";
 import { freezeValueSingles } from "./value-leg-track.js";
 import { cardTierForLegs } from "./card-tier.js";
+import { loadClvStore, writeClvStore } from "./clv-store.js";
+import { seedClvStoreFromPicks, stampPickOpenPrices } from "./clv-seed.js";
 
 export {
   OFFICIAL_CARD_BOOKIE,
@@ -57,6 +59,7 @@ export function writeOfficialCard(
     cardTier: cardTierForLegs(legObjs, bookie) ?? undefined,
   };
   });
+  stampPickOpenPrices(input.picks);
   const legSnapshots = freezeOfficialLegSnapshots(
     multisWithStake,
     picksById,
@@ -82,6 +85,10 @@ export function writeOfficialCard(
     path.join(outDir, "official-card.json"),
     JSON.stringify(file, null, 2)
   );
+  const dataRoot = path.dirname(outDir);
+  const clvStore = loadClvStore(dataRoot);
+  seedClvStoreFromPicks(clvStore, input.picks, multisWithStake, file.slateDate, input.now);
+  writeClvStore(dataRoot, clvStore);
   return file;
 }
 

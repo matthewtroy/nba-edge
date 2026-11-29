@@ -531,7 +531,7 @@ export function parseBoxscorePlayerLogs(
   const sum = summary as {
     boxscore?: {
       players?: {
-        team?: { id: string };
+        team?: { id: string; displayName?: string; abbreviation?: string };
         statistics?: {
           keys?: string[];
           athletes?: {
@@ -546,12 +546,19 @@ export function parseBoxscorePlayerLogs(
   };
   const logs: { playerId: string; log: PlayerGameLog }[] = [];
   const pbp = plays as Parameters<typeof parseQ1FromPlays>[0] | undefined;
+  const teamNames = new Map<string, string>();
+  for (const side of sum.boxscore?.players ?? []) {
+    const id = side.team?.id;
+    const label = side.team?.displayName ?? side.team?.abbreviation;
+    if (id && label) teamNames.set(id, label);
+  }
 
   for (const side of sum.boxscore?.players ?? []) {
     const teamId = side.team?.id;
     if (!teamId) continue;
     const isHome = teamId === game.homeTeamId;
     const opponentTeamId = isHome ? game.awayTeamId : game.homeTeamId;
+    const opponent = teamNames.get(opponentTeamId);
     const statBlock = side.statistics?.[0];
     const ix = boxStatIndices(statBlock?.keys);
     if (!ix) continue;
@@ -573,6 +580,7 @@ export function parseBoxscorePlayerLogs(
           ast: parsed.ast,
           threes: parsed.threes,
           teamId,
+          opponent,
           opponentTeamId,
           isHome,
           fga: ix.fga >= 0 ? parseAttempted(stats[ix.fga]) : undefined,

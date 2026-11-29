@@ -30,7 +30,7 @@ describe("espn boxscore parser", () => {
       boxscore: {
         players: [
           {
-            team: { id: "h1" },
+            team: { id: "h1", displayName: "Home Hawks" },
             statistics: [
               {
                 keys: [
@@ -58,6 +58,15 @@ describe("espn boxscore parser", () => {
               },
             ],
           },
+          {
+            team: { id: "a1", displayName: "Away Celtics" },
+            statistics: [
+              {
+                keys: ["minutes", "points", "rebounds", "assists"],
+                athletes: [],
+              },
+            ],
+          },
         ],
       },
     };
@@ -75,6 +84,8 @@ describe("espn boxscore parser", () => {
       threes: 2,
       minutes: 32,
       source: "boxscore",
+      opponent: "Away Celtics",
+      isHome: true,
     });
   });
 });

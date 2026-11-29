@@ -268,6 +268,12 @@ export default function App() {
             ? liveTracking.snapshot?.games.find((g) => g.gameId === leg.gameId)
             : undefined
         }
+        legSnapshot={
+          leg && data.officialCard?.legSnapshots
+            ? data.officialCard.legSnapshots[leg.id]
+            : undefined
+        }
+        clvStore={data.clvStore}
       />
       {toast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 bg-card px-4 py-2 rounded-lg text-sm z-50">

@@ -3,6 +3,8 @@ import { FEED_BOOKIES } from "@lib/card-bookie";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { NOTIFY_TYPES } from "@lib/notify-events";
 import { defaultNotificationPrefs, usePushNotifications } from "../hooks/usePushNotifications";
+import { createPortal } from "react-dom";
+import { OVERLAY_Z } from "@lib/overlay-z-index";
 
 interface Props {
   open: boolean;
@@ -39,8 +41,14 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
     void push.syncPrefs(next);
   };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex justify-end" onClick={onClose}>
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 bg-black/60 flex justify-end pointer-events-auto"
+      style={{ zIndex: OVERLAY_Z.sheet }}
+      onClick={onClose}
+    >
       <div
         className="w-full max-w-phone bg-card h-full p-4 overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
@@ -160,6 +168,7 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
           Done
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

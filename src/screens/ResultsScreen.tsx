@@ -276,6 +276,30 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
         <Stat label="Legs beat close" value={pct(closing.legsBeatClosePct)} />
         <Stat label="Avg CLV" value={closing.avgLegClv != null ? `${(closing.avgLegClv * 100).toFixed(1)}%` : "—"} />
       </div>
+      {[closing.allPriced, closing.valueLegs, closing.highProbability, closing.officialBetLegs]
+        .filter(Boolean)
+        .map((row) => (
+          <div key={row!.label} className="grid grid-cols-2 gap-2 border-t border-white/5 pt-2">
+            <Stat label={row!.label} value={pct(row!.beatClosePct)} />
+            <Stat
+              label={`Avg CLV · ${row!.legs} legs`}
+              value={row!.avgLegClv != null ? `${(row!.avgLegClv * 100).toFixed(1)}%` : "—"}
+            />
+          </div>
+        ))}
+      {closing.byTier?.length ? (
+        <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2">
+          {closing.byTier.map((row) => (
+            <li key={row.label} className="flex justify-between gap-2 tabular-nums">
+              <span className="truncate capitalize">{row.label}</span>
+              <span>
+                {row.legs} legs · {pct(row.beatClosePct)} ·{" "}
+                {row.avgLegClv != null ? `${(row.avgLegClv * 100).toFixed(1)}%` : "—"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {closing.byBetType.length ? (
         <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2">
           {closing.byBetType.map((row) => (

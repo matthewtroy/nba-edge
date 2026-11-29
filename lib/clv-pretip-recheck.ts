@@ -1,8 +1,10 @@
 import type { OfficialLegSnapshot } from "./official-card-time.js";
 import type { MultiBet, PickLeg, SlateGame } from "./types.js";
+import { pickLegHasPublishPrice, pricedLegsForGame } from "./clv-priced.js";
+import { enrichClvRecordFromLeg } from "./clv-seed.js";
 import { uniqueOddsApiMarketsForLegs, clvRecheckCreditsEstimate } from "./clv-markets.js";
 import type { ClvLegRecord } from "./clv-store.js";
-import { bestPriceAcrossBookies, lookupLegPriceFromAllOdds } from "./clv-price.js";
+import { lookupLegPriceFromAllOdds } from "./clv-price.js";
 import { appendOddsArchivePayload } from "./odds-archive.js";
 import {
   gameClvAlreadyRechecked,
@@ -53,22 +55,23 @@ export function officialLegIdsFromMultis(multis: MultiBet[]): Set<string> {
   return ids;
 }
 
-export function legsForGame(
+/** All priced picks for a game (full slate, not card-only). */
+export function legsForClvRecheckGame(
   officialLegs: Record<string, OfficialLegSnapshot>,
-  multis: MultiBet[],
   picksById: Map<string, PickLeg>,
   gameId: string
 ): PickLeg[] {
-  const ids = officialLegIdsFromMultis(multis);
+  const priced = pricedLegsForGame(picksById.values(), gameId);
+  if (priced.length) return priced;
   const out: PickLeg[] = [];
-  for (const id of ids) {
-    const snap = officialLegs[id];
-    if (!snap || snap.gameId !== gameId) continue;
-    const live = picksById.get(id);
-    if (live) {
+  for (const snap of Object.values(officialLegs)) {
+    if (snap.gameId !== gameId) continue;
+    const live = picksById.get(snap.id);
+    if (live && pickLegHasPublishPrice(live)) {
       out.push(live);
       continue;
     }
+    if (snap.publishedPrice == null || snap.publishedPrice <= 1) continue;
     out.push({
       id: snap.id,
       gameId: snap.gameId,
@@ -99,7 +102,8 @@ export async function runClvPretipRecheckForGame(
 ): Promise<{ records: ClvLegRecord[]; creditsUsed: number } | null> {
   if (gameClvAlreadyRechecked(ctx.sweepState, game.id)) return null;
   const oddsEventId = ctx.oddsEventIdByGameId.get(game.id) ?? game.id;
-  const legs = legsForGame(ctx.officialLegs, ctx.multis, ctx.picksById, game.id);
+  const legs = legsForClvRecheckGame(ctx.officialLegs, ctx.picksById, game.id);
+  const officialIds = officialLegIdsFromMultis(ctx.multis);
   if (!legs.length) return null;
   const markets = uniqueOddsApiMarketsForLegs(legs);
   if (!markets.length) return null;
@@ -123,17 +127,20 @@ export async function runClvPretipRecheckForGame(
     const bookie = snap?.publishedBookie ?? leg.bestBookie ?? "";
     if (published == null || published <= 1) continue;
     const sameBookie = lookupLegPriceFromAllOdds(all, leg, bookie);
-    const best = bestPriceAcrossBookies(all, leg);
-    records.push({
+    const bestQuote = lookupLegPriceFromAllOdds(all, leg);
+    const base: ClvLegRecord = {
       legId: leg.id,
       gameId: game.id,
       slateDate,
       publishedPrice: published,
       publishedBookie: bookie,
+      openPrice: snap?.publishedPrice != null ? published : leg.openPrice ?? published,
       closingPrice: sameBookie?.price,
-      closingBestPrice: best ?? undefined,
+      closingBestPrice: bestQuote?.price ?? undefined,
+      closingBestBookie: bestQuote?.bookie,
       closingAt: ctx.now.toISOString(),
-    });
+    };
+    records.push(enrichClvRecordFromLeg(base, leg, officialIds.has(leg.id)));
   }
 
   markGameClvRechecked(ctx.sweepState, game.id, ctx.now, creditsUsed);

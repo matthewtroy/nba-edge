@@ -15,6 +15,7 @@ import {
   writeClvStore,
 } from "../lib/clv-store.js";
 import { loadSweepState, writeSweepState } from "../lib/sweep-state.js";
+import { persistClosingSnapshots } from "../lib/clv-picks-persist.js";
 import { listOddsEvents, matchOddsEventId, fetchOddsForEventMarkets } from "./fetch/odds-events.js";
 import { extractOddsBundles } from "./fetch/odds-events.js";
 import type { PickLeg, SlateGame } from "../lib/types.js";
@@ -43,13 +44,11 @@ export async function runClvInjurySweepStep(
     index?.dates?.find((d) => d.status === "official")?.date ?? index?.defaultDate;
   if (!slateDate) return;
 
-  const official = loadOfficialCard(slateDataDir(outDir, slateDate));
-  if (!official?.legSnapshots) {
-    console.log("clv pretip: no official leg snapshots");
-    return;
-  }
+  const slateDir = slateDataDir(outDir, slateDate);
+  const official = loadOfficialCard(slateDir);
 
-  const picksPath = path.join(slateDataDir(outDir, slateDate), "picks.json");
+  const picksPath = path.join(slateDir, "picks.json");
+  const officialPath = path.join(slateDir, "official-card.json");
   const picks: PickLeg[] = fs.existsSync(picksPath)
     ? (JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[])
     : [];
@@ -71,8 +70,8 @@ export async function runClvInjurySweepStep(
     dataRoot: outDir,
     apiKey,
     slate,
-    officialLegs: official.legSnapshots,
-    multis: official.multis,
+    officialLegs: official?.legSnapshots ?? {},
+    multis: official?.multis ?? [],
     picksById,
     oddsEventIdByGameId,
     fetchMarkets: fetchOddsForEventMarkets,
@@ -80,11 +79,20 @@ export async function runClvInjurySweepStep(
     sweepState: sweep,
   };
 
+  const sessionRecords: import("../lib/clv-store.js").ClvLegRecord[] = [];
+
   for (const g of recheckGames) {
     const res = await runClvPretipRecheckForGame(ctx, g, slateDate);
     if (!res) continue;
     sessionCredits += res.creditsUsed;
-    if (res.records.length) mergeClvClosing(store, res.records);
+    if (res.records.length) {
+      mergeClvClosing(store, res.records);
+      sessionRecords.push(...res.records);
+    }
+  }
+
+  if (sessionRecords.length && fs.existsSync(picksPath)) {
+    persistClosingSnapshots(picks, picksPath, official, officialPath, sessionRecords);
   }
 
   writeSweepState(outDir, sweep);

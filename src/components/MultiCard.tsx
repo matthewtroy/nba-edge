@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { InjuryEntry, MultiBet, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
+import type { OfficialLegSnapshot } from "@lib/official-card-time";
+import type { ClvStoreFile } from "@lib/clv-store";
 import type { LiveLegView } from "@lib/live-leg";
 import type { LiveBetView } from "@lib/live-bet";
 import type { LiveSourceSnapshot } from "@lib/live-source";
@@ -72,6 +74,8 @@ interface Props {
   liveBetView?: LiveBetView;
   liveSnapshot?: LiveSourceSnapshot | null;
   reasonsAtTip?: ReasonAtTipSnapshot[];
+  legSnapshots?: Record<string, OfficialLegSnapshot>;
+  clvStore?: ClvStoreFile | null;
 }
 
 export const FORBIDDEN_MULTI_CARD_STRINGS = [
@@ -122,6 +126,8 @@ export function MultiCard({
   liveBetView: liveBetViewProp,
   liveSnapshot,
   reasonsAtTip,
+  legSnapshots,
+  clvStore = null,
 }: Props) {
   const cardRef = useRef<HTMLElement>(null);
   const [bookieSheetOpen, setBookieSheetOpen] = useState(false);
@@ -388,6 +394,8 @@ export function MultiCard({
                   liveView={legViews?.get(anchorId)}
                   liveBoard={liveBoardByGame.get(leg.gameId)}
                   reasonsAtTip={reasonsAtTip}
+                  legSnapshot={legSnapshots?.[anchorId]}
+                  clvStore={clvStore}
                 />
               </ErrorBoundary>
             );
@@ -637,6 +645,7 @@ function MotionBlock(props: {
             onTap={props.onLegTap}
             liveView={props.legViews?.get(anchorId)}
             liveBoard={props.liveBoard}
+            lineMovement={false}
           />
         </ErrorBoundary>
       ))}

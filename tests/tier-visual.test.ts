@@ -505,16 +505,17 @@ describe("tier styles admin sheet", () => {
       root.render(createElement(TierStylesSheet, { open: true, onClose: () => {} }));
       requestAnimationFrame(() => resolve());
     });
-    const sheet = host.querySelector("[data-testid='tier-styles-sheet']");
+    const sheet = document.body.querySelector("[data-testid='tier-styles-sheet']");
     expect(sheet).toBeTruthy();
-    expect(host.querySelectorAll("[data-testid='leg-row']").length).toBeGreaterThanOrEqual(7);
-    expect(host.querySelector("[data-card-tier='radiant']")).toBeTruthy();
-    expect(host.querySelector("[data-card-tier='bronze']")).toBeTruthy();
-    expect(host.querySelector(".leg-row-live-won")).toBeTruthy();
-    expect(host.querySelector(".leg-row-live-lost")).toBeTruthy();
+    expect(document.body.querySelectorAll("[data-testid='leg-row']").length).toBeGreaterThanOrEqual(7);
+    expect(document.body.querySelector("[data-card-tier='radiant']")).toBeTruthy();
+    expect(document.body.querySelector("[data-card-tier='bronze']")).toBeTruthy();
+    expect(document.body.querySelector(".leg-row-live-won")).toBeTruthy();
+    expect(document.body.querySelector(".leg-row-live-lost")).toBeTruthy();
     window.localStorage.removeItem(ADMIN_STORAGE_KEY);
     root.unmount();
     host.remove();
+    sheet?.remove();
   });
 
   it("Results screen exports tier styles link only for admin device", () => {

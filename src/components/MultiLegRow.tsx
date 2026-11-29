@@ -27,6 +27,10 @@ import {
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
+import type { OfficialLegSnapshot } from "@lib/official-card-time";
+import type { ClvStoreFile } from "@lib/clv-store";
+import { legLineMovement } from "@lib/clv-leg-display";
+import { LineMovementBadge } from "./LineMovementBadge";
 
 interface Props {
   leg: PickLeg;
@@ -46,6 +50,9 @@ interface Props {
   liveView?: LiveLegView;
   liveBoard?: LiveGameBoard;
   reasonsAtTip?: ReasonAtTipSnapshot[];
+  legSnapshot?: OfficialLegSnapshot;
+  clvStore?: ClvStoreFile | null;
+  lineMovement?: boolean;
 }
 
 function LegBadge({ label, danger }: { label: string; danger?: boolean }) {
@@ -70,6 +77,9 @@ export function MultiLegRow({
   liveView,
   liveBoard,
   reasonsAtTip,
+  legSnapshot,
+  clvStore = null,
+  lineMovement = true,
 }: Props) {
   const pool = catalog ?? picks;
   const badgeLabels = legRowBadgeLabels(leg, bookie, edited ? ["Edited"] : []);
@@ -96,6 +106,10 @@ export function MultiLegRow({
   const marketLabel =
     lineShift ?? leg.feedLineNote ?? bookieMarketLabel(leg.market, leg.line);
   const slateGame = slate?.find((g) => g.id === leg.gameId);
+  const movement =
+    lineMovement && !fairPriceInSlot
+      ? legLineMovement(legSnapshot, leg, clvStore, { shownBookie: bookie })
+      : null;
   return (
     <button
       type="button"
@@ -181,6 +195,11 @@ export function MultiLegRow({
               </p>
             ) : null}
             <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
+            {movement ? (
+              <div className="mt-0.5">
+                <LineMovementBadge badge={movement} />
+              </div>
+            ) : null}
           </>
         )}
         <LegLiveGameStatus

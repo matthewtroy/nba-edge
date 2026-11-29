@@ -37,10 +37,25 @@ export const NAME_TO_TRICODE: Record<string, string> = {
 };
 
 export function teamTricode(fullName: string): string {
-  const hit = NAME_TO_TRICODE[fullName.trim()];
+  const raw = fullName.trim();
+  if (!raw) return "?";
+  const bare = raw.replace(/^@/, "");
+  if (/^[A-Z]{3}$/.test(bare)) return bare;
+  const hit = NAME_TO_TRICODE[raw];
   if (hit) return hit;
-  const parts = fullName.trim().split(/\s+/);
-  const last = parts[parts.length - 1] ?? fullName;
+  const lower = raw.toLowerCase();
+  for (const [full, tri] of Object.entries(NAME_TO_TRICODE)) {
+    if (full.toLowerCase() === lower) return tri;
+  }
+  const nick = lower.split(/\s+/).pop();
+  if (nick) {
+    const matches = Object.keys(NAME_TO_TRICODE).filter(
+      (f) => f.toLowerCase().split(/\s+/).pop() === nick
+    );
+    if (matches.length === 1) return NAME_TO_TRICODE[matches[0]!]!;
+  }
+  const parts = raw.split(/\s+/);
+  const last = parts[parts.length - 1] ?? raw;
   return last.slice(0, 3).toUpperCase();
 }
 

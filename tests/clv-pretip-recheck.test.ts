@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   gamesInClvRecheckWindow,
+  legsForClvRecheckGame,
   officialLegIdsFromMultis,
 } from "../lib/clv-pretip-recheck";
-import type { SlateGame } from "../lib/types";
+import type { PickLeg, SlateGame } from "../lib/types";
 
 describe("CLV pre-tip re-check", () => {
   it("selects games tipping in 45–75 minutes", () => {
@@ -32,5 +33,28 @@ describe("CLV pre-tip re-check", () => {
     expect(
       officialLegIdsFromMultis([{ legs: ["a", "b"], type: "mainPlay" } as never])
     ).toEqual(new Set(["a", "b"]));
+  });
+
+  it("uses all priced picks per game for recheck markets", () => {
+    const priced: PickLeg = {
+      id: "priced-only",
+      gameId: "g1",
+      team: "T",
+      opponent: "O",
+      playerId: "1",
+      playerName: "P",
+      headshotUrl: "",
+      market: "reb",
+      line: 8,
+      probability: 0.4,
+      fairPrice: 2.2,
+      takeAt: 1.02,
+      bestPrice: 2.5,
+      tags: [],
+      reasons: [],
+    };
+    const map = new Map([[priced.id, priced]]);
+    const legs = legsForClvRecheckGame({}, map, "g1");
+    expect(legs.map((l) => l.id)).toEqual(["priced-only"]);
   });
 });
