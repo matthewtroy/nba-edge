@@ -28,6 +28,7 @@ import {
   qualifiesCrossBoostLeg,
   qualifiesLongshotLeg,
   qualifiesMainPlayLeg,
+  mainPlayLegTierAtBookie,
   mainPlayQualifiersOk,
 } from "./main-play-eligibility.js";
 import { legBookiePriceInBand } from "./leg-bookie-band.js";
@@ -736,10 +737,11 @@ function buildMainPlay(
       maxTotal: number;
       requireEdge: boolean;
       minCardTier?: CardTier;
+      minLegTier?: CardTier;
     }
   ): { bet: MultiBet | null; reason: string } => {
   if (eligible.length < 2) {
-    const reason = `Only ${eligible.length} legs meet fair 1.40–2.50, p≥0.60 (need 2–3)`;
+    const reason = `Only ${eligible.length} legs meet Diamond+ main rules (need 2–4)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -766,7 +768,7 @@ function buildMainPlay(
   let bestShortfall: string | null = null;
 
   for (const bookie of bookiesByCoverage(eligible)) {
-    const banded = eligible.filter((l) => qualifiesMainPlayLeg(l, bookie));
+    const banded = eligible.filter((l) => mainPlayQualifiersOk(l, bookie));
     const pool = mainPlayPoolAtBookie(banded, bookie, minEdgeFraction, catalog, index);
     if (pool.length > maxEdgePool) {
       maxEdgePool = pool.length;
@@ -810,7 +812,7 @@ function buildMainPlay(
         ? `No bookie with 2+ main legs at edge (best ${maxEdgeBookie}=${maxEdgePool})`
         : bestShortfall
           ? `Main Play edge shortfall: ${bestShortfall}`
-          : `No 2–3 leg main @ edge+clash+bookie total $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX} (edge best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
+          : `No 2–4 leg main @ edge+clash+bookie total $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX} (edge best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -854,12 +856,19 @@ function buildMainPlay(
   };
 
   const structural = picks.filter((l) => mainPlayQualifiersOk(l));
+  const diamondPlusStructural = structural.filter((l) => {
+    const t = classifyLegTier(l);
+    return t === "diamond" || t === "radiant";
+  });
+  const primaryEligible =
+    diamondPlusStructural.length >= 2 ? diamondPlusStructural : structural;
   const primarySearch = {
     minTotal: MAIN_PLAY_COMBINED_MIN,
     maxTotal: MAIN_PLAY_COMBINED_MAX,
     requireEdge: true,
+    minLegTier: "diamond" as CardTier,
   };
-  let out = attempt(structural, primarySearch);
+  let out = attempt(primaryEligible, primarySearch);
   if (!out.bet) {
     const diamondPlus = structural.filter((l) => {
       const t = classifyLegTier(l);
@@ -873,10 +882,15 @@ function buildMainPlay(
     });
   }
   if (!out.bet) {
-    out = attempt(structural, {
+    const bronzePlus = structural.filter(
+      (l) => classifyLegTier(l, l.bestBookie) !== "none"
+    );
+    out = attempt(bronzePlus, {
       minTotal: MAIN_PLAY_COMBINED_MIN,
       maxTotal: MAIN_PLAY_COMBINED_MAX,
       requireEdge: false,
+      minCardTier: "bronze",
+      minLegTier: "bronze",
     });
   }
   return { ...out, confluenceRelaxed: false };
@@ -891,6 +905,7 @@ function findMainPlaySubset(
     maxTotal: number;
     requireEdge?: boolean;
     minCardTier?: CardTier;
+    minLegTier?: CardTier;
   }
 ): {
   legs: PickLeg[] | null;
@@ -925,7 +940,7 @@ function findMainPlaySubset(
 
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
-    if (depth < 2 || depth > 3) return;
+    if (depth < 2 || depth > 4) return;
     const combo = comboProduct(chosen, bookie);
     const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
     const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
@@ -937,6 +952,11 @@ function findMainPlaySubset(
     }
     if (hasQuestionableAnchor(chosen)) return;
     const b = bookie ?? chosen[0]?.bestBookie ?? "";
+    if (search?.minLegTier) {
+      for (const leg of chosen) {
+        if (!mainPlayLegTierAtBookie(leg, b, search.minLegTier)) return;
+      }
+    }
     let valueAt2 = 0;
     let under150 = 0;
     for (const leg of chosen) {
@@ -986,8 +1006,8 @@ function findMainPlaySubset(
   };
 
   function dfs(depth: number, chosen: PickLeg[]) {
-    if (depth >= 2 && depth <= 3) consider(chosen);
-    if (depth >= 3) return;
+    if (depth >= 2 && depth <= 4) consider(chosen);
+    if (depth >= 4) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
         if (!canAddToGame(chosen, leg, slateSize)) continue;
@@ -1457,16 +1477,20 @@ function buildCrossGameSgm(
     }
 
     if (!coversAllGames || gamesIncluded < slate.length) continue;
-    if (gamesIncluded < CROSS_SGM_MIN_GAMES) continue;
+    const minGames = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
+    if (gamesIncluded < minGames) continue;
     const total = comboProduct(assembled, bookie);
     const p = combinedProb(assembled);
+    const ev = p * total;
     const better =
       !bestAcross ||
       gamesIncluded > bestAcross.gamesIncluded ||
       (gamesIncluded === bestAcross.gamesIncluded &&
-        (total > bestAcross.total ||
-          (Math.abs(total - bestAcross.total) < 1e-9 &&
-            betterBookiePick(bestAcross, p, total))));
+        (ev > bestAcross.p * bestAcross.total + 1e-12 ||
+          (Math.abs(ev - bestAcross.p * bestAcross.total) < 1e-9 &&
+            (total > bestAcross.total ||
+              (Math.abs(total - bestAcross.total) < 1e-9 &&
+                betterBookiePick(bestAcross, p, total))))));
     const row = { legs: assembled, bookie, p, total, groups, gamesIncluded };
     crossRanked.push(row);
     if (better) {

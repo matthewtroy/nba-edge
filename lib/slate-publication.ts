@@ -1,6 +1,7 @@
 import type { MetaJson, SlateGame } from "./types.js";
 import type { OfficialCardFile } from "./official-card-time.js";
 import { sydneyDateString } from "./official-card-time.js";
+import { OFFICIAL_PUBLISH_SYDNEY_LABEL } from "./app-publish-time.js";
 import { slateTipDateFromGames } from "./slate-today.js";
 import { isGameFinal, isGameLive } from "./slate-game-ui.js";
 
@@ -67,7 +68,7 @@ export function computeSlateStatus(
     return { status: "official", statusLabel: "Official" };
   }
 
-  const eveningHint = "9pm";
+  const eveningHint = OFFICIAL_PUBLISH_SYDNEY_LABEL;
   return {
     status: "draft",
     statusLabel: `Draft · updates until ${eveningHint}`,

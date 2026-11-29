@@ -28,10 +28,10 @@ describe("MAIN_PLAY pricing-config", () => {
     expect(mainPlayInSweetSpot(14.2)).toBe(false);
   });
 
-  it("prefers sweet spot over higher surplus outside band", () => {
-    const sweet = { total: 10, surplus: 1.0, p: 0.35 };
-    const wide = { total: 18, surplus: 1.5, p: 0.4 };
-    expect(compareMainPlayCandidates(sweet, wide)).toBeLessThan(0);
+  it("prefers higher EV over lower EV at same tier", () => {
+    const a = { total: 10, surplus: 1.0, p: 0.35, cardTier: "bronze" as const };
+    const b = { total: 18, surplus: 1.5, p: 0.5, cardTier: "bronze" as const };
+    expect(compareMainPlayCandidates(a, b)).toBeGreaterThan(0);
   });
 
   it("exports ROUGHIE_* for Games tab", () => {

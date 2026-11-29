@@ -593,7 +593,7 @@ describe("item 10: Saturday slate before odds", () => {
     expect(plan.tomorrow).toHaveLength(11);
     const fwd = forwardSlateMetadataFromGames([finalThu, ...fx.slate], thuNight)!;
     expect(fwd.nextSlateDate).toBe("2026-11-28");
-    expect(fwd.nextPublishAt).toBe("2026-11-27T10:00:00.000Z");
+    expect(fwd.nextPublishAt).toBe("2026-11-27T10:50:00.000Z");
   });
 
   it("restores the persisted Sat folder when the scoreboard is unavailable", () => {

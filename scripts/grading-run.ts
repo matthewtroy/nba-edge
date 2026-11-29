@@ -1,5 +1,8 @@
+import fs from "fs";
+import path from "path";
 import type { HistoryJson, HistoryLeg, HistoryMulti, MultiBet, PickLeg } from "../lib/types.js";
 import { gradeLegFromBox, computeCalibration } from "../lib/grading.js";
+import { fitAllMarkets } from "../lib/market-platt-calibration.js";
 import type { BoxLine } from "./espn-parse.js";
 
 export function appendRecommendations(
@@ -94,4 +97,14 @@ export function gradeOpenLegs(
 
   history.calibration = computeCalibration(history.legs);
   return history;
+}
+
+/** Data-branch only: per-market Platt shrink fits (not committed on main). */
+export function writeMarketPlattFile(outDir: string, legs: HistoryJson["legs"]): void {
+  const target = path.join(outDir, "market-platt.json");
+  const fits = fitAllMarkets(legs);
+  fs.writeFileSync(
+    target,
+    JSON.stringify({ fittedAt: new Date().toISOString(), fits }, null, 2)
+  );
 }

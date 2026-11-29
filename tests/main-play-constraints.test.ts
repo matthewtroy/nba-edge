@@ -22,7 +22,10 @@ function mkLeg(id: string, gameId: string, price: number, p = 0.68): PickLeg {
     starter: true,
     starterEligible: true,
     tags: ["High probability"],
-    reasons: [{ type: "tracking", text: "Shot volume up: 12 FGA last 5" }],
+    reasons: [
+      { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
+      { type: "matchup", text: "Soft defence rank 8" },
+    ],
     reasonLine: "8/10 hits at line",
     confluence: 2,
     signals: { PRICE: { active: true }, FORM: { active: true, label: "L10 65%" } },
@@ -33,12 +36,12 @@ function mkLeg(id: string, gameId: string, price: number, p = 0.68): PickLeg {
   } as PickLeg;
 }
 
-describe("Main Play 2–3 legs", () => {
-  it("builds 2–3 legs with value @$2+ and at most one leg under $1.50", () => {
+describe("Main Play 2–4 legs", () => {
+  it("builds 2–4 legs with value @$2+ and at most one leg under $1.50", () => {
     const picks = [
-      mkLeg("a", "g1", 2.08, 0.74),
-      mkLeg("b", "g2", 2.12, 0.66),
-      mkLeg("c", "g3", 2.35, 0.7),
+      mkLeg("a", "g1", 2.25, 0.74),
+      mkLeg("b", "g2", 2.22, 0.66),
+      mkLeg("c", "g3", 2.28, 0.7),
       mkLeg("d", "g4", 2.3, 0.72),
       mkLeg("e", "g5", 1.48, 0.72),
     ];
@@ -52,7 +55,7 @@ describe("Main Play 2–3 legs", () => {
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
     expect(main!.legs.length).toBeGreaterThanOrEqual(2);
-    expect(main!.legs.length).toBeLessThanOrEqual(3);
+    expect(main!.legs.length).toBeLessThanOrEqual(4);
     const legs = main!.legs.map((id) => picks.find((p) => p.id === id)!);
     const bookie = main!.bestBookie ?? "Ladbrokes";
     const valueAt2 = legs.filter(

@@ -24,7 +24,7 @@ function leg(
     fairPrice: fair,
     takeAt,
     tags: ["Value"],
-    reasons: [{ type: "form", text: "7/10 at this line" }],
+    reasons: [{ type: "tracking", text: "Shot volume up: 12 FGA last 5" }],
     starter: true,
     starterEligible: true,
     confluence: 2,
@@ -33,6 +33,7 @@ function leg(
     bestBookie: "Sportsbet",
     bookiePrices: { Sportsbet: takeAt },
     reasonLine: "7/10 hits at line",
+    recentTenVsLine: Array(10).fill("hit") as PickLeg["recentTenVsLine"],
   };
 }
 
@@ -41,11 +42,10 @@ describe("multis price floors", () => {
     expect(MIN_LEG_FAIR).toBe(1.3);
   });
 
-  it("main play price band uses bookie decimal when set", () => {
-    const belowFair = leg("a", "g1", "p1", 1.39, 1.5, 0.72);
-    expect(qualifiesMainPlayLeg(belowFair)).toBe(false);
+  it("main play requires Bronze+ tier at shown bookie", () => {
+    const belowFair = leg("a", "g1", "p1", 1.39, 2.2, 0.75);
     expect(qualifiesMainPlayLeg(belowFair, "Sportsbet")).toBe(true);
-    expect(qualifiesMainPlayLeg(leg("b", "g1", "p2", 1.45, 1.57, 0.69), "Sportsbet")).toBe(
+    expect(qualifiesMainPlayLeg(leg("b", "g1", "p2", 1.45, 2.08, 0.72), "Sportsbet")).toBe(
       true
     );
   });

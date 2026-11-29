@@ -22,7 +22,7 @@ describe("forwardSlateMetadataFromGames", () => {
       now
     );
     expect(meta?.nextSlateDate).toBe("2026-11-28");
-    expect(meta?.nextPublishAt).toBe("2026-11-27T10:00:00.000Z");
+    expect(meta?.nextPublishAt).toBe("2026-11-27T10:50:00.000Z");
     expect(meta?.games?.length).toBe(1);
     expect(meta?.firstTipAt).toBe("2026-11-27T23:00:00.000Z");
   });
@@ -35,7 +35,7 @@ describe("forwardSlateMetadataFromGames", () => {
     ];
     const meta = forwardSlateMetadataFromGames(merged, now);
     expect(meta?.nextSlateDate).toBe("2026-11-28");
-    expect(meta?.nextPublishAt).toBe("2026-11-27T10:00:00.000Z");
+    expect(meta?.nextPublishAt).toBe("2026-11-27T10:50:00.000Z");
   });
 
   it("2026-11-26T07:00Z prefers tomorrow Sydney slate when on board", () => {
@@ -46,7 +46,7 @@ describe("forwardSlateMetadataFromGames", () => {
     ];
     const meta = forwardSlateMetadataFromGames(merged, now);
     expect(meta?.nextSlateDate).toBe("2026-11-27");
-    expect(meta?.nextPublishAt).toBe("2026-11-26T10:00:00.000Z");
+    expect(meta?.nextPublishAt).toBe("2026-11-26T10:50:00.000Z");
   });
 
   it("never returns Sydney today as nextSlateDate when today has games", () => {

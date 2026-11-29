@@ -35,22 +35,11 @@ function synth(overrides: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
     ],
     starter: true,
     starterEligible: true,
-    recentTenVsLine: [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-    ],
+    recentTenVsLine: Array(9).fill("hit").concat(["miss"]) as PickLeg["recentTenVsLine"],
     reasonLine: "7/10 hits at line · Soft defence rank 8",
-    bookiePrices: { Ladbrokes: 1.55 },
+    bookiePrices: { Ladbrokes: 2.08 },
     bestBookie: "Ladbrokes",
-    bestPrice: 1.55,
+    bestPrice: 2.08,
     ...overrides,
   };
 }
@@ -88,6 +77,8 @@ describe("main play leg eligibility", () => {
       market: "3pm",
       line: 1,
       reasonLine: "7/10 hits at line · Pace top-8",
+      bookiePrices: { Ladbrokes: 2.12 },
+      bestPrice: 2.12,
     });
     expect(mainPlayStructuralOk(leg)).toBe(true);
     expect(qualifiesMainPlayLeg(leg, "Ladbrokes")).toBe(true);

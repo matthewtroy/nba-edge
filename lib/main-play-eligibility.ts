@@ -5,12 +5,12 @@ import { legBookiePriceInBand } from "./leg-bookie-band.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { mainPlayReasonBeyondRankAvg } from "./leg-display.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
+import { classifyLegTier, type LegTier } from "./leg-tier.js";
 import {
   MAIN_PLAY_HIGH_PROB_P,
   MAIN_PLAY_L10_GAP_PP,
-  MAIN_PLAY_LEG_FAIR_MIN,
-  MAIN_PLAY_LEG_FAIR_MAX,
 } from "./pricing-config.js";
+import { TIER_RANK } from "./leg-tier.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 
@@ -82,19 +82,13 @@ export function mainPlayStructuralOk(leg: PickLeg): boolean {
     leg.starterEligible === true &&
     isMainPlayStatLine(leg.market, leg.line) &&
     isMainPlayCoreMarket(leg.market) &&
-    leg.probability >= 0.6 &&
     !leg.ageB2B &&
     !hasCheckNews(leg) &&
     !legHasNegativeRoleRisk(leg)
   );
 }
 
-export {
-  MAIN_PLAY_HIGH_PROB_P,
-  MAIN_PLAY_L10_GAP_PP,
-  MAIN_PLAY_LEG_FAIR_MIN,
-  MAIN_PLAY_LEG_FAIR_MAX,
-} from "./pricing-config.js";
+export { MAIN_PLAY_HIGH_PROB_P, MAIN_PLAY_L10_GAP_PP } from "./pricing-config.js";
 
 function lastTenHits(leg: PickLeg): number | null {
   const ticks = leg.recentTenVsLine;
@@ -136,11 +130,24 @@ export function mainPlayQualifiersOk(leg: PickLeg, bookie?: string): boolean {
   );
 }
 
+export function mainPlayLegTierAtBookie(
+  leg: PickLeg,
+  bookie?: string,
+  minTier: Exclude<LegTier, "none"> = "bronze"
+): boolean {
+  const tier = classifyLegTier(leg, bookie);
+  if (tier === "none") return false;
+  return TIER_RANK[tier] >= TIER_RANK[minTier];
+}
+
+/** Official gate: Bronze+ tier at the multi's shown bookie (no fair 1.40–2.50 band). */
 export function qualifiesMainPlayLeg(leg: PickLeg, bookie?: string): boolean {
-  return (
-    mainPlayQualifiersOk(leg, bookie) &&
-    legBookiePriceInBand(leg, bookie, MAIN_PLAY_LEG_FAIR_MIN, MAIN_PLAY_LEG_FAIR_MAX)
-  );
+  return mainPlayQualifiersOk(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "bronze");
+}
+
+/** Builder pool @ bookie: Diamond+ at shown bookie. */
+export function qualifiesMainPlayPoolLeg(leg: PickLeg, bookie?: string): boolean {
+  return mainPlayQualifiersOk(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "diamond");
 }
 
 export function qualifiesMainPlayLegRelaxed(leg: PickLeg, bookie?: string): boolean {

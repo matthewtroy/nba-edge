@@ -21,6 +21,9 @@ export function useShareMultiPngCache(
 ) {
   const globalCache = useRef<Map<string, CacheEntry>>(new Map());
   const retriedVersions = useRef<Set<string>>(new Set());
+  const inFlight = useRef<Promise<Blob | null> | null>(null);
+  const inFlightVersion = useRef<string>("");
+  const queuedVersion = useRef<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [preparing, setPreparing] = useState(false);
   const version = input ? sharePngCacheVersion(input) : "";
@@ -38,7 +41,15 @@ export function useShareMultiPngCache(
         setBlob(hit.blob);
         return hit.blob;
       }
+      if (inFlight.current && inFlightVersion.current === v && !force) {
+        return inFlight.current;
+      }
+      if (inFlight.current && inFlightVersion.current !== v && !force) {
+        queuedVersion.current = v;
+        return null;
+      }
       setPreparing(true);
+      const work = (async () => {
       try {
         const next = await captureMultiCardSharePng(input);
         globalCache.current.set(v, { blob: next, version: v, at: Date.now() });
@@ -69,7 +80,18 @@ export function useShareMultiPngCache(
         return null;
       } finally {
         setPreparing(false);
+        inFlight.current = null;
+        inFlightVersion.current = "";
+        const q = queuedVersion.current;
+        queuedVersion.current = null;
+        if (q && input && enabled && sharePngCacheVersion(input) === q) {
+          queueMicrotask(() => void runCapture(false, false));
+        }
       }
+      })();
+      inFlight.current = work;
+      inFlightVersion.current = v;
+      return work;
     },
     [input, enabled, onUserPrepareError]
   );

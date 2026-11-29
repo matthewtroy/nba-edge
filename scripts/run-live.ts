@@ -33,7 +33,7 @@ import {
 import { loadOddsApiKey } from "./lib/env.js";
 import { runModel, oddsMapFromRecord, oddsMapToRecord, type ModelPlayer } from "./model-engine.js";
 import { loadHistory } from "./run-model.js";
-import { appendRecommendations, gradeOpenLegs } from "./grading-run.js";
+import { appendRecommendations, gradeOpenLegs, writeMarketPlattFile } from "./grading-run.js";
 import {
   detectOddsPullTrigger,
   recordOddsPull,
@@ -201,7 +201,11 @@ export async function runLivePipeline(
   const fromLive = opts.fromLive === true;
   const publishNow = opts.publishNow === true || process.env.PIPELINE_PUBLISH_NOW === "1";
   const reserveCredits = oddsReserveCredits();
-  const pullReserveCredits = oddsPullReserveCredits(publishNow);
+  const scheduled950 = process.env.PIPELINE_SCHEDULED_950 === "1";
+  const pullReserveCredits = oddsPullReserveCredits(
+    publishNow,
+    scheduled950 ? "scheduled_950" : undefined
+  );
   const fixedOddsGames = (() => {
     const raw = process.env.PIPELINE_ODDS_GAMES;
     if (raw == null || raw.trim() === "") return 0;
@@ -674,10 +678,13 @@ export async function runLivePipeline(
     skipScheduled9pm: skipOddsEnv,
     nextSlateTipDate: nextSlateTip,
   });
+  if (scheduled950 && !publishNowProbeOnly && !fromLive && !skipOddsEnv) {
+    pullTrigger = "scheduled_950";
+  }
   if (publishNow && !publishNowProbeOnly && !fromLive) {
     pullTrigger = "scheduled_9pm";
   }
-  if (skipOddsEnv && pullTrigger === "scheduled_9pm") {
+  if (skipOddsEnv && (pullTrigger === "scheduled_9pm" || pullTrigger === "scheduled_950")) {
     pullTrigger = detectOddsPullTrigger(now, unionSlate, cache, {
       pretipPull: budgetFromDb?.pretipPull ?? false,
       skipScheduled9pm: true,
@@ -688,7 +695,7 @@ export async function runLivePipeline(
   const eveningSydney = sydneyHour(now) >= 21 && sydneyHour(now) < 22;
   if (eveningSydney && !forceOdds && !fromLive && !publishNow) {
     const pulled = new Set(cache.pullSlotsToday ?? []);
-    if (pullTrigger === "scheduled_9pm") {
+    if (pullTrigger === "scheduled_9pm" || pullTrigger === "scheduled_950") {
       console.log("scheduled: acted");
     } else if (nextSlateOfficialPublished && existingNextOfficial?.publishedAt) {
       console.log(
@@ -696,7 +703,7 @@ export async function runLivePipeline(
       );
     } else if (nextSlateTip && nextSlateTip !== sydneyTomorrowYmd(now)) {
       console.log(`scheduled: skipped — next slate ${nextSlateTip} is priced on its eve, not tonight`);
-    } else if (pulled.has("scheduled_9pm")) {
+    } else if (pulled.has("scheduled_9pm") || pulled.has("scheduled_950")) {
       console.log("scheduled: already done");
     } else if (
       nextSlateTip &&
@@ -746,7 +753,7 @@ export async function runLivePipeline(
     sources.odds = "paused (credit limit)";
   } else if (pullTrigger) {
     const targetSlate =
-      pullTrigger === "scheduled_9pm" || forceOdds
+      pullTrigger === "scheduled_9pm" || pullTrigger === "scheduled_950" || forceOdds
         ? filterSlateToNextSydney(unionSlate).length
           ? filterSlateToNextSydney(unionSlate)
           : unionSlate
@@ -1064,6 +1071,7 @@ export async function runLivePipeline(
     history = baselineHistory;
   }
   atomicWriteJsonSync(path.join(outDir, "history.json"), history);
+  writeMarketPlattFile(outDir, history.legs);
   atomicWriteJsonSync(oddsCachePath, cache);
   console.log(oddsCreditsLogLine(cache));
   const mergedIndexEntries = rebuildIndexEntriesFromDisk(indexEntries, outDir, now);

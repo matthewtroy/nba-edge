@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import fs from "fs";
+import path from "path";
+import {
+  EVENING_BACKUP_CRONS,
+  EVENING_PRIMARY_WAKE_CRONS,
+  REMOVED_EVENING_PUBLISH_CRONS,
+  resolveCiRunMode,
+} from "../lib/ci-run-mode";
+
+describe("ci run mode", () => {
+  it("primary evening wakes settle_first and scheduled_950", () => {
+    for (const cron of EVENING_PRIMARY_WAKE_CRONS) {
+      const m = resolveCiRunMode({ event_name: "schedule", schedule: cron });
+      expect(m.evening_primary).toBe("1");
+      expect(m.settle_first).toBe("1");
+      expect(m.scheduled_950).toBe("1");
+      expect(m.skip_odds).toBe("0");
+    }
+  });
+
+  it("evening backups pull odds with reserve 0 path", () => {
+    for (const cron of EVENING_BACKUP_CRONS) {
+      const m = resolveCiRunMode({ event_name: "schedule", schedule: cron });
+      expect(m.evening_backup).toBe("1");
+      expect(m.scheduled_950).toBe("1");
+      expect(m.skip_odds).toBe("0");
+    }
+  });
+
+  it("workflow_dispatch publish_now pulls odds", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: { publish_now: true },
+    });
+    expect(m.publish_now).toBe("1");
+    expect(m.skip_odds).toBe("0");
+  });
+
+  it("workflow_dispatch republish_card respects force_odds", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: { republish_card: true, force_odds: true },
+    });
+    expect(m.republish_card).toBe("1");
+    expect(m.force_odds).toBe("1");
+    expect(m.skip_odds).toBe("0");
+  });
+
+  it("workflow yaml drops legacy 21:00 UTC publish slots", () => {
+    const yml = fs.readFileSync(
+      path.join(process.cwd(), ".github/workflows/pipeline.yml"),
+      "utf8"
+    );
+    for (const cron of REMOVED_EVENING_PUBLISH_CRONS.slice(0, 3)) {
+      expect(yml).not.toMatch(new RegExp(`- cron: "${cron.replace(/ /g, " ")}"`));
+    }
+    expect(yml).toMatch(/52 10 \* \* \*/);
+    expect(yml).toMatch(/ci-run-mode/);
+    expect(yml).toMatch(/cancel-in-progress: false/);
+  });
+});

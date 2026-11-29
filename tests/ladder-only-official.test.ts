@@ -18,7 +18,10 @@ function lineLeg(
     starter: true,
     starterEligible: true,
     tags: ["High probability", "Value"],
-    reasons: [{ type: "form", text: "8/10 at this line" }],
+    reasons: [
+      { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
+      { type: "matchup", text: "Soft defence rank 8" },
+    ],
     recentTenVsLine: Array(10).fill("hit"),
     bookiePrices: { Sportsbet: sb },
     bestBookie: "Sportsbet",

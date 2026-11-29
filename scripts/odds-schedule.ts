@@ -22,7 +22,7 @@ export function sydneyTomorrowYmd(now: Date): string {
   });
 }
 
-export type OddsPullTrigger = "scheduled_9pm" | "pretip" | "force";
+export type OddsPullTrigger = "scheduled_9pm" | "scheduled_950" | "pretip" | "force";
 
 export interface ShouldPullOddsOpts {
   pretipPull?: boolean;

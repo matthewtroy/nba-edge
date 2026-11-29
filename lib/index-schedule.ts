@@ -1,6 +1,8 @@
 const SYDNEY = "Australia/Sydney";
 
-/** 21:00 Australia/Sydney on the calendar eve before a slate folder date (YYYY-MM-DD). */
+import { OFFICIAL_PUBLISH_SYDNEY } from "./app-publish-time.js";
+
+/** 21:50 Australia/Sydney on the calendar eve before a slate folder date (YYYY-MM-DD). */
 export function nextSydneyPublishIsoBeforeSlate(slateYmd: string): string {
   const anchor = new Date(`${slateYmd}T12:00:00.000Z`);
   const eveMs = anchor.getTime() - 86_400_000;
@@ -17,16 +19,16 @@ export function nextSydneyPublishIsoBeforeSlate(slateYmd: string): string {
     }).formatToParts(d);
     const hour = Number(parts.find((p) => p.type === "hour")?.value ?? -1);
     const minute = Number(parts.find((p) => p.type === "minute")?.value ?? -1);
-    if (hour === 21 && minute === 0) {
+    if (hour === OFFICIAL_PUBLISH_SYDNEY.hour && minute === OFFICIAL_PUBLISH_SYDNEY.minute) {
       return d.toISOString();
     }
   }
-  return new Date(eveStart + 10 * 3_600_000).toISOString();
+  return new Date(eveStart + 10 * 3_600_000 + 50 * 60_000).toISOString();
 }
 
 /**
- * Publish countdown for a future slate folder: 21:00 Sydney on the eve before `slateYmd`,
- * or the next future 21:00 Sydney when that eve is already past.
+ * Publish countdown for a future slate folder: 21:50 Sydney on the eve before `slateYmd`,
+ * or the next future 21:50 Sydney when that eve is already past.
  */
 export function publishAtForNextSlate(slateYmd: string, now = new Date()): string {
   const eve = nextSydneyPublishIsoBeforeSlate(slateYmd);
@@ -36,7 +38,7 @@ export function publishAtForNextSlate(slateYmd: string, now = new Date()): strin
   return eve;
 }
 
-/** Next 21:00 Australia/Sydney as UTC ISO (pipeline official-card window). */
+/** Next 21:50 Australia/Sydney as UTC ISO (pipeline official-card window). */
 export function nextSydneyPublishIso(now = new Date()): string {
   const stepMs = 60_000;
   const horizon = now.getTime() + 48 * 3_600_000;
@@ -50,7 +52,7 @@ export function nextSydneyPublishIso(now = new Date()): string {
     }).formatToParts(d);
     const hour = Number(parts.find((p) => p.type === "hour")?.value ?? -1);
     const minute = Number(parts.find((p) => p.type === "minute")?.value ?? -1);
-    if (hour === 21 && minute === 0) {
+    if (hour === OFFICIAL_PUBLISH_SYDNEY.hour && minute === OFFICIAL_PUBLISH_SYDNEY.minute) {
       return d.toISOString();
     }
   }

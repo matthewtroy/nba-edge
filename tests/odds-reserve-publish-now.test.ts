@@ -7,6 +7,7 @@ describe("publish_now reserve override", () => {
   it("publish_now uses reserve 0; scheduled keeps ODDS_RESERVE_CREDITS", () => {
     expect(oddsPullReserveCredits(true)).toBe(0);
     expect(oddsPullReserveCredits(false)).toBe(oddsReserveCredits());
+    expect(oddsPullReserveCredits(false, "scheduled_950")).toBe(0);
     expect(oddsReserveCredits()).toBe(20);
   });
 

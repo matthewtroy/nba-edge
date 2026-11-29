@@ -142,7 +142,9 @@ export function isFullSlateOfficialPull(
   trigger: string | undefined,
   publishNow: boolean
 ): boolean {
-  return publishNow || trigger === "scheduled_9pm";
+  return (
+    publishNow || trigger === "scheduled_9pm" || trigger === "scheduled_950"
+  );
 }
 
 export function fullSlatePullCreditNeed(

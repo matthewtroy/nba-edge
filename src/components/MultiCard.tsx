@@ -459,20 +459,9 @@ export function MultiCard({
                 type="button"
                 className={ui.copyBtn}
                 data-testid="multi-card-share-btn"
-                disabled={sharePreparing && !shareBlob}
                 onClick={shareImage}
               >
-                {sharePreparing && !shareBlob ? (
-                  <span className="inline-flex items-center gap-1.5" data-testid="multi-card-share-spinner">
-                    <span
-                      className="inline-block w-3 h-3 border-2 border-white/25 border-t-white/80 rounded-full animate-spin"
-                      aria-hidden
-                    />
-                    Preparing…
-                  </span>
-                ) : (
-                  "Share"
-                )}
+                Share
               </button>
             ) : null}
           </div>

@@ -34,7 +34,10 @@ function leg(
     line: 20,
     takeAt: Math.round(fairPrice * 1.08 * 100) / 100,
     tags: ["High probability"],
-    reasons: [{ type: "form", text: "8/10 at this line" }],
+    reasons: [
+      { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
+      { type: "matchup", text: "Soft defence rank 8" },
+    ],
     reasonLine: "8/10 hits at line · Soft defence rank 8",
     starter: true,
     starterEligible: true,
@@ -82,7 +85,7 @@ describe("Main Play requiredEdge curve", () => {
     expect(src).toMatch(/edgeSurplus/);
   });
 
-  it("picks higher surplus over lower surplus in band", () => {
+  it("picks higher EV combo in band", () => {
     const mk = (bookie: string, price: number): PickLeg[] =>
       [0, 1, 2].map((i) =>
         leg(`L${bookie}${i}`, {
@@ -95,13 +98,7 @@ describe("Main Play requiredEdge curve", () => {
       );
 
     const fair = 1 / 0.7 ** 3;
-    const highTotal = 2.05 ** 3;
-    const lowTotal = 1.85 ** 3;
-    expect(edgeSurplus(highTotal, fair)).toBeGreaterThan(
-      edgeSurplus(lowTotal, fair) * 0.85
-    );
-
-    const { bets } = buildMultis([...mk("Ladbrokes", 2.05), ...mk("Unibet", 2.35)], 8);
+    const { bets } = buildMultis([...mk("Ladbrokes", 2.15), ...mk("Unibet", 2.35)], 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeTruthy();
     expect(["Unibet", "Ladbrokes"]).toContain(main!.bestBookie);

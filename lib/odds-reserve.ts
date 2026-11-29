@@ -9,7 +9,12 @@ export function oddsReserveCredits(): number {
   return Number.isFinite(n) && n >= 0 ? n : DEFAULT_ODDS_RESERVE_CREDITS;
 }
 
-/** `publish_now` spends to full-slate cost only; scheduled pulls keep `ODDS_RESERVE_CREDITS`. */
-export function oddsPullReserveCredits(publishNow: boolean): number {
-  return publishNow ? 0 : oddsReserveCredits();
+/** Evening full-slate publish spends reserve; other scheduled pulls keep `ODDS_RESERVE_CREDITS`. */
+export function oddsPullReserveCredits(
+  publishNow: boolean,
+  trigger?: string
+): number {
+  if (publishNow) return 0;
+  if (trigger === "scheduled_950" || trigger === "scheduled_9pm") return 0;
+  return oddsReserveCredits();
 }

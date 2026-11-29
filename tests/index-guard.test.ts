@@ -47,7 +47,7 @@ describe("index schedule metadata", () => {
     expect(new Date(iso).getTime()).toBeGreaterThan(now.getTime());
   });
 
-  it("nextPublishAt lands on 21:00 Sydney", () => {
+  it("nextPublishAt lands on 21:50 Sydney", () => {
     const now = new Date("2026-11-26T05:15:00.000Z");
     const iso = nextSydneyPublishIso(now);
     const hour = Number(
@@ -57,7 +57,15 @@ describe("index schedule metadata", () => {
         hour12: false,
       })
     );
+    const minute = Number(
+      new Date(iso).toLocaleString("en-AU", {
+        timeZone: "Australia/Sydney",
+        minute: "numeric",
+        hour12: false,
+      })
+    );
     expect(hour).toBe(21);
+    expect(minute).toBe(50);
   });
 
   it("buildDataIndex exposes nextPublishAt, nextSlateDate, firstTipAt", () => {
@@ -92,13 +100,14 @@ describe("index schedule metadata", () => {
     expect(index.firstTipAt).toBe("2026-11-26T02:30:00.000Z");
   });
 
-  it("workflow has 10+11 UTC evening slots for Sydney 21:00", () => {
+  it("workflow has 9:50pm evening crons and JSON refresh band", () => {
     const yml = fs.readFileSync(
       path.join(process.cwd(), ".github/workflows/pipeline.yml"),
       "utf8"
     );
-    expect(yml).toMatch(/0 10 \* \* \*/);
-    expect(yml).toMatch(/0 11 \* \* \*/);
+    expect(yml).toMatch(/35 10 \* \* \*/);
+    expect(yml).toMatch(/52 10 \* \* \*/);
     expect(yml).toMatch(/0,30 10,11,/);
+    expect(yml).not.toMatch(/cron: "0 10 \* \* \*"/);
   });
 });

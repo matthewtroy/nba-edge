@@ -190,7 +190,7 @@ function checkTypeRules(
   }
 
   if (type === "mainPlay") {
-    if (legs.length < 2 || legs.length > 3) issues.push(`Main Play: ${legs.length} legs (need 2–3)`);
+    if (legs.length < 2 || legs.length > 4) issues.push(`Main Play: ${legs.length} legs (need 2–4)`);
     const band = bandGateIssue(
       "Main Play",
       shownTotal,

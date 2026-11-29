@@ -16,7 +16,7 @@ export function mainPlayInSweetSpot(total: number): boolean {
   return total >= MAIN_PLAY_SWEET_MIN && total <= MAIN_PLAY_SWEET_MAX;
 }
 
-/** Rank Main Play: card tier → sweet band → EV (p×total) → fewer legs → surplus tie-break. */
+/** Rank Main Play: card tier → EV (p×total) → leg count. */
 export function compareMainPlayCandidates(
   a: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null },
   b: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null }
@@ -24,16 +24,12 @@ export function compareMainPlayCandidates(
   const aRank = a.cardTier ? TIER_RANK[a.cardTier] : 0;
   const bRank = b.cardTier ? TIER_RANK[b.cardTier] : 0;
   if (aRank !== bRank) return bRank - aRank;
-  const aSweet = mainPlayInSweetSpot(a.total);
-  const bSweet = mainPlayInSweetSpot(b.total);
-  if (aSweet !== bSweet) return aSweet ? -1 : 1;
   const evA = a.p * a.total;
   const evB = b.p * b.total;
   if (Math.abs(evB - evA) > 1e-12) return evB - evA;
   const aLegs = a.legCount ?? 0;
   const bLegs = b.legCount ?? 0;
-  if (aLegs !== bLegs) return aLegs - bLegs;
-  if (Math.abs(b.surplus - a.surplus) > 1e-12) return b.surplus - a.surplus;
+  if (aLegs !== bLegs) return bLegs - aLegs;
   return b.total - a.total;
 }
 
