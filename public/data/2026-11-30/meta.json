@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T14:11:07.745Z",
+  "lastUpdated": "2026-11-29T16:19:21.433Z",
   "oddsLastPulled": "2026-11-29T11:31:31.011Z",
   "sources": {
     "espn": "ok",
@@ -18,11 +18,11 @@
     "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
     "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
+    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Stephen Curry (Golden State Warriors): top modeled delta +0.5 pts on Brandon Williams (below display threshold)",
+    "Stephen Curry (Golden State Warriors): no redistribution reasons on slate legs",
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
@@ -39,6 +39,7 @@
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Julian Reese (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
     "OG Anunoby (New York Knicks): no redistribution reasons on slate legs",
     "Jonathan Isaac (Orlando Magic): no redistribution reasons on slate legs",
@@ -61,7 +62,6 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Tre Donaldson (Miami Heat): no redistribution reasons on slate legs",
     "Vladislav Goldin (Miami Heat): no redistribution reasons on slate legs",
-    "Khalifa Diop (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Dillon Mitchell (Boston Celtics): no redistribution reasons on slate legs",
     "Bronny James (Los Angeles Lakers): no redistribution reasons on slate legs",
     "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -79,8 +79,8 @@
     "Sean Pedulla (Sacramento Kings): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 203,
-  "modelSanityFailures": 7,
-  "formGuardExcludedCount": 369,
+  "modelSanityFailures": 5,
+  "formGuardExcludedCount": 357,
   "gameOddsPriceAge": {
     "401910051": "Prices from 10:31 pm",
     "401910052": "Prices from 10:31 pm",
@@ -95,36 +95,34 @@
   },
   "slateTipDate": "2026-11-30",
   "whatChanged": [
-    "Duncan Robinson out → Daniss Jenkins +2.6 pts",
-    "Dejounte Murray out → Trendon Watford +0.9 pts"
+    "Duncan Robinson out → Daniss Jenkins +2.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_09_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_11_15AM.pdf",
   "pricedLegCounts": {
-    "pts": {
-      "total": 519,
-      "priced": 448
-    },
     "reb": {
-      "total": 483,
-      "priced": 339
+      "total": 460,
+      "priced": 323
+    },
+    "pts": {
+      "total": 592,
+      "priced": 505
     },
     "ast": {
-      "total": 342,
-      "priced": 240
-    },
-    "3pm": {
-      "total": 549,
-      "priced": 436
+      "total": 324,
+      "priced": 231
     },
     "q1reb": {
-      "total": 90,
+      "total": 76,
       "priced": 0
+    },
+    "3pm": {
+      "total": 515,
+      "priced": 414
     }
   },
   "officialCard": {
     "lockedAt": "2026-11-29T15:40:44.112Z",
     "publishedAt": "2026-11-29T10:47:27.061Z",
-    "republishedAt": "2026-11-29T15:40:44.112Z",
     "slateDate": "2026-11-30",
     "bookie": "Ladbrokes"
   },

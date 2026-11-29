@@ -8,12 +8,12 @@
         "5104157-q1reb-3",
         "4222252-q1reb-2",
         "4065648-q1reb-3",
-        "4396971-q1reb-2",
-        "3112335-q1reb-3"
+        "4433136-q1reb-2",
+        "4396971-q1reb-2"
       ],
-      "combinedProbability": 0.06376142417212513,
-      "combinedFairPrice": 15.68,
-      "combinedTakeAt": 16.93,
+      "combinedProbability": 0.06334617556143071,
+      "combinedFairPrice": 15.79,
+      "combinedTakeAt": 17.05,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "diamond"
@@ -28,7 +28,7 @@
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No bookie with 2+ Double Up legs at edge (best =0)"
+      "reason": "No Double Up legs at Bronze+ edge (best =0)"
     },
     {
       "type": "booster",
@@ -48,7 +48,7 @@
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No angle longshot @ one bookie ($30–150, 2–4 legs, edge or narrative)"
+      "reason": "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)"
     }
   ]
 }

@@ -4,22 +4,20 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
-        "4702382-pts-10",
-        "4278039-pts-20",
+        "4433136-reb-10",
         "4278053-pts-15",
-        "3448-pts-15"
+        "4278039-pts-20",
+        "4432165-reb-5"
       ],
-      "combinedProbability": 0.1506859515,
-      "combinedFairPrice": 6.64,
-      "combinedTakeAt": 7.17,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 17.24,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 17.24,
+      "combinedProbability": 0.12752730759999997,
+      "combinedFairPrice": 7.84,
+      "combinedTakeAt": 8.47,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 16.66,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 16.66,
       "bookieTotals": {
-        "TAB": 9.07,
-        "Ladbrokes": 17.24,
-        "Neds": 17.24
+        "Sportsbet": 16.66
       },
       "summary": "4 starter main lines",
       "cardTier": "radiant"
@@ -28,79 +26,60 @@
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "4702382-pts-10",
-        "5104157-pts-25"
+        "4278053-pts-15"
       ],
-      "combinedProbability": 0.5775750000000001,
-      "combinedFairPrice": 1.73,
-      "combinedTakeAt": 1.87,
+      "combinedProbability": 0.659,
+      "combinedFairPrice": 1.52,
+      "combinedTakeAt": 1.64,
       "buildBookie": "Neds",
-      "buildBookieTotal": 2.19,
+      "buildBookieTotal": 1.83,
       "bestBookie": "Neds",
-      "bestBookieTotal": 2.19,
+      "bestBookieTotal": 1.83,
       "bookieTotals": {
-        "TAB": 2.02,
-        "Ladbrokes": 2.19,
-        "Neds": 2.19
+        "Sportsbet": 1.76,
+        "TAB": 1.75,
+        "Ladbrokes": 1.83,
+        "Neds": 1.83,
+        "PointsBet": 1.71,
+        "Betr": 1.71,
+        "Picklebet": 1.7,
+        "Bet Right": 1.7
       },
-      "summary": "2 legs · aim ~$2 @ one bookie",
+      "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "legs": [
-        "4702382-pts-15",
-        "4278039-pts-20",
-        "4278053-pts-15",
-        "3448-pts-20"
-      ],
-      "combinedProbability": 0.03942999313,
-      "combinedFairPrice": 25.36,
-      "combinedTakeAt": 27.39,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 114.85,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 114.85,
-      "bookieTotals": {
-        "TAB": 35.26,
-        "Ladbrokes": 114.85,
-        "Neds": 114.85
-      },
-      "stakeUnits": 0.05,
-      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Ladbrokes) · Trixie if treble ≥60",
-      "cardTier": "diamond"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
       "legs": [
         "4601025-3pm-1",
-        "4433136-pts-10",
+        "4433136-reb-10",
+        "3945274-pts-30",
+        "4065648-pts-20",
         "5037871-pts-10",
-        "4845367-ast-5",
         "4566434-pts-20",
         "4869342-ast-5",
-        "4433134-pts-20",
+        "4397183-pts-10",
         "4431767-pts-10",
+        "4433134-pts-20",
         "4277956-pts-10",
         "4066648-pts-10",
         "3448-pts-10",
-        "4594327-pts-10",
-        "5142620-ast-5"
+        "5142620-ast-5",
+        "4594327-pts-10"
       ],
-      "combinedProbability": 0.05418325814962631,
-      "combinedFairPrice": 18.46,
-      "combinedTakeAt": 19.94,
+      "combinedProbability": 0.02612996491966112,
+      "combinedFairPrice": 38.27,
+      "combinedTakeAt": 41.33,
       "buildBookie": "TABtouch",
-      "buildBookieTotal": 64.29,
+      "buildBookieTotal": 172.35,
       "bestBookie": "TABtouch",
-      "bestBookieTotal": 64.29,
+      "bestBookieTotal": 172.35,
       "bookieTotals": {
-        "TABtouch": 64.29,
-        "Ladbrokes": 53.53,
-        "Neds": 53.53,
-        "Unibet": 53.14
+        "TABtouch": 172.35,
+        "Ladbrokes": 125.14,
+        "Neds": 125.14,
+        "Unibet": 138.11
       },
       "crossGameGroups": [
         {
@@ -114,15 +93,16 @@
           "gameId": "401910051",
           "status": "included",
           "legs": [
-            "4433136-pts-10"
+            "4433136-reb-10",
+            "3945274-pts-30"
           ]
         },
         {
           "gameId": "401910052",
           "status": "included",
           "legs": [
-            "5037871-pts-10",
-            "4845367-ast-5"
+            "4065648-pts-20",
+            "5037871-pts-10"
           ]
         },
         {
@@ -142,15 +122,16 @@
           "gameId": "401910056",
           "status": "included",
           "legs": [
-            "4869342-ast-5"
+            "4869342-ast-5",
+            "4397183-pts-10"
           ]
         },
         {
           "gameId": "401910057",
           "status": "included",
           "legs": [
-            "4433134-pts-20",
-            "4431767-pts-10"
+            "4431767-pts-10",
+            "4433134-pts-20"
           ]
         },
         {
@@ -172,31 +153,36 @@
           "gameId": "401910060",
           "status": "included",
           "legs": [
-            "4594327-pts-10",
-            "5142620-ast-5"
+            "5142620-ast-5",
+            "4594327-pts-10"
           ]
         }
       ],
-      "summary": "9 games @ TABtouch (5 games @ 1 leg — no clash-free pair)",
+      "summary": "9 games @ TABtouch (3 games @ 1 leg — no clash-free pair)",
       "cardTier": "bronze"
     },
     {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
+      "type": "boostSgm",
+      "label": "Best SGM",
       "legs": [
-        "3136195-q1reb-3",
-        "3155942-q1reb-2",
-        "5104157-q1reb-3",
-        "4066648-q1reb-2",
-        "4433136-q1reb-2",
-        "4066383-q1reb-2"
+        "5144091-ast-5",
+        "4277956-pts-10"
       ],
-      "combinedProbability": 0.07652721340330149,
-      "combinedFairPrice": 13.07,
-      "combinedTakeAt": 14.12,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "bronze"
+      "combinedProbability": 0.5193650000000001,
+      "combinedFairPrice": 1.93,
+      "combinedTakeAt": 2.08,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 3,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 3,
+      "bookieTotals": {
+        "TABtouch": 2.82,
+        "Ladbrokes": 3,
+        "Neds": 3,
+        "Unibet": 2.76
+      },
+      "cardTier": "diamond",
+      "summary": "Pelicans @ Blazers · Value · bookie total $1.5–4"
     },
     {
       "type": "longshot",
@@ -205,9 +191,9 @@
         "5104157-pts-40",
         "3936299-pts-35"
       ],
-      "combinedProbability": 0.038544,
-      "combinedFairPrice": 25.94,
-      "combinedTakeAt": 28.02,
+      "combinedProbability": 0.026425999999999998,
+      "combinedFairPrice": 37.84,
+      "combinedTakeAt": 40.87,
       "buildBookie": "Picklebet",
       "buildBookieTotal": 72,
       "bestBookie": "Picklebet",
@@ -222,24 +208,31 @@
         "Bet Right": 72
       },
       "summary": "2 legs · EV-ranked @ Picklebet"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "3136195-q1reb-3",
+        "3448-q1reb-2",
+        "3155942-q1reb-2",
+        "5104157-q1reb-3",
+        "3032977-q1reb-3",
+        "4433136-q1reb-2"
+      ],
+      "combinedProbability": 0.12120577397557518,
+      "combinedFairPrice": 8.25,
+      "combinedTakeAt": 8.91,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "bronze"
     }
   ],
   "notBuilt": [
     {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "Clash rule: Stephon Castle: same player twice",
-      "players": [
-        "Stephon Castle"
-      ]
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "Clash rule: Stephon Castle: same player twice",
-      "players": [
-        "Stephon Castle"
-      ]
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Walker Kessler Over 9.5 reb @ Sportsbet: no higher rung; Davion Mitchell Over 14.5 pts @ Sportsbet: next rung offered (1); Nickeil Alexander-Walker Over 19.5 pts @ Sportsbet: next rung offered (1); Jalen Suggs Over 4.5 reb @ Sportsbet: 1 higher rung(s), none priced)"
     }
   ]
 }
