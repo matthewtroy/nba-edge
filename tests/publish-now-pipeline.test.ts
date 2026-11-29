@@ -4,6 +4,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import {
   countPropsListedGames,
   eventHasAuPlayerProps,
+  formatPublishSkipAdminLine,
   publishNowProbeSkipMessage,
   publishNowReady,
   PUBLISH_NOW_MIN_GAMES,
@@ -14,9 +15,14 @@ import { shouldShowSlateBuildingScreen } from "../lib/slate-building-mode";
 import { skipOfficialPublishOnRun } from "../lib/pipeline-run-opts";
 import type { SlateGame } from "../lib/types";
 
-const game = (id: string, home: string, away: string): SlateGame => ({
+const game = (
+  id: string,
+  home: string,
+  away: string,
+  startTime = "2026-11-28T02:00:00.000Z"
+): SlateGame => ({
   id,
-  startTime: "2026-11-28T02:00:00.000Z",
+  startTime,
   startTimeSydney: "1:00 pm",
   homeTeam: home,
   awayTeam: away,
@@ -29,19 +35,30 @@ const game = (id: string, home: string, away: string): SlateGame => ({
 
 describe("publish_now probe", () => {
   const events = [
-    { id: "ev1", home_team: "Boston Celtics", away_team: "New York Knicks" },
-    { id: "ev2", home_team: "Los Angeles Lakers", away_team: "Phoenix Suns" },
+    {
+      id: "ev1",
+      home_team: "Boston Celtics",
+      away_team: "New York Knicks",
+      commence_time: "2026-11-28T02:00:00.000Z",
+    },
+    {
+      id: "ev2",
+      home_team: "Los Angeles Lakers",
+      away_team: "Phoenix Suns",
+      commence_time: "2026-11-28T04:00:00.000Z",
+    },
   ];
 
   it("counts matched games when AU probe has props", () => {
     const slate = [
       game("g1", "Celtics", "Knicks"),
-      game("g2", "Lakers", "Suns"),
+      game("g2", "Lakers", "Suns", "2026-11-28T04:00:00.000Z"),
       game("g3", "Heat", "Bulls"),
     ];
-    expect(
-      countPropsListedGames(slate, events, "ev1", true)
-    ).toEqual({ listed: 2, total: 3 });
+    expect(countPropsListedGames(slate, events, true)).toEqual({
+      listed: 2,
+      total: 3,
+    });
     expect(publishNowReady(2)).toBe(false);
     expect(publishNowReady(PUBLISH_NOW_MIN_GAMES)).toBe(true);
   });
@@ -51,6 +68,20 @@ describe("publish_now probe", () => {
       "publish_now skipped: props listed for 3/11 games"
     );
     expect(publishNowReady(7)).toBe(false);
+  });
+
+  it("formats admin skip line for meta.json", () => {
+    const line = formatPublishSkipAdminLine({
+      probedGames: [
+        { homeTeam: "Celtics", awayTeam: "Knicks", hasProps: false },
+        { homeTeam: "Lakers", awayTeam: "Suns", hasProps: false },
+        { homeTeam: "Heat", awayTeam: "Bulls", hasProps: false },
+      ],
+      checkedAt: "2026-11-29T10:18:00.000Z",
+      reason: "props",
+    });
+    expect(line).toMatch(/checked 3 games at/);
+    expect(line).toMatch(/props not listed yet/);
   });
 
   it("detects AU player_points on probe payload", () => {
@@ -192,7 +223,14 @@ describe("publish_now run-live probe path", () => {
 
   it("probe-only path makes zero budgeted odds pulls when <8 games", async () => {
     vi.doMock("../scripts/publish-now-probe.js", () => ({
-      runPublishNowProbe: vi.fn().mockResolvedValue({ listed: 2, total: 10, remaining: 400 }),
+      runPublishNowProbe: vi.fn().mockResolvedValue({
+        listed: 2,
+        total: 10,
+        remaining: 400,
+        probedGames: [],
+        anyProbedHasProps: false,
+        creditsUsed: 1,
+      }),
     }));
     const { runPublishNowProbe } = await import("../scripts/publish-now-probe.js");
     const probe = await runPublishNowProbe("key", [game("g1", "Celtics", "Knicks")]);

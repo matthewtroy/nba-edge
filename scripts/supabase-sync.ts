@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { DEFAULT_ODDS_MONTHLY_LIMIT } from "../lib/odds-credits-resolve.js";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types.js";
 import type { DefenseRatingsBundle } from "../lib/defense-ratings.js";
 import type { ModelPlayer } from "./model-engine.js";
@@ -649,17 +650,27 @@ export async function loadOddsBudgetFromSupabase(
       last_credits_per_game: number | null;
     }>("odds_budget", { month_key: monthKey });
     if (!row) {
-      return { monthlyLimit: 500, resetDay: 1, pretipPull: false, creditsPerGame: 10 };
+      return {
+        monthlyLimit: DEFAULT_ODDS_MONTHLY_LIMIT,
+        resetDay: 1,
+        pretipPull: false,
+        creditsPerGame: 10,
+      };
     }
     return {
-      monthlyLimit: row.credits_monthly ?? 500,
+      monthlyLimit: row.credits_monthly ?? DEFAULT_ODDS_MONTHLY_LIMIT,
       resetDay: row.reset_day ?? 1,
       pretipPull: row.pretip_pull ?? false,
       creditsRemaining: row.credits_remaining ?? undefined,
       creditsPerGame: row.last_credits_per_game ?? 10,
     };
   } catch {
-    return { monthlyLimit: 500, resetDay: 1, pretipPull: false, creditsPerGame: 10 };
+    return {
+      monthlyLimit: DEFAULT_ODDS_MONTHLY_LIMIT,
+      resetDay: 1,
+      pretipPull: false,
+      creditsPerGame: 10,
+    };
   }
 }
 
@@ -676,7 +687,7 @@ export async function upsertOddsBudgetForMonth(
 ): Promise<void> {
   const existing = await loadOddsBudgetFromSupabase(client, monthKey);
   const base = existing ?? {
-    monthlyLimit: 500,
+    monthlyLimit: DEFAULT_ODDS_MONTHLY_LIMIT,
     resetDay: 1,
     pretipPull: false,
     creditsPerGame: 10,

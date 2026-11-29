@@ -1,12 +1,20 @@
 import type { SlateGame } from "./types.js";
+import {
+  matchOddsEventIdForGame,
+  type OddsEventRow,
+} from "./odds-team-match.js";
+
+export { matchOddsEventIdForGame, type OddsEventRow };
+export { oddsTeamMatchesSlate, commenceTimeMatchesSlate } from "./odds-team-match.js";
 
 export const PUBLISH_NOW_MIN_GAMES = 8;
+export const PUBLISH_NOW_MAX_PROBE_GAMES = 3;
 
-export type OddsEventRow = {
-  id: string;
-  home_team: string;
-  away_team: string;
-  commence_time?: string;
+export type ProbedGameRow = {
+  homeTeam: string;
+  awayTeam: string;
+  hasProps: boolean;
+  eventId?: string;
 };
 
 /** True when AU bookmakers return at least one core player prop market. */
@@ -31,33 +39,25 @@ export function eventHasAuPlayerProps(data: unknown): boolean {
   return false;
 }
 
-function teamToken(name: string): string {
-  return name.toLowerCase().split(" ").pop() ?? name;
-}
-
-export function matchOddsEventIdForGame(
-  game: SlateGame,
+export function matchedSlateGamesForProbe(
+  slate: SlateGame[],
   events: OddsEventRow[]
-): string | undefined {
-  const home = teamToken(game.homeTeam);
-  const away = teamToken(game.awayTeam);
-  const hit = events.find(
-    (ev) =>
-      teamToken(ev.home_team).includes(home) ||
-      home.includes(teamToken(ev.home_team)) ||
-      teamToken(ev.away_team).includes(away) ||
-      away.includes(teamToken(ev.away_team))
-  );
-  return hit?.id;
+): SlateGame[] {
+  const sorted = [...slate]
+    .filter((g) => Boolean(matchOddsEventIdForGame(g, events)))
+    .sort(
+      (a, b) =>
+        new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
+    );
+  return sorted.slice(0, PUBLISH_NOW_MAX_PROBE_GAMES);
 }
 
 /**
- * After one AU props probe, count slate games with props listed (matched events on the board).
+ * After probe, count slate games with props listed (matched events on the board).
  */
 export function countPropsListedGames(
   slate: SlateGame[],
   events: OddsEventRow[],
-  probedEventId: string | undefined,
   probedHasAuProps: boolean
 ): { listed: number; total: number } {
   const total = slate.length;
@@ -76,4 +76,24 @@ export function publishNowProbeSkipMessage(listed: number, total: number): strin
 
 export function publishNowReady(listed: number, minGames = PUBLISH_NOW_MIN_GAMES): boolean {
   return listed >= minGames;
+}
+
+/** Admin Home line under draft banner. */
+export function formatPublishSkipAdminLine(opts: {
+  probedGames: ProbedGameRow[];
+  checkedAt: string;
+  reason?: "props" | "credits" | "scheduled";
+}): string {
+  const n = opts.probedGames.length;
+  const tip = new Date(opts.checkedAt);
+  const time = tip.toLocaleTimeString("en-AU", {
+    timeZone: "Australia/Sydney",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  if (opts.reason === "credits") {
+    return `Card not published: not enough odds credits (checked ${n} games at ${time})`;
+  }
+  return `Card not published: props not listed yet (checked ${n} games at ${time})`;
 }

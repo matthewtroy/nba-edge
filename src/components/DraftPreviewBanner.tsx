@@ -8,10 +8,12 @@ import {
 
 interface Props {
   index: DataIndexFile | null;
+  /** Admin-only publish_now / scheduled skip line from meta.json */
+  publishSkipReason?: string;
 }
 
 /** Slim banner for admin-only draft multis / SGMs before official publish. */
-export function DraftPreviewBanner({ index }: Props) {
+export function DraftPreviewBanner({ index, publishSkipReason }: Props) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
@@ -49,6 +51,14 @@ export function DraftPreviewBanner({ index }: Props) {
       {parts && !parts.done && reduced ? (
         <p className="text-[11px] text-amber-100/70 mt-0.5 tabular-nums">
           {formatCountdownClock(parts)}
+        </p>
+      ) : null}
+      {publishSkipReason ? (
+        <p
+          className="text-[11px] text-amber-100/75 mt-1 leading-snug"
+          data-testid="publish-skip-reason"
+        >
+          {publishSkipReason}
         </p>
       ) : null}
     </section>

@@ -136,7 +136,12 @@ export function TodayScreen({
         />
       </div>
 
-      {adminDraftPreview ? <DraftPreviewBanner index={data.index} /> : null}
+      {adminDraftPreview ? (
+        <DraftPreviewBanner
+          index={data.index}
+          publishSkipReason={data.meta.publishSkipReason}
+        />
+      ) : null}
 
       {building && !adminDraftPreview ? (
         <TomorrowSlateTease

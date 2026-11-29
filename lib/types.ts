@@ -223,6 +223,10 @@ export interface MetaJson {
   reasonsAtTip?: ReasonAtTipSnapshot[];
   /** Data-branch commit (before first tip) that started-game legs are frozen to. */
   reasonsFrozenFrom?: ReasonsFrozenFrom;
+  /** Why publish_now / 9pm scheduled skipped official card (admin visibility). */
+  publishSkipReason?: string;
+  probedGames?: { homeTeam: string; awayTeam: string; hasProps: boolean; eventId?: string }[];
+  publishCheckedAt?: string;
 }
 
 export interface ReasonsFrozenFrom {

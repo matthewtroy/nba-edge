@@ -6,6 +6,7 @@ import {
   oddsMarketsForEventPull,
 } from "../../lib/odds-coverage.js";
 import type { SlateGame } from "../../lib/types.js";
+import { matchOddsEventIdForGame } from "../../lib/odds-team-match.js";
 
 export { ODDS_CORE_MARKETS, ODDS_THREES_MARKETS };
 
@@ -20,20 +21,11 @@ export async function listOddsEvents(
   return { events, remaining: remaining ? Number(remaining) : undefined };
 }
 
-function teamToken(name: string): string {
-  return name.toLowerCase().split(" ").pop() ?? name;
-}
-
-export function matchOddsEventId(game: SlateGame, events: { id: string; home_team: string; away_team: string }[]): string | undefined {
-  const home = teamToken(game.homeTeam);
-  const away = teamToken(game.awayTeam);
-  const hit = events.find(
-    (e) =>
-      teamToken(e.home_team).includes(home) ||
-      home.includes(teamToken(e.home_team)) ||
-      (teamToken(e.away_team).includes(away) || away.includes(teamToken(e.away_team)))
-  );
-  return hit?.id;
+export function matchOddsEventId(
+  game: SlateGame,
+  events: { id: string; home_team: string; away_team: string; commence_time?: string }[]
+): string | undefined {
+  return matchOddsEventIdForGame(game, events);
 }
 
 export async function fetchOddsForEvent(

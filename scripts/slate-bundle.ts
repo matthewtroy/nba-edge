@@ -69,6 +69,9 @@ export interface SlateBundleInput {
   defense?: DefenseRatingsBundle;
   matchupSignalsEnabled?: boolean;
   positionRanks?: PlayerPositionRankMap;
+  publishSkipReason?: string;
+  probedGames?: import("../lib/types.js").MetaJson["probedGames"];
+  publishCheckedAt?: string;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -231,6 +234,13 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
       : {}),
     ...(meta.gameOddsLabels ? { gameOddsLabels: meta.gameOddsLabels } : {}),
     ...(meta.gameOddsPriceAge ? { gameOddsPriceAge: meta.gameOddsPriceAge } : {}),
+    ...(input.publishSkipReason
+      ? {
+          publishSkipReason: input.publishSkipReason,
+          probedGames: input.probedGames,
+          publishCheckedAt: input.publishCheckedAt,
+        }
+      : {}),
   };
 
   if (

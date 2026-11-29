@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ADMIN_STORAGE_KEY,
   readAdminDeviceFlag,
@@ -10,12 +10,24 @@ export { ADMIN_STORAGE_KEY };
 export const readAdminMode = readAdminDeviceFlag;
 
 export function useAdminMode(): boolean {
-  const [admin] = useState(() => {
+  const [admin, setAdmin] = useState(() => {
     try {
       return readAdminDeviceFlag(window.location.search, window.localStorage);
     } catch {
       return false;
     }
   });
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setAdmin(readAdminDeviceFlag(window.location.search, window.localStorage));
+      } catch {
+        setAdmin(false);
+      }
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
   return admin;
 }

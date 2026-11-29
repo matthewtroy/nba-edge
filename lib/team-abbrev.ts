@@ -2,7 +2,7 @@ import type { SlateGame } from "./types.js";
 import { gameStartTimeSydney } from "./sydney.js";
 
 /** Full ESPN displayName → NBA tricode (stable for matchup subtitles). */
-const NAME_TO_TRICODE: Record<string, string> = {
+export const NAME_TO_TRICODE: Record<string, string> = {
   "Atlanta Hawks": "ATL",
   "Boston Celtics": "BOS",
   "Brooklyn Nets": "BKN",

@@ -54,8 +54,13 @@ import {
 } from "./supabase-sync.js";
 import { ensurePlayerTracking } from "../lib/player-tracking-fetch.js";
 
+import {
+  DEFAULT_ODDS_MONTHLY_LIMIT,
+  effectiveCreditsRemaining,
+} from "../lib/odds-credits-resolve.js";
+
 const DEFAULT_ODDS_BUDGET: OddsBudgetConfig = {
-  monthlyLimit: 500,
+  monthlyLimit: DEFAULT_ODDS_MONTHLY_LIMIT,
   resetDay: 1,
   pretipPull: false,
   creditsPerGame: 10,
@@ -173,8 +178,10 @@ import {
   oddsMapsFromPublished,
 } from "./fetch-published-data.js";
 import {
+  formatPublishSkipAdminLine,
   publishNowProbeSkipMessage,
   publishNowReady,
+  type ProbedGameRow,
 } from "../lib/publish-now-probe.js";
 import { runPublishNowProbe } from "./publish-now-probe.js";
 
@@ -589,6 +596,12 @@ export async function runLivePipeline(
 
   let publishNowProbeOnly = false;
   let fullSlateOddsIncomplete = false;
+  type PublishVisibility = {
+    publishSkipReason?: string;
+    probedGames?: ProbedGameRow[];
+    publishCheckedAt?: string;
+  };
+  let publishVisibility: PublishVisibility | undefined;
   if (publishNow && nextSlateGamesEarly.length && apiKey) {
     const probe = await runPublishNowProbe(apiKey, nextSlateGamesEarly);
     if (probe.remaining != null) {
@@ -596,9 +609,19 @@ export async function runLivePipeline(
       cache.creditsRemainingAt = now.toISOString();
     }
     console.log(oddsCreditsLogLine(cache));
+    const checkedAt = now.toISOString();
     if (!publishNowReady(probe.listed)) {
       console.log(publishNowProbeSkipMessage(probe.listed, probe.total));
       publishNowProbeOnly = true;
+      publishVisibility = {
+        publishSkipReason: formatPublishSkipAdminLine({
+          probedGames: probe.probedGames,
+          checkedAt,
+          reason: "props",
+        }),
+        probedGames: probe.probedGames,
+        publishCheckedAt: checkedAt,
+      };
     }
   } else if (publishNow && !apiKey) {
     console.log("publish_now skipped: no ODDS_API_KEY");
@@ -623,6 +646,14 @@ export async function runLivePipeline(
     if (supabaseClient) {
       const fromDb = await loadOddsBudgetFromSupabase(supabaseClient, monthKey);
       budgetFromDb = fromDb ? { ...DEFAULT_ODDS_BUDGET, ...fromDb } : { ...DEFAULT_ODDS_BUDGET };
+      const merged = effectiveCreditsRemaining(
+        cache.creditsRemaining,
+        budgetFromDb.creditsRemaining
+      );
+      if (merged != null) {
+        budgetFromDb.creditsRemaining = merged;
+        cache.creditsRemaining = merged;
+      }
     }
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
@@ -706,7 +737,11 @@ export async function runLivePipeline(
     sources.odds = "stale";
   } else if (
     cache.creditsRemaining != null &&
-    shouldPauseOdds(cache.creditsRemaining, budgetFromDb?.monthlyLimit ?? 500, pullReserveCredits)
+    shouldPauseOdds(
+      cache.creditsRemaining,
+      budgetFromDb?.monthlyLimit ?? DEFAULT_ODDS_MONTHLY_LIMIT,
+      pullReserveCredits
+    )
   ) {
     sources.odds = "paused (credit limit)";
   } else if (pullTrigger) {
@@ -735,11 +770,13 @@ export async function runLivePipeline(
         cache,
         now,
         budget: {
-          monthlyLimit: budgetFromDb?.monthlyLimit ?? 500,
+          monthlyLimit: budgetFromDb?.monthlyLimit ?? DEFAULT_ODDS_MONTHLY_LIMIT,
           resetDay: budgetFromDb?.resetDay ?? 1,
           pretipPull: budgetFromDb?.pretipPull ?? false,
-          creditsRemaining:
-            budgetFromDb?.creditsRemaining ?? cache.creditsRemaining,
+          creditsRemaining: effectiveCreditsRemaining(
+            cache.creditsRemaining,
+            budgetFromDb?.creditsRemaining
+          ),
           creditsPerGame: budgetFromDb?.creditsPerGame ?? 10,
           reserveCredits: pullReserveCredits,
         },
@@ -790,10 +827,21 @@ export async function runLivePipeline(
           pull.pulledGameIds.size === 0
         ) {
           fullSlateOddsIncomplete = true;
+          if ((publishNow || pullTrigger === "scheduled_9pm") && !publishVisibility) {
+            const checkedAt = now.toISOString();
+            publishVisibility = {
+              publishSkipReason: formatPublishSkipAdminLine({
+                probedGames: [],
+                checkedAt,
+                reason: "credits",
+              }),
+              publishCheckedAt: checkedAt,
+            };
+          }
         }
         if (supabaseClient && pull.creditsUsed > 0) {
           await saveOddsBudgetAfterPull(supabaseClient, monthKey, {
-            monthlyLimit: budgetFromDb?.monthlyLimit ?? 500,
+            monthlyLimit: budgetFromDb?.monthlyLimit ?? DEFAULT_ODDS_MONTHLY_LIMIT,
             resetDay: budgetFromDb?.resetDay ?? 1,
             pretipPull: budgetFromDb?.pretipPull ?? false,
             creditsRemaining: pull.creditsRemaining,
@@ -918,6 +966,13 @@ export async function runLivePipeline(
         publishNowProbeOnly ||
         (fullSlateOddsIncomplete && tip === nextSlateTip),
       publishNow: publishNow && !publishNowProbeOnly && tip === nextSlateTip,
+      ...(tip === nextSlateTip && publishVisibility
+        ? {
+            publishSkipReason: publishVisibility.publishSkipReason,
+            probedGames: publishVisibility.probedGames,
+            publishCheckedAt: publishVisibility.publishCheckedAt,
+          }
+        : {}),
       defense: defenseBundle,
       matchupSignalsEnabled,
       positionRanks,
