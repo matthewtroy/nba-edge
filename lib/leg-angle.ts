@@ -10,6 +10,14 @@ import {
   isOpponentBigInjuryLine,
 } from "./injury-reason.js";
 import { isSupportiveReason } from "./leg-reason-supportive.js";
+import { matchupCountsAsAngle } from "./angle-first-config.js";
+import type { AngleFirstContext } from "./angle-first-official.js";
+import {
+  absenceAnglesFromContext,
+  meaningfulAbsenceUplift,
+  parseBoostFromReasonText,
+} from "./leg-angle-absence-context.js";
+import { roleAnglesFromContext } from "./leg-angle-role-context.js";
 
 export type LegAngleKind = "ABSENCE" | "ROLE" | "MATCHUP";
 
@@ -56,16 +64,6 @@ function roleCausePresent(reasons: LegReason[]): boolean {
   );
 }
 
-function wwBoostLineForMarket(text: string, market: string): boolean {
-  if (!/(?:out|questionable|doubtful|probable)\s*→\s*\+[\d.]/i.test(text)) return false;
-  const stat = market.replace(/^q1/, "");
-  if (stat === "pts" || market === "q1pts") return /\+\s*[\d.]+\s*pts\b/i.test(text);
-  if (stat === "reb" || market === "q1reb") return /\+\s*[\d.]+\s*reb\b/i.test(text);
-  if (stat === "ast" || market === "q1ast") return /\+\s*[\d.]+\s*ast\b/i.test(text);
-  if (market === "3pm") return /\+\s*[\d.]+\s*(?:3pm|threes)\b/i.test(text);
-  return false;
-}
-
 function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
   const out: LegAngle[] = [];
   const combined = combineTeammateInjuryReasonForMarket(reasons, leg.market);
@@ -87,7 +85,12 @@ function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
     });
   }
   for (const r of reasons) {
-    if (wwBoostLineForMarket(r.text, leg.market) && !out.some((a) => a.text === r.text)) {
+    const boost = parseBoostFromReasonText(r.text, leg.market);
+    if (
+      boost != null &&
+      meaningfulAbsenceUplift(leg.market, boost, leg.line) &&
+      !out.some((a) => a.text === r.text)
+    ) {
       out.push({
         kind: "ABSENCE",
         text: r.text,
@@ -96,7 +99,7 @@ function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
       });
     }
     if (r.type !== "injury" && r.type !== "context" && r.type !== "other") continue;
-    if (!injuryAbsenceText(r.text) && !wwBoostLineForMarket(r.text, leg.market)) continue;
+    if (!injuryAbsenceText(r.text) && boost == null) continue;
     if (isOpponentBigInjuryLine(r.text) && leg.market === "reb") {
       out.push({
         kind: "ABSENCE",
@@ -121,28 +124,6 @@ function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
   return out;
 }
 
-function roleAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
-  if (reasons.some((r) => r.type === "roleRisk" || /^role risk:/i.test(r.text))) return [];
-  if (isPlayingMoreOnlyAngle(reasons)) return [];
-  if (!roleCausePresent(reasons)) return [];
-  const out: LegAngle[] = [];
-  for (const r of reasons) {
-    if (r.type === "tracking" && /more shots|fga|potential ast|3pa|usage/i.test(r.text)) {
-      out.push({ kind: "ROLE", text: r.text, strength: 2, evidence: "usage tracking" });
-    }
-    if (r.type === "min" && PLAYING_MORE_ONLY.test(r.text)) {
-      const cause = reasons.find(
-        (x) => x.type === "injury" && injuryAbsenceText(x.text)
-      )?.text;
-      const text = cause ? `${r.text} (${cause.split(":")[0]?.slice(0, 40)})` : r.text;
-      out.push({ kind: "ROLE", text, strength: 2, evidence: "minutes with cause" });
-    }
-    if (r.type === "angle" && /role|starter/i.test(r.text)) {
-      out.push({ kind: "ROLE", text: r.text, strength: 2 });
-    }
-  }
-  return out;
-}
 
 function matchupAngles(
   leg: PickLeg,
@@ -151,6 +132,7 @@ function matchupAngles(
   defendingTeamId: string | undefined,
   playerPosition: string | undefined
 ): LegAngle[] {
+  if (!matchupCountsAsAngle()) return [];
   const out: LegAngle[] = [];
   for (const r of reasons) {
     if (r.type !== "matchup" && r.type !== "rank" && r.type !== "pace") continue;
@@ -180,12 +162,19 @@ export function buildLegAngles(input: {
   defense?: DefenseRatingsBundle;
   defendingTeamId?: string;
   playerPosition?: string;
+  ctx?: AngleFirstContext;
 }): LegAngle[] {
   const reasons = normalizeLegReasons(input.reasons ?? input.leg.reasons ?? []);
   const seen = new Set<string>();
+  let absence = absenceAngles(input.leg, reasons);
+  if (input.ctx) {
+    absence = absenceAnglesFromContext(input.leg, input.ctx, absence);
+  }
+  const logs = input.ctx?.logsByPlayer?.get(input.leg.playerId);
+  let role = roleAnglesFromContext(input.leg, reasons, logs, []);
   const all = [
-    ...absenceAngles(input.leg, reasons),
-    ...roleAngles(input.leg, reasons),
+    ...absence,
+    ...role,
     ...matchupAngles(
       input.leg,
       reasons,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PickLeg } from "../lib/types";
 import { buildLegAngles } from "../lib/leg-angle";
+import { MATCHUP_COUNTS_AS_ANGLE } from "../lib/angle-first-config";
 
 describe("angle detection", () => {
   it("counts log W/W questionable boost as ABSENCE", () => {
@@ -24,7 +25,8 @@ describe("angle detection", () => {
     expect(angles.some((a) => a.kind === "ABSENCE")).toBe(true);
   });
 
-  it("counts matchup reason rank ≤5", () => {
+  it("excludes matchup from angles when MATCHUP_COUNTS_AS_ANGLE is false", () => {
+    expect(MATCHUP_COUNTS_AS_ANGLE).toBe(false);
     const leg: PickLeg = {
       id: "1-reb-7",
       gameId: "g",
@@ -46,6 +48,7 @@ describe("angle detection", () => {
         },
       ],
     };
-    expect(buildLegAngles({ leg }).some((a) => a.kind === "MATCHUP")).toBe(true);
+    expect(buildLegAngles({ leg }).some((a) => a.kind === "MATCHUP")).toBe(false);
   });
+
 });

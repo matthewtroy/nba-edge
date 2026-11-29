@@ -22,6 +22,7 @@ import {
 } from "./multi-combined.js";
 import { overlayForBookie } from "./bookie-edge-pool.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
+import { multiHasClash } from "./clash.js";
 
 /** Default Games tab band for Best SGM (matches preset default 1.5–4). */
 export const BEST_SGM_TAB_ODDS_MIN = GAMES_SGM_PRESETS[0]!.min;
@@ -119,17 +120,17 @@ export function pickBestSgmFromTab(
   catalog?: PickLeg[],
   band?: BestSgmPickBand
 ): BestSgmTabCandidate | null {
-  let best: BestSgmTabCandidate | null = null;
-  for (const cand of collectBestSgmTabCandidates(
+  const ranked = [...collectBestSgmTabCandidates(
     slate,
     picks,
     minEdgeFraction,
     catalog,
     band
-  )) {
-    if (!best || compareBestSgmCandidates(best, cand) > 0) best = cand;
+  )].sort((a, b) => compareBestSgmCandidates(a, b));
+  for (const cand of ranked) {
+    if (!multiHasClash(cand.card.legs)) return cand;
   }
-  return best;
+  return null;
 }
 
 export function bestSgmGameIdFromMulti(

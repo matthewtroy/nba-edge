@@ -50,10 +50,15 @@ function parseTeammateOutBoost(text: string): InjuryBoostPart | null {
     text.match(/^(.+?)\s+out:\s*\+\s*([\d.]+)\s*(pts|reb|ast)\b/i) ??
     text.match(
       /^(.+?)\s+out\s*→\s*(?:reb share\s*)?\+\s*([\d.]+)\s*(pts|reb|ast)\b/i
+    ) ??
+    text.match(
+      /^(.+?)\s+(questionable|doubtful|probable)\s*→\s*\+\s*([\d.]+)\s*(pts|reb|ast)\b/i
     );
   if (!m || isOpponentBigInjuryLine(text)) return null;
-  const stat = m[3]!.toLowerCase() as InjuryBoostPart["stat"];
-  const val = Number(m[2]);
+  const statIdx = m.length >= 5 ? 4 : 3;
+  const valIdx = m.length >= 5 ? 3 : 2;
+  const stat = m[statIdx]!.toLowerCase() as InjuryBoostPart["stat"];
+  const val = Number(m[valIdx]);
   if (!Number.isFinite(val)) return null;
   return { name: playerLastName(m[1]!.trim()), stat, val };
 }

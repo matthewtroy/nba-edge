@@ -62,7 +62,7 @@ export function officialAngleGate(
   opts?: { mutateLeg?: boolean }
 ): { ok: boolean; angles: ReturnType<typeof buildLegAngles>; pecking: ReturnType<typeof peckingVerdictForLeg> } {
   const meta = metaForLeg(leg, ctx);
-  const angles = buildLegAngles({ leg, ...meta });
+  const angles = buildLegAngles({ leg, ...meta, ctx });
   const pecking = peckingVerdictForLeg(leg, ctx, { leg, ...meta });
   if (opts?.mutateLeg) attachPeckingAdminNote(leg, pecking);
   const ok = !legOfficialAngleOnlyFailure(leg, angles, pecking.blocked);

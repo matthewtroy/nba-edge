@@ -10,7 +10,13 @@ import {
 import { buildLegAngles, type LegAngleKind } from "./leg-angle.js";
 import { peckingVerdictForLeg } from "./pecking-order.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
-import { settledAngleRows, summarizeSettledRows } from "./angle-history-mapper.js";
+import {
+  settledAngleRows,
+  summarizeSettledRows,
+  summarizeEvidenceTable,
+  type EvidenceBucket,
+} from "./angle-history-mapper.js";
+import { matchupCountsAsAngle } from "./angle-first-config.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 
 const SLATE = "2026-11-30";
@@ -42,6 +48,15 @@ export type AngleAuditResult = {
     string,
     ReturnType<typeof summarizeSettledRows> & { sampleNote: string }
   >;
+  evidence: {
+    note: string;
+    combined: Record<
+      EvidenceBucket,
+      { legs: number; hits: number; hitRate: number; avgModelP: number; roi: number }
+    >;
+    bySlate: Record<string, ReturnType<typeof summarizeEvidenceTable>["combined"]>;
+  };
+  spotCheckDetails: Record<string, { detected: boolean; why: string }>;
   rootCauses: string[];
 };
 
@@ -149,12 +164,14 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     }
   }
 
-  if (defense?.defense?.length) {
+  if (!matchupCountsAsAngle()) {
+    rootCauses.push("MATCHUP: MATCHUP_COUNTS_AS_ANGLE=false — rank copy is supportive only");
+  } else if (defense?.defense?.length) {
     rootCauses.push(
-      `MATCHUP: defence bundle loaded (${defense.defense.length} rows); angles also need rank ≤5 / ≥26 on reasons or defenseRankFor meta`
+      `MATCHUP: defence bundle loaded (${defense.defense.length} rows); angles need rank ≤5 / ≥26`
     );
   } else {
-    rootCauses.push("MATCHUP: defense-ratings.json missing — matchup angles from ranks only");
+    rootCauses.push("MATCHUP: defense-ratings.json missing");
   }
 
   setAngleFirstContext(ctx);
@@ -215,6 +232,40 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   });
 
   const danielsPecking = spotPeckingBlocked(picks, ctx, "Dyson Daniels", "reb", 10);
+  const spotCheckDetails = {
+    derik_queen_reb_zion: spotAbsenceDetail(
+      picks,
+      ctx,
+      "Derik Queen",
+      "reb",
+      "Zion"
+    ),
+    det_orl_bigs_duren: spotAbsenceDetail(
+      picks,
+      ctx,
+      undefined,
+      "reb",
+      "Duren",
+      /Duren|DET|ORL|Magic|Pistons/i
+    ),
+    lac_guards_beal: spotAbsenceDetail(
+      picks,
+      ctx,
+      undefined,
+      "ast",
+      "Beal",
+      /Beal|Clippers|LAC/i
+    ),
+    nyk_hart_wings: spotAbsenceDetail(
+      picks,
+      ctx,
+      undefined,
+      "pts",
+      "Hart",
+      /Hart|Knicks|NYK/i
+    ),
+  };
+
   const spotChecks = {
     daniels_reb_pecking: danielsPecking === true,
     grimes_ast_no_role_angle:
@@ -223,11 +274,7 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
         .some((l) =>
           classifyLegAngleFirst(l, ctx).angles.some((a) => a.kind === "ROLE")
         ),
-    star_out_beneficiary_absence: priced.some(
-      (l) =>
-        classifyLegAngleFirst(l, ctx).angles.some((a) => a.kind === "ABSENCE") &&
-        l.reasons.some((r) => /out\s*→|questionable\s*→/i.test(r.text))
-    ),
+    star_out_beneficiary_absence: spotCheckDetails.derik_queen_reb_zion.detected,
   };
 
   const acceptancePass =
@@ -237,7 +284,34 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     spotChecks.star_out_beneficiary_absence;
 
   const settled: AngleAuditResult["settled"] = {};
+  const evidenceBySlate: AngleAuditResult["evidence"]["bySlate"] = {};
+  let evidenceCombined: ReturnType<typeof summarizeEvidenceTable>["combined"] = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    MATCHUP_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+    PRICE_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+  };
   const allHistory = historyLegsFromData();
+  const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
+  for (const [id, row] of Object.entries(cache)) {
+    if (row?.logs?.length) logsFromCache.set(id, row.logs);
+  }
   for (const date of SETTLED) {
     try {
       const { picks: dayPicks } = runOfflineSlate(date, cache);
@@ -245,8 +319,16 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
         date,
         historyLegs: allHistory,
         picks: dayPicks,
-        logsByPlayer: new Map(),
+        logsByPlayer: logsFromCache,
       });
+      const ev = summarizeEvidenceTable(rows);
+      evidenceBySlate[date] = ev.combined;
+      for (const b of Object.keys(evidenceCombined) as EvidenceBucket[]) {
+        evidenceCombined[b].legs += ev.combined[b].legs;
+        evidenceCombined[b].hits += ev.combined[b].hits;
+        evidenceCombined[b].roi += ev.combined[b].roi;
+        evidenceCombined[b].avgModelP += ev.combined[b].avgModelP * ev.combined[b].legs;
+      }
       const matched = rows.filter((r) => r.matchedPick).length;
       settled[date] = {
         ...summarizeSettledRows(rows),
@@ -263,6 +345,11 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
         sampleNote: String(e).slice(0, 80),
       };
     }
+  }
+  for (const b of Object.keys(evidenceCombined) as EvidenceBucket[]) {
+    const c = evidenceCombined[b];
+    c.hitRate = c.legs ? c.hits / c.legs : 0;
+    c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
   }
 
   return {
@@ -288,6 +375,12 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       pass: acceptancePass,
     },
     settled,
+    evidence: {
+      note: "CLV not on history legs; ROI 1u at best price.",
+      combined: evidenceCombined,
+      bySlate: evidenceBySlate,
+    },
+    spotCheckDetails,
     rootCauses,
   };
 }
@@ -310,17 +403,41 @@ function spotPeckingBlocked(
   return peckingVerdictForLeg(leg, ctx).blocked;
 }
 
-function hasAbsenceOnPlayer(
+function spotAbsenceDetail(
   picks: PickLeg[],
   ctx: ReturnType<typeof buildAngleFirstContext>,
-  name: string,
-  market: string
-): boolean {
-  return picks
-    .filter((p) => p.playerName === name && p.market === market)
-    .some((l) =>
-      classifyLegAngleFirst(l, ctx).angles.some((a) => a.kind === "ABSENCE")
-    );
+  playerName: string | undefined,
+  market: string,
+  absentHint: string,
+  teamFilter?: RegExp
+): { detected: boolean; why: string } {
+  const pool = picks.filter((p) => {
+    if (p.market !== market) return false;
+    if (playerName && p.playerName !== playerName) return false;
+    if (teamFilter && !teamFilter.test(`${p.team} ${p.opponent} ${p.playerName}`)) {
+      return false;
+    }
+    return p.bestPrice != null && p.bestPrice > 1;
+  });
+  if (!pool.length) {
+    return { detected: false, why: `no priced ${market} leg for ${playerName ?? absentHint}` };
+  }
+  const leg = pool.find((p) => p.line >= 5) ?? pool[0]!;
+  const cls = classifyLegAngleFirst(leg, ctx);
+  const abs = cls.angles.filter((a) => a.kind === "ABSENCE");
+  if (abs.length) {
+    return {
+      detected: true,
+      why: `${leg.playerName} ${market} ${leg.line}: ${abs[0]!.evidence ?? abs[0]!.text.slice(0, 60)}`,
+    };
+  }
+  const injNote = leg.reasons.find((r) => new RegExp(absentHint, "i").test(r.text));
+  return {
+    detected: false,
+    why: injNote
+      ? `reason present but no angle (${injNote.text.slice(0, 50)})`
+      : `no ABSENCE angle; ${absentHint} uplift below threshold or baked in window`,
+  };
 }
 
 export function formatAuditMarkdown(r: AngleAuditResult): string {
@@ -347,8 +464,37 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
   for (const [m, row] of Object.entries(r.coverage.byMarket).sort()) {
     lines.push(`| ${m} | ${row.priced} | ${row.angled} | ${row.pecking} | ${row.priceOnly} |`);
   }
+  lines.push("", "## Spot checks (30 Nov)", "");
+  for (const [k, v] of Object.entries(r.spotCheckDetails)) {
+    lines.push(`- **${k}**: ${v.detected ? "YES" : "NO"} — ${v.why}`);
+  }
   lines.push("", "## Root causes", "");
   for (const rc of r.rootCauses.slice(0, 15)) lines.push(`- ${rc}`);
+  lines.push("", "## Evidence table (settled 25/26/28 combined)", "");
+  lines.push(r.evidence.note);
+  lines.push(
+    "",
+    "| Bucket | Legs | Hit% | Avg model p | ROI (1u) |",
+    "| --- | --- | --- | --- | --- |"
+  );
+  for (const bucket of ["ABSENCE", "ROLE", "MATCHUP_ONLY", "PRICE_ONLY"] as const) {
+    const row = r.evidence.combined[bucket];
+    const sample = row.legs < 25 ? " (small n)" : "";
+    lines.push(
+      `| ${bucket}${sample} | ${row.legs} | ${pct100(row.hitRate)} | ${(row.avgModelP * 100).toFixed(1)}% | ${row.roi.toFixed(2)}u |`
+    );
+  }
+  const beatsPrice = (["ABSENCE", "ROLE", "MATCHUP_ONLY"] as const).filter(
+    (b) =>
+      r.evidence.combined[b].legs >= 25 &&
+      r.evidence.combined[b].roi > r.evidence.combined.PRICE_ONLY.roi
+  );
+  lines.push(
+    "",
+    beatsPrice.length
+      ? `Buckets beating price-only ROI (n≥25): ${beatsPrice.join(", ")}`
+      : "No angle bucket beats price-only ROI at n≥25 (or sample too small)."
+  );
   lines.push("", "## 30 Nov multis (angle gates evaluated; official flag off)", "");
   lines.push(`Built: ${r.multis.built.join(", ") || "none"}`);
   for (const nb of r.multis.notBuilt) {

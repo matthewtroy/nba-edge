@@ -4,6 +4,7 @@ import {
   classifyLegAngleFirst,
   type AngleLegClassification,
 } from "./angle-first-official.js";
+import { matchupCountsAsAngle } from "./angle-first-config.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import type { InjuryEntry, PlayerGameLog } from "./types.js";
 
@@ -118,4 +119,144 @@ export function summarizeSettledRows(rows: SettledAngleRow[]): {
     priceOnly: { n: priceN, hits: priceHits, roi: priceRoi },
     byMarket,
   };
+}
+
+export type EvidenceBucket = "ABSENCE" | "ROLE" | "MATCHUP_ONLY" | "PRICE_ONLY";
+
+export type EvidenceBucketRow = {
+  bucket: EvidenceBucket;
+  market: string;
+  legs: number;
+  hits: number;
+  hitRate: number;
+  avgModelP: number;
+  roi: number;
+  clvSamples: number;
+  clvAvg: number;
+};
+
+export function evidenceBucketForClassification(
+  cls: AngleLegClassification
+): EvidenceBucket {
+  const kinds = new Set(cls.angles.map((a) => a.kind));
+  const matchupOnly =
+    kinds.size === 1 && kinds.has("MATCHUP") && matchupCountsAsAngle();
+  if (kinds.has("ABSENCE")) return "ABSENCE";
+  if (kinds.has("ROLE")) return "ROLE";
+  if (matchupOnly) return "MATCHUP_ONLY";
+  if (cls.priceOnly || !cls.officialOk || kinds.size === 0) return "PRICE_ONLY";
+  if (kinds.has("MATCHUP") && !matchupCountsAsAngle()) return "PRICE_ONLY";
+  return "PRICE_ONLY";
+}
+
+export function summarizeEvidenceTable(rows: SettledAngleRow[]): {
+  combined: Record<EvidenceBucket, Omit<EvidenceBucketRow, "market" | "bucket">>;
+  byMarket: EvidenceBucketRow[];
+  note: string;
+} {
+  const acc = (
+    bucket: EvidenceBucket,
+    market: string,
+    modelP: number,
+    hit: boolean,
+    profit: number,
+    clv?: number
+  ) => {
+    const key = `${bucket}|${market}`;
+    const cur = byKey.get(key) ?? {
+      bucket,
+      market,
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+      _pSum: 0,
+      _clvSum: 0,
+    };
+    cur.legs += 1;
+    if (hit) cur.hits += 1;
+    cur._pSum += modelP;
+    cur.roi += profit;
+    if (clv != null && Number.isFinite(clv)) {
+      cur.clvSamples += 1;
+      cur._clvSum += clv;
+    }
+    byKey.set(key, cur);
+  };
+
+  const byKey = new Map<
+    string,
+    EvidenceBucketRow & { _pSum: number; _clvSum: number }
+  >();
+
+  for (const r of rows) {
+    if (r.result === "other" || !r.matchedPick) continue;
+    const bucket = evidenceBucketForClassification(r.classification);
+    const hit = r.result === "hit";
+    acc(bucket, r.market, r.modelP, hit, r.profitUnits);
+  }
+
+  const byMarket: EvidenceBucketRow[] = [];
+  const combined: Record<
+    EvidenceBucket,
+    Omit<EvidenceBucketRow, "market" | "bucket">
+  > = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
+    MATCHUP_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+    PRICE_ONLY: {
+      legs: 0,
+      hits: 0,
+      hitRate: 0,
+      avgModelP: 0,
+      roi: 0,
+      clvSamples: 0,
+      clvAvg: 0,
+    },
+  };
+
+  for (const row of byKey.values()) {
+    const finalized: EvidenceBucketRow = {
+      bucket: row.bucket,
+      market: row.market,
+      legs: row.legs,
+      hits: row.hits,
+      hitRate: row.legs ? row.hits / row.legs : 0,
+      avgModelP: row.legs ? row._pSum / row.legs : 0,
+      roi: row.roi,
+      clvSamples: row.clvSamples,
+      clvAvg: row.clvSamples ? row._clvSum / row.clvSamples : 0,
+    };
+    byMarket.push(finalized);
+    const c = combined[finalized.bucket];
+    c.legs += finalized.legs;
+    c.hits += finalized.hits;
+    c.roi += finalized.roi;
+    c.avgModelP += finalized.avgModelP * finalized.legs;
+    c.clvSamples += finalized.clvSamples;
+    c.clvAvg += finalized.clvAvg * finalized.clvSamples;
+  }
+
+  for (const b of Object.keys(combined) as EvidenceBucket[]) {
+    const c = combined[b];
+    c.hitRate = c.legs ? c.hits / c.legs : 0;
+    c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
+    c.clvAvg = c.clvSamples ? c.clvAvg / c.clvSamples : 0;
+  }
+
+  const note =
+    "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.";
+
+  return { combined, byMarket, note };
 }
