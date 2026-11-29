@@ -197,13 +197,41 @@
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "bronze"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5104157-pts-40",
+        "3936299-pts-35"
+      ],
+      "combinedProbability": 0.038544,
+      "combinedFairPrice": 25.94,
+      "combinedTakeAt": 28.02,
+      "buildBookie": "Picklebet",
+      "buildBookieTotal": 72,
+      "bestBookie": "Picklebet",
+      "bestBookieTotal": 72,
+      "bookieTotals": {
+        "Sportsbet": 60,
+        "TAB": 39,
+        "Ladbrokes": 64,
+        "Neds": 64,
+        "Betr": 72,
+        "Picklebet": 72,
+        "Bet Right": 72
+      },
+      "summary": "2 legs · EV-ranked @ Picklebet"
     }
   ],
   "notBuilt": [
     {
-      "type": "longshot",
-      "label": "Longshot",
-      "reason": "No angle longshot @ one bookie ($30–150, 2–4 legs, edge or narrative)"
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Clash rule: Stephon Castle: same player twice",
+      "players": [
+        "Stephon Castle"
+      ]
     },
     {
       "type": "boostSgm",
