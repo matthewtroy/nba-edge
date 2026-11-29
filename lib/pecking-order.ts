@@ -103,6 +103,24 @@ function teammatesOnTeamGame(
   ctx: PeckingBuildContext
 ): { playerId: string; playerName: string; pPlay: number }[] {
   const byId = new Map<string, { playerId: string; playerName: string; pPlay: number }>();
+  for (const inj of ctx.injuries ?? []) {
+    if (inj.teamName !== leg.team) continue;
+    if (inj.gameId && inj.gameId !== leg.gameId) continue;
+    const pp = pPlayTonight(inj.playerId, inj.playerName, leg.team, ctx.injuries);
+    if (pp < 0.05) continue;
+    const tlogs = ctx.logsByPlayer?.get(inj.playerId);
+    if (tlogs?.length) {
+      const played = logsForModelRates(tlogs);
+      const avgMin =
+        played.reduce((s, g) => s + g.minutes, 0) / Math.max(1, played.length);
+      if (avgMin < 12) continue;
+    }
+    byId.set(inj.playerId, {
+      playerId: inj.playerId,
+      playerName: inj.playerName,
+      pPlay: pp,
+    });
+  }
   for (const p of ctx.picks) {
     if (p.gameId !== leg.gameId || p.team !== leg.team) continue;
     const pp = pPlayTonight(p.playerId, p.playerName, p.team, ctx.injuries);

@@ -40,7 +40,11 @@ export function legRowBadgeLabels(
   }
   if (bookie) {
     labels.push(
-      ...displayLegRowTags(leg, bookie).filter((t) => LEG_ROW_BADGE_WHITELIST.has(t))
+      ...displayLegRowTags(leg, bookie).filter((t) => {
+        if (!LEG_ROW_BADGE_WHITELIST.has(t)) return false;
+        if (!angleFirstOfficialEnabled() && t === PRICE_ONLY_TAG) return false;
+        return true;
+      })
     );
   }
   labels.push(...extra.filter((t) => LEG_ROW_BADGE_WHITELIST.has(t)));

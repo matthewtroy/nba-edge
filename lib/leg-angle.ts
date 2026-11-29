@@ -5,6 +5,7 @@ import { normalizeLegReasons } from "./leg-reason-types.js";
 import type { PickLeg } from "./types.js";
 import {
   combineTeammateInjuryReasonForMarket,
+  injuryReasonForMarket,
   isInjuryRedistributionReason,
   isOpponentBigInjuryLine,
 } from "./injury-reason.js";
@@ -55,6 +56,16 @@ function roleCausePresent(reasons: LegReason[]): boolean {
   );
 }
 
+function wwBoostLineForMarket(text: string, market: string): boolean {
+  if (!/(?:out|questionable|doubtful|probable)\s*→\s*\+[\d.]/i.test(text)) return false;
+  const stat = market.replace(/^q1/, "");
+  if (stat === "pts" || market === "q1pts") return /\+\s*[\d.]+\s*pts\b/i.test(text);
+  if (stat === "reb" || market === "q1reb") return /\+\s*[\d.]+\s*reb\b/i.test(text);
+  if (stat === "ast" || market === "q1ast") return /\+\s*[\d.]+\s*ast\b/i.test(text);
+  if (market === "3pm") return /\+\s*[\d.]+\s*(?:3pm|threes)\b/i.test(text);
+  return false;
+}
+
 function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
   const out: LegAngle[] = [];
   const combined = combineTeammateInjuryReasonForMarket(reasons, leg.market);
@@ -66,9 +77,26 @@ function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
       evidence: "teammate-out redistribution",
     });
   }
+  const injuryLine = injuryReasonForMarket(reasons, leg.market);
+  if (injuryLine && !out.some((a) => a.text === injuryLine)) {
+    out.push({
+      kind: "ABSENCE",
+      text: injuryLine,
+      strength: 3,
+      evidence: "injury-reason market",
+    });
+  }
   for (const r of reasons) {
-    if (r.type !== "injury" && r.type !== "context") continue;
-    if (!injuryAbsenceText(r.text)) continue;
+    if (wwBoostLineForMarket(r.text, leg.market) && !out.some((a) => a.text === r.text)) {
+      out.push({
+        kind: "ABSENCE",
+        text: r.text,
+        strength: 2,
+        evidence: "log with-without boost",
+      });
+    }
+    if (r.type !== "injury" && r.type !== "context" && r.type !== "other") continue;
+    if (!injuryAbsenceText(r.text) && !wwBoostLineForMarket(r.text, leg.market)) continue;
     if (isOpponentBigInjuryLine(r.text) && leg.market === "reb") {
       out.push({
         kind: "ABSENCE",
@@ -94,6 +122,7 @@ function absenceAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
 }
 
 function roleAngles(leg: PickLeg, reasons: LegReason[]): LegAngle[] {
+  if (reasons.some((r) => r.type === "roleRisk" || /^role risk:/i.test(r.text))) return [];
   if (isPlayingMoreOnlyAngle(reasons)) return [];
   if (!roleCausePresent(reasons)) return [];
   const out: LegAngle[] = [];
@@ -124,7 +153,7 @@ function matchupAngles(
 ): LegAngle[] {
   const out: LegAngle[] = [];
   for (const r of reasons) {
-    if (r.type !== "matchup") continue;
+    if (r.type !== "matchup" && r.type !== "rank" && r.type !== "pace") continue;
     const rank = parseMatchupRank(r.text);
     if (rank != null && (rank <= 5 || rank >= 26)) {
       out.push({ kind: "MATCHUP", text: r.text, strength: rank <= 5 ? 2 : 1 });

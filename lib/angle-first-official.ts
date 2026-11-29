@@ -64,13 +64,37 @@ export function officialAngleGate(
   const meta = metaForLeg(leg, ctx);
   const angles = buildLegAngles({ leg, ...meta });
   const pecking = peckingVerdictForLeg(leg, ctx, { leg, ...meta });
-  if (opts?.mutateLeg !== false) attachPeckingAdminNote(leg, pecking);
+  if (opts?.mutateLeg) attachPeckingAdminNote(leg, pecking);
   const ok = !legOfficialAngleOnlyFailure(leg, angles, pecking.blocked);
   return { ok, angles, pecking };
 }
 
 export function qualifiesOfficialAngleLeg(leg: PickLeg, ctx: AngleFirstContext): boolean {
-  return officialAngleGate(leg, ctx).ok;
+  return officialAngleGate(leg, ctx, { mutateLeg: false }).ok;
+}
+
+export type AngleLegClassification = {
+  officialOk: boolean;
+  priceOnly: boolean;
+  angles: ReturnType<typeof buildLegAngles>;
+  peckingBlocked: boolean;
+  peckingLabel?: string;
+};
+
+/** Read-only classification for audit / history (no leg mutation). */
+export function classifyLegAngleFirst(
+  leg: PickLeg,
+  ctx: AngleFirstContext
+): AngleLegClassification {
+  const gate = officialAngleGate(leg, ctx, { mutateLeg: false });
+  const priceOnly = !gate.ok && legPriceOnlyTagEligible(leg);
+  return {
+    officialOk: gate.ok,
+    priceOnly,
+    angles: gate.angles,
+    peckingBlocked: gate.pecking.blocked,
+    peckingLabel: gate.pecking.label,
+  };
 }
 
 function stripPriceOnlyUserTag(leg: PickLeg): void {
@@ -88,7 +112,7 @@ function setPriceOnlyAdmin(leg: PickLeg, admin: boolean): void {
 export function applyAngleFirstPickTags(picks: PickLeg[], ctx: AngleFirstContext): void {
   const publish = angleFirstOfficialEnabled();
   for (const leg of picks) {
-    const { ok, angles } = officialAngleGate(leg, ctx, { mutateLeg: true });
+    const { ok, angles } = officialAngleGate(leg, ctx, { mutateLeg: true as const });
     const priceOnly = !ok && legPriceOnlyTagEligible(leg);
     stripPriceOnlyUserTag(leg);
     setPriceOnlyAdmin(leg, priceOnly);

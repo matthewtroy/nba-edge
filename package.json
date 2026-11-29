@@ -29,7 +29,8 @@
     "check:tracked-data": "bash scripts/check-tracked-data.sh",
     "vapid:generate": "tsx scripts/vapid-generate.ts",
     "injury-sweep": "tsx scripts/injury-sweep.ts",
-    "notify": "tsx scripts/notify.ts"
+    "notify": "tsx scripts/notify.ts",
+    "angle:audit": "tsx scripts/angle-first-audit.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
