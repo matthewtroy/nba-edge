@@ -19,6 +19,8 @@ import {
   countOpponentOutBigs,
 } from "../lib/injury-redistribution.js";
 import { applyTeammateReturnRoleRisk } from "../lib/role-risk.js";
+import { applyReturningNoHistory, type PlayerReturnContext } from "../lib/returning-teammate.js";
+import { attachPriceOutlierAdminNotes } from "../lib/price-outlier.js";
 import { logInjuryAngleLegs } from "../lib/injury-angle-log.js";
 import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
@@ -102,7 +104,10 @@ export function runModel(input: ModelRunInput): {
   const unmatchedInjury: string[] = [];
   const injMap = indexInjuriesForRoster(input.injuries, rosterIndex, unmatchedInjury);
   for (const line of unmatchedInjury) console.warn(line);
-  const returning = detectReturningFromNotes(input.injuries);
+  const allLogsByPlayer = new Map<string, PlayerGameLog[]>();
+  for (const p of input.players) allLogsByPlayer.set(p.id, p.gameLogs);
+  const returning = detectReturningFromNotes(input.injuries, allLogsByPlayer);
+  const returnContextByPlayer = new Map<string, PlayerReturnContext>();
 
   const injuriesByTeam = new Map<string, InjuryEntry[]>();
   for (const inj of input.injuries) {
@@ -219,13 +224,26 @@ export function runModel(input: ModelRunInput): {
       { slateDate: input.slateTipDate }
     );
     if (combineLog.length) allCombineLog.push(...combineLog);
+    const teamReturnCtx = new Map<string, PlayerReturnContext>();
     applyTeammateReturnRoleRisk(
       teamCtx,
       base,
       rates as Map<string, NonNullable<ReturnType<typeof perMinuteRates>>>,
       adjusted,
-      reasons
+      reasons,
+      teamReturnCtx
     );
+    applyReturningNoHistory(
+      teamCtx,
+      base,
+      rates as Map<string, NonNullable<ReturnType<typeof perMinuteRates>>>,
+      adjusted,
+      reasons,
+      teamReturnCtx
+    );
+    for (const [pid, ctx] of teamReturnCtx) {
+      returnContextByPlayer.set(pid, ctx);
+    }
 
     for (const p of players) {
       if (
@@ -268,6 +286,7 @@ export function runModel(input: ModelRunInput): {
       const starter = qualifiesStarter(p.gameLogs, ctxAdj.minutes);
       slatePlayerCount += 1;
       if (starter) starterFlagCount += 1;
+      const retCtx = returnContextByPlayer.get(p.id);
       const newLegs = buildLegsForPlayer({
           gameId: p.gameId,
           team: p.teamName,
@@ -305,7 +324,14 @@ export function runModel(input: ModelRunInput): {
           minEdge,
           tracking: trackingRow,
           positionRanks: input.positionRanks,
+          returnContext: retCtx,
         });
+      for (const leg of newLegs) {
+        if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;
+        if (retCtx?.effects?.length && retCtx.towardWithBlend > 0.3) {
+          leg.returningMostlyWithout = retCtx.effects.some((e) => e.shareWithout >= 0.55);
+        }
+      }
       picks.push(...newLegs);
       allQ1Exclusions.push(...q1Exclusions);
       sanityInputs.push({
@@ -405,6 +431,11 @@ export function runModel(input: ModelRunInput): {
     input.slate
   );
   const picksById = new Map(eligiblePicks.map((p) => [p.id, p]));
+  const shownBookie =
+    multiResult.bets.find((m) => m.type === "mainPlay")?.bestBookie ??
+    eligiblePicks.find((l) => l.bestBookie)?.bestBookie;
+  if (shownBookie) attachPriceOutlierAdminNotes(eligiblePicks, shownBookie);
+
   logSlatePickReport(eligiblePicks, multiResult.bets, picksById);
   const injuryImpactLog: string[] = [];
   const whatChanged =

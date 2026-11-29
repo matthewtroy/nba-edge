@@ -126,6 +126,12 @@ export interface PickLeg {
   lastFiveAvg?: { pts: number; reb: number; ast: number; threes: number };
   /** Frozen at publish; recompute live only when absent. */
   legTier?: import("./leg-tier.js").StoredLegTier;
+  /** Admin-only notes (e.g. price outlier); never changes EV or gates. */
+  adminNotes?: string[];
+  /** Modeled minutes drop from no-history returner (0–1). */
+  roleMinutesDropPct?: number;
+  /** Block supportive form/avg when true (stats mostly without returner). */
+  returningMostlyWithout?: boolean;
 }
 
 export type MultiType =

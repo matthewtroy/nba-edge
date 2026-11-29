@@ -3,6 +3,8 @@ import { injuryEntryRecencyMs } from "./injury-report-time.js";
 import type { PlayerGameLog } from "./types.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { normalizePlayerName } from "./player-names.js";
+import { missedInLast10 } from "./returning-teammate.js";
+import { teammateReturnProbability } from "./role-risk.js";
 
 export interface EligibilityInput {
   playerId: string;
@@ -46,13 +48,26 @@ export function injuriesByPlayerId(injuries: InjuryEntry[]): Map<string, InjuryE
   return map;
 }
 
-export function detectReturningFromNotes(injuries: InjuryEntry[]): Set<string> {
+export function detectReturningFromNotes(
+  injuries: InjuryEntry[],
+  logsByPlayer?: Map<string, PlayerGameLog[]>
+): Set<string> {
   const ids = new Set<string>();
-  for (const i of injuries) {
-    const text = `${i.status}`.toLowerCase();
-    if (text.includes("probable") || text.includes("questionable")) {
-      /* not returning marker */
+  if (!logsByPlayer) return ids;
+  for (const [playerId, logs] of logsByPlayer) {
+    if (missedInLast10(logs) < 3) continue;
+    const inj = injuries.find((i) => i.playerId === playerId);
+    if (!inj) {
+      ids.add(playerId);
+      continue;
     }
+    if (isOutOrDoubtful(inj.status)) continue;
+    if (inj.status === "Available") {
+      ids.add(playerId);
+      continue;
+    }
+    const p = teammateReturnProbability(inj.status);
+    if (p != null && p > 0) ids.add(playerId);
   }
   return ids;
 }

@@ -72,6 +72,7 @@ export function normalizeLegReasons(input: unknown): LegReason[] {
 export function inferReasonType(text: string): LegReasonType {
   const t = text.toLowerCase();
   if (/^role risk:/i.test(t)) return "roleRisk";
+  if (/back:\s*fewer shots\/minutes expected/i.test(t)) return "roleRisk";
   if (
     /out →|out:|only big|missing \d+ big|without .+ →|benefit|redistrib|teammate/i.test(t) ||
     /(?:questionable|doubtful|probable)\s*→/i.test(t)

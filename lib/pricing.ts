@@ -38,6 +38,10 @@ import type { PlayerTrackingDay } from "./player-tracking-cache.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import { defenseRankFor } from "./defense-ratings.js";
 import type { PlayerPositionRankMap } from "./player-position-rank.js";
+import {
+  reweightedLogsForPlayer,
+  type PlayerReturnContext,
+} from "./returning-teammate.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -107,18 +111,37 @@ export function buildLegsForPlayer(
     matchupLog?: { name: string; market: string; line: number; deltaPp: number }[];
     tracking?: PlayerTrackingDay;
     positionRanks?: PlayerPositionRankMap;
+    returnContext?: PlayerReturnContext;
   }
 ): PickLeg[] {
   const legs: PickLeg[] = [];
   const means = ctx.stats;
   const injurySeeds = normalizeLegReasons(
-    ctx.reasons.map((text) =>
-      isInjuryRedistributionReason(text)
-        ? { type: "injury" as const, text }
-        : { type: "other" as const, text }
-    )
+    ctx.reasons.map((text) => {
+      if (isInjuryRedistributionReason(text)) return { type: "injury" as const, text };
+      if (/^role risk:|back:\s*fewer shots/i.test(text))
+        return { type: "roleRisk" as const, text };
+      return { type: "other" as const, text };
+    })
   );
-  const modelLogs = logsForModelRates(ctx.logs);
+  const returningGameIds = ctx.returnContext?.returningPlayedGameIds ?? [];
+  const rateLogs =
+    ctx.returnContext && ctx.returnContext.towardWithBlend > 0.05
+      ? reweightedLogsForPlayer(
+          ctx.logs,
+          returningGameIds,
+          ctx.returnContext.towardWithBlend
+        )
+      : ctx.logs;
+  const modelLogs = logsForModelRates(rateLogs);
+  const displayLogs =
+    ctx.returnContext && ctx.returnContext.towardWithBlend > 0.05
+      ? reweightedLogsForPlayer(
+          ctx.logs,
+          returningGameIds,
+          ctx.returnContext.towardWithBlend
+        )
+      : ctx.logs;
   const avgFrom = (slice: PlayerGameLog[]) => {
     if (!slice.length) return undefined;
     const n = slice.length;
@@ -285,9 +308,9 @@ export function buildLegsForPlayer(
       oddsPulledAt: ctx.oddsPulledAt,
       tags,
       reasons: [],
-      recentVsLine: lastFiveVsLine(ctx.logs, market, line),
-      recentTenVsLine: lastTenVsLine(ctx.logs, market, line),
-      lastTenStatValues: [...ctx.logs]
+      recentVsLine: lastFiveVsLine(displayLogs, market, line),
+      recentTenVsLine: lastTenVsLine(displayLogs, market, line),
+      lastTenStatValues: [...displayLogs]
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, 10)
         .map((g) => statValue(g, market)),
@@ -312,7 +335,7 @@ export function buildLegsForPlayer(
     };
     leg.reasons = buildLegReasons({
       leg,
-      logs: modelLogs,
+      logs: displayLogs,
       h2hLogs: ctx.h2hLogs ?? ctx.logs,
       seasonAvg,
       defense: ctx.defense,

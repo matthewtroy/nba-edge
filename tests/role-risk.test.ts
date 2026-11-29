@@ -22,8 +22,12 @@ const base: PlayerGameLog = {
   date: "2026-11-01",
 };
 
-function log(id: string, pts: number, withoutStar: boolean): PlayerGameLog {
-  return { ...base, gameId: id, pts, minutes: withoutStar ? 32 : 28 };
+function wingLog(id: string, withoutStar: boolean): PlayerGameLog {
+  return { ...base, gameId: id, pts: withoutStar ? 22 : 9, minutes: 32 };
+}
+
+function starLog(id: string, played: boolean): PlayerGameLog {
+  return { ...base, gameId: id, minutes: played ? 33 : 0, pts: played ? 18 : 0 };
 }
 
 describe("role risk EV", () => {
@@ -54,11 +58,16 @@ describe("role risk EV", () => {
       headshotUrl: "",
       seasonAvgMinutes: 32,
       gameLogs: [
-        log("a", 18, false),
-        log("b", 20, false),
-        log("c", 19, false),
-        log("d", 21, false),
-        log("e", 22, false),
+        starLog("e", false),
+        starLog("f", false),
+        starLog("g", false),
+        starLog("h", false),
+        starLog("i", false),
+        starLog("a", true),
+        starLog("b", true),
+        starLog("c", true),
+        starLog("d", true),
+        starLog("j", false),
       ],
     };
     const wing: PlayerProfile = {
@@ -70,13 +79,15 @@ describe("role risk EV", () => {
       headshotUrl: "",
       seasonAvgMinutes: 28,
       gameLogs: [
-        log("a", 18, false),
-        log("b", 19, false),
-        log("c", 20, false),
-        log("d", 21, false),
-        log("e", 8, true),
-        log("f", 9, true),
-        log("g", 10, true),
+        wingLog("e", true),
+        wingLog("f", true),
+        wingLog("g", true),
+        wingLog("h", true),
+        wingLog("i", true),
+        wingLog("a", false),
+        wingLog("b", false),
+        wingLog("c", false),
+        wingLog("d", false),
       ],
     };
     const logs = new Map([
@@ -99,7 +110,7 @@ describe("role risk EV", () => {
       teamId: "1",
       teamName: "Team",
       gameId: "g",
-      status: "Doubtful",
+      status: "Questionable",
       source: "test",
       updatedAt: "",
     };
@@ -111,8 +122,10 @@ describe("role risk EV", () => {
     const reasons = new Map<string, string[]>();
     applyTeammateReturnRoleRisk(team, baseStats, rates, adjusted, reasons);
     const wingReasons = reasons.get("wing") ?? [];
-    expect(wingReasons.some((r) => /^Role risk: Harper doubtful$/i.test(r))).toBe(true);
-    expect(wingReasons.some((r) => /→ \+/i.test(r))).toBe(false);
+    expect(wingReasons.some((r) => /Harper back: fewer shots\/minutes expected/i.test(r))).toBe(
+      true
+    );
+    expect(wingReasons.some((r) => /questionable → \+/i.test(r))).toBe(false);
   });
 
   it("role risk note is not supportive; positive questionable is supportive", () => {

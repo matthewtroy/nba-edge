@@ -52,8 +52,10 @@ export function formImpliedMinHitRate(decimalPrice?: number | null): number | nu
 export function formTextIsSupportive(
   text: string,
   probability: number,
-  minHitRate?: number | null
+  minHitRate?: number | null,
+  leg?: PickLeg
 ): boolean {
+  if (leg?.returningMostlyWithout) return false;
   const parsed = parseFormHits(text);
   if (!parsed || parsed.total < 1) return false;
   const rate = parsed.hits / parsed.total;
@@ -66,6 +68,7 @@ export function formTextIsSupportive(
 }
 
 export function avgTextIsSupportive(text: string, leg: PickLeg): boolean {
+  if (leg.returningMostlyWithout) return false;
   const avg = parseAvgLine(text);
   if (avg == null || avg < leg.line) return false;
   const logged = (leg.lastTenStatValues ?? []).filter((v) => v != null).length;
@@ -102,7 +105,8 @@ export function isSupportiveReason(reason: LegReason, leg: PickLeg): boolean {
       return formTextIsSupportive(
         reason.text,
         p,
-        formImpliedMinHitRate(leg.bestPrice)
+        formImpliedMinHitRate(leg.bestPrice),
+        leg
       );
     case "avg":
       return avgTextIsSupportive(reason.text, leg);
@@ -128,7 +132,12 @@ export function supportiveBackfillFromLeg(
   if (
     formText &&
     !has.has("form") &&
-    formTextIsSupportive(formText, leg.probability, formImpliedMinHitRate(leg.bestPrice))
+    formTextIsSupportive(
+      formText,
+      leg.probability,
+      formImpliedMinHitRate(leg.bestPrice),
+      leg
+    )
   ) {
     out.push({ type: "form", text: formText });
     has.add("form");
