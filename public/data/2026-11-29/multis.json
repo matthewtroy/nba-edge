@@ -10,42 +10,12 @@
         "5174563-q1reb-2",
         "4871144-q1reb-3"
       ],
-      "combinedProbability": 0.08246000799129598,
-      "combinedFairPrice": 12.13,
-      "combinedTakeAt": 13.1,
+      "combinedProbability": 0.08349179629190397,
+      "combinedFairPrice": 11.98,
+      "combinedTakeAt": 12.94,
       "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "4222252-q1reb-2",
-        "4432194-q1reb-2",
-        "4397189-q1reb-2",
-        "5174563-q1reb-2",
-        "4871144-q1reb-3"
-      ],
-      "combinedProbability": 0.09178332245596797,
-      "combinedFairPrice": 10.9,
-      "combinedTakeAt": 11.77,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "4222252-q1reb-2",
-        "4396971-q1reb-2",
-        "5174563-q1reb-2",
-        "4871144-q1reb-3"
-      ],
-      "combinedProbability": 0.1659929895,
-      "combinedFairPrice": 6.02,
-      "combinedTakeAt": 6.5,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "gold"
     }
   ],
   "notBuilt": [
@@ -72,7 +42,7 @@
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No same-game SGM @ ≥$2 + edge curve (eligible 316, best pool =0, games 0)"
+      "reason": "No same-game SGM @ ≥$2 + edge curve (eligible 312, best pool =0, games 0)"
     },
     {
       "type": "longshot",
