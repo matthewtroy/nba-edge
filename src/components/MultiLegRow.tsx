@@ -17,7 +17,11 @@ import { injuryStatusForPlayer } from "./InjuryStatusBadge";
 import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui";
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { resolveLegTier } from "./TierStrip";
-import { tierLegPlayerNameClass, tierLegRowAttrs } from "@lib/tier-materials";
+import {
+  legTierWashSuppressed,
+  tierLegPlayerNameClass,
+  tierLegRowAttrs,
+} from "@lib/tier-materials";
 
 interface Props {
   leg: PickLeg;
@@ -76,7 +80,9 @@ export function MultiLegRow({
   const valueAtBookie = bookie ? hasValueAtBookie(leg, bookie) : false;
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, bookie);
-  const tierRow = tierLegRowAttrs(legTier);
+  const tierRow = tierLegRowAttrs(legTier, {
+    wash: !legTierWashSuppressed(liveView),
+  });
   const legNameClass = tierLegPlayerNameClass(legTier);
   return (
     <button

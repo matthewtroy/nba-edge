@@ -9,14 +9,14 @@ import { createRoot } from "react-dom/client";
 import { MultiCard } from "../src/components/MultiCard";
 import { LegSheet } from "../src/components/LegSheet";
 import { PickLegRow } from "../src/components/PickLegRow";
+import { TierStylesSheet } from "../src/components/TierStylesSheet";
 import {
-  TIER_MATERIALS,
-  TIER_LEG_TILE_RADIUS_PX,
+  TIER_NAME_STOPS,
   contrastRatio,
   legNameGradientStops,
-  legTileBorderGradient,
+  legWashGradient,
   tierMeetsLegNameContrast,
-  tierLegTileMeetsBodyContrast,
+  tierLegWashMeetsBodyContrast,
   tierCardShellClass,
   tierLegRowAttrs,
   tierLegPlayerNameClass,
@@ -25,6 +25,7 @@ import { legRowLiveTrackingClass } from "../lib/live-leg-ui";
 import type { PickLeg } from "../lib/types";
 import { loadPublishedSlate } from "./public-data-fixture";
 import { picksByIdFromOfficialSnapshots } from "../lib/official-leg-snapshot";
+import { ADMIN_STORAGE_KEY } from "../lib/is-admin-device";
 
 function hostTextExcludesTierWords(text: string) {
   for (const label of ["Radiant", "Diamond"] as const) {
@@ -36,10 +37,10 @@ function hostTextExcludesTierWords(text: string) {
 }
 
 describe("tier materials", () => {
-  it("exposes gold, diamond, radiant gradient stops", () => {
-    expect(TIER_MATERIALS.gold.mid).toBe("#D4A24C");
-    expect(TIER_MATERIALS.diamond.mid).toBe("#9FD3F5");
-    expect(TIER_MATERIALS.radiant.extra).toBe("#F6D9A8");
+  it("exposes gold, diamond, radiant name stops", () => {
+    expect(TIER_NAME_STOPS.gold[1]).toBe("#E0A43A");
+    expect(TIER_NAME_STOPS.diamond[1]).toBe("#3FB4FF");
+    expect(TIER_NAME_STOPS.radiant[2]).toBe("#FFC6D2");
   });
 
   it("leg name gradient stops meet contrast on dark row", () => {
@@ -51,9 +52,9 @@ describe("tier materials", () => {
     }
   });
 
-  it("tile wash backgrounds meet body text contrast", () => {
+  it("leg wash backgrounds meet body text contrast", () => {
     for (const tier of ["gold", "diamond", "radiant"] as const) {
-      expect(tierLegTileMeetsBodyContrast(tier)).toBe(true);
+      expect(tierLegWashMeetsBodyContrast(tier)).toBe(true);
     }
   });
 
@@ -65,10 +66,18 @@ describe("tier materials", () => {
     expect(tierLegRowAttrs("none").className).toBe("");
     expect(tierLegRowAttrs("gold")).toEqual({
       "data-leg-tier": "gold",
-      className: "tier-leg-tile tier-leg-tile--gold",
+      className: "tier-leg-wash tier-leg-wash--gold",
     });
-    expect(legTileBorderGradient("diamond")).toMatch(/9fd3f5/i);
-    expect(TIER_LEG_TILE_RADIUS_PX).toBe(12);
+    expect(legWashGradient("diamond")).toMatch(/40,\s*170,\s*255/);
+  });
+
+  it("index.css has no leg tile or per-leg border classes", () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
+    expect(css).not.toMatch(/\.tier-leg-tile/);
+    expect(css).not.toMatch(/leg-rows-stack/);
+    expect(css).toMatch(/\.tier-leg-wash--gold/);
+    expect(css).toMatch(/\.tier-leg-wash--diamond/);
+    expect(css).toMatch(/\.tier-leg-wash--radiant/);
   });
 });
 
@@ -142,7 +151,7 @@ describe("tier viewer UI", () => {
     host.remove();
   });
 
-  it("pick leg row applies tier name class when legTier set", async () => {
+  it("pick leg row applies tier wash and name class when legTier set", async () => {
     const leg: PickLeg = {
       id: "t-leg",
       gameId: "g1",
@@ -175,15 +184,16 @@ describe("tier viewer UI", () => {
       requestAnimationFrame(() => resolve());
     });
     expect(host.querySelector("[data-leg-tier='diamond']")).toBeTruthy();
-    expect(host.querySelector(".tier-leg-tile--diamond")).toBeTruthy();
+    expect(host.querySelector(".tier-leg-wash--diamond")).toBeTruthy();
     expect(host.querySelector(".tier-leg-name--diamond")).toBeTruthy();
-    expect(host.querySelector(".tier-leg-tile--gold")).toBeFalsy();
+    expect(host.querySelector(".tier-leg-wash--gold")).toBeFalsy();
+    expect(host.querySelector(".tier-leg-tile")).toBeFalsy();
     hostTextExcludesTierWords(host.textContent ?? "");
     root.unmount();
     host.remove();
   });
 
-  it("untiered pick leg row has no tile class or data-leg-tier", async () => {
+  it("untiered pick leg row has no wash class or data-leg-tier", async () => {
     const leg: PickLeg = {
       id: "u-leg",
       gameId: "g1",
@@ -217,12 +227,12 @@ describe("tier viewer UI", () => {
     });
     const row = host.querySelector("[data-testid='pick-leg-row']");
     expect(row?.getAttribute("data-leg-tier")).toBeNull();
-    expect(row?.className).not.toMatch(/tier-leg-tile/);
+    expect(row?.className).not.toMatch(/tier-leg-wash/);
     root.unmount();
     host.remove();
   });
 
-  it("live won tier row keeps tile border class and live tracking", async () => {
+  it("live won tier row drops wash and uses live tint only", async () => {
     const leg: PickLeg = {
       id: "w-leg",
       gameId: "g1",
@@ -261,9 +271,10 @@ describe("tier viewer UI", () => {
       requestAnimationFrame(() => resolve());
     });
     const row = host.querySelector("[data-testid='pick-leg-row']") as HTMLElement;
-    expect(row.className).toContain("tier-leg-tile--gold");
+    expect(row.className).not.toMatch(/tier-leg-wash/);
     expect(row.className).toContain("leg-row-live-won");
-    expect(legRowLiveTrackingClass({ state: "won", line: 10, actual: 12, market: "pts" })).toContain(
+    expect(row.querySelector(".tier-leg-name--gold")).toBeTruthy();
+    expect(legRowLiveTrackingClass({ state: "won", line: 10, actual: 12, market: "pts" })).toBe(
       "leg-row-live-won"
     );
     root.unmount();
@@ -276,6 +287,33 @@ describe("tier CSS reduced motion", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).toMatch(/prefers-reduced-motion: reduce/);
     expect(css).toMatch(/tier-card-shell--radiant::before[\s\S]*animation: none/);
-    expect(css).toMatch(/tier-leg-tile--radiant::after[\s\S]*animation: none/);
+    expect(css).toMatch(/tier-leg-wash--radiant::after[\s\S]*animation: none/);
+  });
+});
+
+describe("tier styles admin sheet", () => {
+  it("renders sample legs when admin flag set", async () => {
+    window.localStorage.setItem(ADMIN_STORAGE_KEY, "1");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await new Promise<void>((resolve) => {
+      root.render(createElement(TierStylesSheet, { open: true, onClose: () => {} }));
+      requestAnimationFrame(() => resolve());
+    });
+    const sheet = host.querySelector("[data-testid='tier-styles-sheet']");
+    expect(sheet).toBeTruthy();
+    expect(host.querySelectorAll("[data-testid='leg-row']").length).toBe(4);
+    expect(host.querySelector("[data-card-tier='radiant']")).toBeTruthy();
+    window.localStorage.removeItem(ADMIN_STORAGE_KEY);
+    root.unmount();
+    host.remove();
+  });
+
+  it("Results screen exports tier styles link only for admin device", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "src/screens/ResultsScreen.tsx"), "utf8");
+    expect(src).toMatch(/isAdminDevice\(\)/);
+    expect(src).toMatch(/tier-styles-link/);
+    expect(src).toMatch(/TierStylesSheet/);
   });
 });

@@ -56,12 +56,8 @@ describe("leg-progress ui", () => {
     expect(legProgressFillClass(view({ state: "lost" }))).toMatch(/red-400\/55/);
     expect(legProgressFillClass(view({ state: "void" }))).toMatch(/white/);
     expect(legProgressRightClass(view({ state: "won" }))).toMatch(/emerald/);
-    expect(legRowLiveTrackingClass(view({ state: "won" }))).toBe(
-      "leg-row-live-won leg-row-live-full-bleed"
-    );
-    expect(legRowLiveTrackingClass(view({ state: "lost" }))).toBe(
-      "leg-row-live-lost leg-row-live-full-bleed"
-    );
+    expect(legRowLiveTrackingClass(view({ state: "won" }))).toBe("leg-row-live-won");
+    expect(legRowLiveTrackingClass(view({ state: "lost" }))).toBe("leg-row-live-lost");
     expect(legRowLiveTrackingClass(view({ state: "live" }))).toBe("leg-row-live-active");
     expect(legProgressValueTrackClass(true)).toBe("");
     expect(legProgressValueTrackClass(false)).toBe("");

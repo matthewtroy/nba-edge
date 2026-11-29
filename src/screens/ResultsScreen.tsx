@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
+import { isAdminDevice } from "@lib/is-admin-device";
+import { TierStylesSheet } from "../components/TierStylesSheet";
 import { AccountMenu } from "../components/AccountMenu";
 import type { OfficialBetRow } from "@lib/official-bet-settle";
 import type { ResultsSlice } from "@lib/results-types";
@@ -288,6 +290,8 @@ function AdminSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
 export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
   const results = data.results;
   const admin = useAdminMode();
+  const tierStylesAdmin = isAdminDevice();
+  const [tierStylesOpen, setTierStylesOpen] = useState(false);
 
   const accountFooter =
     accountEmail && onSignOut ? (
@@ -372,6 +376,19 @@ export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
         </section>
       ) : null}
       {admin ? <AdminSection valueLegs={results.valueLegs} /> : null}
+      {tierStylesAdmin ? (
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <button
+            type="button"
+            className="text-accent-high underline-offset-2 hover:underline"
+            data-testid="tier-styles-link"
+            onClick={() => setTierStylesOpen(true)}
+          >
+            Tier styles
+          </button>
+        </div>
+      ) : null}
+      <TierStylesSheet open={tierStylesOpen && tierStylesAdmin} onClose={() => setTierStylesOpen(false)} />
       {accountFooter}
     </div>
   );

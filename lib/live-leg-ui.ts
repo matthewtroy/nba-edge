@@ -49,9 +49,9 @@ export function legRowLiveTrackingClass(view: LiveLegView | undefined): string {
   if (view.state === "live") return "leg-row-live-active";
   switch (view.state) {
     case "won":
-      return "leg-row-live-won leg-row-live-full-bleed";
+      return "leg-row-live-won";
     case "lost":
-      return "leg-row-live-lost leg-row-live-full-bleed";
+      return "leg-row-live-lost";
     default:
       return "";
   }

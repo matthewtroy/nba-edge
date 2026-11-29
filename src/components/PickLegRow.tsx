@@ -17,7 +17,11 @@ import { ui } from "../lib/card-type-scale";
 import { PRICES_PENDING_LABEL } from "@lib/slate-odds-ui";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { resolveLegTier } from "./TierStrip";
-import { tierLegPlayerNameClass, tierLegRowAttrs } from "@lib/tier-materials";
+import {
+  legTierWashSuppressed,
+  tierLegPlayerNameClass,
+  tierLegRowAttrs,
+} from "@lib/tier-materials";
 
 interface Props {
   leg: PickLeg;
@@ -58,7 +62,9 @@ export function PickLegRow({
   const valueAtBookie = hasValueAtBookie(leg, myBookie);
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, myBookie);
-  const tierRow = tierLegRowAttrs(legTier);
+  const tierRow = tierLegRowAttrs(legTier, {
+    wash: !legTierWashSuppressed(liveView),
+  });
   const legNameClass = tierLegPlayerNameClass(legTier);
 
   return (
