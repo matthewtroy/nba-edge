@@ -60,6 +60,8 @@ export interface OfficialCardFile {
   oddsLastPulled?: string;
   publishedAt?: string;
   republishedAt?: string;
+  /** Set when fill_missing appends types only (not a full republish). */
+  filledAt?: string;
   /** Games-tab SGMs for every price filter, frozen at publish. */
   gamesSgms?: import("./games-sgm-freeze.js").FrozenGamesSgms;
   /** Value singles (1u each), frozen at publish. */

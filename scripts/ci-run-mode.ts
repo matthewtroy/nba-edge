@@ -3,7 +3,11 @@
  * Prints GitHub Actions outputs for pipeline mode (used in workflow + local debug).
  * Example: GITHUB_EVENT_NAME=schedule GITHUB_EVENT_SCHEDULE="35 10 * * *" npx tsx scripts/ci-run-mode.ts
  */
-import { resolveCiRunMode, type CiRunModeOutput } from "../lib/ci-run-mode.js";
+import {
+  applyEveningSydneyWallClockGuard,
+  resolveCiRunMode,
+  type CiRunModeOutput,
+} from "../lib/ci-run-mode.js";
 
 function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
   const event = (process.env.GITHUB_EVENT_NAME ?? "schedule") as "schedule" | "workflow_dispatch";
@@ -18,6 +22,7 @@ function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
         force_republish: process.env.INPUT_FORCE_REPUBLISH,
         force_odds: process.env.INPUT_FORCE_ODDS,
         odds_games: process.env.INPUT_ODDS_GAMES,
+        restore_card_from: process.env.INPUT_RESTORE_CARD_FROM,
       },
     };
   }
@@ -35,5 +40,13 @@ function writeOutputs(mode: CiRunModeOutput): void {
   }
 }
 
-const mode = resolveCiRunMode(readEnv());
+let mode = resolveCiRunMode(readEnv());
+const { mode: guarded, rejected } = applyEveningSydneyWallClockGuard(mode, new Date());
+mode = guarded;
+if (rejected) {
+  console.error("ci-run-mode: not an evening slot — cleared evening-primary/backup (Sydney 21:20–23:59 only)");
+}
 writeOutputs(mode);
+if (mode.run_pipeline === "0") {
+  process.exit(0);
+}

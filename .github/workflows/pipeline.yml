@@ -54,6 +54,10 @@ on:
         description: Fill only missing multi types from cached odds; append to official card (no odds pull)
         type: boolean
         default: false
+      restore_card_from:
+        description: Data-branch commit SHA — restore named multi types onto the official card (see scripts/restore-card-bets.ts)
+        type: string
+        default: ""
 
 concurrency:
   group: nba-edge-pipeline-${{ github.workflow }}
@@ -93,6 +97,7 @@ jobs:
           INPUT_FORCE_REPUBLISH: ${{ inputs.force_republish }}
           INPUT_FORCE_ODDS: ${{ inputs.force_odds }}
           INPUT_ODDS_GAMES: ${{ inputs.odds_games }}
+          INPUT_RESTORE_CARD_FROM: ${{ inputs.restore_card_from }}
         run: |
           while IFS='=' read -r k v; do
             echo "$k=$v" >> "$GITHUB_OUTPUT"
@@ -115,7 +120,17 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/espn-health-check.ts
 
+      - name: Restore card bets
+        if: github.event_name == 'workflow_dispatch' && inputs.restore_card_from != ''
+        env:
+          RESTORE_CARD_FROM: ${{ inputs.restore_card_from }}
+          RESTORE_TYPES: crossGameSgm,boostSgm,q1Multi
+          RESTORE_SETTLE: "1"
+        run: |
+          npx tsx scripts/restore-card-bets.ts --from "$RESTORE_CARD_FROM" --types "$RESTORE_TYPES"
+
       - name: Run pipeline
+        if: steps.mode.outputs.run_pipeline != '0' && !(github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')
         env:
           NODE_OPTIONS: --max-old-space-size=4096
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -138,6 +153,7 @@ jobs:
           npm run pipeline
 
       - name: Build site
+        if: steps.mode.outputs.run_pipeline != '0' || (github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')
         env:
           VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
@@ -153,6 +169,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Persist history to data branch
+        if: steps.mode.outputs.run_pipeline != '0' || (github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')
         run: bash scripts/persist-data-branch.sh
 
       - name: Web push notify

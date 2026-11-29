@@ -16,6 +16,8 @@ export type CiRunModeOutput = {
   evening_backup: string;
   evening_missed_guard: string;
   scheduled_950: string;
+  /** When an evening cron fires outside 21:20–23:59 Sydney, skip the pipeline job. */
+  run_pipeline: string;
 };
 
 export type CiRunModeInput = {
@@ -29,6 +31,7 @@ export type CiRunModeInput = {
     force_republish?: boolean | string;
     force_odds?: boolean | string;
     odds_games?: number | string;
+    restore_card_from?: string;
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
   utc_hm?: string;
@@ -55,6 +58,96 @@ function empty(): CiRunModeOutput {
     evening_backup: FALSE,
     evening_missed_guard: FALSE,
     scheduled_950: FALSE,
+    run_pipeline: TRUE,
+  };
+}
+
+const SYDNEY = "Australia/Sydney";
+
+export function sydneyWallClock(now: Date): { hour: number; minute: number } {
+  const parts = new Intl.DateTimeFormat("en-AU", {
+    timeZone: SYDNEY,
+    hour: "numeric",
+    minute: "numeric",
+    hour12: false,
+  }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return { hour: get("hour"), minute: get("minute") };
+}
+
+/** Evening publish slots only: 21:20 through 23:59 Australia/Sydney. */
+export function isEveningPublishSlotSydney(now: Date): boolean {
+  const { hour, minute } = sydneyWallClock(now);
+  if (hour < 21) return false;
+  if (hour > 23) return false;
+  if (hour === 21 && minute < 20) return false;
+  return true;
+}
+
+export function modeTargetsEveningPublish(mode: CiRunModeOutput): boolean {
+  return (
+    mode.evening_primary === TRUE ||
+    mode.evening_backup === TRUE ||
+    mode.evening_missed_guard === TRUE
+  );
+}
+
+/** Strip evening publish flags when the workflow run is outside the Sydney window. */
+export function applyEveningSydneyWallClockGuard(
+  mode: CiRunModeOutput,
+  now: Date
+): { mode: CiRunModeOutput; rejected: boolean } {
+  if (!modeTargetsEveningPublish(mode)) {
+    return { mode, rejected: false };
+  }
+  if (isEveningPublishSlotSydney(now)) {
+    return { mode, rejected: false };
+  }
+  const next = { ...mode };
+  next.evening_primary = FALSE;
+  next.evening_backup = FALSE;
+  next.evening_missed_guard = FALSE;
+  next.scheduled_950 = FALSE;
+  if (next.settle_first === TRUE && next.settle_only !== TRUE) {
+    next.settle_first = FALSE;
+  }
+  next.skip_odds = TRUE;
+  if (
+    next.settle_only !== TRUE &&
+    next.fill_missing !== TRUE &&
+    next.republish_card !== TRUE &&
+    next.publish_now !== TRUE &&
+    next.force_odds !== TRUE
+  ) {
+    next.run_pipeline = FALSE;
+  }
+  return { mode: next, rejected: true };
+}
+
+function sydneyHmFromUtcCron(
+  cron: string,
+  year: number,
+  month: number,
+  day: number
+): string {
+  const m = /^(\d+)\s+(\d+)\s/.exec(cron.trim());
+  if (!m) return "?";
+  const minute = Number(m[1]);
+  const hourUtc = Number(m[2]);
+  const utc = new Date(Date.UTC(year, month - 1, day, hourUtc, minute));
+  return new Intl.DateTimeFormat("en-AU", {
+    timeZone: SYDNEY,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(utc);
+}
+
+/** Map workflow cron (UTC minute/hour) to Sydney local on reference AEDT/AEST calendar days. */
+export function cronToSydneyLabels(cron: string): { aedt: string; aest: string } {
+  return {
+    aedt: `${sydneyHmFromUtcCron(cron, 2026, 11, 30)} AEDT`,
+    aest: `${sydneyHmFromUtcCron(cron, 2026, 7, 1)} AEST`,
   };
 }
 
@@ -128,6 +221,12 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
   const i = input.inputs ?? {};
   if (input.event_name === "workflow_dispatch") {
     const base = empty();
+    const restoreFrom =
+      typeof i.restore_card_from === "string" ? i.restore_card_from.trim() : "";
+    if (restoreFrom.length >= 7) {
+      base.skip_odds = TRUE;
+      return base;
+    }
     if (boolish(i.fill_missing)) {
       base.fill_missing = TRUE;
       base.skip_odds = TRUE;

@@ -173,7 +173,7 @@ describe("multi gate fallback + fill_missing", () => {
       slateDir: "/tmp/unused",
       slate,
       picks,
-      existingBets: existing,
+      lockedBets: existing,
       existingNotBuilt: [{ type: "doubleUp", label: "Best Double Up", reason: "missing" }],
     });
     expect(JSON.stringify(out.bets[0])).toBe(JSON.stringify(existing[0]));

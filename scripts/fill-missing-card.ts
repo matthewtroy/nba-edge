@@ -5,13 +5,17 @@ import {
   fillMissingMultisFromCache,
   loadMultisFile,
   writeMultisFile,
+  dedupeMultisByType,
 } from "../lib/fill-missing-multis.js";
-import { loadOfficialCard, writeOfficialCard } from "../lib/official-card.js";
+import { loadOfficialCard } from "../lib/official-card.js";
+import { appendFillMissingToOfficialCard } from "../lib/fill-missing-official-card.js";
 import { logOfficialCard } from "../lib/official-card-log.js";
 import type { DataIndexDateEntry } from "../lib/data-index.js";
 import { loadDataIndexFile } from "../lib/index-guard.js";
 import type { InjuryEntry, MetaJson, PickLeg, SlateGame } from "../lib/types.js";
 import { slateFirstTipStarted } from "../lib/slate-started.js";
+import type { MultiBet } from "../lib/types.js";
+import { officialCardPrimaryBookie } from "../lib/official-leg-snapshot.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -49,6 +53,8 @@ export function runFillMissingCard(opts?: {
     logOfficialCard("blocked", `fill_missing: no official card or multis on ${tip}`);
     return false;
   }
+
+  const lockedBets = dedupeMultisByType([...existing.multis]);
   const slate = JSON.parse(fs.readFileSync(slatePath, "utf8")) as SlateGame[];
   if (slateFirstTipStarted(slate, now)) {
     logOfficialCard("blocked", "fill_missing: slate tip already started");
@@ -66,11 +72,14 @@ export function runFillMissingCard(opts?: {
       : existing.injuries
   ) as InjuryEntry[];
 
+  const multisBeforeBytes = fs.readFileSync(path.join(slateDir, "multis.json"));
+  const officialBeforeBytes = fs.readFileSync(path.join(slateDir, "official-card.json"));
+
   const filled = fillMissingMultisFromCache({
     slateDir,
     slate,
     picks,
-    existingBets: multisRaw.bets,
+    lockedBets,
     existingNotBuilt: multisRaw.notBuilt,
   });
   if (!filled.addedTypes.length) {
@@ -78,35 +87,71 @@ export function runFillMissingCard(opts?: {
     return false;
   }
 
-  writeMultisFile(slateDir, filled.bets, filled.notBuilt);
-  const republishedAt = now.toISOString();
-  const official = writeOfficialCard(slateDir, {
+  const addedOnly = filled.bets.slice(lockedBets.length) as MultiBet[];
+  writeMultisFile(slateDir, filled.bets, filled.notBuilt, lockedBets);
+
+  appendFillMissingToOfficialCard({
+    existing,
+    slateDir,
     now,
     slate,
-    multis: filled.bets,
+    picks,
+    addedMultis: addedOnly,
     notBuilt: filled.notBuilt,
     injuries,
     meta,
-    picks,
-    republishedAt,
-    preservePublishedAt: existing.publishedAt,
   });
+
+  const multisAfter = JSON.parse(fs.readFileSync(path.join(slateDir, "multis.json"), "utf8")) as {
+    bets: MultiBet[];
+  };
+  const officialAfter = JSON.parse(
+    fs.readFileSync(path.join(slateDir, "official-card.json"), "utf8")
+  ) as { multis: MultiBet[]; lockedAt?: string; publishedAt?: string; republishedAt?: string };
+
+  for (let i = 0; i < lockedBets.length; i++) {
+    if (JSON.stringify(lockedBets[i]) !== JSON.stringify(multisAfter.bets[i])) {
+      fs.writeFileSync(path.join(slateDir, "multis.json"), multisBeforeBytes);
+      fs.writeFileSync(path.join(slateDir, "official-card.json"), officialBeforeBytes);
+      throw new Error(`fill_missing: multis.json existing bet ${lockedBets[i].type} differed after write`);
+    }
+    if (JSON.stringify(lockedBets[i]) !== JSON.stringify(officialAfter.multis[i])) {
+      fs.writeFileSync(path.join(slateDir, "multis.json"), multisBeforeBytes);
+      fs.writeFileSync(path.join(slateDir, "official-card.json"), officialBeforeBytes);
+      throw new Error(
+        `fill_missing: official-card existing bet ${lockedBets[i].type} differed after write`
+      );
+    }
+  }
+
+  if (officialAfter.lockedAt !== existing.lockedAt) {
+    throw new Error("fill_missing: lockedAt changed — abort");
+  }
+  if (officialAfter.publishedAt !== existing.publishedAt) {
+    throw new Error("fill_missing: publishedAt changed — abort");
+  }
+  if (officialAfter.republishedAt !== existing.republishedAt) {
+    throw new Error("fill_missing: republishedAt changed — abort");
+  }
+
   meta.officialCard = {
-    lockedAt: official.lockedAt,
-    publishedAt: official.publishedAt ?? official.lockedAt,
-    republishedAt: official.republishedAt,
+    lockedAt: existing.lockedAt,
+    publishedAt: existing.publishedAt ?? existing.lockedAt,
+    republishedAt: existing.republishedAt,
     slateDate: tip,
-    bookie: official.bookie,
+    bookie: officialCardPrimaryBookie(officialAfter.multis) || existing.bookie,
   };
   fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
-  logOfficialCard(
-    "republished",
-    `fill_missing ${tip} +[${filled.addedTypes.join(", ")}]`
-  );
+  logOfficialCard("filled", `fill_missing ${tip} +[${filled.addedTypes.join(", ")}]`);
   return true;
 }
 
 if (process.argv[1]?.includes("fill-missing-card")) {
-  const ok = runFillMissingCard();
-  if (!ok) process.exit(0);
+  try {
+    const ok = runFillMissingCard();
+    if (!ok) process.exit(0);
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : e);
+    process.exit(1);
+  }
 }
