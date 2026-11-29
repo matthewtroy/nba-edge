@@ -13,7 +13,11 @@ import {
   slateOddsAvailabilityNote,
 } from "@lib/slate-odds-ui";
 import { picksByIdFromOfficialSnapshots } from "@lib/official-leg-snapshot";
+import { adminDraftPreviewActive } from "@lib/admin-draft-preview";
+import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
+import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
+import { useAdminMode } from "../hooks/useAdminMode";
 import { MultiCard } from "../components/MultiCard";
 import { PickLegRow } from "../components/PickLegRow";
 import { ui } from "../lib/card-type-scale";
@@ -119,6 +123,23 @@ export function GamesScreen({
     picks: data.picks,
     officialSlateDate: data.officialCard?.slateDate,
   });
+  const building = shouldShowSlateBuildingScreen({
+    index: data.index,
+    slateDate,
+    todayDate,
+    slateEmpty: !data.slate.length,
+    officialCard: data.officialCard,
+    officialInUse: useOfficial,
+    previewSlate: data.previewSlate,
+  });
+  const isAdmin = useAdminMode();
+  const adminDraftPreview = adminDraftPreviewActive({
+    isAdmin,
+    officialInUse: useOfficial,
+    building,
+    awaitingPrices,
+  });
+  const showSgmCards = !awaitingPrices || adminDraftPreview;
   const slateFairOnly = !slateHasFeedOdds(data.picks);
   const oddsNote = slateOddsAvailabilityNote(data.meta, data.picks);
   const bandLabel = formatOddsBand(preset.min, preset.max);
@@ -142,21 +163,28 @@ export function GamesScreen({
         firstTabLabel={settledTabLabel}
         className="mb-3"
       />
-      <TomorrowSlateTease
-        index={data.index}
-        slateDate={slateDate}
-        todayDate={todayDate}
-        viewerTodayYmd={viewerTodayYmd}
-        viewerTimeZone={viewerTimeZone}
-        slateEmpty={!data.slate.length}
-        slate={data.slate}
-        awaitingPrices={awaitingPrices}
-        onIndexRefreshed={onIndexRefreshed}
-      />
+      {adminDraftPreview ? (
+        <DraftPreviewBanner index={data.index} />
+      ) : (
+        <TomorrowSlateTease
+          index={data.index}
+          slateDate={slateDate}
+          todayDate={todayDate}
+          viewerTodayYmd={viewerTodayYmd}
+          viewerTimeZone={viewerTimeZone}
+          slateEmpty={!data.slate.length}
+          slate={data.slate}
+          officialCard={data.officialCard}
+          officialInUse={useOfficial}
+          previewSlate={data.previewSlate}
+          awaitingPrices={awaitingPrices}
+          onIndexRefreshed={onIndexRefreshed}
+        />
+      )}
       <header className="mb-4">
         <h1 className="text-xl font-bold text-white theme-adaptive-title">SGMs</h1>
       </header>
-      {awaitingPrices ? (
+      {!showSgmCards ? (
         <PricesPendingGames
           slate={activeSlate}
           picks={data.picks}
@@ -265,9 +293,12 @@ export function GamesScreen({
                 injuries={badgeInjuries}
                 slate={activeSlate}
                 preferredBookie={myBookie}
-                fairOnly={slateFairOnly}
+                fairOnly={slateFairOnly && !adminDraftPreview}
                 oddsNote={oddsNote}
-                hideBookieSelect={slateFairOnly}
+                hideBookieSelect={slateFairOnly && !adminDraftPreview}
+                lockedBookie={adminDraftPreview && multi.bestBookie ? multi.bestBookie : undefined}
+                officialDisplayOnly={adminDraftPreview && !slateFairOnly}
+                disableShare={adminDraftPreview}
                 liveCatalog={data.picks}
                 bookieStorageScope="games"
                 compact

@@ -64,6 +64,8 @@ interface Props {
   onLegTap: (leg: PickLeg) => void;
   onCopy: (text: string) => void;
   onShareError?: (message: string) => void;
+  /** Draft admin preview — hide share until publish. */
+  disableShare?: boolean;
   /** Off-screen PNG — hides Copy/Share/bookie chevron; keeps header bookie line */
   shareCapture?: boolean;
   legViews?: Map<string, LiveLegView>;
@@ -115,6 +117,7 @@ export function MultiCard({
   bookieStorageScope = "today",
   republishedAt,
   onShareError,
+  disableShare = false,
   shareCapture = false,
   legViews,
   liveBetView: liveBetViewProp,
@@ -213,7 +216,7 @@ export function MultiCard({
   );
 
   const captureInput = useMemo((): CaptureMultiCardShareInput | null => {
-    if (shareCapture || !legs.length) return null;
+    if (shareCapture || disableShare || !legs.length) return null;
     return {
       multi,
       picksById,
@@ -240,6 +243,7 @@ export function MultiCard({
     };
   }, [
     shareCapture,
+    disableShare,
     legs,
     multi,
     picksById,
@@ -270,7 +274,7 @@ export function MultiCard({
   const { blob: shareBlob, preparing: sharePreparing, runCapture } =
     useShareMultiPngCache(
       captureInput,
-      !shareCapture,
+      !shareCapture && !disableShare,
       liveRefresh,
       onShareError ? reportShareError : undefined
     );
@@ -451,25 +455,27 @@ export function MultiCard({
             >
               {discordCopy ? "Copy for Discord" : "Copy"}
             </button>
-            <button
-              type="button"
-              className={ui.copyBtn}
-              data-testid="multi-card-share-btn"
-              disabled={sharePreparing && !shareBlob}
-              onClick={shareImage}
-            >
-              {sharePreparing && !shareBlob ? (
-                <span className="inline-flex items-center gap-1.5" data-testid="multi-card-share-spinner">
-                  <span
-                    className="inline-block w-3 h-3 border-2 border-white/25 border-t-white/80 rounded-full animate-spin"
-                    aria-hidden
-                  />
-                  Preparing…
-                </span>
-              ) : (
-                "Share"
-              )}
-            </button>
+            {!disableShare ? (
+              <button
+                type="button"
+                className={ui.copyBtn}
+                data-testid="multi-card-share-btn"
+                disabled={sharePreparing && !shareBlob}
+                onClick={shareImage}
+              >
+                {sharePreparing && !shareBlob ? (
+                  <span className="inline-flex items-center gap-1.5" data-testid="multi-card-share-spinner">
+                    <span
+                      className="inline-block w-3 h-3 border-2 border-white/25 border-t-white/80 rounded-full animate-spin"
+                      aria-hidden
+                    />
+                    Preparing…
+                  </span>
+                ) : (
+                  "Share"
+                )}
+              </button>
+            ) : null}
           </div>
         </footer>
       )}

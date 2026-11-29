@@ -9,8 +9,11 @@ import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
 import { slateHasFeedOdds, slateOddsAvailabilityNote } from "@lib/slate-odds-ui";
 import { picksByIdFromOfficialSnapshots } from "@lib/official-leg-snapshot";
 import { injuriesForBadges } from "@lib/injury-display";
+import { adminDraftPreviewActive } from "@lib/admin-draft-preview";
 import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
+import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
+import { useAdminMode } from "../hooks/useAdminMode";
 
 const ORDER = [
   "mainPlay",
@@ -112,6 +115,12 @@ export function TodayScreen({
     noGamesToday,
     previewSlate: data.previewSlate,
   });
+  const isAdmin = useAdminMode();
+  const adminDraftPreview = adminDraftPreviewActive({
+    isAdmin,
+    officialInUse: useOfficial,
+    building,
+  });
 
   return (
     <div className="pb-24">
@@ -127,7 +136,9 @@ export function TodayScreen({
         />
       </div>
 
-      {building ? (
+      {adminDraftPreview ? <DraftPreviewBanner index={data.index} /> : null}
+
+      {building && !adminDraftPreview ? (
         <TomorrowSlateTease
           index={data.index}
           slateDate={slateDate}
@@ -143,40 +154,50 @@ export function TodayScreen({
           onIndexRefreshed={onIndexRefreshed}
         />
       ) : (
-        multis.map((m) => {
-        const multiType = m.type as MultiType | string;
-        const cardFairOnly =
-          multiType === "q1Multi" || (slateFairOnly && multiType !== "q1Multi");
-        return (
-          <MultiCard
-            key={`${m.type}-${m.variant ?? ""}-${m.legs.join()}`}
-            multi={m}
-            picksById={picksById}
-            injuries={badgeInjuries}
-            slate={data.slate}
-            compact
-            preferredBookie={myBookie}
-            lockedBookie={useOfficial && !cardFairOnly ? m.bestBookie : undefined}
-            publishedAt={useOfficial ? publishedAt : undefined}
-            republishedAt={useOfficial ? republishedAt : undefined}
-            slateDate={data.meta.slateTipDate ?? slateDate}
-            officialDisplayOnly={useOfficial && !cardFairOnly}
-            hideBookieSelect={m.type === "q1Multi" || (slateFairOnly && !useOfficial)}
-            oddsLastPulled={oddsForCard}
-            fairOnly={cardFairOnly}
-            oddsNote={m.type === "q1Multi" ? undefined : slateOddsNote}
-            discordCopy={useOfficial}
-            liveCatalog={data.picks}
-            onLegTap={onLegTap}
-            onCopy={onCopy}
-            onShareError={onShareError}
-            legViews={liveTracking.legViews}
-            liveBetView={liveTracking.betViews.get(liveMultiKey(m))}
-            liveSnapshot={liveTracking.snapshot}
-            reasonsAtTip={data.meta.reasonsAtTip}
-          />
-        );
-      })
+        (building && adminDraftPreview) || !building
+          ? multis.map((m) => {
+              const multiType = m.type as MultiType | string;
+              const cardFairOnly =
+                multiType === "q1Multi" || (slateFairOnly && multiType !== "q1Multi");
+              const previewAsPublished = adminDraftPreview && !cardFairOnly;
+              return (
+                <MultiCard
+                  key={`${m.type}-${m.variant ?? ""}-${m.legs.join()}`}
+                  multi={m}
+                  picksById={picksById}
+                  injuries={badgeInjuries}
+                  slate={data.slate}
+                  compact
+                  preferredBookie={myBookie}
+                  lockedBookie={
+                    previewAsPublished || (useOfficial && !cardFairOnly)
+                      ? m.bestBookie
+                      : undefined
+                  }
+                  publishedAt={useOfficial ? publishedAt : undefined}
+                  republishedAt={useOfficial ? republishedAt : undefined}
+                  slateDate={data.meta.slateTipDate ?? slateDate}
+                  officialDisplayOnly={previewAsPublished || (useOfficial && !cardFairOnly)}
+                  hideBookieSelect={
+                    m.type === "q1Multi" || (slateFairOnly && !useOfficial && !previewAsPublished)
+                  }
+                  oddsLastPulled={oddsForCard}
+                  fairOnly={cardFairOnly}
+                  oddsNote={m.type === "q1Multi" ? undefined : slateOddsNote}
+                  discordCopy={useOfficial}
+                  disableShare={adminDraftPreview}
+                  liveCatalog={data.picks}
+                  onLegTap={onLegTap}
+                  onCopy={onCopy}
+                  onShareError={onShareError}
+                  legViews={liveTracking.legViews}
+                  liveBetView={liveTracking.betViews.get(liveMultiKey(m))}
+                  liveSnapshot={liveTracking.snapshot}
+                  reasonsAtTip={data.meta.reasonsAtTip}
+                />
+              );
+            })
+          : null
       )}
     </div>
   );
