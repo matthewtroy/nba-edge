@@ -104,8 +104,12 @@ export default function App() {
     return (
       <PhoneShell>
         <SignInScreen
-          onSendLink={auth.sendMagicLink}
-          onContinueWithoutAccount={auth.continueAsGuest}
+          mode={auth.authScreenMode}
+          onModeChange={auth.setAuthScreenMode}
+          onSignIn={auth.signInWithPassword}
+          onSignUp={auth.signUp}
+          onForgotPassword={auth.sendPasswordReset}
+          onResetPassword={auth.updatePassword}
         />
       </PhoneShell>
     );

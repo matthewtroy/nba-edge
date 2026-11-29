@@ -9,12 +9,10 @@ export function profileOnboardingComplete(row: ProfileGateInput): boolean {
 
 export function authGatePhase(
   configured: boolean,
-  guest: boolean,
   hasSession: boolean,
   profile: ProfileGateInput
 ): "loading" | "signed_out" | "onboarding" | "ready" {
   if (!configured) return "ready";
-  if (guest && !hasSession) return "ready";
   if (!hasSession) return "signed_out";
   if (!profileOnboardingComplete(profile)) return "onboarding";
   return "ready";

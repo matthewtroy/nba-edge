@@ -14,45 +14,115 @@ export type AuthPhase =
   | "onboarding"
   | "ready";
 
+export type AuthScreenMode = "sign_in" | "create" | "forgot" | "reset";
+
+function authRedirectTo(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  return `${window.location.origin}${import.meta.env.BASE_URL}`;
+}
+
+function friendlyAuthError(raw: string): string {
+  const lower = raw.toLowerCase();
+  if (lower.includes("rate limit") || lower.includes("too many")) {
+    return "Too many attempts — wait a minute and try again.";
+  }
+  if (lower.includes("invalid login credentials")) {
+    return "Email or password didn’t match. Try again or reset your password.";
+  }
+  if (lower.includes("email not confirmed")) {
+    return "Confirm your email first — check your inbox for the link.";
+  }
+  if (lower.includes("invalid") && lower.includes("email")) {
+    return "Enter a valid email address.";
+  }
+  if (lower.includes("password") && (lower.includes("weak") || lower.includes("short"))) {
+    return "Use at least 8 characters for your password.";
+  }
+  if (lower.includes("already registered") || lower.includes("already been registered")) {
+    return "An account with this email already exists. Sign in instead.";
+  }
+  if (lower.includes("signup") && lower.includes("disabled")) {
+    return "Email sign-up is not enabled yet.";
+  }
+  return "Something went wrong. Try again.";
+}
+
 export function useAuth() {
   const [phase, setPhase] = useState<AuthPhase>("loading");
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<ProfileRow | null>(null);
-  const [guestBrowse, setGuestBrowse] = useState(false);
+  const [authScreenMode, setAuthScreenMode] = useState<AuthScreenMode>("sign_in");
 
-  const refreshProfile = useCallback(async (u: User) => {
-    const sb = getSupabaseBrowserClient();
-    if (!sb) return null;
-    const { data, error } = await sb
-      .from("profiles")
-      .select("id, email, created_at, age_confirmed_at, terms_accepted_at")
-      .eq("id", u.id)
-      .maybeSingle();
-    if (error) {
-      console.warn("profile load failed", error.message);
-      return null;
+  const syncPhase = useCallback((nextSession: Session | null, nextProfile: ProfileRow | null) => {
+    if (!nextSession) {
+      setPhase("signed_out");
+      return;
     }
-    return data as ProfileRow | null;
+    if (!profileOnboardingComplete(nextProfile)) {
+      setPhase("onboarding");
+      return;
+    }
+    setPhase("ready");
   }, []);
 
-  const syncPhase = useCallback(
-    (nextSession: Session | null, nextProfile: ProfileRow | null, guest: boolean) => {
-      if (guest && !nextSession) {
-        setPhase("ready");
-        return;
+  const applyMetadataToProfile = useCallback(async (u: User, row: ProfileRow | null) => {
+    const sb = getSupabaseBrowserClient();
+    if (!sb) return row;
+    const metaAge = u.user_metadata?.age_confirmed_at;
+    const metaTerms = u.user_metadata?.terms_accepted_at;
+    if (!metaAge || !metaTerms) return row;
+    if (row && profileOnboardingComplete(row)) return row;
+
+    const patch = {
+      age_confirmed_at: String(metaAge),
+      terms_accepted_at: String(metaTerms),
+    };
+    const { data, error } = await sb
+      .from("profiles")
+      .update(patch)
+      .eq("id", u.id)
+      .select("id, email, created_at, age_confirmed_at, terms_accepted_at")
+      .single();
+    if (error) {
+      const { data: inserted, error: insertErr } = await sb
+        .from("profiles")
+        .upsert(
+          {
+            id: u.id,
+            email: u.email ?? "",
+            ...patch,
+          },
+          { onConflict: "id" }
+        )
+        .select("id, email, created_at, age_confirmed_at, terms_accepted_at")
+        .single();
+      if (insertErr) {
+        console.warn("profile metadata sync failed", insertErr.message);
+        return row;
       }
-      if (!nextSession) {
-        setPhase("signed_out");
-        return;
+      return inserted as ProfileRow;
+    }
+    return data as ProfileRow;
+  }, []);
+
+  const refreshProfile = useCallback(
+    async (u: User) => {
+      const sb = getSupabaseBrowserClient();
+      if (!sb) return null;
+      const { data, error } = await sb
+        .from("profiles")
+        .select("id, email, created_at, age_confirmed_at, terms_accepted_at")
+        .eq("id", u.id)
+        .maybeSingle();
+      if (error) {
+        console.warn("profile load failed", error.message);
+        return applyMetadataToProfile(u, null);
       }
-      if (!profileOnboardingComplete(nextProfile)) {
-        setPhase("onboarding");
-        return;
-      }
-      setPhase("ready");
+      const row = data as ProfileRow | null;
+      return applyMetadataToProfile(u, row);
     },
-    []
+    [applyMetadataToProfile]
   );
 
   useEffect(() => {
@@ -64,51 +134,52 @@ export function useAuth() {
 
     let alive = true;
 
-    const applySession = async (next: Session | null) => {
+    const applySession = async (next: Session | null, event?: string) => {
       if (!alive) return;
       setSession(next);
       setUser(next?.user ?? null);
+      if (event === "PASSWORD_RECOVERY") {
+        setAuthScreenMode("reset");
+        setPhase("signed_out");
+        return;
+      }
       if (!next?.user) {
         setProfile(null);
-        syncPhase(null, null, guestBrowse);
+        syncPhase(null, null);
         return;
       }
       const row = await refreshProfile(next.user);
       if (!alive) return;
       setProfile(row);
-      syncPhase(next, row, guestBrowse);
+      syncPhase(next, row);
     };
 
     sb.auth.getSession().then(({ data }) => applySession(data.session));
 
-    const { data: sub } = sb.auth.onAuthStateChange((_event, next) => {
-      void applySession(next);
+    const { data: sub } = sb.auth.onAuthStateChange((event, next) => {
+      void applySession(next, event);
     });
 
     return () => {
       alive = false;
       sub.subscription.unsubscribe();
     };
-  }, [guestBrowse, refreshProfile, syncPhase]);
+  }, [refreshProfile, syncPhase]);
 
   useEffect(() => {
     if (session) {
-      syncPhase(session, profile, guestBrowse);
+      syncPhase(session, profile);
     }
-  }, [guestBrowse, profile, session, syncPhase]);
+  }, [profile, session, syncPhase]);
 
-  const sendMagicLink = async (email: string) => {
+  const signInWithPassword = async (email: string, password: string) => {
     const sb = getSupabaseBrowserClient();
     if (!sb) {
       return { ok: false as const, message: "Sign-in is not configured for this build." };
     }
-    const redirectTo =
-      typeof window !== "undefined"
-        ? `${window.location.origin}${import.meta.env.BASE_URL}`
-        : undefined;
-    const { error } = await sb.auth.signInWithOtp({
+    const { error } = await sb.auth.signInWithPassword({
       email: email.trim(),
-      options: { emailRedirectTo: redirectTo },
+      password,
     });
     if (error) {
       return { ok: false as const, message: friendlyAuthError(error.message) };
@@ -116,19 +187,76 @@ export function useAuth() {
     return { ok: true as const };
   };
 
+  const signUp = async (
+    email: string,
+    password: string,
+    accepted: { ageConfirmed: boolean; termsAccepted: boolean }
+  ) => {
+    const sb = getSupabaseBrowserClient();
+    if (!sb) {
+      return { ok: false as const, message: "Sign-in is not configured for this build." };
+    }
+    if (!accepted.ageConfirmed || !accepted.termsAccepted) {
+      return { ok: false as const, message: "Confirm age and terms to create an account." };
+    }
+    const now = new Date().toISOString();
+    const { error } = await sb.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        emailRedirectTo: authRedirectTo(),
+        data: {
+          age_confirmed_at: now,
+          terms_accepted_at: now,
+        },
+      },
+    });
+    if (error) {
+      return { ok: false as const, message: friendlyAuthError(error.message) };
+    }
+    return { ok: true as const };
+  };
+
+  const sendPasswordReset = async (email: string) => {
+    const sb = getSupabaseBrowserClient();
+    if (!sb) {
+      return { ok: false as const, message: "Sign-in is not configured for this build." };
+    }
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: authRedirectTo(),
+    });
+    if (error) {
+      return { ok: false as const, message: friendlyAuthError(error.message) };
+    }
+    return { ok: true as const };
+  };
+
+  const updatePassword = async (password: string) => {
+    const sb = getSupabaseBrowserClient();
+    if (!sb) {
+      return { ok: false as const, message: "Sign-in is not configured for this build." };
+    }
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) {
+      return { ok: false as const, message: friendlyAuthError(error.message) };
+    }
+    await sb.auth.signOut();
+    setSession(null);
+    setUser(null);
+    setProfile(null);
+    setAuthScreenMode("sign_in");
+    setPhase("signed_out");
+    return { ok: true as const };
+  };
+
   const signOut = async () => {
     const sb = getSupabaseBrowserClient();
     if (sb) await sb.auth.signOut();
-    setGuestBrowse(false);
     setProfile(null);
     setSession(null);
     setUser(null);
+    setAuthScreenMode("sign_in");
     setPhase(supabaseConfigured() ? "signed_out" : "ready");
-  };
-
-  const continueAsGuest = () => {
-    setGuestBrowse(true);
-    setPhase("ready");
   };
 
   const completeOnboarding = async () => {
@@ -154,25 +282,14 @@ export function useAuth() {
     session,
     user,
     profile,
-    guestBrowse,
-    sendMagicLink,
+    authScreenMode,
+    setAuthScreenMode,
+    signInWithPassword,
+    signUp,
+    sendPasswordReset,
+    updatePassword,
     signOut,
-    continueAsGuest,
     completeOnboarding,
     authConfigured: supabaseConfigured(),
   };
-}
-
-function friendlyAuthError(raw: string): string {
-  const lower = raw.toLowerCase();
-  if (lower.includes("rate limit") || lower.includes("too many")) {
-    return "Too many attempts — wait a minute and try again.";
-  }
-  if (lower.includes("invalid") && lower.includes("email")) {
-    return "Enter a valid email address.";
-  }
-  if (lower.includes("signup") && lower.includes("disabled")) {
-    return "Email sign-in is not enabled yet.";
-  }
-  return "Something went wrong sending your link. Try again.";
 }

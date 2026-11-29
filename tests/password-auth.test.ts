@@ -3,33 +3,54 @@ import fs from "fs";
 import path from "path";
 import { authGatePhase, profileOnboardingComplete } from "../lib/profile-onboarding";
 
-describe("magic link auth — five checks", () => {
-  it("1) premium sign-in UI wiring", () => {
+describe("password auth — five checks", () => {
+  it("1) premium password sign-in UI wiring", () => {
     const signIn = fs.readFileSync(path.join(process.cwd(), "src/screens/SignInScreen.tsx"), "utf8");
+    const brand = fs.readFileSync(path.join(process.cwd(), "src/config/brand.ts"), "utf8");
+    expect(brand).toMatch(/APP_NAME\s*=\s*"NBA Edge"/);
     expect(signIn).toMatch(/data-testid="sign-in-screen"/);
-    expect(signIn).toMatch(/NBA Edge/);
-    expect(signIn).toMatch(/Send link/);
+    expect(signIn).toMatch(/auth-segment/);
+    expect(signIn).toMatch(/sign-in-password/);
+    expect(signIn).toMatch(/forgot-password-link/);
+    expect(signIn).toMatch(/create-submit/);
     expect(signIn).toMatch(/check-email/);
-    expect(signIn).toMatch(/sign-in-error/);
+    expect(signIn).toMatch(/reset-password-submit/);
+    expect(signIn).not.toMatch(/browse-without-account/);
+    expect(signIn).not.toMatch(/Send link/);
+    expect(signIn).not.toMatch(/magic link/i);
     const app = fs.readFileSync(path.join(process.cwd(), "src/App.tsx"), "utf8");
     expect(app).toMatch(/SignInScreen/);
-    expect(app).toMatch(/onContinueWithoutAccount/);
+    expect(app).toMatch(/signInWithPassword/);
+    expect(app).not.toMatch(/onContinueWithoutAccount/);
+    expect(app).not.toMatch(/continueAsGuest/);
+    const hook = fs.readFileSync(path.join(process.cwd(), "src/hooks/useAuth.ts"), "utf8");
+    expect(hook).toMatch(/signInWithPassword/);
+    expect(hook).toMatch(/signUp/);
+    expect(hook).toMatch(/resetPasswordForEmail/);
+    expect(hook).not.toMatch(/signInWithOtp/);
+    expect(hook).not.toMatch(/guestBrowse/);
   });
 
-  it("2) first-time gate requires age and terms", () => {
+  it("2) create account + onboarding age and terms", () => {
+    const signIn = fs.readFileSync(path.join(process.cwd(), "src/screens/SignInScreen.tsx"), "utf8");
+    expect(signIn).toMatch(/create-age-checkbox/);
+    expect(signIn).toMatch(/create-terms-checkbox/);
+    expect(signIn).toMatch(/password-strength-hint/);
     const onboarding = fs.readFileSync(
       path.join(process.cwd(), "src/screens/OnboardingScreen.tsx"),
       "utf8"
     );
     expect(onboarding).toMatch(/age-checkbox/);
     expect(onboarding).toMatch(/terms-checkbox/);
-    expect(onboarding).toMatch(/disabled=\{!canContinue/);
     const terms = fs.readFileSync(path.join(process.cwd(), "src/components/TermsBody.tsx"), "utf8");
     expect(terms).toMatch(/1800 858 858/);
     expect(terms).toMatch(/gamblinghelponline\.org\.au/);
     expect(profileOnboardingComplete({ age_confirmed_at: null, terms_accepted_at: null })).toBe(
       false
     );
+    const hook = fs.readFileSync(path.join(process.cwd(), "src/hooks/useAuth.ts"), "utf8");
+    expect(hook).toMatch(/age_confirmed_at/);
+    expect(hook).toMatch(/terms_accepted_at/);
   });
 
   it("3) confirmed profile reaches Home (ready phase)", () => {
@@ -39,11 +60,12 @@ describe("magic link auth — five checks", () => {
     });
     expect(complete).toBe(true);
     expect(
-      authGatePhase(true, false, true, {
+      authGatePhase(true, true, {
         age_confirmed_at: "2026-01-01T00:00:00Z",
         terms_accepted_at: "2026-01-01T00:00:00Z",
       })
     ).toBe("ready");
+    expect(authGatePhase(true, false, null)).toBe("signed_out");
     const app = fs.readFileSync(path.join(process.cwd(), "src/App.tsx"), "utf8");
     expect(app).toMatch(/auth\.phase === "onboarding"/);
     expect(app).toMatch(/OnboardingScreen/);

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { TermsBody } from "../components/TermsBody";
+import { APP_NAME } from "../config/brand";
 
 interface Props {
   onComplete: () => Promise<{ ok: boolean; message?: string }>;
@@ -18,7 +19,7 @@ export function OnboardingScreen({ onComplete }: Props) {
     <div className="min-h-full px-4 py-8" data-testid="onboarding-screen">
       <h1 className="text-xl font-bold mb-2">Before you continue</h1>
       <p className="text-sm text-white/60 mb-6">
-        NBA Edge is information for adults who choose to bet. Confirm the items below to use your account.
+        {APP_NAME} is information for adults who choose to bet. Confirm the items below to use your account.
       </p>
 
       <div className="space-y-4 rounded-card border border-white/[0.08] bg-card p-4">
