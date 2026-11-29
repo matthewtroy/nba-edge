@@ -15,7 +15,8 @@ import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 import type { LiveLegView } from "@lib/live-leg";
 import { LegProgress } from "./LegProgress";
 import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
-import { LEG_TIER_LABEL, classifyLegTier } from "@lib/leg-tier";
+import { classifyLegTier } from "@lib/leg-tier";
+import { tierLegPlayerNameClass } from "@lib/tier-materials";
 
 interface Props {
   leg: PickLeg | null;
@@ -209,8 +210,7 @@ export function LegSheet({
   const whyLines = visibleLegReasons(modelLeg.reasons).slice(0, 4);
   const tierBookie = myBookie || modelLeg.bestBookie || undefined;
   const legTier = leg.legTier ?? classifyLegTier(modelLeg, tierBookie);
-  const tierLabel = legTier && legTier !== "none" ? LEG_TIER_LABEL[legTier] : null;
-  const tierFairBased = tierLabel != null && feedPrice == null && !modelLeg.market.startsWith("q1");
+  const legNameClass = tierLegPlayerNameClass(legTier);
 
   const valuePills = sortLegRowBadgeTags(
     displayLegRowTags(modelLeg, myBookie).filter(
@@ -249,8 +249,11 @@ export function LegSheet({
         <MotionHandleRow onClose={onClose} />
 
         <header className="min-h-[56px] pr-8 flex flex-col justify-center">
-          <h2 className="text-base font-semibold text-white theme-adaptive-title leading-tight flex items-start gap-1.5">
-            <span className="min-w-0 flex-1">{leg.playerName}</span>
+          <h2
+            className="text-base font-semibold text-white theme-adaptive-title leading-tight flex items-start gap-1.5"
+            data-leg-tier={legTier && legTier !== "none" ? legTier : undefined}
+          >
+            <span className={`min-w-0 flex-1 ${legNameClass}`}>{leg.playerName}</span>
             {legTitleShowsLiveDot(liveView) && (
               <span
                 className="leg-title-live-dot inline-block w-1.5 h-1.5 rounded-full bg-sky-400 mt-1 shrink-0"
@@ -260,12 +263,6 @@ export function LegSheet({
             )}
           </h2>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
-            {tierLabel ? (
-              <span className="text-[11px] font-medium text-white/65" data-testid="leg-sheet-tier">
-                {tierLabel}
-                {tierFairBased ? " · tier based on fair price" : ""}
-              </span>
-            ) : null}
             <LegProgress
               view={liveView}
               valueAtBookie={hasValueAtBookie(leg, myBookie)}

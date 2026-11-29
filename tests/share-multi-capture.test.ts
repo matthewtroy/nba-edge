@@ -245,7 +245,8 @@ describe("share multi capture", () => {
     expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).toMatch(
       /Main Play.*\$11\.59.*Ladbrokes/
     );
-    expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).toMatch(/Gold/);
+    expect(host.querySelector("[data-card-tier]")?.className).toMatch(/tier-card-shell--/);
+    expect(host.querySelector("[data-testid='multi-card-header']")?.textContent).not.toMatch(/Gold/);
     expect(host.textContent).not.toMatch(/Published/);
     const avatars = host.querySelectorAll("img");
     for (const img of avatars) {

@@ -1,4 +1,4 @@
-import { CARD_TIER_LABEL, type CardTier } from "@lib/card-tier";
+import type { CardTier } from "@lib/card-tier";
 
 function formatUnits(units: number): string {
   return `${Number(units.toFixed(2))}u`;
@@ -39,14 +39,6 @@ export function MultiCardHeader({
           <>
             <span className="text-white/35 font-normal theme-adaptive-muted">·</span>
             <span className="text-sm text-white/55 theme-adaptive-muted">{bookie}</span>
-          </>
-        ) : null}
-        {cardTier ? (
-          <>
-            <span className="text-white/35 font-normal theme-adaptive-muted">·</span>
-            <span className="text-[11px] font-medium text-white/65 theme-adaptive-muted">
-              {CARD_TIER_LABEL[cardTier]}
-            </span>
           </>
         ) : null}
         {stakeUnits != null && stakeUnits > 0 ? (
