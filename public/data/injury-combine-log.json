@@ -3,6 +3,26 @@
   "entries": [
     {
       "slateDate": "2026-11-30",
+      "playerId": "4066757",
+      "playerName": "Sam Merrill",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "n": 6,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-11-29T20:53:52.749Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-11-30",
       "playerId": "3934723",
       "playerName": "Thomas Bryant",
       "stat": "pts",
@@ -18,7 +38,7 @@
       "method": "sum",
       "combinedBoost": 1.8,
       "appliedBoost": 1.8,
-      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "loggedAt": "2026-11-29T20:53:52.750Z",
       "actualStat": 5
     },
     {
@@ -39,7 +59,7 @@
       "jointN": 2,
       "combinedBoost": 1,
       "appliedBoost": 1,
-      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "loggedAt": "2026-11-29T20:53:52.750Z",
       "actualStat": 2
     },
     {
@@ -59,7 +79,7 @@
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-11-29T20:39:13.458Z"
+      "loggedAt": "2026-11-29T20:53:52.750Z"
     },
     {
       "slateDate": "2026-11-30",
@@ -78,28 +98,8 @@
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "loggedAt": "2026-11-29T20:53:52.750Z",
       "actualStat": 10
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4066757",
-      "playerName": "Sam Merrill",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4702134",
-          "playerName": "Norchad Omier",
-          "stat": "pts",
-          "n": 6,
-          "individualEffect": 1.1
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.1,
-      "appliedBoost": 1.1,
-      "loggedAt": "2026-11-29T20:39:13.458Z",
-      "actualStat": 5
     },
     {
       "slateDate": "2026-11-30",
@@ -118,7 +118,7 @@
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-11-29T20:39:14.481Z",
+      "loggedAt": "2026-11-29T20:53:53.782Z",
       "actualStat": 16
     },
     {
@@ -138,7 +138,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T20:39:14.481Z",
+      "loggedAt": "2026-11-29T20:53:53.782Z",
       "actualStat": 17
     },
     {
@@ -158,7 +158,7 @@
       "method": "sum",
       "combinedBoost": 0.9,
       "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T20:39:19.681Z",
+      "loggedAt": "2026-11-29T20:53:59.186Z",
       "actualStat": 0
     },
     {
@@ -178,7 +178,7 @@
       "method": "sum",
       "combinedBoost": 0.9,
       "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T20:39:23.703Z",
+      "loggedAt": "2026-11-29T20:54:03.356Z",
       "actualStat": 0
     }
   ]
