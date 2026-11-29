@@ -54,7 +54,7 @@ describe("leg-tier EV and thresholds", () => {
   it("exports v2 threshold config", () => {
     expect(LEG_TIER_THRESHOLDS.radiant).toEqual({ minP: 0.55, minEv: 0.1 });
     expect(LEG_TIER_THRESHOLDS.diamond).toEqual({ minP: 0.45, minEv: 0.07 });
-    expect(LEG_TIER_THRESHOLDS.gold).toEqual({ minP: 0.33, minEv: 0.04 });
+    expect(LEG_TIER_THRESHOLDS.silver).toEqual({ minP: 0.33, minEv: 0.04 });
   });
 
   it("uses take-at for Q1 EV price", () => {
@@ -85,7 +85,7 @@ describe("leg-tier EV and thresholds", () => {
     expect(classifyLegTier(l, "Neds")).toBe("diamond");
   });
 
-  it("Gold when p≥0.33 and EV≥0.04", () => {
+  it("Silver when p≥0.33 and EV≥0.04", () => {
     const l = leg({
       modelProbability: 0.38,
       probability: 0.38,
@@ -95,10 +95,10 @@ describe("leg-tier EV and thresholds", () => {
     });
     const ev = legTierEv(l, "Neds")!;
     expect(ev).toBeGreaterThanOrEqual(0.04);
-    expect(classifyLegTier(l, "Neds")).toBe("gold");
+    expect(classifyLegTier(l, "Neds")).toBe("silver");
   });
 
-  it("none when EV below Gold gate", () => {
+  it("none when EV below Silver gate", () => {
     const l = leg({
       modelProbability: 0.4,
       probability: 0.4,

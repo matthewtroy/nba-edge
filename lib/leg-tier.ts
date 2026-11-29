@@ -1,26 +1,35 @@
 import type { PickLeg } from "./types.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 
-export type LegTier = "radiant" | "diamond" | "gold" | "none";
+export type LegTier = "radiant" | "diamond" | "silver" | "none";
+
+/** Published snapshots may still carry legacy `gold`. */
+export type StoredLegTier = LegTier | "gold";
+
+export function normalizeLegTier(tier: StoredLegTier | undefined | null): LegTier {
+  if (!tier || tier === "none") return "none";
+  if (tier === "gold") return "silver";
+  return tier;
+}
 
 /** Exported leg-tier EV / probability gates (v2 — no Bronze). */
 export const LEG_TIER_THRESHOLDS = {
   radiant: { minP: 0.55, minEv: 0.1 },
   diamond: { minP: 0.45, minEv: 0.07 },
-  gold: { minP: 0.33, minEv: 0.04 },
+  silver: { minP: 0.33, minEv: 0.04 },
 } as const;
 
 export const LEG_TIER_LABEL: Record<LegTier, string> = {
   radiant: "Radiant",
   diamond: "Diamond",
-  gold: "Gold",
+  silver: "Silver",
   none: "",
 };
 
-/** Card averaging: none=1, Gold=2, Diamond=3, Radiant=4. */
+/** Card averaging: none=1, Silver=2, Diamond=3, Radiant=4. */
 export const LEG_TIER_POINTS: Record<LegTier, number> = {
   none: 1,
-  gold: 2,
+  silver: 2,
   diamond: 3,
   radiant: 4,
 };
@@ -86,10 +95,10 @@ export function legTierEv(leg: PickLeg, bookie?: string): number | null {
 }
 
 function meetsTierThresholds(p: number, ev: number): LegTier {
-  const { radiant, diamond, gold } = LEG_TIER_THRESHOLDS;
+  const { radiant, diamond, silver } = LEG_TIER_THRESHOLDS;
   if (p >= radiant.minP && ev >= radiant.minEv) return "radiant";
   if (p >= diamond.minP && ev >= diamond.minEv) return "diamond";
-  if (p >= gold.minP && ev >= gold.minEv) return "gold";
+  if (p >= silver.minP && ev >= silver.minEv) return "silver";
   return "none";
 }
 

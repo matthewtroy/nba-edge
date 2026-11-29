@@ -43,7 +43,7 @@ body,
   border-color: transparent !important;
 }
 
-.tier-card-shell--gold::before,
+.tier-card-shell--silver::before,
 .tier-card-shell--diamond::before,
 .tier-card-shell--radiant::before {
   content: "";
@@ -65,9 +65,9 @@ body,
   z-index: 2;
 }
 
-.tier-card-shell--gold {
-  --tier-card-border-gradient: linear-gradient(135deg, #ffd98a 0%, #e0a43a 50%, #9c7323 100%);
-  --tier-card-glow-rgb: 224, 164, 58;
+.tier-card-shell--silver {
+  --tier-card-border-gradient: linear-gradient(135deg, #eef1f5 0%, #b9c1cc 50%, #8a939e 100%);
+  --tier-card-glow-rgb: 200, 210, 225;
 }
 
 .tier-card-shell--diamond {
@@ -91,7 +91,7 @@ body,
   animation: tier-radiant-border-shimmer 8s ease-in-out infinite;
 }
 
-.tier-card-shell--gold::after,
+.tier-card-shell--silver::after,
 .tier-card-shell--diamond::after,
 .tier-card-shell--radiant::after {
   content: "";
@@ -130,121 +130,178 @@ body,
   .tier-card-shell--radiant::before {
     animation: none;
   }
-  .tier-leg-wash--radiant::after {
+  .tier-leg-glow--radiant::after {
     animation: none !important;
   }
 }
 
-/* Tiered leg wash — edge-to-edge (tokens in lib/tier-materials.ts) */
-.tier-leg-wash {
+/* Tiered leg glow — full-bleed radial (tokens in lib/tier-materials.ts) */
+.tier-leg-glow {
   border: none;
   background: transparent;
   isolation: isolate;
 }
 
-.tier-leg-wash > * {
+.tier-leg-glow-bleed {
+  margin-inline: -1rem;
+  width: calc(100% + 2rem);
+  max-width: none;
+}
+
+.tier-leg-glow > * {
   position: relative;
   z-index: 1;
 }
 
-.tier-leg-wash::before {
+.tier-leg-glow::before,
+.tier-leg-glow::after {
   content: "";
   position: absolute;
-  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: var(--tier-leg-wash);
-}
-
-.tier-leg-wash::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--tier-leg-highlight), var(--tier-leg-sparkle, none);
-  background-size: 220% 220%, 100% 100%;
-  background-position: 0% 50%, 0 0;
-}
-
-.tier-leg-wash--gold {
-  --tier-leg-wash: linear-gradient(
-    90deg,
-    rgba(232, 176, 64, 0.2) 0%,
-    rgba(232, 176, 64, 0.06) 60%,
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 10px,
+    #000 calc(100% - 10px),
     transparent 100%
   );
-  --tier-leg-highlight: linear-gradient(
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 10px,
+    #000 calc(100% - 10px),
+    transparent 100%
+  );
+}
+
+.tier-leg-glow::before {
+  background: var(--tier-leg-glow-radial);
+}
+
+.tier-leg-glow::after {
+  background-image: var(--tier-leg-shine);
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+}
+
+.tier-leg-glow--silver {
+  --tier-leg-glow-radial: radial-gradient(
+    ellipse 70% 140% at 40px 50%,
+    rgba(200, 210, 225, 0.12) 0%,
+    transparent 72%
+  );
+  --tier-leg-shine: linear-gradient(
     115deg,
-    transparent 47%,
+    transparent 32.5%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 67.5%
+  );
+}
+
+.tier-leg-glow--diamond {
+  --tier-leg-glow-radial: radial-gradient(
+    ellipse 70% 140% at 40px 50%,
+    rgba(56, 176, 255, 0.22) 0%,
+    transparent 68%
+  );
+  --tier-leg-shine: linear-gradient(
+    115deg,
+    transparent 32%,
     rgba(255, 255, 255, 0.06) 50%,
-    transparent 53%
+    transparent 68%
   );
 }
 
-.tier-leg-wash--diamond {
-  --tier-leg-wash: linear-gradient(
-    90deg,
-    rgba(40, 170, 255, 0.24) 0%,
-    rgba(40, 170, 255, 0.07) 60%,
-    transparent 100%
+.tier-leg-glow--diamond::before {
+  background:
+    radial-gradient(ellipse 70% 140% at 40px 50%, rgba(56, 176, 255, 0.22) 0%, transparent 68%),
+    radial-gradient(ellipse 55% 110% at 72px 50%, rgba(140, 215, 255, 0.1) 0%, transparent 62%);
+}
+
+.tier-leg-glow--radiant {
+  --tier-leg-glow-radial: radial-gradient(
+    ellipse 70% 140% at 40px 50%,
+    rgba(255, 200, 110, 0.26) 0%,
+    rgba(255, 170, 190, 0.1) 42%,
+    transparent 72%
   );
-  --tier-leg-highlight: linear-gradient(
+  --tier-leg-shine: linear-gradient(
     115deg,
-    transparent 47%,
-    rgba(255, 255, 255, 0.07) 50%,
-    transparent 53%
-  );
-  --tier-leg-sparkle: radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px);
-}
-
-.tier-leg-wash--diamond::after {
-  background-image: var(--tier-leg-highlight), var(--tier-leg-sparkle);
-  background-size: 220% 220%, 100% 50%;
-  background-position: 0% 50%, 14% 36%, 24% 58%, 10% 70%, 30% 44%, 6% 52%;
-  background-repeat: no-repeat;
-}
-
-.tier-leg-wash--radiant {
-  --tier-leg-wash: linear-gradient(
-    90deg,
-    rgba(255, 196, 92, 0.28) 0%,
-    rgba(255, 150, 170, 0.14) 45%,
-    rgba(255, 255, 255, 0.04) 80%,
-    transparent 100%
-  );
-  --tier-leg-highlight: linear-gradient(
-    115deg,
-    #f5d78e 0%,
-    rgba(255, 255, 255, 0.5) 45%,
-    #c8e8ff 100%
+    transparent 31%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 69%
   );
 }
 
-.tier-leg-wash--radiant::after {
-  animation: tier-leg-radiant-prismatic 9s ease-in-out infinite;
+.tier-leg-glow--radiant::after {
+  animation: tier-leg-radiant-shine-drift 12s ease-in-out infinite;
 }
 
-@keyframes tier-leg-radiant-prismatic {
+@keyframes tier-leg-radiant-shine-drift {
   0%,
   100% {
-    background-position: 0% 50%, 0 0;
+    background-position: 0% 50%;
   }
   50% {
-    background-position: 100% 50%, 0 0;
+    background-position: 100% 50%;
   }
 }
 
-[data-tier-static] .tier-leg-wash--radiant::after {
+[data-tier-static] .tier-leg-glow--radiant::after {
   animation: none;
-  background-position: 0% 50%, 0 0;
+  background-position: 0% 50%;
 }
 
-.tier-leg-name--gold,
+/* Tiered avatar rings — 2px ring, 1px gap */
+.tier-leg-avatar-ring {
+  border-radius: 9999px;
+  padding: 3px;
+  display: inline-flex;
+  line-height: 0;
+}
+
+.tier-leg-avatar-ring > * {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px #121821;
+}
+
+.tier-leg-avatar-ring--silver {
+  background: conic-gradient(
+    from 210deg,
+    #e2e6ee,
+    #a8b4c4,
+    #e8ecf2,
+    #b5bfcc,
+    #e2e6ee
+  );
+}
+
+.tier-leg-avatar-ring--diamond {
+  position: relative;
+  background: conic-gradient(from 200deg, #8cd8ff, #38b0ff, #d4f0ff, #4db8ff, #8cd8ff);
+}
+
+.tier-leg-avatar-ring--diamond::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 7px;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 4px rgba(200, 235, 255, 0.9);
+  pointer-events: none;
+}
+
+.tier-leg-avatar-ring--radiant {
+  background: conic-gradient(from 160deg, #fff8e0, #ffe8b8, #ffffff, #ffd0d8, #fff8e0);
+  box-shadow: 0 0 10px rgba(255, 210, 140, 0.22);
+}
+
+.tier-leg-name--silver,
 .tier-leg-name--diamond,
 .tier-leg-name--radiant {
   color: transparent;
@@ -252,16 +309,16 @@ body,
   background-clip: text;
 }
 
-.tier-leg-name--gold {
-  background-image: linear-gradient(135deg, #ffd98a 0%, #e0a43a 100%);
+.tier-leg-name--silver {
+  background-image: linear-gradient(135deg, #f2f4f7 0%, #b9c1cc 100%);
 }
 
 .tier-leg-name--diamond {
-  background-image: linear-gradient(135deg, #bfeaff 0%, #3fb4ff 100%);
+  background-image: linear-gradient(135deg, #cfefff 0%, #4db8ff 100%);
 }
 
 .tier-leg-name--radiant {
-  background-image: linear-gradient(135deg, #fff1c9 0%, #ffffff 45%, #ffc6d2 100%);
+  background-image: linear-gradient(135deg, #fff3cf 0%, #ffffff 45%, #ffc9d4 100%);
   filter: drop-shadow(0 0 45px rgba(255, 210, 120, 0.22));
 }
 
@@ -341,7 +398,7 @@ body,
     box-shadow 400ms ease;
 }
 
-.leg-row-live-won:not(.tier-leg-wash) {
+.leg-row-live-won:not(.tier-leg-glow) {
   background: linear-gradient(
     90deg,
     rgba(52, 211, 153, 0.07) 0%,
@@ -351,7 +408,7 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-lost:not(.tier-leg-wash) {
+.leg-row-live-lost:not(.tier-leg-glow) {
   background: linear-gradient(
     90deg,
     rgba(248, 113, 113, 0.06) 0%,
@@ -361,7 +418,7 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-active:not(.tier-leg-wash) {
+.leg-row-live-active:not(.tier-leg-glow) {
   background: linear-gradient(
     90deg,
     rgba(56, 189, 248, 0.08) 0%,

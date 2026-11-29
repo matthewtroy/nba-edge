@@ -2,6 +2,7 @@ import type { Market, MultiType, PickLeg } from "./types.js";
 import { gradeLegFromBox } from "./grading.js";
 import type { BoxLine } from "../scripts/espn-parse.js";
 import type { OfficialCardFile, OfficialLegSnapshot } from "./official-card-time.js";
+import { normalizeLegTier } from "./leg-tier.js";
 
 export type CardLegResult = "won" | "lost" | "void" | "pending";
 export type CardBetResult = "won" | "lost" | "void" | "pending";
@@ -146,7 +147,7 @@ export function settleOfficialCard(
       bestPrice: best?.[1],
       tags: snap.tags ?? [],
       betType: "mainPlay",
-      ...(snap.legTier ? { legTier: snap.legTier } : {}),
+      ...(snap.legTier ? { legTier: normalizeLegTier(snap.legTier) } : {}),
     });
   }
 

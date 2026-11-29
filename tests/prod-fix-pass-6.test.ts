@@ -383,7 +383,7 @@ describe("item 5: card headers — bet type, total, bookie, stake chip only", ()
 describe("item 6: softer won/lost tint on Home, Games and Picks", () => {
   const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
   const block = (cls: string) =>
-    css.match(new RegExp(`\\.${cls}:not\\(\\.tier-leg-wash\\)\\s*\\{[\\s\\S]*?\\}`))?.[0] ??
+    css.match(new RegExp(`\\.${cls}:not\\(\\.tier-leg-glow\\)\\s*\\{[\\s\\S]*?\\}`))?.[0] ??
     css.match(new RegExp(`\\.${cls}\\s*\\{[\\s\\S]*?\\}`))?.[0] ??
     "";
 

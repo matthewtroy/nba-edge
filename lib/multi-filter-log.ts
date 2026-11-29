@@ -3,7 +3,7 @@ import { qualifiesCrossBoostLeg, qualifiesMainPlayLeg } from "./main-play-eligib
 import { MIN_LEG_FAIR as MULTIS_MIN_FAIR } from "./multis.js";
 import { getMultiBuildTraces } from "./multi-build-trace.js";
 import { countQ1MultiFilters, formatQ1MultiFilterCounts } from "./q1-multi-filter-counts.js";
-import { cardTierForLegs, CARD_TIER_LABEL } from "./card-tier.js";
+import { cardTierForLegs, CARD_TIER_LABEL, normalizeCardTier } from "./card-tier.js";
 
 const TYPE_LABEL: Record<MultiType, string> = {
   mainPlay: "Main Play",
@@ -68,7 +68,7 @@ export function logMultiBuildSummary(input: {
         : "fair/take-at";
     const bookie = b.bestBookie ?? "";
     const tier =
-      b.cardTier ??
+      normalizeCardTier(b.cardTier) ??
       (bookie
         ? cardTierForLegs(
             b.legs

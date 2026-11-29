@@ -39,7 +39,7 @@ import { multiCardBookieHeaderLabel } from "@lib/multi-card-bookie-header";
 import { slateMatchupAbbrev } from "@lib/team-abbrev";
 import { officialStakeUnits } from "@lib/pricing-config";
 import { tierCardShellClass } from "@lib/tier-materials";
-import { cardTierForLegs } from "@lib/card-tier";
+import { cardTierForLegs, normalizeCardTier } from "@lib/card-tier";
 
 interface Props {
   multi: MultiBet;
@@ -316,7 +316,7 @@ export function MultiCard({
   }, [shareBlob, dispatchShare, runCapture, openFallback]);
 
   const displayCardTier =
-    multi.cardTier ??
+    normalizeCardTier(multi.cardTier) ??
     (legs.length && legBookie ? cardTierForLegs(legs, legBookie) : null);
 
   return (

@@ -14,9 +14,9 @@ describe("card-tier averaging", () => {
     expect(cardTierFromLegTiers(tiers)).toBe("radiant");
   });
 
-  it("Radiant + none → Gold", () => {
+  it("Radiant + none → Silver", () => {
     const tiers: LegTier[] = ["radiant", "none"];
-    expect(cardTierFromLegTiers(tiers)).toBe("gold");
+    expect(cardTierFromLegTiers(tiers)).toBe("silver");
   });
 
   it("all none legs → no card tier", () => {

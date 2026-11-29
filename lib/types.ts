@@ -1,6 +1,6 @@
 import type { OfficialCardMeta } from "./official-card-time.js";
 import type { LegReason } from "./leg-reason-types.js";
-import type { CardTier } from "./card-tier.js";
+import type { CardTier, StoredCardTier } from "./card-tier.js";
 import type { LegTier } from "./leg-tier.js";
 export type { OfficialCardMeta } from "./official-card-time.js";
 export type { LegReason, LegReasonType } from "./leg-reason-types.js";
@@ -125,7 +125,7 @@ export interface PickLeg {
   seasonAvg?: { pts: number; reb: number; ast: number; threes: number };
   lastFiveAvg?: { pts: number; reb: number; ast: number; threes: number };
   /** Frozen at publish; recompute live only when absent. */
-  legTier?: LegTier;
+  legTier?: import("./leg-tier.js").StoredLegTier;
 }
 
 export type MultiType =
@@ -182,7 +182,7 @@ export interface MultiBet {
   /** Frozen at official publish; 0.05u bands from combined price. */
   stakeUnits?: number;
   /** Frozen at publish from leg tiers on this bookie. */
-  cardTier?: CardTier;
+  cardTier?: StoredCardTier;
 }
 
 export type SourceHealth = "ok" | "stale" | "failed" | "paused";

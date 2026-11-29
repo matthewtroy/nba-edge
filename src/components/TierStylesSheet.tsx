@@ -1,5 +1,6 @@
 import type { LegTier } from "@lib/leg-tier";
 import type { PickLeg } from "@lib/types";
+import type { LiveLegView } from "@lib/live-leg";
 import { MultiLegRow } from "./MultiLegRow";
 import { tierCardShellClass } from "@lib/tier-materials";
 import type { CardTier } from "@lib/card-tier";
@@ -32,20 +33,31 @@ function sampleLeg(tier: LegTier, name: string, id: string): PickLeg {
   };
 }
 
-const SAMPLE_LEGS: { tier: LegTier; name: string; id: string }[] = [
+const SAMPLE_LEG_ROWS: {
+  tier: LegTier;
+  name: string;
+  id: string;
+  liveView?: LiveLegView;
+}[] = [
   { tier: "none", name: "Sam Plain", id: "t-none" },
-  { tier: "gold", name: "Alex Gold", id: "t-gold" },
-  { tier: "diamond", name: "Jordan Gem", id: "t-diamond" },
-  { tier: "radiant", name: "Riley Radiant", id: "t-radiant" },
+  { tier: "silver", name: "Alex Silver", id: "t-silver" },
+  { tier: "diamond", name: "Jordan Gem", id: "t-diamond-a" },
+  { tier: "diamond", name: "Casey Gem", id: "t-diamond-b" },
+  {
+    tier: "radiant",
+    name: "Riley Radiant",
+    id: "t-radiant-live",
+    liveView: { state: "won", line: 24.5, actual: 30, progress: null },
+  },
 ];
 
-const SAMPLE_CARDS: CardTier[] = ["gold", "diamond", "radiant"];
+const SAMPLE_CARDS: CardTier[] = ["silver", "diamond", "radiant"];
 
 export function TierStylesSheet({ open, onClose }: Props) {
   if (!open) return null;
 
   const injuries: never[] = [];
-  const picks = SAMPLE_LEGS.map((s) => sampleLeg(s.tier, s.name, s.id));
+  const picks = SAMPLE_LEG_ROWS.map((s) => sampleLeg(s.tier, s.name, s.id));
 
   return (
     <div
@@ -77,7 +89,7 @@ export function TierStylesSheet({ open, onClose }: Props) {
           <section className={`${ui.card} overflow-hidden !mb-4 !p-0`} data-tier-static>
             <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">Leg rows</p>
             <div className={ui.legRowsStack}>
-              {SAMPLE_LEGS.map((s) => (
+              {SAMPLE_LEG_ROWS.map((s) => (
                 <MultiLegRow
                   key={s.id}
                   leg={sampleLeg(s.tier, s.name, s.id)}
@@ -85,6 +97,7 @@ export function TierStylesSheet({ open, onClose }: Props) {
                   picks={picks}
                   bookie="Ladbrokes"
                   hideGameLine
+                  liveView={s.liveView}
                   onTap={() => {}}
                 />
               ))}

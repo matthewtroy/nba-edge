@@ -15,7 +15,7 @@ import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 import type { LiveLegView } from "@lib/live-leg";
 import { LegProgress } from "./LegProgress";
 import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
-import { classifyLegTier } from "@lib/leg-tier";
+import { classifyLegTier, normalizeLegTier } from "@lib/leg-tier";
 import { tierLegPlayerNameClass } from "@lib/tier-materials";
 
 interface Props {
@@ -209,7 +209,7 @@ export function LegSheet({
 
   const whyLines = visibleLegReasons(modelLeg.reasons).slice(0, 4);
   const tierBookie = myBookie || modelLeg.bestBookie || undefined;
-  const legTier = leg.legTier ?? classifyLegTier(modelLeg, tierBookie);
+  const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
   const legNameClass = tierLegPlayerNameClass(legTier);
 
   const valuePills = sortLegRowBadgeTags(

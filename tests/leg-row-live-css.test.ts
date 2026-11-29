@@ -11,7 +11,7 @@ describe("leg row live CSS", () => {
     expect(css).not.toMatch(/\.leg-row-live-lost[\s\S]*border-left:/);
     expect(css).toMatch(/400ms ease/);
     expect(css).toMatch(
-      /\.leg-row-live-won(?:\:not\(\.tier-leg-wash\))?[\s\S]*rgba\(52,\s*211,\s*153,\s*0\.07\)\s*0%/
+      /\.leg-row-live-won(?:\:not\(\.tier-leg-glow\))?[\s\S]*rgba\(52,\s*211,\s*153,\s*0\.07\)\s*0%/
     );
   });
 

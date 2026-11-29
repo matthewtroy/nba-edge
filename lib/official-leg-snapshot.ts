@@ -2,7 +2,7 @@ import type { Market, MultiBet, PickLeg } from "./types.js";
 import { selfHostedHeadshotRelPath } from "./headshot-store.js";
 import type { OfficialLegSnapshot } from "./official-card-time.js";
 import { legPriceAtBookieWithCatalog } from "./single-bookie.js";
-import { freezeLegTier } from "./leg-tier.js";
+import { freezeLegTier, normalizeLegTier } from "./leg-tier.js";
 import { gateLegReasons } from "./reason-gate.js";
 import { topReasonLines } from "./leg-reason-types.js";
 
@@ -109,7 +109,7 @@ function pickLegFromSnapshotInner(
     feedLineNote: snap.feedLineNote,
     questionable: snap.questionable,
     starterEligible: true,
-    ...(snap.legTier ? { legTier: snap.legTier } : {}),
+    ...(snap.legTier ? { legTier: normalizeLegTier(snap.legTier) } : {}),
   };
 }
 

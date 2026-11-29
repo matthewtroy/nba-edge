@@ -1,5 +1,5 @@
 import { cardTierForLegs } from "./card-tier.js";
-import { classifyLegTier, type LegTier } from "./leg-tier.js";
+import { classifyLegTier, normalizeLegTier, type LegTier } from "./leg-tier.js";
 import type { MultiBet, PickLeg } from "./types.js";
 
 function tierBookieForLeg(leg: PickLeg): string {
@@ -24,7 +24,7 @@ export function attachDraftTiersToMultis(
 ): MultiBet[] {
   const tierByLegId = new Map<string, LegTier>();
   for (const leg of picksById.values()) {
-    if (leg.legTier) tierByLegId.set(leg.id, leg.legTier);
+    if (leg.legTier) tierByLegId.set(leg.id, normalizeLegTier(leg.legTier));
   }
   return multis.map((multi) => {
     const legs = multi.legs

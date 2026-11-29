@@ -18,7 +18,8 @@ import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui"
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { resolveLegTier } from "./TierStrip";
 import {
-  legTierWashSuppressed,
+  legTierGlowSuppressed,
+  tierLegAvatarRingClass,
   tierLegPlayerNameClass,
   tierLegRowAttrs,
 } from "@lib/tier-materials";
@@ -81,9 +82,10 @@ export function MultiLegRow({
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, bookie);
   const tierRow = tierLegRowAttrs(legTier, {
-    wash: !legTierWashSuppressed(liveView),
+    glow: !legTierGlowSuppressed(liveView),
   });
   const legNameClass = tierLegPlayerNameClass(legTier);
+  const avatarRingClass = tierLegAvatarRingClass(legTier);
   return (
     <button
       type="button"
@@ -92,12 +94,14 @@ export function MultiLegRow({
       onClick={() => onTap(leg)}
       className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${tierRow.className} ${rowLiveClass}`}
     >
-      <PlayerAvatar
-        name={leg.playerName}
-        playerId={leg.playerId}
-        headshotUrl={leg.headshotUrl}
-        className="w-8 h-8 rounded-full bg-page object-cover shrink-0 mt-0.5"
-      />
+      <span className={`inline-flex shrink-0 mt-0.5 ${avatarRingClass}`}>
+        <PlayerAvatar
+          name={leg.playerName}
+          playerId={leg.playerId}
+          headshotUrl={leg.headshotUrl}
+          className="w-8 h-8 rounded-full bg-page object-cover"
+        />
+      </span>
       <div className="min-w-0">
         <p className={`${ui.legTitle} break-words flex items-start gap-1.5`}>
           <span className="min-w-0 flex-1">

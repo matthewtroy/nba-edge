@@ -12,36 +12,27 @@ export const TIER_LEG_BODY_TEXT = "#E7ECF3";
 
 /** Gradient-clipped leg name stops (contrast-checked on row fill). */
 export const TIER_NAME_STOPS: Record<TierMaterialKey, string[]> = {
-  gold: ["#FFD98A", "#E0A43A"],
-  diamond: ["#BFEAFF", "#3FB4FF"],
-  radiant: ["#FFF1C9", "#FFFFFF", "#FFC6D2"],
+  silver: ["#F2F4F7", "#B9C1CC"],
+  diamond: ["#CFEFFF", "#4DB8FF"],
+  radiant: ["#FFF3CF", "#FFFFFF", "#FFC9D4"],
 };
 
-/** 90° edge-to-edge washes (left → transparent). */
-export const TIER_LEG_WASH_CSS: Record<TierMaterialKey, string> = {
-  gold: "linear-gradient(90deg, rgba(232,176,64,0.20) 0%, rgba(232,176,64,0.06) 60%, transparent 100%)",
-  diamond:
-    "linear-gradient(90deg, rgba(40,170,255,0.24) 0%, rgba(40,170,255,0.07) 60%, transparent 100%)",
-  radiant:
-    "linear-gradient(90deg, rgba(255,196,92,0.28) 0%, rgba(255,150,170,0.14) 45%, rgba(255,255,255,0.04) 80%, transparent 100%)",
-};
-
-/** Strongest wash RGB at 0% for body-text contrast. */
-export const TIER_WASH_BLEND: Record<TierMaterialKey, { rgb: string; alpha: number }> = {
-  gold: { rgb: "232,176,64", alpha: 0.2 },
-  diamond: { rgb: "40,170,255", alpha: 0.24 },
-  radiant: { rgb: "255,196,92", alpha: 0.28 },
+/** Strongest glow RGB at centre for body-text contrast. */
+export const TIER_GLOW_BLEND: Record<TierMaterialKey, { rgb: string; alpha: number }> = {
+  silver: { rgb: "200,210,225", alpha: 0.12 },
+  diamond: { rgb: "56,176,255", alpha: 0.22 },
+  radiant: { rgb: "255,200,110", alpha: 0.26 },
 };
 
 /** Card border / corner glow tokens. */
 export const TIER_CARD_BORDER: Record<TierMaterialKey, string> = {
-  gold: "linear-gradient(135deg, #FFD98A 0%, #E0A43A 50%, #9C7323 100%)",
+  silver: "linear-gradient(135deg, #EEF1F5 0%, #B9C1CC 50%, #8A939E 100%)",
   diamond: "linear-gradient(135deg, #E8F7FF 0%, #3FB4FF 45%, #1B7FBF 100%)",
   radiant: "linear-gradient(135deg, #F5D78E 0%, #FFB8C8 40%, #FFFFFF 70%, #C8E8FF 100%)",
 };
 
 export const TIER_CARD_GLOW_RGB: Record<TierMaterialKey, string> = {
-  gold: "224, 164, 58",
+  silver: "200, 210, 225",
   diamond: "63, 180, 255",
   radiant: "255, 210, 120",
 };
@@ -117,10 +108,6 @@ export function tierMeetsLegNameContrast(tier: TierMaterialKey): boolean {
   return stops.every((stop) => contrastRatio(stop, TIER_ROW_BACKGROUND) >= MIN_LEG_NAME_CONTRAST);
 }
 
-export function legWashGradient(tier: TierMaterialKey): string {
-  return TIER_LEG_WASH_CSS[tier];
-}
-
 function blendRgbOver(bgHex: string, rgb: string, alpha: number): string {
   const [r, g, b] = rgb.split(",").map((x) => Number(x.trim()));
   const bg = hexToRgb(bgHex);
@@ -130,15 +117,18 @@ function blendRgbOver(bgHex: string, rgb: string, alpha: number): string {
   return `#${[rr, gg, bb].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** Body copy contrast on the strongest (left) wash over the row fill. */
-export function tierLegWashMeetsBodyContrast(tier: TierMaterialKey): boolean {
-  const { rgb, alpha } = TIER_WASH_BLEND[tier];
+/** Body copy contrast on the strongest leg glow over the row fill. */
+export function tierLegGlowMeetsBodyContrast(tier: TierMaterialKey): boolean {
+  const { rgb, alpha } = TIER_GLOW_BLEND[tier];
   const blended = blendRgbOver(TIER_ROW_BACKGROUND, rgb, alpha);
   return contrastRatio(TIER_LEG_BODY_TEXT, blended) >= MIN_LEG_NAME_CONTRAST;
 }
 
-/** @deprecated Renamed tierLegWashMeetsBodyContrast. */
-export const tierLegTileMeetsBodyContrast = tierLegWashMeetsBodyContrast;
+/** @deprecated Renamed tierLegGlowMeetsBodyContrast. */
+export const tierLegWashMeetsBodyContrast = tierLegGlowMeetsBodyContrast;
+
+/** @deprecated Renamed tierLegGlowMeetsBodyContrast. */
+export const tierLegTileMeetsBodyContrast = tierLegGlowMeetsBodyContrast;
 
 export function tierCardShellClass(tier: CardTier | null | undefined): string {
   if (!tier) return "";
@@ -147,27 +137,27 @@ export function tierCardShellClass(tier: CardTier | null | undefined): string {
 
 export function tierLegRowAttrs(
   tier: LegTier | null | undefined,
-  opts?: { wash?: boolean }
+  opts?: { glow?: boolean }
 ): {
   "data-leg-tier"?: string;
   className: string;
 } {
-  const wash = opts?.wash !== false;
+  const glow = opts?.glow !== false;
   if (!tier || tier === "none") {
     return { className: "" };
   }
-  const washClass = wash ? `tier-leg-wash tier-leg-wash--${tier}` : "";
+  const glowClass = glow ? `tier-leg-glow tier-leg-glow--${tier} tier-leg-glow-bleed` : "";
   return {
     "data-leg-tier": tier,
-    className: washClass,
+    className: glowClass,
   };
 }
 
 export function tierLegPlayerNameClass(tier: LegTier | null | undefined): string {
   if (!tier || tier === "none") return "";
   switch (tier) {
-    case "gold":
-      return "tier-leg-name tier-leg-name--gold";
+    case "silver":
+      return "tier-leg-name tier-leg-name--silver";
     case "diamond":
       return "tier-leg-name tier-leg-name--diamond";
     case "radiant":
@@ -177,6 +167,14 @@ export function tierLegPlayerNameClass(tier: LegTier | null | undefined): string
   }
 }
 
-export function legTierWashSuppressed(liveView: { state: string } | undefined): boolean {
+export function tierLegAvatarRingClass(tier: LegTier | null | undefined): string {
+  if (!tier || tier === "none") return "";
+  return `tier-leg-avatar-ring tier-leg-avatar-ring--${tier}`;
+}
+
+export function legTierGlowSuppressed(liveView: { state: string } | undefined): boolean {
   return liveView != null && liveView.state !== "pending";
 }
+
+/** @deprecated Renamed legTierGlowSuppressed. */
+export const legTierWashSuppressed = legTierGlowSuppressed;

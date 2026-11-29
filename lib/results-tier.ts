@@ -1,4 +1,5 @@
-import type { LegTier } from "./leg-tier.js";
+import { normalizeCardTier } from "./card-tier.js";
+import { normalizeLegTier, type LegTier } from "./leg-tier.js";
 import type { CardTier } from "./card-tier.js";
 import { CARD_TIER_LABEL } from "./card-tier.js";
 import type { StatRow } from "./results-types.js";
@@ -8,12 +9,12 @@ import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 
 export type ResultsTierKey = CardTier | "none";
 
-const SHOW_TIERS: ResultsTierKey[] = ["radiant", "diamond", "gold", "none"];
+const SHOW_TIERS: ResultsTierKey[] = ["radiant", "diamond", "silver", "none"];
 
 const SHOW_TIER_LABEL: Record<ResultsTierKey, string> = {
   radiant: CARD_TIER_LABEL.radiant,
   diamond: CARD_TIER_LABEL.diamond,
-  gold: CARD_TIER_LABEL.gold,
+  silver: CARD_TIER_LABEL.silver,
   none: "No tier",
 };
 
@@ -43,7 +44,7 @@ export function summarizeResultsByTier(input: {
   return SHOW_TIERS.map((tier) => {
     const singles = { ...emptyStat(), legs: 0, hitRate: null as number | null };
     for (const leg of input.valueSingles) {
-      const legTier: LegTier = leg.legTier ?? "none";
+      const legTier: LegTier = normalizeLegTier(leg.legTier ?? "none");
       const matches = tier === "none" ? legTier === "none" : legTier === tier;
       if (!matches) continue;
       if (leg.result === "pending" || leg.result === "void") continue;
@@ -63,12 +64,13 @@ export function summarizeResultsByTier(input: {
     singles.hitRate = decidedSingles ? singles.won / decidedSingles : null;
 
     const bets = { ...emptyStat(), bets: 0, hitRate: null as number | null };
-    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null; cardTier?: CardTier }> = [
+    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null; cardTier?: CardTier | "gold" }> = [
       ...input.officialBets,
       ...input.gamesSgms,
     ];
     for (const bet of allBets) {
-      const matches = tier === "none" ? !bet.cardTier : bet.cardTier === tier;
+      const betTier = normalizeCardTier(bet.cardTier);
+      const matches = tier === "none" ? !betTier : betTier === tier;
       if (!matches) continue;
       if (bet.result === "pending") continue;
       bets.bets += 1;

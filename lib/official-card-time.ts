@@ -1,6 +1,6 @@
 import type { LegReason } from "./leg-reason-types.js";
 import type { PickLeg } from "./types.js";
-import type { LegTier } from "./leg-tier.js";
+import type { LegTier, StoredLegTier } from "./leg-tier.js";
 
 /** @deprecated Official card uses each multi's bestBookie — not a single default. */
 export const OFFICIAL_CARD_BOOKIE = "";
@@ -29,7 +29,7 @@ export interface OfficialLegSnapshot {
   feedLineNote?: string;
   questionable?: boolean;
   tags?: string[];
-  legTier?: LegTier;
+  legTier?: StoredLegTier;
 }
 
 export interface OfficialCardMeta {

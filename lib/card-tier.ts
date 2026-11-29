@@ -9,14 +9,23 @@ import {
 
 export type CardTier = Exclude<LegTier, "none">;
 
+/** Published card tiers may still carry legacy `gold`. */
+export type StoredCardTier = CardTier | "gold";
+
+export function normalizeCardTier(tier: StoredCardTier | null | undefined): CardTier | null {
+  if (!tier) return null;
+  if (tier === "gold") return "silver";
+  return tier;
+}
+
 export const CARD_TIER_LABEL: Record<CardTier, string> = {
   radiant: LEG_TIER_LABEL.radiant,
   diamond: LEG_TIER_LABEL.diamond,
-  gold: LEG_TIER_LABEL.gold,
+  silver: LEG_TIER_LABEL.silver,
 };
 
 const POINTS_TO_CARD: Record<number, CardTier> = {
-  2: "gold",
+  2: "silver",
   3: "diamond",
   4: "radiant",
 };

@@ -1,5 +1,6 @@
 import type { MultiBet, MultiType } from "./types.js";
 import type { OfficialCardFile, OfficialLegSnapshot } from "./official-card-time.js";
+import { normalizeCardTier } from "./card-tier.js";
 import {
   settleMultiLegs,
   voidAdjustedPrice,
@@ -126,7 +127,9 @@ export function settleOfficialBets(
       profitUnits: profit,
       stakeUnits: trackUnits ? stake : 0,
       publishedCombinedPrice: combined,
-      ...(multi.cardTier ? { cardTier: multi.cardTier } : {}),
+      ...(multi.cardTier
+        ? { cardTier: normalizeCardTier(multi.cardTier) ?? undefined }
+        : {}),
     });
   }
   return rows;

@@ -18,7 +18,8 @@ import { PRICES_PENDING_LABEL } from "@lib/slate-odds-ui";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { resolveLegTier } from "./TierStrip";
 import {
-  legTierWashSuppressed,
+  legTierGlowSuppressed,
+  tierLegAvatarRingClass,
   tierLegPlayerNameClass,
   tierLegRowAttrs,
 } from "@lib/tier-materials";
@@ -63,9 +64,10 @@ export function PickLegRow({
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, myBookie);
   const tierRow = tierLegRowAttrs(legTier, {
-    wash: !legTierWashSuppressed(liveView),
+    glow: !legTierGlowSuppressed(liveView),
   });
   const legNameClass = tierLegPlayerNameClass(legTier);
+  const avatarRingClass = tierLegAvatarRingClass(legTier);
 
   return (
     <button
@@ -75,12 +77,14 @@ export function PickLegRow({
       onClick={() => onTap(leg)}
       className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${tierRow.className} ${rowLiveClass}`}
     >
-      <PlayerAvatar
-        name={leg.playerName}
-        playerId={leg.playerId}
-        headshotUrl={leg.headshotUrl}
-        className="w-8 h-8 rounded-full bg-page object-cover shrink-0 mt-0.5"
-      />
+      <span className={`inline-flex shrink-0 mt-0.5 ${avatarRingClass}`}>
+        <PlayerAvatar
+          name={leg.playerName}
+          playerId={leg.playerId}
+          headshotUrl={leg.headshotUrl}
+          className="w-8 h-8 rounded-full bg-page object-cover"
+        />
+      </span>
       <div className="min-w-0">
         <p className={`${ui.legTitle} break-words flex items-start gap-1.5`}>
           <span className="min-w-0 flex-1">
