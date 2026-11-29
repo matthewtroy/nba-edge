@@ -30,6 +30,9 @@ const publishNow =
   process.argv.includes("--publish-now") ||
   process.env.PIPELINE_PUBLISH_NOW === "1";
 const fromLive = process.argv.includes("--from-live");
+const fillMissing =
+  process.argv.includes("--fill-missing") ||
+  process.env.PIPELINE_FILL_MISSING === "1";
 
 function runFixturePipeline(): void {
   const result = runModelFromFixture(rootDir);
@@ -86,6 +89,13 @@ async function main() {
   if (process.env.SETTLE_ONLY === "1") {
     restore();
     runSettleStep();
+    return;
+  }
+  if (fillMissing) {
+    restore();
+    const { runFillMissingCard } = await import("./fill-missing-card.js");
+    runFillMissingCard();
+    runFreezeTippedReasons(rootDir);
     return;
   }
   if (process.env.SETTLE_FIRST === "1") {

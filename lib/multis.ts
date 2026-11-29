@@ -53,7 +53,11 @@ import { pushMultiBuildTrace, resetMultiBuildTraces } from "./multi-build-trace.
 import { combinedPriceForBookie, legPriceAtBookie } from "./single-bookie.js";
 import { multiBookieTotals } from "./bookie-totals.js";
 import { multiClashSummary } from "./clash.js";
-import { gateAllMultis } from "./multi-gate.js";
+import { buildMarketRungCache, gateMulti } from "./multi-gate.js";
+import {
+  formatGateRejectionSummary,
+  pickFirstGatedMulti,
+} from "./multi-gate-pick.js";
 import { slateMatchupAbbrev } from "./team-abbrev.js";
 import { bookieMarketLabel } from "./market-label.js";
 import { isInjuryRedistributionReason } from "./injury-reason.js";
@@ -291,16 +295,19 @@ export function buildMultis(
   );
   const notBuilt: MultiNotBuilt[] = [];
   const multis: MultiBet[] = [];
+  const fallbackByType = new Map<MultiType, MultiBet[]>();
 
   const main = buildMainPlay(byP, targetProfit, slateSize, minEdgeFraction, catalog, catalogIndex);
   let mainPlayConfluenceRelaxed = false;
   if (main.bet) {
     multis.push(main.bet);
+    fallbackByType.set("mainPlay", [main.bet]);
     mainPlayConfluenceRelaxed = main.confluenceRelaxed === true;
   } else notBuilt.push({ type: "mainPlay", label: LABELS.mainPlay, reason: main.reason });
   logHeap("after mainPlay");
 
   const doubleUp = buildDoubleUp(byP, minEdgeFraction, catalog, catalogIndex);
+  fallbackByType.set("doubleUp", doubleUp.candidates);
   if (doubleUp.bet) multis.push(doubleUp.bet);
   else notBuilt.push({ type: "doubleUp", label: LABELS.doubleUp, reason: doubleUp.reason });
   logHeap("after doubleUp");
@@ -309,8 +316,10 @@ export function buildMultis(
   if (main.bet) {
     const booster = buildBooster(main.bet, pool, catalog, catalogIndex, minEdgeFraction);
     boosterBoostedLegs = booster.boostedLegs;
-    if (booster.bet) multis.push(booster.bet);
-    else notBuilt.push({ type: "booster", label: LABELS.booster, reason: booster.reason });
+    if (booster.bet) {
+      multis.push(booster.bet);
+      fallbackByType.set("booster", [booster.bet]);
+    } else notBuilt.push({ type: "booster", label: LABELS.booster, reason: booster.reason });
   } else {
     notBuilt.push({ type: "booster", label: LABELS.booster, reason: "Needs a Main Play first" });
   }
@@ -321,6 +330,7 @@ export function buildMultis(
   logHeap("after q1Multi");
 
   const cross = buildCrossGameSgm(crossPool, minEdgeFraction, catalog, catalogIndex, slateGames);
+  fallbackByType.set("crossGameSgm", cross.candidates);
   if (cross.bet) multis.push(cross.bet);
   else notBuilt.push({ type: "crossGameSgm", label: LABELS.crossGameSgm, reason: cross.reason });
   logHeap("after crossGameSgm");
@@ -332,11 +342,14 @@ export function buildMultis(
     catalogIndex,
     slateGames
   );
-  if (boostSgm.bet) multis.push(boostSgm.bet);
-  else notBuilt.push({ type: "boostSgm", label: LABELS.boostSgm, reason: boostSgm.reason });
+  if (boostSgm.bet) {
+    multis.push(boostSgm.bet);
+    fallbackByType.set("boostSgm", [boostSgm.bet]);
+  } else notBuilt.push({ type: "boostSgm", label: LABELS.boostSgm, reason: boostSgm.reason });
   logHeap("after boostSgm");
 
   const longshot = buildLongshot(byP, minEdgeFraction, catalog, catalogIndex);
+  fallbackByType.set("longshot", longshot.candidates);
   if (longshot.bets.length) multis.push(...longshot.bets);
   else notBuilt.push({ type: "longshot", label: LABELS.longshot, reason: longshot.reason });
   logHeap("after longshot");
@@ -391,19 +404,86 @@ export function buildMultis(
   for (const d of clashDropped) pushDrop(d.multi, d.reason);
   for (const d of exposureDropped) pushDrop(d.multi, d.reason, d.players);
 
-  const gated = gateAllMultis(filtered, picksById, catalog);
-  for (const m of gated.dropped) {
-    const legs = m.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
-    const legSummary = legs
-      .map((l) => `${l.playerName} ${bookieMarketLabel(l.market, l.line)}`)
-      .join(", ");
-    const key = `${m.type}|${m.variant ?? ""}|${m.legs.join(",")}`;
-    const detail =
-      (gated.droppedReasons.get(key) ?? []).slice(0, 3).join("; ") || "rule gate";
-    pushDrop(m, `Gate: ${detail} (legs: ${legSummary})`);
+  const rungCache = buildMarketRungCache(picksById);
+  const gateViolations: string[] = [];
+  const gatedSingles = new Map<MultiType, MultiBet>();
+  const gatedQ1: MultiBet[] = [];
+
+  const tryGateCandidate = (
+    cand: MultiBet,
+    mainPlayForGate: MultiBet | undefined
+  ): boolean => {
+    const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
+    if (legs.length !== cand.legs.length) return false;
+    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache);
+    gateViolations.push(...result.violations);
+    return result.ok;
+  };
+
+  const pickTypeWithFallback = (
+    type: MultiType,
+    current: MultiBet | undefined
+  ): MultiBet | null => {
+    const candidates =
+      fallbackByType.get(type)?.length
+        ? fallbackByType.get(type)!
+        : current
+          ? [current]
+          : [];
+    if (!candidates.length) return null;
+    const mainPlayForGate =
+      gatedSingles.get("mainPlay") ??
+      filtered.find((m) => m.type === "mainPlay");
+  let rejections: string[][] = [];
+    for (const cand of candidates) {
+      const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
+      if (legs.length !== cand.legs.length) continue;
+      if (type !== "q1Multi") {
+        const clashes =
+          type === "crossGameSgm"
+            ? crossGameMultiHasClash(legs)
+            : multiHasClash(legs);
+        if (clashes) continue;
+      }
+      if (tryGateCandidate(cand, mainPlayForGate)) return cand;
+      rejections.push(
+        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache).violations
+      );
+    }
+    const sample = current ?? candidates[0];
+    if (sample) {
+      const legs = sample.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
+      const legSummary = legs
+        .map((l) => `${l.playerName} ${bookieMarketLabel(l.market, l.line)}`)
+        .join(", ");
+      const detail = formatGateRejectionSummary(rejections) || "rule gate";
+      pushDrop(sample, `Gate: ${detail} (legs: ${legSummary})`);
+    }
+    return null;
+  };
+
+  for (const type of [
+    "mainPlay",
+    "doubleUp",
+    "booster",
+    "crossGameSgm",
+    "boostSgm",
+    "longshot",
+  ] as MultiType[]) {
+    const current = filtered.find((m) => m.type === type);
+    if (!current && !(fallbackByType.get(type)?.length)) continue;
+    const picked = pickTypeWithFallback(type, current);
+    if (picked) gatedSingles.set(type, picked);
+  }
+  for (const m of filtered.filter((x) => x.type === "q1Multi")) {
+    if (tryGateCandidate(m, gatedSingles.get("mainPlay"))) gatedQ1.push(m);
+    else pushDrop(m, "Gate: Q1 multi failed rule check");
   }
 
-  let finalBets = gated.multis;
+  let finalBets = [
+    ...[...gatedSingles.values()],
+    ...gatedQ1,
+  ];
   if (!finalBets.some((m) => m.type === "mainPlay")) {
     const booster = finalBets.find((m) => m.type === "booster");
     if (booster) {
@@ -431,7 +511,7 @@ export function buildMultis(
   return {
     bets: finalBets,
     notBuilt,
-    gateViolations: gated.violations,
+    gateViolations,
     ...(mainPlayConfluenceRelaxed ? { mainPlayConfluenceRelaxed: true } : {}),
   };
 }
@@ -492,7 +572,7 @@ function buildDoubleUp(
   minEdgeFraction: number,
   catalog: PickLeg[],
   index: CatalogMarketIndex
-): { bet: MultiBet | null; reason: string } {
+): { bet: MultiBet | null; candidates: MultiBet[]; reason: string } {
   const structural = picks.filter(qualifiesDoubleUpStructural);
   if (structural.length < 2) {
     const reason = `Only ${structural.length} starter main lines for Double Up (need 2+)`;
@@ -505,7 +585,7 @@ function buildDoubleUp(
       built: false,
       detail: reason,
     });
-    return { bet: null, reason };
+    return { bet: null, candidates: [], reason };
   }
 
   type DoubleCand = {
@@ -516,6 +596,7 @@ function buildDoubleUp(
     score: number;
   };
   const holder: { best: DoubleCand | null } = { best: null };
+  const ranked: DoubleCand[] = [];
   let maxEdgePool = 0;
   let maxEdgeBookie = "";
   let maxRange = 0;
@@ -552,6 +633,7 @@ function buildDoubleUp(
           (p > cur.p + 1e-12 ||
             (Math.abs(p - cur.p) < 1e-12 && total > cur.total)));
       if (better) holder.best = { legs: chosen, bookie, p, total, score };
+      ranked.push({ legs: chosen, bookie, p, total, score });
     };
 
     for (let i = 0; i < pool.length; i++) {
@@ -580,7 +662,36 @@ function buildDoubleUp(
       built: false,
       detail: reason,
     });
-    return { bet: null, reason };
+    return { bet: null, candidates: [], reason };
+  }
+
+  ranked.sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.p - a.p ||
+      b.total - a.total ||
+      b.legs.length - a.legs.length
+  );
+  const seenDu = new Set<string>();
+  const candidates: MultiBet[] = [];
+  for (const row of ranked) {
+    const key = row.legs
+      .map((l) => l.id)
+      .sort()
+      .join("|");
+    if (seenDu.has(key)) continue;
+    seenDu.add(key);
+    const { p, fair, takeAt } = combinedPrice(row.legs);
+    candidates.push({
+      type: "doubleUp",
+      label: "Best Double Up",
+      legs: row.legs.map((l) => l.id),
+      combinedProbability: p,
+      combinedFairPrice: fair,
+      combinedTakeAt: takeAt,
+      ...overlayForBookie(row.legs, row.bookie, catalog, index),
+      summary: `${row.legs.length} legs · aim ~$2 @ one bookie`,
+    });
   }
 
   const { p, fair, takeAt } = combinedPrice(best.legs);
@@ -595,19 +706,17 @@ function buildDoubleUp(
     detail: `${best.legs.length} legs @ ${best.bookie} $${best.total.toFixed(2)}`,
   });
 
-  return {
-    bet: {
-      type: "doubleUp",
-      label: "Best Double Up",
-      legs: best.legs.map((l) => l.id),
-      combinedProbability: p,
-      combinedFairPrice: fair,
-      combinedTakeAt: takeAt,
-      ...overlayForBookie(best.legs, best.bookie, catalog, index),
-      summary: `${best.legs.length} legs · aim ~$2 @ one bookie`,
-    },
-    reason: "",
+  const bet: MultiBet = {
+    type: "doubleUp",
+    label: "Best Double Up",
+    legs: best.legs.map((l) => l.id),
+    combinedProbability: p,
+    combinedFairPrice: fair,
+    combinedTakeAt: takeAt,
+    ...overlayForBookie(best.legs, best.bookie, catalog, index),
+    summary: `${best.legs.length} legs · aim ~$2 @ one bookie`,
   };
+  return { bet, candidates: candidates.length ? candidates : [bet], reason: "" };
 }
 
 function buildMainPlay(
@@ -1222,7 +1331,7 @@ function buildCrossGameSgm(
   catalog: PickLeg[],
   index: CatalogMarketIndex,
   slateGames: SlateGame[]
-): { bet: MultiBet | null; reason: string } {
+): { bet: MultiBet | null; candidates: MultiBet[]; reason: string } {
   const structural = picks.filter(crossGameStructuralLeg);
   const eligibleUnique = structural.length;
 
@@ -1245,14 +1354,16 @@ function buildCrossGameSgm(
             }) as SlateGame
         );
 
-  let bestAcross: {
+  type CrossCand = {
     legs: PickLeg[];
     bookie: string;
     p: number;
     total: number;
     groups: CrossGameSgmGroup[];
     gamesIncluded: number;
-  } | null = null;
+  };
+  let bestAcross: CrossCand | null = null;
+  const crossRanked: CrossCand[] = [];
   let maxPool = 0;
   let maxPoolBookie = "";
 
@@ -1311,8 +1422,10 @@ function buildCrossGameSgm(
         (total > bestAcross.total ||
           (Math.abs(total - bestAcross.total) < 1e-9 &&
             betterBookiePick(bestAcross, p, total))));
+    const row = { legs: assembled, bookie, p, total, groups, gamesIncluded };
+    crossRanked.push(row);
     if (better) {
-      bestAcross = { legs: assembled, bookie, p, total, groups, gamesIncluded };
+      bestAcross = row;
     }
   }
 
@@ -1343,7 +1456,49 @@ function buildCrossGameSgm(
       built: false,
       detail: reason,
     });
-    return { bet: null, reason };
+    return { bet: null, candidates: [], reason };
+  }
+
+  crossRanked.sort(
+    (a, b) =>
+      b.gamesIncluded - a.gamesIncluded ||
+      b.total - a.total ||
+      b.legs.length - a.legs.length
+  );
+  const seenCross = new Set<string>();
+  const crossCandidates: MultiBet[] = [];
+  for (const row of crossRanked) {
+    const key = row.legs
+      .map((l) => l.id)
+      .sort()
+      .join("|");
+    if (seenCross.has(key)) continue;
+    seenCross.add(key);
+    const oneLeg = row.groups.filter(
+      (g) => g.status === "included" && g.legs.length === 1
+    ).length;
+    const note =
+      oneLeg > 0
+        ? ` (${oneLeg} game${oneLeg > 1 ? "s" : ""} @ 1 leg — no clash-free pair)`
+        : "";
+    const priced = combinedPrice(row.legs);
+    crossCandidates.push({
+      type: "crossGameSgm",
+      label: "Cross-Game SGM Multi",
+      legs: row.legs.map((l) => l.id),
+      combinedProbability: priced.p,
+      combinedFairPrice: priced.fair,
+      combinedTakeAt: priced.takeAt,
+      ...overlayForBookie(
+        row.legs,
+        row.bookie,
+        catalog,
+        index,
+        (leg, b) => qualifiesCrossGameSgmLeg(leg, b, catalog, index)
+      ),
+      crossGameGroups: row.groups,
+      summary: `${row.gamesIncluded} games @ ${row.bookie}${note}`,
+    });
   }
 
   const { p, fair, takeAt } = combinedPrice(bestAcross.legs);
@@ -1366,24 +1521,26 @@ function buildCrossGameSgm(
     detail: `${bestAcross.legs.length} legs @ ${bestAcross.bookie} $${bestAcross.total.toFixed(2)}`,
   });
 
+  const bet: MultiBet = {
+    type: "crossGameSgm",
+    label: "Cross-Game SGM Multi",
+    legs: bestAcross.legs.map((l) => l.id),
+    combinedProbability: p,
+    combinedFairPrice: fair,
+    combinedTakeAt: takeAt,
+    ...overlayForBookie(
+      bestAcross.legs,
+      bestAcross.bookie,
+      catalog,
+      index,
+      (leg, bookie) => qualifiesCrossGameSgmLeg(leg, bookie, catalog, index)
+    ),
+    crossGameGroups: bestAcross.groups,
+    summary: `${bestAcross.gamesIncluded} games @ ${bestAcross.bookie}${oneLegNote}`,
+  };
   return {
-    bet: {
-      type: "crossGameSgm",
-      label: "Cross-Game SGM Multi",
-      legs: bestAcross.legs.map((l) => l.id),
-      combinedProbability: p,
-      combinedFairPrice: fair,
-      combinedTakeAt: takeAt,
-      ...overlayForBookie(
-        bestAcross.legs,
-        bestAcross.bookie,
-        catalog,
-        index,
-        (leg, bookie) => qualifiesCrossGameSgmLeg(leg, bookie, catalog, index)
-      ),
-      crossGameGroups: bestAcross.groups,
-      summary: `${bestAcross.gamesIncluded} games @ ${bestAcross.bookie}${oneLegNote}`,
-    },
+    bet,
+    candidates: crossCandidates.length ? crossCandidates : [bet],
     reason: "",
   };
 }
@@ -1452,7 +1609,7 @@ function buildLongshot(
   minEdgeFraction: number,
   catalog: PickLeg[],
   index: CatalogMarketIndex
-): { bets: MultiBet[]; reason: string } {
+): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
   const pool = picks.filter((l) => !hasCheckNews(l));
   const candidates: {
     legs: PickLeg[];
@@ -1561,23 +1718,26 @@ function buildLongshot(
       built: false,
       detail: reason,
     });
-    return { bets: [], reason };
+    return { bets: [], candidates: [], reason };
   }
 
-  const c = unique[0];
-  const { p, fair, takeAt } = combinedPrice(c.legs);
-  const bets: MultiBet[] = [
-    {
+  const longshotCandidates: MultiBet[] = unique.map((c) => {
+    const priced = combinedPrice(c.legs);
+    return {
       type: "longshot",
       label: "Longshot",
       legs: c.legs.map((l) => l.id),
-      combinedProbability: p,
-      combinedFairPrice: fair,
-      combinedTakeAt: takeAt,
+      combinedProbability: priced.p,
+      combinedFairPrice: priced.fair,
+      combinedTakeAt: priced.takeAt,
       ...overlayForBookie(c.legs, c.bookie, catalog, index),
       summary: `${c.legs.length} legs angle-ranked @ ${c.bookie}`,
-    },
-  ];
+    };
+  });
+
+  const c = unique[0];
+  const { p, fair, takeAt } = combinedPrice(c.legs);
+  const bets: MultiBet[] = [longshotCandidates[0]!];
 
   pushMultiBuildTrace({
     type: "longshot",
@@ -1589,5 +1749,5 @@ function buildLongshot(
     detail: `${bets.length} longshot card(s)`,
   });
 
-  return { bets, reason: "" };
+  return { bets, candidates: longshotCandidates, reason: "" };
 }

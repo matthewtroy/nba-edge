@@ -6,9 +6,10 @@ export const REPUBLISH_CARD_LOCK_MS = 30 * 60 * 1000;
 export function republishCardIsLocked(
   existing: OfficialCardFile | null,
   now: Date,
-  forceRepublish: boolean
+  forceRepublish: boolean,
+  fillMissing = false
 ): boolean {
-  if (forceRepublish) return false;
+  if (forceRepublish || fillMissing) return false;
   const publishedAt = existing?.publishedAt ?? existing?.lockedAt;
   if (!publishedAt) return false;
   const ageMs = now.getTime() - new Date(publishedAt).getTime();

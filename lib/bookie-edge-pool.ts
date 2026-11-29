@@ -78,6 +78,8 @@ export function overlayForBookie(
   index?: CatalogMarketIndex,
   legQualifies?: (leg: PickLeg, candidate: string) => boolean
 ): {
+  buildBookie: string;
+  buildBookieTotal: number;
   bestBookie: string;
   bestBookieTotal: number;
   bookieTotals: Record<string, number>;
@@ -86,17 +88,28 @@ export function overlayForBookie(
   const priced = legs
     .map((l) => asBookieLeg(l, bookie, pool, index))
     .filter(Boolean) as PickLeg[];
-  const buildTotal = priced.reduce((acc, l) => acc * (l.bestPrice ?? 1), 1);
+  const buildTotal =
+    Math.round(
+      priced.reduce((acc, l) => acc * (l.bestPrice ?? 1), 1) * 100
+    ) / 100;
   const bookieTotals = multiBookieTotals(legs) as Record<string, number>;
+  const qualifies =
+    legQualifies ?? ((leg, b) => legMeetsBookieEdge(leg, b));
   const best = bestEdgeMultiQuote(legs, {
     buildBookie: bookie,
     catalog: pool,
-    legQualifies,
+    legQualifies: qualifies,
   });
+  const useBest =
+    best &&
+    best.bookie !== bookie &&
+    best.total > buildTotal + 1e-9 &&
+    legs.every((leg) => qualifies(leg, best.bookie));
   return {
-    bestBookie: best?.bookie ?? bookie,
-    bestBookieTotal:
-      best?.total ?? Math.round(buildTotal * 100) / 100,
+    buildBookie: bookie,
+    buildBookieTotal: buildTotal,
+    bestBookie: useBest ? best.bookie : bookie,
+    bestBookieTotal: useBest ? best.total : buildTotal,
     bookieTotals,
   };
 }

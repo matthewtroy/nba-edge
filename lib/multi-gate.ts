@@ -19,6 +19,45 @@ import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { combinedFairAndTakeAt, DEFAULT_MIN_EDGE } from "./multi-combined.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { legMeetsBookieEdge } from "./bookie-edge-pool.js";
+import {
+  resolveShownBookieQuote,
+  type ShownBookieLegQualifies,
+} from "./multi-shown-bookie.js";
+
+function bandGateIssue(
+  label: string,
+  shownTotal: number | null,
+  buildTotal: number | null,
+  min: number,
+  max: number
+): string | null {
+  if (shownTotal == null || buildTotal == null) {
+    return `${label}: bookie total missing for band $${min}–$${max}`;
+  }
+  if (shownTotal < min - 1e-9) {
+    return `${label}: bookie total ${shownTotal.toFixed(2)} below $${min}`;
+  }
+  if (buildTotal > max + 1e-9) {
+    return `${label}: bookie build total ${buildTotal.toFixed(2)} above $${max}`;
+  }
+  return null;
+}
+
+function gateLegQualifies(
+  type: MultiType,
+  catalog: PickLeg[]
+): ShownBookieLegQualifies | undefined {
+  if (type === "mainPlay") {
+    return (leg, bookie) => qualifiesMainPlayLeg(leg, bookie);
+  }
+  if (type === "boostSgm") {
+    return (leg, bookie) => qualifiesCrossBoostLeg(leg, bookie);
+  }
+  if (type === "crossGameSgm") {
+    return (leg, bookie) => qualifiesCrossGameSgmLeg(leg, bookie, catalog);
+  }
+  return undefined;
+}
 
 const MIN_LEG_FAIR = 1.3;
 
@@ -55,7 +94,7 @@ function checkLegEligibility(type: MultiType, leg: PickLeg, multiLabel: string):
 
 type MarketRungCache = Map<string, PickLeg[]>;
 
-function buildMarketRungCache(picksById: Map<string, PickLeg>): MarketRungCache {
+export function buildMarketRungCache(picksById: Map<string, PickLeg>): MarketRungCache {
   const cache: MarketRungCache = new Map();
   for (const p of picksById.values()) {
     const key = `${p.playerId}|${p.market}`;
@@ -137,10 +176,12 @@ function checkTypeRules(
   legs: PickLeg[],
   label: string,
   multi: MultiBet,
+  shownBookie: string,
+  shownTotal: number | null,
+  buildTotal: number | null,
   catalog?: PickLeg[]
 ): string[] {
   const issues: string[] = [];
-  const combo = takeAtProduct(legs);
   const fair = Math.round((1 / legs.reduce((a, l) => a * l.probability, 1)) * 100) / 100;
 
   for (const leg of legs) {
@@ -149,23 +190,15 @@ function checkTypeRules(
 
   if (type === "mainPlay") {
     if (legs.length < 2 || legs.length > 3) issues.push(`Main Play: ${legs.length} legs (need 2–3)`);
-    const bookTotal =
-      multi.bestBookieTotal ??
-        bestEdgeMultiQuote(legs, {
-          buildBookie: multi.bestBookie,
-          catalog: catalog ?? legs,
-        })?.total ??
-        null;
-    if (
-      bookTotal == null ||
-      bookTotal < MAIN_PLAY_COMBINED_MIN ||
-      bookTotal > MAIN_PLAY_COMBINED_MAX
-    ) {
-      issues.push(
-        `Main Play: bookie total ${bookTotal != null ? bookTotal.toFixed(2) : "?"} not $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX}`
-      );
-    }
-    if (!legs.every((l) => qualifiesMainPlayLeg(l, multi.bestBookie))) {
+    const band = bandGateIssue(
+      "Main Play",
+      shownTotal,
+      buildTotal,
+      MAIN_PLAY_COMBINED_MIN,
+      MAIN_PLAY_COMBINED_MAX
+    );
+    if (band) issues.push(band);
+    if (shownBookie && !legs.every((l) => qualifiesMainPlayLeg(l, shownBookie))) {
       issues.push("Main Play: leg fails starter/main-line/eligibility");
     }
   }
@@ -173,22 +206,14 @@ function checkTypeRules(
     if (legs.length < 2 || legs.length > 3) {
       issues.push(`Best Double Up: ${legs.length} legs (need 2–3)`);
     }
-    const bookTotal =
-      multi.bestBookieTotal ??
-        bestEdgeMultiQuote(legs, {
-          buildBookie: multi.bestBookie,
-          catalog: catalog ?? legs,
-        })?.total ??
-        null;
-    if (
-      bookTotal == null ||
-      bookTotal < DOUBLE_UP_MIN ||
-      bookTotal > DOUBLE_UP_MAX
-    ) {
-      issues.push(
-        `Best Double Up: bookie total ${bookTotal != null ? bookTotal.toFixed(2) : "?"} not $${DOUBLE_UP_MIN}–$${DOUBLE_UP_MAX}`
-      );
-    }
+    const band = bandGateIssue(
+      "Best Double Up",
+      shownTotal,
+      buildTotal,
+      DOUBLE_UP_MIN,
+      DOUBLE_UP_MAX
+    );
+    if (band) issues.push(band);
     if (
       !legs.every(
         (l) =>
@@ -219,7 +244,7 @@ function checkTypeRules(
         `Best SGM: bookie total ${bookTotal != null ? bookTotal.toFixed(2) : "?"} below $2`
       );
     }
-    if (!legs.every((l) => qualifiesCrossBoostLeg(l, multi.bestBookie))) {
+    if (shownBookie && !legs.every((l) => qualifiesCrossBoostLeg(l, shownBookie))) {
       issues.push("Best SGM: leg fails starter main-line eligibility");
     }
     for (const leg of legs) {
@@ -229,7 +254,8 @@ function checkTypeRules(
     }
   }
   if (type === "longshot") {
-    if (combo < 30 || combo > 150) issues.push(`Longshot: take-at ${combo.toFixed(2)} not 30–150`);
+    const band = bandGateIssue("Longshot", shownTotal, buildTotal, 30, 150);
+    if (band) issues.push(band.replace("bookie total", "bookie total"));
     if (legs.some((l) => l.market === "3pm")) {
       issues.push("Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)");
     }
@@ -255,11 +281,10 @@ function checkTypeRules(
         );
       }
     }
-    const bookie = multi.bestBookie ?? "";
     const pool = catalog ?? legs;
     if (
-      bookie &&
-      !legs.every((l) => qualifiesCrossGameSgmLeg(l, bookie, pool))
+      shownBookie &&
+      !legs.every((l) => qualifiesCrossGameSgmLeg(l, shownBookie, pool))
     ) {
       issues.push("Cross-Game: leg fails cross SGM eligibility");
     }
@@ -290,7 +315,21 @@ export function gateMulti(
     if (clashes) violations.push(`${label}: leg clash`);
   }
 
-  const bookieForLegs = multi.bestBookie ?? "";
+  const catalog = picksById ? [...picksById.values()] : legs;
+  const legQualifies = gateLegQualifies(multi.type, catalog);
+  const shown = resolveShownBookieQuote(multi, legs, catalog, legQualifies);
+  const shownBookie = shown?.bookie ?? multi.bestBookie ?? multi.buildBookie ?? "";
+  const shownTotal = shown?.total ?? multi.bestBookieTotal ?? null;
+  const buildBookie = multi.buildBookie ?? multi.bestBookie ?? "";
+  const buildTotal =
+    multi.buildBookieTotal ??
+    (buildBookie
+      ? combinedPriceForBookieWithCatalog(legs, buildBookie, catalog)
+      : null) ??
+    multi.bestBookieTotal ??
+    null;
+
+  const bookieForLegs = shownBookie;
   for (const leg of legs) {
     if (
       multi.type !== "crossGameSgm" &&
@@ -322,8 +361,18 @@ export function gateMulti(
     violations.push(`${label}: combinedTakeAt ${multi.combinedTakeAt} ≠ fair×edge ${takeAt}`);
   }
 
-  const catalog = picksById ? [...picksById.values()] : legs;
-  violations.push(...checkTypeRules(multi.type, legs, label, multi, catalog));
+  violations.push(
+    ...checkTypeRules(
+      multi.type,
+      legs,
+      label,
+      multi,
+      shownBookie,
+      shownTotal,
+      buildTotal,
+      catalog
+    )
+  );
 
   if (multi.type === "booster" && mainPlay && picksById) {
     violations.push(...checkBoosterSteps(mainPlay, legs, picksById, rungCache));
@@ -341,18 +390,18 @@ export function gateMulti(
   }
 
   if (multi.type !== "q1Multi") {
-    if (multi.bestBookie && multi.bestBookieTotal != null) {
-      const catalog = picksById ? [...picksById.values()] : legs;
-      const total = combinedPriceForBookieWithCatalog(legs, multi.bestBookie, catalog);
-      if (total == null || Math.abs(total - multi.bestBookieTotal) > 0.02) {
+    if (shownBookie && shownTotal != null) {
+      const total = combinedPriceForBookieWithCatalog(legs, shownBookie, catalog);
+      if (total == null || Math.abs(total - shownTotal) > 0.02) {
         const feed = bestEdgeMultiQuote(legs, {
-          buildBookie: multi.bestBookie,
+          buildBookie: buildBookie || shownBookie,
           catalog,
+          legQualifies,
         });
         if (
           !feed ||
-          feed.bookie !== multi.bestBookie ||
-          Math.abs(feed.total - multi.bestBookieTotal) > 0.02
+          feed.bookie !== shownBookie ||
+          Math.abs(feed.total - shownTotal) > 0.02
         ) {
           violations.push(`${label}: AU bookie multi total mismatch`);
         }

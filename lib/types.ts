@@ -173,6 +173,9 @@ export interface MultiBet {
   combinedBestPrice?: number;
   /** @deprecated use bestBookie */
   combinedBestBookie?: string;
+  /** Bookie used when the builder priced the combo (range/eligibility source). */
+  buildBookie?: string;
+  buildBookieTotal?: number;
   bestBookie?: string;
   bestBookieTotal?: number;
   bookieTotals?: Record<string, number>;
