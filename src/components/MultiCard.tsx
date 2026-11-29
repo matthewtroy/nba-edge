@@ -350,7 +350,7 @@ export function MultiCard({
       )}
 
       <div
-        className={`${ui.legRowsBleed} divide-y divide-white/[0.04]`}
+        className={ui.legRowsStack}
         data-testid="multi-card-leg-rows"
       >
         {multi.type === "crossGameSgm" ? (

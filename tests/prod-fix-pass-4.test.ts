@@ -32,15 +32,19 @@ const summaryFinal = JSON.parse(
 describe("prod fix pass 4 — row tint gradient", () => {
   it("won row uses left-strong fade with opaque stop at 0%", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
-    const block = css.match(/\.leg-row-live-won\s*\{[\s\S]*?\}/)?.[0] ?? "";
+    const block =
+      css.match(/\.leg-row-live-won:not\(\.tier-leg-tile\)\s*\{[\s\S]*?\}/)?.[0] ??
+      css.match(/\.leg-row-live-won\s*\{[\s\S]*?\}/)?.[0] ??
+      "";
     expect(block).toMatch(/rgba\(52,\s*211,\s*153,\s*0\.07\)\s*0%/);
     expect(block).not.toMatch(/transparent\s*0%/);
 
+    const inner = block.replace(/^\{|\}$/g, "").replace(/^\.[^{]+\{/g, "").replace(/\}$/g, "");
     const el = document.createElement("motion-div");
     el.className = "leg-row-live-won";
     document.head.appendChild(
       Object.assign(document.createElement("style"), {
-        textContent: `.leg-row-live-won{${block.replace(/\.leg-row-live-won\s*\{|\}/g, "")}}`,
+        textContent: `.leg-row-live-won{${inner}}`,
       })
     );
     document.body.appendChild(el);

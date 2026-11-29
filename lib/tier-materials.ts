@@ -29,7 +29,26 @@ export const TIER_MATERIALS: Record<
 /** Leg row / card fill used for contrast checks (matches Tailwind `card`). */
 export const TIER_ROW_BACKGROUND = "#121821";
 
+/** Card radius 16px − 4px (see `borderRadius.card`). */
+export const TIER_LEG_TILE_RADIUS_PX = 12;
+
 export const MIN_LEG_NAME_CONTRAST = 4.5;
+
+/** Material wash opacities (90° linear, tier mid → transparent). */
+export const TIER_LEG_WASH: Record<TierMaterialKey, { startPct: number; endPct: number }> = {
+  radiant: { startPct: 0.18, endPct: 0.05 },
+  diamond: { startPct: 0.15, endPct: 0.04 },
+  gold: { startPct: 0.12, endPct: 0.03 },
+};
+
+/** Diagonal brushed-metal highlight band (~6%; radiant 8%). */
+export const TIER_LEG_HIGHLIGHT_ALPHA: Record<TierMaterialKey, number> = {
+  gold: 0.06,
+  diamond: 0.06,
+  radiant: 0.08,
+};
+
+export const TIER_LEG_BODY_TEXT = "#E7ECF3";
 
 function hexToLinear(c: number): number {
   const s = c / 255;
@@ -44,6 +63,31 @@ export function relativeLuminance(hex: string): number {
   return 0.2126 * hexToLinear(r) + 0.7152 * hexToLinear(g) + 0.0722 * hexToLinear(b);
 }
 
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const n = hex.replace("#", "");
+  return {
+    r: parseInt(n.slice(0, 2), 16),
+    g: parseInt(n.slice(2, 4), 16),
+    b: parseInt(n.slice(4, 6), 16),
+  };
+}
+
+export function hexToRgba(hex: string, alpha: number): string {
+  const { r, g, b } = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** Alpha blend of `fg` over `bg` (both #RRGGBB). */
+export function blendHexOver(bgHex: string, fgHex: string, fgAlpha: number): string {
+  const bg = hexToRgb(bgHex);
+  const fg = hexToRgb(fgHex);
+  const a = fgAlpha;
+  const r = Math.round(fg.r * a + bg.r * (1 - a));
+  const g = Math.round(fg.g * a + bg.g * (1 - a));
+  const b = Math.round(fg.b * a + bg.b * (1 - a));
+  return `#${[r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function contrastRatio(fgHex: string, bgHex: string): number {
   const l1 = relativeLuminance(fgHex);
   const l2 = relativeLuminance(bgHex);
@@ -52,11 +96,17 @@ export function contrastRatio(fgHex: string, bgHex: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/** Gold name gradient dark stop — slightly lifted vs border token for 4.5:1 on row fill. */
+export const GOLD_LEG_NAME_DARK = "#A88030";
+
 /** Stops used for gradient-clipped leg names (diamond / radiant). */
 export function legNameGradientStops(tier: TierMaterialKey): string[] {
   const m = TIER_MATERIALS[tier];
   if (tier === "radiant") {
     return [m.light, m.mid, m.dark, m.extra!];
+  }
+  if (tier === "gold") {
+    return [m.light, m.mid, GOLD_LEG_NAME_DARK];
   }
   return [m.light, m.mid, m.dark];
 }
@@ -99,6 +149,29 @@ export function tierMeetsLegNameContrast(tier: TierMaterialKey): boolean {
   );
 }
 
+export function legTileWashGradient(tier: TierMaterialKey): string {
+  const { mid } = TIER_MATERIALS[tier];
+  const { startPct, endPct } = TIER_LEG_WASH[tier];
+  return `linear-gradient(90deg, ${hexToRgba(mid, startPct)} 0%, ${hexToRgba(mid, endPct)} 40%, transparent 85%)`;
+}
+
+export function legTileHighlightGradient(tier: TierMaterialKey): string {
+  const a = TIER_LEG_HIGHLIGHT_ALPHA[tier];
+  return `linear-gradient(115deg, transparent 47%, rgba(255, 255, 255, ${a}) 50%, transparent 53%)`;
+}
+
+export function legTileBorderGradient(tier: TierMaterialKey): string {
+  return cardBorderGradient(tier);
+}
+
+/** Body copy contrast on the strongest (left) wash over the row fill. */
+export function tierLegTileMeetsBodyContrast(tier: TierMaterialKey): boolean {
+  const { mid } = TIER_MATERIALS[tier];
+  const { startPct } = TIER_LEG_WASH[tier];
+  const blended = blendHexOver(TIER_ROW_BACKGROUND, mid, startPct);
+  return contrastRatio(TIER_LEG_BODY_TEXT, blended) >= MIN_LEG_NAME_CONTRAST;
+}
+
 export function tierCardShellClass(tier: CardTier | null | undefined): string {
   if (!tier) return "";
   return `tier-card-shell tier-card-shell--${tier}`;
@@ -113,7 +186,7 @@ export function tierLegRowAttrs(tier: LegTier | null | undefined): {
   }
   return {
     "data-leg-tier": tier,
-    className: tier === "radiant" ? "tier-leg-row--radiant" : "",
+    className: `tier-leg-tile tier-leg-tile--${tier}`,
   };
 }
 

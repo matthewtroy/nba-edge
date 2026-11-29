@@ -11,12 +11,17 @@ import { LegSheet } from "../src/components/LegSheet";
 import { PickLegRow } from "../src/components/PickLegRow";
 import {
   TIER_MATERIALS,
+  TIER_LEG_TILE_RADIUS_PX,
   contrastRatio,
   legNameGradientStops,
+  legTileBorderGradient,
   tierMeetsLegNameContrast,
+  tierLegTileMeetsBodyContrast,
   tierCardShellClass,
+  tierLegRowAttrs,
   tierLegPlayerNameClass,
 } from "../lib/tier-materials";
+import { legRowLiveTrackingClass } from "../lib/live-leg-ui";
 import type { PickLeg } from "../lib/types";
 import { loadPublishedSlate } from "./public-data-fixture";
 import { picksByIdFromOfficialSnapshots } from "../lib/official-leg-snapshot";
@@ -39,14 +44,16 @@ describe("tier materials", () => {
 
   it("leg name gradient stops meet contrast on dark row", () => {
     for (const tier of ["gold", "diamond", "radiant"] as const) {
-      if (tier === "gold") {
-        expect(contrastRatio("#ffffff", "#121821")).toBeGreaterThanOrEqual(4.5);
-        continue;
-      }
       expect(tierMeetsLegNameContrast(tier)).toBe(true);
       for (const stop of legNameGradientStops(tier)) {
         expect(contrastRatio(stop, "#121821")).toBeGreaterThanOrEqual(4.5);
       }
+    }
+  });
+
+  it("tile wash backgrounds meet body text contrast", () => {
+    for (const tier of ["gold", "diamond", "radiant"] as const) {
+      expect(tierLegTileMeetsBodyContrast(tier)).toBe(true);
     }
   });
 
@@ -55,6 +62,13 @@ describe("tier materials", () => {
     expect(tierCardShellClass(null)).toBe("");
     expect(tierLegPlayerNameClass("diamond")).toContain("tier-leg-name--diamond");
     expect(tierLegPlayerNameClass("none")).toBe("");
+    expect(tierLegRowAttrs("none").className).toBe("");
+    expect(tierLegRowAttrs("gold")).toEqual({
+      "data-leg-tier": "gold",
+      className: "tier-leg-tile tier-leg-tile--gold",
+    });
+    expect(legTileBorderGradient("diamond")).toMatch(/9fd3f5/i);
+    expect(TIER_LEG_TILE_RADIUS_PX).toBe(12);
   });
 });
 
@@ -161,8 +175,97 @@ describe("tier viewer UI", () => {
       requestAnimationFrame(() => resolve());
     });
     expect(host.querySelector("[data-leg-tier='diamond']")).toBeTruthy();
+    expect(host.querySelector(".tier-leg-tile--diamond")).toBeTruthy();
     expect(host.querySelector(".tier-leg-name--diamond")).toBeTruthy();
+    expect(host.querySelector(".tier-leg-tile--gold")).toBeFalsy();
     hostTextExcludesTierWords(host.textContent ?? "");
+    root.unmount();
+    host.remove();
+  });
+
+  it("untiered pick leg row has no tile class or data-leg-tier", async () => {
+    const leg: PickLeg = {
+      id: "u-leg",
+      gameId: "g1",
+      team: "A",
+      opponent: "B",
+      playerId: "2",
+      playerName: "Plain Player",
+      market: "pts",
+      line: 10,
+      probability: 0.6,
+      fairPrice: 1.4,
+      takeAt: 1.5,
+      legTier: "none",
+      tags: [],
+      reasons: [],
+      starterEligible: true,
+    };
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await new Promise<void>((resolve) => {
+      root.render(
+        createElement(PickLegRow, {
+          leg,
+          injuries: [],
+          myBookie: "Ladbrokes",
+          onTap: () => {},
+        })
+      );
+      requestAnimationFrame(() => resolve());
+    });
+    const row = host.querySelector("[data-testid='pick-leg-row']");
+    expect(row?.getAttribute("data-leg-tier")).toBeNull();
+    expect(row?.className).not.toMatch(/tier-leg-tile/);
+    root.unmount();
+    host.remove();
+  });
+
+  it("live won tier row keeps tile border class and live tracking", async () => {
+    const leg: PickLeg = {
+      id: "w-leg",
+      gameId: "g1",
+      team: "A",
+      opponent: "B",
+      playerId: "3",
+      playerName: "Winner",
+      market: "pts",
+      line: 10,
+      probability: 0.6,
+      fairPrice: 1.4,
+      takeAt: 1.5,
+      legTier: "gold",
+      tags: [],
+      reasons: [],
+      starterEligible: true,
+    };
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await new Promise<void>((resolve) => {
+      root.render(
+        createElement(PickLegRow, {
+          leg,
+          injuries: [],
+          myBookie: "Ladbrokes",
+          onTap: () => {},
+          liveView: {
+            state: "won",
+            line: 10,
+            actual: 12,
+            market: "pts",
+          },
+        })
+      );
+      requestAnimationFrame(() => resolve());
+    });
+    const row = host.querySelector("[data-testid='pick-leg-row']") as HTMLElement;
+    expect(row.className).toContain("tier-leg-tile--gold");
+    expect(row.className).toContain("leg-row-live-won");
+    expect(legRowLiveTrackingClass({ state: "won", line: 10, actual: 12, market: "pts" })).toContain(
+      "leg-row-live-won"
+    );
     root.unmount();
     host.remove();
   });
@@ -173,5 +276,6 @@ describe("tier CSS reduced motion", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).toMatch(/prefers-reduced-motion: reduce/);
     expect(css).toMatch(/tier-card-shell--radiant::before[\s\S]*animation: none/);
+    expect(css).toMatch(/tier-leg-tile--radiant::after[\s\S]*animation: none/);
   });
 });

@@ -130,25 +130,188 @@ body,
   .tier-card-shell--radiant::before {
     animation: none;
   }
-  .tier-leg-row--radiant::before {
+  .tier-leg-tile--radiant::after {
     animation: none !important;
   }
 }
 
-.tier-leg-name--gold {
-  color: #ffffff;
-  background-image: linear-gradient(135deg, #f3e3b5 0%, #d4a24c 50%, #9c7323 100%);
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  padding-bottom: 1px;
+.leg-rows-stack > button:not(.tier-leg-tile) {
+  margin-left: -6px;
+  margin-right: -6px;
+  width: calc(100% + 12px);
+  max-width: calc(100% + 12px);
 }
 
+/* Tiered leg tile — tokens in lib/tier-materials.ts */
+.tier-leg-tile {
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  isolation: isolate;
+}
+
+.tier-leg-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tier-leg-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--tier-leg-border-gradient);
+  background-size: var(--tier-leg-border-size, auto);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tier-leg-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--tier-leg-highlight), var(--tier-leg-wash);
+  background-size: 220% 220%, 100% 100%;
+  background-position: 0% 50%, 0 0;
+}
+
+.tier-leg-tile--gold {
+  --tier-leg-border-gradient: linear-gradient(135deg, #f3e3b5 0%, #d4a24c 50%, #9c7323 100%);
+  --tier-leg-wash: linear-gradient(
+    90deg,
+    rgba(212, 162, 76, 0.12) 0%,
+    rgba(212, 162, 76, 0.03) 40%,
+    transparent 85%
+  );
+  --tier-leg-highlight: linear-gradient(
+    115deg,
+    transparent 47%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 53%
+  );
+}
+
+.tier-leg-tile--diamond {
+  --tier-leg-border-gradient: linear-gradient(135deg, #eaf6ff 0%, #9fd3f5 50%, #5e8fb5 100%);
+  --tier-leg-wash: linear-gradient(
+    90deg,
+    rgba(159, 211, 245, 0.15) 0%,
+    rgba(159, 211, 245, 0.04) 40%,
+    transparent 85%
+  );
+  --tier-leg-highlight: linear-gradient(
+    115deg,
+    transparent 47%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 53%
+  );
+}
+
+.tier-leg-tile--radiant {
+  --tier-leg-border-gradient: linear-gradient(135deg, #fff4d6, #ffffff, #cdebff, #f6d9a8);
+  --tier-leg-border-size: 200% 200%;
+  --tier-leg-wash: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    transparent 85%
+  );
+  --tier-leg-highlight: linear-gradient(
+    115deg,
+    transparent 47%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 53%
+  );
+}
+
+.tier-leg-tile--radiant::after {
+  animation: tier-leg-radiant-highlight-drift 10s ease-in-out infinite;
+}
+
+@keyframes tier-leg-radiant-highlight-drift {
+  0%,
+  100% {
+    background-position: 0% 50%, 0 0;
+  }
+  50% {
+    background-position: 100% 50%, 0 0;
+  }
+}
+
+[data-tier-static] .tier-leg-tile--radiant::after {
+  animation: none;
+  background-position: 0% 50%, 0 0;
+}
+
+.tier-leg-tile.leg-row-live-won::after {
+  animation: none;
+  background-image: linear-gradient(
+    90deg,
+    rgba(52, 211, 153, 0.07) 0%,
+    rgba(52, 211, 153, 0.03) 40%,
+    rgba(52, 211, 153, 0) 85%
+  );
+  background-size: 100% 100%;
+  background-position: 0 0;
+}
+
+.tier-leg-tile.leg-row-live-lost::after {
+  animation: none;
+  background-image: linear-gradient(
+    90deg,
+    rgba(248, 113, 113, 0.06) 0%,
+    rgba(248, 113, 113, 0.025) 40%,
+    rgba(248, 113, 113, 0) 85%
+  );
+  background-size: 100% 100%;
+  background-position: 0 0;
+}
+
+.tier-leg-tile.leg-row-live-active::after {
+  animation: none;
+  background-image: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.08) 0%,
+    rgba(56, 189, 248, 0.035) 40%,
+    rgba(56, 189, 248, 0) 85%
+  );
+  background-size: 100% 100%;
+  background-position: 0 0;
+}
+
+.tier-leg-tile.leg-row-live-won,
+.tier-leg-tile.leg-row-live-lost,
+.tier-leg-tile.leg-row-live-active {
+  background: transparent;
+}
+
+.tier-leg-tile.leg-row-live-full-bleed {
+  width: 100%;
+  max-width: 100%;
+}
+
+.tier-leg-name--gold,
 .tier-leg-name--diamond,
 .tier-leg-name--radiant {
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+.tier-leg-name--gold {
+  background-image: linear-gradient(135deg, #f3e3b5 0%, #d4a24c 50%, #a88030 100%);
 }
 
 .tier-leg-name--diamond {
@@ -163,37 +326,6 @@ body,
     #cdebff 70%,
     #f6d9a8 100%
   );
-}
-
-.tier-leg-row--radiant::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.04) 50%,
-    transparent 62%
-  );
-  background-size: 220% 220%;
-  animation: tier-radiant-leg-sheen 14s ease-in-out infinite;
-}
-
-.tier-leg-row--radiant > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes tier-radiant-leg-sheen {
-  0%,
-  100% {
-    background-position: 0% 40%;
-  }
-  50% {
-    background-position: 100% 60%;
-  }
 }
 
 .skeleton {
@@ -272,7 +404,7 @@ body,
     box-shadow 400ms ease;
 }
 
-.leg-row-live-won {
+.leg-row-live-won:not(.tier-leg-tile) {
   background: linear-gradient(
     90deg,
     rgba(52, 211, 153, 0.07) 0%,
@@ -282,7 +414,7 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-lost {
+.leg-row-live-lost:not(.tier-leg-tile) {
   background: linear-gradient(
     90deg,
     rgba(248, 113, 113, 0.06) 0%,
@@ -292,12 +424,12 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-full-bleed {
+.leg-row-live-full-bleed:not(.tier-leg-tile) {
   width: 100%;
   max-width: 100%;
 }
 
-.leg-row-live-active {
+.leg-row-live-active:not(.tier-leg-tile) {
   background: linear-gradient(
     90deg,
     rgba(56, 189, 248, 0.08) 0%,

@@ -236,7 +236,7 @@ export function PicksScreen({
         </div>
       ) : (
         <section
-          className={`${ui.card} !p-0 overflow-hidden divide-y divide-white/[0.04]`}
+          className={`${ui.card} overflow-hidden ${ui.legRowsStack} !p-0 !pt-0`}
           data-testid="picks-leg-list"
         >
           {legs.map((leg) => {

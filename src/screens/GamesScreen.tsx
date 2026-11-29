@@ -366,7 +366,7 @@ function PricesPendingGames({
               </span>
             </p>
             {legs.length > 0 && (
-              <section className={`${ui.card} !p-0 overflow-hidden divide-y divide-white/[0.04]`}>
+              <section className={`${ui.card} overflow-hidden ${ui.legRowsStack} !p-0 !pt-0`}>
                 {legs.slice(0, PENDING_LEGS_PER_GAME).map((leg) => (
                   <PickLegRow
                     key={leg.id}

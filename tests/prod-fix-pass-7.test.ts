@@ -146,7 +146,7 @@ describe("item 3: progress bars equal track width", () => {
 describe("item 4: cross SGM gaps", () => {
   it("cross leg list uses same divide spacing as Main Play", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/components/MultiCard.tsx"), "utf8");
-    expect(src).toContain("divide-y divide-white/[0.04]");
+    expect(src).toContain("legRowsStack");
     expect(src).not.toContain("mt-4 pt-4 border-t border-white/[0.05]");
   });
 });

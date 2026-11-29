@@ -382,7 +382,10 @@ describe("item 5: card headers — bet type, total, bookie, stake chip only", ()
 
 describe("item 6: softer won/lost tint on Home, Games and Picks", () => {
   const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
-  const block = (cls: string) => css.match(new RegExp(`\\.${cls}\\s*\\{[\\s\\S]*?\\}`))?.[0] ?? "";
+  const block = (cls: string) =>
+    css.match(new RegExp(`\\.${cls}:not\\(\\.tier-leg-tile\\)\\s*\\{[\\s\\S]*?\\}`))?.[0] ??
+    css.match(new RegExp(`\\.${cls}\\s*\\{[\\s\\S]*?\\}`))?.[0] ??
+    "";
 
   it("won fades 0.07 → 0.03 → 0", () => {
     const b = block("leg-row-live-won");
@@ -447,7 +450,7 @@ describe("item 7: Cross SGM tint spans the card inner width like Main Play", () 
     return px;
   }
 
-  it("Cross leg rows use the same bleed as Main Play, cancelling the card padding exactly", async () => {
+  it("Cross leg rows use the same tier tile stack inset as Main Play (6px from card inner)", async () => {
     const widths: Record<string, number> = {};
     for (const type of ["mainPlay", "crossGameSgm"] as const) {
       const { host, done } = await renderCard(type);
@@ -467,8 +470,8 @@ describe("item 7: Cross SGM tint spans the card inner width like Main Play", () 
       }
       done();
     }
-    expect(widths.mainPlay).toBe(0);
-    expect(widths.crossGameSgm).toBe(0);
+    expect(widths.mainPlay).toBe(widths.crossGameSgm);
+    expect(widths.mainPlay).toBe(22);
   });
 
   it("a mounted card settles after one commit (no render loop)", async () => {

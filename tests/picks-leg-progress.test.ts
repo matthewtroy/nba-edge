@@ -13,7 +13,7 @@ describe("PicksScreen", () => {
       path.join(process.cwd(), "src/components/PickLegRow.tsx"),
       "utf8"
     );
-    expect(picks).toMatch(/divide-y divide-white\/\[0\.04\]/);
+    expect(picks).toMatch(/legRowsStack/);
     expect(row).not.toMatch(/border-b border-white/);
     expect(row).not.toContain("pick-leg-row-bleed");
     expect(row).toMatch(/px-4/);
