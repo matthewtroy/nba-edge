@@ -113,6 +113,8 @@ export function buildLegsForPlayer(
     tracking?: PlayerTrackingDay;
     positionRanks?: PlayerPositionRankMap;
     returnContext?: PlayerReturnContext;
+    slateGame?: import("./types.js").SlateGame;
+    playerHome?: boolean;
   }
 ): PickLeg[] {
   const legs: PickLeg[] = [];
@@ -350,6 +352,8 @@ export function buildLegsForPlayer(
       seedReasons: injurySeeds,
       playerId: ctx.playerId,
       positionRanks: ctx.positionRanks,
+      slateGame: ctx.slateGame,
+      playerHome: ctx.playerHome,
     });
     leg.reasons = gateLegReasons(leg.reasons, leg.market, 3, leg.line);
     leg.reasonLine = topReasonLines(leg.reasons, 3);

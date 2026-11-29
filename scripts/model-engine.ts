@@ -25,6 +25,7 @@ import { attachPriceReasons } from "../lib/price-reason.js";
 import { logInjuryAngleLegs } from "../lib/injury-angle-log.js";
 import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
+import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
 import { buildLegsForPlayer } from "../lib/pricing.js";
 import { buildMultis, type MultiBuildResult } from "../lib/multis.js";
 import { logHeap } from "../lib/process-heap.js";
@@ -273,7 +274,7 @@ export function runModel(input: ModelRunInput): {
       if (!adj) continue;
 
       const game = input.slate.find((g) => g.id === p.gameId);
-      const spread = game?.spread;
+      const spread = game?.consensusSpread ?? game?.spread;
       const home = game?.homeTeamId === teamId;
       const b2b = home ? game?.homeB2B : game?.awayB2B;
       const inj = teamInjuries.find((i) => i.playerId === p.id);
@@ -321,7 +322,7 @@ export function runModel(input: ModelRunInput): {
             questionable: inj?.status === "Questionable",
             boardsShared: boardsShared.has(p.id),
             b2b,
-            blowoutRisk: ctxAdj.blowoutRisk,
+            blowoutRisk: spreadBlowoutRisk(spread) || ctxAdj.blowoutRisk,
             ageB2B: ctxAdj.ageB2B,
             projectedMinutes: ctxAdj.minutes,
             starter,
@@ -334,6 +335,8 @@ export function runModel(input: ModelRunInput): {
           tracking: trackingRow,
           positionRanks: input.positionRanks,
           returnContext: retCtx,
+          slateGame: game,
+          playerHome: home,
         });
       for (const leg of newLegs) {
         if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;

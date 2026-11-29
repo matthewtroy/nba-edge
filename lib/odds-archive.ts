@@ -1,0 +1,57 @@
+import fs from "fs";
+import path from "path";
+import { gzipSync } from "zlib";
+
+const ARCHIVE_ROOT = "odds-archive";
+
+export function oddsArchiveRelDir(utc: Date): string {
+  const ymd = utc.toISOString().slice(0, 10);
+  return path.join(ARCHIVE_ROOT, ymd);
+}
+
+export function oddsArchiveFileName(eventId: string, utc: Date): string {
+  const hh = utc.getUTCHours().toString().padStart(2, "0");
+  const mm = utc.getUTCMinutes().toString().padStart(2, "0");
+  return `${eventId}-${hh}${mm}.json.gz`;
+}
+
+/** Append gzip JSON under public/data/odds-archive (data branch only). */
+export function appendOddsArchivePayload(
+  dataRoot: string,
+  eventId: string,
+  payload: unknown,
+  pulledAt: Date
+): string {
+  const dir = path.join(dataRoot, oddsArchiveRelDir(pulledAt));
+  fs.mkdirSync(dir, { recursive: true });
+  const name = oddsArchiveFileName(eventId, pulledAt);
+  const filePath = path.join(dir, name);
+  const gz = gzipSync(Buffer.from(JSON.stringify(payload), "utf8"));
+  fs.writeFileSync(filePath, gz);
+  return path.relative(dataRoot, filePath);
+}
+
+/** Count all archive gzip files (never-shrink guard). */
+export function countOddsArchiveFiles(dataRoot: string): number {
+  const root = path.join(dataRoot, ARCHIVE_ROOT);
+  if (!fs.existsSync(root)) return 0;
+  let n = 0;
+  const walk = (d: string) => {
+    for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, ent.name);
+      if (ent.isDirectory()) walk(p);
+      else if (ent.name.endsWith(".json.gz")) n += 1;
+    }
+  };
+  walk(root);
+  return n;
+}
+
+/** Rough bytes per night for ops doc (~10 games × 4 pulls × ~35KB gzip). */
+export function estimateOddsArchiveBytesPerNight(
+  games = 10,
+  pullsPerGame = 4,
+  avgGzipBytes = 35_000
+): number {
+  return games * pullsPerGame * avgGzipBytes;
+}

@@ -5,6 +5,7 @@ import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import type { TierResultsRow } from "./results-tier.js";
+import type { ClosingLineResults } from "./clv-aggregate.js";
 
 export interface StatRow {
   won: number;
@@ -46,6 +47,8 @@ export interface ResultsSlice {
   gamesSgm?: { bets: GamesSgmBetRow[] };
   /** Flat singles (by leg tier) and multis (by card tier); only rows with frozen tiers. */
   byTier?: TierResultsRow[];
+  closingLine?: ClosingLineResults;
+  impliedTeamTotalCorrelation?: { n: number; correlation: number | null };
 }
 
 /** Root aggregate written to public/data/results.json */

@@ -794,6 +794,12 @@ export async function runLivePipeline(
         targetSlateDate: slateTipDateFromGames(targetSlate) ?? undefined,
         fixedGameCount: forceOdds && fixedOddsGames > 0 ? fixedOddsGames : undefined,
         publishNow,
+        dataRoot: outDir,
+        pullGameLines:
+          pullTrigger === "pretip" ||
+          pullTrigger === "scheduled_9pm" ||
+          pullTrigger === "scheduled_950" ||
+          publishNow,
       });
       if (pull) {
         oddsMap = pull.oddsMap;

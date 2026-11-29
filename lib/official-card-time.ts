@@ -17,6 +17,12 @@ export interface OfficialLegSnapshot {
   line: number;
   publishedBookie: string;
   publishedPrice?: number;
+  /** Latest tracked price after publish (pre-tip or later pull). */
+  laterPrice?: number;
+  laterAt?: string;
+  closingPrice?: number;
+  closingBestPrice?: number;
+  closingAt?: string;
   fairPrice: number;
   takeAt: number;
   probability: number;

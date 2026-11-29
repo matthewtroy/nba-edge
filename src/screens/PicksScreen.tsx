@@ -259,6 +259,8 @@ export function PicksScreen({
                 trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
                 pricesPending={awaitingPrices}
+                legSnapshot={data.officialCard?.legSnapshots?.[leg.id]}
+                clvStore={data.clvStore}
               />
             );
           })}

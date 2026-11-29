@@ -24,6 +24,7 @@ import {
 } from "../lib/index-guard.js";
 import type { ResultsSlice } from "../lib/results-types.js";
 import { resultsPersistShrinkReason } from "../lib/results-persist-guard.js";
+import { countOddsArchiveFiles } from "../lib/odds-archive.js";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const staging = process.argv[2];
@@ -198,6 +199,27 @@ const reason =
 if (reason) {
   console.error(`persist data branch guard: blocked — ${reason}`);
   process.exit(1);
+}
+
+{
+  let priorArchive = 0;
+  try {
+    const raw = execFileSync("git", ["ls-tree", "-r", "--name-only", "origin/data", "public/data/odds-archive"], {
+      cwd: rootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    priorArchive = raw.split("\n").filter((l) => l.endsWith(".json.gz")).length;
+  } catch {
+    priorArchive = 0;
+  }
+  const nextArchive = countOddsArchiveFiles(staging);
+  if (nextArchive < priorArchive) {
+    console.error(
+      `persist data branch guard: blocked — odds-archive files ${nextArchive} < data branch ${priorArchive}`
+    );
+    process.exit(1);
+  }
 }
 
 const slateLabel = defaultDate ?? "?";

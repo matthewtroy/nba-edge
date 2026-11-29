@@ -6,6 +6,7 @@ import {
   oddsMarketsForEventPull,
   oddsMarketsForProbe,
 } from "../../lib/odds-coverage.js";
+import { GAME_LINE_MARKETS } from "../../lib/clv-markets.js";
 import type { SlateGame } from "../../lib/types.js";
 import { matchOddsEventIdForGame } from "../../lib/odds-team-match.js";
 
@@ -27,6 +28,30 @@ export function matchOddsEventId(
   events: { id: string; home_team: string; away_team: string; commence_time?: string }[]
 ): string | undefined {
   return matchOddsEventIdForGame(game, events);
+}
+
+export async function fetchOddsForEventMarkets(
+  apiKey: string,
+  eventId: string,
+  markets: string[]
+): Promise<{ data: unknown; remaining?: number }> {
+  if (!markets.length) return { data: null };
+  const marketsParam = markets.join(",");
+  const url = `https://api.the-odds-api.com/v4/sports/basketball_nba/events/${eventId}/odds?apiKey=${apiKey}&regions=au&oddsFormat=decimal&markets=${marketsParam}`;
+  const res = await fetch(url, { cache: "no-store" });
+  const remaining = res.headers.get("x-requests-remaining");
+  return {
+    data: res.ok ? await res.json() : null,
+    remaining: remaining ? Number(remaining) : undefined,
+  };
+}
+
+/** spreads + totals only (~2 credits/event). */
+export async function fetchGameLinesForEvent(
+  apiKey: string,
+  eventId: string
+): Promise<{ data: unknown; remaining?: number }> {
+  return fetchOddsForEventMarkets(apiKey, eventId, [...GAME_LINE_MARKETS]);
 }
 
 export async function fetchOddsForEvent(

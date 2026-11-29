@@ -19,8 +19,11 @@ import {
   matchOddsEventId,
   fetchOddsForEvent,
   fetchProbeExtendedMarkets,
+  fetchGameLinesForEvent,
   extractOddsBundles,
 } from "./fetch/odds-events.js";
+import { archiveOddsPayload } from "../lib/odds-pull-sidecars.js";
+import { consensusGameLinesFromEvent } from "../lib/game-lines-consensus.js";
 import { isPostTipOff, mergeBestOddsMaps } from "../lib/odds-cache-merge.js";
 import {
   oddsMarketsForEventPull,
@@ -52,6 +55,7 @@ export interface BudgetedOddsResult {
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
+  consensusLinesByGameId: Record<string, { spread?: number; total?: number }>;
 }
 
 export async function pullBudgetedOddsForSlate(opts: {
@@ -68,6 +72,9 @@ export async function pullBudgetedOddsForSlate(opts: {
   /** When > 0, pull exactly this many top games (capped by reserve). */
   fixedGameCount?: number;
   publishNow?: boolean;
+  dataRoot?: string;
+  /** spreads+totals on full-slate and pre-tip pulls */
+  pullGameLines?: boolean;
 }): Promise<BudgetedOddsResult | null> {
   const ranking = rankGamesByInjuryAngle(
     opts.targetSlate,
@@ -137,6 +144,7 @@ export async function pullBudgetedOddsForSlate(opts: {
         creditsRemaining,
         creditsPerGame,
         gameNames: [],
+        consensusLinesByGameId: {},
       };
     }
     selected = ranking.slice(0, slateGameCount);
@@ -185,6 +193,7 @@ export async function pullBudgetedOddsForSlate(opts: {
       creditsRemaining,
       creditsPerGame,
       gameNames: [],
+      consensusLinesByGameId: {},
     };
   }
 
@@ -241,6 +250,7 @@ export async function pullBudgetedOddsForSlate(opts: {
       payloads.push(data);
       pulledIds.add(g.id);
       gameNames.push(`${g.awayTeam} @ ${g.homeTeam}`);
+      if (opts.dataRoot) archiveOddsPayload(opts.dataRoot, oddsId, data, opts.now);
     }
     if (creditsRemaining != null && shouldPauseForReserve(creditsRemaining, reserve)) {
       break;
@@ -254,6 +264,37 @@ export async function pullBudgetedOddsForSlate(opts: {
 
   const measuredPerGame =
     pulledIds.size > 0 ? creditsUsed / pulledIds.size : creditsPerGame;
+
+  const consensusLinesByGameId: Record<string, { spread?: number; total?: number }> = {};
+  if (opts.pullGameLines && opts.dataRoot) {
+    for (const row of selected) {
+      const g = opts.targetSlate.find((x) => x.id === row.gameId);
+      if (!g || !pulledIds.has(g.id)) continue;
+      const oddsId = matchOddsEventId(g, events);
+      if (!oddsId) continue;
+      const { data: linesData, remaining: remLines } = await fetchGameLinesForEvent(
+        opts.apiKey,
+        oddsId
+      );
+      if (remLines != null) {
+        creditsRemaining = remLines;
+        creditsHeaderRead = true;
+      }
+      if (linesData) {
+        archiveOddsPayload(opts.dataRoot, oddsId, linesData, opts.now);
+        const { spread, total } = consensusGameLinesFromEvent(linesData, g.homeTeam);
+        if (spread != null || total != null) {
+          consensusLinesByGameId[g.id] = {
+            ...(spread != null ? { spread } : {}),
+            ...(total != null ? { total } : {}),
+          };
+          console.log(
+            `game lines: ${g.awayTeam} @ ${g.homeTeam} · spread ${spread ?? "—"} · total ${total ?? "—"}`
+          );
+        }
+      }
+    }
+  }
 
   const bundles = extractOddsBundles(payloads);
   const postTip = isPostTipOff(opts.now, opts.unionSlate);
@@ -308,5 +349,6 @@ export async function pullBudgetedOddsForSlate(opts: {
           q1MarketsNote: q1Probe.note,
         }
       : {}),
+    consensusLinesByGameId,
   };
 }

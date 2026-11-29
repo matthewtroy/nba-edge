@@ -28,6 +28,10 @@ export interface SlateGame {
   awayTeamId: string;
   spread?: number;
   total?: number;
+  /** Median AU consensus from Odds API (preferred over ESPN). */
+  consensusSpread?: number;
+  consensusTotal?: number;
+  consensusLinesAt?: string;
   homeB2B: boolean;
   awayB2B: boolean;
   status: string;

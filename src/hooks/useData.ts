@@ -18,6 +18,8 @@ import { isForwardPreviewSlate, slateGamesFromIndexPreviews } from "@lib/slate-p
 import { DataLoadError, type DataLoadKind } from "@lib/data-load-error";
 import type { InjuryStatusHistoryFile } from "@lib/injury-status-history-ui";
 import { INJURY_STATUS_HISTORY_FILE } from "@lib/injury-status-history-ui";
+import type { ClvStoreFile } from "@lib/clv-store";
+import { CLV_STORE_FILE } from "@lib/clv-store";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -32,6 +34,7 @@ export interface DataBundle {
   history: HistoryJson;
   injuryStatusHistory: InjuryStatusHistoryFile | null;
   results: ResultsJson | null;
+  clvStore: ClvStoreFile | null;
   loading: boolean;
   error?: string;
   errorKind?: DataLoadKind;
@@ -83,6 +86,7 @@ export function useData(selectedDate: string): DataBundle {
     history: { legs: [], multis: [], calibration: [] },
     injuryStatusHistory: null,
     results: null,
+    clvStore: null,
     loading: true,
   });
 
@@ -122,6 +126,12 @@ export function useData(selectedDate: string): DataBundle {
           results = await fetchDataJson<ResultsJson>("results.json", v);
         } catch {
           results = null;
+        }
+        let clvStore: ClvStoreFile | null = null;
+        try {
+          clvStore = await fetchDataJson<ClvStoreFile>(CLV_STORE_FILE, v);
+        } catch {
+          clvStore = null;
         }
         const { bets, notBuilt } = parseMultisJson(multisRaw);
         let officialCard: OfficialCardFile | null = null;
@@ -191,6 +201,7 @@ export function useData(selectedDate: string): DataBundle {
             history,
             injuryStatusHistory,
             results,
+            clvStore,
             loading: false,
           });
         }
@@ -226,6 +237,7 @@ export function useData(selectedDate: string): DataBundle {
               history: { legs: [], multis: [], calibration: [] },
               injuryStatusHistory: null,
               results: null,
+              clvStore: null,
               loading: false,
               previewSlate: true,
             });

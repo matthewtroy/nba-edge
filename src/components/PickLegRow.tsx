@@ -28,6 +28,10 @@ import {
 import { bestLineBookieChip } from "@lib/best-line-bookie";
 import { BestLineBookieChip } from "./BestLineBookieChip";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
+import type { OfficialLegSnapshot } from "@lib/official-card-time";
+import type { ClvStoreFile } from "@lib/clv-store";
+import { legLineMovement } from "@lib/clv-leg-display";
+import { LineMovementBadge } from "./LineMovementBadge";
 
 interface Props {
   leg: PickLeg;
@@ -41,6 +45,8 @@ interface Props {
   reasonsAtTip?: ReasonAtTipSnapshot[];
   /** Slate built before its odds pull: model fair/probability only. */
   pricesPending?: boolean;
+  legSnapshot?: OfficialLegSnapshot;
+  clvStore?: ClvStoreFile | null;
 }
 
 function LegBadge({ label, danger }: { label: string; danger?: boolean }) {
@@ -60,6 +66,8 @@ export function PickLegRow({
   trackPlaceholder = false,
   reasonsAtTip,
   pricesPending = false,
+  legSnapshot,
+  clvStore = null,
 }: Props) {
   const badgeLabels = legRowBadgeLabels(leg, myBookie);
   const reasonLines = legRowReasonLines(leg, reasonsAtTipByLegId(reasonsAtTip));
@@ -82,6 +90,7 @@ export function PickLegRow({
   const bestBookie =
     !pricesPending ? bestLineBookieChip(leg) : null;
   const slateGame = slate?.find((g) => g.id === leg.gameId);
+  const movement = legLineMovement(legSnapshot, leg, clvStore);
 
   return (
     <button
@@ -160,6 +169,11 @@ export function PickLegRow({
           <p className="text-[11px] text-white/40">—</p>
         )}
         <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
+        {movement ? (
+          <div className="mt-0.5">
+            <LineMovementBadge badge={movement} />
+          </div>
+        ) : null}
         {bestBookie ? <BestLineBookieChip label={bestBookie.label} /> : null}
         {pricesPending && (
           <p className={ui.legFair} data-testid="leg-model-prob">

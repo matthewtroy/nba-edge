@@ -230,6 +230,12 @@ async function main(): Promise<void> {
   const fpAfter = injuryJsonFingerprint(outDir, dates);
   const changed = fpBefore !== fpAfter;
   console.log(`injury-sweep: injuries ${changed ? "changed" : "unchanged"}`);
+  try {
+    const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
+    await runClvInjurySweepStep(rootDir, slate, now);
+  } catch (e) {
+    console.error("injury-sweep: clv pretip failed", e);
+  }
   if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
     const { runNotify } = await import("./notify.js");
     await runNotify({ source: "injury-sweep", injuryOnly: true });

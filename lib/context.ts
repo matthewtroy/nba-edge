@@ -27,7 +27,7 @@ export function applyContextAdjustments(
   } else if (opts.spread !== undefined && spreadAbs >= 10) {
     out.minutes *= 0.94;
   }
-  if (spreadAbs >= 14.5) {
+  if (spreadAbs >= 10) {
     blowoutRisk = true;
   }
 

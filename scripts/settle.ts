@@ -36,6 +36,8 @@ import {
 import { retentionMinYmd } from "../lib/slate-retention.js";
 import { syncSettleToSupabase } from "./supabase-sync.js";
 import { settleInjuryCombineForSlate } from "../lib/injury-combine-log.js";
+import { loadClvStore } from "../lib/clv-store.js";
+import { aggregateClosingLine } from "../lib/clv-aggregate.js";
 
 const ET = "America/New_York";
 
@@ -286,12 +288,40 @@ async function main() {
   const cardDates = new Set(slateDates.filter((d) => loadOfficialCard(d) != null));
   const preAppBets = preAppMainPlayRows(loadPreAppMainPlays(rootDir), cardDates);
 
+  const clvStore = loadClvStore(outDir);
+  const legsById = new Map(
+    allOfficialLegs.map((row) => [
+      row.id,
+      {
+        id: row.id,
+        gameId: "",
+        team: "",
+        opponent: "",
+        playerId: "",
+        playerName: row.playerName,
+        headshotUrl: "",
+        market: row.market as PickLeg["market"],
+        line: row.line,
+        probability: row.probability,
+        fairPrice: row.bestPrice ?? 2,
+        takeAt: 1.01,
+        tags: row.tags ?? [],
+      } satisfies PickLeg,
+    ])
+  );
+  const closingLine = aggregateClosingLine(
+    clvStore.legs,
+    legsById,
+    [...preAppBets, ...allOfficialBets]
+  );
+
   const aggregate = buildResultsSlice({
     officialLegs: allOfficialLegs,
     officialBets: [...preAppBets, ...allOfficialBets],
     valueLegRows: allValue,
     gradedLegs: allGraded,
     gamesSgmBets: allGamesSgmBets,
+    closingLine,
     now,
   });
 

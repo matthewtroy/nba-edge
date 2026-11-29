@@ -1,0 +1,45 @@
+{
+  "id": "evt1",
+  "home_team": "San Antonio Spurs",
+  "away_team": "Minnesota Timberwolves",
+  "bookmakers": [
+    {
+      "title": "Sportsbet",
+      "markets": [
+        {
+          "key": "spreads",
+          "outcomes": [
+            { "name": "San Antonio Spurs", "price": 1.9, "point": -3.5 },
+            { "name": "Minnesota Timberwolves", "price": 1.9, "point": 3.5 }
+          ]
+        },
+        {
+          "key": "totals",
+          "outcomes": [
+            { "name": "Over", "price": 1.9, "point": 228.5 },
+            { "name": "Under", "price": 1.9, "point": 228.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TAB",
+      "markets": [
+        {
+          "key": "spreads",
+          "outcomes": [
+            { "name": "San Antonio Spurs", "price": 1.88, "point": -4 },
+            { "name": "Minnesota Timberwolves", "price": 1.92, "point": 4 }
+          ]
+        },
+        {
+          "key": "totals",
+          "outcomes": [
+            { "name": "Over", "price": 1.87, "point": 227.5 },
+            { "name": "Under", "price": 1.93, "point": 227.5 }
+          ]
+        }
+      ]
+    }
+  ]
+}

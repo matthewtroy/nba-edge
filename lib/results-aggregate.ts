@@ -9,6 +9,7 @@ import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import { edgeBand } from "./value-leg-track.js";
 import { summarizeResultsByTier } from "./results-tier.js";
+import type { ClosingLineResults } from "./clv-aggregate.js";
 
 function emptyStat(): StatRow {
   return { won: 0, lost: 0, void: 0, staked: 0, profit: 0, roi: null };
@@ -166,6 +167,8 @@ export function buildResultsSlice(input: {
   valueLegRows: ValueLegRow[];
   gradedLegs: GradedProjectionLeg[];
   gamesSgmBets?: GamesSgmBetRow[];
+  closingLine?: ClosingLineResults;
+  impliedTeamTotalCorrelation?: ResultsSlice["impliedTeamTotalCorrelation"];
   now?: Date;
 }): ResultsSlice {
   const now = input.now ?? new Date();
@@ -216,5 +219,9 @@ export function buildResultsSlice(input: {
     gradedLegs: input.gradedLegs,
     ...(input.gamesSgmBets?.length ? { gamesSgm: { bets: input.gamesSgmBets } } : {}),
     ...(hasTierRows ? { byTier } : {}),
+    ...(input.closingLine ? { closingLine: input.closingLine } : {}),
+    ...(input.impliedTeamTotalCorrelation
+      ? { impliedTeamTotalCorrelation: input.impliedTeamTotalCorrelation }
+      : {}),
   };
 }

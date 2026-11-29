@@ -268,7 +268,37 @@ function SinglesSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] })
   );
 }
 
-function AdminSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
+function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["closingLine"]> }) {
+  return (
+    <section className="bg-card rounded-xl p-4 space-y-3" data-results="closing-line">
+      <h2 className="text-sm font-semibold">Closing line</h2>
+      <div className="grid grid-cols-2 gap-2">
+        <Stat label="Legs beat close" value={pct(closing.legsBeatClosePct)} />
+        <Stat label="Avg CLV" value={closing.avgLegClv != null ? `${(closing.avgLegClv * 100).toFixed(1)}%` : "—"} />
+      </div>
+      {closing.byBetType.length ? (
+        <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2">
+          {closing.byBetType.map((row) => (
+            <li key={row.betType} className="flex justify-between gap-2 tabular-nums">
+              <span className="truncate">{row.betType}</span>
+              <span>
+                {row.bets} bets · {pct(row.beatClosePct)} · avg {row.avgClv != null ? `${(row.avgClv * 100).toFixed(1)}%` : "—"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
+function AdminSection({
+  valueLegs,
+  closing,
+}: {
+  valueLegs: ResultsSlice["valueLegs"];
+  closing?: ResultsSlice["closingLine"];
+}) {
   const markets = Object.entries(valueLegs.byMarket);
   if (!markets.length) return null;
   return (
@@ -285,6 +315,21 @@ function AdminSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
           </li>
         ))}
       </ul>
+      {closing?.adminByMarket?.length ? (
+        <>
+          <p className="text-[10px] uppercase tracking-wide text-white/45 mt-3 mb-1">CLV by market</p>
+          <ul className="grid grid-cols-1 gap-y-0.5 text-xs text-white/65 tabular-nums">
+            {closing.adminByMarket.map((row) => (
+              <li key={row.market} className="flex justify-between gap-2">
+                <span>{row.market}</span>
+                <span>
+                  {row.legs} legs · {pct(row.beatClosePct)} · {row.avgClv != null ? `${(row.avgClv * 100).toFixed(1)}%` : "—"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   );
 }
@@ -357,6 +402,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
+      {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
       {results.byTier?.length ? (
         <section className="bg-card rounded-xl p-4 space-y-3" data-results="by-tier">
           <h2 className="text-sm font-semibold">By tier</h2>
@@ -381,7 +427,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
           </ul>
         </section>
       ) : null}
-      {admin ? <AdminSection valueLegs={results.valueLegs} /> : null}
+      {admin ? <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} /> : null}
       {tierStylesAdmin ? (
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <button
