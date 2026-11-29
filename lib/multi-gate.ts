@@ -6,6 +6,8 @@ import {
   gateLineViolation,
   qualifiesMainPlayLeg,
   qualifiesCrossBoostLeg,
+  qualifiesOfficialBoostLeg,
+  mainPlayLegTierAtBookie,
 } from "./main-play-eligibility.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
 import { CROSS_SGM_MIN_GAMES, CROSS_LEGS_PER_GAME } from "./same-game-sgm-search.js";
@@ -225,6 +227,9 @@ function checkTypeRules(
     ) {
       issues.push("Best Double Up: leg fails starter/main-line eligibility");
     }
+    if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
+      issues.push("Best Double Up: leg below Bronze tier at shown bookie");
+    }
   }
   if (type === "booster" && fair < 1) {
     issues.push("Booster: invalid fair");
@@ -245,8 +250,8 @@ function checkTypeRules(
         `Best SGM: bookie total ${bookTotal != null ? bookTotal.toFixed(2) : "?"} below $2`
       );
     }
-    if (shownBookie && !legs.every((l) => qualifiesCrossBoostLeg(l, shownBookie))) {
-      issues.push("Best SGM: leg fails starter main-line eligibility");
+    if (shownBookie && !legs.every((l) => qualifiesOfficialBoostLeg(l, shownBookie))) {
+      issues.push("Best SGM: leg fails starter/main-line/Bronze eligibility");
     }
     for (const leg of legs) {
       if ((leg.projectedMinutes ?? 0) < 24) {
@@ -288,6 +293,9 @@ function checkTypeRules(
       !legs.every((l) => qualifiesCrossGameSgmLeg(l, shownBookie, pool))
     ) {
       issues.push("Cross-Game: leg fails cross SGM eligibility");
+    }
+    if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
+      issues.push("Cross-Game: leg below Bronze tier at shown bookie");
     }
   }
   return issues;

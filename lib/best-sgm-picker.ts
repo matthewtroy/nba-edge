@@ -22,6 +22,7 @@ import {
 } from "./multi-combined.js";
 import { overlayForBookie } from "./bookie-edge-pool.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
+import { mainPlayLegTierAtBookie } from "./main-play-eligibility.js";
 
 /** Default Games tab band for Best SGM (matches preset default 1.5–4). */
 export const BEST_SGM_TAB_ODDS_MIN = GAMES_SGM_PRESETS[0]!.min;
@@ -84,7 +85,10 @@ export function collectBestSgmTabCandidates(
         pool,
         rules
       );
-      if (isGameSgmCard(built)) {
+      if (
+        isGameSgmCard(built) &&
+        built.legs.every((l) => mainPlayLegTierAtBookie(l, built.bestBookie, "bronze"))
+      ) {
         out.push({ game, card: built, style });
       }
     }

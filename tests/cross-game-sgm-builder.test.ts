@@ -111,8 +111,8 @@ describe("crossGameSgm leg gate", () => {
       probability: 0.82,
       reasons: [{ type: "form", text: "9/10 at this line" }],
       recentTenVsLine: Array(10).fill("hit") as PickLeg["recentTenVsLine"],
-      bookiePrices: { Ladbrokes: 1.2 },
-      bestPrice: 1.2,
+      bookiePrices: { Ladbrokes: 1.38 },
+      bestPrice: 1.38,
     });
     expect(qualifiesCrossGameSgmLeg(l, "Ladbrokes", [l])).toBe(true);
   });

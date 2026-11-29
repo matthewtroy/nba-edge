@@ -363,7 +363,7 @@ export function crossGameExcludedReason(
   eligible: number
 ): string {
   if (eligible < 1) {
-    return `${gameLabel}: no high-prob legs @ ${bookie} priced ≥ fair.`;
+    return `Not offered: ${gameLabel}`;
   }
   return `${gameLabel}: no qualifying legs @ ${bookie} (${eligible} in pool).`;
 }

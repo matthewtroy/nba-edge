@@ -42,8 +42,15 @@ function cronRows(crons: readonly string[]): (string | number)[][] {
 
 function plattTable(fits: MarketPlattFit[]): string {
   return mdTable(
-    ["Market", "n", "slope", "intercept", "shrink"],
-    fits.map((f) => [f.market, f.n, f.slope.toFixed(3), f.intercept.toFixed(3), f.shrink.toFixed(2)])
+    ["Market", "n", "n_eff", "slope", "intercept", "w"],
+    fits.map((f) => [
+      f.market,
+      f.n,
+      f.nEff,
+      f.slope.toFixed(3),
+      f.intercept.toFixed(3),
+      f.shrink.toFixed(2),
+    ])
   );
 }
 
@@ -94,7 +101,7 @@ function main() {
     "| Main Play primary | 2–4 legs, Diamond+ per leg @ shown bookie, starters, 1 leg/game, ≤1 leg &lt;$1.50, ≥1 leg $2+ Value, total **$8–$20**, rank **tier → EV → leg count** |",
     "| Fallback 1 | Diamond+ legs, **$5–$8** @ bookie, edge required |",
     "| Fallback 2 | Bronze+ legs, **$8–$20**, edge relaxed |",
-    "| Cross SGM | Bookie with most games + qualifying legs (EV tie); all covered games; **min 8** (or full slate if &lt;8); muted **Not offered:** lines |",
+    "| Cross SGM | Bookie with most games + qualifying legs (EV tie); **≥8** games (or full slate if &lt;8); muted **Not offered:** lines for gaps |",
     "| Official legs | Bronze+ @ shown bookie; supportive-reason filter before rank; card tier = avg leg points |",
     "| Booster | Unchanged (+1 rung off Main) |",
     "",

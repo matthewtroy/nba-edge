@@ -3,7 +3,7 @@ import { passesFormGuard } from "./form-guard.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { MAIN_PLAY_HIGH_PROB_P } from "./pricing-config.js";
 import { asBookieLeg } from "./bookie-edge-pool.js";
-import { isSgmMainLine } from "./main-play-eligibility.js";
+import { isSgmMainLine, mainPlayLegTierAtBookie } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
 
@@ -32,6 +32,7 @@ export function qualifiesCrossGameSgmLeg(
 
   const atBookie = priced ?? asBookieLeg(leg, bookie, catalog, index);
   if (!atBookie) return false;
+  if (!mainPlayLegTierAtBookie(atBookie, bookie, "bronze")) return false;
   const price = atBookie.bestPrice ?? 0;
   const fairRef = atBookie.id !== leg.id ? atBookie : leg;
   if (price < edgeFairPrice(fairRef) - 1e-9) return false;
