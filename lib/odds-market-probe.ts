@@ -41,3 +41,41 @@ export function probeIncludedExtraMarkets(rows: MarketProbeRow[]): string[] {
   if (has("player_assists_q1")) out.push("player_assists_q1");
   return out;
 }
+
+const Q1_PROBE_KEYS = [
+  "player_points_q1",
+  "player_rebounds_q1",
+  "player_assists_q1",
+] as const;
+
+export function q1MarketsFromProbe(rows: MarketProbeRow[]): {
+  enabled: boolean;
+  markets: string[];
+  bookies: string[];
+} {
+  const markets: string[] = [];
+  const bookies = new Set<string>();
+  for (const key of Q1_PROBE_KEYS) {
+    const row = rows.find((r) => r.market === key && r.bookies.length > 0);
+    if (row) {
+      markets.push(key);
+      for (const b of row.bookies) bookies.add(b);
+    }
+  }
+  return {
+    enabled: markets.length > 0,
+    markets,
+    bookies: [...bookies].sort(),
+  };
+}
+
+export function formatQ1MarketsAdminNote(
+  enabled: boolean,
+  bookies: string[]
+): string {
+  if (enabled) {
+    const who = bookies.length ? bookies.join(", ") : "AU bookie";
+    return `Q1 markets: on (${who})`;
+  }
+  return "Q1 markets: off: no AU bookie";
+}

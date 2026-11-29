@@ -2,6 +2,7 @@ import { parseBoxscore, type BoxLine } from "../scripts/espn-parse.js";
 import { formatYyyymmddInZone } from "../scripts/espn-parse.js";
 import { normalizeEspnGameStatus, slateStatusLabel } from "./slate-espn-status.js";
 import type { SlateGame } from "./types.js";
+import { teamTricode } from "./team-abbrev.js";
 
 export const LIVE_POLL_MS = 5000;
 export const LIVE_SOURCE = "espn-direct" as const;
@@ -19,6 +20,43 @@ export interface LiveGameBoard {
   phase: "scheduled" | "live" | "final";
   period: number | null;
   statusDetail: string;
+  awayAbbrev?: string;
+  homeAbbrev?: string;
+  awayScore?: number;
+  homeScore?: number;
+}
+
+type EspnCompetitor = {
+  homeAway?: string;
+  score?: string | number;
+  team?: { displayName?: string; abbreviation?: string };
+};
+
+function parseCompetitorScores(competitors: EspnCompetitor[] | undefined): {
+  awayAbbrev?: string;
+  homeAbbrev?: string;
+  awayScore?: number;
+  homeScore?: number;
+} {
+  const home = competitors?.find((c) => c.homeAway === "home");
+  const away = competitors?.find((c) => c.homeAway === "away");
+  const parseScore = (v: string | number | undefined): number | undefined => {
+    if (v == null || v === "") return undefined;
+    const n = typeof v === "number" ? v : Number(v);
+    return Number.isFinite(n) ? n : undefined;
+  };
+  const homeAbbrev =
+    home?.team?.abbreviation?.trim() ||
+    (home?.team?.displayName ? teamTricode(home.team.displayName) : undefined);
+  const awayAbbrev =
+    away?.team?.abbreviation?.trim() ||
+    (away?.team?.displayName ? teamTricode(away.team.displayName) : undefined);
+  return {
+    awayAbbrev,
+    homeAbbrev,
+    awayScore: parseScore(away?.score),
+    homeScore: parseScore(home?.score),
+  };
 }
 
 export interface LiveSourceSnapshot {
@@ -52,6 +90,7 @@ export function parseLiveScoreboard(raw: unknown): LiveGameBoard[] {
         period?: number;
         type?: { state?: string; name?: string; shortDetail?: string; detail?: string };
       };
+      competitions?: { competitors?: EspnCompetitor[] }[];
     }[];
   };
   const out: LiveGameBoard[] = [];
@@ -59,12 +98,14 @@ export function parseLiveScoreboard(raw: unknown): LiveGameBoard[] {
     const st = event.status?.type;
     const phase = normalizeEspnGameStatus(st?.state ?? "", st?.name);
     const detail = st?.shortDetail ?? st?.detail ?? st?.name ?? "";
+    const scores = parseCompetitorScores(event.competitions?.[0]?.competitors);
     out.push({
       gameId: event.id,
       phase,
       status: slateStatusLabel(phase),
       period: event.status?.period ?? null,
       statusDetail: detail,
+      ...scores,
     });
   }
   return out;
@@ -76,6 +117,7 @@ export function parseLiveGameFromSummary(gameId: string, summary: unknown): Live
       id?: string;
       competitions?: {
         id?: string;
+        competitors?: EspnCompetitor[];
         status?: {
           period?: number;
           type?: { state?: string; name?: string; shortDetail?: string; detail?: string };
@@ -88,12 +130,14 @@ export function parseLiveGameFromSummary(gameId: string, summary: unknown): Live
   const st = comp.status.type;
   const phase = normalizeEspnGameStatus(st.state ?? "", st.name);
   const detail = st.shortDetail ?? st.detail ?? st.name ?? "";
+  const scores = parseCompetitorScores(comp.competitors);
   return {
     gameId,
     phase,
     status: slateStatusLabel(phase),
     period: comp.status.period ?? null,
     statusDetail: detail,
+    ...scores,
   };
 }
 

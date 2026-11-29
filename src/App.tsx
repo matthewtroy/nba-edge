@@ -251,6 +251,11 @@ export default function App() {
         onClose={() => setLeg(null)}
         onSelectLeg={setLeg}
         liveView={leg ? liveTracking.legViews.get(leg.id) : undefined}
+        liveBoard={
+          leg
+            ? liveTracking.snapshot?.games.find((g) => g.gameId === leg.gameId)
+            : undefined
+        }
       />
       {toast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 bg-card px-4 py-2 rounded-lg text-sm z-50">

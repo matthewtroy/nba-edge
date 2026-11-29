@@ -37,7 +37,7 @@ function pricedEntriesAtExactLine(leg: PickLeg): { key: string; price: number }[
   return [...out.entries()].map(([key, price]) => ({ key, price }));
 }
 
-/** Best AU price at this leg's line; ties break on bookie order, label shows `Name +N`. */
+/** Best AU price at this leg's line; ties break on bookie order, label is short name only. */
 export function bestLineBookieChip(leg: PickLeg): BestLineBookieChip | null {
   const entries = pricedEntriesAtExactLine(leg);
   if (!entries.length) return null;
@@ -47,11 +47,10 @@ export function bestLineBookieChip(leg: PickLeg): BestLineBookieChip | null {
   const winner = tied[0]!;
   const tieExtra = tied.length - 1;
   const short = bookieShortDisplayName(winner.key);
-  const label = tieExtra > 0 ? `${short} +${tieExtra}` : short;
   return {
     bookie: winner.key,
     price: max,
-    label,
+    label: short,
     tieCount: tieExtra,
   };
 }

@@ -37,6 +37,7 @@ import {
 import type { BookiePriceOpts } from "@lib/single-bookie";
 import { multiCardBookieHeaderLabel } from "@lib/multi-card-bookie-header";
 import { slateMatchupAbbrev } from "@lib/team-abbrev";
+import { formatLiveGameScoreboardLine } from "@lib/live-game-status";
 import { officialStakeUnits } from "@lib/pricing-config";
 import { tierCardShellClass } from "@lib/tier-materials";
 import { cardTierForLegs, normalizeCardTier } from "@lib/card-tier";
@@ -385,6 +386,7 @@ export function MultiCard({
                   onReset={() => resetLeg(anchorId)}
                   onTap={onLegTap}
                   liveView={legViews?.get(anchorId)}
+                  liveBoard={liveBoardByGame.get(leg.gameId)}
                   reasonsAtTip={reasonsAtTip}
                 />
               </ErrorBoundary>
@@ -513,7 +515,7 @@ function CrossLegGroups({
   compact: boolean;
   oddsFallbackIso?: string;
   legViews?: Map<string, LiveLegView>;
-  liveBoardByGame: Map<string, { statusDetail: string; phase: string }>;
+  liveBoardByGame: Map<string, import("@lib/live-source").LiveGameBoard>;
 }) {
   const order = slate?.length
     ? slate.map((g) => g.id)
@@ -549,7 +551,9 @@ function CrossLegGroups({
             time={time}
             legCount={rows.length}
             blowout={blowout}
-            liveStatus={board && board.phase !== "scheduled" ? board.statusDetail : undefined}
+            liveStatus={
+              board && game ? formatLiveGameScoreboardLine(board, game) ?? undefined : undefined
+            }
             rows={rows}
             injuries={injuries}
             allPicks={allPicks}
@@ -565,6 +569,7 @@ function CrossLegGroups({
             oddsFallbackIso={oddsFallbackIso}
             catalog={allPicks}
             legViews={legViews}
+            liveBoard={board}
           />
         );
         first = false;
@@ -596,6 +601,7 @@ function MotionBlock(props: {
   oddsFallbackIso?: string;
   catalog: PickLeg[];
   legViews?: Map<string, LiveLegView>;
+  liveBoard?: import("@lib/live-source").LiveGameBoard;
 }) {
   const oddsAge =
     props.gameId && props.catalog.length
@@ -630,6 +636,7 @@ function MotionBlock(props: {
             onReset={() => props.resetLeg(anchorId)}
             onTap={props.onLegTap}
             liveView={props.legViews?.get(anchorId)}
+            liveBoard={props.liveBoard}
           />
         </ErrorBoundary>
       ))}

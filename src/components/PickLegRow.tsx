@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
 import type { LiveLegView } from "@lib/live-leg";
+import type { LiveGameBoard } from "@lib/live-source";
 import { LegProgress } from "./LegProgress";
 import { injuryStatusForPlayer } from "./InjuryStatusBadge";
 import { LegRowMeta } from "./LegRowMeta";
@@ -26,6 +27,7 @@ import {
 } from "@lib/tier-materials";
 import { bestLineBookieChip } from "@lib/best-line-bookie";
 import { BestLineBookieChip } from "./BestLineBookieChip";
+import { LegLiveGameStatus } from "./LegLiveGameStatus";
 
 interface Props {
   leg: PickLeg;
@@ -34,6 +36,7 @@ interface Props {
   myBookie: string;
   onTap: (leg: PickLeg) => void;
   liveView?: LiveLegView;
+  liveBoard?: LiveGameBoard;
   trackPlaceholder?: boolean;
   reasonsAtTip?: ReasonAtTipSnapshot[];
   /** Slate built before its odds pull: model fair/probability only. */
@@ -53,6 +56,7 @@ export function PickLegRow({
   myBookie,
   onTap,
   liveView,
+  liveBoard,
   trackPlaceholder = false,
   reasonsAtTip,
   pricesPending = false,
@@ -77,6 +81,7 @@ export function PickLegRow({
     : bookieMarketLabel(leg.market, leg.line);
   const bestBookie =
     !pricesPending ? bestLineBookieChip(leg) : null;
+  const slateGame = slate?.find((g) => g.id === leg.gameId);
 
   return (
     <button
@@ -161,6 +166,12 @@ export function PickLegRow({
             {Math.round(leg.probability * 100)}%
           </p>
         )}
+        <LegLiveGameStatus
+          board={liveBoard}
+          slateGame={slateGame}
+          liveView={liveView}
+          className="mt-0.5"
+        />
       </div>
     </button>
   );

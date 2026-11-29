@@ -20,6 +20,8 @@ import { tierLegTitleLineClass } from "@lib/tier-materials";
 import { bestLineBookieChip } from "@lib/best-line-bookie";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { BestLineBookieChip } from "./BestLineBookieChip";
+import type { LiveGameBoard } from "@lib/live-source";
+import { LegLiveGameStatus } from "./LegLiveGameStatus";
 
 interface Props {
   leg: PickLeg | null;
@@ -30,15 +32,18 @@ interface Props {
   onClose: () => void;
   onSelectLeg?: (leg: PickLeg) => void;
   liveView?: LiveLegView;
+  liveBoard?: LiveGameBoard;
 }
 
 function LastTenBarChart({
   ticks,
   values,
+  opponents,
   line,
 }: {
   ticks: ("hit" | "miss" | "na")[];
   values?: (number | null)[];
+  opponents?: string[];
   line: number;
 }) {
   if (!ticks.length) return null;
@@ -67,21 +72,52 @@ function LastTenBarChart({
     );
   }
   const maxVal = Math.max(line, ...nums.filter((v): v is number => v != null), 1);
+  const opp = opponents?.slice(0, 10) ?? [];
   return (
-    <div className="flex items-end gap-1 h-14" aria-label="Last 10 at line">
-      {shown.map((t, i) => (
-        <MotionBar
-          key={i}
-          hit={t === "hit"}
-          miss={t === "miss"}
-          na={t === "na"}
-          value={nums[i]}
-          line={line}
-          maxVal={maxVal}
-        />
-      ))}
+    <div aria-label="Last 10 at line">
+      <MotionLastTenBars>
+        {shown.map((t, i) => (
+          <MotionBar
+            key={i}
+            hit={t === "hit"}
+            miss={t === "miss"}
+            na={t === "na"}
+            value={nums[i]}
+            line={line}
+            maxVal={maxVal}
+          />
+        ))}
+      </MotionLastTenBars>
+      {opp.length > 0 ? (
+        <MotionOppRow className="flex gap-1 mt-1">
+          {shown.map((_, i) => (
+            <span
+              key={i}
+              className="flex-1 min-w-[6px] max-w-3 text-center text-[8px] text-white/40 truncate leading-none"
+            >
+              {opp[i] ?? ""}
+            </span>
+          ))}
+        </MotionOppRow>
+      ) : null}
     </div>
   );
+}
+
+function MotionLastTenBars({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-end gap-1 h-14 pt-5">{children}</div>
+  );
+}
+
+function MotionOppRow({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={className}>{children}</div>;
 }
 
 function MotionBar({
@@ -154,6 +190,7 @@ export function LegSheet({
   onClose,
   onSelectLeg,
   liveView,
+  liveBoard,
 }: Props) {
   const [bookPrice, setBookPrice] = useState("");
   const [dragY, setDragY] = useState(0);
@@ -200,6 +237,9 @@ export function LegSheet({
     leg.recentVsLine ??
     [];
   const last10Vals = modelLeg.lastTenStatValues ?? leg.lastTenStatValues;
+  const last10Opponents =
+    modelLeg.lastTenOpponentAbbrevs ?? leg.lastTenOpponentAbbrevs;
+  const slateGame = slate?.find((g) => g.id === leg.gameId);
   const feedPrice = bookieView.displayPrice;
   const bestBookie = bestLineBookieChip(modelLeg);
   const myBookieLabel = bookieShortDisplayName(myBookie);
@@ -282,6 +322,13 @@ export function LegSheet({
             <p className="text-[11px] text-white/45 mt-0.5">{bookieView.lineShift}</p>
           )}
           {subtitle && <p className="text-[11px] text-white/40 mt-0.5">{subtitle}</p>}
+          <LegLiveGameStatus
+            board={liveBoard}
+            slateGame={slateGame}
+            liveView={liveView}
+            className="mt-1"
+            reserveWhenLive={false}
+          />
         </header>
 
         {onSelectLeg && (
@@ -319,8 +366,13 @@ export function LegSheet({
 
         {last10.length > 0 && (
           <section className="mt-4">
-            <p className="text-[11px] text-white/45 mb-1.5">Last 10</p>
-            <LastTenBarChart ticks={last10} values={last10Vals} line={modelLeg.line} />
+            <p className="text-[11px] text-white/45 mb-2">Last 10</p>
+            <LastTenBarChart
+              ticks={last10}
+              values={last10Vals}
+              opponents={last10Opponents}
+              line={modelLeg.line}
+            />
           </section>
         )}
 

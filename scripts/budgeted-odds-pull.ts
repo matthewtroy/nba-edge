@@ -18,10 +18,21 @@ import {
   listOddsEvents,
   matchOddsEventId,
   fetchOddsForEvent,
+  fetchProbeExtendedMarkets,
   extractOddsBundles,
 } from "./fetch/odds-events.js";
 import { isPostTipOff, mergeBestOddsMaps } from "../lib/odds-cache-merge.js";
-import { oddsMarketsForEventPull } from "../lib/odds-coverage.js";
+import {
+  oddsMarketsForEventPull,
+  oddsMarketsForProbe,
+  resetPullSessionQ1Markets,
+  setPullSessionQ1Markets,
+} from "../lib/odds-coverage.js";
+import {
+  formatQ1MarketsAdminNote,
+  q1MarketsFromProbe,
+  summarizeEventMarketProbe,
+} from "../lib/odds-market-probe.js";
 import { rankGamesByInjuryAngle, logGameInjuryRanks } from "../lib/game-injury-ranking.js";
 import { oddsMapFromRecord, oddsMapToRecord } from "./model-engine.js";
 import type { OddsCacheFile } from "./odds-schedule.js";
@@ -38,6 +49,9 @@ export interface BudgetedOddsResult {
   creditsRemaining?: number;
   creditsPerGame: number;
   gameNames: string[];
+  q1MarketsEnabled?: boolean;
+  q1MarketsBookies?: string[];
+  q1MarketsNote?: string;
 }
 
 export async function pullBudgetedOddsForSlate(opts: {
@@ -62,7 +76,13 @@ export async function pullBudgetedOddsForSlate(opts: {
   );
   logGameInjuryRanks(ranking);
 
-  const marketsPerEvent = oddsMarketsForEventPull().length;
+  resetPullSessionQ1Markets();
+  let q1Probe:
+    | { enabled: boolean; bookies: string[]; note: string }
+    | undefined;
+
+  const marketsPerEventInitial = oddsMarketsForEventPull().length;
+  let marketsPerEvent = marketsPerEventInitial;
   const creditsPerGame = officialPublishCreditsPerGame(
     opts.budget.creditsPerGame && opts.budget.creditsPerGame <= marketsPerEvent
       ? opts.budget.creditsPerGame
@@ -172,6 +192,37 @@ export async function pullBudgetedOddsForSlate(opts: {
   let creditsHeaderRead = remAfterList != null;
   if (remAfterList != null) creditsRemaining = remAfterList;
 
+  if (fullSlate && events.length > 0) {
+    const probeGame = opts.targetSlate[0];
+    const probeEventId = probeGame
+      ? matchOddsEventId(probeGame, events)
+      : events[0]?.id;
+    if (probeEventId) {
+      const { data: probeData, remaining: remProbe } = await fetchProbeExtendedMarkets(
+        opts.apiKey,
+        probeEventId,
+        [...oddsMarketsForProbe()]
+      );
+      if (remProbe != null) {
+        creditsRemaining = remProbe;
+        creditsHeaderRead = true;
+      }
+      const rows = summarizeEventMarketProbe(probeData);
+      const q1 = q1MarketsFromProbe(rows);
+      if (q1.enabled) {
+        setPullSessionQ1Markets(q1.markets);
+        marketsPerEvent = oddsMarketsForEventPull().length;
+        console.log(
+          `odds pull: Q1 markets enabled (${q1.bookies.join(", ") || "AU"}) · ${marketsPerEvent} markets/event`
+        );
+      } else {
+        console.log("odds pull: Q1 markets off — no AU bookie on probe");
+      }
+      const note = formatQ1MarketsAdminNote(q1.enabled, q1.bookies);
+      q1Probe = { enabled: q1.enabled, bookies: q1.bookies, note };
+    }
+  }
+
   const payloads: unknown[] = [];
   const pulledIds = new Set<string>();
   const gameNames: string[] = [];
@@ -250,5 +301,12 @@ export async function pullBudgetedOddsForSlate(opts: {
     creditsRemaining,
     creditsPerGame: measuredPerGame,
     gameNames,
+    ...(q1Probe
+      ? {
+          q1MarketsEnabled: q1Probe.enabled,
+          q1MarketsBookies: q1Probe.bookies,
+          q1MarketsNote: q1Probe.note,
+        }
+      : {}),
   };
 }

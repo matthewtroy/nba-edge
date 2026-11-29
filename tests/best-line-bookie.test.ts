@@ -35,7 +35,7 @@ describe("bestLineBookieChip", () => {
     expect(chip?.price).toBe(2.05);
   });
 
-  it("breaks ties on AU bookie order and shows +N", () => {
+  it("breaks ties on AU bookie order without +N suffix", () => {
     const chip = bestLineBookieChip(
       leg({
         bookiePrices: {
@@ -46,7 +46,7 @@ describe("bestLineBookieChip", () => {
         },
       })
     );
-    expect(chip?.label).toBe("Ladbrokes +2");
+    expect(chip?.label).toBe("Ladbrokes");
     expect(chip?.tieCount).toBe(2);
   });
 

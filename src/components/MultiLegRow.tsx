@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
 import type { LiveLegView } from "@lib/live-leg";
+import type { LiveGameBoard } from "@lib/live-source";
 import { LegProgress } from "./LegProgress";
 import { bookieMarketLabel } from "@lib/market-label";
 import { legRowBadgeLabels } from "@lib/value-at-bookie";
@@ -25,6 +26,7 @@ import {
   tierLegTitleLineClass,
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
+import { LegLiveGameStatus } from "./LegLiveGameStatus";
 
 interface Props {
   leg: PickLeg;
@@ -42,6 +44,7 @@ interface Props {
   onReset?: () => void;
   onTap: (leg: PickLeg) => void;
   liveView?: LiveLegView;
+  liveBoard?: LiveGameBoard;
   reasonsAtTip?: ReasonAtTipSnapshot[];
 }
 
@@ -65,6 +68,7 @@ export function MultiLegRow({
   compact = false,
   onTap,
   liveView,
+  liveBoard,
   reasonsAtTip,
 }: Props) {
   const pool = catalog ?? picks;
@@ -91,6 +95,7 @@ export function MultiLegRow({
       : undefined;
   const marketLabel =
     lineShift ?? leg.feedLineNote ?? bookieMarketLabel(leg.market, leg.line);
+  const slateGame = slate?.find((g) => g.id === leg.gameId);
   return (
     <button
       type="button"
@@ -178,6 +183,12 @@ export function MultiLegRow({
             <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
           </>
         )}
+        <LegLiveGameStatus
+          board={liveBoard}
+          slateGame={slateGame}
+          liveView={liveView}
+          className="mt-0.5"
+        />
       </div>
     </button>
   );

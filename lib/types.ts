@@ -100,6 +100,8 @@ export interface PickLeg {
   recentTenVsLine?: ("hit" | "miss" | "na")[];
   /** Raw stat values for last-10 chart (most recent first). */
   lastTenStatValues?: (number | null)[];
+  /** Opponent labels under last-10 bars (MEM / @BOS), aligned to recentTenVsLine. */
+  lastTenOpponentAbbrevs?: string[];
   questionable?: boolean;
   boardsShared?: boolean;
   b2b?: boolean;
@@ -236,6 +238,9 @@ export interface MetaJson {
   publishSkipReason?: string;
   probedGames?: { homeTeam: string; awayTeam: string; hasProps: boolean; eventId?: string }[];
   publishCheckedAt?: string;
+  q1MarketsEnabled?: boolean;
+  q1MarketsBookies?: string[];
+  q1MarketsNote?: string;
 }
 
 export interface ReasonsFrozenFrom {

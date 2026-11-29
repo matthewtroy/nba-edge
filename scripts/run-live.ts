@@ -636,6 +636,9 @@ export async function runLivePipeline(
   let lastPullTrigger: OddsPullTrigger | undefined;
   let lastCreditsUsed = 0;
   let lastCreditsPerGame = 10;
+  let lastQ1MarketsEnabled: boolean | undefined;
+  let lastQ1MarketsBookies: string[] | undefined;
+  let lastQ1MarketsNote: string | undefined;
   let oddsPullSucceeded = false;
   /** Slate whose prices came from this run's pull (or from-live); other slates keep only their own snapshot. */
   let freshOddsTip: string | undefined;
@@ -816,6 +819,12 @@ export async function runLivePipeline(
         lastPullTrigger = pullTrigger;
         lastCreditsUsed = pull.creditsUsed;
         lastCreditsPerGame = pull.creditsPerGame;
+        lastQ1MarketsEnabled = pull.q1MarketsEnabled;
+        lastQ1MarketsBookies = pull.q1MarketsBookies;
+        lastQ1MarketsNote = pull.q1MarketsNote;
+        if (pull.q1MarketsNote) {
+          console.log(`odds pull: ${pull.q1MarketsNote}`);
+        }
         const officialFullPull =
           publishNow || pullTrigger === "scheduled_9pm";
         if (
@@ -973,6 +982,13 @@ export async function runLivePipeline(
         publishNowProbeOnly ||
         (fullSlateOddsIncomplete && tip === nextSlateTip),
       publishNow: publishNow && !publishNowProbeOnly && tip === nextSlateTip,
+      ...(tip === nextSlateTip && lastQ1MarketsNote
+        ? {
+            q1MarketsEnabled: lastQ1MarketsEnabled,
+            q1MarketsBookies: lastQ1MarketsBookies,
+            q1MarketsNote: lastQ1MarketsNote,
+          }
+        : {}),
       ...(tip === nextSlateTip && publishVisibility
         ? {
             publishSkipReason: publishVisibility.publishSkipReason,

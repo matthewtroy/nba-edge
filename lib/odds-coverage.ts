@@ -23,14 +23,30 @@ export const ODDS_COMBO_PROP_MARKETS = [
   "player_triple_double",
 ] as const;
 
-/** Included after one-event AU probe confirms ≥1 bookie offers the market. Q1 off by default. */
+/** Included after one-event AU probe confirms ≥1 bookie offers DD/TD (always after probe on pull). */
 export const ODDS_EXTRA_MARKETS_AFTER_PROBE: string[] = [
   ...ODDS_COMBO_PROP_MARKETS,
 ];
 
+let pullSessionQ1Markets: string[] = [];
+
+/** Set for the current pipeline odds pull (full-slate probe). */
+export function setPullSessionQ1Markets(markets: string[]): void {
+  pullSessionQ1Markets = markets;
+}
+
+export function resetPullSessionQ1Markets(): void {
+  pullSessionQ1Markets = [];
+}
+
 /** Full-slate event pull (credits ≈ markets.length per game + 1 list-events). */
 export function oddsMarketsForEventPull(): string[] {
-  return [...ODDS_CORE_MARKETS, ...ODDS_THREES_MARKETS, ...ODDS_EXTRA_MARKETS_AFTER_PROBE];
+  return [
+    ...ODDS_CORE_MARKETS,
+    ...ODDS_THREES_MARKETS,
+    ...ODDS_EXTRA_MARKETS_AFTER_PROBE,
+    ...pullSessionQ1Markets,
+  ];
 }
 
 export function oddsMarketsForProbe(): string[] {

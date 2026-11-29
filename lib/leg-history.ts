@@ -1,4 +1,5 @@
 import type { Market, PlayerGameLog } from "./types.js";
+import { teamTricode } from "./team-abbrev.js";
 
 export function statValue(log: PlayerGameLog, market: Market): number | null {
   switch (market) {
@@ -76,6 +77,15 @@ export function q1SeasonHitFraction(
   }
   if (total < 3) return null;
   return { hits, total };
+}
+
+/** Opponent tricode for each of the last-10 stat rows (MEM or @BOS), most recent first. */
+export function lastTenOpponentAbbrevs(logs: PlayerGameLog[]): string[] {
+  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+  return sorted.slice(0, 10).map((g) => {
+    const abbr = g.opponent ? teamTricode(g.opponent) : "?";
+    return g.isHome === false ? `@${abbr}` : abbr;
+  });
 }
 
 /** Last up to 10 full-game stat clears (✓/✗), most recent first. */

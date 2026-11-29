@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "fs";
+import path from "path";
+import { lastTenOpponentAbbrevs } from "../lib/leg-history";
+import type { PlayerGameLog } from "../lib/types";
+
+const legSheet = readFileSync(
+  path.join(process.cwd(), "src/components/LegSheet.tsx"),
+  "utf8"
+);
+
+describe("leg sheet last 10 layout", () => {
+  it("labels Last 10 above bars with top padding on chart", () => {
+    expect(legSheet).toMatch(/Last 10[\s\S]*pt-5/);
+    expect(legSheet).toContain("lastTenOpponentAbbrevs");
+  });
+
+  it("opponent abbrevs from game logs use @ for away", () => {
+    const logs: PlayerGameLog[] = [
+      {
+        gameId: "1",
+        date: "2026-11-29",
+        minutes: 30,
+        pts: 20,
+        reb: 5,
+        ast: 3,
+        threes: 1,
+        opponent: "Boston Celtics",
+        isHome: false,
+      },
+      {
+        gameId: "2",
+        date: "2026-11-28",
+        minutes: 28,
+        pts: 18,
+        reb: 4,
+        ast: 2,
+        threes: 0,
+        opponent: "Memphis Grizzlies",
+        isHome: true,
+      },
+    ];
+    expect(lastTenOpponentAbbrevs(logs)).toEqual(["@BOS", "MEM"]);
+  });
+});

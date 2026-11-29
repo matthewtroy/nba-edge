@@ -72,6 +72,9 @@ export interface SlateBundleInput {
   publishSkipReason?: string;
   probedGames?: import("../lib/types.js").MetaJson["probedGames"];
   publishCheckedAt?: string;
+  q1MarketsEnabled?: boolean;
+  q1MarketsBookies?: string[];
+  q1MarketsNote?: string;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -239,6 +242,13 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
           publishSkipReason: input.publishSkipReason,
           probedGames: input.probedGames,
           publishCheckedAt: input.publishCheckedAt,
+        }
+      : {}),
+    ...(input.q1MarketsNote
+      ? {
+          q1MarketsEnabled: input.q1MarketsEnabled,
+          q1MarketsBookies: input.q1MarketsBookies,
+          q1MarketsNote: input.q1MarketsNote,
         }
       : {}),
   };

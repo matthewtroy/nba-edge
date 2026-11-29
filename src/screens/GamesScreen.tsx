@@ -35,6 +35,7 @@ import {
 import { formatGameOddsAge } from "@lib/odds-freshness-ui";
 import { injuriesForBadges } from "@lib/injury-display";
 import type { LiveGameBoard } from "@lib/live-source";
+import { formatLiveGameScoreboardLine } from "@lib/live-game-status";
 import { liveBetView } from "@lib/live-bet";
 import { legStatesForMulti } from "@lib/live-tracking";
 
@@ -278,13 +279,18 @@ export function GamesScreen({
             <div key={game.id} className="mb-4">
               <p className="text-[13px] font-semibold text-white theme-adaptive-title mb-2">
                 {gameListRowLabel(game)}
-                {board && board.phase !== "scheduled" ? (
-                  <span
-                    className="text-sky-400/90 font-normal text-[11px] ml-2 tabular-nums"
-                    data-testid="games-header-live-score"
-                  >
-                    {board.statusDetail}
-                  </span>
+                {board && game ? (
+                  (() => {
+                    const line = formatLiveGameScoreboardLine(board, game);
+                    return line ? (
+                      <span
+                        className="text-white/40 font-normal text-[10px] ml-2 tabular-nums"
+                        data-testid="games-header-live-score"
+                      >
+                        {line}
+                      </span>
+                    ) : null;
+                  })()
                 ) : null}
                 {card.roughie && (
                   <span className="text-[10px] font-medium px-1.5 py-px rounded-full bg-amber-500/20 text-amber-200 ml-2 align-middle">

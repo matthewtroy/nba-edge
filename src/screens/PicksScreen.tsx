@@ -241,7 +241,9 @@ export function PicksScreen({
         >
           {legs.map((leg) => {
             const liveView = liveTracking.legViews.get(leg.id);
-            const board = liveTracking.snapshot?.games.find((g) => g.gameId === leg.gameId);
+            const board = liveTracking.snapshot?.games.find(
+              (g) => g.gameId === leg.gameId
+            );
             const trackPlaceholder =
               !liveView && board != null && board.phase !== "scheduled";
             return (
@@ -253,6 +255,7 @@ export function PicksScreen({
                 myBookie={myBookie}
                 onTap={onLegTap}
                 liveView={liveView}
+                liveBoard={board}
                 trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
                 pricesPending={awaitingPrices}
