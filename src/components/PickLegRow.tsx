@@ -49,10 +49,21 @@ interface Props {
   clvStore?: ClvStoreFile | null;
 }
 
-function LegBadge({ label, danger }: { label: string; danger?: boolean }) {
-  return (
-    <span className={danger ? ui.badgeDanger : ui.badge}>{label}</span>
-  );
+function LegBadge({
+  label,
+  danger,
+  muted,
+}: {
+  label: string;
+  danger?: boolean;
+  muted?: boolean;
+}) {
+  const className = danger
+    ? ui.badgeDanger
+    : muted
+      ? `${ui.badge} !text-white/35 !border-white/10`
+      : ui.badge;
+  return <span className={className}>{label}</span>;
 }
 
 export function PickLegRow({
@@ -146,7 +157,12 @@ export function PickLegRow({
         )}
         <LegRowMeta ticks={ticks} injuryStatus={injStatus}>
           {badgeLabels.map((t) => (
-            <LegBadge key={t} label={t} danger={t === "Blowout risk"} />
+            <LegBadge
+              key={t}
+              label={t}
+              danger={t === "Blowout risk"}
+              muted={t === "Price only"}
+            />
           ))}
         </LegRowMeta>
         <LegProgress

@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "slateDate": "2026-11-26",
+      "playerId": "4433249",
+      "playerName": "Moussa Diabate",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4576060",
+          "playerName": "Ryan Kalkbrenner",
+          "stat": "reb",
+          "n": 1,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-11-29T22:00:38.078Z"
+    },
+    {
+      "slateDate": "2026-11-26",
+      "playerId": "4396971",
+      "playerName": "Naz Reid",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4576060",
+          "playerName": "Ryan Kalkbrenner",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-11-29T22:00:38.078Z"
+    },
+    {
+      "slateDate": "2026-11-26",
+      "playerId": "4395651",
+      "playerName": "Coby White",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4576060",
+          "playerName": "Ryan Kalkbrenner",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-11-29T22:00:38.078Z"
+    },
+    {
+      "slateDate": "2026-11-26",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4576060",
+          "playerName": "Ryan Kalkbrenner",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-11-29T22:00:38.079Z"
+    },
+    {
+      "slateDate": "2026-11-26",
+      "playerId": "4397040",
+      "playerName": "Brandon Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.5
+        },
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "joint",
+      "jointN": 4,
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-11-29T22:00:40.200Z"
+    },
+    {
+      "slateDate": "2026-11-28",
+      "playerId": "4896372",
+      "playerName": "Walter Clayton Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.9
+        },
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.9
+        }
+      ],
+      "method": "joint",
+      "jointN": 4,
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.7,
+      "loggedAt": "2026-11-29T22:01:08.918Z"
+    },
+    {
+      "slateDate": "2026-11-28",
+      "playerId": "4278049",
+      "playerName": "Daniel Gafford",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 2.4
+        },
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 2.4
+        }
+      ],
+      "method": "joint",
+      "jointN": 4,
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-11-29T22:01:08.918Z"
+    },
+    {
+      "slateDate": "2026-11-28",
+      "playerId": "4873153",
+      "playerName": "Morez Johnson Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.4
+        },
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.8,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-11-29T22:01:08.918Z"
+    },
+    {
+      "slateDate": "2026-11-28",
+      "playerId": "4873138",
+      "playerName": "Ace Bailey",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4277919",
+          "playerName": "Mo Bamba",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.2
+        },
+        {
+          "playerId": "4277919",
+          "playerName": "Mo Bamba",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.4,
+      "appliedBoost": 2.4,
+      "loggedAt": "2026-11-29T22:01:09.396Z"
+    },
+    {
+      "slateDate": "2026-11-28",
+      "playerId": "4873138",
+      "playerName": "Ace Bailey",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4277919",
+          "playerName": "Mo Bamba",
+          "stat": "reb",
+          "n": 4,
+          "individualEffect": 1.2
+        },
+        {
+          "playerId": "4277919",
+          "playerName": "Mo Bamba",
+          "stat": "reb",
+          "n": 4,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "joint",
+      "jointN": 5,
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-11-29T22:01:09.396Z"
+    }
+  ]
+}

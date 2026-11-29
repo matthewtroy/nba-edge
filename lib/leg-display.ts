@@ -29,6 +29,7 @@ export const LEG_ROW_BADGE_WHITELIST = new Set([
   "Roughie",
   "Blowout risk",
   "Edited",
+  "Price only",
 ]);
 
 const LEG_ROW_BADGE_ORDER = [

@@ -98,6 +98,13 @@ import { cardTierForLegs, compareCardTiers, type CardTier } from "./card-tier.js
 import { classifyLegTier, TIER_RANK } from "./leg-tier.js";
 import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
+import type { AngleFirstContext } from "./angle-first-official.js";
+import {
+  getAngleFirstContext,
+  qualifiesOfficialAngleLeg,
+  setAngleFirstContext,
+  sortLegsAngleFirst,
+} from "./angle-first-official.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -208,6 +215,11 @@ function threesCount(legs: PickLeg[]): number {
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
+  const ctx = getAngleFirstContext();
+  if (ctx) {
+    const angleCmp = sortLegsAngleFirst(a, b, ctx);
+    if (angleCmp !== 0) return angleCmp;
+  }
   const inj = injuryBoostScore(b) - injuryBoostScore(a);
   if (inj !== 0) return inj;
   const l10 = last10HitsAtLine(b) - last10HitsAtLine(a);
@@ -218,6 +230,12 @@ export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
   const coldA = injuryBoostScore(a) === 0 && last5HitsAtLine(a) <= 2 ? 1 : 0;
   const coldB = injuryBoostScore(b) === 0 && last5HitsAtLine(b) <= 2 ? 1 : 0;
   return coldA - coldB;
+}
+
+function officialAngleOk(leg: PickLeg): boolean {
+  const ctx = getAngleFirstContext();
+  if (!ctx) return true;
+  return qualifiesOfficialAngleLeg(leg, ctx);
 }
 
 function sortLegs(a: PickLeg, b: PickLeg): number {
@@ -253,10 +271,12 @@ export function buildMultis(
   minEdgeFraction = DEFAULT_MIN_EDGE,
   q1ExclusionNotes: string[] = [],
   logsByPlayer?: Map<string, PlayerGameLog[]>,
-  slateGames: SlateGame[] = []
+  slateGames: SlateGame[] = [],
+  angleFirst?: AngleFirstContext
 ): MultiBuildResult {
   multiMinEdge = minEdgeFraction;
   resetMultiBuildTraces();
+  setAngleFirstContext(angleFirst);
   const supportivePicks = picks.filter(
     (p) => p.market.startsWith("q1") || legHasSupportiveReason(p)
   );
@@ -266,7 +286,7 @@ export function buildMultis(
   logHeap("multis catalog index");
   const byP = [...pool].sort(sortLegs);
   const crossPool = supportivePicks.filter(
-    (p) => !p.market.startsWith("q1") && passesFormGuard(p)
+    (p) => !p.market.startsWith("q1") && passesFormGuard(p) && officialAngleOk(p)
   );
   const notBuilt: MultiNotBuilt[] = [];
   const multis: MultiBet[] = [];
@@ -533,7 +553,8 @@ function qualifiesDoubleUpStructural(leg: PickLeg): boolean {
     !leg.tags.includes("Check news") &&
     !legHasNegativeRoleRisk(leg) &&
     leg.fairPrice >= MIN_LEG_FAIR &&
-    legHasSupportiveReason(leg)
+    legHasSupportiveReason(leg) &&
+    officialAngleOk(leg)
   );
 }
 
@@ -842,13 +863,15 @@ function buildMainPlay(
       combinedFairPrice: fair,
       combinedTakeAt: takeAt,
       ...overlayForBookie(best.legs, best.bookie, catalog, index),
-      summary: `${best.legs.length} starter main lines`,
+      summary: getAngleFirstContext()
+        ? `${best.legs.length} legs angle-ranked @ ${best.bookie}`
+        : `${best.legs.length} starter main lines`,
     },
     reason: "",
   };
   };
 
-  const structural = picks.filter((l) => mainPlayQualifiersOk(l));
+  const structural = picks.filter((l) => mainPlayQualifiersOk(l) && officialAngleOk(l));
   const diamondPlusStructural = structural.filter((l) =>
     qualifiesMainPlayPoolLeg(l, l.bestBookie ?? undefined)
   );
@@ -1382,7 +1405,8 @@ function bestQ1LegPerGame(
       !l.starterEligible ||
       (l.projectedMinutes ?? 0) < 24 ||
       l.fairPrice < minFair ||
-      !passesQ1MultiHitGap(l)
+      !passesQ1MultiHitGap(l) ||
+      !officialAngleOk(l)
     ) {
       continue;
     }
@@ -1478,7 +1502,7 @@ function buildCrossGameSgm(
   index: CatalogMarketIndex,
   slateGames: SlateGame[]
 ): { bet: MultiBet | null; candidates: MultiBet[]; reason: string } {
-  const structural = picks.filter(crossGameStructuralLeg);
+  const structural = picks.filter((l) => crossGameStructuralLeg(l) && officialAngleOk(l));
   const eligibleUnique = structural.length;
 
   const slate =
@@ -1748,6 +1772,7 @@ function qualifiesLongshotBuildLegAt(
 ): boolean {
   if (!qualifiesLongshotLeg(l)) return false;
   if (!legHasSupportiveReason(l)) return false;
+  if (!officialAngleOk(l)) return false;
   if (l.market === "3pm") return false;
   if (l.market === "dd" || l.market === "td" || (l.market === "pts" && l.line >= 30)) {
     return (
@@ -1770,7 +1795,9 @@ function buildLongshot(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
-  const pool = picks.filter((l) => !hasCheckNews(l) && legHasSupportiveReason(l));
+  const pool = picks.filter(
+    (l) => !hasCheckNews(l) && legHasSupportiveReason(l) && officialAngleOk(l)
+  );
   const candidates: {
     legs: PickLeg[];
     bookie: string;

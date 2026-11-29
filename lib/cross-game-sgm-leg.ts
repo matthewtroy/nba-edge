@@ -6,6 +6,10 @@ import { asBookieLeg } from "./bookie-edge-pool.js";
 import { isSgmMainLine } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
+import {
+  getAngleFirstContext,
+  qualifiesOfficialAngleLeg,
+} from "./angle-first-official.js";
 
 export function crossGameLegIsHighProb(leg: PickLeg): boolean {
   return leg.probability >= MAIN_PLAY_HIGH_PROB_P || leg.tags.includes("High probability");
@@ -17,7 +21,10 @@ export function crossGameStructuralLeg(leg: PickLeg): boolean {
   if (!isSgmMainLine(leg.market, leg.line)) return false;
   if (leg.tags.includes("Check news")) return false;
   if (!legHasSupportiveReason(leg)) return false;
-  return crossGameLegIsHighProb(leg);
+  if (!crossGameLegIsHighProb(leg)) return false;
+  const ctx = getAngleFirstContext();
+  if (ctx && !qualifiesOfficialAngleLeg(leg, ctx)) return false;
+  return true;
 }
 
 /** Bookie offers a cross-game leg (structural + priced ≥ fair); used for slate game coverage counts. */

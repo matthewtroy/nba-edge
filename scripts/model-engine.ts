@@ -52,6 +52,10 @@ import { applyFormGuardExclusions, passesFormGuard } from "../lib/form-guard.js"
 import { loadTrackingCache } from "../lib/player-tracking-cache.js";
 import { blendRatesWithTracking } from "../lib/tracking-blend.js";
 import { checkModelSanity, logModelSanity, type ModelSanityResult } from "../lib/model-sanity.js";
+import {
+  applyAngleFirstPickTags,
+  buildAngleFirstContext,
+} from "../lib/angle-first-official.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -435,6 +439,19 @@ export function runModel(input: ModelRunInput): {
 
   logHeap("after model pricing");
 
+  const playerMeta = new Map(
+    input.players.map((p) => [
+      p.id,
+      { defendingTeamId: p.opponentTeamId, position: p.position },
+    ])
+  );
+  const angleFirstCtx = buildAngleFirstContext({
+    picks: multisPicks,
+    injuries: input.injuries,
+    logsByPlayer,
+    defense: input.defense,
+    playerMeta,
+  });
   const multiResult = buildMultis(
     multisPicks,
     input.slate.length,
@@ -442,8 +459,13 @@ export function runModel(input: ModelRunInput): {
     edgeFraction,
     allQ1Exclusions,
     logsByPlayer,
-    input.slate
+    input.slate,
+    angleFirstCtx
   );
+  applyAngleFirstPickTags(eligiblePicks, {
+    ...angleFirstCtx,
+    picks: eligiblePicks,
+  });
   const picksById = new Map(eligiblePicks.map((p) => [p.id, p]));
   const shownBookie =
     multiResult.bets.find((m) => m.type === "mainPlay")?.bestBookie ??
