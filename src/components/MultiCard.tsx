@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { InjuryEntry, MultiBet, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
 import type { LiveLegView } from "@lib/live-leg";
 import type { LiveBetView } from "@lib/live-bet";
@@ -115,7 +115,6 @@ export function MultiCard({
   slateDate,
   bookieStorageScope = "today",
   republishedAt,
-  onShareError,
   disableShare = false,
   shareCapture = false,
   legViews,
@@ -207,13 +206,6 @@ export function MultiCard({
     label: formatFeedBookieOptionLabel(row),
   }));
 
-  const reportShareError = useCallback(
-    (message: string) => {
-      onShareError?.(message);
-    },
-    [onShareError]
-  );
-
   const captureInput = useMemo((): CaptureMultiCardShareInput | null => {
     if (shareCapture || disableShare || !legs.length) return null;
     return {
@@ -270,50 +262,44 @@ export function MultiCard({
   ]);
 
   const liveRefresh = Boolean(liveBetView || (legViews && legViews.size > 0));
-  const { blob: shareBlob, preparing: sharePreparing, runCapture } =
-    useShareMultiPngCache(
-      captureInput,
-      !shareCapture && !disableShare,
-      liveRefresh,
-      onShareError ? reportShareError : undefined
-    );
+  const { blob: shareBlob, runCapture } = useShareMultiPngCache(
+    captureInput,
+    !shareCapture && !disableShare,
+    liveRefresh,
+    undefined
+  );
 
   const [fallbackBlob, setFallbackBlob] = useState<Blob | null>(null);
-  const [fallbackHint, setFallbackHint] = useState<string | undefined>();
   const [fallbackOpen, setFallbackOpen] = useState(false);
 
-  const openFallback = useCallback((b: Blob | null, hint?: string) => {
+  const shareCopyText = useMemo(
+    () => renderMultiCardCopyText(multi, legs, legBookie || undefined, titleOpts),
+    [multi, legs, legBookie, titleOpts]
+  );
+
+  const openFallback = useCallback((b: Blob | null) => {
     setFallbackBlob(b);
-    setFallbackHint(hint);
     setFallbackOpen(true);
   }, []);
 
-  const dispatchShare = useCallback(
-    (b: Blob) => {
-      void sharePngFile(b, multi.label)
-        .then((outcome) => {
-          if (outcome === "fallback") openFallback(b);
-        })
-        .catch((err: unknown) => {
-          reportShareError(err instanceof Error ? err.message : "Share failed");
-        });
-    },
-    [multi.label, openFallback, reportShareError]
-  );
-
   const shareImage = useCallback(() => {
     if (shareBlob) {
-      dispatchShare(shareBlob);
+      void sharePngFile(shareBlob, multi.label).then((outcome) => {
+        if (outcome === "fallback") openFallback(shareBlob);
+      });
       return;
     }
-    void runCapture(false, true).then((b) => {
-      if (!b) {
-        openFallback(shareBlob, "Couldn't share, tap to try again");
-        return;
-      }
-      dispatchShare(b);
+    openFallback(null);
+    void runCapture(false, false).then((b) => {
+      if (b) setFallbackBlob(b);
     });
-  }, [shareBlob, dispatchShare, runCapture, openFallback]);
+  }, [shareBlob, multi.label, openFallback, runCapture]);
+
+  useEffect(() => {
+    if (fallbackOpen && !fallbackBlob && shareBlob) {
+      setFallbackBlob(shareBlob);
+    }
+  }, [fallbackOpen, fallbackBlob, shareBlob]);
 
   const displayCardTier =
     normalizeCardTier(multi.cardTier) ??
@@ -470,30 +456,23 @@ export function MultiCard({
       <ShareMultiFallbackSheet
         open={fallbackOpen}
         blob={fallbackBlob}
-        hint={fallbackHint}
         title={multi.label}
-        onClose={() => {
-          setFallbackOpen(false);
-          setFallbackHint(undefined);
-        }}
+        copyText={shareCopyText}
+        onCopyText={() => onCopy(shareCopyText)}
+        onClose={() => setFallbackOpen(false)}
         onShareAgain={() => {
           if (fallbackBlob) {
-            void sharePngFile(fallbackBlob, multi.label)
-              .then((outcome) => {
-                if (outcome === "shared") setFallbackOpen(false);
-                if (outcome === "fallback") {
-                  reportShareError("Share not available — long-press the image to save");
-                }
-              })
-              .catch((err: unknown) => {
-                reportShareError(err instanceof Error ? err.message : "Share failed");
-              });
+            void sharePngFile(fallbackBlob, multi.label).then((outcome) => {
+              if (outcome === "shared") setFallbackOpen(false);
+            });
             return;
           }
-          void runCapture(false, true).then((b) => {
+          void runCapture(false, false).then((b) => {
             if (!b) return;
             setFallbackBlob(b);
-            dispatchShare(b);
+            void sharePngFile(b, multi.label).then((outcome) => {
+              if (outcome === "shared") setFallbackOpen(false);
+            });
           });
         }}
       />

@@ -10,7 +10,20 @@ import { act } from "react";
 import type { InjuryEntry, MultiBet, PickLeg } from "../lib/types";
 import { MultiCard, FORBIDDEN_MULTI_CARD_STRINGS } from "../src/components/MultiCard";
 import { MULTI_TYPES } from "../lib/multi-types";
-import { sharePngFile } from "../src/components/ShareMultiFallbackSheet";
+import {
+  sharePngFile,
+  sharePngFileSyncStarted,
+} from "../src/components/ShareMultiFallbackSheet";
+import { captureMultiCardSharePng } from "../src/lib/share-multi-image";
+import { useShareMultiPngCache } from "../src/hooks/useShareMultiPngCache";
+
+vi.mock("../src/lib/share-multi-image", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("../src/lib/share-multi-image")>();
+  return {
+    ...orig,
+    captureMultiCardSharePng: vi.fn().mockResolvedValue(new Blob(["png"], { type: "image/png" })),
+  };
+});
 import { sharePngCacheVersion } from "../src/lib/share-multi-cache";
 import type { CaptureMultiCardShareInput } from "../src/lib/share-multi-image";
 import { SHARE_CAPTURE_IMAGE_PLACEHOLDER } from "../lib/share-multi-capture";
@@ -73,6 +86,10 @@ describe("share iOS MultiCard", () => {
       }
     );
     vi.stubGlobal("cancelIdleCallback", () => {});
+    vi.stubGlobal("URL", {
+      createObjectURL: vi.fn(() => "blob:mock"),
+      revokeObjectURL: vi.fn(),
+    });
   });
 
   it("uses transparent imagePlaceholder constant", () => {
@@ -98,9 +115,35 @@ describe("share iOS MultiCard", () => {
     }
   });
 
-  it("sharePngFile opens fallback on NotAllowedError", async () => {
+  it("sharePngFile invokes navigator.share in the same synchronous turn", () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { share, canShare: () => true });
+    const blob = new Blob(["x"], { type: "image/png" });
+    expect(sharePngFileSyncStarted(blob, "Title")).toBe(true);
+    expect(share).toHaveBeenCalledOnce();
+  });
+
+  it("sharePngFile returns fallback on NotAllowedError without throwing", async () => {
     vi.stubGlobal("navigator", {
       share: vi.fn().mockRejectedValue(Object.assign(new Error("nope"), { name: "NotAllowedError" })),
+      canShare: () => true,
+    });
+    const blob = new Blob(["x"], { type: "image/png" });
+    await expect(sharePngFile(blob, "t")).resolves.toBe("fallback");
+  });
+
+  it("sharePngFile is silent on AbortError", async () => {
+    vi.stubGlobal("navigator", {
+      share: vi.fn().mockRejectedValue(Object.assign(new Error("cancel"), { name: "AbortError" })),
+      canShare: () => true,
+    });
+    const blob = new Blob(["x"], { type: "image/png" });
+    await expect(sharePngFile(blob, "t")).resolves.toBe("aborted");
+  });
+
+  it("sharePngFile returns fallback on TypeError", async () => {
+    vi.stubGlobal("navigator", {
+      share: vi.fn().mockRejectedValue(Object.assign(new Error("bad"), { name: "TypeError" })),
       canShare: () => true,
     });
     const blob = new Blob(["x"], { type: "image/png" });
@@ -132,7 +175,11 @@ describe("share iOS MultiCard", () => {
     expect(v1).not.toBe(v2);
   });
 
-  it("wires onShareError when share prepare fails", async () => {
+  it("tap share with ready blob calls navigator.share without error toast", async () => {
+    vi.useFakeTimers();
+    const share = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { share, canShare: () => true });
+    vi.mocked(captureMultiCardSharePng).mockResolvedValue(new Blob(["x"], { type: "image/png" }));
     const onShareError = vi.fn();
     const multi = stubMulti(2);
     const legs = multi.legs.map((id, i) => ({
@@ -166,9 +213,171 @@ describe("share iOS MultiCard", () => {
         })
       );
     });
-    const btn = host.querySelector('[data-testid="multi-card-share-btn"]');
-    expect(btn).toBeTruthy();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+      await Promise.resolve();
+    });
+    const btn = host.querySelector('[data-testid="multi-card-share-btn"]') as HTMLButtonElement;
+    await act(async () => {
+      btn.click();
+      await Promise.resolve();
+    });
+    expect(share).toHaveBeenCalled();
+    expect(onShareError).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-testid="share-multi-fallback-sheet"]')).toBeNull();
     expect(FORBIDDEN_MULTI_CARD_STRINGS.length).toBeGreaterThan(0);
+    vi.useRealTimers();
+  });
+
+  it("tap share before PNG ready opens fallback sheet without error toast", async () => {
+    let resolveCapture!: (b: Blob) => void;
+    vi.mocked(captureMultiCardSharePng).mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveCapture = resolve;
+        })
+    );
+    const onShareError = vi.fn();
+    const multi = stubMulti(2);
+    const legs = multi.legs.map((id, i) => ({
+      id,
+      playerId: `p${i}`,
+      playerName: `P${i}`,
+      gameId: "g1",
+      team: "A",
+      opponent: "B",
+      market: "pts" as const,
+      line: 10,
+      probability: 0.5,
+      fairPrice: 2,
+      takeAt: 2,
+      tags: [],
+      reasons: [],
+      starterEligible: true,
+    }));
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => {
+      root!.render(
+        createElement(MultiCard, {
+          multi,
+          picksById: picksMap(multi, legs),
+          injuries: [] as InjuryEntry[],
+          onLegTap: () => {},
+          onCopy: () => {},
+          onShareError,
+        })
+      );
+    });
+    const btn = host.querySelector('[data-testid="multi-card-share-btn"]') as HTMLButtonElement;
+    await act(async () => {
+      btn.click();
+    });
+    expect(document.querySelector('[data-testid="share-multi-fallback-sheet"]')).toBeTruthy();
+    expect(document.querySelector('[data-testid="share-multi-fallback-spinner"]')).toBeTruthy();
+    expect(onShareError).not.toHaveBeenCalled();
+    await act(async () => {
+      resolveCapture(new Blob(["x"], { type: "image/png" }));
+      await Promise.resolve();
+    });
+    expect(document.querySelector('[data-testid="share-multi-fallback-spinner"]')).toBeNull();
+  });
+
+  it("NotAllowedError on ready blob opens fallback without error toast", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("navigator", {
+      share: vi.fn().mockRejectedValue(Object.assign(new Error("nope"), { name: "NotAllowedError" })),
+      canShare: () => true,
+    });
+    vi.mocked(captureMultiCardSharePng).mockResolvedValue(new Blob(["x"], { type: "image/png" }));
+    const onShareError = vi.fn();
+    const multi = stubMulti(2);
+    const legs = multi.legs.map((id, i) => ({
+      id,
+      playerId: `p${i}`,
+      playerName: `P${i}`,
+      gameId: "g1",
+      team: "A",
+      opponent: "B",
+      market: "pts" as const,
+      line: 10,
+      probability: 0.5,
+      fairPrice: 2,
+      takeAt: 2,
+      tags: [],
+      reasons: [],
+      starterEligible: true,
+    }));
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => {
+      root!.render(
+        createElement(MultiCard, {
+          multi,
+          picksById: picksMap(multi, legs),
+          injuries: [] as InjuryEntry[],
+          onLegTap: () => {},
+          onCopy: () => {},
+          onShareError,
+        })
+      );
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+      await Promise.resolve();
+    });
+    const btn = host.querySelector('[data-testid="multi-card-share-btn"]') as HTMLButtonElement;
+    await act(async () => {
+      btn.click();
+      await Promise.resolve();
+    });
+    expect(document.querySelector('[data-testid="share-multi-fallback-sheet"]')).toBeTruthy();
+    expect(onShareError).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it("new cache key triggers idle pre-render capture", async () => {
+    vi.useFakeTimers();
+    const capture = vi.mocked(captureMultiCardSharePng);
+    capture.mockClear();
+    const base: CaptureMultiCardShareInput = {
+      multi: stubMulti(1),
+      picksById: new Map(),
+      injuries: [],
+      shareLegs: [{ ...stubMulti(1).legs[0]!, id: "a" }],
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+
+    function KeyHarness({ input }: { input: CaptureMultiCardShareInput }) {
+      useShareMultiPngCache(input, true, false, undefined);
+      return createElement("div");
+    }
+
+    await act(async () => {
+      root!.render(createElement(KeyHarness, { input: base }));
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(capture).toHaveBeenCalled();
+
+    capture.mockClear();
+    const next = {
+      ...base,
+      shareLegs: [{ ...stubMulti(1).legs[0]!, id: "b" }],
+    };
+    await act(async () => {
+      root!.render(createElement(KeyHarness, { input: next }));
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(capture).toHaveBeenCalled();
+    vi.useRealTimers();
   });
 
   it("LAL 6-leg main play capture fixture resolves share legs", async () => {

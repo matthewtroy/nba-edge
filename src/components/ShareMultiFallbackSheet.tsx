@@ -6,6 +6,8 @@ export function ShareMultiFallbackSheet({
   blob,
   title,
   hint,
+  copyText,
+  onCopyText,
   onShareAgain,
   onClose,
 }: {
@@ -13,6 +15,8 @@ export function ShareMultiFallbackSheet({
   blob: Blob | null;
   title: string;
   hint?: string;
+  copyText?: string;
+  onCopyText?: () => void;
   onShareAgain: () => void;
   onClose: () => void;
 }) {
@@ -63,31 +67,57 @@ export function ShareMultiFallbackSheet({
             {hint}
           </p>
         ) : null}
-        {url ? (
+        {!url ? (
+          <div
+            className="w-10 h-10 border-2 border-white/30 border-t-white rounded-full animate-spin"
+            data-testid="share-multi-fallback-spinner"
+            aria-hidden
+          />
+        ) : (
           <img
             src={url}
             alt={title}
             className="max-w-full w-[min(100%,430px)] h-auto rounded-lg select-none"
             draggable
           />
-        ) : null}
+        )}
       </div>
       <p className="text-center text-xs text-white/50 px-4 pb-2">
         {url
-          ? "Long-press the image to save, or use Share again."
-          : "Tap Share again to retry."}
+          ? "Save the image or copy bet text below."
+          : "Preparing image…"}
       </p>
-      <div className="flex gap-2 p-4 pt-0 border-t border-white/10">
+      <div className="flex flex-wrap gap-2 p-4 pt-0 border-t border-white/10">
+        {url ? (
+          <a
+            href={url}
+            download="nba-edge-multi.png"
+            className="flex-1 min-w-[40%] py-2.5 text-sm font-medium rounded-lg bg-white/10 text-white text-center"
+            data-testid="share-multi-fallback-save"
+          >
+            Save image
+          </a>
+        ) : null}
+        {copyText && onCopyText ? (
+          <button
+            type="button"
+            className="flex-1 min-w-[40%] py-2.5 text-sm font-medium rounded-lg bg-white/10 text-white"
+            data-testid="share-multi-fallback-copy"
+            onClick={onCopyText}
+          >
+            Copy text
+          </button>
+        ) : null}
         <button
           type="button"
-          className="flex-1 py-2.5 text-sm font-medium rounded-lg bg-white/10 text-white"
+          className="flex-1 min-w-[40%] py-2.5 text-sm font-medium rounded-lg bg-white/10 text-white"
           onClick={onClose}
         >
           Close
         </button>
         <button
           type="button"
-          className="flex-1 py-2.5 text-sm font-medium rounded-lg bg-white text-black"
+          className="flex-1 min-w-[40%] py-2.5 text-sm font-medium rounded-lg bg-white text-black"
           data-testid="share-multi-fallback-again"
           onClick={() => {
             void onShareAgain();
@@ -116,7 +146,16 @@ export function sharePngFile(
     .then(() => "shared" as const)
     .catch((err: Error) => {
       if (err.name === "AbortError") return "aborted";
-      if (err.name === "NotAllowedError") return "fallback";
-      throw err;
+      if (err.name === "NotAllowedError" || err.name === "TypeError") return "fallback";
+      return "fallback";
     });
+}
+
+/** True when `navigator.share` was invoked in the same turn as the caller (no preceding await). */
+export function sharePngFileSyncStarted(blob: Blob, title: string): boolean {
+  const file = new File([blob], "nba-edge-multi.png", { type: "image/png" });
+  if (!navigator.share) return false;
+  if (navigator.canShare && !navigator.canShare({ files: [file] })) return false;
+  void navigator.share({ files: [file], title });
+  return true;
 }
