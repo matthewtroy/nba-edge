@@ -24,6 +24,7 @@ export {
   TIER_GLINT_TRAVEL_S,
   TIER_SHINE_TRAVEL_S,
   TIER_RADIANT_DRIFT_S,
+  TIER_RADIANT_GLOW_PULSE_S,
   tierGlintTravelKeyframeEndPct,
   tierLegShineTravelKeyframeEndPct,
   tierCardShellClass,

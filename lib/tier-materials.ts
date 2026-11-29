@@ -12,11 +12,14 @@ export const MIN_TITLE_LINE_CONTRAST = 4.5;
 export const TIER_TITLE_LINE_STOPS: Record<TierMaterialKey, string[]> = {
   bronze: ["#C98B5A", "#F2C29A", "#FFE3C8", "#D99A66", "#C98B5A"],
   diamond: ["#4FA8FF", "#8FD0FF", "#DDF2FF", "#5DB2FF", "#4FA8FF"],
-  radiant: ["#FF6FB1", "#FFB85C", "#FFE36E", "#6FF0B8", "#5CC8FF", "#A98BFF", "#FF6FB1"],
+  radiant: ["#FFF8E1", "#FFFFFF", "#FFE58F", "#FFF3C4", "#FFDDB0", "#EAF5FF", "#FFF8E1"],
 };
 
-/** Saturated rainbow shared by radiant title drift and card conic border. */
-export const TIER_RADIANT_RAINBOW_STOPS = TIER_TITLE_LINE_STOPS.radiant;
+/** Warm gold stops shared by radiant title drift and card border. */
+export const TIER_RADIANT_WARM_STOPS = TIER_TITLE_LINE_STOPS.radiant;
+
+/** @deprecated Use TIER_RADIANT_WARM_STOPS */
+export const TIER_RADIANT_RAINBOW_STOPS = TIER_RADIANT_WARM_STOPS;
 
 /** @deprecated Use TIER_TITLE_LINE_STOPS */
 export const TIER_NAME_STOPS = TIER_TITLE_LINE_STOPS;
@@ -25,7 +28,7 @@ export const TIER_NAME_STOPS = TIER_TITLE_LINE_STOPS;
 export const TIER_TITLE_FALLBACK_COLOR: Record<TierMaterialKey, string> = {
   bronze: "#F2C29A",
   diamond: "#8FD0FF",
-  radiant: "#FFB85C",
+  radiant: "#FFE58F",
 };
 
 /** Glint sweep full cycle length (seconds). */
@@ -47,20 +50,23 @@ export const TIER_RADIANT_DRIFT_S = 4;
 
 export const TIER_RADIANT_TITLE_BG_SIZE_PX = 140;
 
-export const TIER_RADIANT_BORDER_SPIN_S = 6;
+export const TIER_RADIANT_GLOW_PULSE_S = 4;
+
+/** @deprecated Use TIER_RADIANT_GLOW_PULSE_S */
+export const TIER_RADIANT_BORDER_SPIN_S = TIER_RADIANT_GLOW_PULSE_S;
 
 /** Card border / corner glow tokens. */
 export const TIER_CARD_BORDER: Record<TierMaterialKey, string> = {
   bronze: "linear-gradient(135deg, #C98B5A 0%, #F2C29A 55%, #D99A66 100%)",
   diamond: "linear-gradient(135deg, #E8F7FF 0%, #3FB4FF 45%, #1B7FBF 100%)",
   radiant:
-    "conic-gradient(from 0deg, #FF6FB1, #FFB85C, #FFE36E, #6FF0B8, #5CC8FF, #A98BFF, #FF6FB1)",
+    "linear-gradient(135deg, #FFFFFF 0%, #FFE9A8 20%, #FFD36E 40%, #FFF6DC 55%, #FFE0B8 75%, #FFFFFF 100%)",
 };
 
 export const TIER_CARD_GLOW_RGB: Record<TierMaterialKey, string> = {
   bronze: "201, 149, 106",
   diamond: "63, 180, 255",
-  radiant: "230, 220, 255",
+  radiant: "255, 225, 150",
 };
 
 function hexToLinear(c: number): number {

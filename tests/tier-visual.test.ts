@@ -20,7 +20,7 @@ import {
   TIER_GLINT_TRAVEL_S,
   TIER_RADIANT_DRIFT_S,
   TIER_RADIANT_TITLE_BG_SIZE_PX,
-  TIER_RADIANT_BORDER_SPIN_S,
+  TIER_RADIANT_GLOW_PULSE_S,
   tierGlintTravelKeyframeEndPct,
   tierCardShellClass,
   tierLegRowAttrs,
@@ -57,7 +57,7 @@ describe("tier materials", () => {
   it("exposes bronze, diamond, radiant title line stops", () => {
     expect(TIER_TITLE_LINE_STOPS.bronze[1]).toBe("#F2C29A");
     expect(TIER_TITLE_LINE_STOPS.diamond[0]).toBe("#4FA8FF");
-    expect(TIER_TITLE_LINE_STOPS.radiant[0]).toBe("#FF6FB1");
+    expect(TIER_TITLE_LINE_STOPS.radiant[0]).toBe("#FFF8E1");
     expect(TIER_TITLE_LINE_STOPS.diamond).not.toContain("#FFFFFF");
   });
 
@@ -98,7 +98,7 @@ describe("tier materials", () => {
     expect(css).toMatch(/100deg/);
     expect(css).toMatch(/#c98b5a 0%/);
     expect(css).toMatch(/#4fa8ff 0%/);
-    expect(css).toMatch(/#ff6fb1 0%/);
+    expect(css).toMatch(/#fff8e1 0%/);
     const diamondTitleCss = css.slice(
       css.indexOf(".tier-leg-title-line--diamond {"),
       css.indexOf(".tier-leg-title-line--radiant {")
@@ -122,25 +122,31 @@ describe("tier materials", () => {
     expect(css).toMatch(/tier-radiant-title-drift 4s/);
     expect(css).toMatch(/background-size:[\s\S]*140px 100%/);
     expect(css).toMatch(
-      /\.tier-leg-title-line--radiant[\s\S]*drop-shadow\(0 0 3px rgba\(255,\s*255,\s*255,\s*0\.65\)\)[\s\S]*drop-shadow\(0 0 10px rgba\(200,\s*150,\s*255/
+      /\.tier-leg-title-line--radiant[\s\S]*drop-shadow\(0 0 3px rgba\(255,\s*255,\s*255,\s*0\.75\)\)[\s\S]*drop-shadow\(0 0 10px rgba\(255,\s*214,\s*110/
     );
     expect(css).toMatch(/\.tier-card-shell--bronze/);
-    expect(css).toMatch(/#ff6fb1,\s*#ffb85c,\s*#ffe36e/);
-    expect(css).toMatch(/tier-radiant-border-spin 6s/);
-    expect(css).toMatch(/0 0 14px rgba\(255,\s*140,\s*200,\s*0\.35\)/);
-    expect(css).toMatch(/0 0 28px rgba\(120,\s*190,\s*255,\s*0\.25\)/);
+    expect(css).not.toMatch(/conic-gradient/);
+    expect(css).not.toMatch(/tier-radiant-border-spin/);
+    expect(css).not.toMatch(/tier-card-shell--[a-z]+::before[\s\S]*transform:\s*rotate/);
+    expect(css).toMatch(/tier-radiant-glow-pulse 4s ease-in-out/);
+    expect(css).toMatch(/0 0 12px rgba\(255,\s*225,\s*150,\s*0\.35\)/);
+    expect(css).toMatch(/0 0 26px rgba\(255,\s*210,\s*120,\s*0\.2\)/);
+    for (const stop of titleLineGradientStops("radiant")) {
+      expect(stop).not.toMatch(/ff6f/i);
+      expect(stop).not.toMatch(/a98b/i);
+    }
     expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--bronze[\s\S]*#f2c29a/);
     expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--diamond[\s\S]*#8fd0ff/);
     expect(css).toMatch(
       /\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*background-clip:\s*text/
     );
-    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*#ffb85c/);
+    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*#ffe58f/);
     expect(TIER_TITLE_FALLBACK_COLOR.bronze).toBe("#F2C29A");
     expect(TIER_TITLE_FALLBACK_COLOR.diamond).toBe("#8FD0FF");
-    expect(TIER_TITLE_FALLBACK_COLOR.radiant).toBe("#FFB85C");
+    expect(TIER_TITLE_FALLBACK_COLOR.radiant).toBe("#FFE58F");
     expect(TIER_RADIANT_DRIFT_S).toBe(4);
     expect(TIER_RADIANT_TITLE_BG_SIZE_PX).toBeLessThanOrEqual(160);
-    expect(TIER_RADIANT_BORDER_SPIN_S).toBe(6);
+    expect(TIER_RADIANT_GLOW_PULSE_S).toBe(4);
   });
 
   it("glint cycles 9/7/5s with ~1.8s travel", () => {
@@ -400,14 +406,18 @@ describe("tier viewer UI", () => {
 });
 
 describe("tier CSS reduced motion", () => {
-  it("index.css disables glint, radiant drift, conic border under reduced-motion and share", () => {
+  it("index.css disables glint, radiant drift, glow pulse under reduced-motion and share", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/index.css"), "utf8");
     expect(css).toMatch(/prefers-reduced-motion: reduce/);
-    expect(css).toMatch(/tier-card-shell--radiant::before[\s\S]*animation: none/);
-    expect(css).toMatch(/conic-gradient/);
-    expect(css).toMatch(/tier-radiant-border-spin/);
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce[\s\S]*\.tier-card-shell--radiant[\s\S]*animation: none/
+    );
+    expect(css).not.toMatch(/conic-gradient/);
+    expect(css).not.toMatch(/tier-radiant-border-spin/);
     expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line[\s\S]*animation: none/);
-    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-card-shell--radiant::before[\s\S]*animation: none/);
+    expect(css).toMatch(
+      /\[data-tier-static\][\s\S]*\.tier-card-shell--radiant[\s\S]*animation: none/
+    );
   });
 });
 
