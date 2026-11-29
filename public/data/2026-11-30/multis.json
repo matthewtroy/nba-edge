@@ -1,28 +1,166 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4702382-pts-10",
+        "4278039-pts-20",
+        "4278053-pts-15",
+        "3448-pts-15"
+      ],
+      "combinedProbability": 0.1512768768,
+      "combinedFairPrice": 6.61,
+      "combinedTakeAt": 7.14,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 17.24,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 17.24,
+      "bookieTotals": {
+        "TAB": 9.07,
+        "Ladbrokes": 17.24,
+        "Neds": 17.24
+      },
+      "summary": "4 starter main lines",
+      "cardTier": "radiant"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "5104157-pts-25",
-        "4396907-ast-5"
+        "4702382-pts-10",
+        "5104157-pts-25"
       ],
-      "combinedProbability": 0.57833,
-      "combinedFairPrice": 1.73,
-      "combinedTakeAt": 1.87,
+      "combinedProbability": 0.57984,
+      "combinedFairPrice": 1.72,
+      "combinedTakeAt": 1.86,
       "buildBookie": "Neds",
-      "buildBookieTotal": 1.87,
+      "buildBookieTotal": 2.19,
       "bestBookie": "Neds",
-      "bestBookieTotal": 1.87,
+      "bestBookieTotal": 2.19,
       "bookieTotals": {
-        "Ladbrokes": 1.87,
-        "Neds": 1.87,
-        "Betr": 1.82,
-        "Picklebet": 1.81,
-        "Bet Right": 1.81
+        "TAB": 2.02,
+        "Ladbrokes": 2.19,
+        "Neds": 2.19
       },
       "summary": "2 legs · aim ~$2 @ one bookie",
-      "cardTier": "bronze"
+      "cardTier": "radiant"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "legs": [
+        "3908809-pts-20",
+        "4601025-3pm-1",
+        "4903027-pts-10",
+        "4433136-pts-10",
+        "4845367-pts-10",
+        "5104157-pts-20",
+        "4702382-pts-10",
+        "4566434-pts-20",
+        "4869342-reb-5",
+        "3136195-pts-15",
+        "4431767-pts-10",
+        "4433134-pts-20",
+        "4395628-pts-15",
+        "4277956-pts-10",
+        "4066648-pts-10",
+        "4396907-pts-15",
+        "5142620-ast-5",
+        "4594327-pts-10"
+      ],
+      "combinedProbability": 0.03531659896993449,
+      "combinedFairPrice": 28.32,
+      "combinedTakeAt": 30.59,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 79.81,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 79.81,
+      "bookieTotals": {
+        "Ladbrokes": 79.81,
+        "Neds": 79.81
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910054",
+          "status": "included",
+          "legs": [
+            "3908809-pts-20",
+            "4601025-3pm-1"
+          ]
+        },
+        {
+          "gameId": "401910051",
+          "status": "included",
+          "legs": [
+            "4903027-pts-10",
+            "4433136-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910052",
+          "status": "included",
+          "legs": [
+            "4845367-pts-10",
+            "5104157-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910053",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: PHX @ UTA"
+        },
+        {
+          "gameId": "401910055",
+          "status": "included",
+          "legs": [
+            "4702382-pts-10",
+            "4566434-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910056",
+          "status": "included",
+          "legs": [
+            "4869342-reb-5",
+            "3136195-pts-15"
+          ]
+        },
+        {
+          "gameId": "401910057",
+          "status": "included",
+          "legs": [
+            "4431767-pts-10",
+            "4433134-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910058",
+          "status": "included",
+          "legs": [
+            "4395628-pts-15",
+            "4277956-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910059",
+          "status": "included",
+          "legs": [
+            "4066648-pts-10",
+            "4396907-pts-15"
+          ]
+        },
+        {
+          "gameId": "401910060",
+          "status": "included",
+          "legs": [
+            "5142620-ast-5",
+            "4594327-pts-10"
+          ]
+        }
+      ],
+      "summary": "9 games @ Ladbrokes"
     },
     {
       "type": "boostSgm",
@@ -31,9 +169,9 @@
         "5144091-ast-5",
         "4277956-pts-10"
       ],
-      "combinedProbability": 0.556023,
-      "combinedFairPrice": 1.8,
-      "combinedTakeAt": 1.94,
+      "combinedProbability": 0.5416000000000001,
+      "combinedFairPrice": 1.85,
+      "combinedTakeAt": 2,
       "buildBookie": "Neds",
       "buildBookieTotal": 3,
       "bestBookie": "Neds",
@@ -51,36 +189,26 @@
       "type": "q1Multi",
       "label": "Q1 Multi",
       "legs": [
-        "3448-q1reb-2",
-        "3155942-q1reb-2",
         "5104157-q1reb-3",
-        "3032977-q1reb-3",
+        "4066648-q1reb-2",
+        "3155942-q1reb-3",
+        "4066328-q1reb-2",
         "4433136-q1reb-2",
         "4066383-q1reb-2"
       ],
-      "combinedProbability": 0.09054986131729612,
-      "combinedFairPrice": 11.04,
-      "combinedTakeAt": 11.92,
+      "combinedProbability": 0.056447442492080634,
+      "combinedFairPrice": 17.72,
+      "combinedTakeAt": 19.14,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "bronze"
+      "cardTier": "diamond"
     }
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "No 2–3 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=6, range-cands 0)"
-    },
-    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (no bookie covers all 10 games; pool Ladbrokes=33; missing @ Ladbrokes: PHX @ UTA)"
+      "reason": "Booster: no line/edge (0 legs tried at Ladbrokes)"
     },
     {
       "type": "longshot",
