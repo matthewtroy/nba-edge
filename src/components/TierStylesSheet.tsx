@@ -99,12 +99,33 @@ export function TierStylesSheet({ open, onClose }: Props) {
           <p className="text-xs text-white/50 mb-4">Sample legs and card borders (admin only).</p>
 
           <section className={`${ui.card} overflow-hidden !mb-4 !p-0`} data-tier-static>
-            <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">Leg rows</p>
+            <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">
+              Leg rows (untiered + tiered stack)
+            </p>
             <div className={ui.legRowsStack}>
               {SAMPLE_LEG_ROWS.map((s) => (
                 <MultiLegRow
                   key={s.id}
                   leg={sampleLeg(s.tier, s.name, s.id)}
+                  injuries={injuries}
+                  picks={picks}
+                  bookie="Ladbrokes"
+                  hideGameLine
+                  onTap={() => {}}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className={`${ui.card} overflow-hidden !mb-4 !p-0`} data-tier-static>
+            <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">
+              Pre-game tiers (shared lines)
+            </p>
+            <div className={ui.legRowsStack}>
+              {(["silver", "diamond", "radiant"] as const).map((tier, i) => (
+                <MultiLegRow
+                  key={`stack-${tier}`}
+                  leg={sampleLeg(tier, SAMPLE_LEG_ROWS[i + 1].name, `t-stack-${tier}`)}
                   injuries={injuries}
                   picks={picks}
                   bookie="Ladbrokes"
