@@ -74,6 +74,7 @@ import {
 import {
   MAIN_PLAY_COMBINED_MIN,
   MAIN_PLAY_COMBINED_MAX,
+  MAIN_PLAY_FALLBACK_MIN,
   MAIN_PLAY_SWEET_MIN,
   MAIN_PLAY_SWEET_MAX,
   compareMainPlayCandidates,
@@ -89,7 +90,8 @@ import {
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
-import { cardTierForLegs } from "./card-tier.js";
+import { cardTierForLegs, compareCardTiers, type CardTier } from "./card-tier.js";
+import { classifyLegTier } from "./leg-tier.js";
 import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 
@@ -728,7 +730,13 @@ function buildMainPlay(
   index: CatalogMarketIndex
 ): { bet: MultiBet | null; reason: string; confluenceRelaxed?: boolean } {
   const attempt = (
-    eligible: PickLeg[]
+    eligible: PickLeg[],
+    search: {
+      minTotal: number;
+      maxTotal: number;
+      requireEdge: boolean;
+      minCardTier?: CardTier;
+    }
   ): { bet: MultiBet | null; reason: string } => {
   if (eligible.length < 2) {
     const reason = `Only ${eligible.length} legs meet fair 1.40–2.50, p≥0.60 (need 2–3)`;
@@ -765,7 +773,7 @@ function buildMainPlay(
       maxEdgeBookie = bookie;
     }
     if (pool.length < 2) continue;
-    const found = findMainPlaySubset(pool, slateSize, bookie);
+    const found = findMainPlaySubset(pool, slateSize, bookie, search);
     maxRange = Math.max(maxRange, found.rangeCandidates);
     maxClash = Math.max(maxClash, found.clashCandidates);
     if (found.shortfall) bestShortfall = found.shortfall;
@@ -846,14 +854,44 @@ function buildMainPlay(
   };
 
   const structural = picks.filter((l) => mainPlayQualifiersOk(l));
-  const out = attempt(structural);
+  const primarySearch = {
+    minTotal: MAIN_PLAY_COMBINED_MIN,
+    maxTotal: MAIN_PLAY_COMBINED_MAX,
+    requireEdge: true,
+  };
+  let out = attempt(structural, primarySearch);
+  if (!out.bet) {
+    const diamondPlus = structural.filter((l) => {
+      const t = classifyLegTier(l);
+      return t === "diamond" || t === "radiant";
+    });
+    out = attempt(diamondPlus, {
+      minTotal: MAIN_PLAY_FALLBACK_MIN,
+      maxTotal: MAIN_PLAY_COMBINED_MIN - 1e-9,
+      requireEdge: true,
+      minCardTier: "diamond",
+    });
+  }
+  if (!out.bet) {
+    out = attempt(structural, {
+      minTotal: MAIN_PLAY_COMBINED_MIN,
+      maxTotal: MAIN_PLAY_COMBINED_MAX,
+      requireEdge: false,
+    });
+  }
   return { ...out, confluenceRelaxed: false };
 }
 
 function findMainPlaySubset(
   pool: PickLeg[],
   slateSize: number,
-  bookie?: string
+  bookie?: string,
+  search?: {
+    minTotal: number;
+    maxTotal: number;
+    requireEdge?: boolean;
+    minCardTier?: CardTier;
+  }
 ): {
   legs: PickLeg[] | null;
   rangeCandidates: number;
@@ -889,7 +927,9 @@ function findMainPlaySubset(
     const depth = chosen.length;
     if (depth < 2 || depth > 3) return;
     const combo = comboProduct(chosen, bookie);
-    if (combo < MAIN_PLAY_COMBINED_MIN || combo > MAIN_PLAY_COMBINED_MAX) return;
+    const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
+    const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
+    if (combo < minT || combo > maxT) return;
     if (threesCount(chosen) > 1) return;
     if (multiHasClash(chosen)) {
       clashSkipped += 1;
@@ -923,10 +963,15 @@ function findMainPlaySubset(
       legCount: depth,
       cardTier: cardTierForLegs(chosen, b),
     };
-    if (actual + 1e-12 >= req) {
+    const tierOk =
+      !search?.minCardTier ||
+      (row.cardTier != null &&
+        compareCardTiers(row.cardTier, search.minCardTier) >= 0);
+    if (search?.requireEdge === false || actual + 1e-12 >= req) {
       if (
-        !ranked.bestPassing ||
-        compareMainPlayCandidates(row, ranked.bestPassing) < 0
+        tierOk &&
+        (!ranked.bestPassing ||
+          compareMainPlayCandidates(row, ranked.bestPassing) < 0)
       ) {
         ranked.bestPassing = row;
       }

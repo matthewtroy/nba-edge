@@ -1,5 +1,6 @@
 import type { PlayerGameLog } from "./types.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
+import { winsorizedModelLogs } from "./rate-window.js";
 
 const WEIGHTS = { season: 0.5, last10: 0.3, last5: 0.2 };
 
@@ -26,7 +27,7 @@ export interface PerMinuteRates {
 }
 
 export function perMinuteRates(logs: PlayerGameLog[]): PerMinuteRates | null {
-  const played = logsForModelRates(logs);
+  const played = winsorizedModelLogs(logs);
   if (played.length < 3) return null;
 
   const avgMin =
@@ -58,7 +59,7 @@ export function perMinuteRates(logs: PlayerGameLog[]): PerMinuteRates | null {
 }
 
 export function projectedMinutes(logs: PlayerGameLog[]): number {
-  const played = logsForModelRates(logs);
+  const played = winsorizedModelLogs(logs);
   if (played.length === 0) return 0;
   const last5 = played.slice(0, 5).map((g) => g.minutes);
   last5.sort((a, b) => a - b);

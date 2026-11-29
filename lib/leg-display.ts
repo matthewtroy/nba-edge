@@ -14,6 +14,7 @@ const INTERNAL_LEG_TAGS = new Set([
   "Check news",
   "voids if out",
   "former_team",
+  "Model capped",
 ]);
 
 /** Tags shown on leg rows / sheets (model-only tags stay internal). */

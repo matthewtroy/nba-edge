@@ -3,6 +3,11 @@ import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { playerLastName } from "./player-last-name.js";
 import { isMeaningfulRotation } from "./rotation.js";
 import type { InjuryCombineLogEntry, InjuryCombineOutSplit } from "./injury-combine-log-ui.js";
+import {
+  gamesWithInjuredOutsideWindow,
+  gamesWithoutInjuredOutsideWindow,
+  recentFormAlreadyWithout,
+} from "./injury-measured-window.js";
 
 type MeasuredStat = "pts" | "reb" | "ast";
 
@@ -69,12 +74,24 @@ export function measuredSplitEffect(
   injuredGameIds: Set<string>,
   cur: ProjectedStats,
   stat: MeasuredStat,
-  fallbackRate: number
+  fallbackRate: number,
+  injuredId?: string,
+  logsByPlayer?: Map<string, PlayerGameLog[]>
 ): { effect: number; n: number } {
-  const withGames = tmLogs.filter((g) => injuredGameIds.has(g.gameId));
-  const withoutGames = tmLogs.filter((g) => !injuredGameIds.has(g.gameId));
+  const withGames = gamesWithInjuredOutsideWindow(tmLogs, injuredGameIds);
+  const withoutGames =
+    injuredId && logsByPlayer
+      ? gamesWithoutInjuredOutsideWindow(tmLogs, injuredId, injuredGameIds, logsByPlayer)
+      : tmLogs.filter((g) => !injuredGameIds.has(g.gameId));
   const n = withoutGames.length;
   if (n < 1) return { effect: 0, n: 0 };
+  if (
+    injuredId &&
+    logsByPlayer &&
+    recentFormAlreadyWithout(tmLogs, injuredId, injuredGameIds, logsByPlayer)
+  ) {
+    return { effect: 0, n };
+  }
 
   const rateWith =
     withGames.length > 0 ? perMinuteAvg(withGames, stat) : fallbackRate;
@@ -174,13 +191,25 @@ export function applyMeasuredOutCombines(input: {
         const shared = sharedGamesWithInjured(tmLogs, out.injuredGameIds);
         let effect = 0;
         let n = 0;
+        if (
+          recentFormAlreadyWithout(
+            tmLogs,
+            out.profile.id,
+            out.injuredGameIds,
+            input.gameLogs
+          )
+        ) {
+          continue;
+        }
         if (out.gamesWithout >= 3) {
           const m = measuredSplitEffect(
             tmLogs,
             out.injuredGameIds,
             cur,
             stat,
-            r[stat]
+            r[stat],
+            out.profile.id,
+            input.gameLogs
           );
           effect = m.effect;
           n = m.n;

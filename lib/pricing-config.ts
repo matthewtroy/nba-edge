@@ -4,11 +4,12 @@ import type { CardTier } from "./card-tier.js";
 import { TIER_RANK } from "./leg-tier.js";
 
 /** Main Play bookie combined total (decimal product at chosen AU bookie). */
-export const MAIN_PLAY_COMBINED_MIN = 5;
+export const MAIN_PLAY_COMBINED_MIN = 8;
 export const MAIN_PLAY_COMBINED_MAX = 20;
+export const MAIN_PLAY_FALLBACK_MIN = 5;
 
-/** Prefer combined totals in this band before $5–$20 pool (surplus only within band). */
-export const MAIN_PLAY_SWEET_MIN = 6;
+/** Prefer combined totals in this band before full $8–$20 pool (surplus only within band). */
+export const MAIN_PLAY_SWEET_MIN = 8;
 export const MAIN_PLAY_SWEET_MAX = 12;
 
 export function mainPlayInSweetSpot(total: number): boolean {
@@ -43,9 +44,14 @@ export function compareMainPlayCandidates(
 export const MAIN_PLAY_EDGE_AT_MIN = 0.1;
 export const MAIN_PLAY_EDGE_AT_MAX = 0.75;
 
-/** requiredEdge(total) = 0.10 + (total − 5) × (0.65 ÷ 15) */
+/** requiredEdge(total) = 0.10 + (total − min) × (0.65 ÷ span) */
 export function requiredEdge(total: number): number {
-  return MAIN_PLAY_EDGE_AT_MIN + (total - MAIN_PLAY_COMBINED_MIN) * (0.65 / 15);
+  const span = MAIN_PLAY_COMBINED_MAX - MAIN_PLAY_COMBINED_MIN;
+  const clamped = Math.max(
+    MAIN_PLAY_COMBINED_MIN,
+    Math.min(MAIN_PLAY_COMBINED_MAX, total)
+  );
+  return MAIN_PLAY_EDGE_AT_MIN + (clamped - MAIN_PLAY_COMBINED_MIN) * (0.65 / span);
 }
 
 /** (bookieTotal / combinedFair) − 1 */

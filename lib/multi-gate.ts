@@ -12,6 +12,7 @@ import { CROSS_SGM_MIN_GAMES, CROSS_LEGS_PER_GAME } from "./same-game-sgm-search
 import {
   MAIN_PLAY_COMBINED_MIN,
   MAIN_PLAY_COMBINED_MAX,
+  MAIN_PLAY_FALLBACK_MIN,
   DOUBLE_UP_MIN,
   DOUBLE_UP_MAX,
 } from "./pricing-config.js";
@@ -194,7 +195,7 @@ function checkTypeRules(
       "Main Play",
       shownTotal,
       buildTotal,
-      MAIN_PLAY_COMBINED_MIN,
+      MAIN_PLAY_FALLBACK_MIN,
       MAIN_PLAY_COMBINED_MAX
     );
     if (band) issues.push(band);

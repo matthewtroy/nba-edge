@@ -14,12 +14,12 @@ function normCdf(x: number): number {
   return 0.5 * (1 + sign * y);
 }
 
-/** P(X >= k) for points: Normal(mean, sd=0.27*mean) with continuity correction */
-export function probPointsOver(mean: number, line: number): number {
+/** P(X >= k) for points: Normal(mean, sd) with continuity correction */
+export function probPointsOver(mean: number, line: number, sd?: number): number {
   if (mean <= 0) return line <= 0 ? 1 : 0;
-  const sd = 0.27 * mean;
+  const sigma = sd ?? 0.27 * mean;
   const threshold = line - 0.5;
-  const z = (threshold - mean) / sd;
+  const z = (threshold - mean) / sigma;
   return Math.max(0.001, Math.min(0.999, 1 - normCdf(z)));
 }
 
@@ -70,24 +70,29 @@ export const Q1_REB_AST_DISPERSION = 1.3;
 export function probMarketOver(
   market: string,
   mean: number,
-  line: number
+  line: number,
+  opts?: { pointsSd?: number; dispersion?: number }
 ): number {
-  if (market === "pts" || market === "q1pts") {
-    if (market === "q1pts") {
-      return probNbOver(mean, Q1_PTS_DISPERSION, line);
-    }
-    return probPointsOver(mean, line);
+  if (market === "pts") {
+    return probPointsOver(mean, line, opts?.pointsSd);
+  }
+  if (market === "q1pts") {
+    const d = opts?.dispersion ?? Q1_PTS_DISPERSION;
+    return probNbOver(mean, d, line);
   }
   if (market === "reb" || market === "q1reb") {
-    const d = market === "q1reb" ? Q1_REB_AST_DISPERSION : REB_DISPERSION;
+    const d =
+      opts?.dispersion ?? (market === "q1reb" ? Q1_REB_AST_DISPERSION : REB_DISPERSION);
     return probNbOver(mean, d, line);
   }
   if (market === "ast" || market === "q1ast") {
-    const d = market === "q1ast" ? Q1_REB_AST_DISPERSION : AST_DISPERSION;
+    const d =
+      opts?.dispersion ?? (market === "q1ast" ? Q1_REB_AST_DISPERSION : AST_DISPERSION);
     return probNbOver(mean, d, line);
   }
   if (market === "3pm") {
-    return probNbOver(mean, THREES_DISPERSION, line);
+    const d = opts?.dispersion ?? THREES_DISPERSION;
+    return probNbOver(mean, d, line);
   }
   return 0;
 }

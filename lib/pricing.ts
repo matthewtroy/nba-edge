@@ -6,6 +6,8 @@ import {
   probDoubleDouble,
   probTripleDouble,
 } from "./distributions.js";
+import { effectiveNbDispersion, effectivePointsSd } from "./observed-dispersion.js";
+import { capModelProbability } from "./probability-ceiling.js";
 import { logsForModelRates, q1Share } from "./baseline.js";
 import type { ProjectedStats } from "./baseline.js";
 import type { PlayerGameLog } from "./types.js";
@@ -198,6 +200,29 @@ export function buildLegsForPlayer(
       marketP = borrowMarketImplied(line, pricedByMarket.get(market) ?? []);
     }
 
+    const capProbe: PickLeg = {
+      id: `${ctx.playerId}-${market}-${line}`,
+      gameId: ctx.gameId,
+      team: ctx.team,
+      opponent: ctx.opponent,
+      playerId: ctx.playerId,
+      playerName: ctx.playerName,
+      headshotUrl: ctx.headshotUrl,
+      market,
+      line,
+      probability: modelP,
+      modelProbability: modelP,
+      marketProbability: marketP,
+      fairPrice: 1,
+      takeAt: 1,
+      tags: [],
+      reasons: [],
+      recentTenVsLine: lastTenVsLine(ctx.logs, market, line),
+    };
+    const capped = capModelProbability(modelP, capProbe);
+    modelP = capped.probability;
+    const modelCapped = capped.capped;
+
     const finalP =
       marketP != null ? blendProbability(modelP, marketP) : modelP;
     if (finalP < 0.05 || finalP > 0.95) return;
@@ -205,6 +230,7 @@ export function buildLegsForPlayer(
     const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
     const id = `${ctx.playerId}-${market}-${line}`;
     const tags: string[] = [...(ctx.tags ?? [])];
+    if (modelCapped) tags.push("Model capped");
     if (finalP >= 0.72) tags.push("High probability");
     if (
       formerTeamOpponentTag({
@@ -305,10 +331,21 @@ export function buildLegsForPlayer(
     legs.push(leg);
   };
 
+  const ptsSd = effectivePointsSd(means.pts, modelLogs);
   for (const market of ["pts", "reb", "ast", "3pm"] as const) {
     const mean = market === "3pm" ? means.threes : means[market];
+    const dispersion =
+      market === "pts"
+        ? undefined
+        : effectiveNbDispersion(
+            market === "3pm" ? "3pm" : market,
+            modelLogs
+          );
     for (const line of RUNGS[market === "3pm" ? "3pm" : market]) {
-      const p = probMarketOver(market, mean, line);
+      const p = probMarketOver(market, mean, line, {
+        pointsSd: market === "pts" ? ptsSd : undefined,
+        dispersion,
+      });
       addLeg(market === "3pm" ? "3pm" : market, line, p);
     }
   }
@@ -322,9 +359,15 @@ export function buildLegsForPlayer(
     const q1r = means.reb * q1Share(ctx.logs, "reb");
     const q1a = means.ast * q1Share(ctx.logs, "ast");
 
-    for (const line of RUNGS.q1pts) addLeg("q1pts", line, probMarketOver("q1pts", q1p, line));
-    for (const line of RUNGS.q1reb) addLeg("q1reb", line, probMarketOver("q1reb", q1r, line));
-    for (const line of RUNGS.q1ast) addLeg("q1ast", line, probMarketOver("q1ast", q1a, line));
+    const q1DispPts = effectiveNbDispersion("q1pts", modelLogs);
+    const q1DispReb = effectiveNbDispersion("q1reb", modelLogs);
+    const q1DispAst = effectiveNbDispersion("q1ast", modelLogs);
+    for (const line of RUNGS.q1pts)
+      addLeg("q1pts", line, probMarketOver("q1pts", q1p, line, { dispersion: q1DispPts }));
+    for (const line of RUNGS.q1reb)
+      addLeg("q1reb", line, probMarketOver("q1reb", q1r, line, { dispersion: q1DispReb }));
+    for (const line of RUNGS.q1ast)
+      addLeg("q1ast", line, probMarketOver("q1ast", q1a, line, { dispersion: q1DispAst }));
   }
 
   const comboMeans = { pts: means.pts, reb: means.reb, ast: means.ast };

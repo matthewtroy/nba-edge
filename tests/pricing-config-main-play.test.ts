@@ -16,13 +16,13 @@ import {
 } from "../lib/pricing-config";
 
 describe("MAIN_PLAY pricing-config", () => {
-  it("sliding combined total $5–$20", () => {
-    expect(MAIN_PLAY_COMBINED_MIN).toBe(5);
+  it("sliding combined total $8–$20", () => {
+    expect(MAIN_PLAY_COMBINED_MIN).toBe(8);
     expect(MAIN_PLAY_COMBINED_MAX).toBe(20);
   });
 
-  it("sweet spot band $6–$12", () => {
-    expect(MAIN_PLAY_SWEET_MIN).toBe(6);
+  it("sweet spot band $8–$12", () => {
+    expect(MAIN_PLAY_SWEET_MIN).toBe(8);
     expect(MAIN_PLAY_SWEET_MAX).toBe(12);
     expect(mainPlayInSweetSpot(11.59)).toBe(true);
     expect(mainPlayInSweetSpot(14.2)).toBe(false);

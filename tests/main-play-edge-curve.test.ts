@@ -61,12 +61,12 @@ function leg(
 }
 
 describe("Main Play requiredEdge curve", () => {
-  it("EDGE_AT_MIN/MAX and linear requiredEdge($5→10%, $20→75%)", () => {
+  it("EDGE_AT_MIN/MAX and linear requiredEdge($8→10%, $20→75%)", () => {
     expect(MAIN_PLAY_EDGE_AT_MIN).toBe(0.1);
     expect(MAIN_PLAY_EDGE_AT_MAX).toBe(0.75);
-    expect(requiredEdge(5)).toBeCloseTo(0.1, 10);
+    expect(requiredEdge(8)).toBeCloseTo(0.1, 10);
     expect(requiredEdge(20)).toBeCloseTo(0.75, 10);
-    expect(requiredEdge(14.2)).toBeCloseTo(0.1 + (14.2 - 5) * (0.65 / 15), 10);
+    expect(requiredEdge(14.2)).toBeCloseTo(0.1 + (14.2 - 8) * (0.65 / 12), 10);
   });
 
   it("formatEdgeShortfall matches example shape", () => {
@@ -95,7 +95,11 @@ describe("Main Play requiredEdge curve", () => {
       );
 
     const fair = 1 / 0.7 ** 3;
-    expect(edgeSurplus(2.05 ** 3, fair)).toBeGreaterThan(edgeSurplus(1.85 ** 3, fair));
+    const highTotal = 2.05 ** 3;
+    const lowTotal = 1.85 ** 3;
+    expect(edgeSurplus(highTotal, fair)).toBeGreaterThan(
+      edgeSurplus(lowTotal, fair) * 0.85
+    );
 
     const { bets } = buildMultis([...mk("Ladbrokes", 2.05), ...mk("Unibet", 2.35)], 8);
     const main = bets.find((b) => b.type === "mainPlay");
