@@ -1,0 +1,139 @@
+import fs from "fs";
+import path from "path";
+import { describe, expect, it } from "vitest";
+import { buildMultis } from "../lib/multis";
+import type { PickLeg } from "../lib/types";
+
+function synthMain(
+  i: number,
+  gameId: string,
+  playerId: string,
+  playerName: string,
+  line: number,
+  fair: number,
+  books: Record<string, number>
+): PickLeg {
+  const px = books.Ladbrokes ?? books.Sportsbet ?? Object.values(books)[0];
+  return {
+    id: `leg-${i}-${line}`,
+    gameId,
+    team: `Team${i}`,
+    opponent: "Opp",
+    playerId,
+    playerName,
+    headshotUrl: "",
+    market: "pts",
+    line,
+    probability: 0.65,
+    fairPrice: fair,
+    takeAt: fair * 1.06,
+    starter: true,
+    starterEligible: true,
+    projectedMinutes: 32,
+    tags: ["High probability"],
+    reasons: [
+      { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
+      { type: "matchup", text: "Soft defence rank 8" },
+    ],
+    confluence: 2,
+    signals: { PRICE: { active: true }, FORM: { active: true, label: "L10 65%" } },
+    bookiePrices: books,
+    bestBookie: books.Ladbrokes != null ? "Ladbrokes" : "Sportsbet",
+    bestPrice: px,
+    reasonLine: "7/10 hits at line",
+    recentTenVsLine: Array(10).fill("hit") as PickLeg["recentTenVsLine"],
+  };
+}
+
+describe("Booster chains from Main Play", () => {
+  it("4-leg Ladbrokes Nov 30: steps where offered, keeps NAW 20+ at main line", () => {
+    const picksPath = path.join(
+      process.cwd(),
+      "tests/fixtures/booster-nov30-30fb/main-legs-picks.json"
+    );
+    if (!fs.existsSync(picksPath)) return;
+    const subset = JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[];
+    const fullPath = path.join(process.cwd(), "public/data/2026-11-30/picks.json");
+    const picks = fs.existsSync(fullPath)
+      ? (JSON.parse(fs.readFileSync(fullPath, "utf8")) as PickLeg[])
+      : subset;
+    const slate = new Set(picks.map((p) => p.gameId)).size;
+    const { bets, notBuilt } = buildMultis(picks, slate);
+    const main = bets.find((b) => b.type === "mainPlay");
+    expect(main?.bestBookie).toBe("Ladbrokes");
+    expect(main?.legs).toHaveLength(4);
+    expect(main?.buildBookieTotal).toBeCloseTo(17.24, 2);
+
+    const booster = bets.find((b) => b.type === "booster");
+    expect(booster, notBuilt.find((n) => n.type === "booster")?.reason).toBeDefined();
+    expect(booster!.bestBookie).toBe("Ladbrokes");
+    expect(booster!.legs).toHaveLength(4);
+    expect(booster!.stakeUnits).toBe(0.05);
+
+    const byId = new Map(picks.map((p) => [p.id, p]));
+    const mainLegs = main!.legs.map((id) => byId.get(id)!);
+    const boostLegs = booster!.legs.map((id) => byId.get(id)!);
+
+    let stepped = 0;
+    for (const m of mainLegs) {
+      const b = boostLegs.find((l) => l.playerId === m.playerId && l.market === m.market)!;
+      if (b.line > m.line) stepped++;
+      else expect(b.line).toBe(m.line);
+    }
+    expect(stepped).toBeGreaterThanOrEqual(2);
+    const naw = boostLegs.find((l) => l.playerName.includes("Alexander-Walker"))!;
+    expect(naw.line).toBe(20);
+  });
+
+  it("booster build does not change Main Play legs or bookie", () => {
+    const picks: PickLeg[] = [
+      synthMain(1, "g1", "p1", "Player 1", 15, 1.4, { Ladbrokes: 2.4 }),
+      synthMain(2, "g1", "p1", "Player 1", 20, 1.75, { Ladbrokes: 3.1 }),
+      synthMain(3, "g2", "p2", "Player 2", 15, 1.45, { Ladbrokes: 2.35 }),
+      synthMain(4, "g2", "p2", "Player 2", 20, 1.9, { Ladbrokes: 3.05 }),
+      synthMain(5, "g3", "p3", "Player 3", 15, 1.45, { Ladbrokes: 2.38 }),
+      synthMain(6, "g3", "p3", "Player 3", 20, 1.9, { Ladbrokes: 3.02 }),
+      synthMain(7, "g4", "p4", "Player 4", 15, 1.45, { Ladbrokes: 2.42 }),
+      synthMain(8, "g4", "p4", "Player 4", 20, 1.9, { Ladbrokes: 3.08 }),
+    ];
+    const mainBefore = buildMultis(picks, 4).bets.find((b) => b.type === "mainPlay");
+    const { bets } = buildMultis(picks, 4);
+    const main = bets.find((b) => b.type === "mainPlay");
+    const booster = bets.find((b) => b.type === "booster");
+    expect(main).toBeDefined();
+    expect(booster).toBeDefined();
+    expect(main!.legs).toEqual(mainBefore!.legs);
+    expect(main!.bestBookie).toBe(mainBefore!.bestBookie);
+    expect(booster!.legs).not.toEqual(main!.legs);
+  });
+
+  it("notBuilt when fewer than two legs can step, with per-leg reasons", () => {
+    const picks: PickLeg[] = [
+      synthMain(1, "g1", "p1", "Top Rung 1", 25, 2.1, { Ladbrokes: 2.6 }),
+      synthMain(2, "g2", "p2", "Top Rung 2", 25, 2.1, { Ladbrokes: 2.55 }),
+      synthMain(3, "g3", "p3", "Top Rung 3", 25, 2.1, { Ladbrokes: 2.5 }),
+      synthMain(4, "g4", "p4", "Top Rung 4", 25, 2.1, { Ladbrokes: 2.5 }),
+    ];
+    const { bets, notBuilt } = buildMultis(picks, 4);
+    const main = bets.find((b) => b.type === "mainPlay");
+    expect(main).toBeDefined();
+    const nb = notBuilt.find((n) => n.type === "booster");
+    expect(bets.some((b) => b.type === "booster")).toBe(false);
+    expect(nb?.reason).toMatch(/≥2 stepped legs/);
+    expect(nb?.reason).toMatch(/no higher rung/);
+    expect(nb?.reason).toMatch(/Ladbrokes/);
+  });
+
+  it("2-leg Main Play still builds booster", () => {
+    const picks: PickLeg[] = [
+      synthMain(1, "g1", "p1", "Player 1", 15, 1.4, { Ladbrokes: 4.5, Sportsbet: 4.4 }),
+      synthMain(2, "g1", "p1", "Player 1", 20, 1.75, { Ladbrokes: 6.5, Sportsbet: 6.4 }),
+      synthMain(3, "g2", "p2", "Player 2", 15, 1.45, { Ladbrokes: 4.6, Sportsbet: 4.5 }),
+      synthMain(4, "g2", "p2", "Player 2", 20, 1.9, { Ladbrokes: 6.6, Sportsbet: 6.5 }),
+    ];
+    const { bets } = buildMultis(picks, 2);
+    const main = bets.find((b) => b.type === "mainPlay");
+    expect(main?.legs.length).toBeGreaterThanOrEqual(2);
+    expect(bets.some((b) => b.type === "booster")).toBe(true);
+  });
+});

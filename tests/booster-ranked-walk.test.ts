@@ -81,6 +81,7 @@ describe("Booster Sportsbet leg walk", () => {
     const { bets, notBuilt } = buildMultis(picks, 8);
     expect(bets.find((b) => b.type === "mainPlay")).toBeDefined();
     const nb = notBuilt.find((n) => n.type === "booster");
-    expect(nb?.reason).toMatch(/\d+ legs tried at Sportsbet/i);
+    expect(nb?.reason).toMatch(/≥2 stepped legs|leg-combos tried/i);
+    expect(nb?.reason).toMatch(/Sportsbet/);
   });
 });

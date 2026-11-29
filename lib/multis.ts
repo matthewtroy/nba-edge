@@ -88,6 +88,7 @@ import {
   actualEdgeFraction,
   edgeSurplus,
   formatEdgeShortfall,
+  officialStakeUnits,
 } from "./pricing-config.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
@@ -1052,15 +1053,15 @@ function treblePrice(three: PickLeg[]): number {
   return combinedBetPrice(three);
 }
 
-/** Lowest priced rung at bookie strictly above the Main Play line, then further rungs. */
-function rankedBoostCandidatesForLeg(
+type BoosterLegChoice = { leg: PickLeg; stepped: boolean };
+
+function pricedNextRungAtBookie(
   mainLeg: PickLeg,
-  _picks: PickLeg[],
   bookie: string,
   catalog: PickLeg[],
   index: CatalogMarketIndex
-): PickLeg[] {
-  if (!meetsFloor(mainLeg)) return [];
+): PickLeg | null {
+  if (!meetsFloor(mainLeg)) return null;
   const ladder = ladderForPlayerMarket(index, mainLeg.playerId, mainLeg.market);
   const pricedAbove: PickLeg[] = [];
   for (const p of ladder) {
@@ -1074,8 +1075,48 @@ function rankedBoostCandidatesForLeg(
     pricedAbove.push(asBookieLegOnDemand(p, bookie, raw));
   }
   pricedAbove.sort((a, b) => a.line - b.line);
-  if (!pricedAbove.length) return [];
-  return [pricedAbove[0]!];
+  return pricedAbove[0] ?? null;
+}
+
+function boosterLegChoices(
+  mainLeg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex
+): { choices: BoosterLegChoice[]; higherRungs: number; pricedRungs: number } {
+  const choices: BoosterLegChoice[] = [];
+  const base = asBookieLeg(mainLeg, bookie, catalog, index);
+  if (base) choices.push({ leg: base, stepped: false });
+
+  const ladder = ladderForPlayerMarket(index, mainLeg.playerId, mainLeg.market);
+  const higher = ladder.filter((p) => p.line > mainLeg.line && meetsFloor(p));
+  const stepped = pricedNextRungAtBookie(mainLeg, bookie, catalog, index);
+  if (stepped) choices.push({ leg: stepped, stepped: true });
+
+  const pricedCount = higher.filter((p) => {
+    const raw =
+      legPriceAtBookie(p, bookie) ??
+      bookiePriceFromOfferedMap(p.bookiePrices, bookie) ??
+      bookiePriceFromOfferedMap(offeredBookiePrices(mainLeg.playerName, mainLeg.market, p.line), bookie);
+    return raw != null;
+  }).length;
+
+  return { choices, higherRungs: higher.length, pricedRungs: stepped ? 1 : pricedCount };
+}
+
+function boosterLegDiag(
+  mainLeg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex
+): string {
+  const { higherRungs, pricedRungs } = boosterLegChoices(mainLeg, bookie, catalog, index);
+  const label = `${mainLeg.playerName} ${bookieMarketLabel(mainLeg.market, mainLeg.line)} @ ${bookie}`;
+  if (higherRungs === 0) return `${label}: no higher rung`;
+  if (pricedRungs === 0) {
+    return `${label}: ${higherRungs} higher rung(s), none priced`;
+  }
+  return `${label}: next rung offered (${pricedRungs})`;
 }
 
 function boosterLegsMeetEdge(
@@ -1086,6 +1127,72 @@ function boosterLegsMeetEdge(
   return boosted.every((l) => legMeetsBookieEdge(l, bookie, minEdgeFraction));
 }
 
+function betterBoosterCandidate(
+  a: { surplus: number; p: number; total: number },
+  b: { surplus: number; p: number; total: number } | null
+): boolean {
+  if (!b) return true;
+  if (a.surplus > b.surplus + 1e-12) return true;
+  if (Math.abs(a.surplus - b.surplus) > 1e-12) return false;
+  if (a.p > b.p + 1e-12) return true;
+  if (Math.abs(a.p - b.p) > 1e-12) return false;
+  return a.total > b.total + 1e-12;
+}
+
+type BoosterComboPick = {
+  legs: PickLeg[];
+  stepped: number;
+  surplus: number;
+  p: number;
+  total: number;
+};
+
+function pickBoosterAtBookie(
+  mainLegs: PickLeg[],
+  choicesByLeg: BoosterLegChoice[][],
+  bookie: string,
+  shownBookie: string,
+  minEdgeFraction: number
+): { legs: PickLeg[]; stepped: number; combosTried: number } | null {
+  let combosTried = 0;
+  let best: BoosterComboPick | undefined;
+
+  const dfs = (idx: number, chosen: PickLeg[], steppedFlags: boolean[]) => {
+    if (idx >= mainLegs.length) {
+      const stepped = steppedFlags.filter(Boolean).length;
+      if (stepped < 2) return;
+      if (multiHasClash(chosen)) return;
+      if (!boosterLegsMeetEdge(chosen, bookie, minEdgeFraction)) return;
+      for (let i = 0; i < chosen.length; i++) {
+        if (
+          steppedFlags[i] &&
+          !mainPlayLegTierAtBookie(mainLegs[i], shownBookie, "bronze")
+        ) {
+          return;
+        }
+      }
+      const total = comboProduct(chosen, bookie);
+      if (total <= 1) return;
+      const p = combinedProb(chosen);
+      const surplus = edgeSurplus(total, 1 / p);
+      const cand = { legs: chosen, stepped, surplus, p, total };
+      if (betterBoosterCandidate(cand, best ?? null)) best = cand;
+      return;
+    }
+    const row = choicesByLeg[idx];
+    if (!row?.length) return;
+    for (const choice of row) {
+      combosTried += 1;
+      const next = [...chosen, choice.leg];
+      if (multiHasClash(next)) continue;
+      dfs(idx + 1, next, [...steppedFlags, choice.stepped]);
+    }
+  };
+  dfs(0, [], []);
+  if (!best) return null;
+  return { legs: best.legs, stepped: best.stepped, combosTried };
+}
+
 function buildBooster(
   main: MultiBet,
   picks: PickLeg[],
@@ -1093,7 +1200,8 @@ function buildBooster(
   index: CatalogMarketIndex,
   minEdgeFraction = DEFAULT_MIN_EDGE
 ): { bet: MultiBet | null; reason: string; boostedLegs?: PickLeg[] } {
-  if (!main.bestBookie) {
+  const shownBookie = main.buildBookie ?? main.bestBookie;
+  if (!shownBookie) {
     return { bet: null, reason: "Booster: Main Play missing bookie" };
   }
   const picksById = new Map(picks.map((p) => [p.id, p]));
@@ -1107,66 +1215,70 @@ function buildBooster(
     return { bet: null, reason: "Booster: Main Play leg has Check news" };
   }
 
-  const bookie = main.bestBookie;
-  const legCandidates = mainLegs.map((leg) =>
-    rankedBoostCandidatesForLeg(leg, picks, bookie, catalog, index)
-  );
-  if (legCandidates.some((c) => !c.length)) {
-    const detail = `0 legs tried at ${bookie}`;
+  const bookieOrder = [
+    shownBookie,
+    ...bookiesByCoverage(mainLegs).filter((b) => b !== shownBookie),
+  ];
+
+  let best:
+    | { legs: PickLeg[]; bookie: string; stepped: number; combosTried: number }
+    | null = null;
+  let totalCombos = 0;
+
+  for (const bookie of bookieOrder) {
+    const choicesByLeg = mainLegs.map((leg) =>
+      boosterLegChoices(leg, bookie, catalog, index).choices
+    );
+    if (choicesByLeg.some((c) => !c.length)) continue;
+    const picked = pickBoosterAtBookie(
+      mainLegs,
+      choicesByLeg,
+      bookie,
+      shownBookie,
+      minEdgeFraction
+    );
+    if (!picked) continue;
+    totalCombos += picked.combosTried;
+    const total = comboProduct(picked.legs, bookie);
+    const p = combinedProb(picked.legs);
+    const surplus = edgeSurplus(total, 1 / p);
+    if (
+      !best ||
+      betterBoosterCandidate(
+        { surplus, p, total },
+        {
+          surplus: edgeSurplus(
+            comboProduct(best.legs, best.bookie),
+            1 / combinedProb(best.legs)
+          ),
+          p: combinedProb(best.legs),
+          total: comboProduct(best.legs, best.bookie),
+        }
+      )
+    ) {
+      best = { legs: picked.legs, bookie, stepped: picked.stepped, combosTried: picked.combosTried };
+    }
+  }
+
+  if (!best) {
+    const diag = mainLegs.map((leg) => boosterLegDiag(leg, shownBookie, catalog, index));
+    const detail = `${totalCombos} leg-combos tried (shown ${shownBookie})`;
+    const reason = `Booster: need ≥2 stepped legs (${detail}; ${diag.join("; ")})`;
     pushMultiBuildTrace({
       type: "booster",
       eligible: mainLegs.length,
       bestEdgePool: 0,
-      bestBookie: bookie,
+      bestBookie: shownBookie,
       clashCandidates: 0,
-      rangeCandidates: 0,
+      rangeCandidates: totalCombos,
       built: false,
-      detail,
+      detail: reason,
     });
-    return { bet: null, reason: `Booster: no line/edge (${detail})` };
+    return { bet: null, reason };
   }
 
-  let legsTried = 0;
-  let lastFail = "no priced combo";
-
-  const search = (idx: number, chosen: PickLeg[]): PickLeg[] | null => {
-    if (idx >= mainLegs.length) {
-      if (multiHasClash(chosen)) {
-        lastFail = "clash";
-        return null;
-      }
-      if (!boosterLegsMeetEdge(chosen, bookie, minEdgeFraction)) {
-        lastFail = "edge miss";
-        return null;
-      }
-      return chosen;
-    }
-    for (const cand of legCandidates[idx]) {
-      legsTried += 1;
-      const next = [...chosen, cand];
-      if (multiHasClash(next)) continue;
-      const got = search(idx + 1, next);
-      if (got) return got;
-    }
-    return null;
-  };
-
-  const boosted = search(0, []);
-  if (!boosted) {
-    const detail = `${legsTried} legs tried at ${bookie}`;
-    pushMultiBuildTrace({
-      type: "booster",
-      eligible: mainLegs.length,
-      bestEdgePool: 0,
-      bestBookie: bookie,
-      clashCandidates: 0,
-      rangeCandidates: legsTried,
-      built: false,
-      detail: `no line/edge (${detail}; ${lastFail})`,
-    });
-    return { bet: null, reason: `Booster: no line/edge (${detail}; ${lastFail})` };
-  }
-
+  const boosted = best.legs;
+  const bookie = best.bookie;
   const { p, fair, takeAt } = combinedPrice(boosted);
   const book = overlayForBookie(boosted, bookie, catalog, index);
   const triCandidates: PickLeg[][] = [];
@@ -1182,16 +1294,17 @@ function buildBooster(
     0
   );
   const trixieNote = bestTreble >= 60 ? " · Trixie if treble ≥60" : "";
+  const buildTotal = book.buildBookieTotal ?? book.bestBookieTotal;
 
   pushMultiBuildTrace({
     type: "booster",
     eligible: mainLegs.length,
-    bestEdgePool: boosted.length,
+    bestEdgePool: best.stepped,
     bestBookie: bookie,
     clashCandidates: 0,
-    rangeCandidates: legsTried,
+    rangeCandidates: totalCombos,
     built: true,
-    detail: `${boosted.length} legs @ ${bookie} $${book.bestBookieTotal.toFixed(2)}`,
+    detail: `${boosted.length} legs (${best.stepped} stepped) @ ${bookie} $${(buildTotal ?? 0).toFixed(2)}`,
   });
 
   return {
@@ -1203,7 +1316,8 @@ function buildBooster(
       combinedFairPrice: fair,
       combinedTakeAt: takeAt,
       ...book,
-      summary: `Main Play +1 rung when Main leg ≤$4 at bookie, else same rung${trixieNote}`,
+      stakeUnits: officialStakeUnits("booster", buildTotal),
+      summary: `Main Play chain: +1 rung where offered (${best.stepped} stepped @ ${shownBookie})${trixieNote}`,
     },
     reason: "",
     boostedLegs: boosted,
