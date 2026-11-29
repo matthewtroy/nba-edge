@@ -3,6 +3,7 @@ import fs from "fs";
 import {
   buildInjuryReportUrl,
   listCandidateSlots,
+  normalizePdfInjuryText,
   parsePdfInjuries,
 } from "../scripts/fetch/nba-pdf";
 
@@ -38,6 +39,12 @@ describe("parsePdfInjuries", () => {
     const rows = parsePdfInjuries(sample);
     expect(rows.map((r) => r.name)).toContain("Cade Cunningham");
     expect(rows.find((r) => r.name === "Jalen Duren")?.status).toBe("Out");
+  });
+
+  it("parses Paolo Banchero when page break splits the last name", () => {
+    const text = "Banch\nero,PaoloOutInjury/Illness";
+    const rows = parsePdfInjuries(normalizePdfInjuryText(text));
+    expect(rows.map((r) => r.name)).toContain("Paolo Banchero");
   });
 
   it("parses downloaded report when present", () => {

@@ -7,6 +7,9 @@ import {
 
 const SYDNEY = "Australia/Sydney";
 
+/** GitHub Actions must not block longer than this waiting for Sydney publish. */
+export const MAX_SLEEP_MS = 30 * 60 * 1000;
+
 function sydneyParts(d: Date): { y: number; m: number; day: number; hour: number; minute: number } {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: SYDNEY,
@@ -38,20 +41,47 @@ export function nextSydneyWallTime(
   return new Date(now.getTime() + 3_600_000);
 }
 
-export function sleepUntil(target: Date, now = new Date()): Promise<void> {
-  const ms = Math.max(0, target.getTime() - now.getTime());
-  if (ms <= 0) return Promise.resolve();
-  return new Promise((resolve) => setTimeout(resolve, ms));
+export type SleepUntilResult = "slept" | "skipped_far" | "skipped_past";
+
+/** Sleep only when target is within {@link MAX_SLEEP_MS}; otherwise log and skip. */
+export function sleepUntil(
+  target: Date,
+  now = new Date(),
+  log = console.log
+): Promise<SleepUntilResult> {
+  const ms = target.getTime() - now.getTime();
+  if (ms <= 0) return Promise.resolve("skipped_past");
+  if (ms > MAX_SLEEP_MS) {
+    const min = Math.round(ms / 60_000);
+    log(
+      `evening-wait: skip sleep — target ${target.toISOString()} is ${min} min away (>${MAX_SLEEP_MS / 60_000} min cap)`
+    );
+    return Promise.resolve("skipped_far");
+  }
+  const wait = Math.min(ms, MAX_SLEEP_MS);
+  return new Promise((resolve) => {
+    setTimeout(() => resolve("slept"), wait);
+  });
 }
 
-export async function eveningPrimaryWait(now = new Date()): Promise<void> {
+export type EveningPrimaryWaitResult = {
+  injury: SleepUntilResult;
+  publish: SleepUntilResult;
+};
+
+export async function eveningPrimaryWait(
+  now = new Date(),
+  log = console.log
+): Promise<EveningPrimaryWaitResult> {
   const injuryAt = nextSydneyWallTime(now, OFFICIAL_INJURY_SNAPSHOT_SYDNEY);
   const publishAt = nextSydneyWallTime(now, OFFICIAL_PUBLISH_SYDNEY);
-  const waitInjury = injuryAt.getTime() - now.getTime();
-  if (waitInjury > 0) await sleepUntil(injuryAt, now);
+  const injury = await sleepUntil(injuryAt, now, log);
   const afterInjury = new Date();
-  const waitPublish = publishAt.getTime() - afterInjury.getTime();
-  if (waitPublish > 0) await sleepUntil(publishAt, afterInjury);
+  const publish = await sleepUntil(publishAt, afterInjury, log);
+  if (injury === "skipped_far" || publish === "skipped_far") {
+    log("evening-primary: continue without full wait (backup cron will publish)");
+  }
+  return { injury, publish };
 }
 
 export function inEveningBackupWindow(now: Date): boolean {

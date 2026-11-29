@@ -32,6 +32,14 @@ import {
 } from "../lib/headshot-pipeline.js";
 import { loadOddsApiKey } from "./lib/env.js";
 import { runModel, oddsMapFromRecord, oddsMapToRecord, type ModelPlayer } from "./model-engine.js";
+import {
+  TEAM_PPG_CACHE_FILE,
+  applyScoreboardsToTeamPpgCache,
+  emptyTeamPpgCache,
+  teamPpgMapFromCache,
+  type TeamPpgCacheFile,
+} from "../lib/team-season-ppg.js";
+import { readJsonFile } from "../lib/atomic-json.js";
 import { loadHistory } from "./run-model.js";
 import { appendRecommendations, gradeOpenLegs, writeMarketPlattFile } from "./grading-run.js";
 import {
@@ -229,6 +237,8 @@ export async function runLivePipeline(
   let unionSlate: SlateGame[] = [];
   /** Full ESPN merge (incl. forward ET scan) for index forward metadata — not just publish slates. */
   let scoreboardMerged: SlateGame[] = [];
+  const scoreboardRaws: unknown[] = [];
+  let teamSeasonPpgByTeamId = new Map<string, number>();
   try {
     const b2b = createB2bScoreboardParser(fetchScoreboard);
     const todayEt = formatYyyymmddInZone(now, ET);
@@ -238,6 +248,7 @@ export async function runLivePipeline(
       fetchScoreboard(dateFromYyyymmdd(todayEt)),
       fetchScoreboard(dateFromYyyymmdd(yEt)),
     ]);
+    scoreboardRaws.push(boardToday, boardYesterday);
 
     b2b.seedEtDay(yEt, boardYesterday);
     let merged = dedupeGames(await b2b.parseScoreboardForEtDay(todayEt, boardToday));
@@ -259,6 +270,7 @@ export async function runLivePipeline(
       const t2Et = formatYyyymmddInZone(new Date(now.getTime() + 2 * 86400000), ET);
       try {
         const boardT2 = await fetchScoreboard(dateFromYyyymmdd(t2Et));
+        scoreboardRaws.push(boardT2);
         const parsed = await b2b.parseScoreboardForEtDay(t2Et, boardT2);
         merged = dedupeGames([...merged, ...parsed]);
         plan = planScoreboardSlates(merged, now);
@@ -276,6 +288,7 @@ export async function runLivePipeline(
         const et = formatYyyymmddInZone(d, ET);
         try {
           const board = await fetchScoreboard(dateFromYyyymmdd(et));
+          scoreboardRaws.push(board);
           const parsed = await b2b.parseScoreboardForEtDay(et, board);
           if (!parsed.length) continue;
           merged = dedupeGames([...merged, ...parsed]);
@@ -304,6 +317,19 @@ export async function runLivePipeline(
     console.log(
       `dual-slate: scoreboard empty · restored from disk today=${plan.today.length} tomorrow=${plan.tomorrow.length}`
     );
+  }
+  try {
+    const cachePath = path.join(outDir, TEAM_PPG_CACHE_FILE);
+    const prior = readJsonFile<TeamPpgCacheFile | null>(cachePath, null);
+    const next = applyScoreboardsToTeamPpgCache(
+      prior?.version === 1 ? prior : emptyTeamPpgCache(now),
+      scoreboardRaws
+    );
+    atomicWriteJsonSync(cachePath, next);
+    teamSeasonPpgByTeamId = teamPpgMapFromCache(next);
+    console.log(`team ppg cache: ${Object.keys(next.teams).length} teams tracked`);
+  } catch (e) {
+    console.warn("team ppg cache:", e instanceof Error ? e.message : e);
   }
   const slate = unionSlate;
 
@@ -376,7 +402,9 @@ export async function runLivePipeline(
         updatedAt: reportTime,
         reportTime,
       }));
-      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup);
+      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup, {
+        officialParsedOk: true,
+      });
     } else {
       if (pdfOutcome.blocked403) {
         console.log("nba pdf blocked (403), using ESPN injuries");
@@ -769,6 +797,7 @@ export async function runLivePipeline(
       rosterIds,
       oddsMap: expandOddsMapForPlayers(oddsMap, players.map((p) => p.name)),
       metaSources: sources,
+      teamSeasonPpgByTeamId,
     });
     try {
       const pull = await pullBudgetedOddsForSlate({
@@ -1005,6 +1034,7 @@ export async function runLivePipeline(
       defense: defenseBundle,
       matchupSignalsEnabled,
       positionRanks,
+      teamSeasonPpgByTeamId,
     });
     const forceOddsPullSucceeded = Boolean(forceOdds && oddsPullSucceeded);
     if (tip && (slateBest.size > 0 || forceOddsPullSucceeded)) {

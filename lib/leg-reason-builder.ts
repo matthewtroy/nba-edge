@@ -214,6 +214,8 @@ export function buildLegReasons(input: {
   slateDate?: string;
   slateGame?: SlateGame;
   playerHome?: boolean;
+  /** Team PPG this season from game scores (not player season avg). */
+  teamSeasonPpg?: number;
 }): LegReason[] {
   const byType = new Map<string, LegReason>();
 
@@ -259,7 +261,7 @@ export function buildLegReasons(input: {
     const imp = impliedPointsReasonPhrase(
       input.teamName ?? input.leg.team,
       input.slateGame,
-      input.seasonAvg?.pts,
+      input.teamSeasonPpg,
       input.playerHome === true
     );
     if (imp) put("context", imp.text);

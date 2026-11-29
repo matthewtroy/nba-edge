@@ -115,6 +115,7 @@ export function buildLegsForPlayer(
     returnContext?: PlayerReturnContext;
     slateGame?: import("./types.js").SlateGame;
     playerHome?: boolean;
+    teamSeasonPpg?: number;
   }
 ): PickLeg[] {
   const legs: PickLeg[] = [];
@@ -354,6 +355,7 @@ export function buildLegsForPlayer(
       positionRanks: ctx.positionRanks,
       slateGame: ctx.slateGame,
       playerHome: ctx.playerHome,
+      teamSeasonPpg: ctx.teamSeasonPpg,
     });
     leg.reasons = gateLegReasons(leg.reasons, leg.market, 3, leg.line);
     leg.reasonLine = topReasonLines(leg.reasons, 3);

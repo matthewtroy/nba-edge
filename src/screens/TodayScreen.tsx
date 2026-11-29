@@ -15,6 +15,7 @@ import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
 import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
 import { useAdminMode } from "../hooks/useAdminMode";
+import { StaleInjuryBanner } from "../components/StaleInjuryBanner";
 
 const ORDER = [
   "mainPlay",
@@ -146,6 +147,8 @@ export function TodayScreen({
           publishSkipReason={data.meta.publishSkipReason}
         />
       ) : null}
+
+      {isAdmin ? <StaleInjuryBanner data={data} /> : null}
 
       {building && !adminDraftPreview ? (
         <TomorrowSlateTease

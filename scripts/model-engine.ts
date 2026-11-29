@@ -77,6 +77,7 @@ export interface ModelRunInput {
   matchupSignalsEnabled?: boolean;
   slateTipDate?: string;
   positionRanks?: PlayerPositionRankMap;
+  teamSeasonPpgByTeamId?: Map<string, number>;
 }
 
 export function runModel(input: ModelRunInput): {
@@ -337,6 +338,7 @@ export function runModel(input: ModelRunInput): {
           returnContext: retCtx,
           slateGame: game,
           playerHome: home,
+          teamSeasonPpg: input.teamSeasonPpgByTeamId?.get(teamId),
         });
       for (const leg of newLegs) {
         if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;

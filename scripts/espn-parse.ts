@@ -196,6 +196,8 @@ function mapStatus(s: string): InjuryStatus {
   return STATUS_MAP[key] ?? "Questionable";
 }
 
+export const NOT_ON_OFFICIAL_REPORT_FLAG = "Not on parsed official report";
+
 export function mergeOfficialInjuries(
   espn: InjuryEntry[],
   official: {
@@ -205,13 +207,16 @@ export function mergeOfficialInjuries(
     reportTime?: string;
   }[],
   slateByTeam: Map<string, string>,
-  playerTeamLookup: Map<string, { teamId: string; teamName: string; playerId?: string }>
+  playerTeamLookup: Map<string, { teamId: string; teamName: string; playerId?: string }>,
+  opts?: { officialParsedOk?: boolean }
 ): InjuryEntry[] {
   const byPlayer = new Map<string, InjuryEntry>();
   for (const e of espn) byPlayer.set(normalizeName(e.playerName), e);
 
+  const officialKeys = new Set<string>();
   for (const o of official) {
     const key = normalizeName(o.name);
+    officialKeys.add(key);
     const team = [...playerTeamLookup.entries()].find(([k]) => k === key || o.name.includes(k))?.[1];
     const existing = byPlayer.get(key);
     const status = mapStatus(o.status);
@@ -230,6 +235,16 @@ export function mergeOfficialInjuries(
     const existingMs = Date.parse(existing?.reportTime ?? existing?.updatedAt ?? "");
     if (!existing || entryMs >= existingMs) {
       byPlayer.set(key, entry);
+    }
+  }
+
+  if (opts?.officialParsedOk) {
+    for (const [key, row] of byPlayer) {
+      if (officialKeys.has(key)) continue;
+      if (row.source !== "ESPN") continue;
+      const flags = new Set(row.adminFlags ?? []);
+      flags.add(NOT_ON_OFFICIAL_REPORT_FLAG);
+      byPlayer.set(key, { ...row, adminFlags: [...flags] });
     }
   }
   return [...byPlayer.values()];

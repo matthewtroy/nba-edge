@@ -104,6 +104,33 @@ export function listCandidateSlots(now: Date, maxSlots = 8): { ymd: string; hour
   });
 }
 
+const FETCH_TIMEOUT_MS = 20_000;
+const FETCH_RETRIES = 2;
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  tryLog: PdfTryLog[],
+  method: "HEAD" | "GET"
+): Promise<Response | null> {
+  for (let attempt = 0; attempt <= FETCH_RETRIES; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, { ...init, signal: ctrl.signal });
+      tryLog.push({ url, status: res.status, method });
+      return res;
+    } catch {
+      tryLog.push({ url, status: 0, method });
+      if (attempt >= FETCH_RETRIES) return null;
+      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
 async function downloadInjuryPdf(
   url: string,
   tryLog: PdfTryLog[]
@@ -113,25 +140,15 @@ async function downloadInjuryPdf(
     redirect: "follow" as const,
   };
   let status = 0;
-  try {
-    const head = await fetch(url, { method: "HEAD", ...opts });
-    status = head.status;
-    tryLog.push({ url, status: head.status, method: "HEAD" });
-  } catch {
-    tryLog.push({ url, status: 0, method: "HEAD" });
-  }
-  try {
-    const get = await fetch(url, { ...opts });
-    status = get.status;
-    tryLog.push({ url, status: get.status, method: "GET" });
-    if (!get.ok) return { buf: null, status };
-    const buf = Buffer.from(await get.arrayBuffer());
-    if (buf.length < 200) return { buf: null, status };
-    return { buf, status };
-  } catch {
-    tryLog.push({ url, status: 0, method: "GET" });
-    return { buf: null, status: 0 };
-  }
+  const head = await fetchWithTimeout(url, { method: "HEAD", ...opts }, tryLog, "HEAD");
+  if (head) status = head.status;
+  const get = await fetchWithTimeout(url, { ...opts }, tryLog, "GET");
+  if (!get) return { buf: null, status: 0 };
+  status = get.status;
+  if (!get.ok) return { buf: null, status };
+  const buf = Buffer.from(await get.arrayBuffer());
+  if (buf.length < 200) return { buf: null, status };
+  return { buf, status };
 }
 
 /** Fetch newest available official injury PDF (US Eastern slots). */
@@ -199,13 +216,24 @@ export async function fetchLatestInjuryPdf(
   };
 }
 
+/** Collapse page breaks / soft hyphens so "Banch-\nero,PaoloOut" still parses. */
+export function normalizePdfInjuryText(text: string): string {
+  return text
+    .replace(/\u00ad/g, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/-\s*\n\s*/g, "")
+    .replace(/\n+/g, "")
+    .replace(/\s{2,}/g, " ");
+}
+
 /** Parse "Last,FirstStatus" tuples from flattened PDF text */
 export function parsePdfInjuries(text: string): { name: string; status: string }[] {
+  const flat = normalizePdfInjuryText(text);
   const out: { name: string; status: string }[] = [];
   const seen = new Set<string>();
   const re =
     /([A-Za-z][A-Za-z'’\-\.]+),([A-Za-z][A-Za-z'’\-\.]*?)(Out|Doubtful|Questionable|Probable|Available)/g;
-  for (const m of text.matchAll(re)) {
+  for (const m of flat.matchAll(re)) {
     const name = `${m[2].trim()} ${m[1].trim()}`.replace(/\s+/g, " ");
     if (name.length < 4) continue;
     const status = capitalizeStatus(m[3]);

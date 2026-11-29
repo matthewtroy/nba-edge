@@ -10,6 +10,7 @@ import {
 } from "@lib/injuries-standalone";
 import { filterInjuryBlocks } from "@lib/injuries-search";
 import { InjuryStatusTransition } from "../components/InjuryStatusTransition";
+import { useAdminMode } from "../hooks/useAdminMode";
 
 interface Props {
   data: DataBundle;
@@ -61,6 +62,7 @@ export function InjuriesScreen({
   const nextBundle = useData(tomorrowDate ?? todayDate);
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
+  const isAdmin = useAdminMode();
 
   const blocks = useMemo(
     () =>
@@ -151,6 +153,9 @@ export function InjuriesScreen({
                       {viewerTimeFromIso(inj.reportTime ?? inj.updatedAt)} (
                       {inj.source})
                     </p>
+                    {isAdmin && inj.adminFlags?.length ? (
+                      <p className="text-[11px] text-amber-300/80 mt-0.5">{inj.adminFlags.join(" · ")}</p>
+                    ) : null}
                     {(inj.status === "Out" || inj.status === "Doubtful") && (
                       <TeammateInjuryEffects inj={inj} />
                     )}

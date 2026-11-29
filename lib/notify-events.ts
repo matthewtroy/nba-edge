@@ -12,6 +12,8 @@ export const NOTIFY_TYPES = {
   EVENING_PUBLISH: "5",
   /** Quiet-hours digest wrapper (5b). */
   QUIET_DIGEST: "5b",
+  /** Admin-only: injury JSON stale with game within 24h. */
+  STALE_INJURY_ADMIN: "6",
 } as const;
 
 export type NotifyTypeId = (typeof NOTIFY_TYPES)[keyof typeof NOTIFY_TYPES];
@@ -25,6 +27,7 @@ export const DEFAULT_NOTIFY_PREFS = {
     [NOTIFY_TYPES.INJURY_SINCE_CARD]: true,
     [NOTIFY_TYPES.EVENING_PUBLISH]: true,
     [NOTIFY_TYPES.QUIET_DIGEST]: true,
+    [NOTIFY_TYPES.STALE_INJURY_ADMIN]: false,
   },
   quietHoursStart: "23:00",
   quietHoursEnd: "07:00",

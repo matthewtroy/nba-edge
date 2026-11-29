@@ -3,7 +3,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 import webpush from "web-push";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { InjuryEntry } from "../lib/types.js";
+import type { InjuryEntry, SlateGame } from "../lib/types.js";
+import { injuryStaleAlert, INJURY_STALE_MS } from "../lib/injury-stale-alert.js";
 import {
   DEFAULT_NOTIFY_PREFS,
   NOTIFY_TYPES,
@@ -115,6 +116,16 @@ function loadSlateInjuries(date: string): { current: InjuryEntry[]; prior: Injur
   return { current, prior: [] };
 }
 
+function loadSlateGames(date: string): SlateGame[] {
+  const p = path.join(slateDataDir(outDir, date), "slate.json");
+  if (!fs.existsSync(p)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf8")) as SlateGame[];
+  } catch {
+    return [];
+  }
+}
+
 function buildInjuryEvents(
   slateDate: string,
   now: Date
@@ -189,6 +200,30 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
     index?.nextSlateDate;
   const events = slateDate ? buildInjuryEvents(slateDate, now) : { type1: [], type2: [], type4: [] };
 
+  let staleAlertBody: string | undefined;
+  let stalePeriodKey: string | undefined;
+  if (slateDate) {
+    const { current } = loadSlateInjuries(slateDate);
+    const slate = loadSlateGames(slateDate);
+    const metaPath = path.join(slateDataDir(outDir, slateDate), "meta.json");
+    let metaUpdated: string | undefined;
+    if (fs.existsSync(metaPath)) {
+      try {
+        metaUpdated = (JSON.parse(fs.readFileSync(metaPath, "utf8")) as { lastUpdated?: string })
+          .lastUpdated;
+      } catch {
+        /* ignore */
+      }
+    }
+    const alert = injuryStaleAlert(current, slate, now, metaUpdated);
+    if (alert.stale && alert.message) {
+      staleAlertBody = alert.message;
+      const freshMs = alert.freshAt ? Date.parse(alert.freshAt) : now.getTime();
+      const period = Math.floor((now.getTime() - freshMs) / INJURY_STALE_MS);
+      stalePeriodKey = `stale-inj-${slateDate}-${period}`;
+    }
+  }
+
   const pending: PendingPush[] = [];
   const officialPublished =
     opts.source === "pipeline" &&
@@ -258,6 +293,24 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
     }
     if (officialPublished && prefs.types[NOTIFY_TYPES.OFFICIAL_CARD]) {
       queue(NOTIFY_TYPES.OFFICIAL_CARD, "Official card", "Published for tonight", `card-${slateDate}`);
+    }
+
+    const adminDevice = prefs.adminDevice === true;
+    if (
+      staleAlertBody &&
+      stalePeriodKey &&
+      adminDevice &&
+      prefs.types[NOTIFY_TYPES.STALE_INJURY_ADMIN] &&
+      !alreadySent(state, row.user_id, NOTIFY_TYPES.STALE_INJURY_ADMIN, stalePeriodKey)
+    ) {
+      pending.push({
+        userId: row.user_id,
+        typeId: NOTIFY_TYPES.STALE_INJURY_ADMIN,
+        title: "Stale injury data",
+        body: staleAlertBody,
+        tag: stalePeriodKey,
+      });
+      markSent(state, row.user_id, NOTIFY_TYPES.STALE_INJURY_ADMIN, stalePeriodKey);
     }
 
     if (quiet && (state.quietDigest[row.user_id]?.length ?? 0) > 0) {

@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: nba-edge-pipeline
-  cancel-in-progress: false
+  group: nba-edge-injury-sweep
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -17,6 +17,7 @@ permissions:
 jobs:
   sweep:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     outputs:
       injury_changed: ${{ steps.sweep.outputs.injury_changed }}
     steps:

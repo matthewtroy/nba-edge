@@ -76,6 +76,7 @@ export interface SlateBundleInput {
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
+  teamSeasonPpgByTeamId?: Map<string, number>;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -142,6 +143,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     matchupSignalsEnabled: input.matchupSignalsEnabled,
     slateTipDate: tipDate,
     positionRanks: input.positionRanks,
+    teamSeasonPpgByTeamId: input.teamSeasonPpgByTeamId,
   });
 
   let { picks, multis, multisPayload, meta, whatChanged } = modelRun;

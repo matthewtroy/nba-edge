@@ -148,7 +148,9 @@ async function fetchInjuriesForSlate(
         updatedAt: reportTime,
         reportTime,
       }));
-      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup);
+      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup, {
+        officialParsedOk: true,
+      });
     }
   } catch {
     /* NBA PDF optional */

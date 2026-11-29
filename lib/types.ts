@@ -62,6 +62,8 @@ export interface InjuryEntry {
   firstObservedAt?: string;
   /** Teammate stat shifts when this player is Out/Doubtful (pipeline-published). */
   teammateEffects?: InjuryTeammateEffect[];
+  /** Admin UI only — e.g. missing from parsed official report. */
+  adminFlags?: string[];
 }
 
 export type SignalKey = "PRICE" | "MATCHUP" | "FORM" | "ANGLE";

@@ -18,13 +18,17 @@ const game: SlateGame = {
 };
 
 describe("implied team total reason", () => {
-  it("adds context when implied exceeds season avg by ≥3", () => {
-    const r = impliedPointsReasonPhrase("Spurs", game, 112, true);
+  it("adds context when implied exceeds team season avg by ≥3", () => {
+    const r = impliedPointsReasonPhrase("Spurs", game, 105, true);
     expect(r?.text).toContain("Spurs projected");
     expect(r?.text).toContain("+");
   });
 
   it("skips small gap", () => {
     expect(impliedPointsReasonPhrase("Spurs", game, 115, true)).toBeNull();
+  });
+
+  it("skips when fewer than 5 team games (undefined ppg)", () => {
+    expect(impliedPointsReasonPhrase("Spurs", game, undefined, true)).toBeNull();
   });
 });

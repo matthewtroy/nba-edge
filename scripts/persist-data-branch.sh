@@ -57,6 +57,15 @@ cp -a "$STAGING/." "$WT/public/data/" || {
   exit 0
 }
 
+LOCK_DIR="$ROOT/.git"
+mkdir -p "$LOCK_DIR"
+LOCK_FILE="$LOCK_DIR/data-persist.lock"
+exec 9>"$LOCK_FILE"
+if ! flock -w 120 9; then
+  PERSIST_WARN "could not acquire data-persist lock (120s)"
+  exit 0
+fi
+
 git -C "$WT" add public/data
 if git -C "$WT" diff --staged --quiet; then
   echo "persist data branch: no changes"
@@ -81,8 +90,22 @@ if [[ "${PERSIST_DRY_RUN:-}" = "1" ]]; then
   exit 0
 fi
 
-if ! git -C "$WT" push origin data; then
-  PERSIST_WARN "push to origin/data failed"
+PUSH_OK=0
+for attempt in 1 2 3 4; do
+  if git -C "$WT" push origin data; then
+    PUSH_OK=1
+    break
+  fi
+  PERSIST_WARN "push attempt $attempt failed — fetch/rebase data"
+  git -C "$ROOT" fetch origin data 2>/dev/null || true
+  if ! git -C "$WT" pull --rebase origin data 2>/dev/null; then
+    PERSIST_WARN "rebase onto origin/data failed"
+    break
+  fi
+  sleep $((attempt * 2))
+done
+if [[ "$PUSH_OK" -eq 0 ]]; then
+  PERSIST_WARN "push to origin/data failed after retries"
   exit 0
 fi
 
