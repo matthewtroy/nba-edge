@@ -19,7 +19,7 @@
       "jointN": 2,
       "combinedBoost": 0.8,
       "appliedBoost": 0.8,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
+      "loggedAt": "2026-11-29T10:48:34.722Z",
       "actualStat": 28
     },
     {
@@ -40,48 +40,8 @@
       "jointN": 2,
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
+      "loggedAt": "2026-11-29T10:48:34.722Z",
       "actualStat": 11
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4712896",
-      "playerName": "Noah Clowney",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 2.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.2,
-      "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
-      "actualStat": 17
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4702177",
-      "playerName": "Keon Ellis",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 0.7
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 0.7,
-      "appliedBoost": 0.7,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
-      "actualStat": 7
     },
     {
       "slateDate": "2026-11-29",
@@ -101,8 +61,48 @@
       "jointN": 2,
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
+      "loggedAt": "2026-11-29T10:48:34.722Z",
       "actualStat": 15
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "4712896",
+      "playerName": "Noah Clowney",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5279130",
+          "playerName": "Nolan Traore",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 2.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.2,
+      "appliedBoost": 2.2,
+      "loggedAt": "2026-11-29T10:48:34.722Z",
+      "actualStat": 17
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "4702177",
+      "playerName": "Keon Ellis",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5279130",
+          "playerName": "Nolan Traore",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 0.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-11-29T10:48:34.722Z",
+      "actualStat": 7
     },
     {
       "slateDate": "2026-11-29",
@@ -121,28 +121,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:19:51.546Z",
-      "actualStat": 7
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4871145",
-      "playerName": "Josh Giddey",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
-          "stat": "ast",
-          "n": 5,
-          "individualEffect": 1.5
-        }
-      ],
-      "method": "joint",
-      "jointN": 3,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.722Z",
       "actualStat": 7
     },
     {
@@ -163,7 +142,7 @@
       "jointN": 4,
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 8
     },
     {
@@ -191,7 +170,7 @@
       "jointN": 4,
       "combinedBoost": 1,
       "appliedBoost": 1,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 24
     },
     {
@@ -211,8 +190,29 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 10
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "4871145",
+      "playerName": "Josh Giddey",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "2595516",
+          "playerName": "Norman Powell",
+          "stat": "ast",
+          "n": 5,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-11-29T10:48:34.866Z",
+      "actualStat": 7
     },
     {
       "slateDate": "2026-11-29",
@@ -239,7 +239,7 @@
       "jointN": 4,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 9
     },
     {
@@ -267,7 +267,7 @@
       "jointN": 4,
       "combinedBoost": 2,
       "appliedBoost": 2,
-      "loggedAt": "2026-11-29T10:19:51.760Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 10
     },
     {
@@ -287,47 +287,7 @@
       "method": "sum",
       "combinedBoost": 0.9,
       "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T10:19:51.761Z",
-      "actualStat": 9
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4222252",
-      "playerName": "Isaiah Hartenstein",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "ast",
-          "n": 11,
-          "individualEffect": 1.3
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.3,
-      "appliedBoost": 1.3,
-      "loggedAt": "2026-11-29T10:19:52.475Z",
-      "actualStat": 6
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4683778",
-      "playerName": "Jared McCain",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "pts",
-          "n": 11,
-          "individualEffect": 2.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.2,
-      "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:19:52.475Z",
+      "loggedAt": "2026-11-29T10:48:34.866Z",
       "actualStat": 9
     },
     {
@@ -347,8 +307,69 @@
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2026-11-29T10:19:52.476Z",
+      "loggedAt": "2026-11-29T10:48:35.384Z",
       "actualStat": 32
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "4683778",
+      "playerName": "Jared McCain",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432823",
+          "playerName": "Jaylin Williams",
+          "stat": "pts",
+          "n": 11,
+          "individualEffect": 2.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.2,
+      "appliedBoost": 2.2,
+      "loggedAt": "2026-11-29T10:48:35.384Z",
+      "actualStat": 9
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "4222252",
+      "playerName": "Isaiah Hartenstein",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "4432823",
+          "playerName": "Jaylin Williams",
+          "stat": "ast",
+          "n": 11,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-11-29T10:48:35.384Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-11-29",
+      "playerId": "2991350",
+      "playerName": "Alex Caruso",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5174983",
+          "playerName": "Aday Mara",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-11-29T10:48:35.384Z",
+      "actualStat": 11
     },
     {
       "slateDate": "2026-11-29",
@@ -375,29 +396,8 @@
       "jointN": 4,
       "combinedBoost": 2.2,
       "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:19:52.476Z",
+      "loggedAt": "2026-11-29T10:48:35.384Z",
       "actualStat": 13
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "2991350",
-      "playerName": "Alex Caruso",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5174983",
-          "playerName": "Aday Mara",
-          "stat": "pts",
-          "n": 2,
-          "individualEffect": 0.6
-        }
-      ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 0.6,
-      "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:19:52.476Z",
-      "actualStat": 11
     },
     {
       "slateDate": "2026-11-29",
@@ -424,36 +424,8 @@
       "jointN": 3,
       "combinedBoost": 1.1,
       "appliedBoost": 0.8,
-      "loggedAt": "2026-11-29T10:19:52.476Z",
+      "loggedAt": "2026-11-29T10:48:35.384Z",
       "actualStat": 3
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4903027",
-      "playerName": "Cedric Coward",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4431785",
-          "playerName": "Scotty Pippen Jr.",
-          "stat": "pts",
-          "n": 15,
-          "individualEffect": 1.7
-        },
-        {
-          "playerId": "5105550",
-          "playerName": "GG Jackson",
-          "stat": "pts",
-          "n": 8,
-          "individualEffect": 2.8
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.8,
-      "appliedBoost": 1.8,
-      "loggedAt": "2026-11-29T10:19:53.997Z",
-      "actualStat": 14
     },
     {
       "slateDate": "2026-11-30",
@@ -461,6 +433,13 @@
       "playerName": "Kris Murray",
       "stat": "pts",
       "outSplits": [
+        {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.6
+        },
         {
           "playerId": "5105550",
           "playerName": "GG Jackson",
@@ -473,7 +452,28 @@
       "jointN": 4,
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:19:53.997Z",
+      "loggedAt": "2026-11-29T10:48:44.738Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "4781746",
+      "playerName": "Javon Small",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-11-29T10:48:44.738Z",
       "actualStat": 8
     },
     {
@@ -490,6 +490,13 @@
           "individualEffect": 1.3
         },
         {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.5
+        },
+        {
           "playerId": "5105550",
           "playerName": "GG Jackson",
           "stat": "pts",
@@ -501,7 +508,7 @@
       "jointN": 4,
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-11-29T10:19:53.998Z",
+      "loggedAt": "2026-11-29T10:48:44.738Z",
       "actualStat": 16
     },
     {
@@ -521,8 +528,43 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:53.998Z",
+      "loggedAt": "2026-11-29T10:48:44.738Z",
       "actualStat": 4
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "4903027",
+      "playerName": "Cedric Coward",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4431785",
+          "playerName": "Scotty Pippen Jr.",
+          "stat": "pts",
+          "n": 15,
+          "individualEffect": 1.7
+        },
+        {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.8
+        },
+        {
+          "playerId": "5105550",
+          "playerName": "GG Jackson",
+          "stat": "pts",
+          "n": 8,
+          "individualEffect": 2.8
+        }
+      ],
+      "method": "joint",
+      "jointN": 4,
+      "combinedBoost": 1.8,
+      "appliedBoost": 1.8,
+      "loggedAt": "2026-11-29T10:48:44.738Z",
+      "actualStat": 14
     },
     {
       "slateDate": "2026-11-30",
@@ -542,8 +584,29 @@
       "jointN": 12,
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:54.770Z",
+      "loggedAt": "2026-11-29T10:48:46.100Z",
       "actualStat": 8
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4066336",
+          "playerName": "Lauri Markkanen",
+          "stat": "pts",
+          "n": 9,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "joint",
+      "jointN": 9,
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-11-29T10:48:46.100Z",
+      "actualStat": 12
     },
     {
       "slateDate": "2026-11-30",
@@ -570,7 +633,7 @@
       "jointN": 12,
       "combinedBoost": 3.6,
       "appliedBoost": 3,
-      "loggedAt": "2026-11-29T10:19:54.770Z",
+      "loggedAt": "2026-11-29T10:48:46.100Z",
       "actualStat": 18
     },
     {
@@ -598,7 +661,7 @@
       "jointN": 12,
       "combinedBoost": 3.8,
       "appliedBoost": 3.8,
-      "loggedAt": "2026-11-29T10:19:54.771Z",
+      "loggedAt": "2026-11-29T10:48:46.100Z",
       "actualStat": 20
     },
     {
@@ -619,7 +682,7 @@
       "jointN": 12,
       "combinedBoost": 1,
       "appliedBoost": 1,
-      "loggedAt": "2026-11-29T10:19:54.771Z",
+      "loggedAt": "2026-11-29T10:48:46.100Z",
       "actualStat": 5
     },
     {
@@ -647,49 +710,8 @@
       "jointN": 12,
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-11-29T10:19:54.771Z",
+      "loggedAt": "2026-11-29T10:48:46.100Z",
       "actualStat": 12
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4397077",
-      "playerName": "Jaxson Hayes",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "pts",
-          "n": 9,
-          "individualEffect": 1.2
-        }
-      ],
-      "method": "joint",
-      "jointN": 9,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:54.771Z",
-      "actualStat": 12
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "3062679",
-      "playerName": "Josh Hart",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "3934719",
-          "playerName": "OG Anunoby",
-          "stat": "ast",
-          "n": 4,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:19:55.362Z",
-      "actualStat": 11
     },
     {
       "slateDate": "2026-11-30",
@@ -708,8 +730,28 @@
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-11-29T10:19:55.362Z",
+      "loggedAt": "2026-11-29T10:48:47.115Z",
       "actualStat": 21
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "3062679",
+      "playerName": "Josh Hart",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "3934719",
+          "playerName": "OG Anunoby",
+          "stat": "ast",
+          "n": 4,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-11-29T10:48:47.115Z",
+      "actualStat": 11
     },
     {
       "slateDate": "2026-11-30",
@@ -728,7 +770,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:19:55.362Z",
+      "loggedAt": "2026-11-29T10:48:47.115Z",
       "actualStat": 19
     },
     {
@@ -748,7 +790,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:19:56.029Z",
+      "loggedAt": "2026-11-29T10:48:48.293Z",
       "actualStat": 10
     },
     {
@@ -768,7 +810,7 @@
       "method": "sum",
       "combinedBoost": 2.8,
       "appliedBoost": 2.8,
-      "loggedAt": "2026-11-29T10:19:56.029Z",
+      "loggedAt": "2026-11-29T10:48:48.293Z",
       "actualStat": 33
     },
     {
@@ -788,7 +830,7 @@
       "method": "sum",
       "combinedBoost": 3.7,
       "appliedBoost": 3.7,
-      "loggedAt": "2026-11-29T10:19:57.104Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 16
     },
     {
@@ -808,7 +850,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:19:57.104Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 9
     },
     {
@@ -828,7 +870,7 @@
       "method": "sum",
       "combinedBoost": 2.7,
       "appliedBoost": 2.7,
-      "loggedAt": "2026-11-29T10:19:57.105Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 9
     },
     {
@@ -848,7 +890,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:19:57.105Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 7
     },
     {
@@ -868,7 +910,7 @@
       "method": "sum",
       "combinedBoost": 0.9,
       "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T10:19:57.105Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 9
     },
     {
@@ -895,7 +937,7 @@
       "method": "sum",
       "combinedBoost": 4.7,
       "appliedBoost": 4.7,
-      "loggedAt": "2026-11-29T10:19:57.105Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 32
     },
     {
@@ -915,7 +957,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:19:57.105Z",
+      "loggedAt": "2026-11-29T10:48:50.188Z",
       "actualStat": 8
     }
   ]

@@ -1,6 +1,72 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4433083-ast-5",
+        "4277956-3pm-2",
+        "4278053-pts-15"
+      ],
+      "combinedProbability": 0.31782718800000004,
+      "combinedFairPrice": 3.15,
+      "combinedTakeAt": 3.4,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.11,
+      "bookieTotals": {
+        "Sportsbet": 5.51,
+        "Ladbrokes": 6.11,
+        "Neds": 6.11
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "legs": [
+        "4433083-ast-7",
+        "4277956-3pm-3",
+        "4278053-pts-20"
+      ],
+      "combinedProbability": 0.061737998,
+      "combinedFairPrice": 16.2,
+      "combinedTakeAt": 17.5,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 39.9,
+      "bookieTotals": {
+        "TABtouch": 38.15,
+        "Ladbrokes": 39.9,
+        "Neds": 39.9,
+        "Unibet": 37.59
+      },
+      "summary": "Main Play +1 rung when Main leg ≤$4 at bookie, else same rung",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "4903027-pts-15",
+        "4433083-ast-5"
+      ],
+      "combinedProbability": 0.58599,
+      "combinedFairPrice": 1.71,
+      "combinedTakeAt": 1.85,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 2.54,
+      "bookieTotals": {
+        "Sportsbet": 2.48,
+        "Ladbrokes": 2.54,
+        "Neds": 2.54,
+        "Betr": 2.42,
+        "Picklebet": 2.43,
+        "Bet Right": 2.43
+      },
+      "summary": "Best 2–5 leg same-game multi · min $2 · edge curve",
+      "cardTier": "diamond"
+    },
+    {
       "type": "q1Multi",
       "label": "Q1 Multi",
       "legs": [
@@ -21,34 +87,47 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "Only 0 legs meet fair 1.40–2.50, p≥0.60 (need 2–3)"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No bookie with 2+ Double Up legs at edge (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Gate: Best Double Up: bookie total 2.36 not $1.8–$2.2 (legs: Jamal Murray Over 19.5 pts, Cam Spencer Over 4.5 ast)",
+      "players": [
+        "Jamal Murray",
+        "Cam Spencer"
+      ]
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (no bookie covers all 10 games; pool =0; missing @ Sportsbet: MIA @ CLE, LAL @ MEM, BOS @ SAS, PHX @ UTA, ORL @ DET, ATL @ NYK, DEN @ TOR, NOP @ POR, LAC @ GSW, MIN @ SAC)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No same-game SGM @ ≥$2 + edge curve (eligible 560, best pool =0, games 0)"
+      "reason": "Gate: Cross-Game: leg fails cross SGM eligibility (legs: Donovan Mitchell Over 19.5 pts, Bam Adebayo Over 14.5 pts, Luka Doncic Over 4.5 ast, Quentin Grimes Over 0.5 3PM, Jayson Tatum Over 19.5 pts, Stephon Castle Over 4.5 ast, Keyonte George Over 4.5 ast, Desmond Bane Over 2.5 3PM, Karl-Anthony Towns Over 14.5 pts, Jalen Brunson Over 19.5 pts, Christian Braun Over 9.5 pts, Jamal Murray Over 19.5 pts, Jeremiah Fears Over 4.5 ast, Zion Williamson Over 14.5 pts, Brook Lopez Over 0.5 3PM, Rui Hachimura Over 0.5 3PM, Darius Acuff Jr. Over 4.5 ast, Keegan Murray Over 9.5 pts)",
+      "players": [
+        "Donovan Mitchell",
+        "Bam Adebayo",
+        "Luka Doncic",
+        "Quentin Grimes",
+        "Jayson Tatum",
+        "Stephon Castle",
+        "Keyonte George",
+        "Desmond Bane",
+        "Karl-Anthony Towns",
+        "Jalen Brunson",
+        "Christian Braun",
+        "Jamal Murray",
+        "Jeremiah Fears",
+        "Zion Williamson",
+        "Brook Lopez",
+        "Rui Hachimura",
+        "Darius Acuff Jr.",
+        "Keegan Murray"
+      ]
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No angle longshot @ one bookie ($30–150, 2–4 legs, edge or narrative)"
+      "reason": "Gate: Longshot: take-at 25.58 not 30–150 (legs: James Harden Over 29.5 pts, Victor Wembanyama Over 39.5 pts)",
+      "players": [
+        "James Harden",
+        "Victor Wembanyama"
+      ]
     }
   ]
 }
