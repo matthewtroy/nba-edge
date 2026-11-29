@@ -260,3 +260,37 @@ export function summarizeEvidenceTable(rows: SettledAngleRow[]): {
 
   return { combined, byMarket, note };
 }
+
+export function summarizeValueOnlyEvidence(
+  picks: PickLeg[],
+  rows: SettledAngleRow[]
+): Record<
+  EvidenceBucket,
+  { legs: number; hits: number; hitRate: number; avgModelP: number; roi: number }
+> {
+  const pickById = new Map(picks.map((p) => [p.id, p]));
+  const empty = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    MATCHUP_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    PRICE_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+  };
+  for (const r of rows) {
+    if (r.result === "other" || !r.matchedPick) continue;
+    const pick = pickById.get(r.id);
+    if (!pick?.bestPrice || pick.bestPrice <= 1) continue;
+    const ev = pick.probability * pick.bestPrice - 1;
+    if (ev < 0.08 - 1e-9) continue;
+    const bucket = evidenceBucketForClassification(r.classification);
+    const b = empty[bucket];
+    b.legs += 1;
+    b.roi += r.profitUnits;
+    b.avgModelP += r.modelP;
+    if (r.result === "hit") b.hits += 1;
+  }
+  for (const b of Object.values(empty)) {
+    b.hitRate = b.legs ? b.hits / b.legs : 0;
+    b.avgModelP = b.legs ? b.avgModelP / b.legs : 0;
+  }
+  return empty;
+}

@@ -56,6 +56,13 @@ import {
   applyAngleFirstPickTags,
   buildAngleFirstContext,
 } from "../lib/angle-first-official.js";
+import { buildTeamMinutesForecast } from "../lib/minutes-forecast.js";
+import {
+  applyRoleAdjustedRates,
+  projectFromForecastMinutes,
+  isHubPasser,
+} from "../lib/role-adjusted-projection.js";
+import { isOutOrDoubtful } from "../lib/injury-match.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -258,6 +265,73 @@ export function runModel(input: ModelRunInput): {
     );
     for (const [pid, ctx] of teamReturnCtx) {
       returnContextByPlayer.set(pid, ctx);
+    }
+
+    const minutesForecast = buildTeamMinutesForecast({
+      teamId,
+      gameId: teamGame?.id ?? players[0]!.gameId,
+      players: profiles,
+      injuries: teamInjuries,
+      gameLogsByPlayer,
+      rosterIds: input.rosterIds,
+    });
+    const applyMinutesForecast = teamInjuries.some(
+      (i) =>
+        isOutOrDoubtful(i.status) ||
+        i.status === "Questionable" ||
+        i.status === "Probable"
+    );
+    const usageOuts = teamInjuries
+      .filter((i) => isOutOrDoubtful(i.status))
+      .map((i) => {
+        const plogs = gameLogsByPlayer.get(i.playerId) ?? [];
+        const fga = plogs
+          .slice(0, 10)
+          .reduce((s, g) => s + (g.fga ?? g.pts * 0.45), 0);
+        const mins = plogs.slice(0, 10).reduce((s, g) => s + g.minutes, 0);
+        return {
+          absentPlayerId: i.playerId,
+          absentName: i.playerName,
+          absentUsageShare: mins > 0 ? fga / mins : 0.4,
+        };
+      });
+    if (!applyMinutesForecast) {
+      // healthy team — keep injury-redistribution minutes/stats
+    }
+    for (const [pid, fc] of minutesForecast) {
+      if (!applyMinutesForecast) break;
+      if (outIds.has(pid) || fc.forecastMinutes < 8) continue;
+      if (Math.abs(fc.delta) < 1 && fc.reasonChain.length === 0) continue;
+      const adj = adjusted.get(pid);
+      const r = rates.get(pid);
+      if (!adj || !r) continue;
+      const player = profiles.find((x) => x.id === pid);
+      if (!player) continue;
+      const { rates: adjRates, notes } = applyRoleAdjustedRates({
+        playerId: pid,
+        rates: r,
+        forecast: fc,
+        logs: player.gameLogs,
+        position: player.position,
+        usageOuts,
+        hubPasser: isHubPasser(player.gameLogs, player.position),
+      });
+      rates.set(pid, adjRates);
+      const mins = Math.min(42, fc.forecastMinutes);
+      const projected = projectFromForecastMinutes(adjRates, mins);
+      adjusted.set(pid, {
+        ...adj,
+        ...projected,
+        minutes: mins,
+      });
+      const arr = reasons.get(pid) ?? [];
+      for (const c of fc.reasonChain) {
+        if (!arr.includes(c)) arr.push(c);
+      }
+      for (const n of notes) {
+        if (!arr.includes(n)) arr.push(n);
+      }
+      reasons.set(pid, arr);
     }
 
     for (const p of players) {

@@ -18,10 +18,13 @@ import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 export const PRICE_ONLY_TAG = "Price only";
 export const PRICE_ONLY_ADMIN_NOTE = "Angle-first: Price only (not on official card)";
 
+import type { PlayerMinutesForecast } from "./minutes-forecast.js";
+
 export interface AngleFirstContext extends PeckingBuildContext {
   defense?: DefenseRatingsBundle;
   defendingTeamIdByPlayer?: Map<string, string>;
   positionByPlayer?: Map<string, string>;
+  minutesForecasts?: Map<string, PlayerMinutesForecast>;
 }
 
 export function buildAngleFirstContext(input: {
@@ -30,6 +33,7 @@ export function buildAngleFirstContext(input: {
   logsByPlayer?: Map<string, import("./types.js").PlayerGameLog[]>;
   defense?: DefenseRatingsBundle;
   playerMeta?: Map<string, { defendingTeamId?: string; position?: string }>;
+  minutesForecasts?: Map<string, PlayerMinutesForecast>;
 }): AngleFirstContext {
   const defendingTeamIdByPlayer = new Map<string, string>();
   const positionByPlayer = new Map<string, string>();
@@ -45,6 +49,7 @@ export function buildAngleFirstContext(input: {
     defense: input.defense,
     defendingTeamIdByPlayer,
     positionByPlayer,
+    minutesForecasts: input.minutesForecasts,
   };
 }
 

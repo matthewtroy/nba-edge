@@ -14,8 +14,14 @@ import {
   settledAngleRows,
   summarizeSettledRows,
   summarizeEvidenceTable,
+  summarizeValueOnlyEvidence,
   type EvidenceBucket,
 } from "./angle-history-mapper.js";
+import {
+  buildMinutesForecastsForPicks,
+  minutesMaeBySituation,
+} from "./minutes-forecast-slate.js";
+import { anglesWithoutPrices } from "./minutes-forecast-angle.js";
 import { matchupCountsAsAngle } from "./angle-first-config.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 
@@ -56,7 +62,23 @@ export type AngleAuditResult = {
     >;
     bySlate: Record<string, ReturnType<typeof summarizeEvidenceTable>["combined"]>;
   };
-  spotCheckDetails: Record<string, { detected: boolean; why: string }>;
+  spotCheckDetails: Record<
+    string,
+    {
+      pass: boolean;
+      detected: boolean;
+      why: string;
+      baselineMin?: number;
+      forecastMin?: number;
+      angleText?: string;
+    }
+  >;
+  valueOnlyEvidence: Record<
+    EvidenceBucket,
+    { legs: number; hits: number; hitRate: number; avgModelP: number; roi: number }
+  >;
+  minutesMae: Record<string, { n: number; mae: number }>;
+  anglesWithoutPrices: { playerName: string; market: string; angleText: string }[];
   rootCauses: string[];
 };
 
@@ -123,12 +145,14 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   }
 
   const { logsByPlayer, playerMeta } = playersMetaFromOffline(picks, slate);
+  const minutesForecasts = buildMinutesForecastsForPicks(picks, injuries, logsByPlayer);
   const ctx = buildAngleFirstContext({
     picks,
     injuries,
     logsByPlayer,
     defense,
     playerMeta,
+    minutesForecasts,
   });
 
   const byMarket: AngleAuditResult["coverage"]["byMarket"] = {};
@@ -233,37 +257,65 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
 
   const danielsPecking = spotPeckingBlocked(picks, ctx, "Dyson Daniels", "reb", 10);
   const spotCheckDetails = {
-    derik_queen_reb_zion: spotAbsenceDetail(
+    derik_queen_reb_zion: spotForecastCheck(
       picks,
       ctx,
+      minutesForecasts,
       "Derik Queen",
       "reb",
-      "Zion"
+      "Zion",
+      "ABSENCE"
     ),
-    det_orl_bigs_duren: spotAbsenceDetail(
+    det_orl_bigs_duren: spotForecastCheck(
       picks,
       ctx,
+      minutesForecasts,
       undefined,
       "reb",
       "Duren",
+      "ABSENCE",
       /Duren|DET|ORL|Magic|Pistons/i
     ),
-    lac_guards_beal: spotAbsenceDetail(
+    lac_guards_beal: spotForecastCheck(
       picks,
       ctx,
+      minutesForecasts,
       undefined,
       "ast",
       "Beal",
+      "ABSENCE",
       /Beal|Clippers|LAC/i
     ),
-    nyk_hart_wings: spotAbsenceDetail(
+    nyk_hart_wings: spotForecastCheck(
       picks,
       ctx,
+      minutesForecasts,
       undefined,
       "pts",
       "Hart",
+      "ABSENCE",
       /Hart|Knicks|NYK/i
     ),
+    grimes_ast_reaves_return: spotForecastCheck(
+      picks,
+      ctx,
+      minutesForecasts,
+      "Quentin Grimes",
+      "ast",
+      "Reaves",
+      "ROLE",
+      /Grimes|76ers|Philly/i
+    ),
+    nurkic_return_hub: spotForecastCheck(
+      picks,
+      ctx,
+      minutesForecasts,
+      /Nurkic|Nurkić/i,
+      "ast",
+      "Nurkic",
+      "ROLE"
+    ),
+    daniels_reb_no_spurious: spotDanielsNoAngle(picks, ctx, minutesForecasts),
   };
 
   const spotChecks = {
@@ -274,8 +326,12 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
         .some((l) =>
           classifyLegAngleFirst(l, ctx).angles.some((a) => a.kind === "ROLE")
         ),
-    star_out_beneficiary_absence: spotCheckDetails.derik_queen_reb_zion.detected,
+    star_out_beneficiary_absence: spotCheckDetails.derik_queen_reb_zion.pass,
   };
+
+  const adminUnpriced = anglesWithoutPrices(picks, minutesForecasts, (leg) =>
+    classifyLegAngleFirst(leg, ctx)
+  );
 
   const acceptancePass =
     allTypesBuildOrExplained &&
@@ -285,6 +341,17 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
 
   const settled: AngleAuditResult["settled"] = {};
   const evidenceBySlate: AngleAuditResult["evidence"]["bySlate"] = {};
+  let valueOnlyCombined: AngleAuditResult["valueOnlyEvidence"] = {
+    ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    MATCHUP_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+    PRICE_ONLY: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0 },
+  };
+  const minutesMaeAcc: Record<string, { n: number; sum: number }> = {
+    normal: { n: 0, sum: 0 },
+    absence_beneficiary: { n: 0, sum: 0 },
+    return_ramp: { n: 0, sum: 0 },
+  };
   let evidenceCombined: ReturnType<typeof summarizeEvidenceTable>["combined"] = {
     ABSENCE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
     ROLE: { legs: 0, hits: 0, hitRate: 0, avgModelP: 0, roi: 0, clvSamples: 0, clvAvg: 0 },
@@ -315,13 +382,46 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   for (const date of SETTLED) {
     try {
       const { picks: dayPicks } = runOfflineSlate(date, cache);
+      let dayInjuries: InjuryEntry[] = [];
+      try {
+        dayInjuries = JSON.parse(
+          fromDataBranch(`public/data/${date}/injuries.json`)
+        ) as InjuryEntry[];
+      } catch {
+        dayInjuries = [];
+      }
+      const dayForecasts = buildMinutesForecastsForPicks(
+        dayPicks,
+        dayInjuries,
+        logsFromCache
+      );
+      const actualMinutes = new Map<string, number>();
+      for (const p of dayPicks) {
+        const log = (logsFromCache.get(p.playerId) ?? []).find((g) => g.date.startsWith(date));
+        if (log) actualMinutes.set(p.playerId, log.minutes);
+      }
+      const mae = minutesMaeBySituation(dayForecasts, actualMinutes);
+      for (const [sit, row] of Object.entries(mae)) {
+        const acc = minutesMaeAcc[sit];
+        if (!acc || row.n === 0) continue;
+        acc.n += row.n;
+        acc.sum += row.mae * row.n;
+      }
       const rows = settledAngleRows({
         date,
         historyLegs: allHistory,
         picks: dayPicks,
         logsByPlayer: logsFromCache,
+        injuries: dayInjuries,
       });
       const ev = summarizeEvidenceTable(rows);
+      const vo = summarizeValueOnlyEvidence(dayPicks, rows);
+      for (const b of Object.keys(valueOnlyCombined) as EvidenceBucket[]) {
+        valueOnlyCombined[b].legs += vo[b].legs;
+        valueOnlyCombined[b].hits += vo[b].hits;
+        valueOnlyCombined[b].roi += vo[b].roi;
+        valueOnlyCombined[b].avgModelP += vo[b].avgModelP * vo[b].legs;
+      }
       evidenceBySlate[date] = ev.combined;
       for (const b of Object.keys(evidenceCombined) as EvidenceBucket[]) {
         evidenceCombined[b].legs += ev.combined[b].legs;
@@ -350,6 +450,15 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     const c = evidenceCombined[b];
     c.hitRate = c.legs ? c.hits / c.legs : 0;
     c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
+  }
+  for (const b of Object.keys(valueOnlyCombined) as EvidenceBucket[]) {
+    const c = valueOnlyCombined[b];
+    c.hitRate = c.legs ? c.hits / c.legs : 0;
+    c.avgModelP = c.legs ? c.avgModelP / c.legs : 0;
+  }
+  const minutesMae: AngleAuditResult["minutesMae"] = {};
+  for (const [sit, acc] of Object.entries(minutesMaeAcc)) {
+    minutesMae[sit] = { n: acc.n, mae: acc.n ? acc.sum / acc.n : 0 };
   }
 
   return {
@@ -381,6 +490,9 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
       bySlate: evidenceBySlate,
     },
     spotCheckDetails,
+    valueOnlyEvidence: valueOnlyCombined,
+    minutesMae,
+    anglesWithoutPrices: adminUnpriced.slice(0, 25),
     rootCauses,
   };
 }
@@ -403,40 +515,74 @@ function spotPeckingBlocked(
   return peckingVerdictForLeg(leg, ctx).blocked;
 }
 
-function spotAbsenceDetail(
+function spotForecastCheck(
   picks: PickLeg[],
   ctx: ReturnType<typeof buildAngleFirstContext>,
-  playerName: string | undefined,
+  forecasts: ReturnType<typeof buildMinutesForecastsForPicks>,
+  playerName: string | RegExp | undefined,
   market: string,
   absentHint: string,
+  wantKind: "ABSENCE" | "ROLE",
   teamFilter?: RegExp
-): { detected: boolean; why: string } {
+): AngleAuditResult["spotCheckDetails"][string] {
   const pool = picks.filter((p) => {
     if (p.market !== market) return false;
-    if (playerName && p.playerName !== playerName) return false;
+    if (playerName instanceof RegExp) {
+      if (!playerName.test(p.playerName)) return false;
+    } else if (playerName && p.playerName !== playerName) return false;
     if (teamFilter && !teamFilter.test(`${p.team} ${p.opponent} ${p.playerName}`)) {
       return false;
     }
-    return p.bestPrice != null && p.bestPrice > 1;
+    return true;
   });
   if (!pool.length) {
-    return { detected: false, why: `no priced ${market} leg for ${playerName ?? absentHint}` };
-  }
-  const leg = pool.find((p) => p.line >= 5) ?? pool[0]!;
-  const cls = classifyLegAngleFirst(leg, ctx);
-  const abs = cls.angles.filter((a) => a.kind === "ABSENCE");
-  if (abs.length) {
     return {
-      detected: true,
-      why: `${leg.playerName} ${market} ${leg.line}: ${abs[0]!.evidence ?? abs[0]!.text.slice(0, 60)}`,
+      pass: false,
+      detected: false,
+      why: `no ${market} leg for ${String(playerName ?? absentHint)}`,
     };
   }
-  const injNote = leg.reasons.find((r) => new RegExp(absentHint, "i").test(r.text));
+  const leg = pool.find((p) => p.bestPrice != null && p.bestPrice > 1) ?? pool[0]!;
+  const fc = forecasts.get(leg.playerId);
+  const cls = classifyLegAngleFirst(leg, ctx);
+  const hit = cls.angles.some((a) => a.kind === wantKind);
+  const angleText = cls.angles[0]?.text;
   return {
-    detected: false,
-    why: injNote
-      ? `reason present but no angle (${injNote.text.slice(0, 50)})`
-      : `no ABSENCE angle; ${absentHint} uplift below threshold or baked in window`,
+    pass: hit,
+    detected: hit,
+    baselineMin: fc?.baselineMinutes,
+    forecastMin: fc?.forecastMinutes,
+    angleText,
+    why: hit
+      ? `${leg.playerName}: ${fc?.baselineMinutes?.toFixed(0) ?? "?"}→${fc?.forecastMinutes?.toFixed(0) ?? "?"} min · ${angleText?.slice(0, 70)}`
+      : `no ${wantKind}; forecast Δ=${fc?.delta?.toFixed(1) ?? "?"}`,
+  };
+}
+
+function spotDanielsNoAngle(
+  picks: PickLeg[],
+  ctx: ReturnType<typeof buildAngleFirstContext>,
+  forecasts: ReturnType<typeof buildMinutesForecastsForPicks>
+): AngleAuditResult["spotCheckDetails"][string] {
+  const leg = picks.find(
+    (p) => p.playerName === "Dyson Daniels" && p.market === "reb" && p.line === 10
+  );
+  if (!leg) {
+    return { pass: true, detected: false, why: "no Daniels 10+ reb leg on slate" };
+  }
+  const fc = forecasts.get(leg.playerId);
+  const cls = classifyLegAngleFirst(leg, ctx);
+  const spurious = cls.angles.some((a) => a.kind === "ABSENCE");
+  const ok = !spurious && Math.abs(fc?.delta ?? 0) < 4;
+  return {
+    pass: ok,
+    detected: !ok,
+    baselineMin: fc?.baselineMinutes,
+    forecastMin: fc?.forecastMinutes,
+    angleText: cls.angles[0]?.text,
+    why: ok
+      ? `Δ=${fc?.delta?.toFixed(1) ?? "0"} min, no spurious ABSENCE`
+      : `unexpected angle: ${cls.angles.map((a) => a.kind).join(",")}`,
   };
 }
 
@@ -466,7 +612,19 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
   }
   lines.push("", "## Spot checks (30 Nov)", "");
   for (const [k, v] of Object.entries(r.spotCheckDetails)) {
-    lines.push(`- **${k}**: ${v.detected ? "YES" : "NO"} — ${v.why}`);
+    const mins =
+      v.baselineMin != null && v.forecastMin != null
+        ? ` [${v.baselineMin.toFixed(0)}→${v.forecastMin.toFixed(0)} min]`
+        : "";
+    lines.push(
+      `- **${k}**: ${v.pass ? "PASS" : "FAIL"}${mins} — ${v.why}${v.angleText ? ` · ${v.angleText.slice(0, 50)}` : ""}`
+    );
+  }
+  if (r.anglesWithoutPrices.length) {
+    lines.push("", "### Angles without prices (admin sample)", "");
+    for (const row of r.anglesWithoutPrices.slice(0, 12)) {
+      lines.push(`- ${row.playerName} ${row.market}: ${row.angleText.slice(0, 60)}`);
+    }
   }
   lines.push("", "## Root causes", "");
   for (const rc of r.rootCauses.slice(0, 15)) lines.push(`- ${rc}`);
@@ -495,6 +653,21 @@ export function formatAuditMarkdown(r: AngleAuditResult): string {
       ? `Buckets beating price-only ROI (n≥25): ${beatsPrice.join(", ")}`
       : "No angle bucket beats price-only ROI at n≥25 (or sample too small)."
   );
+  lines.push("", "## Value legs only (EV≥8%, settled combined)", "");
+  lines.push(
+    "| Bucket | Legs | Hit% | Avg model p | ROI |",
+    "| --- | --- | --- | --- | --- |"
+  );
+  for (const bucket of ["ABSENCE", "ROLE", "MATCHUP_ONLY", "PRICE_ONLY"] as const) {
+    const row = r.valueOnlyEvidence[bucket];
+    lines.push(
+      `| ${bucket} | ${row.legs} | ${pct100(row.hitRate)} | ${(row.avgModelP * 100).toFixed(1)}% | ${row.roi.toFixed(2)}u |`
+    );
+  }
+  lines.push("", "## Minutes forecast MAE (settled slates)", "");
+  for (const [sit, row] of Object.entries(r.minutesMae)) {
+    lines.push(`- **${sit}**: n=${row.n} MAE=${row.mae.toFixed(1)} min`);
+  }
   lines.push("", "## 30 Nov multis (angle gates evaluated; official flag off)", "");
   lines.push(`Built: ${r.multis.built.join(", ") || "none"}`);
   for (const nb of r.multis.notBuilt) {

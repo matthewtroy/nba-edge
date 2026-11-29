@@ -18,6 +18,7 @@ import {
   parseBoostFromReasonText,
 } from "./leg-angle-absence-context.js";
 import { roleAnglesFromContext } from "./leg-angle-role-context.js";
+import { minutesDeltaAngle } from "./minutes-forecast-angle.js";
 
 export type LegAngleKind = "ABSENCE" | "ROLE" | "MATCHUP";
 
@@ -172,6 +173,14 @@ export function buildLegAngles(input: {
   }
   const logs = input.ctx?.logsByPlayer?.get(input.leg.playerId);
   let role = roleAnglesFromContext(input.leg, reasons, logs, []);
+  const fc = input.ctx?.minutesForecasts?.get(input.leg.playerId);
+  if (fc) {
+    const fromMin = minutesDeltaAngle(fc);
+    for (const a of fromMin) {
+      if (a.kind === "ABSENCE") absence.push(a);
+      else role.push(a);
+    }
+  }
   const all = [
     ...absence,
     ...role,
