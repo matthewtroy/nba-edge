@@ -43,7 +43,7 @@ body,
   border-color: transparent !important;
 }
 
-.tier-card-shell--silver::before,
+.tier-card-shell--bronze::before,
 .tier-card-shell--diamond::before,
 .tier-card-shell--radiant::before {
   content: "";
@@ -65,9 +65,9 @@ body,
   z-index: 2;
 }
 
-.tier-card-shell--silver {
-  --tier-card-border-gradient: linear-gradient(135deg, #eef1f5 0%, #b9c1cc 50%, #8a939e 100%);
-  --tier-card-glow-rgb: 200, 210, 225;
+.tier-card-shell--bronze {
+  --tier-card-border-gradient: linear-gradient(135deg, #c98b5a 0%, #f2c29a 55%, #d99a66 100%);
+  --tier-card-glow-rgb: 201, 149, 106;
 }
 
 .tier-card-shell--diamond {
@@ -78,24 +78,25 @@ body,
 .tier-card-shell--radiant {
   --tier-card-border-gradient: conic-gradient(
     from 0deg,
-    #f5d78e,
-    #ffb8c8,
+    #ffc4e1,
+    #d8c4ff,
+    #b4e4ff,
+    #c2ffe8,
+    #fff4c2,
     #ffffff,
-    #c8e8ff,
-    #f5d78e
+    #ffc4e1
   );
-  --tier-card-glow-rgb: 255, 210, 120;
+  --tier-card-glow-rgb: 230, 220, 255;
   box-shadow:
-    0 0 0 1px rgba(255, 210, 120, 0.12),
-    0 0 22px rgba(255, 200, 130, 0.14),
-    0 0 40px rgba(255, 190, 140, 0.08);
+    0 0 0 1px rgba(230, 220, 255, 0.14),
+    0 0 20px rgba(230, 220, 255, 0.35);
 }
 
 .tier-card-shell--radiant::before {
   animation: tier-radiant-border-spin 8s linear infinite;
 }
 
-.tier-card-shell--silver::after,
+.tier-card-shell--bronze::after,
 .tier-card-shell--diamond::after,
 .tier-card-shell--radiant::after {
   content: "";
@@ -131,378 +132,163 @@ body,
     animation: none;
     transform: rotate(0deg);
   }
-  .tier-leg-glow::before,
-  .tier-leg-glow::after {
+  .tier-leg-title-line {
     animation: none !important;
   }
 }
 
-/* Tiered leg plates — background bleed only; shared 1px run lines; row grid unchanged */
-.tier-leg-glow {
-  border-inline: none;
-  border-bottom: none;
-  background: transparent;
-  isolation: isolate;
+/* Whole title line — metallic gradient text (no leg row plates) */
+.tier-leg-title-line {
+  display: inline;
+  color: #ffffff;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-size: 200% 100%, 300% 100%;
+  background-repeat: no-repeat, no-repeat;
+  animation-delay: var(--tier-glint-delay, 0ms);
 }
 
-.tier-leg-glow--silver {
-  --tier-leg-line-color: rgba(185, 193, 204, 0.55);
-}
-
-.tier-leg-glow--diamond {
-  --tier-leg-line-color: rgba(63, 180, 255, 0.5);
-}
-
-.tier-leg-glow--radiant {
-  --tier-leg-line-color: rgba(245, 215, 142, 0.5);
-}
-
-/* Each tiered plate: 1px top at run start; bottom at run end */
-.leg-rows-stack > .tier-leg-glow {
-  border-top: 1px solid var(--tier-leg-line-color);
-}
-
-.leg-rows-stack > .tier-leg-glow:has(+ :not(.tier-leg-glow)),
-.leg-rows-stack > .tier-leg-glow:last-child {
-  border-bottom: 1px solid var(--tier-leg-line-color);
-}
-
-/* Same-tier runs: continuous plate, no internal seam line */
-.leg-rows-stack > [data-leg-tier="silver"] + [data-leg-tier="silver"],
-.leg-rows-stack > [data-leg-tier="diamond"] + [data-leg-tier="diamond"],
-.leg-rows-stack > [data-leg-tier="radiant"] + [data-leg-tier="radiant"] {
-  border-top-width: 0;
-}
-
-/* Different tiers meeting: one shared line — lower row uses upper tier colour */
-.leg-rows-stack > [data-leg-tier="silver"] + [data-leg-tier="diamond"],
-.leg-rows-stack > [data-leg-tier="silver"] + [data-leg-tier="radiant"] {
-  border-top: 1px solid rgba(185, 193, 204, 0.55);
-}
-
-.leg-rows-stack > [data-leg-tier="diamond"] + [data-leg-tier="silver"],
-.leg-rows-stack > [data-leg-tier="diamond"] + [data-leg-tier="radiant"] {
-  border-top: 1px solid rgba(63, 180, 255, 0.5);
-}
-
-.leg-rows-stack > [data-leg-tier="radiant"] + [data-leg-tier="silver"],
-.leg-rows-stack > [data-leg-tier="radiant"] + [data-leg-tier="diamond"] {
-  border-top: 1px solid rgba(245, 215, 142, 0.5);
-}
-
-/* Tiered → untiered: plate bottom line; suppress untiered duplicate divide */
-.leg-rows-stack > .tier-leg-glow + :not(.tier-leg-glow) {
-  border-top-width: 0;
-}
-
-/* Untiered → tiered: plate top line replaces divide colour */
-.leg-rows-stack > :not(.tier-leg-glow) + .tier-leg-glow {
-  border-top-color: var(--tier-leg-line-color);
-}
-
-.tier-leg-glow > * {
-  position: relative;
-  z-index: 1;
-}
-
-.tier-leg-glow-bleed::before,
-.tier-leg-glow-bleed::after {
-  left: -1rem;
-  right: -1rem;
-  width: auto;
-}
-
-.tier-leg-glow::before,
-.tier-leg-glow::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  inset: 0;
-  border-radius: 0;
-}
-
-.tier-leg-glow::before {
-  background-image: var(--tier-leg-metal-layers);
-  background-size: var(--tier-leg-metal-size, 100% 100%, 100% 100%);
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  opacity: var(--tier-leg-metal-opacity, 1);
-  transition: opacity 400ms ease, background-image 400ms ease;
-  box-shadow: var(--tier-leg-metal-inset, none);
-}
-
-.tier-leg-glow::after {
-  background-image: var(--tier-leg-shine);
-  background-size: 250% 100%;
-  background-position: -125% 50%;
-  background-repeat: no-repeat;
-  animation-name: var(--tier-shine-animation);
-  animation-duration: var(--tier-shine-duration);
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-delay: var(--tier-shine-delay, 0ms);
-}
-
-.tier-leg-glow--silver {
-  --tier-shine-duration: 12s;
-  --tier-shine-animation: tier-leg-shine-sweep-12s;
-  --tier-leg-metal-polish: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 35%,
-    transparent 55%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  --tier-leg-metal-band: linear-gradient(
-    105deg,
-    #2a2f36 0%,
-    #414852 30%,
-    #2d3239 55%,
-    #464e59 80%,
-    #31363d 100%
-  );
-  --tier-leg-metal-layers: var(--tier-leg-metal-band), var(--tier-leg-metal-polish);
-  --tier-leg-shine: linear-gradient(
-    110deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.14) 50%,
-    transparent 70%
-  );
-}
-
-.tier-leg-glow--diamond {
-  --tier-shine-duration: 10s;
-  --tier-shine-animation: tier-leg-shine-sweep-10s;
-  --tier-leg-metal-polish: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 35%,
-    transparent 55%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  --tier-leg-metal-band: linear-gradient(
-    105deg,
-    #12294a 0%,
-    #23527f 30%,
-    #15305a 55%,
-    #295d8f 80%,
-    #173560 100%
-  );
-  --tier-leg-metal-layers: var(--tier-leg-metal-band), var(--tier-leg-metal-polish);
-  --tier-leg-shine: linear-gradient(
-    110deg,
-    transparent 30%,
-    rgba(207, 235, 255, 0.16) 50%,
-    transparent 70%
-  );
-}
-
-.tier-leg-glow--radiant {
-  --tier-shine-duration: 8s;
-  --tier-shine-animation: tier-leg-shine-sweep-8s;
-  --tier-leg-metal-polish: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 35%,
-    transparent 55%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  --tier-leg-metal-band: linear-gradient(
-    105deg,
-    #2c1a16 0%,
-    #7a4e2a 28%,
-    #3c2232 52%,
-    #8e6034 76%,
-    #6a3a52 100%
-  );
-  --tier-leg-metal-layers:
-    var(--tier-leg-metal-band), var(--tier-leg-metal-polish), var(--tier-leg-radiant-stars);
-  --tier-leg-metal-size: 100% 100%, 100% 100%, 100% 100%;
-  --tier-leg-metal-inset:
-    inset 0 0 0 1px rgba(255, 224, 176, 0.16),
-    inset 0 1px 0 rgba(255, 248, 232, 0.22),
-    inset 0 0 20px rgba(255, 196, 120, 0.35);
-  --tier-leg-radiant-stars:
-    radial-gradient(circle 2px at 64% 28%, rgba(255, 255, 255, 0.95), transparent),
-    radial-gradient(circle 2px at 72% 52%, rgba(255, 240, 220, 0.9), transparent),
-    radial-gradient(circle 2px at 80% 36%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(circle 2px at 76% 66%, rgba(255, 248, 235, 0.8), transparent);
-  --tier-leg-shine: linear-gradient(
-    110deg,
-    transparent 30%,
-    rgba(255, 231, 194, 0.24) 50%,
-    transparent 70%
-  );
-}
-
-.tier-leg-glow--radiant:not(.leg-row-live-won):not(.leg-row-live-lost):not(.leg-row-live-active)::before {
-  animation: tier-leg-radiant-metal-shimmer 10s ease-in-out infinite, tier-leg-radiant-stars-twinkle 3.2s ease-in-out infinite;
-}
-
-.tier-leg-glow.leg-row-live-won::before {
-  --tier-leg-metal-layers: linear-gradient(
-      105deg,
-      rgba(52, 211, 153, 0.14) 0%,
-      rgba(52, 211, 153, 0.06) 45%,
-      rgba(52, 211, 153, 0.02) 85%,
-      transparent 100%
+.tier-leg-title-line--bronze {
+  color: transparent;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 65%
     ),
     linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 35%,
-      transparent 55%,
-      rgba(0, 0, 0, 0.2) 100%
+      100deg,
+      #c98b5a 0%,
+      #f2c29a 25%,
+      #ffe3c8 50%,
+      #d99a66 75%,
+      #c98b5a 100%
     );
-  background-size: 100% 100%, 100% 100%;
-  animation: none;
-  box-shadow: none;
+  animation: tier-title-glint-9s ease-in-out infinite;
 }
 
-.tier-leg-glow.leg-row-live-lost::before {
-  --tier-leg-metal-layers: linear-gradient(
-      105deg,
-      rgba(248, 113, 113, 0.12) 0%,
-      rgba(248, 113, 113, 0.05) 45%,
-      rgba(248, 113, 113, 0.02) 85%,
-      transparent 100%
+.tier-leg-title-line--diamond {
+  color: transparent;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 65%
     ),
     linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 35%,
-      transparent 55%,
-      rgba(0, 0, 0, 0.2) 100%
+      100deg,
+      #8ccbff 0%,
+      #e6f6ff 25%,
+      #ffffff 50%,
+      #7cc0f5 75%,
+      #8ccbff 100%
     );
-  background-size: 100% 100%, 100% 100%;
-  animation: none;
-  box-shadow: none;
+  animation: tier-title-glint-7s ease-in-out infinite;
 }
 
-.tier-leg-glow.leg-row-live-active::before {
-  --tier-leg-metal-layers: linear-gradient(
-      105deg,
-      rgba(56, 189, 248, 0.14) 0%,
-      rgba(56, 189, 248, 0.06) 45%,
-      rgba(56, 189, 248, 0.02) 85%,
-      transparent 100%
+.tier-leg-title-line--radiant {
+  color: transparent;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 65%
     ),
     linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 35%,
-      transparent 55%,
-      rgba(0, 0, 0, 0.2) 100%
+      100deg,
+      #ffc4e1 0%,
+      #d8c4ff 20%,
+      #b4e4ff 40%,
+      #c2ffe8 60%,
+      #fff4c2 80%,
+      #ffc4e1 100%
     );
-  background-size: 100% 100%, 100% 100%;
-  animation: none;
-  box-shadow: none;
+  filter: drop-shadow(0 0 6px rgba(235, 225, 255, 0.55));
+  animation:
+    tier-title-glint-5s ease-in-out infinite,
+    tier-radiant-title-drift 6s linear infinite;
+  background-size: 200% 100%, 400% 100%;
 }
 
-.tier-leg-glow.leg-row-live-won::after,
-.tier-leg-glow.leg-row-live-lost::after,
-.tier-leg-glow.leg-row-live-active::after {
-  animation: none;
-  opacity: 0;
-}
-
-@keyframes tier-leg-shine-sweep-12s {
+@keyframes tier-title-glint-9s {
   0% {
-    background-position: -125% 50%;
+    background-position: -80% 0, 0 0;
   }
-  37.5% {
-    background-position: 125% 50%;
+  20% {
+    background-position: 180% 0, 0 0;
   }
   100% {
-    background-position: 125% 50%;
+    background-position: 180% 0, 0 0;
   }
 }
 
-@keyframes tier-leg-shine-sweep-10s {
+@keyframes tier-title-glint-7s {
   0% {
-    background-position: -125% 50%;
+    background-position: -80% 0, 0 0;
   }
-  45% {
-    background-position: 125% 50%;
+  25.714% {
+    background-position: 180% 0, 0 0;
   }
   100% {
-    background-position: 125% 50%;
+    background-position: 180% 0, 0 0;
   }
 }
 
-@keyframes tier-leg-shine-sweep-8s {
+@keyframes tier-title-glint-5s {
   0% {
-    background-position: -125% 50%;
+    background-position: -80% 0, 0 0;
   }
-  56.25% {
-    background-position: 125% 50%;
+  36% {
+    background-position: 180% 0, 0 0;
   }
   100% {
-    background-position: 125% 50%;
+    background-position: 180% 0, 0 0;
   }
 }
 
-@keyframes tier-leg-radiant-metal-shimmer {
-  0%,
-  100% {
-    filter: brightness(1);
-  }
-  50% {
-    filter: brightness(1.06);
+@keyframes tier-radiant-title-drift {
+  to {
+    background-position: -80% 0, 100% 0;
   }
 }
 
-@keyframes tier-leg-radiant-stars-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  40% {
-    opacity: 0.55;
-  }
-  70% {
-    opacity: 0.92;
-  }
-}
-
-[data-tier-static] .tier-leg-glow::before,
-[data-tier-static] .tier-leg-glow::after {
+[data-tier-static] .tier-leg-title-line--bronze,
+[data-tier-static] .tier-leg-title-line--diamond,
+[data-tier-static] .tier-leg-title-line--radiant {
   animation: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--tier-title-fallback, #ffffff);
+  background-image: none;
+  filter: none;
 }
 
-[data-tier-static] .tier-leg-glow--radiant::before {
-  opacity: 1;
+[data-tier-static] .tier-leg-title-line--bronze {
+  --tier-title-fallback: #f2c29a;
+  color: #f2c29a;
+}
+
+[data-tier-static] .tier-leg-title-line--diamond {
+  --tier-title-fallback: #e6f6ff;
+  color: #e6f6ff;
+}
+
+[data-tier-static] .tier-leg-title-line--radiant {
+  --tier-title-fallback: #d8c4ff;
+  color: #d8c4ff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tier-leg-glow--radiant::before {
-    animation: none;
+  .tier-leg-title-line--bronze,
+  .tier-leg-title-line--diamond,
+  .tier-leg-title-line--radiant {
+    animation: none !important;
   }
-  .tier-leg-glow--radiant {
-    --tier-leg-radiant-stars: none;
-  }
-}
-
-.tier-leg-name--silver,
-.tier-leg-name--diamond,
-.tier-leg-name--radiant {
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-.tier-leg-name--silver {
-  background-image: linear-gradient(135deg, #f2f4f7 0%, #b9c1cc 100%);
-}
-
-.tier-leg-name--diamond {
-  background-image: linear-gradient(135deg, #cfefff 0%, #4db8ff 100%);
-}
-
-.tier-leg-name--radiant {
-  background-image: linear-gradient(135deg, #fff8e8 0%, #ffffff 42%, #ffd8e4 100%);
-  filter: drop-shadow(0 0 48px rgba(255, 215, 140, 0.28));
 }
 
 .skeleton {
@@ -581,7 +367,7 @@ body,
     box-shadow 400ms ease;
 }
 
-.leg-row-live-won:not(.tier-leg-glow) {
+.leg-row-live-won {
   background: linear-gradient(
     90deg,
     rgba(52, 211, 153, 0.07) 0%,
@@ -591,7 +377,7 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-lost:not(.tier-leg-glow) {
+.leg-row-live-lost {
   background: linear-gradient(
     90deg,
     rgba(248, 113, 113, 0.06) 0%,
@@ -601,7 +387,7 @@ body,
   transition: background 400ms ease;
 }
 
-.leg-row-live-active:not(.tier-leg-glow) {
+.leg-row-live-active {
   background: linear-gradient(
     90deg,
     rgba(56, 189, 248, 0.08) 0%,

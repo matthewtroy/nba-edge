@@ -1,5 +1,5 @@
 import type { LegTier } from "@lib/leg-tier";
-import type { PickLeg } from "@lib/types";
+import type { Market, PickLeg } from "@lib/types";
 import type { LiveLegView } from "@lib/live-leg";
 import { MultiLegRow } from "./MultiLegRow";
 import { tierCardShellClass } from "@lib/tier-materials";
@@ -12,7 +12,13 @@ interface Props {
   onClose: () => void;
 }
 
-function sampleLeg(tier: LegTier, name: string, id: string): PickLeg {
+function sampleLeg(
+  tier: LegTier,
+  name: string,
+  id: string,
+  market: Market = "pts",
+  line = 24.5
+): PickLeg {
   return {
     id,
     gameId: "sample",
@@ -21,8 +27,8 @@ function sampleLeg(tier: LegTier, name: string, id: string): PickLeg {
     playerId: id,
     playerName: name,
     headshotUrl: "",
-    market: "pts",
-    line: 24.5,
+    market,
+    line,
     probability: 0.58,
     fairPrice: 1.62,
     takeAt: 1.78,
@@ -33,10 +39,17 @@ function sampleLeg(tier: LegTier, name: string, id: string): PickLeg {
   };
 }
 
-const SAMPLE_LEG_ROWS: { tier: LegTier; name: string; id: string }[] = [
+const SAMPLE_LEG_ROWS: { tier: LegTier; name: string; id: string; market?: Market; line?: number }[] = [
   { tier: "none", name: "Sam Plain", id: "t-none" },
-  { tier: "silver", name: "Alex Silver", id: "t-silver" },
+  { tier: "bronze", name: "Alex Bronze", id: "t-bronze" },
   { tier: "diamond", name: "Jordan Gem", id: "t-diamond" },
+  {
+    tier: "radiant",
+    name: "Riley Radiant With A Very Long Name",
+    id: "t-radiant-wrap",
+    market: "q1reb" as Market,
+    line: 2.5,
+  },
   { tier: "radiant", name: "Riley Radiant", id: "t-radiant" },
 ];
 
@@ -60,14 +73,14 @@ const SAMPLE_LIVE_STATES: {
   },
 ];
 
-const SAMPLE_CARDS: CardTier[] = ["silver", "diamond", "radiant"];
+const SAMPLE_CARDS: CardTier[] = ["bronze", "diamond", "radiant"];
 
 export function TierStylesSheet({ open, onClose }: Props) {
   if (!open) return null;
 
   const injuries: never[] = [];
   const picks = [
-    ...SAMPLE_LEG_ROWS.map((s) => sampleLeg(s.tier, s.name, s.id)),
+    ...SAMPLE_LEG_ROWS.map((s) => sampleLeg(s.tier, s.name, s.id, s.market, s.line)),
     ...SAMPLE_LIVE_STATES.map((s) => sampleLeg(s.tier, s.name, s.id)),
   ];
 
@@ -106,26 +119,7 @@ export function TierStylesSheet({ open, onClose }: Props) {
               {SAMPLE_LEG_ROWS.map((s) => (
                 <MultiLegRow
                   key={s.id}
-                  leg={sampleLeg(s.tier, s.name, s.id)}
-                  injuries={injuries}
-                  picks={picks}
-                  bookie="Ladbrokes"
-                  hideGameLine
-                  onTap={() => {}}
-                />
-              ))}
-            </div>
-          </section>
-
-          <section className={`${ui.card} overflow-hidden !mb-4 !p-0`} data-tier-static>
-            <p className="text-xs font-medium text-white/70 px-4 pt-3 pb-1">
-              Pre-game tiers (shared lines)
-            </p>
-            <div className={ui.legRowsStack}>
-              {(["silver", "diamond", "radiant"] as const).map((tier, i) => (
-                <MultiLegRow
-                  key={`stack-${tier}`}
-                  leg={sampleLeg(tier, SAMPLE_LEG_ROWS[i + 1].name, `t-stack-${tier}`)}
+                  leg={sampleLeg(s.tier, s.name, s.id, s.market, s.line)}
                   injuries={injuries}
                   picks={picks}
                   bookie="Ladbrokes"

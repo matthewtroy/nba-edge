@@ -35,9 +35,9 @@ describe("results by tier", () => {
       gamesSgms: [],
     });
     const radiant = rows.find((r) => r.tier === "radiant");
-    const silver = rows.find((r) => r.tier === "silver");
-    expect(silver?.label).toBe("Silver");
+    const bronze = rows.find((r) => r.tier === "bronze");
+    expect(bronze?.label).toBe("Bronze");
     expect(radiant?.singles.won).toBe(1);
-    expect(silver?.bets.won).toBe(1);
+    expect(bronze?.bets.won).toBe(1);
   });
 });

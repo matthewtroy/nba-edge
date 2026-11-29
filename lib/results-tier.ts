@@ -9,12 +9,12 @@ import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 
 export type ResultsTierKey = CardTier | "none";
 
-const SHOW_TIERS: ResultsTierKey[] = ["radiant", "diamond", "silver", "none"];
+const SHOW_TIERS: ResultsTierKey[] = ["radiant", "diamond", "bronze", "none"];
 
 const SHOW_TIER_LABEL: Record<ResultsTierKey, string> = {
   radiant: CARD_TIER_LABEL.radiant,
   diamond: CARD_TIER_LABEL.diamond,
-  silver: CARD_TIER_LABEL.silver,
+  bronze: CARD_TIER_LABEL.bronze,
   none: "No tier",
 };
 
@@ -64,7 +64,7 @@ export function summarizeResultsByTier(input: {
     singles.hitRate = decidedSingles ? singles.won / decidedSingles : null;
 
     const bets = { ...emptyStat(), bets: 0, hitRate: null as number | null };
-    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null; cardTier?: CardTier | "gold" }> = [
+    const allBets: Array<{ result: string; stakeUnits: number; profitUnits: number | null; cardTier?: CardTier | "gold" | "silver" }> = [
       ...input.officialBets,
       ...input.gamesSgms,
     ];

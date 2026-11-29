@@ -19,9 +19,10 @@ import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui"
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { resolveLegTier } from "./TierStrip";
 import {
-  tierLegPlayerNameClass,
+  tierLegGlintDelayStyle,
   tierLegRowAttrs,
-  tierLegShineDelayStyle,
+  tierLegTitleLineClass,
+  legTierGlintSuppressed,
 } from "@lib/tier-materials";
 
 interface Props {
@@ -82,19 +83,20 @@ export function MultiLegRow({
   const rowLiveClass = legRowLiveTrackingClass(liveView);
   const legTier = resolveLegTier(leg, bookie);
   const tierRow = tierLegRowAttrs(legTier);
-  const legNameClass = tierLegPlayerNameClass(legTier);
-  const shineStyle =
-    legTier && legTier !== "none" && (!liveView || liveView.state === "pending")
-      ? tierLegShineDelayStyle(leg.id)
+  const titleLineClass = tierLegTitleLineClass(legTier);
+  const glintStyle =
+    legTier && legTier !== "none" && !legTierGlintSuppressed(liveView)
+      ? tierLegGlintDelayStyle(leg.id)
       : undefined;
+  const marketLabel =
+    lineShift ?? leg.feedLineNote ?? bookieMarketLabel(leg.market, leg.line);
   return (
     <button
       type="button"
       data-testid="leg-row"
       data-leg-tier={tierRow["data-leg-tier"]}
       onClick={() => onTap(leg)}
-      style={shineStyle as CSSProperties | undefined}
-      className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${tierRow.className} ${rowLiveClass}`}
+      className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${rowLiveClass}`}
     >
       <span className="inline-flex shrink-0 mt-0.5">
         <PlayerAvatar
@@ -106,9 +108,11 @@ export function MultiLegRow({
       </span>
       <div className="min-w-0 tier-leg-text-col">
         <p className={`${ui.legTitle} break-words flex items-start gap-1.5`}>
-          <span className="min-w-0 flex-1">
-            <span className={legNameClass || undefined}>{leg.playerName}</span>{" "}
-            {lineShift ?? leg.feedLineNote ?? bookieMarketLabel(leg.market, leg.line)}
+          <span
+            className={`min-w-0 flex-1 ${titleLineClass}`}
+            style={glintStyle as CSSProperties | undefined}
+          >
+            {leg.playerName} {marketLabel}
           </span>
           {legTitleShowsLiveDot(liveView) && (
             <span
