@@ -7,6 +7,7 @@ import {
   mainPlayHasValueOrHighProb,
   mainPlayStructuralOk,
   qualifiesMainPlayLeg,
+  qualifiesMainPlayPoolLeg,
   gateLineViolation,
 } from "../lib/main-play-eligibility";
 import { mainPlayReasonBeyondRankAvg } from "../lib/leg-display";
@@ -87,7 +88,8 @@ describe("main play leg eligibility", () => {
   it("passes Value at 66% with 6/10 and non-rank reason", () => {
     const leg = synth({
       id: "value",
-      probability: 0.66,
+      probability: 0.68,
+      fairPrice: 1.45,
       tags: ["Value"],
       recentTenVsLine: [
         "hit",
@@ -105,12 +107,13 @@ describe("main play leg eligibility", () => {
         { type: "form", text: "7/10 at this line" },
         { type: "matchup", text: "Heat rank #4 in allowing pts to guards (avg. 18.0)" },
       ],
-      bookiePrices: { Ladbrokes: 1.62 },
-      bestPrice: 1.62,
-      takeAt: 1.58,
+      bookiePrices: { Ladbrokes: 1.72 },
+      bestPrice: 1.72,
+      takeAt: 1.57,
     });
     expect(mainPlayL10Within10pp(leg)).toBe(true);
     expect(mainPlayHasValueOrHighProb(leg, "Ladbrokes")).toBe(true);
+    expect(qualifiesMainPlayPoolLeg(leg, "Ladbrokes")).toBe(true);
     expect(qualifiesMainPlayLeg(leg, "Ladbrokes")).toBe(true);
   });
 });

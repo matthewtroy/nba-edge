@@ -8,7 +8,9 @@ import {
   qualifiesCrossBoostLeg,
   qualifiesOfficialBoostLeg,
   mainPlayLegTierAtBookie,
+  qualifiesMainPlayPoolLeg,
 } from "./main-play-eligibility.js";
+import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
 import { CROSS_SGM_MIN_GAMES, CROSS_LEGS_PER_GAME } from "./same-game-sgm-search.js";
 import {
@@ -51,10 +53,10 @@ function gateLegQualifies(
   catalog: PickLeg[]
 ): ShownBookieLegQualifies | undefined {
   if (type === "mainPlay") {
-    return (leg, bookie) => qualifiesMainPlayLeg(leg, bookie);
+    return (leg, bookie) => qualifiesMainPlayPoolLeg(leg, bookie);
   }
   if (type === "boostSgm") {
-    return (leg, bookie) => qualifiesCrossBoostLeg(leg, bookie);
+    return (leg, bookie) => qualifiesOfficialBoostLeg(leg, bookie);
   }
   if (type === "crossGameSgm") {
     return (leg, bookie) => qualifiesCrossGameSgmLeg(leg, bookie, catalog);
@@ -201,13 +203,13 @@ function checkTypeRules(
       MAIN_PLAY_COMBINED_MAX
     );
     if (band) issues.push(band);
-    if (shownBookie && !legs.every((l) => qualifiesMainPlayLeg(l, shownBookie))) {
+    if (shownBookie && !legs.every((l) => qualifiesMainPlayPoolLeg(l, shownBookie))) {
       issues.push("Main Play: leg fails starter/main-line/eligibility");
     }
   }
   if (type === "doubleUp") {
-    if (legs.length < 2 || legs.length > 3) {
-      issues.push(`Best Double Up: ${legs.length} legs (need 2–3)`);
+    if (legs.length < 1 || legs.length > 2) {
+      issues.push(`Best Double Up: ${legs.length} legs (need 1–2)`);
     }
     const band = bandGateIssue(
       "Best Double Up",
@@ -229,6 +231,9 @@ function checkTypeRules(
     }
     if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
       issues.push("Best Double Up: leg below Bronze tier at shown bookie");
+    }
+    if (!legs.every((l) => legHasSupportiveReason(l))) {
+      issues.push("Best Double Up: leg missing supportive reason");
     }
   }
   if (type === "booster" && fair < 1) {
@@ -259,13 +264,6 @@ function checkTypeRules(
       }
     }
   }
-  if (type === "q1Multi") {
-    const tierBookie =
-      shownBookie || legs.find((l) => l.bestBookie)?.bestBookie || "";
-    if (!legs.every((l) => mainPlayLegTierAtBookie(l, tierBookie, "bronze"))) {
-      issues.push("Q1 Multi: leg below Bronze tier at shown bookie");
-    }
-  }
   if (type === "longshot") {
     const band = bandGateIssue("Longshot", shownTotal, buildTotal, 30, 150);
     if (band) issues.push(band.replace("bookie total", "bookie total"));
@@ -277,6 +275,21 @@ function checkTypeRules(
     );
   if (!hasSpecial && !legs.every((l) => l.market === "pts" && l.line >= 30)) {
       issues.push("Longshot: need priced DD/TD or 30+ pts starters");
+    }
+    if (!legs.every((l) => l.starterEligible === true)) {
+      issues.push("Longshot: leg fails starter eligibility");
+    }
+    if (!legs.every((l) => legHasSupportiveReason(l))) {
+      issues.push("Longshot: leg missing supportive reason");
+    }
+    const byGame = new Map<string, number>();
+    for (const l of legs) {
+      byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
+    }
+    for (const [gid, n] of byGame) {
+      if (n > 2) {
+        issues.push(`Longshot: game ${gid} has ${n} legs (max 2)`);
+      }
     }
   }
   if (type === "crossGameSgm") {

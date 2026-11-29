@@ -71,7 +71,8 @@ describe("Best Double Up builder", () => {
           (n) =>
             n.type === "doubleUp" &&
             (/\$1\.8–\$2\.2/.test(n.reason) ||
-              /No bookie with 2\+ Double Up legs/.test(n.reason))
+              /No Double Up legs at Bronze\+/.test(n.reason) ||
+              /No 1–2 leg Double Up/.test(n.reason))
         )
       ).toBe(true);
     }

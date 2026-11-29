@@ -140,9 +140,9 @@ export function mainPlayLegTierAtBookie(
   return TIER_RANK[tier] >= TIER_RANK[minTier];
 }
 
-/** Official gate: Bronze+ tier at the multi's shown bookie (no fair 1.40–2.50 band). */
+/** Official gate: Diamond+ tier at the multi's shown bookie (no fair 1.40–2.50 band). */
 export function qualifiesMainPlayLeg(leg: PickLeg, bookie?: string): boolean {
-  return mainPlayQualifiersOk(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "bronze");
+  return mainPlayQualifiersOk(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "diamond");
 }
 
 /** Builder pool @ bookie: Diamond+ at shown bookie. */
@@ -164,9 +164,9 @@ export function qualifiesCrossBoostLeg(leg: PickLeg, bookie?: string): boolean {
   );
 }
 
-/** Official Best SGM / tab Value cards: Bronze+ at shown bookie. */
+/** Official Best SGM / tab Value cards: structural + band (no leg-tier gate). */
 export function qualifiesOfficialBoostLeg(leg: PickLeg, bookie?: string): boolean {
-  return qualifiesCrossBoostLeg(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "bronze");
+  return qualifiesCrossBoostLeg(leg, bookie);
 }
 
 export function qualifiesQ1MultiLeg(leg: PickLeg): boolean {

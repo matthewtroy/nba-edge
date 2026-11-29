@@ -4,6 +4,7 @@ import {
   ODDS_CORE_MARKETS,
   ODDS_THREES_MARKETS,
   oddsMarketsForEventPull,
+  oddsMarketsForProbe,
 } from "../../lib/odds-coverage.js";
 import type { SlateGame } from "../../lib/types.js";
 import { matchOddsEventIdForGame } from "../../lib/odds-team-match.js";
@@ -34,6 +35,22 @@ export async function fetchOddsForEvent(
 ): Promise<{ data: unknown; remaining?: number }> {
   const markets = oddsMarketsForEventPull().join(",");
   const url = `https://api.the-odds-api.com/v4/sports/basketball_nba/events/${eventId}/odds?apiKey=${apiKey}&regions=au&oddsFormat=decimal&markets=${markets}`;
+  const res = await fetch(url, { cache: "no-store" });
+  const remaining = res.headers.get("x-requests-remaining");
+  return {
+    data: res.ok ? await res.json() : null,
+    remaining: remaining ? Number(remaining) : undefined,
+  };
+}
+
+/** One AU region × extended props (Q1 + DD/TD) — one event, one credit per market requested. */
+export async function fetchProbeExtendedMarkets(
+  apiKey: string,
+  eventId: string,
+  markets: string[] = [...oddsMarketsForProbe()]
+): Promise<{ data: unknown; remaining?: number }> {
+  const marketsParam = markets.join(",");
+  const url = `https://api.the-odds-api.com/v4/sports/basketball_nba/events/${eventId}/odds?apiKey=${apiKey}&regions=au&oddsFormat=decimal&markets=${marketsParam}`;
   const res = await fetch(url, { cache: "no-store" });
   const remaining = res.headers.get("x-requests-remaining");
   return {
@@ -89,11 +106,13 @@ export function extractOddsBundles(events: unknown[]): {
             player = (m?.[1] ?? out.name.split(" ").slice(0, 2).join(" ")).trim();
           }
           if (!player) continue;
-          const raw = out.point ?? Number(out.name.match(/over\s+(\d+(?:\.\d+)?)/i)?.[1]);
-          if (raw == null || !Number.isFinite(raw)) continue;
-          const plus = out.name.match(/(\d+)\s*\+/);
-          let modelLine = plus ? Number(plus[1]) : overLineToModelRung(raw);
-          if (mKey === "dd" || mKey === "td") modelLine = 1;
+          let modelLine = 1;
+          if (!combo) {
+            const raw = out.point ?? Number(out.name.match(/over\s+(\d+(?:\.\d+)?)/i)?.[1]);
+            if (raw == null || !Number.isFinite(raw)) continue;
+            const plus = out.name.match(/(\d+)\s*\+/);
+            modelLine = plus ? Number(plus[1]) : overLineToModelRung(raw);
+          }
           if (modelLine < 1) continue;
           const key = `${normalizePlayerName(player)}|${mKey}|${modelLine}`;
           const prev = map.get(key);

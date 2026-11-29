@@ -12,9 +12,32 @@ export const ODDS_THREES_MARKETS = [
   "player_threes_alternate",
 ] as const;
 
-/** 8 markets/event — budget uses {@link DEFAULT_CREDITS_PER_GAME} per game. */
+export const ODDS_Q1_PROP_MARKETS = [
+  "player_points_q1",
+  "player_rebounds_q1",
+  "player_assists_q1",
+] as const;
+
+export const ODDS_COMBO_PROP_MARKETS = [
+  "player_double_double",
+  "player_triple_double",
+] as const;
+
+/** Included after one-event AU probe confirms ≥1 bookie offers the market. Q1 off by default. */
+export const ODDS_EXTRA_MARKETS_AFTER_PROBE: string[] = [
+  ...ODDS_COMBO_PROP_MARKETS,
+];
+
+/** Full-slate event pull (credits ≈ markets.length per game + 1 list-events). */
 export function oddsMarketsForEventPull(): string[] {
-  return [...ODDS_CORE_MARKETS, ...ODDS_THREES_MARKETS];
+  return [...ODDS_CORE_MARKETS, ...ODDS_THREES_MARKETS, ...ODDS_EXTRA_MARKETS_AFTER_PROBE];
+}
+
+export function oddsMarketsForProbe(): string[] {
+  return [
+    ...ODDS_Q1_PROP_MARKETS,
+    ...ODDS_COMBO_PROP_MARKETS,
+  ];
 }
 
 export interface OddsCoverageJson {

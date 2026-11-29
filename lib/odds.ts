@@ -56,8 +56,11 @@ export function oddsApiMarketToLeg(apiMarket: string): string {
   const base = apiMarket.replace("player_", "").replace("_alternate", "");
   const map: Record<string, string> = {
     points: "pts",
+    points_q1: "q1pts",
     rebounds: "reb",
+    rebounds_q1: "q1reb",
     assists: "ast",
+    assists_q1: "q1ast",
     threes: "3pm",
     double_double: "dd",
     triple_double: "td",
