@@ -10,6 +10,7 @@ import {
   getAngleFirstContext,
   qualifiesOfficialAngleLeg,
 } from "./angle-first-official.js";
+import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 
 export function crossGameLegIsHighProb(leg: PickLeg): boolean {
   return leg.probability >= MAIN_PLAY_HIGH_PROB_P || leg.tags.includes("High probability");
@@ -22,8 +23,10 @@ export function crossGameStructuralLeg(leg: PickLeg): boolean {
   if (leg.tags.includes("Check news")) return false;
   if (!legHasSupportiveReason(leg)) return false;
   if (!crossGameLegIsHighProb(leg)) return false;
-  const ctx = getAngleFirstContext();
-  if (ctx && !qualifiesOfficialAngleLeg(leg, ctx)) return false;
+  if (angleFirstOfficialEnabled()) {
+    const ctx = getAngleFirstContext();
+    if (ctx && !qualifiesOfficialAngleLeg(leg, ctx)) return false;
+  }
   return true;
 }
 

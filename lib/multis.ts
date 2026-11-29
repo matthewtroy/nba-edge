@@ -105,6 +105,7 @@ import {
   setAngleFirstContext,
   sortLegsAngleFirst,
 } from "./angle-first-official.js";
+import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -216,7 +217,7 @@ function threesCount(legs: PickLeg[]): number {
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
   const ctx = getAngleFirstContext();
-  if (ctx) {
+  if (angleFirstOfficialEnabled() && ctx) {
     const angleCmp = sortLegsAngleFirst(a, b, ctx);
     if (angleCmp !== 0) return angleCmp;
   }
@@ -233,6 +234,7 @@ export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
 }
 
 function officialAngleOk(leg: PickLeg): boolean {
+  if (!angleFirstOfficialEnabled()) return true;
   const ctx = getAngleFirstContext();
   if (!ctx) return true;
   return qualifiesOfficialAngleLeg(leg, ctx);
@@ -863,9 +865,10 @@ function buildMainPlay(
       combinedFairPrice: fair,
       combinedTakeAt: takeAt,
       ...overlayForBookie(best.legs, best.bookie, catalog, index),
-      summary: getAngleFirstContext()
-        ? `${best.legs.length} legs angle-ranked @ ${best.bookie}`
-        : `${best.legs.length} starter main lines`,
+      summary:
+        angleFirstOfficialEnabled() && getAngleFirstContext()
+          ? `${best.legs.length} legs angle-ranked @ ${best.bookie}`
+          : `${best.legs.length} starter main lines`,
     },
     reason: "",
   };

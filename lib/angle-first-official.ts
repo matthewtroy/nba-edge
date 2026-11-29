@@ -13,8 +13,10 @@ import {
   attachPeckingAdminNote,
   peckingVerdictForLeg,
 } from "./pecking-order.js";
+import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 
 export const PRICE_ONLY_TAG = "Price only";
+export const PRICE_ONLY_ADMIN_NOTE = "Angle-first: Price only (not on official card)";
 
 export interface AngleFirstContext extends PeckingBuildContext {
   defense?: DefenseRatingsBundle;
@@ -56,12 +58,13 @@ function metaForLeg(leg: PickLeg, ctx: AngleFirstContext) {
 
 export function officialAngleGate(
   leg: PickLeg,
-  ctx: AngleFirstContext
+  ctx: AngleFirstContext,
+  opts?: { mutateLeg?: boolean }
 ): { ok: boolean; angles: ReturnType<typeof buildLegAngles>; pecking: ReturnType<typeof peckingVerdictForLeg> } {
   const meta = metaForLeg(leg, ctx);
   const angles = buildLegAngles({ leg, ...meta });
   const pecking = peckingVerdictForLeg(leg, ctx, { leg, ...meta });
-  attachPeckingAdminNote(leg, pecking);
+  if (opts?.mutateLeg !== false) attachPeckingAdminNote(leg, pecking);
   const ok = !legOfficialAngleOnlyFailure(leg, angles, pecking.blocked);
   return { ok, angles, pecking };
 }
@@ -70,16 +73,29 @@ export function qualifiesOfficialAngleLeg(leg: PickLeg, ctx: AngleFirstContext):
   return officialAngleGate(leg, ctx).ok;
 }
 
+function stripPriceOnlyUserTag(leg: PickLeg): void {
+  leg.tags = leg.tags.filter((t) => t !== PRICE_ONLY_TAG);
+}
+
+function setPriceOnlyAdmin(leg: PickLeg, admin: boolean): void {
+  const notes = (leg.adminNotes ?? []).filter((n) => n !== PRICE_ONLY_ADMIN_NOTE);
+  if (admin) notes.push(PRICE_ONLY_ADMIN_NOTE);
+  if (notes.length) leg.adminNotes = notes;
+  else delete leg.adminNotes;
+}
+
+/** Classify every leg for admin; user tags / reason order only when ANGLE_FIRST_OFFICIAL. */
 export function applyAngleFirstPickTags(picks: PickLeg[], ctx: AngleFirstContext): void {
+  const publish = angleFirstOfficialEnabled();
   for (const leg of picks) {
-    const { ok, angles, pecking } = officialAngleGate(leg, ctx);
-    const tags = leg.tags.filter((t) => t !== PRICE_ONLY_TAG);
-    if (!ok && legPriceOnlyTagEligible(leg)) {
-      tags.push(PRICE_ONLY_TAG);
+    const { ok, angles } = officialAngleGate(leg, ctx, { mutateLeg: true });
+    const priceOnly = !ok && legPriceOnlyTagEligible(leg);
+    stripPriceOnlyUserTag(leg);
+    setPriceOnlyAdmin(leg, priceOnly);
+    if (publish) {
+      if (priceOnly) leg.tags.push(PRICE_ONLY_TAG);
+      if (ok) applyAngleFirstReasonOrder(leg, angles);
     }
-    leg.tags = tags;
-    if (ok) applyAngleFirstReasonOrder(leg, angles);
-    void pecking;
   }
 }
 

@@ -7,6 +7,8 @@ import {
 } from "./leg-display.js";
 import { passesFormGuard } from "./form-guard.js";
 import { edgeFairTakeAt } from "./leg-edge-fair.js";
+import { PRICE_ONLY_TAG } from "./angle-first-official.js";
+import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 
 export function hasValueAtBookie(leg: PickLeg, bookie: string): boolean {
   if (!passesFormGuard(leg)) return false;
@@ -27,9 +29,12 @@ export function legRowBadgeLabels(
 ): string[] {
   const labels: string[] = [];
   if (leg.tags?.includes("former_team")) labels.push("Former team");
-  labels.push(
-    ...visibleLegTags(leg.tags ?? []).filter((t) => LEG_ROW_BADGE_WHITELIST.has(t))
-  );
+  const visibleTags = visibleLegTags(leg.tags ?? []).filter((t) => {
+    if (!LEG_ROW_BADGE_WHITELIST.has(t)) return false;
+    if (!angleFirstOfficialEnabled() && t === PRICE_ONLY_TAG) return false;
+    return true;
+  });
+  labels.push(...visibleTags);
   if (leg.blowoutRisk && !labels.includes("Blowout risk")) {
     labels.push("Blowout risk");
   }
