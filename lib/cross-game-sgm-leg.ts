@@ -20,22 +20,31 @@ export function crossGameStructuralLeg(leg: PickLeg): boolean {
   return crossGameLegIsHighProb(leg);
 }
 
+/** Bookie offers a cross-game leg (structural + priced ≥ fair); used for slate game coverage counts. */
+export function crossGameHasBookieCoverage(
+  leg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index?: CatalogMarketIndex
+): boolean {
+  if (!crossGameStructuralLeg(leg)) return false;
+  const priced = asBookieLeg(leg, bookie, catalog, index);
+  if (!priced) return false;
+  const price = priced.bestPrice ?? 0;
+  const fairRef = priced.id !== leg.id ? priced : leg;
+  return price >= edgeFairPrice(fairRef) - 1e-9;
+}
+
 /** Cross-Game SGM leg: high prob, priced ≥ fair at bookie, supportive reason, no Check news. */
 export function qualifiesCrossGameSgmLeg(
   leg: PickLeg,
   bookie: string,
   catalog: PickLeg[],
   index?: CatalogMarketIndex,
-  priced?: PickLeg | null
+  _priced?: PickLeg | null
 ): boolean {
   if (!crossGameStructuralLeg(leg)) return false;
-
-  const atBookie = priced ?? asBookieLeg(leg, bookie, catalog, index);
-  if (!atBookie) return false;
-  const price = atBookie.bestPrice ?? 0;
-  const fairRef = atBookie.id !== leg.id ? atBookie : leg;
-  if (price < edgeFairPrice(fairRef) - 1e-9) return false;
-  return true;
+  return crossGameHasBookieCoverage(leg, bookie, catalog, index);
 }
 
 export function priceCrossGameLegAtBookie(
@@ -44,9 +53,6 @@ export function priceCrossGameLegAtBookie(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): PickLeg | null {
-  if (!crossGameStructuralLeg(leg)) return null;
-  const priced = asBookieLeg(leg, bookie, catalog, index);
-  if (!priced) return null;
-  if (!qualifiesCrossGameSgmLeg(leg, bookie, catalog, index, priced)) return null;
-  return priced;
+  if (!qualifiesCrossGameSgmLeg(leg, bookie, catalog, index)) return null;
+  return asBookieLeg(leg, bookie, catalog, index);
 }

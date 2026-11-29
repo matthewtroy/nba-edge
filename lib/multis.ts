@@ -14,6 +14,7 @@ import {
 } from "./same-game-sgm-search.js";
 import {
   crossGameStructuralLeg,
+  crossGameHasBookieCoverage,
   qualifiesCrossGameSgmLeg,
   priceCrossGameLegAtBookie,
 } from "./cross-game-sgm-leg.js";
@@ -92,7 +93,7 @@ import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { cardTierForLegs, compareCardTiers, type CardTier } from "./card-tier.js";
-import { classifyLegTier } from "./leg-tier.js";
+import { classifyLegTier, TIER_RANK } from "./leg-tier.js";
 import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 
@@ -607,7 +608,11 @@ function buildDoubleUp(
 
   for (const bookie of bookiesByCoverage(structural)) {
     const pool = structural
-      .filter((l) => legMeetsBookieEdge(l, bookie, minEdgeFraction))
+      .filter(
+        (l) =>
+          legMeetsBookieEdge(l, bookie, minEdgeFraction) &&
+          mainPlayLegTierAtBookie(l, bookie, "bronze")
+      )
       .map((l) => asBookieLeg(l, bookie, catalog, index))
       .filter((l): l is PickLeg => l != null)
       .sort(sortLegs)
@@ -1305,6 +1310,8 @@ function bestQ1LegPerGame(
     ) {
       continue;
     }
+    const bookie = l.bestBookie ?? "";
+    if (TIER_RANK[classifyLegTier(l, bookie)] < TIER_RANK.bronze) continue;
     const logs = logsByPlayer?.get(l.playerId) ?? [];
     rows.push({ leg: l, score: q1MultiBlendP(l, logs) });
   }
@@ -1426,6 +1433,7 @@ function buildCrossGameSgm(
     total: number;
     groups: CrossGameSgmGroup[];
     gamesIncluded: number;
+    gamesCovered: number;
   };
   let bestAcross: CrossCand | null = null;
   const crossRanked: CrossCand[] = [];
@@ -1447,18 +1455,26 @@ function buildCrossGameSgm(
       maxPoolBookie = bookie;
     }
 
+    const minGames = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
+    let gamesCovered = 0;
+    for (const game of slate) {
+      const pool = structural.filter((l) => l.gameId === game.id);
+      if (pool.some((l) => crossGameHasBookieCoverage(l, bookie, catalog, index))) {
+        gamesCovered += 1;
+      }
+    }
+    if (gamesCovered < minGames) continue;
+
     const groups: CrossGameSgmGroup[] = [];
     const assembled: PickLeg[] = [];
     let gamesIncluded = 0;
 
-    let coversAllGames = true;
     for (const game of slate) {
       const gid = game.id;
       const pool = (byGame.get(gid) ?? []).sort(sortLegs);
       const label = gameCrossLabel(game);
       const subset = pickCrossGameLegsForGame(pool.slice(0, 24));
       if (!subset?.length) {
-        coversAllGames = false;
         groups.push({
           gameId: gid,
           status: "excluded",
@@ -1476,22 +1492,22 @@ function buildCrossGameSgm(
       assembled.push(...subset);
     }
 
-    if (!coversAllGames || gamesIncluded < slate.length) continue;
-    const minGames = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
-    if (gamesIncluded < minGames) continue;
+    if (!assembled.length) continue;
     const total = comboProduct(assembled, bookie);
     const p = combinedProb(assembled);
     const ev = p * total;
     const better =
       !bestAcross ||
-      gamesIncluded > bestAcross.gamesIncluded ||
-      (gamesIncluded === bestAcross.gamesIncluded &&
+      gamesCovered > bestAcross.gamesCovered ||
+      (gamesCovered === bestAcross.gamesCovered &&
         (ev > bestAcross.p * bestAcross.total + 1e-12 ||
           (Math.abs(ev - bestAcross.p * bestAcross.total) < 1e-9 &&
-            (total > bestAcross.total ||
-              (Math.abs(total - bestAcross.total) < 1e-9 &&
-                betterBookiePick(bestAcross, p, total))))));
-    const row = { legs: assembled, bookie, p, total, groups, gamesIncluded };
+            (gamesIncluded > bestAcross.gamesIncluded ||
+              (gamesIncluded === bestAcross.gamesIncluded &&
+                (total > bestAcross.total ||
+                  (Math.abs(total - bestAcross.total) < 1e-9 &&
+                    betterBookiePick(bestAcross, p, total))))))));
+    const row = { legs: assembled, bookie, p, total, groups, gamesIncluded, gamesCovered };
     crossRanked.push(row);
     if (better) {
       bestAcross = row;
@@ -1505,8 +1521,8 @@ function buildCrossGameSgm(
       const missing: string[] = [];
       for (const game of slate) {
         const pool = structural.filter((l) => l.gameId === game.id);
-        const ok = pool.some(
-          (l) => priceCrossGameLegAtBookie(l, tryBookie, catalog, index) != null
+        const ok = pool.some((l) =>
+          crossGameHasBookieCoverage(l, tryBookie, catalog, index)
         );
         if (!ok) missing.push(gameCrossLabel(game));
       }
@@ -1514,7 +1530,8 @@ function buildCrossGameSgm(
         missDetail = `; missing @ ${tryBookie}: ${missing.join(", ")}`;
       }
     }
-    const reason = `No cross-game SGM (no bookie covers all ${slate.length} games; pool ${maxPoolBookie}=${maxPool}${missDetail})`;
+    const minGamesNote = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
+    const reason = `No cross-game SGM (fewer than ${minGamesNote} games @ one bookie; pool ${maxPoolBookie}=${maxPool}${missDetail})`;
     pushMultiBuildTrace({
       type: "crossGameSgm",
       eligible: eligibleUnique,
@@ -1566,7 +1583,7 @@ function buildCrossGameSgm(
         (leg, b) => qualifiesCrossGameSgmLeg(leg, b, catalog, index)
       ),
       crossGameGroups: row.groups,
-      summary: `${row.gamesIncluded} games @ ${row.bookie}${note}`,
+      summary: `${row.gamesCovered} games @ ${row.bookie}${note}`,
     });
   }
 
@@ -1605,7 +1622,7 @@ function buildCrossGameSgm(
       (leg, bookie) => qualifiesCrossGameSgmLeg(leg, bookie, catalog, index)
     ),
     crossGameGroups: bestAcross.groups,
-    summary: `${bestAcross.gamesIncluded} games @ ${bestAcross.bookie}${oneLegNote}`,
+    summary: `${bestAcross.gamesCovered} games @ ${bestAcross.bookie}${oneLegNote}`,
   };
   return {
     bet,

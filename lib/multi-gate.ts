@@ -6,6 +6,8 @@ import {
   gateLineViolation,
   qualifiesMainPlayLeg,
   qualifiesCrossBoostLeg,
+  qualifiesOfficialBoostLeg,
+  mainPlayLegTierAtBookie,
 } from "./main-play-eligibility.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
 import { CROSS_SGM_MIN_GAMES, CROSS_LEGS_PER_GAME } from "./same-game-sgm-search.js";
@@ -225,6 +227,9 @@ function checkTypeRules(
     ) {
       issues.push("Best Double Up: leg fails starter/main-line eligibility");
     }
+    if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
+      issues.push("Best Double Up: leg below Bronze tier at shown bookie");
+    }
   }
   if (type === "booster" && fair < 1) {
     issues.push("Booster: invalid fair");
@@ -245,13 +250,20 @@ function checkTypeRules(
         `Best SGM: bookie total ${bookTotal != null ? bookTotal.toFixed(2) : "?"} below $2`
       );
     }
-    if (shownBookie && !legs.every((l) => qualifiesCrossBoostLeg(l, shownBookie))) {
-      issues.push("Best SGM: leg fails starter main-line eligibility");
+    if (shownBookie && !legs.every((l) => qualifiesOfficialBoostLeg(l, shownBookie))) {
+      issues.push("Best SGM: leg fails starter/main-line/Bronze eligibility");
     }
     for (const leg of legs) {
       if ((leg.projectedMinutes ?? 0) < 24) {
         issues.push(`Best SGM: ${leg.playerName} projected ${(leg.projectedMinutes ?? 0).toFixed(0)} min (<24)`);
       }
+    }
+  }
+  if (type === "q1Multi") {
+    const tierBookie =
+      shownBookie || legs.find((l) => l.bestBookie)?.bestBookie || "";
+    if (!legs.every((l) => mainPlayLegTierAtBookie(l, tierBookie, "bronze"))) {
+      issues.push("Q1 Multi: leg below Bronze tier at shown bookie");
     }
   }
   if (type === "longshot") {
@@ -272,8 +284,14 @@ function checkTypeRules(
     for (const l of legs) {
       byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
     }
-    if (byGame.size < CROSS_SGM_MIN_GAMES) {
-      issues.push(`Cross-Game: ${byGame.size} games (need ${CROSS_SGM_MIN_GAMES}+)`);
+    const covered =
+      multi.crossGameGroups?.length != null && multi.crossGameGroups.length > 0
+        ? multi.crossGameGroups.filter(
+            (g) => !g.excludedReason?.startsWith("Not offered")
+          ).length
+        : byGame.size;
+    if (covered < CROSS_SGM_MIN_GAMES) {
+      issues.push(`Cross-Game: ${covered} games covered (need ${CROSS_SGM_MIN_GAMES}+)`);
     }
     for (const [gid, n] of byGame) {
       if (n < 1 || n > CROSS_LEGS_PER_GAME) {

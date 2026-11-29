@@ -67,7 +67,12 @@ describe("Best Double Up builder", () => {
       expect(du.bestBookieTotal).toBeLessThanOrEqual(DOUBLE_UP_MAX);
     } else {
       expect(
-        notBuilt.some((n) => n.type === "doubleUp" && /\$1\.8–\$2\.2/.test(n.reason))
+        notBuilt.some(
+          (n) =>
+            n.type === "doubleUp" &&
+            (/\$1\.8–\$2\.2/.test(n.reason) ||
+              /No bookie with 2\+ Double Up legs/.test(n.reason))
+        )
       ).toBe(true);
     }
   });

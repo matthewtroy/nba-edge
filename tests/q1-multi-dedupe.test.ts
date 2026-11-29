@@ -4,7 +4,7 @@ import { buildMultis } from "../lib/multis";
 import type { MultiBet, PickLeg } from "../lib/types";
 
 function q1Leg(id: string, gameId: string, fair: number, scoreBoost = 0): PickLeg {
-  const p = 0.7 + scoreBoost;
+  const p = Math.min(0.78, 0.72 + scoreBoost);
   return {
     id,
     playerId: id,

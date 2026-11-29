@@ -164,6 +164,11 @@ export function qualifiesCrossBoostLeg(leg: PickLeg, bookie?: string): boolean {
   );
 }
 
+/** Official Best SGM / tab Value cards: Bronze+ at shown bookie. */
+export function qualifiesOfficialBoostLeg(leg: PickLeg, bookie?: string): boolean {
+  return qualifiesCrossBoostLeg(leg, bookie) && mainPlayLegTierAtBookie(leg, bookie, "bronze");
+}
+
 export function qualifiesQ1MultiLeg(leg: PickLeg): boolean {
   return leg.starterEligible === true && isQ1Market(leg.market);
 }

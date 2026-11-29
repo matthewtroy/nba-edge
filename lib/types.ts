@@ -253,7 +253,7 @@ export interface HistoryLeg {
   gameId?: string;
   market?: Market;
   line?: number;
-  result?: "hit" | "miss" | "void";
+  result?: "hit" | "miss" | "void" | "won" | "lost" | "pending" | "partial";
   gradedAt?: string;
 }
 

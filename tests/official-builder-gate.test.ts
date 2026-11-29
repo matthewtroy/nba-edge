@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildMultis } from "../lib/multis";
 import { gateAllMultis } from "../lib/multi-gate";
+import { freezeLegTier } from "../lib/leg-tier";
 import type { PickLeg } from "../lib/types";
 
 function synth(
@@ -63,5 +64,26 @@ describe("official builders vs gate", () => {
     const du = bets.find((b) => b.type === "doubleUp");
     expect(du).toBeDefined();
     expect(du!.legs).not.toContain(weak.id);
+  });
+
+  it("every built official multi has Bronze+ legs at shown bookie", () => {
+    const picks: PickLeg[] = [
+      synth("a", "g1", "p1", "pts", 15, 1.45, 1.7),
+      synth("b", "g2", "p2", "pts", 15, 1.45, 1.7),
+      synth("c", "g3", "p3", "pts", 15, 1.45, 1.7),
+      synth("d", "g4", "p4", "pts", 15, 1.45, 1.7),
+    ];
+    const { bets } = buildMultis(picks, 4);
+    const pmap = new Map(picks.map((p) => [p.id, p]));
+    const g = gateAllMultis(bets, pmap, picks);
+    expect(g.dropped).toHaveLength(0);
+    for (const multi of bets) {
+      if (multi.type === "crossGameSgm") continue;
+      const legs = multi.legs.map((id) => pmap.get(id)!).filter(Boolean);
+      const bookie = multi.bestBookie ?? multi.buildBookie ?? legs[0]?.bestBookie ?? "";
+      for (const leg of legs) {
+        expect(freezeLegTier(leg, bookie)).not.toBe("none");
+      }
+    }
   });
 });

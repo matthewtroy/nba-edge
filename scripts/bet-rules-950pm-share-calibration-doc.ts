@@ -12,7 +12,12 @@ import {
   resolveCiRunMode,
 } from "../lib/ci-run-mode.js";
 import { OFFICIAL_PUBLISH_SYDNEY_LABEL } from "../lib/app-publish-time.js";
-import { fitAllMarkets, type MarketPlattFit } from "../lib/market-platt-calibration.js";
+import {
+  fitAllMarkets,
+  plattDemoGrid,
+  PLATT_DEMO_P_GRID,
+  type MarketPlattFit,
+} from "../lib/market-platt-calibration.js";
 import { historyLegsFromData } from "../lib/model-calibration-offline.js";
 const CAL_STORE =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/docs/model-calibration-main-play-2026-11-29.md";
@@ -40,10 +45,27 @@ function cronRows(crons: readonly string[]): (string | number)[][] {
   });
 }
 
+function plattGridTable(fits: MarketPlattFit[]): string {
+  const rows: (string | number)[][] = [];
+  for (const block of plattDemoGrid(fits)) {
+    for (const row of block.rows) {
+      rows.push([block.market, row.p.toFixed(2), row.p.toFixed(3), row.after.toFixed(3)]);
+    }
+  }
+  return mdTable(["Market", "Input p", "Before", "After cal"], rows);
+}
+
 function plattTable(fits: MarketPlattFit[]): string {
   return mdTable(
-    ["Market", "n", "slope", "intercept", "shrink"],
-    fits.map((f) => [f.market, f.n, f.slope.toFixed(3), f.intercept.toFixed(3), f.shrink.toFixed(2)])
+    ["Market", "n", "n_eff", "slope", "intercept", "w"],
+    fits.map((f) => [
+      f.market,
+      f.n,
+      f.nEff,
+      f.slope.toFixed(3),
+      f.intercept.toFixed(3),
+      f.shrink.toFixed(2),
+    ])
   );
 }
 
@@ -94,7 +116,7 @@ function main() {
     "| Main Play primary | 2–4 legs, Diamond+ per leg @ shown bookie, starters, 1 leg/game, ≤1 leg &lt;$1.50, ≥1 leg $2+ Value, total **$8–$20**, rank **tier → EV → leg count** |",
     "| Fallback 1 | Diamond+ legs, **$5–$8** @ bookie, edge required |",
     "| Fallback 2 | Bronze+ legs, **$8–$20**, edge relaxed |",
-    "| Cross SGM | Bookie with most games + qualifying legs (EV tie); all covered games; **min 8** (or full slate if &lt;8); muted **Not offered:** lines |",
+    "| Cross SGM | Bookie with most games + qualifying legs (EV tie); **≥8** games (or full slate if &lt;8); muted **Not offered:** lines for gaps |",
     "| Official legs | Bronze+ @ shown bookie; supportive-reason filter before rank; card tier = avg leg points |",
     "| Booster | Unchanged (+1 rung off Main) |",
     "",
@@ -129,6 +151,10 @@ function main() {
     "## (4) Per-market Platt (settled legs, data branch)",
     "",
     plattTable(platt),
+    "",
+    `### Platt demo grid (p → calibrated @ ${PLATT_DEMO_P_GRID.join(", ")})`,
+    "",
+    plattGridTable(platt),
     "",
     "_Fits refit on settle; store on data branch as `public/data/market-platt.json` (not main)._",
     "",
