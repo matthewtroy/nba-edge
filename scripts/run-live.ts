@@ -159,6 +159,14 @@ import {
   normalizeLogsForPlayer,
   saveGameLogCache,
 } from "../lib/game-log-cache.js";
+import {
+  playersFromEspnRosters,
+  writeRostersFile,
+  readRostersFile,
+  enrichInjuriesWithRoster,
+  type RostersFile,
+} from "../lib/rosters-file.js";
+import { backfillGameLogCacheFromRosters } from "../lib/roster-cache-backfill.js";
 import { ensureH2hSeasonLogs } from "../lib/h2h-season-logs.js";
 import {
   mergeGlobalOddsMapRecord,
@@ -365,13 +373,26 @@ export async function runLivePipeline(
   const postTipOff = () => isPostTipOff(now, unionSlate);
   const blockEspnShrink = () => espnDegraded() || postTipOff();
   let leagueBackfillReport: LeagueBackfillReport | undefined;
+  type EspnRosterRaw = {
+    team?: { displayName?: string; abbreviation?: string };
+    athletes?: {
+      id: string;
+      displayName?: string;
+      fullName?: string;
+      position?: { abbreviation?: string };
+      age?: number;
+      headshot?: { href?: string };
+    }[];
+  };
+  let espnRosterFetch: { tid: string; raw: EspnRosterRaw }[] = [];
+  let rostersFileForSlate: RostersFile | null = null;
   try {
-    const rosters = await mapPool(teamIds, 4, async (tid) => {
-      const raw = await fetchRoster(tid);
+    espnRosterFetch = await mapPool(teamIds, 4, async (tid) => {
+      const raw = (await fetchRoster(tid)) as EspnRosterRaw;
       return { tid, raw };
     });
 
-    for (const { tid, raw } of rosters) {
+    for (const { tid, raw } of espnRosterFetch) {
       const data = raw as { team?: { displayName?: string }; athletes?: { id: string; displayName?: string; fullName?: string }[] };
       const teamName = data.team?.displayName ?? "";
       for (const a of data.athletes ?? []) {
@@ -430,20 +451,23 @@ export async function runLivePipeline(
   }
 
   try {
-    const rosterPlayers = await mapPool(teamIds, 2, async (tid) => {
-      const raw = (await fetchRoster(tid)) as {
-        team?: { displayName?: string; abbreviation?: string };
-        athletes?: {
-          id: string;
-          displayName?: string;
-          fullName?: string;
-          position?: { abbreviation?: string };
-          age?: number;
-          headshot?: { href?: string };
-        }[];
-      };
-      return { tid, raw };
-    });
+    const rosterPlayers =
+      espnRosterFetch.length > 0
+        ? espnRosterFetch
+        : await mapPool(teamIds, 2, async (tid) => {
+            const raw = (await fetchRoster(tid)) as {
+              team?: { displayName?: string; abbreviation?: string };
+              athletes?: {
+                id: string;
+                displayName?: string;
+                fullName?: string;
+                position?: { abbreviation?: string };
+                age?: number;
+                headshot?: { href?: string };
+              }[];
+            };
+            return { tid, raw };
+          });
 
     type AthleteMeta = NonNullable<
       NonNullable<(typeof rosterPlayers)[0]["raw"]["athletes"]>[number]
@@ -545,6 +569,31 @@ export async function runLivePipeline(
       concurrency: 2,
       until: now,
     });
+    const tipForRosters = slateTipDateFromGames(unionSlate) ?? slateTipDateFromGames(slate);
+    const rostersBuilt: RostersFile = {
+      updatedAt: now.toISOString(),
+      ...(tipForRosters ? { slateDate: tipForRosters } : {}),
+      players: playersFromEspnRosters(
+        rosterPlayers.map(({ tid, raw }) => ({
+          teamId: tid,
+          teamName: raw.team?.displayName ?? "",
+          athletes: raw.athletes ?? [],
+        })),
+        injuries
+      ),
+    };
+    rostersFileForSlate = rostersBuilt;
+    writeRostersFile(outDir, rostersBuilt);
+    const rosterBackfill = backfillGameLogCacheFromRosters(gameLogCache, rostersFileForSlate);
+    if (rosterBackfill > 0) {
+      console.log(`rosters: backfilled cache meta for ${rosterBackfill} players`);
+    }
+    const rosterMissLog: string[] = [];
+    injuries = enrichInjuriesWithRoster(injuries, rostersFileForSlate, rosterMissLog);
+    if (rosterMissLog.length) {
+      console.log(`rosters: ${rosterMissLog.length} injuries without roster id`);
+    }
+
     const nextGameLogKeys = recordKeyCount(gameLogCache);
     if (espnCacheShrinkBlocked(baselineGameLogKeys, nextGameLogKeys) && blockEspnShrink()) {
       warnEspnCacheShrinkBlocked("game-log-cache", baselineGameLogKeys, nextGameLogKeys);
@@ -1039,6 +1088,8 @@ export async function runLivePipeline(
       matchupSignalsEnabled,
       positionRanks,
       teamSeasonPpgByTeamId,
+      gameLogCache,
+      rostersFile: rostersFileForSlate ?? readRostersFile(outDir),
     });
     const forceOddsPullSucceeded = Boolean(forceOdds && oddsPullSucceeded);
     if (tip && (slateBest.size > 0 || forceOddsPullSucceeded)) {

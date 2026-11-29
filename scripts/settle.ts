@@ -38,6 +38,7 @@ import { syncSettleToSupabase } from "./supabase-sync.js";
 import { settleInjuryCombineForSlate } from "../lib/injury-combine-log.js";
 import { loadClvStore } from "../lib/clv-store.js";
 import { aggregateClosingLine } from "../lib/clv-aggregate.js";
+import { appendNightlyEvidenceForSlate } from "../lib/evidence-nightly.js";
 
 const ET = "America/New_York";
 
@@ -282,6 +283,18 @@ async function main() {
     if (!sliceUnchanged(prevSlate, slateSlice)) {
       fs.mkdirSync(slateDir, { recursive: true });
       fs.writeFileSync(slatePath, JSON.stringify(slateSlice, null, 2));
+    }
+    if (!frozen && graded.some((g) => g.result !== "pending")) {
+      try {
+        const ev = appendNightlyEvidenceForSlate(rootDir, slateDate);
+        if (ev) {
+          console.log(
+            `evidence: ${slateDate} · ${ev.legCount} legs · pit ${ev.pitOk ? "ok" : "violations"}`
+          );
+        }
+      } catch (e) {
+        console.warn("evidence:", e instanceof Error ? e.message : e);
+      }
     }
   }
 

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { EvidenceSummaryFile } from "@lib/evidence-file";
 import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
 import { isAdminDevice } from "@lib/is-admin-device";
@@ -316,6 +317,49 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
   );
 }
 
+function EvidencePanel({ admin }: { admin: boolean }) {
+  const [summary, setSummary] = useState<EvidenceSummaryFile | null>(null);
+  useEffect(() => {
+    if (!admin) return;
+    const base = `${import.meta.env.BASE_URL}data/evidence/summary.json`;
+    fetch(`${base}?v=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setSummary(j as EvidenceSummaryFile | null))
+      .catch(() => setSummary(null));
+  }, [admin]);
+  if (!admin || !summary?.slateCount) return null;
+  const buckets = ["ABSENCE", "ROLE", "PRICE_ONLY"] as const;
+  return (
+    <section className="bg-card rounded-xl p-4 space-y-2" data-results="evidence">
+      <h2 className="text-sm font-semibold">Evidence</h2>
+      <p className="text-xs text-white/55">
+        {summary.slateCount} slates · {summary.legCount} matched legs · value-only EV≥8%
+      </p>
+      <ul className="text-xs text-white/65 space-y-1 tabular-nums">
+        {buckets.map((b) => {
+          const row = summary.valueOnly[b];
+          if (!row.legs) return null;
+          return (
+            <li key={b} className="flex justify-between gap-2">
+              <span>{b}</span>
+              <span>
+                {row.legs} legs · ROI {row.roi >= 0 ? "+" : ""}
+                {row.roi.toFixed(2)}u · {pct(row.hitRate)}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {summary.byMarket.slice(0, 6).map((row) => (
+        <p key={`${row.bucket}-${row.market}`} className="text-[11px] text-white/50 tabular-nums">
+          {row.bucket} {row.market}: {row.legs} legs · CLV{" "}
+          {row.clvSamples ? `${(row.clvAvg * 100).toFixed(1)}% (${row.clvSamples})` : "—"}
+        </p>
+      ))}
+    </section>
+  );
+}
+
 function AdminSection({
   valueLegs,
   closing,
@@ -451,7 +495,12 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
           </ul>
         </section>
       ) : null}
-      {admin ? <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} /> : null}
+      {admin ? (
+        <>
+          <EvidencePanel admin={admin} />
+          <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} />
+        </>
+      ) : null}
       {tierStylesAdmin ? (
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <button

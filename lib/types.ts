@@ -257,6 +257,13 @@ export interface MetaJson {
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
+  /** Post-model spot checks (admin). */
+  spotCheck?: {
+    ranAt: string;
+    passCount: number;
+    failCount: number;
+    checks: Record<string, { pass: boolean; why: string }>;
+  };
 }
 
 export interface ReasonsFrozenFrom {

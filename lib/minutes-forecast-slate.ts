@@ -1,4 +1,6 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
+import type { RostersFile } from "./rosters-file.js";
+import { teamIdFromSlate, playerMetaFromRosters } from "./rosters-lookup.js";
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "./types.js";
 import {
   buildTeamMinutesForecast,
@@ -24,6 +26,7 @@ export function rosterPlayerIdsForTeamGame(input: {
   injuries: InjuryEntry[];
   cache?: GameLogCacheFile;
   slate?: SlateGame[];
+  rosters?: RostersFile | null;
 }): Set<string> {
   const ids = new Set<string>();
   for (const p of input.picks) {
@@ -34,8 +37,12 @@ export function rosterPlayerIdsForTeamGame(input: {
     if (inj.gameId && inj.gameId !== input.gameId) continue;
     ids.add(inj.playerId);
   }
-  const teamId = input.slate ? teamIdForSide(input.team, input.gameId, input.slate) : undefined;
-  if (input.cache && teamId) {
+  const teamId = input.slate ? teamIdFromSlate(input.team, input.gameId, input.slate) : undefined;
+  if (input.rosters && teamId) {
+    for (const p of input.rosters.players) {
+      if (p.teamId === teamId) ids.add(p.playerId);
+    }
+  } else if (input.cache && teamId) {
     for (const [id, row] of Object.entries(input.cache)) {
       if (row.teamId === teamId) ids.add(id);
     }
@@ -47,15 +54,18 @@ function resolveNamePosition(
   playerId: string,
   picks: PickLeg[],
   injuries: InjuryEntry[],
-  cache?: GameLogCacheFile
+  cache?: GameLogCacheFile,
+  rosters?: RostersFile | null,
+  teamId?: string
 ): { name: string; position: string } {
+  const fromRoster = playerMetaFromRosters(rosters, playerId, teamId);
   const leg = picks.find((p) => p.playerId === playerId);
   const inj = injuries.find((i) => i.playerId === playerId);
   const c = cache?.[playerId];
   const legPos = (leg as (PickLeg & { position?: string }) | undefined)?.position;
   return {
-    name: leg?.playerName ?? inj?.playerName ?? c?.playerName ?? playerId,
-    position: c?.position ?? legPos ?? "G",
+    name: leg?.playerName ?? inj?.playerName ?? fromRoster?.name ?? c?.playerName ?? playerId,
+    position: fromRoster?.position ?? c?.position ?? legPos ?? "G",
   };
 }
 
@@ -63,7 +73,7 @@ export function buildMinutesForecastsForPicks(
   picks: PickLeg[],
   injuries: InjuryEntry[],
   logsByPlayer: Map<string, PlayerGameLog[]>,
-  opts?: { cache?: GameLogCacheFile; slate?: SlateGame[] }
+  opts?: { cache?: GameLogCacheFile; slate?: SlateGame[]; rosters?: RostersFile | null }
 ): Map<string, PlayerMinutesForecast> {
   const out = new Map<string, PlayerMinutesForecast>();
   const groups = new Map<string, PickLeg[]>();
@@ -75,6 +85,7 @@ export function buildMinutesForecastsForPicks(
   }
   for (const [key, legs] of groups) {
     const [team, gameId] = key.split("|") as [string, string];
+    const teamId = opts?.slate ? teamIdFromSlate(team, gameId, opts.slate) : undefined;
     const rosterIds = rosterPlayerIdsForTeamGame({
       team,
       gameId,
@@ -82,9 +93,10 @@ export function buildMinutesForecastsForPicks(
       injuries,
       cache: opts?.cache,
       slate: opts?.slate,
+      rosters: opts?.rosters,
     });
     const players = [...rosterIds].map((id) => {
-      const meta = resolveNamePosition(id, picks, injuries, opts?.cache);
+      const meta = resolveNamePosition(id, picks, injuries, opts?.cache, opts?.rosters, teamId);
       return {
         id,
         name: meta.name,

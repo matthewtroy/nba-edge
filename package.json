@@ -30,7 +30,8 @@
     "vapid:generate": "tsx scripts/vapid-generate.ts",
     "injury-sweep": "tsx scripts/injury-sweep.ts",
     "notify": "tsx scripts/notify.ts",
-    "angle:audit": "tsx scripts/angle-first-audit.ts"
+    "angle:audit": "tsx scripts/angle-first-audit.ts",
+    "spot:check": "tsx scripts/spot-check.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

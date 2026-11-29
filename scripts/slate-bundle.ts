@@ -46,6 +46,9 @@ import {
   writeInjuryStatusHistoryFile,
 } from "../lib/injury-status-history.js";
 import { prepareInjuriesForPersist } from "../lib/injury-status-persist.js";
+import type { GameLogCacheFile } from "../lib/game-log-cache.js";
+import type { RostersFile } from "../lib/rosters-file.js";
+import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -77,6 +80,8 @@ export interface SlateBundleInput {
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
   teamSeasonPpgByTeamId?: Map<string, number>;
+  gameLogCache?: GameLogCacheFile;
+  rostersFile?: RostersFile | null;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -255,6 +260,28 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
         }
       : {}),
   };
+
+  if (input.gameLogCache && picks.length) {
+    const spot = runSpotChecks({
+      slateDate: tipDate,
+      picks,
+      slate: input.slate,
+      injuries,
+      cache: input.gameLogCache,
+      rosters: input.rostersFile,
+    });
+    metaOut.spotCheck = {
+      ranAt: spot.ranAt,
+      passCount: spot.passCount,
+      failCount: spot.failCount,
+      checks: Object.fromEntries(
+        Object.entries(spot.checks).map(([k, v]) => [k, { pass: v.pass, why: v.why }])
+      ),
+    };
+    for (const line of formatSpotCheckLines(spot)) {
+      console.log(`spot: ${line}`);
+    }
+  }
 
   if (
     !input.skipOfficialPublish &&
