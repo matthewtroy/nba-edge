@@ -202,13 +202,37 @@
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "diamond"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "legs": [
+        "4702382-pts-15",
+        "4278039-pts-20",
+        "4278053-pts-15",
+        "3448-pts-20"
+      ],
+      "combinedProbability": 0.040011270669999995,
+      "combinedFairPrice": 24.99,
+      "combinedTakeAt": 26.99,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 114.85,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 114.85,
+      "bookieTotals": {
+        "TAB": 35.26,
+        "Ladbrokes": 114.85,
+        "Neds": 114.85
+      },
+      "stakeUnits": 0.05,
+      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Ladbrokes) · Trixie if treble ≥60"
     }
   ],
   "notBuilt": [
     {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Booster: no line/edge (0 legs tried at Ladbrokes)"
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No angle longshot @ one bookie ($30–150, 2–4 legs, edge or narrative)"
     },
     {
       "type": "longshot",
