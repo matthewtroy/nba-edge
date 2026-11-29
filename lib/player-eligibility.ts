@@ -3,8 +3,7 @@ import { injuryEntryRecencyMs } from "./injury-report-time.js";
 import type { PlayerGameLog } from "./types.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { normalizePlayerName } from "./player-names.js";
-import { missedInLast10 } from "./returning-teammate.js";
-import { teammateReturnProbability } from "./role-risk.js";
+import { isReturningWithHistory } from "./returning-teammate.js";
 
 export interface EligibilityInput {
   playerId: string;
@@ -50,24 +49,44 @@ export function injuriesByPlayerId(injuries: InjuryEntry[]): Map<string, InjuryE
 
 export function detectReturningFromNotes(
   injuries: InjuryEntry[],
-  logsByPlayer?: Map<string, PlayerGameLog[]>
+  logsByPlayer?: Map<string, PlayerGameLog[]>,
+  teamIdByPlayer?: Map<string, string>
 ): Set<string> {
   const ids = new Set<string>();
   if (!logsByPlayer) return ids;
+
+  const byTeam = new Map<string, string[]>();
+  for (const playerId of logsByPlayer.keys()) {
+    const teamId = teamIdByPlayer?.get(playerId);
+    if (!teamId) continue;
+    const arr = byTeam.get(teamId) ?? [];
+    arr.push(playerId);
+    byTeam.set(teamId, arr);
+  }
+
   for (const [playerId, logs] of logsByPlayer) {
-    if (missedInLast10(logs) < 3) continue;
-    const inj = injuries.find((i) => i.playerId === playerId);
-    if (!inj) {
-      ids.add(playerId);
-      continue;
-    }
-    if (isOutOrDoubtful(inj.status)) continue;
-    if (inj.status === "Available") {
-      ids.add(playerId);
-      continue;
-    }
-    const p = teammateReturnProbability(inj.status);
-    if (p != null && p > 0) ids.add(playerId);
+    const teamId = teamIdByPlayer?.get(playerId);
+    const teamPlayerIds = teamId ? byTeam.get(teamId) ?? [] : [];
+    const teamLogs =
+      teamPlayerIds.length > 1
+        ? { gameLogsByPlayer: logsByPlayer, teamPlayerIds }
+        : undefined;
+    const { active } = isReturningWithHistory(
+      {
+        id: playerId,
+        name: "",
+        teamId: teamId ?? "",
+        teamName: "",
+        position: "G",
+        headshotUrl: "",
+        seasonAvgMinutes: 0,
+        gameLogs: logs,
+      },
+      injuries,
+      teamLogs
+    );
+    if (!active) continue;
+    ids.add(playerId);
   }
   return ids;
 }

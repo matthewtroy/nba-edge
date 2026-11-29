@@ -7,6 +7,15 @@ import { playerLastName } from "./player-last-name.js";
 import { findInjuryForPlayer, isOutOrDoubtful } from "./injury-match.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import { sharePlayedLast5, teammateReturnProbability } from "./role-risk.js";
+import {
+  absentInBeneficiaryLast10,
+  expectedReturnerPPlay,
+  isSeasonRegular,
+  missedInLast10FromTeamLogs,
+  sharePlayedLast5TeamGames,
+  shrinkWithSample,
+  teamGamesChronological,
+} from "./teammate-log-absence.js";
 
 export interface ReturningTeammateEffect {
   returningId: string;
@@ -25,7 +34,7 @@ export interface PlayerReturnContext {
   returningPlayedGameIds: Set<string>[];
 }
 
-const NEGATIVE_BACK = /back:\s*fewer shots\/minutes expected/i;
+const NEGATIVE_BACK = /back:\s*fewer .+ expected/i;
 
 function gamesThisSeason(logs: PlayerGameLog[]): number {
   return logsForModelRates(logs).length;
@@ -66,12 +75,22 @@ export function expectedTonightPPlay(
 
 export function isReturningWithHistory(
   player: PlayerProfile,
-  injuries: InjuryEntry[]
+  injuries: InjuryEntry[],
+  teamLogs?: {
+    gameLogsByPlayer: Map<string, PlayerGameLog[]>;
+    teamPlayerIds: string[];
+  }
 ): { active: boolean; pPlay: number } {
   if (!isMeaningfulRotation(player.gameLogs)) {
     return { active: false, pPlay: 0 };
   }
-  const missed = missedInLast10(player.gameLogs);
+  const missed = teamLogs
+    ? missedInLast10FromTeamLogs(
+        player.gameLogs,
+        teamLogs.gameLogsByPlayer,
+        teamLogs.teamPlayerIds
+      )
+    : missedInLast10(player.gameLogs);
   if (missed < 3) return { active: false, pPlay: 0 };
   const pPlay = expectedTonightPPlay(player.id, injuries, player.name, player.teamId);
   if (pPlay < 0.01) return { active: false, pPlay: 0 };
@@ -116,9 +135,10 @@ const ROLE_RISK_MAY_RETURN = /^role risk: .+ may return$/i;
 function pushNegativeBack(
   map: Map<string, string[]>,
   playerId: string,
-  lastName: string
+  lastName: string,
+  detail = "shots/minutes"
 ): void {
-  const line = `${lastName} back: fewer shots/minutes expected`;
+  const line = `${lastName} back: fewer ${detail} expected`;
   const arr = map.get(playerId) ?? [];
   if (arr.length < 3 && !arr.some((r) => NEGATIVE_BACK.test(r))) arr.push(line);
   map.set(playerId, arr);
@@ -158,26 +178,24 @@ export function applyReturningTeammateWithHistory(
   reasons: Map<string, string[]>,
   returnContext: Map<string, PlayerReturnContext>
 ): void {
-  const returners = team.players
-    .map((p) => {
-      const { active, pPlay } = isReturningWithHistory(p, team.injuries);
-      if (!active) return null;
-      const inj = findInjuryForPlayer(team.injuries, p);
-      const status: InjuryStatus = inj?.status ?? "Available";
-      return { player: p, pPlay, status };
-    })
-    .filter((x): x is NonNullable<typeof x> => x != null);
+  const teamPlayerIds = team.players.map((p) => p.id);
+  const teamGames = teamGamesChronological(team.gameLogsByPlayer, teamPlayerIds);
 
-  for (const ret of returners) {
-    const injured = ret.player;
+  for (const injured of team.players) {
+    if (!isSeasonRegular(injured.gameLogs)) continue;
+    const pPlay = expectedReturnerPPlay(injured, team.injuries);
+    if (pPlay < 0.01) continue;
+
     const injLogs = team.gameLogsByPlayer.get(injured.id) ?? [];
     const injuredGameIds = new Set(
       injLogs.filter((g) => g.minutes >= 1).map((g) => g.gameId)
     );
-    const sharePlayed = sharePlayedLast5(injLogs);
-    const evWeight = ret.pPlay - sharePlayed;
+    const sharePlayed = sharePlayedLast5TeamGames(injLogs, teamGames);
+    const evWeight = pPlay - sharePlayed;
     if (Math.abs(evWeight) < 0.01) continue;
 
+    const inj = findInjuryForPlayer(team.injuries, injured);
+    const status: InjuryStatus = inj?.status ?? "Available";
     const last = playerLastName(injured.name) || "Teammate";
 
     for (const tm of team.players) {
@@ -186,6 +204,8 @@ export function applyReturningTeammateWithHistory(
       if (!cur || cur.minutes < 12) continue;
 
       const tmLogs = team.gameLogsByPlayer.get(tm.id) ?? [];
+      if (absentInBeneficiaryLast10(tmLogs, injLogs) < 3) continue;
+
       const withGames = tmLogs.filter((g) => injuredGameIds.has(g.gameId) && g.minutes >= 1);
       const withoutGames = tmLogs.filter((g) => !injuredGameIds.has(g.gameId) && g.minutes >= 1);
       if (!withGames.length || !withoutGames.length) continue;
@@ -194,7 +214,7 @@ export function applyReturningTeammateWithHistory(
       const ctx: ReturningTeammateEffect = {
         returningId: injured.id,
         returningName: injured.name,
-        pPlay: ret.pPlay,
+        pPlay,
         shareWithout,
       };
       const bag = returnContext.get(tm.id) ?? {
@@ -210,8 +230,7 @@ export function applyReturningTeammateWithHistory(
       bag.returningPlayedGameIds.push(injuredGameIds);
       returnContext.set(tm.id, bag);
 
-      const n = withoutGames.length;
-      const shrink = n / (n + 5);
+      const shrink = shrinkWithSample(withGames.length, withoutGames.length);
 
       const ptsDiff = avgGameStat(withGames, "pts") - avgGameStat(withoutGames, "pts");
       const rebDiff = avgGameStat(withGames, "reb") - avgGameStat(withoutGames, "reb");
@@ -228,14 +247,19 @@ export function applyReturningTeammateWithHistory(
       adjusted.set(tm.id, cur);
 
       if (ptsAdj <= -0.3 || rebAdj <= -0.5 || astAdj <= -0.5 || minRaw <= -1) {
-        pushNegativeBack(reasons, tm.id, last);
+        const parts: string[] = [];
+        if (minRaw <= -1) parts.push("minutes");
+        if (astAdj <= -0.5) parts.push("assists");
+        if (ptsAdj <= -0.3 && parts.length < 2) parts.push("shots");
+        if (rebAdj <= -0.5 && parts.length < 2) parts.push("rebounds");
+        pushNegativeBack(reasons, tm.id, last, parts.length ? parts.join("/") : "shots/minutes");
       } else {
         if (ptsAdj >= 0.3) {
-          pushPositiveRoleNote(reasons, tm.id, last, ret.status, "pts", ptsAdj);
+          pushPositiveRoleNote(reasons, tm.id, last, status, "pts", ptsAdj);
         } else if (rebAdj >= 0.5) {
-          pushPositiveRoleNote(reasons, tm.id, last, ret.status, "reb", rebAdj);
+          pushPositiveRoleNote(reasons, tm.id, last, status, "reb", rebAdj);
         } else if (astAdj >= 0.5) {
-          pushPositiveRoleNote(reasons, tm.id, last, ret.status, "ast", astAdj);
+          pushPositiveRoleNote(reasons, tm.id, last, status, "ast", astAdj);
         }
       }
     }

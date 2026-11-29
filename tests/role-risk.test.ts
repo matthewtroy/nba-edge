@@ -22,12 +22,37 @@ const base: PlayerGameLog = {
   date: "2026-11-01",
 };
 
+const dates: Record<string, string> = {
+  e: "2026-11-27",
+  f: "2026-11-26",
+  g: "2026-11-25",
+  h: "2026-11-24",
+  i: "2026-11-23",
+  a: "2026-11-18",
+  b: "2026-11-17",
+  c: "2026-11-16",
+  d: "2026-11-15",
+  j: "2026-11-14",
+};
+
 function wingLog(id: string, withoutStar: boolean): PlayerGameLog {
-  return { ...base, gameId: id, pts: withoutStar ? 22 : 9, minutes: 32 };
+  return {
+    ...base,
+    gameId: id,
+    pts: withoutStar ? 22 : 9,
+    minutes: 32,
+    date: dates[id] ?? base.date,
+  };
 }
 
 function starLog(id: string, played: boolean): PlayerGameLog {
-  return { ...base, gameId: id, minutes: played ? 33 : 0, pts: played ? 18 : 0 };
+  return {
+    ...base,
+    gameId: id,
+    minutes: played ? 33 : 0,
+    pts: played ? 18 : 0,
+    date: dates[id] ?? base.date,
+  };
 }
 
 describe("role risk EV", () => {
@@ -122,9 +147,7 @@ describe("role risk EV", () => {
     const reasons = new Map<string, string[]>();
     applyTeammateReturnRoleRisk(team, baseStats, rates, adjusted, reasons);
     const wingReasons = reasons.get("wing") ?? [];
-    expect(wingReasons.some((r) => /Harper back: fewer shots\/minutes expected/i.test(r))).toBe(
-      true
-    );
+    expect(wingReasons.some((r) => /Harper back: fewer .+ expected/i.test(r))).toBe(true);
     expect(wingReasons.some((r) => /questionable → \+/i.test(r))).toBe(false);
   });
 

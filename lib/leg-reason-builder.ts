@@ -312,7 +312,10 @@ export function buildLegReasons(input: {
   );
   if (avg) put("avg", avg);
 
-  const mins = q1Market ? undefined : minutesPhrase(input.logs);
+  const mins =
+    q1Market || input.leg.returningMostlyWithout
+      ? undefined
+      : minutesPhrase(input.logs);
   if (mins) put("min", mins);
 
   const pLong = (input.leg.probability ?? 1) < 0.25;

@@ -1,5 +1,6 @@
 import type { InjuryEntry, SlateGame } from "./types.js";
 import { injuriesForInjuryPanel } from "./injuries-at-tip.js";
+import { sortInjuriesForDisplay } from "./injuries-search.js";
 
 export interface InjuryTeamBlock {
   gameId: string;
@@ -51,7 +52,7 @@ export function standaloneInjuryBlocks(input: {
           teamId: list[0]?.teamId ?? teamKey,
           teamName: list[0]?.teamName ?? teamKey,
           tipIso: game.startTime,
-          injuries: list.sort((a, b) => a.playerName.localeCompare(b.playerName)),
+          injuries: sortInjuriesForDisplay(list),
         });
       }
     }

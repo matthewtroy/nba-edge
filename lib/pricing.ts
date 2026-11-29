@@ -174,7 +174,7 @@ export function buildLegsForPlayer(
   const addLeg = (market: Market, line: number, rawModelP: number) => {
     let modelP =
       market === "q1pts" || market === "q1reb" || market === "q1ast"
-        ? q1BlendedModelP(rawModelP, ctx.logs, market, line)
+        ? q1BlendedModelP(rawModelP, displayLogs, market, line)
         : rawModelP;
     const mRank =
       ctx.matchupSignalsEnabled !== false && ctx.defense && ctx.defendingTeamId
@@ -200,7 +200,7 @@ export function buildLegsForPlayer(
     if (modelP < 0.05 || modelP > 0.95) return;
     if (market.startsWith("q1")) {
       const hr = q1HitRateLast10(
-        ctx.logs,
+        displayLogs,
         market as "q1pts" | "q1reb" | "q1ast",
         line
       );
@@ -319,13 +319,13 @@ export function buildLegsForPlayer(
       ...(market.startsWith("q1")
         ? {
             q1Last10HitRate: q1HitRateLast10(
-              ctx.logs,
+              displayLogs,
               market as "q1pts" | "q1reb" | "q1ast",
               line
             ) ?? undefined,
             q1SeasonHitAtLine:
               q1SeasonHitFraction(
-                ctx.logs,
+                displayLogs,
                 market as "q1pts" | "q1reb" | "q1ast",
                 line
               ) ?? undefined,
@@ -380,9 +380,9 @@ export function buildLegsForPlayer(
     (ctx.flags.projectedMinutes ?? 0) >= 24;
 
   if (starterQ1) {
-    const q1p = means.pts * q1Share(ctx.logs, "pts");
-    const q1r = means.reb * q1Share(ctx.logs, "reb");
-    const q1a = means.ast * q1Share(ctx.logs, "ast");
+    const q1p = means.pts * q1Share(displayLogs, "pts");
+    const q1r = means.reb * q1Share(displayLogs, "reb");
+    const q1a = means.ast * q1Share(displayLogs, "ast");
 
     const q1DispPts = effectiveNbDispersion("q1pts", modelLogs);
     const q1DispReb = effectiveNbDispersion("q1reb", modelLogs);

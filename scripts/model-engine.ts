@@ -106,8 +106,16 @@ export function runModel(input: ModelRunInput): {
   const injMap = indexInjuriesForRoster(input.injuries, rosterIndex, unmatchedInjury);
   for (const line of unmatchedInjury) console.warn(line);
   const allLogsByPlayer = new Map<string, PlayerGameLog[]>();
-  for (const p of input.players) allLogsByPlayer.set(p.id, p.gameLogs);
-  const returning = detectReturningFromNotes(input.injuries, allLogsByPlayer);
+  const teamIdByPlayer = new Map<string, string>();
+  for (const p of input.players) {
+    allLogsByPlayer.set(p.id, p.gameLogs);
+    teamIdByPlayer.set(p.id, p.teamId);
+  }
+  const returning = detectReturningFromNotes(
+    input.injuries,
+    allLogsByPlayer,
+    teamIdByPlayer
+  );
   const returnContextByPlayer = new Map<string, PlayerReturnContext>();
 
   const injuriesByTeam = new Map<string, InjuryEntry[]>();

@@ -107,9 +107,7 @@ describe("returning teammate with history", () => {
     applyTeammateReturnRoleRisk(team, baseStats, rates, adjusted, reasons, returnCtx);
     expect(adjusted.get("wing")!.pts).toBeLessThan(beforePts);
     const wingReasons = reasons.get("wing") ?? [];
-    expect(wingReasons.some((r) => /Harper back: fewer shots\/minutes expected/i.test(r))).toBe(
-      true
-    );
+    expect(wingReasons.some((r) => /Harper back: fewer .+ expected/i.test(r))).toBe(true);
   });
 });
 

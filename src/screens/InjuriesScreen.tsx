@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { InjuryEntry } from "@lib/types";
 import type { DataBundle } from "../hooks/useData";
 import { useData } from "../hooks/useData";
@@ -8,6 +8,7 @@ import {
   clearQuestionableAsOutStorage,
   standaloneInjuryBlocks,
 } from "@lib/injuries-standalone";
+import { filterInjuryBlocks } from "@lib/injuries-search";
 import { InjuryStatusTransition } from "../components/InjuryStatusTransition";
 
 interface Props {
@@ -59,6 +60,8 @@ export function InjuriesScreen({
 
   const nextBundle = useData(tomorrowDate ?? todayDate);
   const now = useMemo(() => new Date(), []);
+  const [search, setSearch] = useState("");
+
   const blocks = useMemo(
     () =>
       standaloneInjuryBlocks({
@@ -80,16 +83,45 @@ export function InjuriesScreen({
     [data, nextBundle, tomorrowDate, todayDate, now]
   );
 
+  const visibleBlocks = useMemo(
+    () => filterInjuryBlocks(blocks, search),
+    [blocks, search]
+  );
+
   return (
     <div className="pb-24">
       <h1 className="text-xl font-bold mb-1">Injuries</h1>
-      <p className="text-xs text-white/45 mb-4">
+      <p className="text-xs text-white/45 mb-3">
         Live list · today{tomorrowDate ? " + next slate" : ""} teams · tip order
       </p>
-      {blocks.length === 0 ? (
-        <p className="text-sm text-white/50">No injury rows for this window.</p>
+      <div className="relative mb-4">
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search player or team"
+          className="w-full rounded-lg bg-white/[0.06] border border-white/[0.08] px-3 py-2 pr-9 text-sm text-white placeholder:text-white/40"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+        {search ? (
+          <button
+            type="button"
+            aria-label="Clear search"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-white/50 text-lg leading-none px-1"
+            onClick={() => setSearch("")}
+          >
+            ×
+          </button>
+        ) : null}
+      </div>
+      {visibleBlocks.length === 0 ? (
+        <p className="text-sm text-white/50">
+          {search.trim() ? "No matches" : "No injury rows for this window."}
+        </p>
       ) : (
-        blocks.map((block) => {
+        visibleBlocks.map((block) => {
           const game = [...data.slate, ...nextBundle.slate].find((g) => g.id === block.gameId);
           const matchup = game
             ? `${teamAbbr(game.awayTeam)} @ ${teamAbbr(game.homeTeam)}`
