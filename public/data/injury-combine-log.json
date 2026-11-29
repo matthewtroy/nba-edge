@@ -2,921 +2,184 @@
   "version": 1,
   "entries": [
     {
-      "slateDate": "2026-11-29",
-      "playerId": "4702177",
-      "playerName": "Keon Ellis",
+      "slateDate": "2026-11-30",
+      "playerId": "3934723",
+      "playerName": "Thomas Bryant",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
           "stat": "pts",
-          "n": 5,
+          "n": 3,
+          "individualEffect": 1.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.8,
+      "appliedBoost": 1.8,
+      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "5023693",
+      "playerName": "Tyrese Proctor",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "n": 7,
+          "individualEffect": 2.3
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-11-30",
+      "playerId": "4701233",
+      "playerName": "Craig Porter Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "n": 4,
           "individualEffect": 0.7
         }
       ],
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 7
+      "loggedAt": "2026-11-29T20:39:13.458Z"
     },
     {
-      "slateDate": "2026-11-29",
-      "playerId": "3064514",
-      "playerName": "Julius Randle",
+      "slateDate": "2026-11-30",
+      "playerId": "4066328",
+      "playerName": "Jarrett Allen",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 1.5
-        }
-      ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 0.8,
-      "appliedBoost": 0.8,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 28
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4432194",
-      "playerName": "Day'Ron Sharpe",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 1.4
-        }
-      ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 11
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "5175643",
-      "playerName": "Egor Demin",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 2.4
-        }
-      ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 0.7,
-      "appliedBoost": 0.7,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 15
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4712896",
-      "playerName": "Noah Clowney",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 2.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.2,
-      "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 17
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "5174655",
-      "playerName": "Chaney Johnson",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5279130",
-          "playerName": "Nolan Traore",
-          "stat": "pts",
-          "n": 2,
-          "individualEffect": 0.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 0.6,
-      "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:59:22.232Z",
-      "actualStat": 7
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4711294",
-      "playerName": "Matas Buzelis",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
           "stat": "pts",
           "n": 6,
-          "individualEffect": 0.6
-        },
-        {
-          "playerId": "5095151",
-          "playerName": "Caleb Wilson",
-          "stat": "pts",
-          "n": 9,
-          "individualEffect": 1.9
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1,
-      "appliedBoost": 1,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 24
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4871145",
-      "playerName": "Josh Giddey",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
-          "stat": "ast",
-          "n": 5,
-          "individualEffect": 1.5
-        }
-      ],
-      "method": "joint",
-      "jointN": 3,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 7
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
-          "stat": "pts",
-          "n": 4,
-          "individualEffect": 1.4
-        },
-        {
-          "playerId": "5095151",
-          "playerName": "Caleb Wilson",
-          "stat": "pts",
-          "n": 9,
-          "individualEffect": 2.7
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.4,
-      "appliedBoost": 1.4,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 9
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4395626",
-      "playerName": "Tre Jones",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "5095151",
-          "playerName": "Caleb Wilson",
-          "stat": "ast",
-          "n": 9,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 8
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4432822",
-      "playerName": "Isaac Okoro",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5095151",
-          "playerName": "Caleb Wilson",
-          "stat": "pts",
-          "n": 9,
-          "individualEffect": 1.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 10
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4683750",
-      "playerName": "Jordan Hawkins",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
-          "stat": "pts",
-          "n": 6,
-          "individualEffect": 2.1
-        },
-        {
-          "playerId": "5095151",
-          "playerName": "Caleb Wilson",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 1.8
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 2,
-      "appliedBoost": 2,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 10
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4397189",
-      "playerName": "Jalen Smith",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "2595516",
-          "playerName": "Norman Powell",
-          "stat": "pts",
-          "n": 5,
-          "individualEffect": 0.9
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 0.9,
-      "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T10:59:22.394Z",
-      "actualStat": 9
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4278073",
-      "playerName": "Shai Gilgeous-Alexander",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "pts",
-          "n": 10,
           "individualEffect": 2.5
         }
       ],
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 32
+      "loggedAt": "2026-11-29T20:39:13.458Z",
+      "actualStat": 10
     },
     {
-      "slateDate": "2026-11-29",
-      "playerId": "4222252",
-      "playerName": "Isaiah Hartenstein",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "ast",
-          "n": 11,
-          "individualEffect": 1.3
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.3,
-      "appliedBoost": 1.3,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 6
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "4683778",
-      "playerName": "Jared McCain",
+      "slateDate": "2026-11-30",
+      "playerId": "4066757",
+      "playerName": "Sam Merrill",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "pts",
-          "n": 11,
-          "individualEffect": 2.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.2,
-      "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 9
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "2991350",
-      "playerName": "Alex Caruso",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5174983",
-          "playerName": "Aday Mara",
-          "stat": "pts",
-          "n": 2,
-          "individualEffect": 0.6
-        }
-      ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 0.6,
-      "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 11
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "3133626",
-      "playerName": "Kenrich Williams",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
-          "stat": "pts",
-          "n": 11,
-          "individualEffect": 1.1
-        },
-        {
-          "playerId": "5174983",
-          "playerName": "Aday Mara",
-          "stat": "pts",
-          "n": 4,
-          "individualEffect": 2.2
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 2.2,
-      "appliedBoost": 2.2,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 13
-    },
-    {
-      "slateDate": "2026-11-29",
-      "playerId": "5105800",
-      "playerName": "Josh Dix",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4432823",
-          "playerName": "Jaylin Williams",
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
           "stat": "pts",
           "n": 6,
-          "individualEffect": 0.8
-        },
-        {
-          "playerId": "5174983",
-          "playerName": "Aday Mara",
-          "stat": "pts",
-          "n": 3,
-          "individualEffect": 0.8
-        }
-      ],
-      "method": "joint",
-      "jointN": 3,
-      "combinedBoost": 1.1,
-      "appliedBoost": 0.8,
-      "loggedAt": "2026-11-29T10:59:22.954Z",
-      "actualStat": 3
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4433083",
-      "playerName": "Cam Spencer",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4431785",
-          "playerName": "Scotty Pippen Jr.",
-          "stat": "pts",
-          "n": 15,
-          "individualEffect": 1.3
-        },
-        {
-          "playerId": "5105550",
-          "playerName": "GG Jackson",
-          "stat": "pts",
-          "n": 8,
           "individualEffect": 1.1
         }
       ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.5,
-      "appliedBoost": 1.5,
-      "loggedAt": "2026-11-29T10:59:31.813Z",
-      "actualStat": 16
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4433083",
-      "playerName": "Cam Spencer",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "4431785",
-          "playerName": "Scotty Pippen Jr.",
-          "stat": "ast",
-          "n": 15,
-          "individualEffect": 1.2
-        }
-      ],
       "method": "sum",
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:31.813Z",
-      "actualStat": 4
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4903027",
-      "playerName": "Cedric Coward",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4431785",
-          "playerName": "Scotty Pippen Jr.",
-          "stat": "pts",
-          "n": 15,
-          "individualEffect": 1.7
-        },
-        {
-          "playerId": "5105550",
-          "playerName": "GG Jackson",
-          "stat": "pts",
-          "n": 8,
-          "individualEffect": 2.8
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.8,
-      "appliedBoost": 1.8,
-      "loggedAt": "2026-11-29T10:59:31.813Z",
-      "actualStat": 14
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4594326",
-      "playerName": "Kris Murray",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "5105550",
-          "playerName": "GG Jackson",
-          "stat": "pts",
-          "n": 8,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "joint",
-      "jointN": 4,
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:59:31.813Z",
-      "actualStat": 8
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4873138",
-      "playerName": "Ace Bailey",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "pts",
-          "n": 12,
-          "individualEffect": 1.2
-        }
-      ],
-      "method": "joint",
-      "jointN": 12,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:32.993Z",
-      "actualStat": 8
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "3133602",
-      "playerName": "Svi Mykhailiuk",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "pts",
-          "n": 12,
-          "individualEffect": 3
-        },
-        {
-          "playerId": "4277961",
-          "playerName": "Jaren Jackson Jr.",
-          "stat": "pts",
-          "n": 16,
-          "individualEffect": 3
-        }
-      ],
-      "method": "joint",
-      "jointN": 12,
-      "combinedBoost": 3.6,
-      "appliedBoost": 3,
-      "loggedAt": "2026-11-29T10:59:32.994Z",
-      "actualStat": 18
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4397077",
-      "playerName": "Jaxson Hayes",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "pts",
-          "n": 9,
-          "individualEffect": 1.2
-        }
-      ],
-      "method": "joint",
-      "jointN": 9,
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:32.994Z",
-      "actualStat": 12
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "5041955",
-      "playerName": "Darryn Peterson",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "pts",
-          "n": 12,
-          "individualEffect": 3.8
-        },
-        {
-          "playerId": "4277961",
-          "playerName": "Jaren Jackson Jr.",
-          "stat": "pts",
-          "n": 16,
-          "individualEffect": 3.8
-        }
-      ],
-      "method": "joint",
-      "jointN": 12,
-      "combinedBoost": 3.8,
-      "appliedBoost": 3.8,
-      "loggedAt": "2026-11-29T10:59:32.994Z",
-      "actualStat": 20
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "5041955",
-      "playerName": "Darryn Peterson",
-      "stat": "reb",
-      "outSplits": [
-        {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
-          "stat": "reb",
-          "n": 12,
-          "individualEffect": 1
-        }
-      ],
-      "method": "joint",
-      "jointN": 12,
-      "combinedBoost": 1,
-      "appliedBoost": 1,
-      "loggedAt": "2026-11-29T10:59:32.994Z",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-11-29T20:39:13.458Z",
       "actualStat": 5
     },
     {
       "slateDate": "2026-11-30",
-      "playerId": "5105839",
-      "playerName": "Brice Sensabaugh",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4066336",
-          "playerName": "Lauri Markkanen",
+          "playerId": "4600663",
+          "playerName": "Zach Edey",
           "stat": "pts",
-          "n": 12,
-          "individualEffect": 1.5
-        },
-        {
-          "playerId": "4277961",
-          "playerName": "Jaren Jackson Jr.",
-          "stat": "pts",
-          "n": 16,
-          "individualEffect": 0.7
-        }
-      ],
-      "method": "joint",
-      "jointN": 12,
-      "combinedBoost": 1.5,
-      "appliedBoost": 1.5,
-      "loggedAt": "2026-11-29T10:59:32.994Z",
-      "actualStat": 12
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "3062679",
-      "playerName": "Josh Hart",
-      "stat": "ast",
-      "outSplits": [
-        {
-          "playerId": "3934719",
-          "playerName": "OG Anunoby",
-          "stat": "ast",
-          "n": 4,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:59:33.894Z",
-      "actualStat": 11
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4277869",
-      "playerName": "Jose Alvarado",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "3934719",
-          "playerName": "OG Anunoby",
-          "stat": "pts",
-          "n": 4,
+          "n": 1,
           "individualEffect": 1.7
         }
       ],
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-11-29T10:59:33.894Z",
-      "actualStat": 21
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "3147657",
-      "playerName": "Mikal Bridges",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "3934719",
-          "playerName": "OG Anunoby",
-          "stat": "pts",
-          "n": 4,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:59:33.894Z",
-      "actualStat": 19
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4706557",
-          "playerName": "Chris Youngblood",
-          "stat": "pts",
-          "n": 13,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:59:34.924Z",
-      "actualStat": 10
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4683021",
-      "playerName": "Deni Avdija",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4706557",
-          "playerName": "Chris Youngblood",
-          "stat": "pts",
-          "n": 11,
-          "individualEffect": 2.8
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.8,
-      "appliedBoost": 2.8,
-      "loggedAt": "2026-11-29T10:59:34.924Z",
-      "actualStat": 33
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4397002",
-      "playerName": "Ayo Dosunmu",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
-          "stat": "pts",
-          "n": 16,
-          "individualEffect": 3.7
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 3.7,
-      "appliedBoost": 3.7,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
+      "loggedAt": "2026-11-29T20:39:14.481Z",
       "actualStat": 16
     },
     {
       "slateDate": "2026-11-30",
-      "playerId": "3032976",
-      "playerName": "Rudy Gobert",
+      "playerId": "4065733",
+      "playerName": "Ty Jerome",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
+          "playerId": "4600663",
+          "playerName": "Zach Edey",
           "stat": "pts",
-          "n": 15,
+          "n": 1,
           "individualEffect": 0.6
         }
       ],
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 9
+      "loggedAt": "2026-11-29T20:39:14.481Z",
+      "actualStat": 17
     },
     {
       "slateDate": "2026-11-30",
-      "playerId": "4592492",
-      "playerName": "Bones Hyland",
+      "playerId": "4431675",
+      "playerName": "Trendon Watford",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
+          "playerId": "3907497",
+          "playerName": "Dejounte Murray",
           "stat": "pts",
-          "n": 16,
-          "individualEffect": 2.7
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 2.7,
-      "appliedBoost": 2.7,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 9
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4433247",
-      "playerName": "Jonathan Kuminga",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
-          "stat": "pts",
-          "n": 15,
-          "individualEffect": 1.2
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.2,
-      "appliedBoost": 1.2,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 7
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "3136196",
-      "playerName": "Trey Lyles",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
-          "stat": "pts",
-          "n": 16,
+          "n": 2,
           "individualEffect": 0.9
         }
       ],
       "method": "sum",
       "combinedBoost": 0.9,
       "appliedBoost": 0.9,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 9
+      "loggedAt": "2026-11-29T20:39:19.681Z",
+      "actualStat": 0
     },
     {
-      "slateDate": "2026-11-30",
-      "playerId": "4431671",
-      "playerName": "Jaden McDaniels",
+      "slateDate": "2026-12-01",
+      "playerId": "4431675",
+      "playerName": "Trendon Watford",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4432247",
-          "playerName": "Jaylen Clark",
+          "playerId": "3907497",
+          "playerName": "Dejounte Murray",
           "stat": "pts",
-          "n": 8,
-          "individualEffect": 1.9
-        },
-        {
-          "playerId": "4594268",
-          "playerName": "Anthony Edwards",
-          "stat": "pts",
-          "n": 16,
-          "individualEffect": 2.8
+          "n": 2,
+          "individualEffect": 0.9
         }
       ],
       "method": "sum",
-      "combinedBoost": 4.7,
-      "appliedBoost": 4.7,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 32
-    },
-    {
-      "slateDate": "2026-11-30",
-      "playerId": "4432847",
-      "playerName": "Terrence Shannon Jr.",
-      "stat": "pts",
-      "outSplits": [
-        {
-          "playerId": "4432247",
-          "playerName": "Jaylen Clark",
-          "stat": "pts",
-          "n": 8,
-          "individualEffect": 1.6
-        }
-      ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-11-29T10:59:36.586Z",
-      "actualStat": 8
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-11-29T20:39:23.703Z",
+      "actualStat": 0
     }
   ]
 }
