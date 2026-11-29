@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:11:28.706Z",
+  "updatedAt": "2026-11-29T16:09:44.337Z",
   "official": {
     "record": {
       "won": 10,
@@ -113,68 +113,6 @@
           },
           {
             "slateDate": "2026-11-30",
-            "betType": "crossGameSgm",
-            "label": "Cross-Game SGM Multi",
-            "bookie": "Ladbrokes",
-            "legIds": [
-              "3908809-pts-20",
-              "4601025-3pm-1",
-              "4903027-pts-10",
-              "4433136-pts-10",
-              "4845367-pts-10",
-              "5104157-pts-20",
-              "4702382-pts-10",
-              "4566434-pts-20",
-              "4869342-reb-5",
-              "3136195-pts-15",
-              "4431767-pts-10",
-              "4433134-pts-20",
-              "4395628-pts-15",
-              "4277956-pts-10",
-              "4066648-pts-10",
-              "4396907-pts-15",
-              "5142620-ast-5",
-              "4594327-pts-10"
-            ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
-            "publishedCombinedPrice": 79.81
-          },
-          {
-            "slateDate": "2026-11-30",
-            "betType": "boostSgm",
-            "label": "Best SGM",
-            "bookie": "Neds",
-            "legIds": [
-              "5144091-ast-5",
-              "4277956-pts-10"
-            ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
-            "publishedCombinedPrice": 3,
-            "cardTier": "radiant"
-          },
-          {
-            "slateDate": "2026-11-30",
-            "betType": "q1Multi",
-            "label": "Q1 Multi",
-            "legIds": [
-              "5104157-q1reb-3",
-              "4066648-q1reb-2",
-              "3155942-q1reb-3",
-              "4066328-q1reb-2",
-              "4433136-q1reb-2",
-              "4066383-q1reb-2"
-            ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
-            "cardTier": "diamond"
-          },
-          {
-            "slateDate": "2026-11-30",
             "betType": "booster",
             "label": "Booster",
             "bookie": "Ladbrokes",
@@ -189,6 +127,62 @@
             "stakeUnits": 0,
             "publishedCombinedPrice": 114.85,
             "cardTier": "diamond"
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "crossGameSgm",
+            "label": "Cross-Game SGM Multi",
+            "bookie": "TABtouch",
+            "legIds": [
+              "4601025-3pm-1",
+              "4433136-pts-10",
+              "5037871-pts-10",
+              "4845367-ast-5",
+              "4566434-pts-20",
+              "4869342-ast-5",
+              "4433134-pts-20",
+              "4431767-pts-10",
+              "4277956-pts-10",
+              "4066648-pts-10",
+              "3448-pts-10",
+              "4594327-pts-10",
+              "5142620-ast-5"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 64.29
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "q1Multi",
+            "label": "Q1 Multi",
+            "legIds": [
+              "3136195-q1reb-3",
+              "3155942-q1reb-2",
+              "5104157-q1reb-3",
+              "4066648-q1reb-2",
+              "4433136-q1reb-2",
+              "4066383-q1reb-2"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "cardTier": "bronze"
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "longshot",
+            "label": "Longshot",
+            "bookie": "Picklebet",
+            "legIds": [
+              "5104157-pts-40",
+              "3936299-pts-35"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 72
           }
         ]
       },
@@ -1242,68 +1236,6 @@
       },
       {
         "slateDate": "2026-11-30",
-        "betType": "crossGameSgm",
-        "label": "Cross-Game SGM Multi",
-        "bookie": "Ladbrokes",
-        "legIds": [
-          "3908809-pts-20",
-          "4601025-3pm-1",
-          "4903027-pts-10",
-          "4433136-pts-10",
-          "4845367-pts-10",
-          "5104157-pts-20",
-          "4702382-pts-10",
-          "4566434-pts-20",
-          "4869342-reb-5",
-          "3136195-pts-15",
-          "4431767-pts-10",
-          "4433134-pts-20",
-          "4395628-pts-15",
-          "4277956-pts-10",
-          "4066648-pts-10",
-          "4396907-pts-15",
-          "5142620-ast-5",
-          "4594327-pts-10"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "publishedCombinedPrice": 79.81
-      },
-      {
-        "slateDate": "2026-11-30",
-        "betType": "boostSgm",
-        "label": "Best SGM",
-        "bookie": "Neds",
-        "legIds": [
-          "5144091-ast-5",
-          "4277956-pts-10"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "publishedCombinedPrice": 3,
-        "cardTier": "radiant"
-      },
-      {
-        "slateDate": "2026-11-30",
-        "betType": "q1Multi",
-        "label": "Q1 Multi",
-        "legIds": [
-          "5104157-q1reb-3",
-          "4066648-q1reb-2",
-          "3155942-q1reb-3",
-          "4066328-q1reb-2",
-          "4433136-q1reb-2",
-          "4066383-q1reb-2"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "cardTier": "diamond"
-      },
-      {
-        "slateDate": "2026-11-30",
         "betType": "booster",
         "label": "Booster",
         "bookie": "Ladbrokes",
@@ -1318,6 +1250,62 @@
         "stakeUnits": 0,
         "publishedCombinedPrice": 114.85,
         "cardTier": "diamond"
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "crossGameSgm",
+        "label": "Cross-Game SGM Multi",
+        "bookie": "TABtouch",
+        "legIds": [
+          "4601025-3pm-1",
+          "4433136-pts-10",
+          "5037871-pts-10",
+          "4845367-ast-5",
+          "4566434-pts-20",
+          "4869342-ast-5",
+          "4433134-pts-20",
+          "4431767-pts-10",
+          "4277956-pts-10",
+          "4066648-pts-10",
+          "3448-pts-10",
+          "4594327-pts-10",
+          "5142620-ast-5"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 64.29
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "q1Multi",
+        "label": "Q1 Multi",
+        "legIds": [
+          "3136195-q1reb-3",
+          "3155942-q1reb-2",
+          "5104157-q1reb-3",
+          "4066648-q1reb-2",
+          "4433136-q1reb-2",
+          "4066383-q1reb-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "longshot",
+        "label": "Longshot",
+        "bookie": "Picklebet",
+        "legIds": [
+          "5104157-pts-40",
+          "3936299-pts-35"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 72
       }
     ],
     "legs": [
@@ -2405,7 +2393,7 @@
         "line": 10,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.768,
+        "probability": 0.765,
         "bestBookie": "Ladbrokes",
         "bestPrice": 1.52,
         "tags": [
@@ -2484,20 +2472,37 @@
         "legTier": "radiant"
       },
       {
-        "id": "3908809-pts-20",
+        "id": "4702382-pts-15",
         "slateDate": "2026-11-30",
-        "playerName": "Donovan Mitchell",
+        "playerName": "Tristan da Silva",
+        "market": "pts",
+        "line": 15,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.407,
+        "bestBookie": "Ladbrokes",
+        "bestPrice": 2.95,
+        "tags": [
+          "Value"
+        ],
+        "betType": "booster",
+        "legTier": "diamond"
+      },
+      {
+        "id": "3448-pts-20",
+        "slateDate": "2026-11-30",
+        "playerName": "Brook Lopez",
         "market": "pts",
         "line": 20,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.814,
-        "bestBookie": "PointsBet (AU)",
-        "bestPrice": 1.24,
+        "probability": 0.241,
+        "bestBookie": "Ladbrokes",
+        "bestPrice": 11.5,
         "tags": [
-          "High probability"
+          "Value"
         ],
-        "betType": "crossGameSgm",
+        "betType": "booster",
         "legTier": "none"
       },
       {
@@ -2511,23 +2516,6 @@
         "probability": 0.756,
         "bestBookie": "Ladbrokes",
         "bestPrice": 1.38,
-        "tags": [
-          "High probability"
-        ],
-        "betType": "crossGameSgm",
-        "legTier": "none"
-      },
-      {
-        "id": "4903027-pts-10",
-        "slateDate": "2026-11-30",
-        "playerName": "Cedric Coward",
-        "market": "pts",
-        "line": 10,
-        "result": "pending",
-        "actualValue": null,
-        "probability": 0.905,
-        "bestBookie": "Ladbrokes",
-        "bestPrice": 1.12,
         "tags": [
           "High probability"
         ],
@@ -2550,41 +2538,42 @@
           "Value"
         ],
         "betType": "crossGameSgm",
-        "legTier": "diamond"
+        "legTier": "bronze"
       },
       {
-        "id": "4845367-pts-10",
+        "id": "5037871-pts-10",
         "slateDate": "2026-11-30",
-        "playerName": "Stephon Castle",
+        "playerName": "Dylan Harper",
         "market": "pts",
         "line": 10,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.943,
-        "bestBookie": "Neds",
-        "bestPrice": 1.17,
+        "probability": 0.874,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.3,
         "tags": [
-          "High probability"
+          "High probability",
+          "Value"
         ],
         "betType": "crossGameSgm",
         "legTier": "none"
       },
       {
-        "id": "5104157-pts-20",
+        "id": "4845367-ast-5",
         "slateDate": "2026-11-30",
-        "playerName": "Victor Wembanyama",
-        "market": "pts",
-        "line": 20,
+        "playerName": "Stephon Castle",
+        "market": "ast",
+        "line": 5,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.887,
-        "bestBookie": "SportsBet",
-        "bestPrice": 1.14,
+        "probability": 0.862,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.36,
         "tags": [
           "High probability"
         ],
         "betType": "crossGameSgm",
-        "legTier": "none"
+        "legTier": "bronze"
       },
       {
         "id": "4566434-pts-20",
@@ -2594,7 +2583,7 @@
         "line": 20,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.767,
+        "probability": 0.773,
         "bestBookie": "TABtouch",
         "bestPrice": 1.3,
         "tags": [
@@ -2604,34 +2593,33 @@
         "legTier": "none"
       },
       {
-        "id": "4869342-reb-5",
+        "id": "4869342-ast-5",
         "slateDate": "2026-11-30",
         "playerName": "Dyson Daniels",
-        "market": "reb",
+        "market": "ast",
         "line": 5,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.906,
-        "bestBookie": "Neds",
-        "bestPrice": 1.12,
+        "probability": 0.724,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.47,
         "tags": [
-          "High probability",
-          "boards shared"
+          "High probability"
         ],
         "betType": "crossGameSgm",
-        "legTier": "none"
+        "legTier": "bronze"
       },
       {
-        "id": "3136195-pts-15",
+        "id": "4433134-pts-20",
         "slateDate": "2026-11-30",
-        "playerName": "Karl-Anthony Towns",
+        "playerName": "Scottie Barnes",
         "market": "pts",
-        "line": 15,
+        "line": 20,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.861,
-        "bestBookie": "Neds",
-        "bestPrice": 1.2,
+        "probability": 0.82,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.26,
         "tags": [
           "High probability"
         ],
@@ -2657,40 +2645,6 @@
         "legTier": "none"
       },
       {
-        "id": "4433134-pts-20",
-        "slateDate": "2026-11-30",
-        "playerName": "Scottie Barnes",
-        "market": "pts",
-        "line": 20,
-        "result": "pending",
-        "actualValue": null,
-        "probability": 0.823,
-        "bestBookie": "TABtouch",
-        "bestPrice": 1.26,
-        "tags": [
-          "High probability"
-        ],
-        "betType": "crossGameSgm",
-        "legTier": "none"
-      },
-      {
-        "id": "4395628-pts-15",
-        "slateDate": "2026-11-30",
-        "playerName": "Zion Williamson",
-        "market": "pts",
-        "line": 15,
-        "result": "pending",
-        "actualValue": null,
-        "probability": 0.893,
-        "bestBookie": "PointsBet (AU)",
-        "bestPrice": 1.16,
-        "tags": [
-          "High probability"
-        ],
-        "betType": "crossGameSgm",
-        "legTier": "none"
-      },
-      {
         "id": "4277956-pts-10",
         "slateDate": "2026-11-30",
         "playerName": "Jordan Poole",
@@ -2698,7 +2652,7 @@
         "line": 10,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.8,
+        "probability": 0.778,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.71,
         "tags": [
@@ -2726,16 +2680,33 @@
         "legTier": "none"
       },
       {
-        "id": "4396907-pts-15",
+        "id": "3448-pts-10",
         "slateDate": "2026-11-30",
-        "playerName": "Darius Garland",
+        "playerName": "Brook Lopez",
         "market": "pts",
-        "line": 15,
+        "line": 10,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.796,
-        "bestBookie": "Ladbrokes",
-        "bestPrice": 1.33,
+        "probability": 0.754,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.67,
+        "tags": [
+          "High probability"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "4594327-pts-10",
+        "slateDate": "2026-11-30",
+        "playerName": "Keegan Murray",
+        "market": "pts",
+        "line": 10,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.84,
+        "bestBookie": "SportsBet",
+        "bestPrice": 1.28,
         "tags": [
           "High probability",
           "Value"
@@ -2761,37 +2732,34 @@
         "legTier": "none"
       },
       {
-        "id": "4594327-pts-10",
+        "id": "3136195-q1reb-3",
         "slateDate": "2026-11-30",
-        "playerName": "Keegan Murray",
-        "market": "pts",
-        "line": 10,
+        "playerName": "Karl-Anthony Towns",
+        "market": "q1reb",
+        "line": 3,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.838,
-        "bestBookie": "SportsBet",
-        "bestPrice": 1.28,
+        "probability": 0.734,
         "tags": [
-          "High probability",
-          "Value"
+          "High probability"
         ],
-        "betType": "crossGameSgm",
-        "legTier": "none"
+        "betType": "q1Multi",
+        "legTier": "diamond"
       },
       {
-        "id": "5144091-ast-5",
+        "id": "3155942-q1reb-2",
         "slateDate": "2026-11-30",
-        "playerName": "Jeremiah Fears",
-        "market": "ast",
-        "line": 5,
+        "playerName": "Domantas Sabonis",
+        "market": "q1reb",
+        "line": 2,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.677,
-        "bestBookie": "Ladbrokes",
-        "bestPrice": 1.82,
-        "tags": [],
-        "betType": "boostSgm",
-        "legTier": "radiant"
+        "probability": 0.753,
+        "tags": [
+          "High probability"
+        ],
+        "betType": "q1Multi",
+        "legTier": "bronze"
       },
       {
         "id": "5104157-q1reb-3",
@@ -2817,33 +2785,7 @@
         "probability": 0.643,
         "tags": [],
         "betType": "q1Multi",
-        "legTier": "diamond"
-      },
-      {
-        "id": "3155942-q1reb-3",
-        "slateDate": "2026-11-30",
-        "playerName": "Domantas Sabonis",
-        "market": "q1reb",
-        "line": 3,
-        "result": "pending",
-        "actualValue": null,
-        "probability": 0.64,
-        "tags": [],
-        "betType": "q1Multi",
-        "legTier": "diamond"
-      },
-      {
-        "id": "4066328-q1reb-2",
-        "slateDate": "2026-11-30",
-        "playerName": "Jarrett Allen",
-        "market": "q1reb",
-        "line": 2,
-        "result": "pending",
-        "actualValue": null,
-        "probability": 0.637,
-        "tags": [],
-        "betType": "q1Multi",
-        "legTier": "diamond"
+        "legTier": "bronze"
       },
       {
         "id": "4433136-q1reb-2",
@@ -2856,7 +2798,7 @@
         "probability": 0.569,
         "tags": [],
         "betType": "q1Multi",
-        "legTier": "diamond"
+        "legTier": "bronze"
       },
       {
         "id": "4066383-q1reb-2",
@@ -2872,37 +2814,37 @@
         "legTier": "diamond"
       },
       {
-        "id": "4702382-pts-15",
+        "id": "5104157-pts-40",
         "slateDate": "2026-11-30",
-        "playerName": "Tristan da Silva",
+        "playerName": "Victor Wembanyama",
         "market": "pts",
-        "line": 15,
+        "line": 40,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.413,
-        "bestBookie": "Ladbrokes",
-        "bestPrice": 2.95,
+        "probability": 0.264,
+        "bestBookie": "Picklebet (AU)",
+        "bestPrice": 9,
         "tags": [
           "Value"
         ],
-        "betType": "booster",
-        "legTier": "diamond"
+        "betType": "longshot",
+        "legTier": "bronze"
       },
       {
-        "id": "3448-pts-20",
+        "id": "3936299-pts-35",
         "slateDate": "2026-11-30",
-        "playerName": "Brook Lopez",
+        "playerName": "Jamal Murray",
         "market": "pts",
-        "line": 20,
+        "line": 35,
         "result": "pending",
         "actualValue": null,
-        "probability": 0.241,
-        "bestBookie": "Ladbrokes",
-        "bestPrice": 11.5,
+        "probability": 0.146,
+        "bestBookie": "Picklebet (AU)",
+        "bestPrice": 8,
         "tags": [
           "Value"
         ],
-        "betType": "booster",
+        "betType": "longshot",
         "legTier": "none"
       }
     ]
@@ -96802,18 +96744,17 @@
         "gameId": "401910054",
         "game": "MIA @ CLE",
         "filter": "10–20",
-        "bookie": "Ladbrokes",
+        "bookie": "Betr",
         "legIds": [
-          "4683747-3pm-3",
-          "4601025-3pm-2",
-          "4278053-pts-15"
+          "4066261-pts-25",
+          "3908809-pts-30",
+          "4278053-3pm-2"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 19.88,
-        "style": "value",
-        "cardTier": "diamond"
+        "publishedCombinedPrice": 18.6,
+        "style": "value"
       },
       {
         "slateDate": "2026-11-30",
@@ -96838,16 +96779,16 @@
         "gameId": "401910054",
         "game": "MIA @ CLE",
         "filter": "50+",
-        "bookie": "Betr",
+        "bookie": "Sportsbet",
         "legIds": [
-          "3908809-pts-35",
           "4601025-3pm-3",
+          "4278053-3pm-4",
           "4278053-pts-15"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 56.5,
+        "publishedCombinedPrice": 58.08,
         "style": "value",
         "cardTier": "bronze"
       },
@@ -96891,18 +96832,18 @@
         "gameId": "401910051",
         "game": "LAL @ MEM",
         "filter": "20–50",
-        "bookie": "PointsBet",
+        "bookie": "Betr",
         "legIds": [
-          "4397014-pts-15",
-          "4433083-pts-15",
-          "4433083-ast-5"
+          "3907498-pts-10",
+          "4592691-reb-5",
+          "4433136-reb-10"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 23.8,
+        "publishedCombinedPrice": 23.27,
         "style": "value",
-        "cardTier": "bronze"
+        "cardTier": "diamond"
       },
       {
         "slateDate": "2026-11-30",
@@ -96912,13 +96853,13 @@
         "bookie": "Neds",
         "legIds": [
           "4397014-pts-15",
-          "4397014-ast-5",
-          "4433083-ast-5"
+          "5112087-3pm-3",
+          "4592691-reb-5"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 64.71,
+        "publishedCombinedPrice": 58.5,
         "style": "value",
         "cardTier": "bronze"
       },
@@ -97017,18 +96958,18 @@
         "gameId": "401910052",
         "game": "BOS @ SAS",
         "filter": "50+",
-        "bookie": "Ladbrokes",
+        "bookie": "Sportsbet",
         "legIds": [
-          "5104157-pts-40",
+          "4845367-ast-10",
           "4845367-pts-20",
-          "4845367-ast-7"
+          "5104157-pts-30"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 51.66,
+        "publishedCombinedPrice": 50.9,
         "style": "value",
-        "cardTier": "diamond"
+        "cardTier": "bronze"
       },
       {
         "slateDate": "2026-11-30",
@@ -97141,17 +97082,16 @@
         "gameId": "401910055",
         "game": "ORL @ DET",
         "filter": "50+",
-        "bookie": "Ladbrokes",
+        "bookie": "Unibet",
         "legIds": [
-          "2596112-reb-7",
-          "4702382-pts-15",
-          "4066320-3pm-4",
-          "4566434-pts-20"
+          "4566434-ast-10",
+          "4066320-ast-5",
+          "4066320-3pm-5"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 57.68,
+        "publishedCombinedPrice": 51.95,
         "style": "value",
         "cardTier": "bronze"
       },
@@ -97194,16 +97134,16 @@
         "gameId": "401910056",
         "game": "ATL @ NYK",
         "filter": "3–6",
-        "bookie": "Neds",
+        "bookie": "TABtouch",
         "legIds": [
-          "3147657-reb-5",
-          "4869342-reb-7",
-          "3914044-3pm-2"
+          "4397183-3pm-3",
+          "4397183-pts-10",
+          "4869342-ast-5"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 5.95,
+        "publishedCombinedPrice": 5.89,
         "style": "value",
         "cardTier": "bronze"
       },
@@ -97223,25 +97163,25 @@
         "stakeUnits": 0,
         "publishedCombinedPrice": 9.71,
         "style": "value",
-        "cardTier": "bronze"
+        "cardTier": "diamond"
       },
       {
         "slateDate": "2026-11-30",
         "gameId": "401910056",
         "game": "ATL @ NYK",
         "filter": "10–20",
-        "bookie": "Neds",
+        "bookie": "TABtouch",
         "legIds": [
-          "3147657-reb-5",
           "4869342-reb-10",
-          "4278039-pts-20"
+          "4869342-ast-7",
+          "4397183-pts-10"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 16.08,
+        "publishedCombinedPrice": 12.45,
         "style": "value",
-        "cardTier": "diamond"
+        "cardTier": "bronze"
       },
       {
         "slateDate": "2026-11-30",
@@ -97294,23 +97234,23 @@
         "stakeUnits": 0,
         "publishedCombinedPrice": 3,
         "style": "value",
-        "cardTier": "radiant"
+        "cardTier": "diamond"
       },
       {
         "slateDate": "2026-11-30",
         "gameId": "401910058",
         "game": "NOP @ POR",
         "filter": "10–20",
-        "bookie": "Ladbrokes",
+        "bookie": "Neds",
         "legIds": [
-          "4277956-3pm-3",
-          "5144091-ast-7",
-          "4277956-pts-10"
+          "4277956-pts-15",
+          "4277956-3pm-2",
+          "5144091-ast-5"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 20.06,
+        "publishedCombinedPrice": 13.1,
         "style": "value",
         "cardTier": "diamond"
       },
@@ -97337,16 +97277,16 @@
         "gameId": "401910058",
         "game": "NOP @ POR",
         "filter": "50+",
-        "bookie": "Neds",
+        "bookie": "Sportsbet",
         "legIds": [
-          "5105565-ast-5",
+          "4277956-pts-20",
           "4277956-3pm-3",
-          "5144091-ast-5"
+          "4397688-pts-15"
         ],
         "result": "pending",
         "profitUnits": null,
         "stakeUnits": 0,
-        "publishedCombinedPrice": 53.6,
+        "publishedCombinedPrice": 51.8,
         "style": "value",
         "cardTier": "bronze"
       },
@@ -97455,23 +97395,6 @@
         "publishedCombinedPrice": 50.92,
         "style": "value",
         "cardTier": "bronze"
-      },
-      {
-        "slateDate": "2026-11-30",
-        "gameId": "401910060",
-        "game": "MIN @ SAC",
-        "filter": "1.5–4",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "3155942-pts-15",
-          "4065732-pts-15"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "publishedCombinedPrice": 3.65,
-        "style": "value",
-        "cardTier": "diamond"
       },
       {
         "slateDate": "2026-11-30",
@@ -97608,5 +97531,12 @@
         "hitRate": 0.2764227642276423
       }
     }
-  ]
+  ],
+  "closingLine": {
+    "legsBeatClosePct": null,
+    "avgLegClv": null,
+    "byBetType": [],
+    "byMarket": [],
+    "adminByMarket": []
+  }
 }
