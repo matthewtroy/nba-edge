@@ -2073,134 +2073,6 @@
       "cardTier": "diamond"
     },
     {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "legs": [
-        "4601025-3pm-1",
-        "4433136-pts-10",
-        "5037871-pts-10",
-        "4845367-ast-5",
-        "4566434-pts-20",
-        "4869342-ast-5",
-        "4433134-pts-20",
-        "4431767-pts-10",
-        "4277956-pts-10",
-        "4066648-pts-10",
-        "3448-pts-10",
-        "4594327-pts-10",
-        "5142620-ast-5"
-      ],
-      "combinedProbability": 0.05418325814962631,
-      "combinedFairPrice": 18.46,
-      "combinedTakeAt": 19.94,
-      "buildBookie": "TABtouch",
-      "buildBookieTotal": 64.29,
-      "bestBookie": "TABtouch",
-      "bestBookieTotal": 64.29,
-      "bookieTotals": {
-        "TABtouch": 64.29,
-        "Ladbrokes": 53.53,
-        "Neds": 53.53,
-        "Unibet": 53.14
-      },
-      "crossGameGroups": [
-        {
-          "gameId": "401910054",
-          "status": "included",
-          "legs": [
-            "4601025-3pm-1"
-          ]
-        },
-        {
-          "gameId": "401910051",
-          "status": "included",
-          "legs": [
-            "4433136-pts-10"
-          ]
-        },
-        {
-          "gameId": "401910052",
-          "status": "included",
-          "legs": [
-            "5037871-pts-10",
-            "4845367-ast-5"
-          ]
-        },
-        {
-          "gameId": "401910053",
-          "status": "excluded",
-          "legs": [],
-          "excludedReason": "Not offered: PHX @ UTA"
-        },
-        {
-          "gameId": "401910055",
-          "status": "included",
-          "legs": [
-            "4566434-pts-20"
-          ]
-        },
-        {
-          "gameId": "401910056",
-          "status": "included",
-          "legs": [
-            "4869342-ast-5"
-          ]
-        },
-        {
-          "gameId": "401910057",
-          "status": "included",
-          "legs": [
-            "4433134-pts-20",
-            "4431767-pts-10"
-          ]
-        },
-        {
-          "gameId": "401910058",
-          "status": "included",
-          "legs": [
-            "4277956-pts-10"
-          ]
-        },
-        {
-          "gameId": "401910059",
-          "status": "included",
-          "legs": [
-            "4066648-pts-10",
-            "3448-pts-10"
-          ]
-        },
-        {
-          "gameId": "401910060",
-          "status": "included",
-          "legs": [
-            "4594327-pts-10",
-            "5142620-ast-5"
-          ]
-        }
-      ],
-      "summary": "9 games @ TABtouch (5 games @ 1 leg — no clash-free pair)",
-      "stakeUnits": 0.15
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "3136195-q1reb-3",
-        "3155942-q1reb-2",
-        "5104157-q1reb-3",
-        "4066648-q1reb-2",
-        "4433136-q1reb-2",
-        "4066383-q1reb-2"
-      ],
-      "combinedProbability": 0.07652721340330149,
-      "combinedFairPrice": 13.07,
-      "combinedTakeAt": 14.12,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "bronze",
-      "stakeUnits": 1
-    },
-    {
       "type": "longshot",
       "label": "Longshot",
       "legs": [
@@ -2225,17 +2097,169 @@
       },
       "summary": "2 legs · EV-ranked @ Picklebet",
       "stakeUnits": 0.1
-    }
-  ],
-  "notBuilt": [
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "legs": [
+        "3908809-pts-20",
+        "4601025-3pm-1",
+        "4903027-pts-10",
+        "4433136-pts-10",
+        "4845367-pts-10",
+        "5104157-pts-20",
+        "4702382-pts-10",
+        "4566434-pts-20",
+        "4869342-reb-5",
+        "3136195-pts-15",
+        "4431767-pts-10",
+        "4433134-pts-20",
+        "4395628-pts-15",
+        "4277956-pts-10",
+        "4066648-pts-10",
+        "4396907-pts-15",
+        "5142620-ast-5",
+        "4594327-pts-10"
+      ],
+      "combinedProbability": 0.03531659896993449,
+      "combinedFairPrice": 28.32,
+      "combinedTakeAt": 30.59,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 79.81,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 79.81,
+      "bookieTotals": {
+        "Ladbrokes": 79.81,
+        "Neds": 79.81
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910054",
+          "status": "included",
+          "legs": [
+            "3908809-pts-20",
+            "4601025-3pm-1"
+          ]
+        },
+        {
+          "gameId": "401910051",
+          "status": "included",
+          "legs": [
+            "4903027-pts-10",
+            "4433136-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910052",
+          "status": "included",
+          "legs": [
+            "4845367-pts-10",
+            "5104157-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910053",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: PHX @ UTA"
+        },
+        {
+          "gameId": "401910055",
+          "status": "included",
+          "legs": [
+            "4702382-pts-10",
+            "4566434-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910056",
+          "status": "included",
+          "legs": [
+            "4869342-reb-5",
+            "3136195-pts-15"
+          ]
+        },
+        {
+          "gameId": "401910057",
+          "status": "included",
+          "legs": [
+            "4431767-pts-10",
+            "4433134-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910058",
+          "status": "included",
+          "legs": [
+            "4395628-pts-15",
+            "4277956-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910059",
+          "status": "included",
+          "legs": [
+            "4066648-pts-10",
+            "4396907-pts-15"
+          ]
+        },
+        {
+          "gameId": "401910060",
+          "status": "included",
+          "legs": [
+            "5142620-ast-5",
+            "4594327-pts-10"
+          ]
+        }
+      ],
+      "summary": "9 games @ Ladbrokes",
+      "stakeUnits": 0.15
+    },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Clash rule: Stephon Castle: same player twice",
-      "players": [
-        "Stephon Castle"
-      ]
+      "legs": [
+        "5144091-ast-5",
+        "4277956-pts-10"
+      ],
+      "combinedProbability": 0.5416000000000001,
+      "combinedFairPrice": 1.85,
+      "combinedTakeAt": 2,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 3,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 3,
+      "bookieTotals": {
+        "TABtouch": 2.82,
+        "Ladbrokes": 3,
+        "Neds": 3,
+        "Unibet": 2.76
+      },
+      "cardTier": "radiant",
+      "summary": "Pelicans @ Blazers · Value · bookie total $1.5–4",
+      "stakeUnits": 1
     },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "5104157-q1reb-3",
+        "4066648-q1reb-2",
+        "3155942-q1reb-3",
+        "4066328-q1reb-2",
+        "4433136-q1reb-2",
+        "4066383-q1reb-2"
+      ],
+      "combinedProbability": 0.056447442492080634,
+      "combinedFairPrice": 17.72,
+      "combinedTakeAt": 19.14,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "diamond",
+      "stakeUnits": 1
+    }
+  ],
+  "notBuilt": [
     {
       "type": "boostSgm",
       "label": "Best SGM",

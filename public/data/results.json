@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T21:15:59.482Z",
+  "updatedAt": "2026-11-29T21:37:40.369Z",
   "official": {
     "record": {
       "won": 10,
@@ -130,48 +130,6 @@
           },
           {
             "slateDate": "2026-11-30",
-            "betType": "crossGameSgm",
-            "label": "Cross-Game SGM Multi",
-            "bookie": "TABtouch",
-            "legIds": [
-              "4601025-3pm-1",
-              "4433136-pts-10",
-              "5037871-pts-10",
-              "4845367-ast-5",
-              "4566434-pts-20",
-              "4869342-ast-5",
-              "4433134-pts-20",
-              "4431767-pts-10",
-              "4277956-pts-10",
-              "4066648-pts-10",
-              "3448-pts-10",
-              "4594327-pts-10",
-              "5142620-ast-5"
-            ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
-            "publishedCombinedPrice": 64.29
-          },
-          {
-            "slateDate": "2026-11-30",
-            "betType": "q1Multi",
-            "label": "Q1 Multi",
-            "legIds": [
-              "3136195-q1reb-3",
-              "3155942-q1reb-2",
-              "5104157-q1reb-3",
-              "4066648-q1reb-2",
-              "4433136-q1reb-2",
-              "4066383-q1reb-2"
-            ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
-            "cardTier": "bronze"
-          },
-          {
-            "slateDate": "2026-11-30",
             "betType": "longshot",
             "label": "Longshot",
             "bookie": "Picklebet",
@@ -183,6 +141,68 @@
             "profitUnits": null,
             "stakeUnits": 0,
             "publishedCombinedPrice": 72
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "crossGameSgm",
+            "label": "Cross-Game SGM Multi",
+            "bookie": "Ladbrokes",
+            "legIds": [
+              "3908809-pts-20",
+              "4601025-3pm-1",
+              "4903027-pts-10",
+              "4433136-pts-10",
+              "4845367-pts-10",
+              "5104157-pts-20",
+              "4702382-pts-10",
+              "4566434-pts-20",
+              "4869342-reb-5",
+              "3136195-pts-15",
+              "4431767-pts-10",
+              "4433134-pts-20",
+              "4395628-pts-15",
+              "4277956-pts-10",
+              "4066648-pts-10",
+              "4396907-pts-15",
+              "5142620-ast-5",
+              "4594327-pts-10"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 79.81
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "boostSgm",
+            "label": "Best SGM",
+            "bookie": "Neds",
+            "legIds": [
+              "5144091-ast-5",
+              "4277956-pts-10"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 3,
+            "cardTier": "radiant"
+          },
+          {
+            "slateDate": "2026-11-30",
+            "betType": "q1Multi",
+            "label": "Q1 Multi",
+            "legIds": [
+              "5104157-q1reb-3",
+              "4066648-q1reb-2",
+              "3155942-q1reb-3",
+              "4066328-q1reb-2",
+              "4433136-q1reb-2",
+              "4066383-q1reb-2"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "cardTier": "diamond"
           }
         ]
       },
@@ -1253,48 +1273,6 @@
       },
       {
         "slateDate": "2026-11-30",
-        "betType": "crossGameSgm",
-        "label": "Cross-Game SGM Multi",
-        "bookie": "TABtouch",
-        "legIds": [
-          "4601025-3pm-1",
-          "4433136-pts-10",
-          "5037871-pts-10",
-          "4845367-ast-5",
-          "4566434-pts-20",
-          "4869342-ast-5",
-          "4433134-pts-20",
-          "4431767-pts-10",
-          "4277956-pts-10",
-          "4066648-pts-10",
-          "3448-pts-10",
-          "4594327-pts-10",
-          "5142620-ast-5"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "publishedCombinedPrice": 64.29
-      },
-      {
-        "slateDate": "2026-11-30",
-        "betType": "q1Multi",
-        "label": "Q1 Multi",
-        "legIds": [
-          "3136195-q1reb-3",
-          "3155942-q1reb-2",
-          "5104157-q1reb-3",
-          "4066648-q1reb-2",
-          "4433136-q1reb-2",
-          "4066383-q1reb-2"
-        ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
-        "cardTier": "bronze"
-      },
-      {
-        "slateDate": "2026-11-30",
         "betType": "longshot",
         "label": "Longshot",
         "bookie": "Picklebet",
@@ -1306,6 +1284,68 @@
         "profitUnits": null,
         "stakeUnits": 0,
         "publishedCombinedPrice": 72
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "crossGameSgm",
+        "label": "Cross-Game SGM Multi",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "3908809-pts-20",
+          "4601025-3pm-1",
+          "4903027-pts-10",
+          "4433136-pts-10",
+          "4845367-pts-10",
+          "5104157-pts-20",
+          "4702382-pts-10",
+          "4566434-pts-20",
+          "4869342-reb-5",
+          "3136195-pts-15",
+          "4431767-pts-10",
+          "4433134-pts-20",
+          "4395628-pts-15",
+          "4277956-pts-10",
+          "4066648-pts-10",
+          "4396907-pts-15",
+          "5142620-ast-5",
+          "4594327-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 79.81
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "boostSgm",
+        "label": "Best SGM",
+        "bookie": "Neds",
+        "legIds": [
+          "5144091-ast-5",
+          "4277956-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 3,
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-11-30",
+        "betType": "q1Multi",
+        "label": "Q1 Multi",
+        "legIds": [
+          "5104157-q1reb-3",
+          "4066648-q1reb-2",
+          "3155942-q1reb-3",
+          "4066328-q1reb-2",
+          "4433136-q1reb-2",
+          "4066383-q1reb-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "cardTier": "diamond"
       }
     ],
     "legs": [
@@ -2555,7 +2595,7 @@
           "High probability",
           "Value"
         ],
-        "betType": "crossGameSgm",
+        "betType": "mainPlay",
         "legTier": "none"
       },
       {
@@ -2572,7 +2612,7 @@
         "tags": [
           "High probability"
         ],
-        "betType": "crossGameSgm",
+        "betType": "mainPlay",
         "legTier": "bronze"
       },
       {
@@ -2606,7 +2646,7 @@
         "tags": [
           "High probability"
         ],
-        "betType": "crossGameSgm",
+        "betType": "mainPlay",
         "legTier": "bronze"
       },
       {
@@ -2693,7 +2733,7 @@
         "tags": [
           "High probability"
         ],
-        "betType": "crossGameSgm",
+        "betType": "mainPlay",
         "legTier": "none"
       },
       {
@@ -2743,7 +2783,7 @@
         "tags": [
           "High probability"
         ],
-        "betType": "q1Multi",
+        "betType": "mainPlay",
         "legTier": "diamond"
       },
       {
@@ -2758,7 +2798,7 @@
         "tags": [
           "High probability"
         ],
-        "betType": "q1Multi",
+        "betType": "mainPlay",
         "legTier": "bronze"
       },
       {
