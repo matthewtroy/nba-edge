@@ -46,7 +46,7 @@ export type CaptureMultiCardShareInput = {
 export async function captureMultiCardSharePng(
   input: CaptureMultiCardShareInput
 ): Promise<Blob> {
-  const base = import.meta.env.BASE_URL;
+  const base = import.meta.env?.BASE_URL ?? "/";
   const shareLegsResolved = input.shareLegs.map((leg) => ({
     ...leg,
     headshotUrl: headshotPublicUrl(leg.playerId, leg.headshotUrl, base),

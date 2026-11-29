@@ -88,6 +88,7 @@ import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { cardTierForLegs } from "./card-tier.js";
+import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -417,6 +418,8 @@ export function buildMultis(
       });
     }
   }
+
+  finalBets = dedupeQ1Multis(finalBets, picksById, logsByPlayer);
 
   logMultiBuildSummary({ picks, pool, built: finalBets, notBuilt });
 

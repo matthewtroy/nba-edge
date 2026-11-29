@@ -1,4 +1,5 @@
 import type { MultiBet, PickLeg, SlateGame } from "./types.js";
+import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 import { normalizeEspnGameStatus, slateStatusLabel } from "./slate-espn-status.js";
 import { gameStartTimeSydney } from "./sydney.js";
 
@@ -173,12 +174,15 @@ export function applySlateTipFreeze(input: SlateBundleFreezeInput): {
     slate,
     input.now
   );
-  const multis = freezeMultisAfterTip(
-    input.previousMultis,
-    input.incomingMultis,
-    picks,
-    slate,
-    input.now
+  const multis = dedupeQ1Multis(
+    freezeMultisAfterTip(
+      input.previousMultis,
+      input.incomingMultis,
+      picks,
+      slate,
+      input.now
+    ),
+    new Map(picks.map((p) => [p.id, p]))
   );
   return { slate, picks, multis };
 }

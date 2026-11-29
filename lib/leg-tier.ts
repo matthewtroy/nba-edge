@@ -75,7 +75,7 @@ export function tierEvPrice(leg: PickLeg, bookie?: string): number | null {
       ? legPriceAtBookie(leg, bookie)
       : leg.bestPrice ?? (leg.bookiePrices ? Math.max(...Object.values(leg.bookiePrices)) : null);
   if (price != null && price > 1) return price;
-  return leg.fairPrice > 1 ? leg.fairPrice : null;
+  return leg.takeAt > 1 ? leg.takeAt : null;
 }
 
 export function legTierEv(leg: PickLeg, bookie?: string): number | null {

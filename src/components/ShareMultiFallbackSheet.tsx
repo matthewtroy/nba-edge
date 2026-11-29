@@ -5,12 +5,14 @@ export function ShareMultiFallbackSheet({
   open,
   blob,
   title,
+  hint,
   onShareAgain,
   onClose,
 }: {
   open: boolean;
   blob: Blob | null;
   title: string;
+  hint?: string;
   onShareAgain: () => void;
   onClose: () => void;
 }) {
@@ -34,7 +36,7 @@ export function ShareMultiFallbackSheet({
     };
   }, [url]);
 
-  if (!open || !url) return null;
+  if (!open) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(
@@ -55,16 +57,25 @@ export function ShareMultiFallbackSheet({
           ✕
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 flex items-start justify-center">
-        <img
-          src={url}
-          alt={title}
-          className="max-w-full w-[min(100%,430px)] h-auto rounded-lg select-none"
-          draggable
-        />
+      <div className="flex-1 overflow-y-auto p-4 flex flex-col items-center justify-center gap-3">
+        {hint ? (
+          <p className="text-center text-sm text-white/70 px-4" data-testid="share-multi-fallback-hint">
+            {hint}
+          </p>
+        ) : null}
+        {url ? (
+          <img
+            src={url}
+            alt={title}
+            className="max-w-full w-[min(100%,430px)] h-auto rounded-lg select-none"
+            draggable
+          />
+        ) : null}
       </div>
       <p className="text-center text-xs text-white/50 px-4 pb-2">
-        Long-press the image to save, or use Share again.
+        {url
+          ? "Long-press the image to save, or use Share again."
+          : "Tap Share again to retry."}
       </p>
       <div className="flex gap-2 p-4 pt-0 border-t border-white/10">
         <button

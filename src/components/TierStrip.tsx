@@ -4,7 +4,9 @@ import type { CardTier } from "@lib/card-tier";
 import type { PickLeg } from "@lib/types";
 
 export function resolveLegTier(leg: PickLeg, bookie?: string) {
-  return leg.legTier ?? (bookie ? classifyLegTier(leg, bookie) : null);
+  if (leg.legTier) return leg.legTier;
+  const tierBookie = bookie || leg.bestBookie || undefined;
+  return classifyLegTier(leg, tierBookie);
 }
 
 export function TierStrip({

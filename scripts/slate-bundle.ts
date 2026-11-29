@@ -31,6 +31,8 @@ import { evaluateOfficialPublishGate } from "../lib/official-card-gate.js";
 import { logOfficialCard } from "../lib/official-card-log.js";
 import { hasAuPropPrices, isEveningSydney } from "../lib/official-card-time.js";
 import { applySlateTipFreeze } from "../lib/slate-tip-freeze.js";
+import { dedupeQ1Multis } from "../lib/multis-q1-dedupe.js";
+import { attachDraftTiersToMultis, attachDraftTiersToPicks } from "../lib/draft-tier.js";
 import { pickLegFromSnapshot } from "../lib/official-leg-snapshot.js";
 import { countPricedPickLegs } from "../lib/odds-cache-guard.js";
 import { freezeInjuriesAtTip, mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
@@ -362,6 +364,11 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   picksOut = restored.picks;
   metaOut.reasonsAtTip = restored.reasonsAtTip;
   if (restored.reasonsFrozenFrom) metaOut.reasonsFrozenFrom = restored.reasonsFrozenFrom;
+
+  picksOut = attachDraftTiersToPicks(picksOut);
+  const picksByIdOut = new Map(picksOut.map((p) => [p.id, p] as const));
+  multisOut = dedupeQ1Multis(multisOut, picksByIdOut);
+  multisOut = attachDraftTiersToMultis(multisOut, picksByIdOut);
 
   fs.writeFileSync(path.join(outDir, "slate.json"), JSON.stringify(slateOut, null, 2));
   const priorInjuriesPath = path.join(outDir, "injuries.json");

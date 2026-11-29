@@ -207,8 +207,10 @@ export function LegSheet({
   const v = Number.isFinite(num) && num > 1 ? verdict(num, modelLeg.takeAt) : null;
 
   const whyLines = visibleLegReasons(modelLeg.reasons).slice(0, 4);
-  const legTier = leg.legTier ?? classifyLegTier(modelLeg, myBookie);
+  const tierBookie = myBookie || modelLeg.bestBookie || undefined;
+  const legTier = leg.legTier ?? classifyLegTier(modelLeg, tierBookie);
   const tierLabel = legTier && legTier !== "none" ? LEG_TIER_LABEL[legTier] : null;
+  const tierFairBased = tierLabel != null && feedPrice == null && !modelLeg.market.startsWith("q1");
 
   const valuePills = sortLegRowBadgeTags(
     displayLegRowTags(modelLeg, myBookie).filter(
@@ -261,6 +263,7 @@ export function LegSheet({
             {tierLabel ? (
               <span className="text-[11px] font-medium text-white/65" data-testid="leg-sheet-tier">
                 {tierLabel}
+                {tierFairBased ? " · tier based on fair price" : ""}
               </span>
             ) : null}
             <LegProgress
