@@ -4,6 +4,7 @@ import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import { liveMultiKey } from "@lib/live-tracking";
 import type { MultiType, PickLeg } from "@lib/types";
 import { MultiCard } from "../components/MultiCard";
+import { BestSgmHomeCard } from "../components/BestSgmHomeCard";
 import { DateSwitcher } from "../components/DateSwitcher";
 import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
 import { slateHasFeedOdds, slateOddsAvailabilityNote } from "@lib/slate-odds-ui";
@@ -165,6 +166,33 @@ export function TodayScreen({
               const cardFairOnly =
                 multiType === "q1Multi" || (slateFairOnly && multiType !== "q1Multi");
               const previewAsPublished = adminDraftPreview && !cardFairOnly;
+              if (m.type === "boostSgm") {
+                return (
+                  <BestSgmHomeCard
+                    key={`${m.type}-${m.legs.join()}`}
+                    officialMulti={m}
+                    data={data}
+                    picksById={picksById}
+                    injuries={badgeInjuries}
+                    slate={data.slate}
+                    myBookie={myBookie}
+                    fairOnly={cardFairOnly}
+                    slateOddsNote={slateOddsNote}
+                    useOfficial={useOfficial}
+                    publishedAt={useOfficial ? publishedAt : undefined}
+                    republishedAt={useOfficial ? republishedAt : undefined}
+                    slateDate={data.meta.slateTipDate ?? slateDate}
+                    oddsLastPulled={oddsForCard}
+                    adminDraftPreview={adminDraftPreview}
+                    previewAsPublished={previewAsPublished}
+                    onLegTap={onLegTap}
+                    onCopy={onCopy}
+                    onShareError={onShareError}
+                    liveTracking={liveTracking}
+                    reasonsAtTip={data.meta.reasonsAtTip}
+                  />
+                );
+              }
               return (
                 <MultiCard
                   key={`${m.type}-${m.variant ?? ""}-${m.legs.join()}`}

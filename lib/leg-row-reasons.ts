@@ -1,5 +1,5 @@
 import type { PickLeg, ReasonAtTipSnapshot } from "./types.js";
-import { reasonTexts } from "./leg-reason-types.js";
+import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
 import { gateLegReasons } from "./reason-gate.js";
 import { backfillDisplayReasons } from "./leg-reason-display.js";
 
@@ -10,8 +10,16 @@ export function legRowReasonLines(
 ): { text: string; injury: boolean }[] {
   const snap = frozen?.get(leg.id);
   const src = snap?.reasons ?? leg.reasons ?? [];
-  const filled = backfillDisplayReasons(leg, gateLegReasons(src, leg.market, 3, leg.line));
-  const texts = reasonTexts(filled);
+  const normalized = normalizeLegReasons(src);
+  const priceLines = normalized.filter((r) => r.type === "price");
+  const factual = normalized.filter((r) => r.type !== "price");
+  const maxFactual = priceLines.length ? 2 : 3;
+  const filled = backfillDisplayReasons(
+    leg,
+    gateLegReasons(factual, leg.market, maxFactual, leg.line)
+  );
+  const withPrice = priceLines.length ? [...filled, ...priceLines.slice(0, 1)] : filled;
+  const texts = reasonTexts(withPrice);
   const seen = new Set<string>();
   const out: string[] = [];
   for (const t of texts) {

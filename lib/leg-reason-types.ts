@@ -11,6 +11,7 @@ export type LegReasonType =
   | "avg"
   | "pace"
   | "min"
+  | "price"
   | "other";
 
 export interface LegReason {
@@ -32,6 +33,7 @@ export const REASON_TYPE_ORDER: LegReasonType[] = [
   "min",
   "angle",
   "other",
+  "price",
 ];
 
 export function normalizeLegReason(input: unknown): LegReason | null {
@@ -93,6 +95,7 @@ export function inferReasonType(text: string): LegReasonType {
   if (/^avg /i.test(t)) return "avg";
   if (/fast game/i.test(t)) return "pace";
   if (/playing more/i.test(t)) return "min";
+  if (/better price than any other bookie/i.test(t)) return "price";
   if (/angle|role|\+[\d.]+ min/i.test(t)) return "angle";
   return "other";
 }

@@ -60,33 +60,54 @@ export function compareBestSgmCandidates(
   return 0;
 }
 
+export interface BestSgmPickBand {
+  oddsMin: number;
+  oddsMax: number;
+  minLegs?: number;
+}
+
+export const BEST_SGM_HOME_RANGES = {
+  best: { id: "best", label: "Best", oddsMin: BEST_SGM_TAB_ODDS_MIN, oddsMax: BEST_SGM_TAB_ODDS_MAX, minLegs: 2 },
+  mid: { id: "mid", label: "$4–8", oddsMin: 4, oddsMax: 8, minLegs: 2 },
+  high: { id: "high", label: "$7–15 (3+ legs)", oddsMin: 7, oddsMax: 15, minLegs: 3 },
+} as const;
+
+export type BestSgmHomeRangeId = keyof typeof BEST_SGM_HOME_RANGES;
+
 export function collectBestSgmTabCandidates(
   slate: SlateGame[],
   picks: PickLeg[],
   minEdgeFraction = DEFAULT_MIN_EDGE,
-  catalog?: PickLeg[]
+  catalog?: PickLeg[],
+  band: BestSgmPickBand = {
+    oddsMin: BEST_SGM_TAB_ODDS_MIN,
+    oddsMax: BEST_SGM_TAB_ODDS_MAX,
+    minLegs: 2,
+  }
 ): BestSgmTabCandidate[] {
   const pool = catalog ?? picks;
   const out: BestSgmTabCandidate[] = [];
+  const minLegs = band.minLegs ?? 2;
   for (const game of slate) {
     for (const style of BEST_SGM_STYLES) {
       const rules = gameSgmRulesForFilter(
-        BEST_SGM_TAB_ODDS_MIN,
-        BEST_SGM_TAB_ODDS_MAX,
+        band.oddsMin,
+        band.oddsMax,
         false,
         style
       );
       const built = buildGameSgmCard(
         game,
         picks,
-        BEST_SGM_TAB_ODDS_MIN,
-        BEST_SGM_TAB_ODDS_MAX,
+        band.oddsMin,
+        band.oddsMax,
         minEdgeFraction,
         pool,
         rules
       );
       if (
         isGameSgmCard(built) &&
+        built.legs.length >= minLegs &&
         built.legs.every((l) => mainPlayLegTierAtBookie(l, built.bestBookie, "bronze"))
       ) {
         out.push({ game, card: built, style });
@@ -100,14 +121,16 @@ export function pickBestSgmFromTab(
   slate: SlateGame[],
   picks: PickLeg[],
   minEdgeFraction = DEFAULT_MIN_EDGE,
-  catalog?: PickLeg[]
+  catalog?: PickLeg[],
+  band?: BestSgmPickBand
 ): BestSgmTabCandidate | null {
   let best: BestSgmTabCandidate | null = null;
   for (const cand of collectBestSgmTabCandidates(
     slate,
     picks,
     minEdgeFraction,
-    catalog
+    catalog,
+    band
   )) {
     if (!best || compareBestSgmCandidates(best, cand) > 0) best = cand;
   }

@@ -4,7 +4,7 @@ import { logsForModelRates } from "./baseline.js";
 import { isMeaningfulRotation } from "./rotation.js";
 import type { TeamContext } from "./injury-redistribution.js";
 import { playerLastName } from "./player-last-name.js";
-import { isOutOrDoubtful } from "./injury-match.js";
+import { findInjuryForPlayer, isOutOrDoubtful } from "./injury-match.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import { sharePlayedLast5, teammateReturnProbability } from "./role-risk.js";
 
@@ -48,9 +48,15 @@ export function consecutiveMissedStreak(logs: PlayerGameLog[]): number {
 
 export function expectedTonightPPlay(
   playerId: string,
-  injuries: InjuryEntry[]
+  injuries: InjuryEntry[],
+  playerName?: string,
+  teamId?: string
 ): number {
-  const inj = injuries.find((i) => i.playerId === playerId);
+  const inj = findInjuryForPlayer(injuries, {
+    id: playerId,
+    name: playerName ?? "",
+    teamId,
+  });
   if (!inj) return 1;
   if (isOutOrDoubtful(inj.status)) return 0;
   if (inj.status === "Available") return 1;
@@ -67,7 +73,7 @@ export function isReturningWithHistory(
   }
   const missed = missedInLast10(player.gameLogs);
   if (missed < 3) return { active: false, pPlay: 0 };
-  const pPlay = expectedTonightPPlay(player.id, injuries);
+  const pPlay = expectedTonightPPlay(player.id, injuries, player.name, player.teamId);
   if (pPlay < 0.01) return { active: false, pPlay: 0 };
   return { active: true, pPlay };
 }
@@ -156,7 +162,7 @@ export function applyReturningTeammateWithHistory(
     .map((p) => {
       const { active, pPlay } = isReturningWithHistory(p, team.injuries);
       if (!active) return null;
-      const inj = team.injuries.find((i) => i.playerId === p.id);
+      const inj = findInjuryForPlayer(team.injuries, p);
       const status: InjuryStatus = inj?.status ?? "Available";
       return { player: p, pPlay, status };
     })
@@ -253,7 +259,7 @@ export function isNoHistoryReturnCandidate(
   player: PlayerProfile,
   injuries: InjuryEntry[]
 ): { active: boolean; pPlay: number; inj?: InjuryEntry } {
-  const inj = injuries.find((i) => i.playerId === player.id);
+  const inj = findInjuryForPlayer(injuries, player);
   if (!inj) return { active: false, pPlay: 0 };
   if (
     inj.status !== "Questionable" &&
@@ -265,7 +271,7 @@ export function isNoHistoryReturnCandidate(
   const season = gamesThisSeason(player.gameLogs);
   const streak = consecutiveMissedStreak(player.gameLogs);
   if (season > 0 && streak < 15) return { active: false, pPlay: 0 };
-  const pPlay = expectedTonightPPlay(player.id, injuries);
+  const pPlay = expectedTonightPPlay(player.id, injuries, player.name, player.teamId);
   if (pPlay < 0.01) return { active: false, pPlay: 0 };
   return { active: true, pPlay, inj };
 }
@@ -277,6 +283,69 @@ function positionGroup(pos: string): string {
   return "wing";
 }
 
+function allocateNoHistoryReturnMinutes(
+  team: TeamContext,
+  returner: PlayerProfile,
+  pPlay: number,
+  rates: Map<string, PerMinuteRates>,
+  adjusted: Map<string, ProjectedStats>,
+  reasons: Map<string, string[]>,
+  returnContext: Map<string, PlayerReturnContext>
+): void {
+  const logs = team.gameLogsByPlayer.get(returner.id) ?? returner.gameLogs;
+  const prior = lastSeasonAvgMinutes(logs) ?? positionPriorMinutes(returner.position);
+  const expectedMin = Math.min(20, prior) * pPlay;
+  if (expectedMin < 2) return;
+
+  const last = playerLastName(returner.name) || "Player";
+  const group = positionGroup(returner.position);
+  const teammates = team.players.filter(
+    (tm) =>
+      tm.id !== returner.id &&
+      positionGroup(tm.position) === group &&
+      (adjusted.get(tm.id)?.minutes ?? 0) >= 8
+  );
+  if (!teammates.length) return;
+
+  const totalMins = teammates.reduce(
+    (s, tm) => s + (adjusted.get(tm.id)?.minutes ?? 0),
+    0
+  );
+  if (totalMins < 1) return;
+
+  let remaining = expectedMin;
+  for (const tm of teammates) {
+    const cur = adjusted.get(tm.id);
+    const r = rates.get(tm.id);
+    if (!cur || !r) continue;
+    const beforeMin = cur.minutes;
+    const share = (beforeMin / totalMins) * expectedMin;
+    const take = Math.min(share, cur.minutes * 0.25, remaining);
+    if (take < 0.3) continue;
+    remaining -= take;
+    cur.minutes = Math.max(8, cur.minutes - take);
+    const ratio = cur.minutes / Math.max(1, beforeMin);
+    cur.pts *= ratio;
+    cur.reb *= ratio;
+    cur.ast *= ratio;
+    cur.threes *= ratio;
+    adjusted.set(tm.id, cur);
+
+    const dropPct = beforeMin > 0 ? (beforeMin - cur.minutes) / beforeMin : 0;
+    const bag = returnContext.get(tm.id) ?? {
+      effects: [],
+      towardWithBlend: 0,
+      returningPlayedGameIds: [],
+    };
+    bag.minutesDropPct = Math.max(bag.minutesDropPct ?? 0, dropPct);
+    returnContext.set(tm.id, bag);
+
+    if (dropPct >= 0.15 - 1e-9) {
+      pushNoHistoryRoleRisk(reasons, tm.id, last);
+    }
+  }
+}
+
 /** No-season or 15+ DNPs: allocate return minutes from same-position teammates. */
 export function applyReturningNoHistory(
   team: TeamContext,
@@ -286,63 +355,70 @@ export function applyReturningNoHistory(
   reasons: Map<string, string[]>,
   returnContext: Map<string, PlayerReturnContext>
 ): void {
+  const handledInjuryKeys = new Set<string>();
+
   for (const p of team.players) {
-    const { active, pPlay } = isNoHistoryReturnCandidate(p, team.injuries);
+    const { active, pPlay, inj } = isNoHistoryReturnCandidate(p, team.injuries);
     if (!active) continue;
-
-    const prior =
-      lastSeasonAvgMinutes(team.gameLogsByPlayer.get(p.id) ?? p.gameLogs) ??
-      positionPriorMinutes(p.position);
-    const expectedMin = Math.min(20, prior) * pPlay;
-    if (expectedMin < 2) continue;
-
-    const last = playerLastName(p.name) || "Player";
-    const group = positionGroup(p.position);
-    const teammates = team.players.filter(
-      (tm) =>
-        tm.id !== p.id &&
-        positionGroup(tm.position) === group &&
-        (adjusted.get(tm.id)?.minutes ?? 0) >= 8
-    );
-    if (!teammates.length) continue;
-
-    const totalMins = teammates.reduce(
-      (s, tm) => s + (adjusted.get(tm.id)?.minutes ?? 0),
-      0
-    );
-  if (totalMins < 1) continue;
-
-    let remaining = expectedMin;
-    for (const tm of teammates) {
-      const cur = adjusted.get(tm.id);
-      const r = rates.get(tm.id);
-      if (!cur || !r) continue;
-      const beforeMin = cur.minutes;
-      const share = (beforeMin / totalMins) * expectedMin;
-      const take = Math.min(share, cur.minutes * 0.25, remaining);
-      if (take < 0.3) continue;
-      remaining -= take;
-      cur.minutes = Math.max(8, cur.minutes - take);
-      const ratio = cur.minutes / Math.max(1, beforeMin);
-      cur.pts *= ratio;
-      cur.reb *= ratio;
-      cur.ast *= ratio;
-      cur.threes *= ratio;
-      adjusted.set(tm.id, cur);
-
-      const dropPct = beforeMin > 0 ? (beforeMin - cur.minutes) / beforeMin : 0;
-      const bag = returnContext.get(tm.id) ?? {
-        effects: [],
-        towardWithBlend: 0,
-        returningPlayedGameIds: [],
-      };
-      bag.minutesDropPct = Math.max(bag.minutesDropPct ?? 0, dropPct);
-      returnContext.set(tm.id, bag);
-
-      if (dropPct >= 0.15 - 1e-9) {
-        pushNoHistoryRoleRisk(reasons, tm.id, last);
-      }
+    if (inj) {
+      handledInjuryKeys.add(
+        `${inj.teamId}|${inj.playerName.toLowerCase()}`
+      );
     }
+    allocateNoHistoryReturnMinutes(
+      team,
+      p,
+      pPlay,
+      rates,
+      adjusted,
+      reasons,
+      returnContext
+    );
+  }
+
+  for (const inj of team.injuries) {
+    const key = `${inj.teamId}|${inj.playerName.toLowerCase()}`;
+    if (handledInjuryKeys.has(key)) continue;
+    if (isOutOrDoubtful(inj.status)) continue;
+    if (
+      inj.status !== "Questionable" &&
+      inj.status !== "Probable" &&
+      inj.status !== "Available"
+    ) {
+      continue;
+    }
+    if (team.players.some((p) => findInjuryForPlayer([inj], p))) continue;
+    const logs =
+      inj.playerId != null && inj.playerId !== ""
+        ? team.gameLogsByPlayer.get(inj.playerId) ?? []
+        : [];
+    if (gamesThisSeason(logs) > 0) continue;
+    const pPlay = expectedTonightPPlay(
+      inj.playerId ?? "",
+      team.injuries,
+      inj.playerName,
+      inj.teamId
+    );
+    if (pPlay < 0.01) continue;
+    const pseudo: PlayerProfile = {
+      id: inj.playerId || key,
+      name: inj.playerName,
+      teamId: inj.teamId,
+      teamName: inj.teamName,
+      position: "C",
+      headshotUrl: "",
+      seasonAvgMinutes: 0,
+      gameLogs: logs,
+    };
+    allocateNoHistoryReturnMinutes(
+      team,
+      pseudo,
+      pPlay,
+      rates,
+      adjusted,
+      reasons,
+      returnContext
+    );
   }
 }
 

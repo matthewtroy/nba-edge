@@ -112,6 +112,8 @@ export function isSupportiveReason(reason: LegReason, leg: PickLeg): boolean {
       return avgTextIsSupportive(reason.text, leg);
     case "rank":
       return rankTextIsSupportive(reason.text, leg);
+    case "price":
+      return false;
     default:
       return false;
   }

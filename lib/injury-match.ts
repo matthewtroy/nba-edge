@@ -53,3 +53,18 @@ export function mergeInjuryEntry(
 export function isOutOrDoubtful(status: InjuryStatus): boolean {
   return status === "Out" || status === "Doubtful";
 }
+
+export function findInjuryForPlayer(
+  injuries: InjuryEntry[],
+  player: { id: string; name: string; teamId?: string }
+): InjuryEntry | undefined {
+  const byId = injuries.find((i) => i.playerId && i.playerId === player.id);
+  if (byId) return byId;
+  const norm = normalizePlayerName(player.name);
+  for (const inj of injuries) {
+    if (player.teamId && inj.teamId && inj.teamId !== player.teamId) continue;
+    if (inj.playerId && inj.playerId === player.id) return inj;
+    if (normalizePlayerName(inj.playerName) === norm) return inj;
+  }
+  return undefined;
+}

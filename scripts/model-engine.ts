@@ -21,6 +21,7 @@ import {
 import { applyTeammateReturnRoleRisk } from "../lib/role-risk.js";
 import { applyReturningNoHistory, type PlayerReturnContext } from "../lib/returning-teammate.js";
 import { attachPriceOutlierAdminNotes } from "../lib/price-outlier.js";
+import { attachPriceReasons } from "../lib/price-reason.js";
 import { logInjuryAngleLegs } from "../lib/injury-angle-log.js";
 import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
@@ -434,7 +435,10 @@ export function runModel(input: ModelRunInput): {
   const shownBookie =
     multiResult.bets.find((m) => m.type === "mainPlay")?.bestBookie ??
     eligiblePicks.find((l) => l.bestBookie)?.bestBookie;
-  if (shownBookie) attachPriceOutlierAdminNotes(eligiblePicks, shownBookie);
+  if (shownBookie) {
+    attachPriceOutlierAdminNotes(eligiblePicks, shownBookie);
+    attachPriceReasons(eligiblePicks, shownBookie);
+  }
 
   logSlatePickReport(eligiblePicks, multiResult.bets, picksById);
   const injuryImpactLog: string[] = [];

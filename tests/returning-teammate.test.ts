@@ -204,4 +204,68 @@ describe("no-history returner", () => {
     };
     expect(legHasNegativeRoleRisk(fakeLeg)).toBe(true);
   });
+
+  it("ESPN-only Q without playerId still triggers role risk on same-position teammates", () => {
+    const returner: PlayerProfile = {
+      id: "konan",
+      name: "Yanic Konan Niederhauser",
+      teamId: "12",
+      teamName: "LA Clippers",
+      position: "C",
+      headshotUrl: "",
+      seasonAvgMinutes: 0,
+      gameLogs: [],
+    };
+    const lopez: PlayerProfile = {
+      id: "3448",
+      name: "Brook Lopez",
+      teamId: "12",
+      teamName: "LA Clippers",
+      position: "C",
+      headshotUrl: "",
+      seasonAvgMinutes: 28,
+      gameLogs: [
+        log("1", 28, 12, "2026-11-25"),
+        log("2", 30, 14, "2026-11-23"),
+        log("3", 27, 11, "2026-11-21"),
+        log("4", 29, 13, "2026-11-19"),
+      ],
+    };
+    const inj: InjuryEntry = {
+      playerName: "Yanic Konan Niederhauser",
+      teamId: "12",
+      teamName: "LA Clippers",
+      gameId: "g",
+      status: "Questionable",
+      source: "ESPN",
+      updatedAt: "",
+    };
+    expect(isNoHistoryReturnCandidate(returner, [inj]).active).toBe(true);
+
+    const logs = new Map([
+      [returner.id, returner.gameLogs],
+      [lopez.id, lopez.gameLogs],
+    ]);
+    const rates = new Map();
+    const adjusted = new Map();
+    const baseStats = new Map();
+    for (const p of [returner, lopez]) {
+      const r = perMinuteRates(p.gameLogs);
+      if (!r && p.id === returner.id) continue;
+      if (r) rates.set(p.id, r);
+      const b = projectBaseline(r ?? perMinuteRates(lopez.gameLogs)!, projectedMinutes(p.gameLogs));
+      baseStats.set(p.id, b);
+      adjusted.set(p.id, { ...b });
+    }
+    const ctx: TeamContext = {
+      players: [returner, lopez],
+      injuries: [inj],
+      gameLogsByPlayer: logs,
+    };
+    const reasons = new Map<string, string[]>();
+    applyReturningNoHistory(ctx, baseStats, rates, adjusted, reasons, new Map());
+    expect(
+      (reasons.get("3448") ?? []).some((r) => /Role risk: Niederhauser may return/i.test(r))
+    ).toBe(true);
+  });
 });
