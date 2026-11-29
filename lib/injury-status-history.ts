@@ -7,6 +7,7 @@ import { injuryEntryRecencyMs } from "./injury-report-time.js";
 import { resolveDataGitRef } from "./restore-data-branch.js";
 import { SLATE_FOLDER_PATTERN } from "./slate-retention.js";
 import type { InjuryStatusChange, InjuryStatusHistoryFile } from "./injury-status-history-ui.js";
+import type { PlayerGameLog } from "./types.js";
 
 export type { InjuryStatusChange, InjuryStatusHistoryFile } from "./injury-status-history-ui.js";
 export {
@@ -65,6 +66,11 @@ function observedAtForEntry(entry: InjuryEntry, fallbackIso: string): string {
   return Number.isFinite(ms) && ms > 0 ? new Date(ms).toISOString() : fallbackIso;
 }
 
+export interface RecordInjuryStatusChangeContext {
+  playerLogsById?: Map<string, PlayerGameLog[]>;
+  teamGamesByTeamId?: Map<string, { gameId: string; date: string }[]>;
+}
+
 /** Append status transitions when a slate `injuries.json` is written. */
 export function recordInjuryStatusChanges(
   history: InjuryStatusHistoryFile,
@@ -73,6 +79,7 @@ export function recordInjuryStatusChanges(
     previous: InjuryEntry[];
     next: InjuryEntry[];
     observedAt: string;
+    ctx?: RecordInjuryStatusChangeContext;
   }
 ): InjuryStatusHistoryFile {
   const prevMap = injuriesByPlayerId(opts.previous);
@@ -82,7 +89,8 @@ export function recordInjuryStatusChanges(
 
   for (const [playerId, entry] of nextMap) {
     const prev = prevMap.get(playerId);
-    const fromStatus: InjuryStatus = prev?.status ?? "Available";
+    if (!prev) continue;
+    const fromStatus: InjuryStatus = prev.status;
     const toStatus = entry.status;
     if (fromStatus === toStatus) continue;
     const row: InjuryStatusChange = {
@@ -93,7 +101,7 @@ export function recordInjuryStatusChanges(
       slateDate: opts.slateDate,
       fromStatus,
       toStatus,
-      observedAt: observedAtForEntry(entry, opts.observedAt),
+      observedAt: entry.statusChangedAt ?? observedAtForEntry(entry, opts.observedAt),
       source: entry.source,
     };
     const key = changeKey(row);

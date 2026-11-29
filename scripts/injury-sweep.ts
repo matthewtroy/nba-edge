@@ -1,0 +1,245 @@
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import {
+  fetchScoreboard,
+  fetchLeagueInjuries,
+  fetchRoster,
+} from "./fetch/espn.js";
+import { fetchLatestInjuryPdf, parsePdfInjuries } from "./fetch/nba-pdf.js";
+import { injuryReportTimeFromPdfUrl } from "../lib/injury-report-time.js";
+import {
+  createB2bScoreboardParser,
+  formatYyyymmddInZone,
+  mergeOfficialInjuries,
+  parseEspnLeagueInjuries,
+} from "./espn-parse.js";
+import { normalizePlayerName } from "../lib/player-names.js";
+import type { InjuryEntry, SlateGame } from "../lib/types.js";
+import { slateTipDateFromGames, slateTeamIds } from "../lib/slate-today.js";
+import { slateDataDir } from "../lib/data-index.js";
+import { restorePersistedDataFromBranch } from "../lib/restore-data-branch.js";
+import {
+  INJURY_STATUS_HISTORY_FILE,
+  refreshInjuryStatusHistoryFile,
+} from "../lib/injury-status-history.js";
+import {
+  backfillCurrentInjuryStatusFields,
+  prepareInjuriesForPersist,
+} from "../lib/injury-status-persist.js";
+import { writeInjuryStatusHistoryFile } from "../lib/injury-status-history.js";
+import { mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
+import { loadGameLogCache } from "../lib/game-log-cache.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const outDir = path.join(rootDir, "public/data");
+const ET = "America/New_York";
+const HORIZON_MS = 48 * 60 * 60 * 1000;
+
+function dateFromYyyymmdd(s: string): Date {
+  const y = Number(s.slice(0, 4));
+  const m = Number(s.slice(4, 6)) - 1;
+  const d = Number(s.slice(6, 8));
+  return new Date(Date.UTC(y, m, d, 12, 0, 0));
+}
+
+function dedupeGames(games: SlateGame[]): SlateGame[] {
+  const m = new Map<string, SlateGame>();
+  for (const g of games) m.set(g.id, g);
+  return [...m.values()];
+}
+
+function gamesWithinHorizon(games: SlateGame[], now: Date): SlateGame[] {
+  const max = now.getTime() + HORIZON_MS;
+  return games.filter((g) => {
+    const t = Date.parse(g.startTime);
+    return Number.isFinite(t) && t <= max && t >= now.getTime() - 3 * 60 * 60 * 1000;
+  });
+}
+
+function injuryJsonFingerprint(root: string, dates: string[]): string {
+  const parts: string[] = [];
+  for (const d of dates) {
+    const p = path.join(root, d, "injuries.json");
+    if (fs.existsSync(p)) parts.push(fs.readFileSync(p, "utf8"));
+  }
+  const hist = path.join(root, INJURY_STATUS_HISTORY_FILE);
+  if (fs.existsSync(hist)) parts.push(fs.readFileSync(hist, "utf8"));
+  return parts.join("\n");
+}
+
+async function fetchSlateGames(now: Date): Promise<SlateGame[]> {
+  const b2b = createB2bScoreboardParser();
+  const etToday = formatYyyymmddInZone(now, ET);
+  let merged: SlateGame[] = [];
+  try {
+    const board = await fetchScoreboard(dateFromYyyymmdd(etToday));
+    merged = await b2b.parseScoreboardForEtDay(etToday, board);
+  } catch {
+    return [];
+  }
+  const tomorrow = new Date(now.getTime() + 86400000);
+  const etTomorrow = formatYyyymmddInZone(tomorrow, ET);
+  if (etTomorrow !== etToday) {
+    try {
+      const board = await fetchScoreboard(dateFromYyyymmdd(etTomorrow));
+      const parsed = await b2b.parseScoreboardForEtDay(etTomorrow, board);
+      merged = dedupeGames([...merged, ...parsed]);
+    } catch {
+      /* optional tomorrow board */
+    }
+  }
+  return gamesWithinHorizon(merged, now);
+}
+
+async function fetchInjuriesForSlate(
+  slate: SlateGame[],
+  now: Date
+): Promise<InjuryEntry[]> {
+  const slateByTeam = new Map<string, string>();
+  for (const g of slate) {
+    slateByTeam.set(g.homeTeamId, g.id);
+    slateByTeam.set(g.awayTeamId, g.id);
+  }
+  const teamIds = [...new Set(slate.flatMap((g) => [g.homeTeamId, g.awayTeamId]))];
+  const playerTeamLookup = new Map<
+    string,
+    { teamId: string; teamName: string; playerId: string }
+  >();
+
+  for (const tid of teamIds) {
+    try {
+      const raw = await fetchRoster(tid);
+      const data = raw as {
+        team?: { displayName?: string };
+        athletes?: { id: string; displayName?: string; fullName?: string }[];
+      };
+      const teamName = data.team?.displayName ?? "";
+      for (const a of data.athletes ?? []) {
+        const name = a.displayName ?? a.fullName ?? "";
+        playerTeamLookup.set(normalizePlayerName(name), {
+          teamId: tid,
+          teamName,
+          playerId: a.id,
+        });
+      }
+    } catch {
+      /* roster optional */
+    }
+  }
+
+  let injuries: InjuryEntry[] = [];
+  try {
+    const rawInj = await fetchLeagueInjuries();
+    injuries = parseEspnLeagueInjuries(rawInj, slateByTeam);
+  } catch {
+    /* ESPN stale */
+  }
+  injuries = injuries.filter((i) => teamIds.includes(i.teamId));
+
+  try {
+    const pdfOutcome = await fetchLatestInjuryPdf(now);
+    if (pdfOutcome.ok) {
+      const pdf = pdfOutcome.result;
+      const reportTime = injuryReportTimeFromPdfUrl(pdf.url) ?? now.toISOString();
+      const parsed = parsePdfInjuries(pdf.text).map((p) => ({
+        ...p,
+        updatedAt: reportTime,
+        reportTime,
+      }));
+      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup);
+    }
+  } catch {
+    /* NBA PDF optional */
+  }
+  return injuries;
+}
+
+function teamPlayerIdsFromCache(
+  slate: SlateGame[],
+  cache: ReturnType<typeof loadGameLogCache>
+): Map<string, string[]> {
+  const teams = slateTeamIds(slate);
+  const byTeam = new Map<string, string[]>();
+  for (const id of Object.keys(cache)) {
+    const logs = cache[id]?.logs;
+    const teamId = logs?.find((g) => g.teamId)?.teamId;
+    if (!teamId || !teams.has(teamId)) continue;
+    const arr = byTeam.get(teamId) ?? [];
+    if (!arr.includes(id)) arr.push(id);
+    byTeam.set(teamId, arr);
+  }
+  return byTeam;
+}
+
+async function main(): Promise<void> {
+  const now = new Date();
+  restorePersistedDataFromBranch(rootDir, { requireWhenDataBranch: true });
+  refreshInjuryStatusHistoryFile(rootDir, now);
+
+  const slate = await fetchSlateGames(now);
+  if (!slate.length) {
+    console.log("injury-sweep: no games in 48h window — exit");
+    return;
+  }
+
+  const injuriesAll = await fetchInjuriesForSlate(slate, now);
+  const byTip = new Map<string, SlateGame[]>();
+  for (const g of slate) {
+    const tip = slateTipDateFromGames([g]);
+    if (!tip) continue;
+    const arr = byTip.get(tip) ?? [];
+    arr.push(g);
+    byTip.set(tip, arr);
+  }
+
+  const dates = [...byTip.keys()];
+  const fpBefore = injuryJsonFingerprint(outDir, dates);
+  const gameCache = loadGameLogCache(outDir);
+
+  for (const [tipDate, games] of byTip) {
+    const outSlateDir = slateDataDir(outDir, tipDate);
+    if (!fs.existsSync(path.join(outSlateDir, "slate.json"))) {
+      fs.mkdirSync(outSlateDir, { recursive: true });
+      fs.writeFileSync(path.join(outSlateDir, "slate.json"), JSON.stringify(games, null, 2));
+    }
+    const teams = slateTeamIds(games);
+    const merged = mergeInjuriesReportTime(injuriesAll.filter((i) => teams.has(i.teamId)));
+    const priorPath = path.join(outSlateDir, "injuries.json");
+    const prior = fs.existsSync(priorPath)
+      ? (JSON.parse(fs.readFileSync(priorPath, "utf8")) as InjuryEntry[])
+      : [];
+    const teamPlayerIds = teamPlayerIdsFromCache(games, gameCache);
+    const { injuries, history } = prepareInjuriesForPersist(
+      outDir,
+      tipDate,
+      prior,
+      merged,
+      teamPlayerIds,
+      now.toISOString()
+    );
+    const histPath = path.join(outDir, INJURY_STATUS_HISTORY_FILE);
+    writeInjuryStatusHistoryFile(histPath, history);
+    fs.writeFileSync(priorPath, `${JSON.stringify(injuries, null, 2)}\n`);
+    console.log(`injury-sweep: ${tipDate} · ${injuries.length} injuries`);
+  }
+
+  backfillCurrentInjuryStatusFields(outDir, dates, teamPlayerIdsFromCache(slate, gameCache), now);
+
+  const fpAfter = injuryJsonFingerprint(outDir, dates);
+  const changed = fpBefore !== fpAfter;
+  console.log(`injury-sweep: injuries ${changed ? "changed" : "unchanged"}`);
+  if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
+    const { runNotify } = await import("./notify.js");
+    await runNotify({ source: "injury-sweep", injuryOnly: true });
+  }
+  if (changed) {
+    process.env.INJURY_JSON_CHANGED = "1";
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

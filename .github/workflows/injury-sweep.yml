@@ -1,0 +1,84 @@
+name: NBA Edge Injury Sweep
+
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: nba-edge-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    outputs:
+      injury_changed: ${{ steps.sweep.outputs.injury_changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Fetch data branch
+        run: npx tsx scripts/ci-restore-data-branch.ts
+
+      - run: npm ci
+
+      - name: Reject tracked generated public/data on main
+        run: npm run check:tracked-data
+
+      - name: Injury sweep (48h, no odds)
+        id: sweep
+        env:
+          NBA_EDGE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
+          NBA_EDGE_SUPABASE_SECRET_KEY: ${{ secrets.NBA_EDGE_SUPABASE_SECRET_KEY }}
+          NBA_EDGE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
+          NBA_EDGE_VAPID_PRIVATE_KEY: ${{ secrets.NBA_EDGE_VAPID_PRIVATE_KEY }}
+          NBA_EDGE_VAPID_SUBJECT: ${{ secrets.NBA_EDGE_VAPID_SUBJECT }}
+        run: |
+          npm run injury-sweep
+          if [ "${INJURY_JSON_CHANGED:-}" = "1" ]; then
+            echo "injury_changed=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "injury_changed=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Persist history to data branch
+        run: bash scripts/persist-data-branch.sh
+
+      - name: Build site (injury JSON changed only)
+        if: steps.sweep.outputs.injury_changed == '1'
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
+        run: npm run build
+
+      - name: Upload Pages artifact
+        if: steps.sweep.outputs.injury_changed == '1'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sweep
+    if: needs.sweep.result == 'success' && needs.sweep.outputs.injury_changed == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

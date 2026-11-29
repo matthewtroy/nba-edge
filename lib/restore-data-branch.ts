@@ -11,6 +11,7 @@ export const DATA_BRANCH_ROOT_FILES = [
   "index.json",
   "game-log-cache.json",
   "injury-status-history.json",
+  "notify-state.json",
 ] as const;
 
 /** Required before pipeline reads (results.json is optional on older data commits). */

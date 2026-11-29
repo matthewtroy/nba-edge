@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 interface Props {
   email: string;
   onSignOut: () => void;
+  onOpenSettings?: () => void;
 }
 
-export function AccountMenu({ email, onSignOut }: Props) {
+export function AccountMenu({ email, onSignOut, onOpenSettings }: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -37,6 +38,19 @@ export function AccountMenu({ email, onSignOut }: Props) {
           <p className="text-xs text-white/50 truncate" title={email}>
             {email}
           </p>
+          {onOpenSettings ? (
+            <button
+              type="button"
+              role="menuitem"
+              className="w-full text-left text-sm text-white/90 py-2 rounded-lg hover:bg-white/[0.06] px-2"
+              onClick={() => {
+                setOpen(false);
+                onOpenSettings();
+              }}
+            >
+              Settings & notifications
+            </button>
+          ) : null}
           <button
             type="button"
             role="menuitem"

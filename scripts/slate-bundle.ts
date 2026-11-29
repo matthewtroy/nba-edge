@@ -41,10 +41,9 @@ import { freezeTippedSlate, gitPreTipLoader } from "../lib/reasons-at-tip-restor
 import { attachTeammateEffectsToInjuries } from "../lib/injury-teammate-effects.js";
 import {
   INJURY_STATUS_HISTORY_FILE,
-  loadInjuryStatusHistoryFile,
-  recordInjuryStatusChanges,
   writeInjuryStatusHistoryFile,
 } from "../lib/injury-status-history.js";
+import { prepareInjuriesForPersist } from "../lib/injury-status-persist.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -395,15 +394,23 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   const priorInjuries = fs.existsSync(priorInjuriesPath)
     ? (JSON.parse(fs.readFileSync(priorInjuriesPath, "utf8")) as InjuryEntry[])
     : [];
+  const teamPlayerIds = new Map<string, string[]>();
+  for (const p of players) {
+    const arr = teamPlayerIds.get(p.teamId) ?? [];
+    arr.push(p.id);
+    teamPlayerIds.set(p.teamId, arr);
+  }
   const historyPath = path.join(input.rootOutDir, INJURY_STATUS_HISTORY_FILE);
-  let statusHistory = loadInjuryStatusHistoryFile(historyPath);
-  statusHistory = recordInjuryStatusChanges(statusHistory, {
-    slateDate: tipDate,
-    previous: priorInjuries,
-    next: injuries,
-    observedAt: input.now.toISOString(),
-  });
-  writeInjuryStatusHistoryFile(historyPath, statusHistory);
+  const persisted = prepareInjuriesForPersist(
+    input.rootOutDir,
+    tipDate,
+    priorInjuries,
+    injuries,
+    teamPlayerIds,
+    input.now.toISOString()
+  );
+  injuries = persisted.injuries;
+  writeInjuryStatusHistoryFile(historyPath, persisted.history);
   fs.writeFileSync(priorInjuriesPath, JSON.stringify(injuries, null, 2));
   fs.writeFileSync(path.join(outDir, "picks.json"), JSON.stringify(picksOut, null, 2));
   fs.writeFileSync(

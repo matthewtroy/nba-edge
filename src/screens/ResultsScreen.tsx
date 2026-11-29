@@ -41,6 +41,7 @@ interface Props {
   data: DataBundle;
   accountEmail?: string;
   onSignOut?: () => void;
+  onOpenSettings?: () => void;
 }
 
 function pct(n: number | null): string {
@@ -288,7 +289,7 @@ function AdminSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
   );
 }
 
-export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
+export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }: Props) {
   const results = data.results;
   const admin = useAdminMode();
   const tierStylesAdmin = isAdminDevice();
@@ -296,7 +297,11 @@ export function ResultsScreen({ data, accountEmail, onSignOut }: Props) {
 
   const accountFooter =
     accountEmail && onSignOut ? (
-      <AccountMenu email={accountEmail} onSignOut={onSignOut} />
+      <AccountMenu
+        email={accountEmail}
+        onSignOut={onSignOut}
+        onOpenSettings={onOpenSettings}
+      />
     ) : null;
 
   if (!results || !results.official.bets.length) {

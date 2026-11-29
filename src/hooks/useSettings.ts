@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AppSettings } from "@lib/types";
 import { FEED_BOOKIES } from "@lib/card-bookie";
+import { defaultNotificationPrefs } from "./usePushNotifications";
 
 const KEY = "nba-edge-settings";
 
@@ -10,6 +11,7 @@ const defaults: AppSettings = {
   showQ1Bets: true,
   showLongshots: true,
   myBookie: "Sportsbet",
+  notifications: defaultNotificationPrefs(),
 };
 
 function sanitizeBookie(raw: string | undefined): string {

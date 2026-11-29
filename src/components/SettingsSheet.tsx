@@ -1,16 +1,44 @@
-import type { AppSettings } from "@lib/types";
+import type { AppSettings, NotificationPrefs } from "@lib/types";
 import { FEED_BOOKIES } from "@lib/card-bookie";
 import { bookieShortDisplayName } from "@lib/bookie-display";
+import { NOTIFY_TYPES } from "@lib/notify-events";
+import { defaultNotificationPrefs, usePushNotifications } from "../hooks/usePushNotifications";
 
 interface Props {
   open: boolean;
   settings: AppSettings;
   onChange: (s: AppSettings) => void;
   onClose: () => void;
+  userId?: string;
 }
 
-export function SettingsSheet({ open, settings, onChange, onClose }: Props) {
+const TYPE_LABELS: Record<string, string> = {
+  [NOTIFY_TYPES.INJURY_WORSEN]: "Injury status changes",
+  [NOTIFY_TYPES.INJURY_NEW]: "New on injury report",
+  [NOTIFY_TYPES.OFFICIAL_CARD]: "Official card published",
+  [NOTIFY_TYPES.INJURY_SINCE_CARD]: "Injury since card lock",
+  [NOTIFY_TYPES.EVENING_PUBLISH]: "Evening card ready",
+  [NOTIFY_TYPES.QUIET_DIGEST]: "Quiet hours digest",
+};
+
+const QUIET_SLOTS = Array.from({ length: 96 }, (_, i) => {
+  const h = Math.floor(i / 4);
+  const m = (i % 4) * 15;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+});
+
+export function SettingsSheet({ open, settings, onChange, onClose, userId }: Props) {
+  const prefs = settings.notifications ?? defaultNotificationPrefs();
+  const push = usePushNotifications(userId, prefs);
+
   if (!open) return null;
+
+  const setPrefs = (patch: Partial<NotificationPrefs>) => {
+    const next = { ...prefs, ...patch };
+    onChange({ ...settings, notifications: next });
+    void push.syncPrefs(next);
+  };
+
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex justify-end" onClick={onClose}>
       <div
@@ -18,6 +46,66 @@ export function SettingsSheet({ open, settings, onChange, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold mb-4">Settings</h2>
+
+        <h3 className="text-sm font-medium text-white/90 mb-2">Notifications</h3>
+        <button
+          type="button"
+          className="w-full mb-3 py-2.5 rounded-lg bg-accent-high/25 text-sm font-medium"
+          disabled={push.busy || !userId}
+          onClick={() => void push.subscribe().then((ok) => ok && setPrefs({ enabled: true }))}
+        >
+          {prefs.enabled ? "Notifications on — tap to refresh device" : "Enable notifications"}
+        </button>
+        {push.hint ? <p className="text-xs text-white/50 mb-4">{push.hint}</p> : null}
+
+        <label className="flex items-center gap-2 mb-3">
+          <input
+            type="checkbox"
+            checked={prefs.enabled}
+            onChange={(e) => setPrefs({ enabled: e.target.checked })}
+          />
+          Send push alerts
+        </label>
+
+        {Object.entries(TYPE_LABELS).map(([id, label]) => (
+          <label key={id} className="flex items-center gap-2 mb-2 text-sm">
+            <input
+              type="checkbox"
+              checked={prefs.types[id] !== false}
+              onChange={(e) =>
+                setPrefs({ types: { ...prefs.types, [id]: e.target.checked } })
+              }
+            />
+            {label}
+          </label>
+        ))}
+
+        <p className="text-xs text-white/50 mt-4 mb-2">Quiet hours (15-minute steps, Sydney)</p>
+        <div className="flex gap-2 mb-6">
+          <select
+            value={prefs.quietHoursStart}
+            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm"
+            onChange={(e) => setPrefs({ quietHoursStart: e.target.value })}
+          >
+            {QUIET_SLOTS.map((s) => (
+              <option key={`s-${s}`} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <select
+            value={prefs.quietHoursEnd}
+            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm"
+            onChange={(e) => setPrefs({ quietHoursEnd: e.target.value })}
+          >
+            {QUIET_SLOTS.map((s) => (
+              <option key={`e-${s}`} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <label className="block text-sm mb-2">My bookie</label>
         <select
           value={settings.myBookie}

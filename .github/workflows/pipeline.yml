@@ -140,6 +140,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
         run: npm run build
 
       - name: Upload odds coverage
@@ -152,6 +153,16 @@ jobs:
 
       - name: Persist history to data branch
         run: bash scripts/persist-data-branch.sh
+
+      - name: Web push notify
+        env:
+          NBA_EDGE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
+          NBA_EDGE_SUPABASE_SECRET_KEY: ${{ secrets.NBA_EDGE_SUPABASE_SECRET_KEY }}
+          NBA_EDGE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
+          NBA_EDGE_VAPID_PRIVATE_KEY: ${{ secrets.NBA_EDGE_VAPID_PRIVATE_KEY }}
+          NBA_EDGE_VAPID_SUBJECT: ${{ secrets.NBA_EDGE_VAPID_SUBJECT }}
+          PIPELINE_EVENING_PRIMARY: ${{ steps.mode.outputs.evening_primary }}
+        run: npx tsx scripts/notify.ts
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

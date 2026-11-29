@@ -5,6 +5,8 @@ import { useSlateDate } from "./hooks/useSlateDate";
 import { useAuth } from "./hooks/useAuth";
 import type { DataIndexFile } from "@lib/data-index";
 import { TabBar } from "./components/TabBar";
+import { SettingsSheet } from "./components/SettingsSheet";
+import { useSettings } from "./hooks/useSettings";
 import { LegSheet } from "./components/LegSheet";
 import { TodayScreen } from "./screens/TodayScreen";
 import { PicksScreen } from "./screens/PicksScreen";
@@ -74,9 +76,11 @@ export default function App() {
     () => (data.picks.length ? bookieWithMostCoverage(data.picks) : "Sportsbet"),
     [data.picks]
   );
+  const { settings, setSettings } = useSettings();
   const [tab, setTab] = useState<Tab>("today");
   const [leg, setLeg] = useState<PickLeg | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const refreshIndex = (next: DataIndexFile) => {
     setIndex(next);
@@ -238,10 +242,18 @@ export default function App() {
             data={data}
             accountEmail={auth.session ? accountEmail : undefined}
             onSignOut={auth.session ? () => void auth.signOut() : undefined}
+            onOpenSettings={auth.session ? () => setSettingsOpen(true) : undefined}
           />
         </ErrorBoundary>
       )}
       <TabBar active={tab} onChange={setTab} />
+      <SettingsSheet
+        open={settingsOpen}
+        settings={settings}
+        onChange={setSettings}
+        onClose={() => setSettingsOpen(false)}
+        userId={auth.user?.id}
+      />
       <LegSheet
         leg={leg}
         picks={data.picks}

@@ -38,6 +38,37 @@ function inj(
 }
 
 describe("injury status history", () => {
+  it("does not fake Available → Out on first observation", () => {
+    const next = [inj("newguy", "Out", "2026-11-28T06:00:00.000Z")];
+    const updated = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-11-28",
+      previous: [],
+      next,
+      observedAt: "2026-11-28T06:00:00.000Z",
+    });
+    expect(updated.changes).toHaveLength(0);
+  });
+
+  it("records Questionable → Out when prior row exists", () => {
+    const prev = [inj("curry", "Curry", "Questionable", "2026-11-28T00:00:00.000Z")];
+    const next: InjuryEntry[] = [
+      {
+        ...inj("curry", "Curry", "Out", "2026-11-28T08:00:00.000Z"),
+        statusChangedAt: "2026-11-28T08:00:00.000Z",
+      },
+    ];
+    const updated = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-11-28",
+      previous: prev,
+      next,
+      observedAt: "2026-11-28T09:00:00.000Z",
+    });
+    expect(updated.changes).toHaveLength(1);
+    expect(updated.changes[0]?.fromStatus).toBe("Questionable");
+    expect(updated.changes[0]?.toStatus).toBe("Out");
+    expect(updated.changes[0]?.observedAt).toBe("2026-11-28T08:00:00.000Z");
+  });
+
   it("records Available → Questionable on injuries write compare", () => {
     const prev = [inj("p1", "Edey", "Available", "2026-11-28T00:00:00.000Z")];
     const next = [inj("p1", "Edey", "Questionable", "2026-11-28T06:00:00.000Z")];
@@ -53,7 +84,7 @@ describe("injury status history", () => {
   });
 
   it("dedupes identical transitions within the same minute", () => {
-    const prev: InjuryEntry[] = [];
+    const prev = [inj("p1", "Edey", "Available", "2026-11-28T00:00:00.000Z")];
     const next = [inj("p1", "Edey", "Questionable", "2026-11-28T06:00:00.000Z")];
     let h = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
       slateDate: "2026-11-28",
@@ -100,7 +131,7 @@ describe("injury status history", () => {
   it("entry count helper matches changes length", () => {
     const h = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
       slateDate: "2026-11-28",
-      previous: [],
+      previous: [inj("a", "A", "Questionable", "2026-11-27T00:00:00.000Z")],
       next: [inj("a", "A", "Out", "2026-11-28T01:00:00.000Z")],
       observedAt: "2026-11-28T01:00:00.000Z",
     });
@@ -152,7 +183,7 @@ describe("injury status history", () => {
   try {
       const onDisk = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
         slateDate: "2026-11-28",
-        previous: [],
+        previous: [inj("x", "X", "Questionable", "2026-11-27T00:00:00.000Z")],
         next: [inj("x", "X", "Out", "2026-11-28T01:00:00.000Z")],
         observedAt: "2026-11-28T01:00:00.000Z",
       });

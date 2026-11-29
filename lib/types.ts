@@ -52,6 +52,10 @@ export interface InjuryEntry {
   updatedAt: string;
   /** Official NBA report release time (from PDF URL); wins over ESPN updatedAt when newer. */
   reportTime?: string;
+  /** When this row's status last changed (never bumped on no-change sweeps). */
+  statusChangedAt?: string;
+  /** First time this player appeared on the injury report for this slate window. */
+  firstObservedAt?: string;
   /** Teammate stat shifts when this player is Out/Doubtful (pipeline-published). */
   teammateEffects?: InjuryTeammateEffect[];
 }
@@ -329,6 +333,14 @@ export interface PlayerProfile {
   gameLogs: PlayerGameLog[];
 }
 
+export interface NotificationPrefs {
+  enabled: boolean;
+  types: Record<string, boolean>;
+  quietHoursStart: string;
+  quietHoursEnd: string;
+  timezone: string;
+}
+
 export interface AppSettings {
   targetProfit: number;
   minEdge: number;
@@ -336,6 +348,7 @@ export interface AppSettings {
   showLongshots: boolean;
   /** Primary bookie for manual / API line (bet365 has no feed) */
   myBookie: string;
+  notifications?: NotificationPrefs;
 }
 
 export const AU_BOOKMAKERS = [

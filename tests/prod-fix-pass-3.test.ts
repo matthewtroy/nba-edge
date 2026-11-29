@@ -65,10 +65,10 @@ describe("prod fix pass 3 — UI wiring", () => {
     expect(src).not.toMatch(/picks-leg-list[\s\S]*-mx-4/);
   });
 
-  it("Settings UI removed from App", () => {
+  it("Settings sheet wired for notifications", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src/App.tsx"), "utf8");
-    expect(app).not.toContain("SettingsSheet");
-    expect(app).not.toContain("useSettings");
+    expect(app).toContain("SettingsSheet");
+    expect(app).toContain("useSettings");
   });
 
   it("TabBar has five tabs", () => {
