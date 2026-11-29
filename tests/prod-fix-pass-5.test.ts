@@ -508,8 +508,8 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
       "20–50",
     ]);
     expect(low).toMatchObject({ game: "MIA @ PHI", bookie: "Ladbrokes", total: 3.45, stakeUnits: 1 });
-    expect(low.legs).toEqual(["4431678-ast-5", "4601025-3pm-2"]);
-    expect(high).toMatchObject({ bookie: "Ladbrokes", total: 25.53, stakeUnits: 0.5 });
+    expect(low.legs).toEqual(["4601025-3pm-2", "4431678-ast-5"]);
+    expect(high).toMatchObject({ bookie: "Ladbrokes", total: 20.15, stakeUnits: 0.5 });
     for (const id of [...low.legs, ...high.legs]) expect(frozen.legSnapshots[id]).toBeDefined();
   });
 
@@ -540,7 +540,7 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
     const rows = settleGamesSgms("2026-11-26", { ...frozen, bets: [low, high] }, allWon);
     expect(rows[0]?.result).toBe("won");
     expect(rows[0]?.profitUnits).toBeCloseTo(1 * (3.45 - 1), 6);
-    expect(rows[1]?.profitUnits).toBeCloseTo(0.5 * (25.53 - 1), 6);
+    expect(rows[1]?.profitUnits).toBeCloseTo(0.5 * (20.15 - 1), 6);
   });
 
   it("publish writes gamesSgms into official-card.json", () => {

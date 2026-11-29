@@ -19,7 +19,13 @@ import {
   ROUGHIE_SGM_RULES,
   type GamesTabSgmLegRules,
 } from "./games-tab-sgm.js";
-import { combinedModelEv, type GamesSgmStyle } from "./games-sgm-style.js";
+import {
+  combinedModelEv,
+  valueSgmComboScore,
+  qualifiesValueSgmGamePoolLeg,
+  sortValueSgmComboPool,
+  type GamesSgmStyle,
+} from "./games-sgm-style.js";
 import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
 import { bestEdgeMultiQuote } from "./best-multi-bookie.js";
 
@@ -68,10 +74,18 @@ function betterPick(
 ): boolean {
   if (!current) return true;
   if (rules.style === "value") {
-    const evN = combinedModelEv(next.legs, next.total);
-    const evC = combinedModelEv(current.legs, current.total);
+    const bandMin = rules.oddsBandMin ?? 0;
+    const score = (legs: PickLeg[], total: number) =>
+      bandMin >= 20
+        ? valueSgmComboScore(legs, total, bandMin)
+        : combinedModelEv(legs, total);
+    const evN = score(next.legs, next.total);
+    const evC = score(current.legs, current.total);
     if (Math.abs(evN - evC) > 1e-12) return evN > evC;
-    return next.legs.length < current.legs.length;
+    if (next.legs.length !== current.legs.length) {
+      return next.legs.length < current.legs.length;
+    }
+    return next.total + 1e-9 < current.total;
   }
   if (rules.style === "highProbability") {
     if (Math.abs(next.p - current.p) > 1e-9) return next.p > current.p;
@@ -98,6 +112,7 @@ export function pickGameSgmLegsWithReason(
     .filter((l) => {
       if (l.gameId !== gameId) return false;
       if (rules.roughie) return qualifiesGamesTabStructure(l, "", true);
+      if (rules.style === "value") return qualifiesValueSgmGamePoolLeg(l);
       return qualifiesCrossBoostLeg(l);
     })
     .sort((a, b) => b.probability - a.probability);
@@ -143,8 +158,12 @@ export function pickGameSgmLegsWithReason(
     }
     if (priced.length < minLegs) continue;
 
+    const comboPool =
+      rules.style === "value"
+        ? sortValueSgmComboPool(priced, bookie, pool).slice(0, 40)
+        : priced.slice(0, 22);
     const combo = pickBestGamesTabSgmCombo(
-      priced.slice(0, 22),
+      comboPool,
       bookie,
       pool,
       oddsMin,

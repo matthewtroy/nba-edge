@@ -1,9 +1,15 @@
 import type { PickLeg } from "./types.js";
-import { edgeFairPrice } from "./leg-edge-fair.js";
+import { edgeFairPrice, edgeFairTakeAt } from "./leg-edge-fair.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
-import { MAIN_PLAY_HIGH_PROB_P } from "./pricing-config.js";
+import {
+  MAIN_PLAY_HIGH_PROB_P,
+  ROUGHIE_LEG_MAX,
+} from "./pricing-config.js";
 import { legPriceAtBookie, legPriceAtBookieWithCatalog } from "./single-bookie.js";
 import type { GamesSgmPreset } from "./games-sgm-presets.js";
+import { isSgmMainLine } from "./main-play-eligibility.js";
+import { passesFormGuard } from "./form-guard.js";
+import { legEdgeDecimal } from "./same-game-sgm-search.js";
 
 export type GamesSgmStyle = "value" | "highProbability";
 
@@ -71,6 +77,16 @@ export function isHighProbSgmLeg(
   return high && price + 1e-9 >= edgeFair;
 }
 
+function valueAtBookieForSgm(
+  leg: PickLeg,
+  bookie: string,
+  catalog?: PickLeg[]
+): boolean {
+  if (!passesFormGuard(leg)) return false;
+  const price = legPriceAtSgmBookie(leg, bookie, catalog);
+  return price != null && price + 1e-9 >= edgeFairTakeAt(leg);
+}
+
 /** Value-style leg: $2+ must be Value; under $2 may be Value or high-prob @ fair. */
 export function qualifiesValueStyleSgmLeg(
   leg: PickLeg,
@@ -80,8 +96,11 @@ export function qualifiesValueStyleSgmLeg(
   if (hasCheckNews(leg)) return false;
   const price = legPriceAtSgmBookie(leg, bookie, catalog);
   if (price == null || price <= 0) return false;
-  if (price + 1e-9 >= 2) return hasValueAtBookie(leg, bookie);
-  return hasValueAtBookie(leg, bookie) || isHighProbSgmLeg(leg, bookie, catalog);
+  if (price + 1e-9 >= 2) return valueAtBookieForSgm(leg, bookie, catalog);
+  return (
+    valueAtBookieForSgm(leg, bookie, catalog) ||
+    isHighProbSgmLeg(leg, bookie, catalog)
+  );
 }
 
 export function qualifiesStyleSgmLeg(
@@ -121,4 +140,83 @@ export function comboMeetsUnderTwoCap(
 export function combinedModelEv(legs: PickLeg[], total: number): number {
   const p = legs.reduce((acc, l) => acc * l.probability, 1);
   return p * total;
+}
+
+/** Value ranking for wide bookie-total bands — favor joint p and tighter totals. */
+export function valueSgmComboScore(
+  legs: PickLeg[],
+  total: number,
+  oddsBandMin = 0
+): number {
+  const p = legs.reduce((acc, l) => acc * l.probability, 1);
+  if (oddsBandMin < 20) return p * total;
+  const anchor = Math.max(oddsBandMin, 1);
+  if (total <= anchor) return p * anchor;
+  return (p * anchor * anchor) / total;
+}
+
+/** Per-leg price ceiling for Value-style game SGMs (Cross pool stays 2.50). */
+export function valueSgmMaxLegPrice(oddsMin: number, oddsMax: number): number {
+  if (oddsMax <= 4) return 2.5;
+  if (oddsMax <= 10) return 3.5;
+  if (oddsMax <= 20) return 4.5;
+  if (oddsMax <= 50) return 6;
+  if (oddsMin >= 50) return ROUGHIE_LEG_MAX;
+  return 6;
+}
+
+function isQ1Market(market: string): boolean {
+  return market.startsWith("q1");
+}
+
+/** Game-level pool for Value SGMs (no per-bookie price cap; band applied later). */
+export function qualifiesValueSgmGamePoolLeg(leg: PickLeg): boolean {
+  return (
+    leg.starterEligible === true &&
+    isSgmMainLine(leg.market, leg.line) &&
+    !isQ1Market(leg.market) &&
+    passesFormGuard(leg)
+  );
+}
+
+export function legMeetsValueSgmPriceBand(
+  leg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[] | undefined,
+  maxLegPrice: number,
+  minLegPrice = 1.3
+): boolean {
+  const price = legPriceAtSgmBookie(leg, bookie, catalog);
+  return price != null && price + 1e-9 >= minLegPrice && price <= maxLegPrice + 1e-9;
+}
+
+/** Value SGM structure @ bookie: main lines + banded price via catalog nearest rung. */
+export function qualifiesValueSgmStructureLeg(
+  leg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[] | undefined,
+  maxLegPrice: number,
+  minLegPrice = 1.3
+): boolean {
+  if (!qualifiesValueSgmGamePoolLeg(leg)) return false;
+  return legMeetsValueSgmPriceBand(leg, bookie, catalog, maxLegPrice, minLegPrice);
+}
+
+/** Rank Value legs for combo DFS — $2+ Value first, then price, then edge. */
+export function sortValueSgmComboPool(
+  pool: PickLeg[],
+  bookie: string,
+  catalog: PickLeg[]
+): PickLeg[] {
+  return [...pool].sort((a, b) => {
+    const pa = legPriceAtSgmBookie(a, bookie, catalog) ?? 0;
+    const pb = legPriceAtSgmBookie(b, bookie, catalog) ?? 0;
+    const va =
+      pa + 1e-9 >= 2 && hasValueAtBookie(a, bookie) ? 1 : 0;
+    const vb =
+      pb + 1e-9 >= 2 && hasValueAtBookie(b, bookie) ? 1 : 0;
+    if (vb !== va) return vb - va;
+    if (Math.abs(pb - pa) > 1e-9) return pb - pa;
+    return legEdgeDecimal(b) - legEdgeDecimal(a);
+  });
 }

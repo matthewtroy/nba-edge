@@ -14,6 +14,7 @@ import {
 import {
   type GamesSgmStyle,
   sgmStyleBandRules,
+  valueSgmMaxLegPrice,
 } from "./games-sgm-style.js";
 import { GAMES_SGM_PRESETS } from "./games-sgm-presets.js";
 import { formatLegCardLine } from "./leg-card-odds.js";
@@ -40,7 +41,16 @@ export function gameSgmRulesForFilter(
     GAMES_SGM_PRESETS.find((p) => p.min === oddsMin && p.max === oddsMax) ??
     GAMES_SGM_PRESETS[0];
   const band = sgmStyleBandRules(preset, style);
-  return gamesTabRulesForStyle(GAMES_TAB_SGM_RULES, band, style);
+  const maxLeg =
+    style === "value" ? valueSgmMaxLegPrice(oddsMin, oddsMax) : undefined;
+  return gamesTabRulesForStyle(
+    GAMES_TAB_SGM_RULES,
+    band,
+    style,
+    oddsMin,
+    oddsMax,
+    maxLeg
+  );
 }
 
 export function gameSgmBlocks(

@@ -228,6 +228,11 @@ describe("item 2: Games tab SGMs backfilled from pre-tip, settled, in Other bets
     const filters = [...other.querySelectorAll("[data-results-row^='gamesSgm-value-'] > button")];
     expect(filters.map((b) => (b.firstElementChild?.textContent ?? "").replace(/[▸▾]/g, "").trim())).toEqual([
       "$1.5–4",
+      "$3–6",
+      "$4–10",
+      "$10–20",
+      "$20–50",
+      "$50+",
     ]);
     await act(async () => (filters[0] as HTMLButtonElement).click());
     expect(other.textContent).toMatch(/SAS @ POR/);

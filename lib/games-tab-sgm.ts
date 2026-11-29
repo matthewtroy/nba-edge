@@ -26,7 +26,10 @@ import { isSupportiveReason } from "./leg-reason-supportive.js";
 import {
   comboMeetsUnderTwoCap,
   combinedModelEv,
+  valueSgmComboScore,
   qualifiesStyleSgmLeg,
+  qualifiesValueSgmStructureLeg,
+  sortValueSgmComboPool,
   type GamesSgmStyle,
   type SgmStyleBandRules,
 } from "./games-sgm-style.js";
@@ -46,6 +49,8 @@ export interface GamesTabSgmLegRules {
   normalMax?: number;
   style?: GamesSgmStyle;
   maxUnderTwo?: number;
+  oddsBandMin?: number;
+  oddsBandMax?: number;
 }
 
 export const GAMES_TAB_SGM_RULES: GamesTabSgmLegRules = {
@@ -133,12 +138,23 @@ function roughieLegPriceQualifies(
 export function qualifiesGamesTabStructure(
   leg: PickLeg,
   bookie: string,
-  roughie: boolean
+  roughie: boolean,
+  rules?: Pick<GamesTabSgmLegRules, "style" | "maxLegPrice" | "minLegPrice">,
+  catalog?: PickLeg[]
 ): boolean {
   if (!passesFormGuard(leg)) return false;
   if (!leg.starterEligible) return false;
   if (!isSgmMainLine(leg.market, leg.line)) return false;
   if (roughie) return true;
+  if (rules?.style === "value" && rules.maxLegPrice != null) {
+    return qualifiesValueSgmStructureLeg(
+      leg,
+      bookie,
+      catalog,
+      rules.maxLegPrice,
+      rules.minLegPrice
+    );
+  }
   return qualifiesCrossBoostLeg(leg, bookie);
 }
 
@@ -149,8 +165,11 @@ export function qualifiesGamesTabSgmLeg(
   catalog?: PickLeg[],
   rules: GamesTabSgmLegRules = GAMES_TAB_SGM_RULES
 ): boolean {
-  if (!qualifiesGamesTabStructure(leg, bookie, rules.roughie === true)) return false;
   const pool = catalog ?? [leg];
+  if (
+    !qualifiesGamesTabStructure(leg, bookie, rules.roughie === true, rules, pool)
+  )
+    return false;
   const priced = asBookieLeg(leg, bookie, pool);
   if (!priced) return false;
   const price = priced.bestPrice ?? 0;
@@ -171,7 +190,10 @@ export function qualifiesGamesTabSgmLeg(
 export function gamesTabRulesForStyle(
   base: GamesTabSgmLegRules,
   band: SgmStyleBandRules,
-  style: GamesSgmStyle
+  style: GamesSgmStyle,
+  oddsMin?: number,
+  oddsMax?: number,
+  valueMaxLegPrice?: number
 ): GamesTabSgmLegRules {
   return {
     ...base,
@@ -179,6 +201,11 @@ export function gamesTabRulesForStyle(
     minLegs: band.minLegs,
     maxLegs: band.maxLegs,
     maxUnderTwo: band.maxUnderTwo,
+    ...(oddsMin != null ? { oddsBandMin: oddsMin } : {}),
+    ...(oddsMax != null ? { oddsBandMax: oddsMax } : {}),
+  ...(style === "value" && valueMaxLegPrice != null
+      ? { maxLegPrice: valueMaxLegPrice }
+      : {}),
   };
 }
 
@@ -193,11 +220,21 @@ function styleComboBetter(
     return next.legs.length < best.legs.length;
   }
   if (rules.style === "value") {
-    const evN = combinedModelEv(next.legs, next.total);
-    const evB = combinedModelEv(best.legs, best.total);
+    const bandMin = rules.oddsBandMin ?? 0;
+    const score = (legs: PickLeg[], total: number) =>
+      bandMin >= 20
+        ? valueSgmComboScore(legs, total, bandMin)
+        : combinedModelEv(legs, total);
+    const evN = score(next.legs, next.total);
+    const evB = score(best.legs, best.total);
     if (evN > evB + 1e-12) return true;
     if (evN + 1e-12 < evB) return false;
-    return next.legs.length < best.legs.length;
+    if (next.legs.length !== best.legs.length) {
+      return next.legs.length < best.legs.length;
+    }
+    if (bandMin >= 20 && next.total + 1e-9 < best.total) return true;
+    if (bandMin >= 20 && next.total > best.total + 1e-9) return false;
+    return false;
   }
   return false;
 }
@@ -211,6 +248,11 @@ export function pickBestGamesTabSgmCombo(
   rules: GamesTabSgmLegRules = GAMES_TAB_SGM_RULES
 ): { legs: PickLeg[]; p: number; total: number; edge: number; valueCount: number } | null {
   if (pool.length < rules.minLegs) return null;
+
+  const searchPool =
+    rules.style === "value"
+      ? sortValueSgmComboPool(pool, bookie, catalog)
+      : pool;
 
   let best: {
     legs: PickLeg[];
@@ -258,17 +300,17 @@ export function pickBestGamesTabSgmCombo(
       }
     }
     if (chosen.length >= rules.maxLegs) return;
-    for (let i = start; i < pool.length; i++) {
-      const next = [...chosen, pool[i]];
+    for (let i = start; i < searchPool.length; i++) {
+      const next = [...chosen, searchPool[i]];
       if (sameGameSgmHasClash(next)) continue;
       dfs(i + 1, next);
     }
   }
   dfs(0, []);
 
-  if (!best && pool.length >= rules.minLegs) {
+  if (!best && searchPool.length >= rules.minLegs) {
     const resolved = pickSameGameLegSubsetResolved(
-      pool,
+      searchPool,
       rules.minLegs,
       rules.maxLegs,
       rules.minLegPrice
