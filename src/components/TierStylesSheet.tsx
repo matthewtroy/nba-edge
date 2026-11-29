@@ -50,6 +50,7 @@ const SAMPLE_LEG_ROWS: { tier: LegTier; name: string; id: string; market?: Marke
     market: "q1reb" as Market,
     line: 2.5,
   },
+  { tier: "radiant", name: "Bo", id: "t-radiant-short" },
   { tier: "radiant", name: "Riley Radiant", id: "t-radiant" },
 ];
 

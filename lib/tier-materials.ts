@@ -11,9 +11,12 @@ export const MIN_TITLE_LINE_CONTRAST = 4.5;
 /** Whole title-line gradient stops (100deg metallic). */
 export const TIER_TITLE_LINE_STOPS: Record<TierMaterialKey, string[]> = {
   bronze: ["#C98B5A", "#F2C29A", "#FFE3C8", "#D99A66", "#C98B5A"],
-  diamond: ["#8CCBFF", "#E6F6FF", "#FFFFFF", "#7CC0F5", "#8CCBFF"],
-  radiant: ["#FFC4E1", "#D8C4FF", "#B4E4FF", "#C2FFE8", "#FFF4C2", "#FFC4E1"],
+  diamond: ["#4FA8FF", "#8FD0FF", "#DDF2FF", "#5DB2FF", "#4FA8FF"],
+  radiant: ["#FF6FB1", "#FFB85C", "#FFE36E", "#6FF0B8", "#5CC8FF", "#A98BFF", "#FF6FB1"],
 };
+
+/** Saturated rainbow shared by radiant title drift and card conic border. */
+export const TIER_RADIANT_RAINBOW_STOPS = TIER_TITLE_LINE_STOPS.radiant;
 
 /** @deprecated Use TIER_TITLE_LINE_STOPS */
 export const TIER_NAME_STOPS = TIER_TITLE_LINE_STOPS;
@@ -21,8 +24,8 @@ export const TIER_NAME_STOPS = TIER_TITLE_LINE_STOPS;
 /** Share capture fallback when background-clip:text is unavailable (middle stop). */
 export const TIER_TITLE_FALLBACK_COLOR: Record<TierMaterialKey, string> = {
   bronze: "#F2C29A",
-  diamond: "#E6F6FF",
-  radiant: "#D8C4FF",
+  diamond: "#8FD0FF",
+  radiant: "#FFB85C",
 };
 
 /** Glint sweep full cycle length (seconds). */
@@ -40,14 +43,18 @@ export const TIER_GLINT_TRAVEL_S = 1.8;
 /** @deprecated Use TIER_GLINT_TRAVEL_S */
 export const TIER_SHINE_TRAVEL_S = TIER_GLINT_TRAVEL_S;
 
-export const TIER_RADIANT_DRIFT_S = 6;
+export const TIER_RADIANT_DRIFT_S = 4;
+
+export const TIER_RADIANT_TITLE_BG_SIZE_PX = 140;
+
+export const TIER_RADIANT_BORDER_SPIN_S = 6;
 
 /** Card border / corner glow tokens. */
 export const TIER_CARD_BORDER: Record<TierMaterialKey, string> = {
   bronze: "linear-gradient(135deg, #C98B5A 0%, #F2C29A 55%, #D99A66 100%)",
   diamond: "linear-gradient(135deg, #E8F7FF 0%, #3FB4FF 45%, #1B7FBF 100%)",
   radiant:
-    "conic-gradient(from 0deg, #FFC4E1, #D8C4FF, #B4E4FF, #C2FFE8, #FFF4C2, #ffffff, #FFC4E1)",
+    "conic-gradient(from 0deg, #FF6FB1, #FFB85C, #FFE36E, #6FF0B8, #5CC8FF, #A98BFF, #FF6FB1)",
 };
 
 export const TIER_CARD_GLOW_RGB: Record<TierMaterialKey, string> = {

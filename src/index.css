@@ -78,22 +78,22 @@ body,
 .tier-card-shell--radiant {
   --tier-card-border-gradient: conic-gradient(
     from 0deg,
-    #ffc4e1,
-    #d8c4ff,
-    #b4e4ff,
-    #c2ffe8,
-    #fff4c2,
-    #ffffff,
-    #ffc4e1
+    #ff6fb1,
+    #ffb85c,
+    #ffe36e,
+    #6ff0b8,
+    #5cc8ff,
+    #a98bff,
+    #ff6fb1
   );
-  --tier-card-glow-rgb: 230, 220, 255;
+  --tier-card-glow-rgb: 255, 160, 200;
   box-shadow:
-    0 0 0 1px rgba(230, 220, 255, 0.14),
-    0 0 20px rgba(230, 220, 255, 0.35);
+    0 0 14px rgba(255, 140, 200, 0.35),
+    0 0 28px rgba(120, 190, 255, 0.25);
 }
 
 .tier-card-shell--radiant::before {
-  animation: tier-radiant-border-spin 8s linear infinite;
+  animation: tier-radiant-border-spin 6s linear infinite;
 }
 
 .tier-card-shell--bronze::after,
@@ -181,38 +181,44 @@ body,
     ),
     linear-gradient(
       100deg,
-      #8ccbff 0%,
-      #e6f6ff 25%,
-      #ffffff 50%,
-      #7cc0f5 75%,
-      #8ccbff 100%
+      #4fa8ff 0%,
+      #8fd0ff 25%,
+      #ddf2ff 50%,
+      #5db2ff 75%,
+      #4fa8ff 100%
     );
+  filter: drop-shadow(0 0 4px rgba(80, 165, 255, 0.45));
   animation: tier-title-glint-7s ease-in-out infinite;
 }
 
 .tier-leg-title-line--radiant {
+  font-weight: 600;
   color: transparent;
   background-image:
     linear-gradient(
       110deg,
       transparent 35%,
-      rgba(255, 255, 255, 0.7) 50%,
+      rgba(255, 255, 255, 0.92) 50%,
       transparent 65%
     ),
     linear-gradient(
-      100deg,
-      #ffc4e1 0%,
-      #d8c4ff 20%,
-      #b4e4ff 40%,
-      #c2ffe8 60%,
-      #fff4c2 80%,
-      #ffc4e1 100%
+      90deg,
+      #ff6fb1 0%,
+      #ffb85c 16.67%,
+      #ffe36e 33.33%,
+      #6ff0b8 50%,
+      #5cc8ff 66.67%,
+      #a98bff 83.33%,
+      #ff6fb1 100%
     );
-  filter: drop-shadow(0 0 6px rgba(235, 225, 255, 0.55));
+  filter:
+    drop-shadow(0 0 3px rgba(255, 255, 255, 0.65))
+    drop-shadow(0 0 10px rgba(200, 150, 255, 0.55));
   animation:
     tier-title-glint-5s ease-in-out infinite,
-    tier-radiant-title-drift 6s linear infinite;
-  background-size: 200% 100%, 400% 100%;
+    tier-radiant-title-drift 4s linear infinite;
+  background-size: 200% 100%, 140px 100%;
+  background-repeat: no-repeat, repeat-x;
 }
 
 @keyframes tier-title-glint-9s {
@@ -258,8 +264,7 @@ body,
 }
 
 [data-tier-static] .tier-leg-title-line--bronze,
-[data-tier-static] .tier-leg-title-line--diamond,
-[data-tier-static] .tier-leg-title-line--radiant {
+[data-tier-static] .tier-leg-title-line--diamond {
   animation: none !important;
   -webkit-background-clip: border-box;
   background-clip: border-box;
@@ -274,20 +279,58 @@ body,
 }
 
 [data-tier-static] .tier-leg-title-line--diamond {
-  --tier-title-fallback: #e6f6ff;
-  color: #e6f6ff;
+  --tier-title-fallback: #8fd0ff;
+  color: #8fd0ff;
 }
 
 [data-tier-static] .tier-leg-title-line--radiant {
-  --tier-title-fallback: #d8c4ff;
-  color: #d8c4ff;
+  animation: none !important;
+  --tier-title-fallback: #ffb85c;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(
+    90deg,
+    #ff6fb1 0%,
+    #ffb85c 16.67%,
+    #ffe36e 33.33%,
+    #6ff0b8 50%,
+    #5cc8ff 66.67%,
+    #a98bff 83.33%,
+    #ff6fb1 100%
+  );
+  background-size: 140px 100%;
+  background-repeat: repeat-x;
+  filter: none;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  [data-tier-static] .tier-leg-title-line--radiant {
+    color: #ffb85c;
+    background-image: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tier-leg-title-line--bronze,
-  .tier-leg-title-line--diamond,
+  .tier-leg-title-line--diamond {
+    animation: none !important;
+  }
+
   .tier-leg-title-line--radiant {
     animation: none !important;
+    background-image: linear-gradient(
+      90deg,
+      #ff6fb1 0%,
+      #ffb85c 16.67%,
+      #ffe36e 33.33%,
+      #6ff0b8 50%,
+      #5cc8ff 66.67%,
+      #a98bff 83.33%,
+      #ff6fb1 100%
+    );
+    background-size: 140px 100%;
+    background-repeat: repeat-x;
   }
 }
 

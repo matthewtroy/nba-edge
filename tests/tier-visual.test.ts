@@ -18,6 +18,9 @@ import {
   tierMeetsTitleLineContrast,
   TIER_GLINT_CYCLE_S,
   TIER_GLINT_TRAVEL_S,
+  TIER_RADIANT_DRIFT_S,
+  TIER_RADIANT_TITLE_BG_SIZE_PX,
+  TIER_RADIANT_BORDER_SPIN_S,
   tierGlintTravelKeyframeEndPct,
   tierCardShellClass,
   tierLegRowAttrs,
@@ -53,8 +56,9 @@ describe("tier materials", () => {
 
   it("exposes bronze, diamond, radiant title line stops", () => {
     expect(TIER_TITLE_LINE_STOPS.bronze[1]).toBe("#F2C29A");
-    expect(TIER_TITLE_LINE_STOPS.diamond[1]).toBe("#E6F6FF");
-    expect(TIER_TITLE_LINE_STOPS.radiant[2]).toBe("#B4E4FF");
+    expect(TIER_TITLE_LINE_STOPS.diamond[0]).toBe("#4FA8FF");
+    expect(TIER_TITLE_LINE_STOPS.radiant[0]).toBe("#FF6FB1");
+    expect(TIER_TITLE_LINE_STOPS.diamond).not.toContain("#FFFFFF");
   });
 
   it("title line gradient stops meet contrast on dark row", () => {
@@ -93,21 +97,50 @@ describe("tier materials", () => {
     expect(css).toMatch(/\.tier-leg-title-line--radiant/);
     expect(css).toMatch(/100deg/);
     expect(css).toMatch(/#c98b5a 0%/);
-    expect(css).toMatch(/#8ccbff 0%/);
-    expect(css).toMatch(/#ffc4e1 0%/);
+    expect(css).toMatch(/#4fa8ff 0%/);
+    expect(css).toMatch(/#ff6fb1 0%/);
+    const diamondTitleCss = css.slice(
+      css.indexOf(".tier-leg-title-line--diamond {"),
+      css.indexOf(".tier-leg-title-line--radiant {")
+    );
+    expect(diamondTitleCss).not.toMatch(/#ffffff/i);
+    expect(diamondTitleCss).toMatch(/#4fa8ff/);
+    expect(diamondTitleCss).toMatch(/drop-shadow\(0 0 4px rgba\(80,\s*165,\s*255/);
+    const bronzeTitleCss = css.slice(
+      css.indexOf(".tier-leg-title-line--bronze {"),
+      css.indexOf(".tier-leg-title-line--diamond {")
+    );
+    const radiantTitleCss = css.slice(
+      css.indexOf(".tier-leg-title-line--radiant {"),
+      css.indexOf("@keyframes tier-title-glint-9s")
+    );
+    expect(radiantTitleCss).toMatch(/font-weight:\s*600/);
+    expect(bronzeTitleCss).not.toMatch(/font-weight:\s*600/);
     expect(css).toMatch(/tier-title-glint-9s/);
     expect(css).toMatch(/tier-title-glint-7s/);
     expect(css).toMatch(/tier-title-glint-5s/);
-    expect(css).toMatch(/tier-radiant-title-drift/);
+    expect(css).toMatch(/tier-radiant-title-drift 4s/);
+    expect(css).toMatch(/background-size:[\s\S]*140px 100%/);
+    expect(css).toMatch(
+      /\.tier-leg-title-line--radiant[\s\S]*drop-shadow\(0 0 3px rgba\(255,\s*255,\s*255,\s*0\.65\)\)[\s\S]*drop-shadow\(0 0 10px rgba\(200,\s*150,\s*255/
+    );
     expect(css).toMatch(/\.tier-card-shell--bronze/);
-    expect(css).toMatch(/#ffc4e1,\s*#d8c4ff,\s*#b4e4ff/);
-    expect(css).toMatch(/0 0 20px rgba\(230,\s*220,\s*255,\s*0\.35\)/);
+    expect(css).toMatch(/#ff6fb1,\s*#ffb85c,\s*#ffe36e/);
+    expect(css).toMatch(/tier-radiant-border-spin 6s/);
+    expect(css).toMatch(/0 0 14px rgba\(255,\s*140,\s*200,\s*0\.35\)/);
+    expect(css).toMatch(/0 0 28px rgba\(120,\s*190,\s*255,\s*0\.25\)/);
     expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--bronze[\s\S]*#f2c29a/);
-    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--diamond[\s\S]*#e6f6ff/);
-    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*#d8c4ff/);
+    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--diamond[\s\S]*#8fd0ff/);
+    expect(css).toMatch(
+      /\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*background-clip:\s*text/
+    );
+    expect(css).toMatch(/\[data-tier-static\][\s\S]*\.tier-leg-title-line--radiant[\s\S]*#ffb85c/);
     expect(TIER_TITLE_FALLBACK_COLOR.bronze).toBe("#F2C29A");
-    expect(TIER_TITLE_FALLBACK_COLOR.diamond).toBe("#E6F6FF");
-    expect(TIER_TITLE_FALLBACK_COLOR.radiant).toBe("#D8C4FF");
+    expect(TIER_TITLE_FALLBACK_COLOR.diamond).toBe("#8FD0FF");
+    expect(TIER_TITLE_FALLBACK_COLOR.radiant).toBe("#FFB85C");
+    expect(TIER_RADIANT_DRIFT_S).toBe(4);
+    expect(TIER_RADIANT_TITLE_BG_SIZE_PX).toBeLessThanOrEqual(160);
+    expect(TIER_RADIANT_BORDER_SPIN_S).toBe(6);
   });
 
   it("glint cycles 9/7/5s with ~1.8s travel", () => {
