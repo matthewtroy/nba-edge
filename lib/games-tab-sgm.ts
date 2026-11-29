@@ -23,6 +23,13 @@ import {
 } from "./pricing-config.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { isSupportiveReason } from "./leg-reason-supportive.js";
+import {
+  comboMeetsUnderTwoCap,
+  combinedModelEv,
+  qualifiesStyleSgmLeg,
+  type GamesSgmStyle,
+  type SgmStyleBandRules,
+} from "./games-sgm-style.js";
 
 export const GAMES_TAB_MIN_LEG_PRICE = 1.3;
 export const GAMES_TAB_MIN_LEGS = 2;
@@ -37,6 +44,8 @@ export interface GamesTabSgmLegRules {
   maxRoughieLegs?: number;
   normalMin?: number;
   normalMax?: number;
+  style?: GamesSgmStyle;
+  maxUnderTwo?: number;
 }
 
 export const GAMES_TAB_SGM_RULES: GamesTabSgmLegRules = {
@@ -152,8 +161,45 @@ export function qualifiesGamesTabSgmLeg(
   }
   if (price < rules.minLegPrice) return false;
   if (rules.maxLegPrice != null && price > rules.maxLegPrice) return false;
+  if (rules.style) {
+    return qualifiesStyleSgmLeg(leg, bookie, rules.style, pool);
+  }
   if (legMeetsBookieEdge(leg, bookie, minEdgeFraction)) return true;
   return bookieHighProbMeetsFair(price, edgeFairPrice(leg), leg.probability);
+}
+
+export function gamesTabRulesForStyle(
+  base: GamesTabSgmLegRules,
+  band: SgmStyleBandRules,
+  style: GamesSgmStyle
+): GamesTabSgmLegRules {
+  return {
+    ...base,
+    style,
+    minLegs: band.minLegs,
+    maxLegs: band.maxLegs,
+    maxUnderTwo: band.maxUnderTwo,
+  };
+}
+
+function styleComboBetter(
+  rules: GamesTabSgmLegRules,
+  next: { legs: PickLeg[]; p: number; total: number },
+  best: { legs: PickLeg[]; p: number; total: number }
+): boolean {
+  if (rules.style === "highProbability") {
+    if (next.p > best.p + 1e-12) return true;
+    if (next.p + 1e-12 < best.p) return false;
+    return next.legs.length < best.legs.length;
+  }
+  if (rules.style === "value") {
+    const evN = combinedModelEv(next.legs, next.total);
+    const evB = combinedModelEv(best.legs, best.total);
+    if (evN > evB + 1e-12) return true;
+    if (evN + 1e-12 < evB) return false;
+    return next.legs.length < best.legs.length;
+  }
+  return false;
 }
 
 export function pickBestGamesTabSgmCombo(
@@ -178,29 +224,36 @@ export function pickBestGamesTabSgmCombo(
     if (chosen.length >= rules.minLegs && chosen.length <= rules.maxLegs) {
       const total =
         combinedPriceForBookieWithCatalog(chosen, bookie, catalog) ?? 0;
+      const underTwoOk =
+        rules.maxUnderTwo == null ||
+        comboMeetsUnderTwoCap(chosen, bookie, catalog, rules.maxUnderTwo);
       if (
         totalInBand(total, oddsMin, oddsMax) &&
         !sameGameSgmHasClash(chosen) &&
-        roughieMixedComboValid(chosen, bookie, catalog, rules)
+        roughieMixedComboValid(chosen, bookie, catalog, rules) &&
+        underTwoOk
       ) {
         const p = combinedProb(chosen);
         const edge = chosen.reduce((s, l) => s + legEdgeDecimal(l), 0);
         const valueCount = chosen.filter((l) =>
           hasValueAtBookie(l, bookie)
         ).length;
+        const candidate = { legs: [...chosen], p, total, edge, valueCount };
         if (
           !best ||
-          p > best.p ||
-          (Math.abs(p - best.p) < 1e-9 && valueCount > best.valueCount) ||
-          (Math.abs(p - best.p) < 1e-9 &&
-            valueCount === best.valueCount &&
-            edge > best.edge) ||
-          (Math.abs(p - best.p) < 1e-9 &&
-            valueCount === best.valueCount &&
-            Math.abs(edge - best.edge) < 1e-9 &&
-            total > best.total)
+          (rules.style
+            ? styleComboBetter(rules, candidate, best)
+            : p > best.p ||
+              (Math.abs(p - best.p) < 1e-9 && valueCount > best.valueCount) ||
+              (Math.abs(p - best.p) < 1e-9 &&
+                valueCount === best.valueCount &&
+                edge > best.edge) ||
+              (Math.abs(p - best.p) < 1e-9 &&
+                valueCount === best.valueCount &&
+                Math.abs(edge - best.edge) < 1e-9 &&
+                total > best.total))
         ) {
-          best = { legs: [...chosen], p, total, edge, valueCount };
+          best = candidate;
         }
       }
     }
@@ -223,9 +276,13 @@ export function pickBestGamesTabSgmCombo(
     if (resolved) {
       const total =
         combinedPriceForBookieWithCatalog(resolved, bookie, catalog) ?? 0;
+      const underTwoOk =
+        rules.maxUnderTwo == null ||
+        comboMeetsUnderTwoCap(resolved, bookie, catalog, rules.maxUnderTwo);
       if (
         totalInBand(total, oddsMin, oddsMax) &&
-        roughieMixedComboValid(resolved, bookie, catalog, rules)
+        roughieMixedComboValid(resolved, bookie, catalog, rules) &&
+        underTwoOk
       ) {
         const p = combinedProb(resolved);
         const edge = resolved.reduce((s, l) => s + legEdgeDecimal(l), 0);

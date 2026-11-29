@@ -29,9 +29,9 @@ function synthLeg(
     starterEligible: true,
     confluence: 2,
     signals: { PRICE: { active: true }, FORM: { active: true, label: "L10 65%" } },
-    bookiePrices: { Sportsbet: Math.round(fair * 1.1 * 100) / 100 },
+    bookiePrices: { Sportsbet: Math.max(2.05, Math.round(fair * 1.1 * 100) / 100) },
     bestBookie: "Sportsbet",
-    bestPrice: Math.round(fair * 1.1 * 100) / 100,
+    bestPrice: Math.max(2.05, Math.round(fair * 1.1 * 100) / 100),
     reasonLine: "7/10 hits at line",
   };
 }

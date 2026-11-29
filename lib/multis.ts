@@ -86,6 +86,7 @@ import {
 } from "./pricing-config.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
+import { hasValueAtBookie } from "./value-at-bookie.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -611,8 +612,8 @@ function buildMainPlay(
   const attempt = (
     eligible: PickLeg[]
   ): { bet: MultiBet | null; reason: string } => {
-  if (eligible.length < 3) {
-    const reason = `Only ${eligible.length} legs meet fair 1.40–2.50, p≥0.60 (need 3–5)`;
+  if (eligible.length < 2) {
+    const reason = `Only ${eligible.length} legs meet fair 1.40–2.50, p≥0.60 (need 2–3)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -645,7 +646,7 @@ function buildMainPlay(
       maxEdgePool = pool.length;
       maxEdgeBookie = bookie;
     }
-    if (pool.length < 3) continue;
+    if (pool.length < 2) continue;
     const found = findMainPlaySubset(pool, slateSize, bookie);
     maxRange = Math.max(maxRange, found.rangeCandidates);
     maxClash = Math.max(maxClash, found.clashCandidates);
@@ -655,13 +656,19 @@ function buildMainPlay(
     const p = combinedProb(found.legs);
     const fair = 1 / p;
     const surplus = edgeSurplus(total, fair);
-    const candidate = { total, surplus, p };
+    const candidate = {
+      total,
+      surplus,
+      p,
+      legCount: found.legs.length,
+    };
     if (
       best &&
       compareMainPlayCandidates(candidate, {
         total: best.total,
         surplus: best.surplus,
         p: best.p,
+        legCount: best.legs.length,
       }) >= 0
     ) {
       continue;
@@ -671,11 +678,11 @@ function buildMainPlay(
 
   if (!best) {
     const reason =
-      maxEdgePool < 3
-        ? `No bookie with 3+ main legs at edge (best ${maxEdgeBookie}=${maxEdgePool})`
+      maxEdgePool < 2
+        ? `No bookie with 2+ main legs at edge (best ${maxEdgeBookie}=${maxEdgePool})`
         : bestShortfall
           ? `Main Play edge shortfall: ${bestShortfall}`
-          : `No 3–5 leg main @ edge+clash+bookie total $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX} (edge best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
+          : `No 2–3 leg main @ edge+clash+bookie total $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX} (edge best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -750,6 +757,7 @@ function findMainPlaySubset(
     surplus: number;
     actual: number;
     req: number;
+    legCount: number;
   };
   const ranked: { bestPassing: Ranked | null; worstShort: Ranked | null } = {
     bestPassing: null,
@@ -758,7 +766,7 @@ function findMainPlaySubset(
 
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
-    if (depth < 3 || depth > 5) return;
+    if (depth < 2 || depth > 3) return;
     const combo = comboProduct(chosen, bookie);
     if (combo < MAIN_PLAY_COMBINED_MIN || combo > MAIN_PLAY_COMBINED_MAX) return;
     if (threesCount(chosen) > 1) return;
@@ -767,6 +775,16 @@ function findMainPlaySubset(
       return;
     }
     if (hasQuestionableAnchor(chosen)) return;
+    const b = bookie ?? chosen[0]?.bestBookie ?? "";
+    let valueAt2 = 0;
+    let under150 = 0;
+    for (const leg of chosen) {
+      const price = legPriceAtBookie(leg, b);
+      if (price != null && price + 1e-9 >= 2 && hasValueAtBookie(leg, b)) valueAt2 += 1;
+      if (price != null && price + 1e-9 < 1.5) under150 += 1;
+    }
+    if (valueAt2 < 1) return;
+    if (under150 > 1) return;
     rangeCandidates += 1;
     const total = combo;
     const p = combinedProb(chosen);
@@ -774,7 +792,15 @@ function findMainPlaySubset(
     const actual = actualEdgeFraction(total, fair);
     const req = requiredEdge(total);
     const surplus = edgeSurplus(total, fair);
-    const row: Ranked = { legs: chosen, total, p, surplus, actual, req };
+    const row: Ranked = {
+      legs: chosen,
+      total,
+      p,
+      surplus,
+      actual,
+      req,
+      legCount: depth,
+    };
     if (actual + 1e-12 >= req) {
       if (
         !ranked.bestPassing ||
@@ -793,8 +819,8 @@ function findMainPlaySubset(
   };
 
   function dfs(depth: number, chosen: PickLeg[]) {
-    if (depth >= 3 && depth <= 5) consider(chosen);
-    if (depth >= 5) return;
+    if (depth >= 2 && depth <= 3) consider(chosen);
+    if (depth >= 3) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
         if (!canAddToGame(chosen, leg, slateSize)) continue;

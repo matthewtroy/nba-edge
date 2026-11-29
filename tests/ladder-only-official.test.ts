@@ -8,7 +8,7 @@ import type { PickLeg } from "../lib/types";
 function lineLeg(
   opts: Partial<PickLeg> & Pick<PickLeg, "id" | "gameId" | "playerId" | "playerName" | "market" | "line" | "fairPrice">
 ): PickLeg {
-  const sb = 1.85;
+  const sb = 2.08;
   return {
     team: "T",
     opponent: "O",
@@ -44,8 +44,8 @@ describe("official ladder only", () => {
             market: "pts",
             line,
             fairPrice: line >= 25 ? 2.2 : 1.45,
-            bookiePrices: { Sportsbet: line >= 25 ? 2.8 : 1.85 },
-            bestPrice: line >= 25 ? 2.8 : 1.85,
+            bookiePrices: { Sportsbet: line >= 25 ? 2.8 : 2.08 },
+            bestPrice: line >= 25 ? 2.8 : 2.08,
           })
         );
       }

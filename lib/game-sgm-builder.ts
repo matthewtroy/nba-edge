@@ -19,6 +19,7 @@ import {
   ROUGHIE_SGM_RULES,
   type GamesTabSgmLegRules,
 } from "./games-tab-sgm.js";
+import { combinedModelEv, type GamesSgmStyle } from "./games-sgm-style.js";
 import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
 import { bestEdgeMultiQuote } from "./best-multi-bookie.js";
 
@@ -36,6 +37,7 @@ export interface GameSgmCard {
   oddsMin: number;
   oddsMax: number;
   roughie?: boolean;
+  style?: GamesSgmStyle;
 }
 
 export interface GameSgmPickResult {
@@ -61,9 +63,20 @@ function betterPick(
     bookie: string;
     edge: number;
     valueCount: number;
-  }
+  },
+  rules: GamesTabSgmLegRules
 ): boolean {
   if (!current) return true;
+  if (rules.style === "value") {
+    const evN = combinedModelEv(next.legs, next.total);
+    const evC = combinedModelEv(current.legs, current.total);
+    if (Math.abs(evN - evC) > 1e-12) return evN > evC;
+    return next.legs.length < current.legs.length;
+  }
+  if (rules.style === "highProbability") {
+    if (Math.abs(next.p - current.p) > 1e-9) return next.p > current.p;
+    return next.legs.length < current.legs.length;
+  }
   if (Math.abs(next.p - current.p) > 1e-9) return next.p > current.p;
   if (next.valueCount !== current.valueCount) return next.valueCount > current.valueCount;
   if (Math.abs(next.edge - current.edge) > 1e-9) return next.edge > current.edge;
@@ -150,7 +163,8 @@ export function pickGameSgmLegsWithReason(
           bookie,
           edge: combo.edge,
           valueCount: combo.valueCount,
-        }
+        },
+        rules
       )
     ) {
       bestAcross = {
@@ -276,5 +290,6 @@ export function buildGameSgmCard(
     oddsMin,
     oddsMax,
     roughie: rules.roughie === true,
+    ...(rules.style ? { style: rules.style } : {}),
   };
 }

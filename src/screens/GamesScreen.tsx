@@ -21,6 +21,8 @@ import { DateSwitcher } from "../components/DateSwitcher";
 import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
 import { useGamesSgmPreset } from "../hooks/useGamesSgmPreset";
 import { useGamesRoughies } from "../hooks/useGamesRoughies";
+import { useGamesSgmStyle } from "../hooks/useGamesSgmStyle";
+import { GAMES_SGM_STYLE_LABELS } from "@lib/games-sgm-style";
 import { formatOddsBand } from "@lib/game-sgm-builder";
 import { formatGameOddsAge } from "@lib/odds-freshness-ui";
 import { injuriesForBadges } from "@lib/injury-display";
@@ -68,6 +70,7 @@ export function GamesScreen({
   });
   const { preset, setPreset, presets } = useGamesSgmPreset();
   const { roughiesOn, setRoughiesOn } = useGamesRoughies();
+  const { style, setStyle } = useGamesSgmStyle();
   const activeSlate = useMemo(() => gamesForGamesTab(data.slate), [data.slate]);
   const useOfficial = viewerUsesOfficialCard({
     index: data.index,
@@ -91,7 +94,7 @@ export function GamesScreen({
   const blocks = useMemo(
     () =>
       frozenGamesSgms && !roughiesOn
-        ? frozenGameSgmBlocks(activeSlate, frozenGamesSgms, preset, picksById)
+        ? frozenGameSgmBlocks(activeSlate, frozenGamesSgms, preset, picksById, style)
         : gameSgmBlocks(
             activeSlate,
             data.picks,
@@ -99,9 +102,10 @@ export function GamesScreen({
             picksById,
             preset.min,
             preset.max,
-            roughiesOn
+            roughiesOn,
+            style
           ),
-    [activeSlate, data.picks, multis, picksById, preset, roughiesOn, frozenGamesSgms]
+    [activeSlate, data.picks, multis, picksById, preset, roughiesOn, frozenGamesSgms, style]
   );
 
   const built = useMemo(() => blocks.filter((b) => b.card), [blocks]);
@@ -163,6 +167,25 @@ export function GamesScreen({
         />
       ) : (
         <>
+        <div className="flex flex-wrap gap-2 mb-3 items-center">
+          <div
+            className="flex rounded-full border border-white/20 overflow-hidden text-[11px]"
+            data-testid="games-sgm-style-toggle"
+          >
+            {(["value", "highProbability"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setStyle(key)}
+                className={`px-3 py-1.5 ${
+                  style === key ? "bg-white/15 text-white" : "text-white/55"
+                }`}
+              >
+                {GAMES_SGM_STYLE_LABELS[key]}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="flex flex-wrap gap-2 mb-4 items-center">
           {presets.map((p) => (
             <button

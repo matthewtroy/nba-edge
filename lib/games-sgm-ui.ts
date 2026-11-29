@@ -8,6 +8,7 @@ import {
 } from "./best-multi-bookie.js";
 import { qualifiesGamesTabSgmLeg } from "./games-tab-sgm.js";
 import { GAMES_TAB_SGM_RULES } from "./games-tab-sgm.js";
+import { gameSgmRulesForFilter } from "./games-sgm.js";
 import { DEFAULT_MIN_EDGE } from "./multi-combined.js";
 
 export function gameShortLabel(game: SlateGame): string {
@@ -26,17 +27,21 @@ export function gameSgmAsMulti(
 ): MultiBet {
   const pool = catalog ?? card.legs;
   const p = card.legs.reduce((acc, l) => acc * l.probability, 1);
+  const legRules = card.roughie
+    ? { ...GAMES_TAB_SGM_RULES, roughie: true }
+    : card.style
+      ? gameSgmRulesForFilter(
+          card.oddsMin,
+          card.oddsMax,
+          false,
+          card.style
+        )
+      : GAMES_TAB_SGM_RULES;
   const resolved = bestEdgeMultiQuote(card.legs, {
     buildBookie: card.bestBookie,
     catalog: pool,
     legQualifies: (leg, bookie) =>
-      qualifiesGamesTabSgmLeg(
-        leg,
-        bookie,
-        DEFAULT_MIN_EDGE,
-        pool,
-        card.roughie ? { ...GAMES_TAB_SGM_RULES, roughie: true } : GAMES_TAB_SGM_RULES
-      ),
+      qualifiesGamesTabSgmLeg(leg, bookie, DEFAULT_MIN_EDGE, pool, legRules),
   });
   const bestBookie = resolved?.bookie ?? card.bestBookie;
   const bestTotal = resolved?.total ?? card.bestTotal;

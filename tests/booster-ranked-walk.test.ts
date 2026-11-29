@@ -41,14 +41,14 @@ function synthMain(
 describe("Booster Sportsbet leg walk", () => {
   it("first leg missing stepped line uses next priced rung at Main bookie", () => {
     const picks: PickLeg[] = [
-      synthMain(1, "g1", "p1", 20, 1.55, { Sportsbet: 1.7 }),
-      synthMain(2, "g1", "p1", 25, 2.05, {}),
+      synthMain(1, "g1", "p1", 20, 1.55, { Sportsbet: 2.1 }),
+      synthMain(2, "g1", "p1", 25, 2.05, { Sportsbet: 2.4 }),
       synthMain(3, "g1", "p1", 30, 2.35, { Sportsbet: 2.8 }),
-      synthMain(4, "g2", "p2", 20, 1.55, { Sportsbet: 1.7, TAB: 1.7 }),
+      synthMain(4, "g2", "p2", 20, 1.55, { Sportsbet: 2.1, TAB: 1.7 }),
       synthMain(5, "g2", "p2", 25, 2.05, { Sportsbet: 2.6, TAB: 2.6 }),
-      synthMain(6, "g3", "p3", 20, 1.55, { Sportsbet: 1.7, TAB: 1.7 }),
+      synthMain(6, "g3", "p3", 20, 1.55, { Sportsbet: 2.1, TAB: 1.7 }),
       synthMain(7, "g3", "p3", 25, 2.05, { Sportsbet: 2.6, TAB: 2.6 }),
-      synthMain(8, "g4", "p4", 20, 1.55, { Sportsbet: 1.7, TAB: 1.7 }),
+      synthMain(8, "g4", "p4", 20, 1.55, { Sportsbet: 2.1, TAB: 1.7 }),
       synthMain(9, "g4", "p4", 25, 2.05, { Sportsbet: 2.6, TAB: 2.6 }),
     ];
     const { bets, notBuilt } = buildMultis(picks, 8);
@@ -65,13 +65,13 @@ describe("Booster Sportsbet leg walk", () => {
 
   it("notBuilt reports legs tried at Sportsbet only", () => {
     const picks: PickLeg[] = [
-      synthMain(1, "g1", "p1", 20, 1.55, { Sportsbet: 1.7 }),
-      synthMain(2, "g1", "p1", 25, 2.05, {}),
-      synthMain(3, "g2", "p2", 20, 1.55, { Sportsbet: 1.7 }),
+      synthMain(1, "g1", "p1", 20, 1.55, { Sportsbet: 2.1 }),
+      synthMain(2, "g1", "p1", 25, 2.05, { Sportsbet: 2.4 }),
+      synthMain(3, "g2", "p2", 20, 1.55, { Sportsbet: 2.1 }),
       synthMain(4, "g2", "p2", 25, 2.05, { Sportsbet: 2.6 }),
-      synthMain(5, "g3", "p3", 20, 1.55, { Sportsbet: 1.7 }),
+      synthMain(5, "g3", "p3", 20, 1.55, { Sportsbet: 2.1 }),
       synthMain(6, "g3", "p3", 25, 2.05, { Sportsbet: 2.6 }),
-      synthMain(7, "g4", "p4", 20, 1.55, { Sportsbet: 1.7 }),
+      synthMain(7, "g4", "p4", 20, 1.55, { Sportsbet: 2.1 }),
       synthMain(8, "g4", "p4", 25, 2.05, { Sportsbet: 2.6 }),
     ];
     const { bets, notBuilt } = buildMultis(picks, 8);

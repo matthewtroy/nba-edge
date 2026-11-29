@@ -12,16 +12,21 @@ export function mainPlayInSweetSpot(total: number): boolean {
   return total >= MAIN_PLAY_SWEET_MIN && total <= MAIN_PLAY_SWEET_MAX;
 }
 
-/** Rank Main Play candidates: sweet band first (no surplus across in/out); then surplus → p → total. */
+/** Rank Main Play: sweet band → EV (p×total) → fewer legs → surplus tie-break. */
 export function compareMainPlayCandidates(
-  a: { total: number; surplus: number; p: number },
-  b: { total: number; surplus: number; p: number }
+  a: { total: number; surplus: number; p: number; legCount?: number },
+  b: { total: number; surplus: number; p: number; legCount?: number }
 ): number {
   const aSweet = mainPlayInSweetSpot(a.total);
   const bSweet = mainPlayInSweetSpot(b.total);
   if (aSweet !== bSweet) return aSweet ? -1 : 1;
+  const evA = a.p * a.total;
+  const evB = b.p * b.total;
+  if (Math.abs(evB - evA) > 1e-12) return evB - evA;
+  const aLegs = a.legCount ?? 0;
+  const bLegs = b.legCount ?? 0;
+  if (aLegs !== bLegs) return aLegs - bLegs;
   if (Math.abs(b.surplus - a.surplus) > 1e-12) return b.surplus - a.surplus;
-  if (Math.abs(b.p - a.p) > 1e-12) return b.p - a.p;
   return b.total - a.total;
 }
 

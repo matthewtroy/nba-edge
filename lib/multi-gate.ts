@@ -148,7 +148,7 @@ function checkTypeRules(
   }
 
   if (type === "mainPlay") {
-    if (legs.length < 3 || legs.length > 5) issues.push(`Main Play: ${legs.length} legs (need 3–5)`);
+    if (legs.length < 2 || legs.length > 3) issues.push(`Main Play: ${legs.length} legs (need 2–3)`);
     const bookTotal =
       multi.bestBookieTotal ??
         bestEdgeMultiQuote(legs, {

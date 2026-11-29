@@ -36,7 +36,8 @@ describe("Booster Sportsbet next rung", () => {
         market: "ast",
         line: 5,
         fairPrice: 1.31,
-        bookiePrices: { Sportsbet: 1.96 },
+        bookiePrices: { Sportsbet: 2.05 },
+        tags: ["Value", "High probability"],
       }),
       lineLeg({
         id: "spencer-ast-7",

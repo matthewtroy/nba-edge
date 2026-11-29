@@ -4,6 +4,10 @@ import type { MultiType } from "./types.js";
 import { marketLabel } from "./market-label.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import { GAMES_SGM_PRESETS } from "./games-sgm-presets.js";
+import {
+  GAMES_SGM_STYLE_LABELS,
+  type GamesSgmStyle,
+} from "./games-sgm-style.js";
 
 export type ResultsBetKind = MultiType | "gamesSgm";
 
@@ -113,6 +117,36 @@ export function summarizeGamesSgms(bets: GamesSgmBetRow[]): GamesSgmFilterSummar
     const mine = newestFirst(bets.filter((b) => b.filter === label));
     return { filter: label, ...rowStats(mine), bets: mine };
   });
+}
+
+export function summarizeGamesSgmsForStyle(
+  bets: GamesSgmBetRow[],
+  style: GamesSgmStyle
+): GamesSgmFilterSummary[] {
+  return GAMES_SGM_PRESETS.map(({ label }) => {
+    const mine = newestFirst(
+      bets.filter((b) => b.filter === label && b.style === style)
+    );
+    return { filter: label, ...rowStats(mine), bets: mine };
+  });
+}
+
+export function summarizeGamesSgmTotalForStyle(
+  bets: GamesSgmBetRow[],
+  style: GamesSgmStyle
+): RowStats & { bets: GamesSgmBetRow[] } {
+  const mine = newestFirst(bets.filter((b) => b.style === style));
+  return { ...rowStats(mine), bets: mine };
+}
+
+/** Legacy manual rows without a style tag. */
+export function summarizeGamesSgmLegacy(bets: GamesSgmBetRow[]): RowStats & { bets: GamesSgmBetRow[] } {
+  const mine = newestFirst(bets.filter((b) => !b.style));
+  return { ...rowStats(mine), bets: mine };
+}
+
+export function gamesSgmResultsLabel(style: GamesSgmStyle): string {
+  return `SGMs: ${GAMES_SGM_STYLE_LABELS[style]}`;
 }
 
 export interface ResultLegLine {

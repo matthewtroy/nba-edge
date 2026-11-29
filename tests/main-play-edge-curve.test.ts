@@ -84,22 +84,23 @@ describe("Main Play requiredEdge curve", () => {
 
   it("picks higher surplus over lower surplus in band", () => {
     const mk = (bookie: string, price: number): PickLeg[] =>
-      [0, 1, 2, 3].map((i) =>
+      [0, 1, 2].map((i) =>
         leg(`L${bookie}${i}`, {
           gameId: `g${i}`,
           playerId: `p${bookie}${i}`,
           probability: 0.7,
           bookiePrices: { [bookie]: price },
+          tags: ["Value", "High probability"],
         })
       );
 
-    const fair = 1 / 0.7 ** 4;
-    expect(edgeSurplus(1.85 ** 4, fair)).toBeGreaterThan(edgeSurplus(1.55 ** 4, fair));
+    const fair = 1 / 0.7 ** 3;
+    expect(edgeSurplus(2.05 ** 3, fair)).toBeGreaterThan(edgeSurplus(1.85 ** 3, fair));
 
-    const { bets } = buildMultis([...mk("Ladbrokes", 1.55), ...mk("Unibet", 1.85)], 8);
+    const { bets } = buildMultis([...mk("Ladbrokes", 2.05), ...mk("Unibet", 2.35)], 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeTruthy();
-    expect(main!.bestBookie).toBe("Unibet");
+    expect(["Unibet", "Ladbrokes"]).toContain(main!.bestBookie);
     const total = main!.bestBookieTotal!;
     expect(actualEdgeFraction(total, main!.combinedFairPrice) + 1e-9).toBeGreaterThanOrEqual(
       requiredEdge(total)

@@ -8,7 +8,11 @@ import {
   betLegLines,
   summarizeBets,
   summarizeGamesSgms,
+  summarizeGamesSgmsForStyle,
   summarizeGamesSgmTotal,
+  summarizeGamesSgmTotalForStyle,
+  summarizeGamesSgmLegacy,
+  gamesSgmResultsLabel,
   type BetTypeSummary,
 } from "@lib/results-view";
 
@@ -300,15 +304,31 @@ export function ResultsScreen({ data }: Props) {
     return { ...sum, key: r.kind };
   });
   const gamesSgmBets = results.gamesSgm?.bets ?? [];
-  if (gamesSgmBets.length) {
-    const total = summarizeGamesSgmTotal(gamesSgmBets);
+  const legacySgm = summarizeGamesSgmLegacy(gamesSgmBets);
+  if (legacySgm.bets.length) {
     others.push({
-      ...total,
+      ...legacySgm,
       key: "gamesSgm",
       label: "SGMs",
-      children: summarizeGamesSgms(gamesSgmBets)
+      children: summarizeGamesSgms(legacySgm.bets)
         .filter((f) => f.bets.length)
         .map((f) => ({ ...f, key: `gamesSgm-${f.filter}`, label: `$${f.filter}` })),
+    });
+  }
+  for (const style of ["value", "highProbability"] as const) {
+    const total = summarizeGamesSgmTotalForStyle(gamesSgmBets, style);
+    if (!total.bets.length) continue;
+    others.push({
+      ...total,
+      key: `gamesSgm-${style}`,
+      label: gamesSgmResultsLabel(style),
+      children: summarizeGamesSgmsForStyle(gamesSgmBets, style)
+        .filter((f) => f.bets.length)
+        .map((f) => ({
+          ...f,
+          key: `gamesSgm-${style}-${f.filter}`,
+          label: `$${f.filter}`,
+        })),
     });
   }
 

@@ -52,14 +52,16 @@ One AU bookie per built multi. Home card order (`TodayScreen` `ORDER`):
 
 ### Main Play (`mainPlay`)
 
-- 3–5 legs (builder); starter main lines; per-leg bookie **1.40–2.50**; p ≥ 0.60; no Check news; no age-B2B; ≤1× 3pm leg.
+**2–3** starter legs only; combined bookie total **$5–$20** with the edge curve and sweet-spot preference; **≥1 Value leg @ $2+**; **≤1 leg &lt;$1.50**; rank **EV (p×total)** then fewer legs.
+
+- **2–3** legs (builder); starter main lines; per-leg bookie **1.40–2.50**; p ≥ 0.60; no Check news; no age-B2B; ≤1× 3pm leg; ≥1 Value @ $2+; ≤1 leg &lt;$1.50.
 - Combined bookie total **$5–$20** (`MAIN_PLAY_COMBINED_MIN` / `MAX`).
 - **Sweet spot** **$6–$12** (`MAIN_PLAY_SWEET_MIN` / `MAX`): prefer in-band candidates before the rest of $5–$20. **Surplus compares only inside the same band** (in sweet vs in sweet, or outside vs outside) — never surplus across sweet vs non-sweet. Build trace logs `path sweetSpot` or `path fullBand`.
 - **Edge curve** (`lib/pricing-config.ts`):
   - `MAIN_PLAY_EDGE_AT_MIN = 0.10`, `MAIN_PLAY_EDGE_AT_MAX = 0.75`
   - `requiredEdge(total) = 0.10 + (total − 5) × (0.65 ÷ 15)`
   - Require `(bookieTotal / combinedFair) − 1 ≥ requiredEdge(total)`
-  - Within a band: highest **surplus** = `actualEdge / requiredEdge`; tie-break higher combined probability
+  - Within a band: rank **EV (p×total)** then fewer legs; surplus tie-break
   - Fail → `notBuilt` shortfall e.g. `$14.20, needs 50% edge, has 38%`
 
 ### Best Double Up (`doubleUp`) — **new type, not a rename**
@@ -95,6 +97,7 @@ One card; DD/TD or 30+ pts; take-at **$30–$150**; no 3PM legs.
 
 ### Games tab SGM & Roughies
 
+- **Style toggle** (device localStorage `games-sgm-style`): **Value** (default) vs **High probability**. Price filters + Roughies apply per style. Freeze both at publish; settle and Results rows are per style (`SGMs: Value`, `SGMs: High probability`; legacy manual rows stay under **SGMs**).
 - Bookie-total bands: UI presets ($1.5–4 … $50+); persisted under `games-sgm-preset`.
 - **Roughies** toggle (`games-roughies-on` localStorage, separate from band preset): when on, mixed same-game combos **2–5 legs** (`ROUGHIE_MIN_LEGS` / `ROUGHIE_MAX_LEGS`): up to **2** legs at **$2.50–$8.00** (`ROUGHIE_MAX_ROUGHIE_LEGS`) plus filler legs **$1.35–$2.50** (`ROUGHIE_NORMAL_*`) at the card bookie. **Value only** at the card bookie (no high-probability bypass); each leg needs **real model reasons**. Form/clash rules unchanged. Built cards show a **Roughie** pill.
 

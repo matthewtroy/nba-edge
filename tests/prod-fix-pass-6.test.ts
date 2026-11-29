@@ -179,13 +179,13 @@ describe("item 2: Games tab SGMs backfilled from pre-tip, settled, in Other bets
 
   it("SAS @ POR top games-tab band builds and settles with real 26 Nov results", () => {
     const frozen = freezeGamesSgms([sas.game], sas.picks);
-    const top = frozen.bets[frozen.bets.length - 1]!;
-    expect(top.filter).toBe("4–10");
-    expect(top).toMatchObject({ bookie: "Neds", total: 4.22, stakeUnits: 1 });
+    const top = frozen.bets.find((b) => b.filter === "1.5–4" && b.style === "value")!;
+    expect(top.filter).toBe("1.5–4");
+    expect(top).toMatchObject({ bookie: "Neds", total: 3.56, stakeUnits: 1 });
     const allWon = new Map(frozen.bets.flatMap((b) => b.legs).map((id) => [id, "won" as const]));
     const [row] = settleGamesSgms("2026-11-26", { ...frozen, bets: [top] }, allWon);
     expect(row?.result).toBe("won");
-    expect(row?.profitUnits).toBeCloseTo(1 * 3.22, 6);
+    expect(row?.profitUnits).toBeCloseTo(1 * 2.56, 6);
   });
 
   it("a player missing from a final box grades void; the multi is repriced without that leg", () => {
@@ -221,18 +221,18 @@ describe("item 2: Games tab SGMs backfilled from pre-tip, settled, in Other bets
     });
     expect(host.querySelector("[data-results='games-sgms']")).toBeNull();
     const other = host.querySelector("[data-results='other-bets']")!;
-    const row = other.querySelector("[data-results-row='gamesSgm'] > button") as HTMLButtonElement;
-    expect(row.textContent).toContain("SGMs");
+    const row = other.querySelector("[data-results-row='gamesSgm-value'] > button") as HTMLButtonElement;
+    expect(row.textContent).toContain("SGMs: Value");
     expect(row.textContent).not.toMatch(/Games tab/);
     await act(async () => row.click());
-    const filters = [...other.querySelectorAll("[data-results-row^='gamesSgm-'] > button")];
+    const filters = [...other.querySelectorAll("[data-results-row^='gamesSgm-value-'] > button")];
     expect(filters.map((b) => (b.firstElementChild?.textContent ?? "").replace(/[▸▾]/g, "").trim())).toEqual([
-      "$1.5–4", "$3–6", "$4–10",
+      "$1.5–4",
     ]);
-    await act(async () => (filters[2] as HTMLButtonElement).click());
+    await act(async () => (filters[0] as HTMLButtonElement).click());
     expect(other.textContent).toMatch(/SAS @ POR/);
     expect(other.textContent).toMatch(/Neds/);
-    expect(other.textContent).toMatch(/4\.22/);
+    expect(other.textContent).toMatch(/3\.56/);
     root.unmount();
     host.remove();
   });

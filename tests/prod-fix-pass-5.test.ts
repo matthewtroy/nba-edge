@@ -486,8 +486,8 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
     fs.readFileSync(path.join(process.cwd(), "tests/fixtures/games-sgm-freeze/mia-phi-2026-11-26.json"), "utf8")
   ) as { game: SlateGame; picks: PickLeg[] };
   const frozen = freezeGamesSgms([fxGames.game], fxGames.picks);
-  const low = frozen.bets.find((b) => b.filter === "1.5–4")!;
-  const high = frozen.bets.find((b) => b.filter === "20–50")!;
+  const low = frozen.bets.find((b) => b.filter === "1.5–4" && b.style === "value")!;
+  const high = frozen.bets.find((b) => b.filter === "20–50" && b.style === "value")!;
   const realResults = new Map<string, "won" | "lost">([
     ["4431678-ast-5", "won"],
     ["3917376-pts-20", "lost"],
@@ -499,16 +499,17 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
   ]);
 
   it("freezes every price filter for the game with band stakes", () => {
-    expect(frozen.bets.map((b) => b.filter)).toEqual([
+    const valueFilters = frozen.bets.filter((b) => b.style === "value").map((b) => b.filter);
+    expect(valueFilters).toEqual([
       "1.5–4",
       "3–6",
       "4–10",
       "10–20",
       "20–50",
     ]);
-    expect(low).toMatchObject({ game: "MIA @ PHI", bookie: "Unibet", total: 2.22, stakeUnits: 1 });
-    expect(low.legs).toEqual(["4431678-ast-5", "3917376-pts-20"]);
-    expect(high).toMatchObject({ bookie: "Ladbrokes", total: 22.36, stakeUnits: 0.5 });
+    expect(low).toMatchObject({ game: "MIA @ PHI", bookie: "Ladbrokes", total: 3.45, stakeUnits: 1 });
+    expect(low.legs).toEqual(["4431678-ast-5", "4601025-3pm-2"]);
+    expect(high).toMatchObject({ bookie: "Ladbrokes", total: 25.53, stakeUnits: 0.5 });
     for (const id of [...low.legs, ...high.legs]) expect(frozen.legSnapshots[id]).toBeDefined();
   });
 
@@ -518,8 +519,8 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
       { label: "1.5–4", min: 1.5, max: 4 },
       { label: "20–50", min: 20, max: 50 },
     ]) {
-      const [block] = frozenGameSgmBlocks([fxGames.game], frozen, preset, picksById);
-      const expected = frozen.bets.find((b) => b.filter === preset.label)!;
+      const [block] = frozenGameSgmBlocks([fxGames.game], frozen, preset, picksById, "value");
+      const expected = frozen.bets.find((b) => b.filter === preset.label && b.style === "value")!;
       expect(block?.card?.legs.map((l) => l.id)).toEqual(expected.legs);
       expect(block?.card?.bestBookie).toBe(expected.bookie);
       expect(block?.card?.bestTotal).toBe(expected.total);
@@ -538,8 +539,8 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
     const allWon = new Map([...low.legs, ...high.legs].map((id) => [id, "won" as const]));
     const rows = settleGamesSgms("2026-11-26", { ...frozen, bets: [low, high] }, allWon);
     expect(rows[0]?.result).toBe("won");
-    expect(rows[0]?.profitUnits).toBeCloseTo(1.22, 6);
-    expect(rows[1]?.profitUnits).toBeCloseTo(0.5 * 21.36, 6);
+    expect(rows[0]?.profitUnits).toBeCloseTo(1 * (3.45 - 1), 6);
+    expect(rows[1]?.profitUnits).toBeCloseTo(0.5 * (25.53 - 1), 6);
   });
 
   it("publish writes gamesSgms into official-card.json", () => {
@@ -554,7 +555,7 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
       picks: fxGames.picks,
     });
     const onDisk = JSON.parse(fs.readFileSync(path.join(dir, "official-card.json"), "utf8")) as OfficialCardFile;
-    expect(onDisk.gamesSgms?.bets.length).toBeGreaterThanOrEqual(5);
+    expect(onDisk.gamesSgms?.bets.length).toBeGreaterThanOrEqual(6);
     expect(onDisk.gamesSgms).toEqual(card.gamesSgms);
     fs.rmSync(dir, { recursive: true, force: true });
   });

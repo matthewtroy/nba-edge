@@ -6,7 +6,16 @@ import {
   isGameSgmCard,
   type GameSgmCard,
 } from "./game-sgm-builder.js";
-import { GAMES_TAB_SGM_RULES, ROUGHIE_SGM_RULES } from "./games-tab-sgm.js";
+import {
+  GAMES_TAB_SGM_RULES,
+  ROUGHIE_SGM_RULES,
+  gamesTabRulesForStyle,
+} from "./games-tab-sgm.js";
+import {
+  type GamesSgmStyle,
+  sgmStyleBandRules,
+} from "./games-sgm-style.js";
+import { GAMES_SGM_PRESETS } from "./games-sgm-presets.js";
 import { formatLegCardLine } from "./leg-card-odds.js";
 import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
 import { resolveMultiFeedQuote } from "./multi-combined.js";
@@ -20,6 +29,20 @@ export interface GameSgmBlock {
   notBuiltReason?: string;
 }
 
+export function gameSgmRulesForFilter(
+  oddsMin: number,
+  oddsMax: number,
+  roughiesEnabled: boolean,
+  style: GamesSgmStyle = "value"
+): typeof GAMES_TAB_SGM_RULES {
+  if (roughiesEnabled) return ROUGHIE_SGM_RULES;
+  const preset =
+    GAMES_SGM_PRESETS.find((p) => p.min === oddsMin && p.max === oddsMax) ??
+    GAMES_SGM_PRESETS[0];
+  const band = sgmStyleBandRules(preset, style);
+  return gamesTabRulesForStyle(GAMES_TAB_SGM_RULES, band, style);
+}
+
 export function gameSgmBlocks(
   slate: SlateGame[],
   picks: PickLeg[],
@@ -27,10 +50,11 @@ export function gameSgmBlocks(
   picksById: Map<string, PickLeg>,
   oddsMin = 1.5,
   oddsMax = 4,
-  roughiesEnabled = false
+  roughiesEnabled = false,
+  style: GamesSgmStyle = "value"
 ): GameSgmBlock[] {
   picks = filterPicksWithSupportiveReasons(picks);
-  const rules = roughiesEnabled ? ROUGHIE_SGM_RULES : GAMES_TAB_SGM_RULES;
+  const rules = gameSgmRulesForFilter(oddsMin, oddsMax, roughiesEnabled, style);
   const cross = multis.find((m) => m.type === "crossGameSgm");
   const boost = multis.find((m) => m.type === "boostSgm");
   const crossIds = new Set(cross?.legs ?? []);
