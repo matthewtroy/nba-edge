@@ -74,6 +74,26 @@ export function buildInjuryReportUrl(
   return `${NBA_PDF_BASE}_${ymd}_${hh}${ampm}.pdf`;
 }
 
+/** Legacy hour-only URL form (CDN still serves some slots under this pattern). */
+export function buildLegacyHourInjuryReportUrl(ymd: string, hour24: number): string {
+  const h12 = hour24 % 12 || 12;
+  const ampm = hour24 < 12 ? "AM" : "PM";
+  const hh = String(h12).padStart(2, "0");
+  return `${NBA_PDF_BASE}_${ymd}_${hh}${ampm}.pdf`;
+}
+
+export function injuryReportUrlCandidates(
+  ymd: string,
+  hour24: number,
+  minute: number
+): string[] {
+  const primary = buildInjuryReportUrl(ymd, hour24, minute);
+  const out = [primary];
+  const legacy = buildLegacyHourInjuryReportUrl(ymd, hour24);
+  if (minute === 0 && legacy !== primary && !out.includes(legacy)) out.push(legacy);
+  return out;
+}
+
 function pushEtSlots(
   slots: { ymd: string; hour: number; minute: number }[],
   ymd: string,
@@ -204,6 +224,26 @@ export type PdfFetchOutcome =
 export interface FetchInjuryPdfOptions {
   /** US Eastern YYYY-MM-DD game dates for the slate (not Sydney tip date). */
   slateEtYmds?: string[];
+}
+
+export async function fetchInjuryPdfAtUrl(url: string): Promise<PdfFetchOutcome> {
+  const tryLog: PdfTryLog[] = [];
+  const { buf, status } = await downloadInjuryPdf(url, tryLog);
+  if (status === 403) return { ok: false, tryLog, blocked403: true };
+  if (!buf) return { ok: false, tryLog };
+  try {
+    const data = await pdf(buf);
+    const text = data.text?.trim() ?? "";
+    if (text.length < 80) return { ok: false, tryLog };
+    const players = parsePdfInjuries(text);
+    if (players.length < 3) return { ok: false, tryLog };
+    return {
+      ok: true,
+      result: { text, url, tryLog, playersParsed: players.length },
+    };
+  } catch {
+    return { ok: false, tryLog };
+  }
 }
 
 export async function fetchLatestInjuryPdf(

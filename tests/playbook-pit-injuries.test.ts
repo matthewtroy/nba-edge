@@ -8,10 +8,38 @@ import { applyPlaybookToPicks } from "../lib/playbook/apply";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types";
 import { resolveDataGitRef } from "../lib/restore-data-branch";
+import {
+  pickOfficialReportAtOrBefore,
+} from "../lib/historical-injury-report-pit";
+import { publishCutoffForSlate } from "../lib/historical-injury-backfill";
 import { BACKTEST_REPO_ROOT } from "../lib/backtest-data-read";
 import { fromDataBranch } from "../lib/model-calibration-offline";
 
 describe("playbook PIT injuries", () => {
+  it("ignores injury reports published after Sydney cutoff (leakage)", () => {
+    const cutoff = publishCutoffForSlate("2026-11-28");
+    const picked = pickOfficialReportAtOrBefore(
+      [
+        {
+          reportTime: "2026-11-28T10:00:00.000Z",
+          url: "late",
+          players: [{ name: "Late Out", status: "Out" }],
+          fetchedAt: "",
+          playersParsed: 1,
+        },
+        {
+          reportTime: "2026-11-27T10:00:00.000Z",
+          url: "ok",
+          players: [{ name: "On Time Out", status: "Out" }],
+          fetchedAt: "",
+          playersParsed: 1,
+        },
+      ],
+      cutoff
+    );
+    expect(picked?.url).toBe("ok");
+  });
+
   it("Questionable does not count as out", () => {
     const n = countOutOrDoubtful([
       {

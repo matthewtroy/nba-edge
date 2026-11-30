@@ -6,6 +6,23 @@ import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { PickLeg } from "./types.js";
+import { publishCutoffForSlate } from "./historical-injury-backfill.js";
+import { officialPitInjurySnapshot } from "./historical-injury-report-pit.js";
+import {
+  alignInjuryEntriesToSlateRoster,
+  rosterTeamMismatchCount,
+} from "./injury-roster-align.js";
+import {
+  loadSlateRosterIndex,
+  playerTeamLookupFromSlateIndex,
+} from "./historical-injury-roster-index.js";
+import { normalizePlayerName } from "./player-names.js";
+import { readHistorySlate } from "./history-slate.js";
+import { readRostersFromDataBranch } from "./rosters-file.js";
+import { tryFromDataBranch } from "./backtest-data-read.js";
+import type { SlateGame } from "./types.js";
+
+export type InjurySnapshotSource = "injuries.json" | "official-report";
 
 export type PlaybookInjuryCoverageRow = {
   slateDate: string;
@@ -14,6 +31,9 @@ export type PlaybookInjuryCoverageRow = {
   officialCardPublishCommit?: string;
   injurySnapshotCommit?: string;
   injurySnapshotAt?: string;
+  injurySnapshotSource?: InjurySnapshotSource;
+  officialReportTime?: string;
+  officialReportUrl?: string;
   outCount?: number;
   taggedByPlay?: Partial<Record<PlaybookPlayId, number>>;
 };
@@ -21,9 +41,12 @@ export type PlaybookInjuryCoverageRow = {
 export type PitInjurySnapshot =
   | {
       ok: true;
-      officialCardPublishCommit: string;
-      snapshotCommit: string;
+      officialCardPublishCommit?: string;
+      snapshotCommit?: string;
       snapshotAt: string;
+      snapshotSource: InjurySnapshotSource;
+      officialReportTime?: string;
+      officialReportUrl?: string;
       injuries: InjuryEntry[];
       outCount: number;
     }
@@ -107,40 +130,146 @@ export function countOutOrDoubtful(injuries: InjuryEntry[]): number {
   return injuries.filter((i) => isOutOrDoubtful(i.status)).length;
 }
 
-/** Point-in-time injuries: last data-branch commit touching injuries.json at or before official-card publish. */
+function loadSlateGames(dataRoot: string, slateDate: string): SlateGame[] | null {
+  let games = readHistorySlate(dataRoot, slateDate);
+  if (games?.length) return games;
+  const branch = tryFromDataBranch(`public/data/history/${slateDate}/slate.json`);
+  if (!branch) return null;
+  try {
+    return JSON.parse(branch) as SlateGame[];
+  } catch {
+    return null;
+  }
+}
+
+function prepareInjuriesForPit(
+  injuries: InjuryEntry[],
+  games: SlateGame[] | null
+): InjuryEntry[] {
+  if (!games?.length) return injuries;
+  return alignInjuryEntriesToSlateRoster(
+    injuries,
+    games,
+    readRostersFromDataBranch(BACKTEST_REPO_ROOT)
+  );
+}
+
+function injuriesMismatchWithSlateRoster(
+  injuries: InjuryEntry[],
+  dataRoot: string,
+  slateDate: string,
+  games: SlateGame[] | null
+): boolean {
+  if (!games?.length) return rosterTeamMismatchCount(injuries, null) >= 4;
+  const idx = loadSlateRosterIndex(dataRoot, slateDate);
+  if (!idx) return rosterTeamMismatchCount(injuries, null) >= 4;
+  const lookup = playerTeamLookupFromSlateIndex(idx, games);
+  let bad = 0;
+  for (const inj of injuries) {
+    if (!isOutOrDoubtful(inj.status)) continue;
+    const row = lookup.get(normalizePlayerName(inj.playerName));
+    if (!row?.teamId || !inj.teamId) continue;
+    if (row.teamId !== inj.teamId) bad += 1;
+  }
+  return bad >= 3;
+}
+
+/** Point-in-time injuries: prefer injuries.json at/before official-card publish, else official report at publish cutoff. */
 export function pitInjurySnapshotForSlate(
   rootDir: string,
   slateDate: string,
-  dataRef?: string | null
+  dataRef?: string | null,
+  dataRoot = `${rootDir}/public/data`
 ): PitInjurySnapshot {
   const ref = dataRef ?? resolveDataGitRef(rootDir);
   if (!ref) return { ok: false, reason: "no data branch ref" };
 
+  const games = loadSlateGames(dataRoot, slateDate);
   const publish = officialCardPublishCommit(rootDir, ref, slateDate);
-  if (!publish) {
-    return { ok: false, reason: "no official-card publish commit on data branch" };
+  const cutoffIso = publishCutoffForSlate(slateDate);
+  const official = officialPitInjurySnapshot(dataRoot, slateDate);
+
+  let gitInjuries: InjuryEntry[] | null = null;
+  let snapshotCommit = "";
+  let snapshotAt = cutoffIso;
+  let publishCommit: string | undefined;
+
+  if (publish) {
+    publishCommit = publish;
+    const snapshot = injuriesSnapshotCommitAtOrBefore(rootDir, publish, slateDate);
+    if (snapshot) {
+      snapshotCommit = snapshot;
+      gitInjuries = loadInjuriesAtDataCommit(rootDir, snapshot, slateDate);
+      snapshotAt =
+        gitOneLine(rootDir, ["log", "-1", "--format=%ci", snapshot]) ?? cutoffIso;
+    }
+  } else if (pathExistsOnRef(rootDir, ref, injuriesRelPath(slateDate))) {
+    const snapshot = gitOneLine(rootDir, [
+      "log",
+      ref,
+      "-1",
+      "--format=%H",
+      `--before=${cutoffIso}`,
+      "--",
+      injuriesRelPath(slateDate),
+    ]);
+    if (snapshot) {
+      snapshotCommit = snapshot;
+      gitInjuries = loadInjuriesAtDataCommit(rootDir, snapshot, slateDate);
+      snapshotAt =
+        gitOneLine(rootDir, ["log", "-1", "--format=%ci", snapshot]) ?? cutoffIso;
+    }
   }
 
-  const snapshot = injuriesSnapshotCommitAtOrBefore(rootDir, publish, slateDate);
-  if (!snapshot) {
-    return { ok: false, reason: "no injuries.json at or before official-card publish" };
+  const preppedGit =
+    gitInjuries != null ? prepareInjuriesForPit(gitInjuries, games) : null;
+  const preferOfficial =
+    official != null &&
+    (preppedGit == null ||
+      injuriesMismatchWithSlateRoster(preppedGit, dataRoot, slateDate, games));
+
+  if (preppedGit && !preferOfficial) {
+    return {
+      ok: true,
+      officialCardPublishCommit: publishCommit,
+      snapshotCommit,
+      snapshotAt,
+      snapshotSource: "injuries.json",
+      injuries: preppedGit,
+      outCount: countOutOrDoubtful(preppedGit),
+    };
   }
 
-  const injuries = loadInjuriesAtDataCommit(rootDir, snapshot, slateDate);
-  if (!injuries) {
-    return { ok: false, reason: "injuries snapshot unreadable" };
+  if (official) {
+    return {
+      ok: true,
+      officialCardPublishCommit: publishCommit,
+      snapshotAt: official.reportTime,
+      snapshotSource: "official-report",
+      officialReportTime: official.reportTime,
+      officialReportUrl: official.url,
+      injuries: official.injuries,
+      outCount: official.outCount,
+    };
   }
 
-  const snapshotAt =
-    gitOneLine(rootDir, ["log", "-1", "--format=%ci", snapshot]) ?? publish;
+  if (preppedGit) {
+    return {
+      ok: true,
+      officialCardPublishCommit: publishCommit,
+      snapshotCommit,
+      snapshotAt,
+      snapshotSource: "injuries.json",
+      injuries: preppedGit,
+      outCount: countOutOrDoubtful(preppedGit),
+    };
+  }
 
   return {
-    ok: true,
-    officialCardPublishCommit: publish,
-    snapshotCommit: snapshot,
-    snapshotAt,
-    injuries,
-    outCount: countOutOrDoubtful(injuries),
+    ok: false,
+    reason: publish
+      ? "no injuries.json at or before official-card publish and no official injury report"
+      : "no PIT injury snapshot (injuries.json or official report at publish cutoff)",
   };
 }
 
@@ -172,6 +301,9 @@ export function coverageRowFromSnapshot(
     officialCardPublishCommit: pit.officialCardPublishCommit,
     injurySnapshotCommit: pit.snapshotCommit,
     injurySnapshotAt: pit.snapshotAt,
+    injurySnapshotSource: pit.snapshotSource,
+    officialReportTime: pit.officialReportTime,
+    officialReportUrl: pit.officialReportUrl,
     outCount: pit.outCount,
     taggedByPlay: picks ? taggedLegCountsByPlay(picks) : undefined,
   };
