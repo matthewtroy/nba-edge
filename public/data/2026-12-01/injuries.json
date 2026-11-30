@@ -21,11 +21,11 @@
     "teamName": "Brooklyn Nets",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:13Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T22:13:00.000Z",
+    "firstObservedAt": "2026-11-29T22:13:00.000Z",
     "teammateEffects": [
       {
         "playerId": "3064514",
@@ -69,9 +69,7 @@
         "stat": "pts",
         "delta": 0.5
       }
-    ],
-    "firstObservedAt": "2026-11-29T22:13:00.000Z",
-    "statusChangedAt": "2026-11-29T22:13:00.000Z"
+    ]
   },
   {
     "playerId": "5279130",
@@ -80,13 +78,11 @@
     "teamName": "Brooklyn Nets",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-23T15:22Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-23T15:22:00.000Z",
-    "statusChangedAt": "2026-11-23T15:22:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-23T15:22:00.000Z",
+    "firstObservedAt": "2026-11-23T15:22:00.000Z"
   },
   {
     "playerId": "3032979",
@@ -95,13 +91,11 @@
     "teamName": "Charlotte Hornets",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-24T22:32Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-24T22:32:00.000Z",
-    "statusChangedAt": "2026-11-24T22:32:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-24T22:32:00.000Z",
+    "firstObservedAt": "2026-11-24T22:32:00.000Z"
   },
   {
     "playerId": "5061575",
@@ -110,13 +104,11 @@
     "teamName": "Charlotte Hornets",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-08T22:31Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-08T22:31:00.000Z",
-    "statusChangedAt": "2026-11-08T22:31:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-08T22:31:00.000Z",
+    "firstObservedAt": "2026-11-08T22:31:00.000Z"
   },
   {
     "playerId": "4278049",
@@ -125,13 +117,11 @@
     "teamName": "Dallas Mavericks",
     "gameId": "401910065",
     "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T23:04Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-29T23:04:00.000Z",
-    "statusChangedAt": "2026-11-29T23:04:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T23:04:00.000Z",
+    "firstObservedAt": "2026-11-29T23:04:00.000Z"
   },
   {
     "playerId": "3138160",
@@ -139,14 +129,50 @@
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910065",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T23:00Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
+    "status": "Doubtful",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z",
     "firstObservedAt": "2026-11-29T23:00:00.000Z",
-    "statusChangedAt": "2026-11-29T23:00:00.000Z"
+    "teammateEffects": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "6442",
+        "playerName": "Kyrie Irving",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4278078",
+        "playerName": "P.J. Washington",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "5211175",
+        "playerName": "Zaccharie Risacher",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ]
   },
   {
     "playerId": "5106040",
@@ -155,13 +181,11 @@
     "teamName": "Dallas Mavericks",
     "gameId": "401910065",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:59Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-29T22:59:00.000Z",
-    "statusChangedAt": "2026-11-29T22:59:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T22:59:00.000Z",
+    "firstObservedAt": "2026-11-29T22:59:00.000Z"
   },
   {
     "playerId": "4683688",
@@ -200,13 +224,11 @@
     "teamName": "Dallas Mavericks",
     "gameId": "401910065",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-26T23:53Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-26T23:53:00.000Z",
-    "statusChangedAt": "2026-11-26T23:53:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-26T23:53:00.000Z",
+    "firstObservedAt": "2026-11-26T23:53:00.000Z"
   },
   {
     "playerId": "4592427",
@@ -305,11 +327,11 @@
     "teamName": "Houston Rockets",
     "gameId": "401910064",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:26Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T22:26:00.000Z",
+    "firstObservedAt": "2026-11-29T22:26:00.000Z",
     "teammateEffects": [
       {
         "playerId": "4432639",
@@ -324,15 +346,15 @@
         "delta": 1.6
       },
       {
-        "playerId": "2990992",
-        "playerName": "Marcus Smart",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "stat": "reb",
+        "delta": 1.2
+      },
+      {
+        "playerId": "2990992",
+        "playerName": "Marcus Smart",
+        "stat": "pts",
         "delta": 1.2
       },
       {
@@ -347,9 +369,7 @@
         "stat": "pts",
         "delta": 1
       }
-    ],
-    "firstObservedAt": "2026-11-29T22:26:00.000Z",
-    "statusChangedAt": "2026-11-29T22:26:00.000Z"
+    ]
   },
   {
     "playerId": "3133628",
@@ -358,17 +378,17 @@
     "teamName": "Milwaukee Bucks",
     "gameId": "401910066",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:48Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T22:48:00.000Z",
+    "firstObservedAt": "2026-11-29T22:48:00.000Z",
     "teammateEffects": [
       {
         "playerId": "4395725",
         "playerName": "Tyler Herro",
         "stat": "pts",
-        "delta": 1.3
+        "delta": 1.4
       },
       {
         "playerId": "5082206",
@@ -412,9 +432,7 @@
         "stat": "pts",
         "delta": 0.5
       }
-    ],
-    "firstObservedAt": "2026-11-29T22:48:00.000Z",
-    "statusChangedAt": "2026-11-29T22:48:00.000Z"
+    ]
   },
   {
     "playerId": "4395628",
@@ -505,13 +523,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:21Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-30T00:15:00.000Z",
-    "statusChangedAt": "2026-11-30T00:15:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T00:15:00.000Z",
+    "firstObservedAt": "2026-11-30T00:15:00.000Z"
   },
   {
     "playerId": "5174983",
@@ -520,13 +536,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:18Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-29T22:18:00.000Z",
-    "statusChangedAt": "2026-11-29T22:18:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-29T22:18:00.000Z",
+    "firstObservedAt": "2026-11-29T22:18:00.000Z"
   },
   {
     "playerId": "5159925",
@@ -535,13 +549,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-27T23:49Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-27T23:49:00.000Z",
-    "statusChangedAt": "2026-11-27T23:49:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-27T23:49:00.000Z",
+    "firstObservedAt": "2026-11-27T23:49:00.000Z"
   },
   {
     "playerId": "4593803",
@@ -550,13 +562,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-23T18:43Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-23T18:43:00.000Z",
-    "statusChangedAt": "2026-11-23T18:43:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-23T18:43:00.000Z",
+    "firstObservedAt": "2026-11-23T18:43:00.000Z"
   },
   {
     "playerId": "5061603",
@@ -565,13 +575,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-18T00:01Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-18T00:01:00.000Z",
-    "statusChangedAt": "2026-11-18T00:01:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-18T00:01:00.000Z",
+    "firstObservedAt": "2026-11-18T00:01:00.000Z"
   },
   {
     "playerId": "4683692",
@@ -580,13 +588,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-31T01:16Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-10-31T01:16:00.000Z",
-    "statusChangedAt": "2026-10-31T01:16:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-10-31T01:16:00.000Z",
+    "firstObservedAt": "2026-10-31T01:16:00.000Z"
   },
   {
     "playerId": "4433255",
@@ -595,13 +601,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-31T01:02Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-10-31T01:02:00.000Z",
-    "statusChangedAt": "2026-10-31T01:02:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-10-31T01:02:00.000Z",
+    "firstObservedAt": "2026-10-31T01:02:00.000Z"
   },
   {
     "playerId": "3064440",
@@ -684,14 +688,12 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910061",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-11-29T22:24Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-30T00:15:00.000Z",
-    "statusChangedAt": "2026-11-29T22:24:00.000Z"
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T00:15:00.000Z"
   },
   {
     "playerId": "4997537",
@@ -700,13 +702,11 @@
     "teamName": "Washington Wizards",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-23T22:10Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-23T22:10:00.000Z",
-    "statusChangedAt": "2026-11-23T22:10:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-23T22:10:00.000Z",
+    "firstObservedAt": "2026-11-23T22:10:00.000Z"
   },
   {
     "playerId": "4432187",
@@ -715,13 +715,11 @@
     "teamName": "Washington Wizards",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-02T18:22Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-11-02T18:22:00.000Z",
-    "statusChangedAt": "2026-11-02T18:22:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-02T18:22:00.000Z",
+    "firstObservedAt": "2026-11-02T18:22:00.000Z"
   },
   {
     "playerId": "4432907",
@@ -730,13 +728,11 @@
     "teamName": "Washington Wizards",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-28T18:38Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-10-28T18:38:00.000Z",
-    "statusChangedAt": "2026-10-28T18:38:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-10-28T18:38:00.000Z",
+    "firstObservedAt": "2026-10-28T18:38:00.000Z"
   },
   {
     "playerId": "4606840",
@@ -745,12 +741,75 @@
     "teamName": "Washington Wizards",
     "gameId": "401910061",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-07-30T20:11Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-07-30T20:11:00.000Z",
-    "statusChangedAt": "2026-07-30T20:11:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-07-30T20:11:00.000Z",
+    "firstObservedAt": "2026-07-30T20:11:00.000Z"
+  },
+  {
+    "playerId": "5176517",
+    "playerName": "Michael Ajayi",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "gameId": "401910061",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z"
+  },
+  {
+    "playerId": "4684269",
+    "playerName": "Kylan Boswell",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "gameId": "401910061",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z"
+  },
+  {
+    "playerId": "4701225",
+    "playerName": "PJ Hall",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "gameId": "401910061",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z"
+  },
+  {
+    "playerId": "4683860",
+    "playerName": "Quadir Copeland",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "gameId": "401910064",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z"
+  },
+  {
+    "playerId": "5105553",
+    "playerName": "Julian Phillips",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "gameId": "401910064",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-11-30T12:30:00.000Z",
+    "reportTime": "2026-11-30T12:30:00.000Z",
+    "firstObservedAt": "2026-11-30T12:30:00.000Z",
+    "statusChangedAt": "2026-11-30T12:30:00.000Z"
   }
 ]
