@@ -37,15 +37,19 @@ import {
   countOfficialCardBets,
   emptyBacktestBucketViews,
   emptyValueLegAccumulator,
+  accumulatePlaybookTaggedLegRow,
   finalizeBacktestBucketViews,
   finalizeValueLegAccumulator,
   historicalOddsGameCoverage,
-  officialCardPnlFromHistory,
   officialCardSelectionFingerprint,
   pickHasHistoricalOrPublishedPrice,
   settledAngleRows,
 } from "./backtest-scoring.js";
+import { officialCardSettlementForSlate } from "./backtest-official-settlement.js";
 import { settledRowsForSlatePicks } from "./angle-history-mapper.js";
+import { exactLinePreTipPrice } from "./playbook/exact-line-price.js";
+import { readHistoryOddsMap } from "./history-odds-map.js";
+import type { HistoryOddsQuote } from "./history-odds-quote.js";
 import { applyRuntimeExperimentalCorrection } from "./correct-runtime-experimental.js";
 import {
   coverageRowFromSnapshot,
@@ -86,8 +90,13 @@ function runArmForRange(
     let maeBenN = 0;
     let officialUnits = 0;
     let officialBets = 0;
+    let officialBuilt = 0;
+    let officialSettled = 0;
+    let officialUnsettled = 0;
     let maxOfficialOnSlate = 0;
     const selectionByDate: Record<string, string> = {};
+    const officialSettlementBySlate: import("./backtest-official-settlement.js").OfficialSettlementSlateRow[] =
+      [];
     const buckets = emptyBacktestBucketViews();
     const playbookCoverage: PlaybookInjuryCoverageRow[] = [];
 
@@ -146,6 +155,11 @@ function runArmForRange(
         maxOfficialOnSlate = Math.max(maxOfficialOnSlate, slateBets);
 
         const { allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, picks);
+        const histQuotes =
+          readHistoryOddsMap(dataRoot, date) ??
+          (allOddsMap.size
+            ? (allOddsMap as unknown as Map<string, Record<string, HistoryOddsQuote>>)
+            : null);
         const rows = settledRowsForSlatePicks({
           date,
           historyLegs,
@@ -154,15 +168,28 @@ function runArmForRange(
           logsByPlayer: logsFromCache,
           playerMeta: new Map(),
         });
-        const cardPnl = officialCardPnlFromHistory({
+        const settlement = officialCardSettlementForSlate({
           date,
           multis,
           picks,
           historyLegs,
           settledRows: rows,
         });
-        officialUnits += cardPnl.units;
-        officialBets += cardPnl.bets;
+        officialUnits += settlement.units;
+        officialBets += settlement.settledBetCount;
+        officialBuilt += settlement.built;
+        officialSettled += settlement.settled;
+        officialUnsettled += settlement.unsettled;
+        officialSettlementBySlate.push({
+          slateDate: date,
+          built: settlement.built,
+          settled: settlement.settled,
+          unsettled: settlement.unsettled,
+          units: settlement.units,
+          unsettledReasons: settlement.bets
+            .filter((b) => b.status === "unsettled")
+            .map((b) => `${b.betType}: ${b.reason ?? "pending"}`),
+        });
         const pickById = new Map(picks.map((p) => [p.id, p]));
         for (const row of rows) {
           const pick = pickById.get(row.id);
@@ -172,7 +199,16 @@ function runArmForRange(
           const priced = pick
             ? pickHasHistoricalOrPublishedPrice(pick, allOddsMap.size ? allOddsMap : null)
             : false;
-          accumulateValueLegRow(valueAcc, row, pick, priced);
+          if (label === "PLAYBOOK") {
+            accumulatePlaybookTaggedLegRow(
+              valueAcc,
+              row,
+              pick,
+              pick ? exactLinePreTipPrice(pick, histQuotes) : null
+            );
+          } else {
+            accumulateValueLegRow(valueAcc, row, pick, priced);
+          }
         }
 
         const metricPicks =
@@ -231,6 +267,11 @@ function runArmForRange(
       unpricedExcluded: valueStats.unpricedExcluded,
       officialPnlUnits: officialUnits,
       officialBets,
+      officialBetsBuilt: officialBuilt,
+      officialBetsSettled: officialSettled,
+      officialBetsUnsettled: officialUnsettled,
+      officialSettlementBySlate:
+        label === "LIVE" ? officialSettlementBySlate : undefined,
       maeOverall: maeOverallN ? maeOverallSum / maeOverallN : 0,
       maeBeneficiaries: maeBenN ? maeBenSum / maeBenN : 0,
       maxOfficialBetsOnSlate: maxOfficialOnSlate,

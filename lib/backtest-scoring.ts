@@ -21,18 +21,10 @@ import { readHistorySlate } from "./history-slate.js";
 import { gameIdsFromArchives } from "./history-odds-from-archive.js";
 import { historyQuotePrice } from "./history-odds-quote.js";
 import type { HistoryOddsQuote } from "./history-odds-quote.js";
+import { officialCardSettlementForSlate } from "./backtest-official-settlement.js";
+import { OFFICIAL_CARD_TYPES, type OfficialCardType } from "./backtest-official-card-types.js";
 
-export const OFFICIAL_CARD_TYPES = [
-  "mainPlay",
-  "doubleUp",
-  "booster",
-  "boostSgm",
-  "crossGameSgm",
-  "longshot",
-  "q1Multi",
-] as const;
-
-export type OfficialCardType = (typeof OFFICIAL_CARD_TYPES)[number];
+export { OFFICIAL_CARD_TYPES, type OfficialCardType };
 
 export function officialCardSelectionFingerprint(multis: MultiBet[]): string {
   const parts: string[] = [];
@@ -47,55 +39,7 @@ export function countOfficialCardBets(multis: MultiBet[]): number {
   return OFFICIAL_CARD_TYPES.filter((t) => multis.some((m) => m.type === t)).length;
 }
 
-function historyLegResultToCard(leg: HistoryLeg | undefined): CardLegResult {
-  if (!leg) return "pending";
-  if (leg.result === "won" || leg.result === "hit") return "won";
-  if (leg.result === "lost" || leg.result === "miss") return "lost";
-  if (leg.result === "void") return "void";
-  return "pending";
-}
-
-function settledRowToCard(row: SettledAngleRow | undefined): CardLegResult {
-  if (!row || row.result === "other") return "pending";
-  if (row.result === "hit") return "won";
-  if (row.result === "miss") return "lost";
-  return "pending";
-}
-
-function cardLegResultForId(input: {
-  id: string;
-  pick?: PickLeg;
-  byHistoryId: Map<string, HistoryLeg>;
-  dayHistory: HistoryLeg[];
-  rowById: Map<string, SettledAngleRow>;
-}): CardLegResult {
-  const fromId = historyLegResultToCard(input.byHistoryId.get(input.id));
-  if (fromId !== "pending") return fromId;
-  const row = input.rowById.get(input.id);
-  const fromRow = settledRowToCard(row);
-  if (fromRow !== "pending") return fromRow;
-  const pick = input.pick;
-  if (pick) {
-    const match = input.dayHistory.find(
-      (h) =>
-        (h.id === input.id || h.id === pick.id) &&
-        (h.result === "hit" ||
-          h.result === "miss" ||
-          h.result === "won" ||
-          h.result === "lost")
-    );
-    if (match) return historyLegResultToCard(match);
-    const alt = input.dayHistory.find(
-      (h) =>
-        h.playerId === pick.playerId &&
-        h.market === pick.market &&
-        h.line === pick.line &&
-        (!h.gameId || h.gameId === pick.gameId)
-    );
-    if (alt) return historyLegResultToCard(alt);
-  }
-  return "pending";
-}
+export { cardLegResultForId } from "./backtest-official-settlement.js";
 
 export function officialCardPnlFromHistory(input: {
   date: string;
@@ -104,38 +48,11 @@ export function officialCardPnlFromHistory(input: {
   historyLegs: HistoryLeg[];
   settledRows?: SettledAngleRow[];
 }): { units: number; bets: number } {
-  const dayLegs = input.historyLegs.filter((h) => h.date === input.date);
-  const byId = new Map(dayLegs.map((h) => [h.id, h]));
-  const rowById = new Map((input.settledRows ?? []).map((r) => [r.id, r]));
-  const pickById = new Map(input.picks.map((p) => [p.id, p]));
-  let units = 0;
-  let bets = 0;
-
-  for (const type of OFFICIAL_CARD_TYPES) {
-    const bet = input.multis.find((m) => m.type === type);
-    if (!bet || !bet.legs.length) continue;
-    const legResults = bet.legs.map((id) =>
-      cardLegResultForId({
-        id,
-        pick: pickById.get(id),
-        byHistoryId: byId,
-        dayHistory: dayLegs,
-        rowById,
-      })
-    );
-    const betResult = settleMultiLegs(legResults);
-    if (betResult === "pending" || betResult === "void") continue;
-    bets += 1;
-    const total = bet.bestBookieTotal ?? bet.combinedFairPrice ?? 0;
-    const stake = bet.stakeUnits ?? officialStakeUnits(bet.type, total);
-    if (betResult === "won") {
-      units += stake * Math.max(0, total - 1);
-    } else if (betResult === "lost") {
-      units -= stake;
-    }
-  }
-  return { units, bets };
+  const s = officialCardSettlementForSlate(input);
+  return { units: s.units, bets: s.settledBetCount };
 }
+
+export { officialCardSettlementForSlate };
 
 export function pickHasHistoricalOrPublishedPrice(
   leg: PickLeg,
@@ -159,6 +76,24 @@ export type ValueLegAccumulator = {
 
 export function emptyValueLegAccumulator(): ValueLegAccumulator {
   return { profit: 0, stake: 0, legs: 0, hits: 0, unpricedExcluded: 0 };
+}
+
+export function accumulatePlaybookTaggedLegRow(
+  acc: ValueLegAccumulator,
+  row: SettledAngleRow,
+  pick: PickLeg | undefined,
+  quote: { price: number } | null
+): void {
+  if (row.result === "other" || !row.matchedPick || !pick) return;
+  if (!pick.tags.some((t) => t.startsWith("playbook:"))) return;
+  if (!quote || quote.price <= 1) {
+    acc.unpricedExcluded += 1;
+    return;
+  }
+  acc.legs += 1;
+  acc.stake += 1;
+  if (row.result === "hit") acc.hits += 1;
+  acc.profit += row.result === "hit" ? quote.price - 1 : -1;
 }
 
 export function accumulateValueLegRow(

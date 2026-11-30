@@ -26,12 +26,21 @@ import {
 } from "./playbook/backtest-by-play.js";
 import {
   applyBacktestPlaybookArm,
+  applyBacktestLiveArm,
   clearBacktestArmOverrides,
 } from "./backtest-arm-overrides.js";
 import { runOfflineSlate } from "./model-calibration-offline.js";
-import { settledAngleRows } from "./angle-history-mapper.js";
+import { settledRowsForSlatePicks } from "./angle-history-mapper.js";
+import { readHistoryInjuries } from "./history-odds-map.js";
 import { pitInjurySnapshotForSlate } from "./backtest-pit-injuries.js";
 import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
+import { auditPlaybookDetectionForSlate, type PlaybookDetectionAuditRow } from "./playbook/detection-audit.js";
+import { probabilityLadderViolations, type LadderViolation } from "./model-probability-ladder.js";
+import { checkModelSanity } from "./model-sanity.js";
+import { buildMinutesValidateReport } from "./minutes-validate-report.js";
+import { logsForModelRates, perMinuteRates, projectedMinutes } from "./baseline.js";
+import { readHistoryOddsMap } from "./history-odds-map.js";
+import type { OfficialSettlementSlateRow } from "./backtest-official-settlement.js";
 
 export type Backtest17SlateTables = {
   writtenAt: string;
@@ -49,6 +58,10 @@ export type Backtest17SlateTables = {
   playbookPlays: PlaybookPlayRow[];
   playbookGate: { playbookCardAdmin: boolean; reason?: string };
   playbookInjuryCoverage: import("./backtest-pit-injuries.js").PlaybookInjuryCoverageRow[];
+  officialSettlement: OfficialSettlementSlateRow[];
+  playbookDetectionAudit: PlaybookDetectionAuditRow[];
+  modelSanityBySlate: { slateDate: string; failed: number; checked: number; examples: string[] }[];
+  probabilityLadder: LadderViolation[];
   highlights: BucketCompareRow[];
   anchor: {
     weights: AnchorWeightMap;
@@ -136,6 +149,10 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     cache,
     baselineBuckets,
   });
+  const playbookDetectionAudit = collectPlaybookDetectionAudit(slates, dataRoot, cache);
+  const modelSanityBySlate = collectModelSanity(slates, dataRoot, cache);
+  const probabilityLadder = collectProbabilityLadder(slates, dataRoot, cache);
+  const officialSettlement = report.live.officialSettlementBySlate ?? [];
   const gateEval =
     report.playbook != null
       ? decidePlaybookCardAdmin({
@@ -169,6 +186,10 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     playbookPlays,
     playbookGate,
     playbookInjuryCoverage: report.playbookInjuryCoverage ?? [],
+    officialSettlement,
+    playbookDetectionAudit,
+    modelSanityBySlate,
+    probabilityLadder,
     highlights,
     anchor: {
       ...anchor,
@@ -263,6 +284,110 @@ function armBucketCompareRows(
   return rows;
 }
 
+function collectPlaybookDetectionAudit(
+  slates: string[],
+  dataRoot: string,
+  cache: import("./game-log-cache.js").GameLogCacheFile
+): PlaybookDetectionAuditRow[] {
+  const rows: PlaybookDetectionAuditRow[] = [];
+  applyBacktestPlaybookArm();
+  try {
+    for (const date of slates) {
+      const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
+      if (!pit.ok) continue;
+      const { picks, slate } = runOfflineSlate(date, cache, {
+        dataRoot,
+        injuries: pit.injuries,
+      });
+      const logs = new Map<string, import("./types.js").PlayerGameLog[]>();
+      for (const [id, row] of Object.entries(cache)) {
+        if (row?.logs?.length) logs.set(id, row.logs);
+      }
+      rows.push(
+        ...auditPlaybookDetectionForSlate({
+          slateDate: date,
+          injuries: pit.injuries,
+          picks,
+          logsByPlayer: logs,
+          slate,
+        })
+      );
+    }
+  } finally {
+    clearBacktestArmOverrides();
+  }
+  return rows;
+}
+
+function collectModelSanity(
+  slates: string[],
+  dataRoot: string,
+  cache: import("./game-log-cache.js").GameLogCacheFile
+): { slateDate: string; failed: number; checked: number; examples: string[] }[] {
+  const out: { slateDate: string; failed: number; checked: number; examples: string[] }[] = [];
+  applyBacktestLiveArm();
+  try {
+    for (const date of slates) {
+      const { picks, slate } = runOfflineSlate(date, cache, { dataRoot });
+      const injuries =
+        readHistoryInjuries<import("./types.js").InjuryEntry[]>(dataRoot, date) ?? [];
+      const report = buildMinutesValidateReport({
+        slateDate: date,
+        picks,
+        slate,
+        injuries,
+        cache,
+      });
+      const sanityPlayers = picks.slice(0, 200).map((p) => {
+        const logs = logsForModelRates(cache[p.playerId]?.logs ?? []);
+        const mins = p.projectedMinutes ?? projectedMinutes(logs);
+        const rates = perMinuteRates(logs);
+        return {
+          playerName: p.playerName,
+          gameLogs: cache[p.playerId]?.logs ?? [],
+          projected: {
+            pts: rates ? rates.pts * mins : 0,
+            reb: rates ? rates.reb * mins : 0,
+            ast: rates ? rates.ast * mins : 0,
+            threes: rates ? rates.threes * mins : 0,
+            minutes: mins,
+          },
+        };
+      });
+      const sanity = checkModelSanity(sanityPlayers);
+      out.push({
+        slateDate: date,
+        failed: sanity.failed,
+        checked: sanity.checked,
+        examples: sanity.examples,
+      });
+      void report;
+    }
+  } finally {
+    clearBacktestArmOverrides();
+  }
+  return out;
+}
+
+function collectProbabilityLadder(
+  slates: string[],
+  dataRoot: string,
+  cache: import("./game-log-cache.js").GameLogCacheFile
+): LadderViolation[] {
+  const out: LadderViolation[] = [];
+  applyBacktestLiveArm();
+  try {
+    for (const date of slates) {
+      const { picks } = runOfflineSlate(date, cache, { dataRoot });
+      out.push(...probabilityLadderViolations(picks));
+      if (out.length >= 20) break;
+    }
+  } finally {
+    clearBacktestArmOverrides();
+  }
+  return out;
+}
+
 function buildPlaybookPlayMetricsAcrossSlates(input: {
   slates: string[];
   dataRoot: string;
@@ -280,31 +405,56 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
         dataRoot: input.dataRoot,
         injuries: pit.injuries,
       });
-      const rows = settledAngleRows({
+      const rows = settledRowsForSlatePicks({
         date,
         historyLegs: input.historyLegs,
         picks,
+        injuries: pit.injuries,
+        logsByPlayer: new Map(
+          Object.entries(input.cache)
+            .filter(([, v]) => v?.logs?.length)
+            .map(([k, v]) => [k, v!.logs])
+        ),
       });
+      const historyOdds = readHistoryOddsMap(input.dataRoot, date);
       const slateRows = accumulatePlaybookLegMetrics({
         picks,
         rows,
         baselineBuckets: input.baselineBuckets,
+        historyOdds,
       });
       for (const r of slateRows) {
-        const cur = acc.get(r.play) ?? { ...r, legs: 0, hits: 0, roi: 0, avgP: 0 };
+        const cur =
+          acc.get(r.play) ??
+          ({
+            ...r,
+            legs: 0,
+            tagged: 0,
+            priced: 0,
+            unpriced: 0,
+            hits: 0,
+            roi: 0,
+            avgP: 0,
+            impliedFromPrice: 0,
+          } as PlaybookPlayRow);
         const legs = cur.legs + r.legs;
         const hits = cur.hits + r.hits;
-        const roi = cur.roi + r.roi * r.legs;
+        const roiSum = cur.roi * cur.legs + r.roi * r.legs;
         const pSum = cur.avgP * cur.legs + r.avgP * r.legs;
+        const impSum = cur.impliedFromPrice * cur.legs + r.impliedFromPrice * r.legs;
         acc.set(r.play, {
           ...r,
           legs,
+          tagged: cur.tagged + r.tagged,
+          priced: cur.priced + r.priced,
+          unpriced: cur.unpriced + r.unpriced,
           hits,
           hitRate: legs ? hits / legs : 0,
           avgP: legs ? pSum / legs : 0,
-          roi: legs ? roi / legs : 0,
+          impliedFromPrice: legs ? impSum / legs : 0,
+          roi: legs ? roiSum / legs : 0,
           baselineRoi: r.baselineRoi,
-          roiDeltaPp: legs ? ((roi / legs - r.baselineRoi) * 100) : 0,
+          roiDeltaPp: legs ? ((roiSum / legs - r.baselineRoi) * 100) : 0,
         });
       }
     }

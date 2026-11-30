@@ -2,6 +2,7 @@ import type { EvidenceBucketTotals } from "./evidence-file.js";
 import type { LegTier } from "./leg-tier.js";
 import type { BacktestBucketViews } from "./backtest-scoring.js";
 import type { PlaybookInjuryCoverageRow } from "./backtest-pit-injuries.js";
+import type { OfficialSettlementSlateRow } from "./backtest-official-settlement.js";
 
 export const BACKTEST_LATEST_POINTER = "evidence/backtest-latest.json";
 export const BACKTEST_STATUS_FILE = "evidence/backtest-status.json";
@@ -24,6 +25,11 @@ export interface BacktestArmMetrics {
   unpricedExcluded: number;
   officialPnlUnits: number;
   officialBets: number;
+  /** Rebuilt card multis on slate (includes unsettled). */
+  officialBetsBuilt?: number;
+  officialBetsSettled?: number;
+  officialBetsUnsettled?: number;
+  officialSettlementBySlate?: OfficialSettlementSlateRow[];
   maeOverall: number;
   maeBeneficiaries: number;
   maxOfficialBetsOnSlate: number;

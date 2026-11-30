@@ -93,7 +93,12 @@ export function detectPlaybookSituations(input: {
     const logs = input.logsByPlayer.get(inj.playerId) ?? [];
     const mins = projectedMinutes(logsForModelRates(logs));
   const share = shotShare(logs);
-    const teamPlayers = [...new Set((picksByTeam.get(teamName) ?? []).map((p) => p.playerId))];
+    const teamPlayers = [
+      ...new Set([
+        ...(picksByTeam.get(teamName) ?? []).map((p) => p.playerId),
+        inj.playerId,
+      ]),
+    ];
     const ranked = teamPlayers
       .map((id) => ({
         id,

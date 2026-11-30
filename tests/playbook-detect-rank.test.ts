@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { detectPlaybookSituations } from "../lib/playbook/detect";
+import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../lib/types";
+
+function log(min: number, fga: number): PlayerGameLog {
+  return {
+    gameId: "g1",
+    date: "2026-11-10",
+    minutes: min,
+    pts: 20,
+    reb: 5,
+    ast: 4,
+    threes: 2,
+    fga,
+    fta: 2,
+    source: "espn",
+  };
+}
+
+describe("playbook detect — out player in shot rank", () => {
+  it("fires P1 when top scorer is out without a pick leg", () => {
+    const slate: SlateGame[] = [
+      {
+        id: "g1",
+        homeTeam: "Team A",
+        awayTeam: "Team B",
+        homeTeamId: "1",
+        awayTeamId: "2",
+        startTime: "2026-11-19T00:00Z",
+      },
+    ];
+    const injuries: InjuryEntry[] = [
+      {
+        playerId: "star",
+        playerName: "Star Player",
+        status: "Out",
+        teamId: "1",
+        teamName: "Team A",
+      },
+    ];
+    const picks: PickLeg[] = [
+      {
+        id: "ben-pts-15",
+        gameId: "g1",
+        team: "Team A",
+        opponent: "Team B",
+        playerId: "ben",
+        playerName: "Ben",
+        headshotUrl: "",
+        market: "pts",
+        line: 15,
+        probability: 0.5,
+        fairPrice: 2,
+        takeAt: 2.1,
+        tags: [],
+        reasons: [],
+        bestPrice: 2.2,
+        bestBookie: "TAB",
+      },
+    ];
+    const logs = new Map<string, PlayerGameLog[]>([
+      ["star", Array.from({ length: 8 }, () => log(34, 18))],
+      ["ben", Array.from({ length: 8 }, () => log(28, 8))],
+    ]);
+    const situations = detectPlaybookSituations({
+      injuries,
+      picks,
+      logsByPlayer: logs,
+      slate,
+    });
+    expect(situations.some((s) => s.play === "P1" && s.causePlayerIds.includes("star"))).toBe(true);
+  });
+});

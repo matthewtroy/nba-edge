@@ -39,9 +39,9 @@
     "history:build": "tsx scripts/history-build.ts",
     "backtest": "tsx scripts/backtest.ts",
     "backtest:offline": "tsx scripts/backtest-offline-slates.ts",
-    "backtest:17slate": "tsx scripts/backtest-17slate-analysis.ts",
+    "backtest:17slate": "tsx scripts/backtest-17slate-analysis.ts && tsx scripts/playbook-report-latest.ts",
     "backtest:playbook": "tsx scripts/backtest-playbook-17slate-analysis.ts",
-    "report:playbook-injuries": "tsx scripts/playbook-17slate-injury-report.ts",
+    "report:playbook-injuries": "tsx scripts/playbook-report-latest.ts",
     "correct:runtime-experimental": "tsx scripts/correct-runtime-experimental.ts"
   },
   "dependencies": {
