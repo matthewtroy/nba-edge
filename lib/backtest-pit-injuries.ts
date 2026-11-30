@@ -223,10 +223,12 @@ export function pitInjurySnapshotForSlate(
 
   const preppedGit =
     gitInjuries != null ? prepareInjuriesForPit(gitInjuries, games) : null;
+  const gitOut = preppedGit ? countOutOrDoubtful(preppedGit) : 0;
   const preferOfficial =
     official != null &&
     (preppedGit == null ||
-      injuriesMismatchWithSlateRoster(preppedGit, dataRoot, slateDate, games));
+      injuriesMismatchWithSlateRoster(preppedGit, dataRoot, slateDate, games) ||
+      gitOut >= 55);
 
   if (preppedGit && !preferOfficial) {
     return {
