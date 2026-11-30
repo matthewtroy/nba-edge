@@ -312,39 +312,9 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4432639",
-        "playerName": "Jabari Smith Jr.",
-        "stat": "pts",
-        "delta": 3.2
-      },
-      {
-        "playerId": "3202",
-        "playerName": "Kevin Durant",
-        "stat": "pts",
-        "delta": 1.6
-      },
-      {
-        "playerId": "4871144",
-        "playerName": "Alperen Sengun",
-        "stat": "reb",
-        "delta": 1.2
-      },
-      {
-        "playerId": "2990992",
-        "playerName": "Marcus Smart",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
         "playerId": "4711272",
         "playerName": "Reed Sheppard",
         "stat": "pts",
-        "delta": 1
-      },
-      {
-        "playerId": "2991230",
-        "playerName": "Fred VanVleet",
-        "stat": "ast",
         "delta": 1
       }
     ],
@@ -383,14 +353,14 @@
         "delta": 1.1
       },
       {
-        "playerId": "5082206",
-        "playerName": "Brayden Burries",
+        "playerId": "3134907",
+        "playerName": "Kyle Kuzma",
         "stat": "pts",
         "delta": 0.8
       },
       {
-        "playerId": "3134907",
-        "playerName": "Kyle Kuzma",
+        "playerId": "5082206",
+        "playerName": "Brayden Burries",
         "stat": "pts",
         "delta": 0.8
       },
@@ -430,20 +400,68 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4277956",
-        "playerName": "Jordan Poole",
-        "stat": "pts",
-        "delta": 2.6
-      },
-      {
         "playerId": "4397688",
         "playerName": "Trey Murphy III",
         "stat": "pts",
-        "delta": 2.3
+        "delta": 3.1
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "stat": "pts",
+        "delta": 2.9
+      },
+      {
+        "playerId": "4277956",
+        "playerName": "Jordan Poole",
+        "stat": "pts",
+        "delta": 2.8
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "stat": "pts",
+        "delta": 2.4
       },
       {
         "playerId": "4869780",
         "playerName": "Derik Queen",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "3907497",
+        "playerName": "Dejounte Murray",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4703115",
+        "playerName": "Jaron Pierre Jr.",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4277813",
+        "playerName": "Herbert Jones",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4431675",
+        "playerName": "Trendon Watford",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "5061589",
+        "playerName": "Yves Missi",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "4683634",
+        "playerName": "Bennedict Mathurin",
         "stat": "pts",
         "delta": 0.6
       }
@@ -493,14 +511,6 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "4431675",
-        "playerName": "Trendon Watford",
-        "stat": "pts",
-        "delta": 1.1
-      }
-    ],
     "firstObservedAt": "2026-11-13T20:19:00.000Z",
     "statusChangedAt": "2026-11-13T20:19:00.000Z"
   },
@@ -511,9 +521,11 @@
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910063",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-30T04:00:00.000Z",
-    "reportTime": "2026-11-30T04:00:00.000Z",
+    "source": "ESPN",
+    "updatedAt": "2026-11-29T22:21Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
     "firstObservedAt": "2026-11-30T00:15:00.000Z",
     "statusChangedAt": "2026-11-30T00:15:00.000Z"
   },
@@ -619,62 +631,6 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "5142620",
-        "playerName": "Darius Acuff Jr.",
-        "stat": "pts",
-        "delta": 4
-      },
-      {
-        "playerId": "4065732",
-        "playerName": "De'Andre Hunter",
-        "stat": "pts",
-        "delta": 2.7
-      },
-      {
-        "playerId": "4594327",
-        "playerName": "Keegan Murray",
-        "stat": "pts",
-        "delta": 2.5
-      },
-      {
-        "playerId": "3155942",
-        "playerName": "Domantas Sabonis",
-        "stat": "pts",
-        "delta": 2.5
-      },
-      {
-        "playerId": "3155942",
-        "playerName": "Domantas Sabonis",
-        "stat": "reb",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4431679",
-        "playerName": "Precious Achiuwa",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
-        "playerId": "4066262",
-        "playerName": "Malik Monk",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
-        "playerId": "5106058",
-        "playerName": "Emanuel Sharp",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4395650",
-        "playerName": "Leaky Black",
-        "stat": "pts",
-        "delta": 0.6
-      }
-    ],
     "firstObservedAt": "2026-11-29T19:50:00.000Z",
     "statusChangedAt": "2026-11-29T19:50:00.000Z"
   },
@@ -744,12 +700,14 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910061",
-    "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-30T04:00:00.000Z",
-    "reportTime": "2026-11-30T04:00:00.000Z",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-11-29T22:24Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
     "firstObservedAt": "2026-11-30T00:15:00.000Z",
-    "statusChangedAt": "2026-11-30T00:15:00.000Z"
+    "statusChangedAt": "2026-11-29T22:24:00.000Z"
   },
   {
     "playerId": "4997537",
@@ -810,18 +768,5 @@
     ],
     "firstObservedAt": "2026-07-30T20:11:00.000Z",
     "statusChangedAt": "2026-07-30T20:11:00.000Z"
-  },
-  {
-    "playerId": "5107968",
-    "playerName": "Ja'Kobi Gillespie",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "gameId": "",
-    "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-11-30T04:00:00.000Z",
-    "reportTime": "2026-11-30T04:00:00.000Z",
-    "firstObservedAt": "2026-11-30T00:15:00.000Z",
-    "statusChangedAt": "2026-11-30T00:15:00.000Z"
   }
 ]
