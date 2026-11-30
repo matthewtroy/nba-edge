@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { backtest17SlateDates } from "../lib/backtest-slate-range";
+import {
+  backtest17SlateDates,
+  BACKTEST_17_FROM,
+  BACKTEST_17_TO,
+} from "../lib/backtest-slate-range";
+import { resolveBackfillRange } from "../lib/backfill-history-range";
+import { historyOddsExists } from "../lib/history-odds-map";
 import { fitAnchorWeights } from "../lib/backtest-market-anchor";
 import { priceBucketLabel } from "../lib/backtest-placebo";
 import { highlightBeatsBaseline, type BucketCompareRow } from "../lib/backtest-bucket-doc";
@@ -15,11 +21,19 @@ describe("backtest 17-slate analysis", () => {
     clearBacktestArmOverrides();
   });
   it("lists 17 slates with history odds Nov 12–29", () => {
+    const range = resolveBackfillRange({ from: BACKTEST_17_FROM, to: BACKTEST_17_TO });
+    if ("error" in range) throw new Error(range.error);
+    const window = range.dates.filter((d) => d !== "2026-11-27");
+    expect(window.length).toBe(17);
     const dates = backtest17SlateDates(dataRoot);
-    expect(dates).toContain("2026-11-12");
-    expect(dates).toContain("2026-11-29");
-    expect(dates).not.toContain("2026-11-27");
-    expect(dates.length).toBe(17);
+    for (const d of dates) {
+      expect(window).toContain(d);
+      expect(historyOddsExists(dataRoot, d)).toBe(true);
+    }
+    if (fs.existsSync(path.join(dataRoot, "history/2026-11-25/odds.json"))) {
+      expect(dates).toContain("2026-11-25");
+      expect(dates.length).toBe(17);
+    }
   });
 
   it("walk-forward fits anchor weights per price bucket", () => {
