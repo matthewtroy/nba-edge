@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T01:16:12.083Z",
+  "lastUpdated": "2026-11-30T03:47:47.059Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -46,8 +46,8 @@
     "Ja'Kobi Gillespie (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 137,
-  "modelSanityFailures": 30,
-  "formGuardExcludedCount": 472,
+  "modelSanityFailures": 22,
+  "formGuardExcludedCount": 366,
   "gameOddsPriceAge": {
     "401910061": "Prices from 8:13 am",
     "401910062": "Prices from 8:13 am",
@@ -61,18 +61,14 @@
   "whatChanged": [
     "Steven Adams out → Jabari Smith Jr. +3.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_10_45PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 355,
+      "total": 375,
       "priced": 0
     },
     "reb": {
-      "total": 356,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 65,
+      "total": 359,
       "priced": 0
     },
     "ast": {
@@ -80,22 +76,26 @@
       "priced": 0
     },
     "3pm": {
-      "total": 420,
+      "total": 417,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 71,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-11-30T01:16:12.127Z",
+    "ranAt": "2026-11-30T03:47:47.140Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 20→31 min (Δ+11.2)"
+        "why": "Derik Queen (Zion out) minutes Δup: 20→33 min (Δ+13.4)"
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE: Δ+18.3"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+16.3 fc=40"
       },
       "lac_beal": {
         "pass": false,
@@ -103,7 +103,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "no NYK pts leg (excl Hart)"
+        "why": "no NYK guard leg (excl Hart)"
       },
       "grimes_reaves": {
         "pass": true,

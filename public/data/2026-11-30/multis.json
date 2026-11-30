@@ -4,6 +4,226 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
+        "4433136-reb-10",
+        "4869342-reb-10",
+        "5037871-pts-15"
+      ],
+      "combinedProbability": 0.1715736,
+      "combinedFairPrice": 5.83,
+      "combinedTakeAt": 6.3,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 13.37,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 13.37,
+      "bookieTotals": {
+        "Sportsbet": 11.23,
+        "TAB": 8.16,
+        "Ladbrokes": 10.01,
+        "Neds": 10.01,
+        "PointsBet": 11.23,
+        "Betr": 13.37,
+        "Picklebet": 13.37,
+        "Bet Right": 13.37
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "3934719-pts-15"
+      ],
+      "combinedProbability": 0.678,
+      "combinedFairPrice": 1.47,
+      "combinedTakeAt": 1.59,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2,
+      "bookieTotals": {
+        "Sportsbet": 1.96,
+        "TAB": 1.95,
+        "Ladbrokes": 1.94,
+        "Neds": 1.94,
+        "PointsBet": 2,
+        "Unibet": 1.89,
+        "Betr": 1.95,
+        "Picklebet": 1.96,
+        "Bet Right": 1.96
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "legs": [
+        "4278053-pts-10",
+        "3908809-pts-20",
+        "3945274-pts-25",
+        "4433136-pts-10",
+        "4845367-pts-10",
+        "5104157-pts-20",
+        "4066383-pts-10",
+        "4566434-pts-20",
+        "4712849-pts-10",
+        "4869342-reb-5",
+        "3934719-pts-10",
+        "4433134-pts-20",
+        "4431767-pts-10",
+        "4277956-pts-10",
+        "4279888-pts-10",
+        "4066648-pts-10",
+        "4396907-pts-15",
+        "4594327-pts-10",
+        "5142620-ast-5"
+      ],
+      "combinedProbability": 0.03341636083178963,
+      "combinedFairPrice": 29.93,
+      "combinedTakeAt": 32.32,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 93.85,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 93.85,
+      "bookieTotals": {
+        "Ladbrokes": 93.85,
+        "Neds": 93.85
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910054",
+          "status": "included",
+          "legs": [
+            "4278053-pts-10",
+            "3908809-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910051",
+          "status": "included",
+          "legs": [
+            "3945274-pts-25",
+            "4433136-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910052",
+          "status": "included",
+          "legs": [
+            "4845367-pts-10",
+            "5104157-pts-20"
+          ]
+        },
+        {
+          "gameId": "401910053",
+          "status": "included",
+          "legs": [
+            "4066383-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910055",
+          "status": "included",
+          "legs": [
+            "4566434-pts-20",
+            "4712849-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910056",
+          "status": "included",
+          "legs": [
+            "4869342-reb-5",
+            "3934719-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910057",
+          "status": "included",
+          "legs": [
+            "4433134-pts-20",
+            "4431767-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910058",
+          "status": "included",
+          "legs": [
+            "4277956-pts-10",
+            "4279888-pts-10"
+          ]
+        },
+        {
+          "gameId": "401910059",
+          "status": "included",
+          "legs": [
+            "4066648-pts-10",
+            "4396907-pts-15"
+          ]
+        },
+        {
+          "gameId": "401910060",
+          "status": "included",
+          "legs": [
+            "4594327-pts-10",
+            "5142620-ast-5"
+          ]
+        }
+      ],
+      "summary": "10 games @ Ladbrokes (1 game @ 1 leg — no clash-free pair)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "4278053-pts-15",
+        "4601025-3pm-1"
+      ],
+      "combinedProbability": 0.48896,
+      "combinedFairPrice": 2.05,
+      "combinedTakeAt": 2.21,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 2.53,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 2.53,
+      "bookieTotals": {
+        "Sportsbet": 2.29,
+        "TAB": 2.17,
+        "Ladbrokes": 2.53,
+        "Neds": 2.53,
+        "PointsBet": 2.27,
+        "Betr": 2.24,
+        "Picklebet": 2.24,
+        "Bet Right": 2.24
+      },
+      "cardTier": "bronze",
+      "summary": "Heat @ Cavaliers · Value · bookie total $1.5–4"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5104157-pts-30",
+        "3992-pts-40"
+      ],
+      "combinedProbability": 0.027500000000000004,
+      "combinedFairPrice": 36.36,
+      "combinedTakeAt": 39.27,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 102.5,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 107.01,
+      "bookieTotals": {
+        "Sportsbet": 102.5
+      },
+      "summary": "2 legs · EV-ranked @ Sportsbet",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
         "5104157-pts-30",
         "4277956-3pm-2",
         "4566434-pts-25",
@@ -193,26 +413,6 @@
       "summary": "Pelicans @ Blazers · Value · bookie total $1.5–4"
     },
     {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
-        "5104157-pts-30",
-        "3992-pts-40"
-      ],
-      "combinedProbability": 0.03205,
-      "combinedFairPrice": 31.2,
-      "combinedTakeAt": 33.7,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 102.5,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 107.01,
-      "bookieTotals": {
-        "Sportsbet": 102.5
-      },
-      "summary": "2 legs · EV-ranked @ Sportsbet",
-      "cardTier": "bronze"
-    },
-    {
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
@@ -385,33 +585,6 @@
       "summary": "10 games @ TABtouch (2 games @ 1 leg — no clash-free pair)"
     },
     {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "legs": [
-        "4278053-pts-15",
-        "4601025-3pm-1"
-      ],
-      "combinedProbability": 0.48896,
-      "combinedFairPrice": 2.05,
-      "combinedTakeAt": 2.21,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 2.53,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 2.53,
-      "bookieTotals": {
-        "Sportsbet": 2.29,
-        "TAB": 2.17,
-        "Ladbrokes": 2.53,
-        "Neds": 2.53,
-        "PointsBet": 2.27,
-        "Betr": 2.24,
-        "Picklebet": 2.24,
-        "Bet Right": 2.24
-      },
-      "cardTier": "bronze",
-      "summary": "Heat @ Cavaliers · Value · bookie total $1.5–4"
-    },
-    {
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
@@ -432,33 +605,6 @@
         "Neds": 12.26
       },
       "summary": "4 starter main lines",
-      "cardTier": "radiant"
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "legs": [
-        "3934719-pts-15"
-      ],
-      "combinedProbability": 0.684,
-      "combinedFairPrice": 1.46,
-      "combinedTakeAt": 1.58,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 2,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2,
-      "bookieTotals": {
-        "Sportsbet": 1.96,
-        "TAB": 1.95,
-        "Ladbrokes": 1.94,
-        "Neds": 1.94,
-        "PointsBet": 2,
-        "Unibet": 1.89,
-        "Betr": 1.95,
-        "Picklebet": 1.96,
-        "Bet Right": 1.96
-      },
-      "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
     },
     {
@@ -509,13 +655,7 @@
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Gate: Victor Wembanyama has Check news; Jordan Poole has Check news; Franz Wagner has Check news (legs: Victor Wembanyama Over 34.5 pts, Jordan Poole Over 2.5 3PM, Franz Wagner Over 29.5 pts, Keyonte George Over 6.5 ast)",
-      "players": [
-        "Victor Wembanyama",
-        "Jordan Poole",
-        "Franz Wagner",
-        "Keyonte George"
-      ]
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Walker Kessler Over 9.5 reb @ Betr: next rung offered (1); Dyson Daniels Over 9.5 reb @ Betr: 1 higher rung(s), none priced; Dylan Harper Over 14.5 pts @ Betr: 1 higher rung(s), none priced)"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T01:16:06.983Z",
+  "lastUpdated": "2026-11-30T03:47:38.498Z",
   "oddsLastPulled": "2026-11-29T21:13:56.548Z",
   "sources": {
     "espn": "ok",
@@ -26,6 +26,7 @@
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -66,12 +67,9 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Ja'Kobi Gillespie (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
-  "q1ExclusionLog": [
-    "Kris Murray q1reb 2+: last-10 Q1 20% vs model 45%"
-  ],
   "modelSanityChecked": 195,
-  "modelSanityFailures": 61,
-  "formGuardExcludedCount": 637,
+  "modelSanityFailures": 54,
+  "formGuardExcludedCount": 495,
   "gameOddsPriceAge": {
     "401910051": "Prices from 8:13 am",
     "401910052": "Prices from 8:13 am",
@@ -86,70 +84,63 @@
   },
   "slateTipDate": "2026-11-30",
   "whatChanged": [
-    "Zach Edey out → Cam Spencer +1.6 pts",
-    "Yanic Konan Niederhauser out → Kobe Sanders +1.5 pts"
+    "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_10_45PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 603,
-      "priced": 435
+      "total": 577,
+      "priced": 438
     },
     "reb": {
-      "total": 468,
-      "priced": 319
+      "total": 469,
+      "priced": 329
     },
     "ast": {
-      "total": 323,
-      "priced": 204
-    },
-    "q1reb": {
-      "total": 77,
-      "priced": 0
+      "total": 340,
+      "priced": 236
     },
     "3pm": {
-      "total": 537,
-      "priced": 417
+      "total": 535,
+      "priced": 416
+    },
+    "q1reb": {
+      "total": 86,
+      "priced": 0
     }
   },
-  "gateViolations": [
-    "Booster: Victor Wembanyama has Check news",
-    "Booster: Jordan Poole has Check news",
-    "Booster: Franz Wagner has Check news",
-    "Cross-Game: leg fails cross SGM eligibility"
-  ],
   "spotCheck": {
-    "ranAt": "2026-11-30T01:16:07.082Z",
-    "passCount": 7,
-    "failCount": 1,
+    "ranAt": "2026-11-30T03:47:38.678Z",
+    "passCount": 6,
+    "failCount": 2,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 20→31 min (Δ+11.2)"
+        "why": "Derik Queen (Zion out) minutes Δup: 20→31 min (Δ+11.4)"
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE: Δ+18.3"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+16.3 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Draymond Green) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=3.6"
       },
       "nyk_hart": {
         "pass": true,
-        "why": "NYK beneficiary (Landry Shamet) Hart out confirmed: Δ+0.0"
+        "why": "NYK guard (Mikal Bridges) Hart out: Δ+8.0"
       },
       "grimes_reaves": {
         "pass": true,
-        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-2.8"
+        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-3.7"
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=4.4 p=0.78 reb line 7"
+        "why": "pool=true Δ=6.7 p=0.85 reb line 5"
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=5.9 min, spurious ABSENCE=false"
+        "why": "Δ=3.9 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -163,8 +154,8 @@
     "slateDate": "2026-11-30",
     "bookie": "Ladbrokes"
   },
-  "slatePublicationStatus": "official",
-  "slateStatusLabel": "Official · published 9:47pm",
+  "slatePublicationStatus": "locked_at_tip",
+  "slateStatusLabel": "Locked at tip",
   "injuriesAtTip": [
     {
       "playerId": "nae'qwan tomlin",
@@ -1392,6 +1383,226 @@
       ],
       "firstObservedAt": "2026-10-27T19:25:00.000Z",
       "statusChangedAt": "2026-10-27T19:25:00.000Z"
+    },
+    {
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
+      "teamId": "9",
+      "teamName": "Golden State Warriors",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-28T00:47Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4397040",
+          "playerName": "Brandon Williams",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "3102531",
+      "playerName": "Kristaps Porzingis",
+      "teamId": "9",
+      "teamName": "Golden State Warriors",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-06T21:26Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4432171",
+      "playerName": "Moses Moody",
+      "teamId": "9",
+      "teamName": "Golden State Warriors",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-16T16:14Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "6430",
+      "playerName": "Jimmy Butler III",
+      "teamId": "9",
+      "teamName": "Golden State Warriors",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-16T16:11Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "5108024",
+      "playerName": "Yanic Konan Niederhauser",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T21:02Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "6580",
+      "playerName": "Bradley Beal",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-15T01:03Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4396818",
+      "playerName": "Jordan Miller",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910059",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-08-26T20:04Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4432247",
+      "playerName": "Jaylen Clark",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910060",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T19:07Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "5157587",
+      "playerName": "Rocco Zikarsky",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910060",
+      "status": "Questionable",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T16:43Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4432816",
+      "playerName": "LaMelo Ball",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910060",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T01:13Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4594268",
+          "playerName": "Anthony Edwards",
+          "stat": "pts",
+          "delta": 3.9
+        },
+        {
+          "playerId": "4431671",
+          "playerName": "Jaden McDaniels",
+          "stat": "pts",
+          "delta": 2.6
+        },
+        {
+          "playerId": "4397002",
+          "playerName": "Ayo Dosunmu",
+          "stat": "pts",
+          "delta": 2.5
+        },
+        {
+          "playerId": "4433247",
+          "playerName": "Jonathan Kuminga",
+          "stat": "pts",
+          "delta": 1.9
+        },
+        {
+          "playerId": "4432847",
+          "playerName": "Terrence Shannon Jr.",
+          "stat": "pts",
+          "delta": 1.5
+        },
+        {
+          "playerId": "4592492",
+          "playerName": "Bones Hyland",
+          "stat": "pts",
+          "delta": 1.3
+        },
+        {
+          "playerId": "3136196",
+          "playerName": "Trey Lyles",
+          "stat": "pts",
+          "delta": 1
+        },
+        {
+          "playerId": "3032976",
+          "playerName": "Rudy Gobert",
+          "stat": "pts",
+          "delta": 1
+        },
+        {
+          "playerId": "4432247",
+          "playerName": "Jaylen Clark",
+          "stat": "pts",
+          "delta": 0.7
+        }
+      ]
+    },
+    {
+      "playerId": "3934673",
+      "playerName": "Donte DiVincenzo",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910060",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-24T17:10Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4594268",
+      "playerName": "Anthony Edwards",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910060",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-29T18:33Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
     }
   ],
   "reasonsAtTip": [
@@ -24234,6 +24445,5387 @@
         }
       ],
       "reasonLine": "3/12 Q1 at line"
+    },
+    {
+      "id": "3213-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+106 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #6 in allowing pts to centers (avg. 17.6)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+106 on avg) · Clippers rank #6 in allowing pts to centers (avg. 17.6)"
+    },
+    {
+      "id": "3213-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 reb last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 3.7 reb last 10 (season 3.8)"
+    },
+    {
+      "id": "3213-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+        }
+      ],
+      "reasonLine": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+    },
+    {
+      "id": "3213-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+        }
+      ],
+      "reasonLine": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+    },
+    {
+      "id": "3213-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+        }
+      ],
+      "reasonLine": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+    },
+    {
+      "id": "3213-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Clippers"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Clippers · 2/10 at this line"
+    },
+    {
+      "id": "3213-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Clippers"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Clippers"
+    },
+    {
+      "id": "4433149-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 6/10 at this line"
+    },
+    {
+      "id": "4433149-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 3/10 at this line"
+    },
+    {
+      "id": "4433149-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4433149-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4433149-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 2.1)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 1.7 3pm last 10 (season 2.1)"
+    },
+    {
+      "id": "4433149-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "5175737-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+91 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 18.5)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+91 on avg) · 9/10 at this line · Avg 17.1 pts last 10 (season 18.5)"
+    },
+    {
+      "id": "5175737-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 18.5)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+91 on avg) · Avg 17.1 pts last 10 (season 18.5)"
+    },
+    {
+      "id": "5175737-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 18.5)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+91 on avg) · Avg 17.1 pts last 10 (season 18.5)"
+    },
+    {
+      "id": "5175737-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+91 on avg)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+91 on avg)"
+    },
+    {
+      "id": "5175737-pts-25",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+91 on avg)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 37 vs Clippers"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+91 on avg) · Best this season: 37 vs Clippers"
+    },
+    {
+      "id": "5175737-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.6 reb, 12th of 107 forwards"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · 10/10 at this line · Averages 7.6 reb, 12th of 107 forwards"
+    },
+    {
+      "id": "5175737-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.6 reb, 12th of 107 forwards"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · 10/10 at this line · Averages 7.6 reb, 12th of 107 forwards"
+    },
+    {
+      "id": "5175737-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.6 reb, 12th of 107 forwards"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · 9/10 at this line · Averages 7.6 reb, 12th of 107 forwards"
+    },
+    {
+      "id": "5175737-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "5175737-reb-13",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "5175737-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10 (season 1.7)"
+        }
+      ],
+      "reasonLine": "Avg 1.3 3pm last 10 (season 1.7)"
+    },
+    {
+      "id": "5175737-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 6 vs Clippers"
+        }
+      ],
+      "reasonLine": "Best this season: 6 vs Clippers"
+    },
+    {
+      "id": "5175737-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 6 vs Clippers"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Best this season: 6 vs Clippers"
+    },
+    {
+      "id": "5175737-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.0 Q1 reb last 10"
+    },
+    {
+      "id": "5175737-q1reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/13 Q1 at line"
+    },
+    {
+      "id": "2990969-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.7 pts last 10 (season 7.2)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · 7/10 at this line · Avg 5.7 pts last 10 (season 7.2)"
+    },
+    {
+      "id": "2990969-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · 3/10 at this line"
+    },
+    {
+      "id": "2990969-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "2990969-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "2990969-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.4 3PA last 5 (3.8 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 3pm last 10 (season 1.3)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.4 3PA last 5 (3.8 season) · 7/10 at this line · Avg 1.2 3pm last 10 (season 1.3)"
+    },
+    {
+      "id": "2990969-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.4 3PA last 5 (3.8 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.4 3PA last 5 (3.8 season)"
+    },
+    {
+      "id": "2990969-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.4 3PA last 5 (3.8 season)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "More 3s: 4.4 3PA last 5 (3.8 season) · 2/10 at this line"
+    },
+    {
+      "id": "2990969-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.4 3PA last 5 (3.8 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.4 3PA last 5 (3.8 season)"
+    },
+    {
+      "id": "4397886-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+99 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #6 in allowing pts to centers (avg. 17.6)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.0 FGA last 5 (6.5 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+99 on avg) · Clippers rank #6 in allowing pts to centers (avg. 17.6) · More shots: 8.0 FGA last 5 (6.5 season)"
+    },
+    {
+      "id": "4397886-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+99 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #6 in allowing pts to centers (avg. 17.6)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.0 FGA last 5 (6.5 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+99 on avg) · Clippers rank #6 in allowing pts to centers (avg. 17.6) · More shots: 8.0 FGA last 5 (6.5 season)"
+    },
+    {
+      "id": "4397886-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+99 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #6 in allowing pts to centers (avg. 17.6)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.0 FGA last 5 (6.5 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+99 on avg) · Clippers rank #6 in allowing pts to centers (avg. 17.6) · More shots: 8.0 FGA last 5 (6.5 season)"
+    },
+    {
+      "id": "4397886-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.7 reb last 10 (season 7.1)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 6.7 reb last 10 (season 7.1) · Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "4397886-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 6.7 reb last 10 (season 7.1)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "Avg 6.7 reb last 10 (season 7.1) · Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "4397886-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "4397886-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "4397886-reb-13",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "4397886-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #3 in allowing ast to centers (avg. 4.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 24 min last 5 (19 season)"
+        }
+      ],
+      "reasonLine": "Clippers rank #3 in allowing ast to centers (avg. 4.2) · Playing more: 24 min last 5 (19 season)"
+    },
+    {
+      "id": "6589-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+106 on avg)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (4.0 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+106 on avg) · More shots: 4.6 FGA last 5 (4.0 season)"
+    },
+    {
+      "id": "6589-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 reb last 10 (season 4.5)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · 9/10 at this line · Avg 4.6 reb last 10 (season 4.5)"
+    },
+    {
+      "id": "6589-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · 6/10 at this line"
+    },
+    {
+      "id": "6589-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "6589-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "6589-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 6.3 ast, 3rd of 107 forwards"
+        }
+      ],
+      "reasonLine": "Averages 6.3 ast, 3rd of 107 forwards"
+    },
+    {
+      "id": "6589-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 6.3 ast, 3rd of 107 forwards"
+        }
+      ],
+      "reasonLine": "Averages 6.3 ast, 3rd of 107 forwards"
+    },
+    {
+      "id": "6589-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "6589-ast-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "6589-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 3.2 3PA last 5 (2.0 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 3.2 3PA last 5 (2.0 season)"
+    },
+    {
+      "id": "6589-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 3.2 3PA last 5 (2.0 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 3.2 3PA last 5 (2.0 season)"
+    },
+    {
+      "id": "6589-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 3.2 3PA last 5 (2.0 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 3.2 3PA last 5 (2.0 season)"
+    },
+    {
+      "id": "4066436-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 9.9 pts last 10 (season 9.8)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · Avg 9.9 pts last 10 (season 9.8)"
+    },
+    {
+      "id": "4066436-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+    },
+    {
+      "id": "4066436-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 3/10 at this line"
+    },
+    {
+      "id": "4066436-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 21 vs Clippers"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · Best this season: 21 vs Clippers"
+    },
+    {
+      "id": "4066436-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 10 (season 3.9)"
+        }
+      ],
+      "reasonLine": "Avg 3.2 reb last 10 (season 3.9)"
+    },
+    {
+      "id": "4066436-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.6 ast last 10 (season 3.3)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1) · 7/10 at this line · Avg 3.6 ast last 10 (season 3.3)"
+    },
+    {
+      "id": "4066436-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1) · 3/10 at this line"
+    },
+    {
+      "id": "4066436-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1) · 2/10 at this line"
+    },
+    {
+      "id": "4066436-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.5)"
+        }
+      ],
+      "reasonLine": "Avg 2.6 3pm last 10 (season 2.5)"
+    },
+    {
+      "id": "4066436-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.5)"
+        }
+      ],
+      "reasonLine": "Avg 2.6 3pm last 10 (season 2.5)"
+    },
+    {
+      "id": "4066436-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4066436-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 6 vs Clippers"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 6 vs Clippers · 3/10 at this line"
+    },
+    {
+      "id": "4066436-3pm-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 6 vs Clippers"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 6 vs Clippers · 2/10 at this line"
+    },
+    {
+      "id": "4066436-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/13 Q1 at line"
+    },
+    {
+      "id": "3134903-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+104 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.4 FGA last 5 (3.7 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+104 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · More shots: 4.4 FGA last 5 (3.7 season)"
+    },
+    {
+      "id": "3134903-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+104 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.4 FGA last 5 (3.7 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+104 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · More shots: 4.4 FGA last 5 (3.7 season)"
+    },
+    {
+      "id": "3134903-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4709138-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+94 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 9/10 at this line"
+    },
+    {
+      "id": "4709138-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+94 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 7/10 at this line"
+    },
+    {
+      "id": "4709138-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+94 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+    },
+    {
+      "id": "4709138-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 4.3 reb last 10 (season 4.6)"
+        }
+      ],
+      "reasonLine": "Avg 4.3 reb last 10 (season 4.6)"
+    },
+    {
+      "id": "4709138-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 8 vs Clippers"
+        }
+      ],
+      "reasonLine": "Best this season: 8 vs Clippers"
+    },
+    {
+      "id": "4709138-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4709138-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4709138-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 8 vs Clippers"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1) · Best this season: 8 vs Clippers"
+    },
+    {
+      "id": "4709138-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.8 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "Avg 2.8 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "4709138-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.8 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.8 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "4709138-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "7/10 at this line"
+    },
+    {
+      "id": "4709138-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4709138-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/13 Q1 at line"
+    },
+    {
+      "id": "4897262-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.0 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · More shots: 7.0 FGA last 5 (6.1 season)"
+    },
+    {
+      "id": "4897262-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.0 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · More shots: 7.0 FGA last 5 (6.1 season)"
+    },
+    {
+      "id": "4897262-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.0 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · More shots: 7.0 FGA last 5 (6.1 season)"
+    },
+    {
+      "id": "4897262-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Clippers"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1) · Best this season: 3 vs Clippers"
+    },
+    {
+      "id": "4897262-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4897262-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.2)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 1.1 3pm last 10 (season 1.2)"
+    },
+    {
+      "id": "4997536-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.8 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.9 pts last 10 (season 7.5)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · More shots: 7.6 FGA last 5 (5.8 season) · Avg 7.9 pts last 10 (season 7.5)"
+    },
+    {
+      "id": "4997536-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.8 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · More shots: 7.6 FGA last 5 (5.8 season)"
+    },
+    {
+      "id": "4997536-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.8 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · More shots: 7.6 FGA last 5 (5.8 season)"
+    },
+    {
+      "id": "4997536-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+102 on avg)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.8 season)"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+102 on avg) · More shots: 7.6 FGA last 5 (5.8 season)"
+    },
+    {
+      "id": "4997536-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.1 reb last 10 (season 4.0)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7) · Avg 4.1 reb last 10 (season 4.0)"
+    },
+    {
+      "id": "4997536-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "4997536-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "4997536-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+        }
+      ],
+      "reasonLine": "Clippers rank #7 in allowing reb to forwards (avg. 7.7)"
+    },
+    {
+      "id": "4997536-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.4 season)"
+    },
+    {
+      "id": "4997536-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.4 season)"
+    },
+    {
+      "id": "4997536-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.4 season)"
+    },
+    {
+      "id": "4997536-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.4 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.4 season)"
+    },
+    {
+      "id": "4397040-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "5/6 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 5/6 at this line"
+    },
+    {
+      "id": "4397040-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Golden State Warriors projected 110 (+100 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing pts to guards (avg. 18.3)"
+        },
+        {
+          "type": "form",
+          "text": "3/6 at this line"
+        }
+      ],
+      "reasonLine": "Golden State Warriors projected 110 (+100 on avg) · Clippers rank #4 in allowing pts to guards (avg. 18.3) · 3/6 at this line"
+    },
+    {
+      "id": "4397040-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Clippers"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Clippers"
+    },
+    {
+      "id": "4397040-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4397040-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Clippers rank #4 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4397040-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 2 vs Clippers"
+        },
+        {
+          "type": "form",
+          "text": "2/6 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 2 vs Clippers · 2/6 at this line"
+    },
+    {
+      "id": "4397040-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 2 vs Clippers"
+        }
+      ],
+      "reasonLine": "Best this season: 2 vs Clippers"
+    },
+    {
+      "id": "3913176-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+90 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "form",
+          "text": "3/3 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+90 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 3/3 at this line"
+    },
+    {
+      "id": "3913176-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+90 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "form",
+          "text": "3/3 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+90 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 3/3 at this line"
+    },
+    {
+      "id": "3913176-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+90 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+90 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+    },
+    {
+      "id": "3913176-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/3 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.7 reb last 3"
+        }
+      ],
+      "reasonLine": "3/3 at this line · Avg 5.7 reb last 3"
+    },
+    {
+      "id": "3913176-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/3 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.7 reb last 3"
+        }
+      ],
+      "reasonLine": "3/3 at this line · Avg 5.7 reb last 3"
+    },
+    {
+      "id": "3913176-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "1/3 at this line"
+        }
+      ],
+      "reasonLine": "1/3 at this line"
+    },
+    {
+      "id": "3913176-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "3/3 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 ast last 3"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5) · 3/3 at this line · Avg 3.7 ast last 3"
+    },
+    {
+      "id": "3913176-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "3913176-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "2991139-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+99 on avg)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 5+ in all 3 vs Warriors (avg 10.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 pts last 10 (season 6.8)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+99 on avg) · Hit 5+ in all 3 vs Warriors (avg 10.0) · Avg 6.0 pts last 10 (season 6.8)"
+    },
+    {
+      "id": "2991139-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+99 on avg)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 pts 10+ vs Warriors"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+99 on avg) · 2 of 3 pts 10+ vs Warriors"
+    },
+    {
+      "id": "2991139-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.2 reb last 10 (season 4.1)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 4.2 reb last 10 (season 4.1)"
+    },
+    {
+      "id": "2991139-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 3+ in all 3 vs Warriors (avg 6.7)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · Hit 3+ in all 3 vs Warriors (avg 6.7) · 8/10 at this line"
+    },
+    {
+      "id": "2991139-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 ast 5+ vs Warriors"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · 2 of 3 ast 5+ vs Warriors"
+    },
+    {
+      "id": "2991139-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "Meeting avg 6.7 ast vs Warriors (3 meetings)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · Meeting avg 6.7 ast vs Warriors (3 meetings)"
+    },
+    {
+      "id": "2991139-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.2 season)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 1+ vs Warriors"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.2 season) · 2 of 3 3pm 1+ vs Warriors"
+    },
+    {
+      "id": "2991139-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 2.8 3PA last 5 (2.2 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 2.8 3PA last 5 (2.2 season)"
+    },
+    {
+      "id": "3448-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3448-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3448-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · 6/10 at this line · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3448-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · 5/10 at this line"
+    },
+    {
+      "id": "3448-pts-25",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg)"
+    },
+    {
+      "id": "3448-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2) · 10/10 at this line · Avg 5.1 reb last 10 (season 5.2)"
+    },
+    {
+      "id": "3448-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2) · 6/10 at this line · Avg 5.1 reb last 10 (season 5.2)"
+    },
+    {
+      "id": "3448-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+    },
+    {
+      "id": "3448-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+    },
+    {
+      "id": "3448-reb-13",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+    },
+    {
+      "id": "3448-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3448-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 1.8)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 2.0 3pm last 10 (season 1.8)"
+    },
+    {
+      "id": "3448-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 1.8)"
+        }
+      ],
+      "reasonLine": "Avg 2.0 3pm last 10 (season 1.8)"
+    },
+    {
+      "id": "3448-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3448-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "3448-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/13 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "9/13 Q1 at line · Avg 2.3 Q1 reb last 10"
+    },
+    {
+      "id": "4066648-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 10+ in all 3 vs Warriors (avg 20.0)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · Hit 10+ in all 3 vs Warriors (avg 20.0)"
+    },
+    {
+      "id": "4066648-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 pts 15+ vs Warriors"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 2 of 3 pts 15+ vs Warriors"
+    },
+    {
+      "id": "4066648-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 pts 20+ vs Warriors"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 2 of 3 pts 20+ vs Warriors"
+    },
+    {
+      "id": "4066648-pts-25",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+91 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+91 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+    },
+    {
+      "id": "4066648-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 3+ vs Warriors"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.3 reb last 10 (season 6.6)"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 3+ vs Warriors · Avg 6.3 reb last 10 (season 6.6)"
+    },
+    {
+      "id": "4066648-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 5+ vs Warriors"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.3 reb last 10 (season 6.6)"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 5+ vs Warriors · 7/10 at this line · Avg 6.3 reb last 10 (season 6.6)"
+    },
+    {
+      "id": "4066648-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4066648-reb-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4066648-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5) · 4/10 at this line"
+    },
+    {
+      "id": "4066648-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4066648-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4066648-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 1+ in all 3 vs Warriors (avg 3.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · Hit 1+ in all 3 vs Warriors (avg 3.0) · Avg 2.3 3pm last 10"
+    },
+    {
+      "id": "4066648-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "h2h",
+          "text": "Hit 2+ in all 3 vs Warriors (avg 3.0)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · Hit 2+ in all 3 vs Warriors (avg 3.0) · 7/10 at this line"
+    },
+    {
+      "id": "4066648-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 3+ vs Warriors"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · 2 of 3 3pm 3+ vs Warriors · 4/10 at this line"
+    },
+    {
+      "id": "4066648-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 4 vs Warriors"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · Best this season: 4 vs Warriors · 3/10 at this line"
+    },
+    {
+      "id": "4066648-3pm-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "4066648-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/12 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "8/12 Q1 at line · Avg 2.3 Q1 reb last 10"
+    },
+    {
+      "id": "4396907-pts-15",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+86 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 20.4 pts last 10 (season 20.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+86 on avg) · 8/10 at this line · Avg 20.4 pts last 10 (season 20.1)"
+    },
+    {
+      "id": "4396907-pts-20",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+86 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 20.4 pts last 10 (season 20.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+86 on avg) · 6/10 at this line · Avg 20.4 pts last 10 (season 20.1)"
+    },
+    {
+      "id": "4396907-pts-25",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+86 on avg)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+86 on avg)"
+    },
+    {
+      "id": "4396907-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4396907-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4396907-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.5 ast, 14th of 221 guards"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · Averages 6.5 ast, 14th of 221 guards"
+    },
+    {
+      "id": "4396907-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.5 ast, 14th of 221 guards"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · Averages 6.5 ast, 14th of 221 guards"
+    },
+    {
+      "id": "4396907-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · 6/10 at this line"
+    },
+    {
+      "id": "4396907-ast-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4396907-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.0 3PA last 5 (6.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.5)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.0 3PA last 5 (6.9 season) · 10/10 at this line · Avg 2.6 3pm last 10 (season 2.5)"
+    },
+    {
+      "id": "4396907-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.0 3PA last 5 (6.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.6 3pm last 10 (season 2.5)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.0 3PA last 5 (6.9 season) · 9/10 at this line · Avg 2.6 3pm last 10 (season 2.5)"
+    },
+    {
+      "id": "4396907-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.0 3PA last 5 (6.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "More 3s: 8.0 3PA last 5 (6.9 season) · 6/10 at this line"
+    },
+    {
+      "id": "4396907-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.0 3PA last 5 (6.9 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.0 3PA last 5 (6.9 season)"
+    },
+    {
+      "id": "4396907-3pm-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.0 3PA last 5 (6.9 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 8.0 3PA last 5 (6.9 season)"
+    },
+    {
+      "id": "4396907-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/13 Q1 at line"
+    },
+    {
+      "id": "3936099-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+97 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 pts 5+ vs Warriors"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+97 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 2 of 3 pts 5+ vs Warriors"
+    },
+    {
+      "id": "3936099-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+97 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+97 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+    },
+    {
+      "id": "3936099-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 3+ vs Warriors"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 4.2)"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 3+ vs Warriors · 7/10 at this line · Avg 3.5 reb last 10 (season 4.2)"
+    },
+    {
+      "id": "3936099-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "2 of 3 reb 5+ vs Warriors"
+        }
+      ],
+      "reasonLine": "2 of 3 reb 5+ vs Warriors"
+    },
+    {
+      "id": "3936099-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 7 vs Warriors"
+        }
+      ],
+      "reasonLine": "Best this season: 7 vs Warriors"
+    },
+    {
+      "id": "3936099-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "3936099-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "h2h",
+          "text": "2 of 3 3pm 1+ vs Warriors"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 3pm last 10 (season 1.3)"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · 2 of 3 3pm 1+ vs Warriors · Avg 1.2 3pm last 10 (season 1.3)"
+    },
+    {
+      "id": "3936099-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "3936099-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2) · 2/10 at this line"
+    },
+    {
+      "id": "3936099-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "3936099-q1reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/12 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/12 Q1 at line"
+    },
+    {
+      "id": "4432170-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+99 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+99 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1) · 6/10 at this line"
+    },
+    {
+      "id": "4432170-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+99 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+99 on avg) · Warriors rank #9 in allowing pts to forwards (avg. 18.1)"
+    },
+    {
+      "id": "4432170-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.4 reb last 10 (season 4.5)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.4 reb last 10 (season 4.5)"
+    },
+    {
+      "id": "4432170-reb-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 8 vs Warriors"
+        }
+      ],
+      "reasonLine": "Best this season: 8 vs Warriors"
+    },
+    {
+      "id": "4432170-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "Warriors rank #10 in allowing ast to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4432170-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #7 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "5108024-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+103 on avg)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+103 on avg)"
+    },
+    {
+      "id": "5108024-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        },
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2) · 3/5 at this line"
+    },
+    {
+      "id": "5108024-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing reb to centers (avg. 12.2)"
+    },
+    {
+      "id": "5106258-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+100 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.6 pts last 10 (season 6.5)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+100 on avg) · Avg 6.6 pts last 10 (season 6.5)"
+    },
+    {
+      "id": "5106258-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+100 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+100 on avg) · 4/10 at this line"
+    },
+    {
+      "id": "5106258-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "5106258-3pm-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4702352-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+98 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+98 on avg) · 6/10 at this line"
+    },
+    {
+      "id": "4702352-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+98 on avg)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 16 vs Warriors"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+98 on avg) · Best this season: 16 vs Warriors"
+    },
+    {
+      "id": "4702352-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Warriors"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Warriors · 3/10 at this line"
+    },
+    {
+      "id": "4702352-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · 4/10 at this line"
+    },
+    {
+      "id": "4702352-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4702352-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 4 vs Warriors"
+        }
+      ],
+      "reasonLine": "Best this season: 4 vs Warriors"
+    },
+    {
+      "id": "4702352-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 4 vs Warriors"
+        }
+      ],
+      "reasonLine": "Best this season: 4 vs Warriors"
+    },
+    {
+      "id": "4065778-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+98 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.9 pts last 10 (season 8.3)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+98 on avg) · Avg 7.9 pts last 10 (season 8.3)"
+    },
+    {
+      "id": "4065778-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+98 on avg)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+98 on avg)"
+    },
+    {
+      "id": "4065778-reb-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.7 reb last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "Avg 3.7 reb last 10 (season 3.8)"
+    },
+    {
+      "id": "4065778-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4065778-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · 6/10 at this line"
+    },
+    {
+      "id": "4065778-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4065778-ast-7",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "4065778-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.8 3pm last 10 (season 2.0)"
+        }
+      ],
+      "reasonLine": "Avg 1.8 3pm last 10 (season 2.0)"
+    },
+    {
+      "id": "4065778-3pm-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4065778-3pm-4",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4065778-q1reb-2",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/12 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/12 Q1 at line"
+    },
+    {
+      "id": "5254165-pts-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+96 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.0 pts last 10 (season 9.5)"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+96 on avg) · Avg 10.0 pts last 10 (season 9.5)"
+    },
+    {
+      "id": "5254165-pts-10",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "LA Clippers projected 106 (+96 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "LA Clippers projected 106 (+96 on avg) · 6/10 at this line"
+    },
+    {
+      "id": "5254165-reb-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5254165-ast-3",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1) · 4/10 at this line"
+    },
+    {
+      "id": "5254165-ast-5",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+        }
+      ],
+      "reasonLine": "Warriors rank #5 in allowing ast to guards (avg. 5.1)"
+    },
+    {
+      "id": "5254165-3pm-1",
+      "gameId": "401910059",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10"
+        }
+      ],
+      "reasonLine": "Avg 1.1 3pm last 10"
+    },
+    {
+      "id": "4431679-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+98 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "8/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 9 (season 8.0)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+98 on avg) · 8/9 at this line · Avg 7.1 pts last 9 (season 8.0)"
+    },
+    {
+      "id": "4431679-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+98 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+98 on avg)"
+    },
+    {
+      "id": "4431679-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 9 (season 6.0)"
+        }
+      ],
+      "reasonLine": "8/9 at this line · Avg 5.3 reb last 9 (season 6.0)"
+    },
+    {
+      "id": "4431679-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 9 (season 6.0)"
+        }
+      ],
+      "reasonLine": "Avg 5.3 reb last 9 (season 6.0)"
+    },
+    {
+      "id": "4431679-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/9 at this line"
+        }
+      ],
+      "reasonLine": "3/9 at this line"
+    },
+    {
+      "id": "4431679-reb-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/9 at this line"
+        }
+      ],
+      "reasonLine": "2/9 at this line"
+    },
+    {
+      "id": "5142620-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+83 on avg)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.5 pts, 10th of 221 guards"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+83 on avg) · Averages 23.5 pts, 10th of 221 guards"
+    },
+    {
+      "id": "5142620-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+83 on avg)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.5 pts, 10th of 221 guards"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+83 on avg) · Averages 23.5 pts, 10th of 221 guards"
+    },
+    {
+      "id": "5142620-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+83 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+83 on avg)"
+    },
+    {
+      "id": "5142620-pts-30",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+83 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+83 on avg)"
+    },
+    {
+      "id": "5142620-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 10 (season 3.3)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.2 reb last 10 (season 3.3)"
+    },
+    {
+      "id": "5142620-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.5 ast, 6th of 221 guards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 7.5 ast, 6th of 221 guards"
+    },
+    {
+      "id": "5142620-ast-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 7.5 ast last 10 (season 7.8)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.5 ast, 6th of 221 guards"
+        }
+      ],
+      "reasonLine": "Avg 7.5 ast last 10 (season 7.8) · Averages 7.5 ast, 6th of 221 guards"
+    },
+    {
+      "id": "5142620-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "Avg 2.9 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "5142620-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.9 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "5142620-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "7/10 at this line"
+    },
+    {
+      "id": "4395650-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+101 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+101 on avg)"
+    },
+    {
+      "id": "4395650-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+101 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+101 on avg) · 2/10 at this line"
+    },
+    {
+      "id": "4395650-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "7/10 at this line"
+    },
+    {
+      "id": "4395650-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4395650-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 10 (season 1.5)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 1.3 3pm last 10 (season 1.5)"
+    },
+    {
+      "id": "4395650-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4395650-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4433174-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+102 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+102 on avg) · 4/10 at this line"
+    },
+    {
+      "id": "4433174-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.0 reb last 10 (season 5.1)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 5.0 reb last 10 (season 5.1)"
+    },
+    {
+      "id": "4433174-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.0 reb last 10 (season 5.1)"
+        }
+      ],
+      "reasonLine": "Avg 5.0 reb last 10 (season 5.1)"
+    },
+    {
+      "id": "4433174-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4433174-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Timberwolves rank #8 in allowing ast to centers (avg. 3.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Timberwolves rank #8 in allowing ast to centers (avg. 3.7) · 3/10 at this line"
+    },
+    {
+      "id": "4065732-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+90 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 16.0 pts last 10"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+90 on avg) · Avg 16.0 pts last 10"
+    },
+    {
+      "id": "4065732-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+90 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 16.0 pts last 10"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+90 on avg) · 6/10 at this line · Avg 16.0 pts last 10"
+    },
+    {
+      "id": "4065732-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+90 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+90 on avg) · 3/10 at this line"
+    },
+    {
+      "id": "4065732-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+90 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+90 on avg)"
+    },
+    {
+      "id": "4065732-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 4.8 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 4.8 reb last 10"
+    },
+    {
+      "id": "4065732-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4065732-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4065732-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.0 3pm last 10"
+    },
+    {
+      "id": "4065732-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10"
+        }
+      ],
+      "reasonLine": "Avg 2.0 3pm last 10"
+    },
+    {
+      "id": "4066262-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+97 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.6 pts last 10 (season 9.4)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+97 on avg) · 7/10 at this line · Avg 7.6 pts last 10 (season 9.4)"
+    },
+    {
+      "id": "4066262-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+97 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+97 on avg)"
+    },
+    {
+      "id": "4066262-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4066262-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 ast last 10 (season 3.9)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.7 ast last 10 (season 3.9)"
+    },
+    {
+      "id": "4066262-ast-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4066262-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4594327-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+93 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "8/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.8 pts last 9"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+93 on avg) · 8/9 at this line · Avg 12.8 pts last 9"
+    },
+    {
+      "id": "4594327-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+93 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+93 on avg)"
+    },
+    {
+      "id": "4594327-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+93 on avg)"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+93 on avg)"
+    },
+    {
+      "id": "4594327-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 4.8 reb last 9"
+        }
+      ],
+      "reasonLine": "Avg 4.8 reb last 9"
+    },
+    {
+      "id": "4594327-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/9 at this line"
+        }
+      ],
+      "reasonLine": "4/9 at this line"
+    },
+    {
+      "id": "4594327-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.3 3pm last 9"
+        }
+      ],
+      "reasonLine": "Avg 1.3 3pm last 9"
+    },
+    {
+      "id": "4594327-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        }
+      ],
+      "reasonLine": "6/9 at this line"
+    },
+    {
+      "id": "4594327-q1reb-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/9 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/9 Q1 at line"
+    },
+    {
+      "id": "3064440-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+88 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.4 pts last 10"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+88 on avg) · 10/10 at this line · Avg 18.4 pts last 10"
+    },
+    {
+      "id": "3064440-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+88 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.4 pts last 10"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+88 on avg) · Avg 18.4 pts last 10"
+    },
+    {
+      "id": "3064440-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+88 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+88 on avg)"
+    },
+    {
+      "id": "3064440-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+88 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+88 on avg)"
+    },
+    {
+      "id": "3064440-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.3 reb last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 4.3 reb last 10"
+    },
+    {
+      "id": "3064440-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3064440-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.7 3pm last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 2.7 3pm last 10"
+    },
+    {
+      "id": "3064440-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.7 3pm last 10"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.7 3pm last 10"
+    },
+    {
+      "id": "3064440-3pm-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "3155942-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+91 on avg) · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3155942-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+91 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+91 on avg) · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3155942-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+91 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.4 pts last 10 (season 14.8)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+91 on avg) · 7/10 at this line · Avg 15.4 pts last 10 (season 14.8)"
+    },
+    {
+      "id": "3155942-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+91 on avg)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+91 on avg) · 3/10 at this line"
+    },
+    {
+      "id": "3155942-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+91 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+91 on avg)"
+    },
+    {
+      "id": "3155942-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 12.4 reb, 3rd of 107 forwards"
+        }
+      ],
+      "reasonLine": "Averages 12.4 reb, 3rd of 107 forwards"
+    },
+    {
+      "id": "3155942-reb-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.4 reb, 3rd of 107 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 12.4 reb, 3rd of 107 forwards"
+    },
+    {
+      "id": "3155942-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 4.6 ast, 10th of 107 forwards"
+        }
+      ],
+      "reasonLine": "Averages 4.6 ast, 10th of 107 forwards"
+    },
+    {
+      "id": "3155942-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "3155942-q1reb-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/11 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "8/11 Q1 at line · Avg 3.5 Q1 reb last 10"
+    },
+    {
+      "id": "3155942-q1reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 3.5 Q1 reb last 10"
+    },
+    {
+      "id": "5106058-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Sacramento Kings projected 106 (+101 on avg)"
+        }
+      ],
+      "reasonLine": "Sacramento Kings projected 106 (+101 on avg)"
+    },
+    {
+      "id": "5106058-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.8 3PA last 5 (3.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.3)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.8 3PA last 5 (3.7 season) · 7/10 at this line · Avg 1.1 3pm last 10 (season 1.3)"
+    },
+    {
+      "id": "5106058-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.8 3PA last 5 (3.7 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.8 3PA last 5 (3.7 season)"
+    },
+    {
+      "id": "5106058-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.8 3PA last 5 (3.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "More 3s: 4.8 3PA last 5 (3.7 season) · 2/10 at this line"
+    },
+    {
+      "id": "5106058-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More 3s: 4.8 3PA last 5 (3.7 season)"
+        }
+      ],
+      "reasonLine": "More 3s: 4.8 3PA last 5 (3.7 season)"
+    },
+    {
+      "id": "3032976-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+106 on avg)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.3 pts last 10 (season 8.4)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+106 on avg) · Avg 8.3 pts last 10 (season 8.4)"
+    },
+    {
+      "id": "3032976-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+106 on avg)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+106 on avg)"
+    },
+    {
+      "id": "3032976-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+106 on avg)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+106 on avg)"
+    },
+    {
+      "id": "3032976-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.6 reb, 9th of 44 centers"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 8.6 reb, 9th of 44 centers"
+    },
+    {
+      "id": "3032976-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 8.6 reb, 9th of 44 centers"
+        }
+      ],
+      "reasonLine": "Averages 8.6 reb, 9th of 44 centers"
+    },
+    {
+      "id": "3032976-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 8.6 reb, 9th of 44 centers"
+        }
+      ],
+      "reasonLine": "Averages 8.6 reb, 9th of 44 centers"
+    },
+    {
+      "id": "3032976-reb-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "3032976-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "3032976-q1reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/13 Q1 at line"
+    },
+    {
+      "id": "4397002-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.7 pts last 10 (season 20.2)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+94 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · Avg 19.7 pts last 10 (season 20.2)"
+    },
+    {
+      "id": "4397002-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+94 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 8/10 at this line"
+    },
+    {
+      "id": "4397002-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+94 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 5/10 at this line"
+    },
+    {
+      "id": "4397002-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+94 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 3/10 at this line"
+    },
+    {
+      "id": "4397002-pts-30",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+94 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+94 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7)"
+    },
+    {
+      "id": "4397002-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "Avg 3.5 reb last 10 (season 3.8)"
+    },
+    {
+      "id": "4397002-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 ast last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5) · Avg 3.2 ast last 10 (season 3.8)"
+    },
+    {
+      "id": "4397002-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4397002-ast-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4397002-ast-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4397002-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.0 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 9/10 at this line · Avg 3.0 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "4397002-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.0 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 8/10 at this line · Avg 3.0 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "4397002-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 5/10 at this line"
+    },
+    {
+      "id": "4397002-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 5/10 at this line"
+    },
+    {
+      "id": "4397002-3pm-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+    },
+    {
+      "id": "4397002-q1reb-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/13 Q1 at line"
+    },
+    {
+      "id": "4397002-q1reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/13 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/13 Q1 at line"
+    },
+    {
+      "id": "4592492-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+103 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+103 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 10/10 at this line"
+    },
+    {
+      "id": "4592492-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+103 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+103 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 6/10 at this line"
+    },
+    {
+      "id": "4592492-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+103 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+103 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7)"
+    },
+    {
+      "id": "4592492-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 ast last 10 (season 3.2)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5) · Avg 3.5 ast last 10 (season 3.2)"
+    },
+    {
+      "id": "4592492-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4592492-ast-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4592492-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 9/10 at this line · Avg 2.3 3pm last 10"
+    },
+    {
+      "id": "4592492-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · Avg 2.3 3pm last 10"
+    },
+    {
+      "id": "4592492-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 5/10 at this line"
+    },
+    {
+      "id": "4592492-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8) · 3/10 at this line"
+    },
+    {
+      "id": "4592492-3pm-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+    },
+    {
+      "id": "5279133-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+111 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+111 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+    },
+    {
+      "id": "5279133-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.4 reb last 10 (season 5.5)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 5.4 reb last 10 (season 5.5)"
+    },
+    {
+      "id": "5279133-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.4 reb last 10 (season 5.5)"
+        }
+      ],
+      "reasonLine": "Avg 5.4 reb last 10 (season 5.5)"
+    },
+    {
+      "id": "4433247-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 8/10 at this line"
+    },
+    {
+      "id": "4433247-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 5/10 at this line"
+    },
+    {
+      "id": "4433247-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+    },
+    {
+      "id": "4433247-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.8)"
+        }
+      ],
+      "reasonLine": "Avg 5.1 reb last 10 (season 5.8)"
+    },
+    {
+      "id": "4433247-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.1 reb last 10 (season 5.8)"
+        }
+      ],
+      "reasonLine": "Avg 5.1 reb last 10 (season 5.8)"
+    },
+    {
+      "id": "4433247-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4433247-q1reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/12 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/12 Q1 at line"
+    },
+    {
+      "id": "3136196-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+108 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+108 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 8/10 at this line"
+    },
+    {
+      "id": "3136196-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+108 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+108 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · Former team vs Kings"
+    },
+    {
+      "id": "3136196-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.1 reb last 10 (season 4.6)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 4.1 reb last 10 (season 4.6)"
+    },
+    {
+      "id": "3136196-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "3136196-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Former team vs Kings"
+    },
+    {
+      "id": "3136196-reb-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Former team vs Kings"
+    },
+    {
+      "id": "3136196-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Former team vs Kings"
+    },
+    {
+      "id": "3136196-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Former team vs Kings"
+    },
+    {
+      "id": "3136196-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 3pm last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 1.2 3pm last 10"
+    },
+    {
+      "id": "3136196-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "3136196-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Former team vs Kings"
+    },
+    {
+      "id": "3136196-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Kings"
+        }
+      ],
+      "reasonLine": "Former team vs Kings"
+    },
+    {
+      "id": "4431671-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+95 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+95 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 10/10 at this line"
+    },
+    {
+      "id": "4431671-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+95 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+95 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 8/10 at this line"
+    },
+    {
+      "id": "4431671-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+95 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 20.6 pts, 13th of 107 forwards"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+95 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · Averages 20.6 pts, 13th of 107 forwards"
+    },
+    {
+      "id": "4431671-pts-25",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+95 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+95 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 3/10 at this line"
+    },
+    {
+      "id": "4431671-pts-30",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+95 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #6 in allowing pts to forwards (avg. 18.6)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+95 on avg) · Kings rank #6 in allowing pts to forwards (avg. 18.6) · 2/10 at this line"
+    },
+    {
+      "id": "4431671-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.8 reb last 10"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 6.8 reb last 10"
+    },
+    {
+      "id": "4431671-reb-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.8 reb last 10"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 6.8 reb last 10"
+    },
+    {
+      "id": "4431671-reb-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4431671-reb-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4431671-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 ast last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 3.7 ast last 10 (season 3.8)"
+    },
+    {
+      "id": "4431671-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4431671-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 1.8)"
+        }
+      ],
+      "reasonLine": "Avg 2.0 3pm last 10 (season 1.8)"
+    },
+    {
+      "id": "4431671-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4431671-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4431671-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4432847-pts-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · 10/10 at this line"
+    },
+    {
+      "id": "4432847-pts-10",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.5 pts last 10"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7) · Avg 13.5 pts last 10"
+    },
+    {
+      "id": "4432847-pts-15",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7)"
+    },
+    {
+      "id": "4432847-pts-20",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Minnesota Timberwolves projected 115 (+101 on avg)"
+        },
+        {
+          "type": "matchup",
+          "text": "Kings rank #3 in allowing pts to guards (avg. 18.7)"
+        }
+      ],
+      "reasonLine": "Minnesota Timberwolves projected 115 (+101 on avg) · Kings rank #3 in allowing pts to guards (avg. 18.7)"
+    },
+    {
+      "id": "4432847-reb-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.3 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 3.3 reb last 10"
+    },
+    {
+      "id": "4432847-ast-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.4 ast last 10"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5) · 8/10 at this line · Avg 3.4 ast last 10"
+    },
+    {
+      "id": "4432847-ast-5",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5) · 2/10 at this line"
+    },
+    {
+      "id": "4432847-ast-7",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+        }
+      ],
+      "reasonLine": "Kings rank #1 in allowing ast to guards (avg. 5.5)"
+    },
+    {
+      "id": "4432847-3pm-1",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+    },
+    {
+      "id": "4432847-3pm-2",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+    },
+    {
+      "id": "4432847-3pm-3",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+    },
+    {
+      "id": "4432847-3pm-4",
+      "gameId": "401910060",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
+        }
+      ],
+      "reasonLine": "Kings rank #5 in allowing 3s to guards (avg. 2.8)"
     }
   ],
   "reasonsFrozenFrom": {

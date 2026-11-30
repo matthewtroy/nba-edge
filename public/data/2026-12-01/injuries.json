@@ -31,7 +31,7 @@
         "playerId": "3064514",
         "playerName": "Julius Randle",
         "stat": "pts",
-        "delta": 1.4
+        "delta": 1.5
       },
       {
         "playerId": "4278104",
@@ -207,6 +207,21 @@
     ],
     "firstObservedAt": "2026-11-26T23:53:00.000Z",
     "statusChangedAt": "2026-11-26T23:53:00.000Z"
+  },
+  {
+    "playerId": "4592427",
+    "playerName": "Spencer Jones",
+    "teamId": "7",
+    "teamName": "Denver Nuggets",
+    "gameId": "401910062",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-11-30T03:39Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-30T03:39:00.000Z",
+    "statusChangedAt": "2026-11-30T03:39:00.000Z"
   },
   {
     "playerId": "3157465",
@@ -432,7 +447,13 @@
         "playerId": "5144091",
         "playerName": "Jeremiah Fears",
         "stat": "pts",
-        "delta": 3
+        "delta": 2.9
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "stat": "pts",
+        "delta": 2.8
       },
       {
         "playerId": "4277956",
@@ -447,12 +468,6 @@
         "delta": 2.8
       },
       {
-        "playerId": "4397136",
-        "playerName": "Saddiq Bey",
-        "stat": "pts",
-        "delta": 2.7
-      },
-      {
         "playerId": "4869780",
         "playerName": "Derik Queen",
         "stat": "pts",
@@ -465,14 +480,14 @@
         "delta": 1.3
       },
       {
-        "playerId": "3907497",
-        "playerName": "Dejounte Murray",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
         "playerId": "4703115",
         "playerName": "Jaron Pierre Jr.",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3907497",
+        "playerName": "Dejounte Murray",
         "stat": "pts",
         "delta": 1.2
       },
@@ -565,8 +580,8 @@
     "gameId": "401910063",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-30T01:00:00.000Z",
-    "reportTime": "2026-11-30T01:00:00.000Z",
+    "updatedAt": "2026-11-30T03:45:00.000Z",
+    "reportTime": "2026-11-30T03:45:00.000Z",
     "firstObservedAt": "2026-11-30T00:15:00.000Z",
     "statusChangedAt": "2026-11-30T00:15:00.000Z"
   },
@@ -677,25 +692,25 @@
         "playerId": "5142620",
         "playerName": "Darius Acuff Jr.",
         "stat": "pts",
-        "delta": 4.1
-      },
-      {
-        "playerId": "4065732",
-        "playerName": "De'Andre Hunter",
-        "stat": "pts",
-        "delta": 2.8
-      },
-      {
-        "playerId": "3155942",
-        "playerName": "Domantas Sabonis",
-        "stat": "pts",
-        "delta": 2.5
+        "delta": 4
       },
       {
         "playerId": "4594327",
         "playerName": "Keegan Murray",
         "stat": "pts",
-        "delta": 2.4
+        "delta": 2.6
+      },
+      {
+        "playerId": "3155942",
+        "playerName": "Domantas Sabonis",
+        "stat": "pts",
+        "delta": 2.6
+      },
+      {
+        "playerId": "4065732",
+        "playerName": "De'Andre Hunter",
+        "stat": "pts",
+        "delta": 2.6
       },
       {
         "playerId": "3155942",
@@ -713,19 +728,19 @@
         "playerId": "4066262",
         "playerName": "Malik Monk",
         "stat": "pts",
-        "delta": 1.2
+        "delta": 1.1
+      },
+      {
+        "playerId": "4395650",
+        "playerName": "Leaky Black",
+        "stat": "pts",
+        "delta": 0.7
       },
       {
         "playerId": "5106058",
         "playerName": "Emanuel Sharp",
         "stat": "pts",
         "delta": 0.7
-      },
-      {
-        "playerId": "4395650",
-        "playerName": "Leaky Black",
-        "stat": "pts",
-        "delta": 0.6
       }
     ],
     "firstObservedAt": "2026-11-29T19:50:00.000Z",
@@ -799,8 +814,8 @@
     "gameId": "401910061",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-30T01:00:00.000Z",
-    "reportTime": "2026-11-30T01:00:00.000Z",
+    "updatedAt": "2026-11-30T03:45:00.000Z",
+    "reportTime": "2026-11-30T03:45:00.000Z",
     "firstObservedAt": "2026-11-30T00:15:00.000Z",
     "statusChangedAt": "2026-11-30T00:15:00.000Z"
   },
@@ -872,8 +887,8 @@
     "gameId": "",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-11-30T01:00:00.000Z",
-    "reportTime": "2026-11-30T01:00:00.000Z",
+    "updatedAt": "2026-11-30T03:45:00.000Z",
+    "reportTime": "2026-11-30T03:45:00.000Z",
     "firstObservedAt": "2026-11-30T00:15:00.000Z",
     "statusChangedAt": "2026-11-30T00:15:00.000Z"
   }
