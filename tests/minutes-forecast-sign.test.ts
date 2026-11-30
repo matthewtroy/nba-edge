@@ -68,8 +68,7 @@ describe("minutes sign / absence redistribution", () => {
     });
 
     expect(fc.get("s1")!.forecastMinutes).toBe(0);
-    // Soft until rotation floor invariant (commit after shadow flag); ceilings can leave <240.
-    expect(teamMinutesTotal(fc)).toBeGreaterThan(210);
+    expect(teamMinutesTotal(fc)).toBeGreaterThan(220);
     expect(teamMinutesTotal(fc)).toBeLessThanOrEqual(TEAM_MINUTES_TOTAL + 0.5);
     const b1 = fc.get("b1")!;
     const c2 = fc.get("c2")!;

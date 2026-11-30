@@ -2,11 +2,13 @@
 
 export type PositionBucket = "guard" | "wing" | "big";
 
-function tokenBucket(token: string): PositionBucket {
+function tokenBucket(token: string): PositionBucket | "forward" {
   const t = token.toUpperCase().trim();
   if (t === "C" || t === "PF" || t.includes("F-C") || t === "F/C") return "big";
   if (t === "PG" || t === "SG" || t === "G" || t.endsWith("-G")) return "guard";
-  if (t === "SF" || t === "F" || t === "GF" || t === "G-F" || t === "F-G") return "wing";
+  if (t === "SF" || t === "GF" || t === "G-F" || t === "F-G") return "wing";
+  /** Bare F is ambiguous (wing vs big) — split in weights. */
+  if (t === "F") return "forward";
   if (t.includes("G")) return "guard";
   if (t.includes("C")) return "big";
   return "wing";
@@ -19,7 +21,13 @@ export function positionBucketWeights(pos: string): Record<PositionBucket, numbe
   const keys = parts.length ? parts : [raw];
   const w: Record<PositionBucket, number> = { guard: 0, wing: 0, big: 0 };
   for (const k of keys) {
-    w[tokenBucket(k)] += 1;
+    const b = tokenBucket(k);
+    if (b === "forward") {
+      w.wing += 0.5;
+      w.big += 0.5;
+    } else {
+      w[b] += 1;
+    }
   }
   const sum = w.guard + w.wing + w.big;
   if (sum < 1e-6) {

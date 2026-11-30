@@ -164,12 +164,7 @@ export function normalizeTeamMinutesTo240(
     if (total < TEAM_MINUTES_TOTAL - 0.5) {
       const room = TEAM_MINUTES_TOTAL - total;
       let addPool = pool.filter((f) => f.situation === "return_ramp" ? false : true);
-      if (opts?.teamHasOut) {
-        const benef = addPool.filter(
-          (f) => f.situation === "absence_beneficiary" || f.delta > 0.05
-        );
-        if (benef.length) addPool = benef;
-      }
+      // Prefer beneficiaries when topping up, but fall back to all available so total can reach 240.
       const addBase = addPool.reduce((s, f) => s + f.forecastMinutes, 0);
       for (const f of addPool) {
         const add =
@@ -225,12 +220,7 @@ export function normalizeTeamMinutesTo240(
       );
       if (cap < 0.01) break;
       for (const f of pool) {
-        if (
-          f.situation === "return_ramp" ||
-          (f.situation !== "absence_beneficiary" && f.delta <= 0.05)
-        ) {
-          continue;
-        }
+        if (f.situation === "return_ramp") continue;
         const playerCap = capFor(f.playerId);
         const head = Math.min(
           room * ((playerCap - f.forecastMinutes) / cap),
@@ -258,7 +248,7 @@ export function normalizeTeamMinutesTo240(
     for (let pass = 0; pass < 6 && room > 0.05; pass++) {
       const headroom = pool.map((f) => ({
         f,
-        head: Math.max(0, 40 - f.forecastMinutes),
+        head: Math.max(0, capFor(f.playerId) - f.forecastMinutes),
       }));
       const cap = headroom.reduce((s, h) => s + h.head, 0);
       if (cap < 0.01) break;
@@ -530,7 +520,8 @@ export function buildTeamMinutesForecast(
   };
 
   applyReturnRamps();
-  normalizeTeamMinutesTo240(forecasts, { teamHasOut: false, ceilings });
+  // Keep baseline floors for available players — never strip to zero to fund ceilings.
+  normalizeTeamMinutesTo240(forecasts, { teamHasOut: true, ceilings });
   applyReturnRamps();
 
   const ceilingsFinal = ceilingMap(forecasts, input.gameLogsByPlayer, outsByBucket);
@@ -543,10 +534,59 @@ export function buildTeamMinutesForecast(
         outsByBucket.get(bucket) ?? 0
       );
     f.forecastMinutes = Math.min(f.forecastMinutes, cap);
+  }
+
+  enforceAvailableRotationFloor(forecasts, input);
+  const ceilingsAfterFloor = ceilingMap(forecasts, input.gameLogsByPlayer, outsByBucket);
+  normalizeTeamMinutesTo240(forecasts, { teamHasOut: true, ceilings: ceilingsAfterFloor });
+  enforceAvailableRotationFloor(forecasts, input);
+
+  for (const f of forecasts.values()) {
     f.delta = Math.round((f.forecastMinutes - f.baselineMinutes) * 10) / 10;
   }
 
   return forecasts;
+}
+
+/**
+ * Available rotation players (≥8 mpg recent, pPlay) must not fall below 50% baseline
+ * without a stated reason; never emit 0 — clamp + log, or throw if still zero.
+ */
+export function enforceAvailableRotationFloor(
+  forecasts: Map<string, PlayerMinutesForecast>,
+  input: TeamMinutesForecastInput
+): void {
+  const violations: string[] = [];
+  for (const f of forecasts.values()) {
+    if (f.pPlayTonight < 0.01) continue;
+    const logs = input.gameLogsByPlayer.get(f.playerId) ?? [];
+    if (!isCurrentRotation(logs) && !input.includePlayerIds?.has(f.playerId)) continue;
+    if (f.baselineMinutes < 8) continue;
+    const floor = 0.5 * f.baselineMinutes;
+    const hasReason =
+      f.reasonChain.length > 0 ||
+      f.situation === "return_ramp" ||
+      f.situation === "absence_beneficiary";
+    if (f.forecastMinutes + 0.05 >= floor) continue;
+    if (!hasReason || f.forecastMinutes < 0.5) {
+      const clamped = Math.max(floor, f.situation === "return_ramp" ? f.forecastMinutes : floor);
+      console.warn(
+        `minutes forecast: ${f.playerName} (${f.playerId}) ${f.forecastMinutes.toFixed(1)} < 50% baseline ${f.baselineMinutes.toFixed(1)}; clamping to ${clamped.toFixed(1)}`
+      );
+      f.forecastMinutes = clamped;
+      if (!f.reasonChain.some((c) => /rotation floor/i.test(c))) {
+        f.reasonChain.push(`Rotation floor: held ≥50% baseline (${floor.toFixed(0)} min)`);
+      }
+    }
+    if (f.forecastMinutes < 0.5 && f.pPlayTonight > 0.01) {
+      violations.push(`${f.playerName} still ${f.forecastMinutes.toFixed(1)} min`);
+    }
+  }
+  if (violations.length) {
+    throw new Error(
+      `minutes forecast: zero/near-zero available rotation players: ${violations.join("; ")}`
+    );
+  }
 }
 
 export function teamMinutesTotal(forecasts: Map<string, PlayerMinutesForecast>): number {
