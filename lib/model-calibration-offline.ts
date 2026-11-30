@@ -3,12 +3,24 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { readHistoryOddsMap, readHistoryInjuries } from "./history-odds-map.js";
-import type { HistoryLeg, InjuryEntry, MultiBet, PickLeg, SlateGame } from "./types.js";
+import { readHistorySlate } from "./history-slate.js";
+import type {
+  HistoryLeg,
+  InjuryEntry,
+  MultiBet,
+  PickLeg,
+  PlayerGameLog,
+  SlateGame,
+} from "./types.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
-import type { PlayerPositionRankMap } from "./player-position-rank.js";
-import type { TrackingCacheFile } from "./player-tracking-cache.js";
 import { stampLegacyLogSources } from "./game-log-cache.js";
+import { buildDefenseRatings } from "./defense-ratings.js";
+import {
+  buildPlayerPositionRanks,
+  type PlayerPositionRankMap,
+} from "./player-position-rank.js";
+import { pitScopedGameLogCache } from "./point-in-time-audit.js";
 import { runModel, type ModelPlayer } from "../scripts/model-engine.js";
 import { parseOddsKey } from "./odds.js";
 import { bestHistoryQuoteForKey, historyQuotePrice } from "./history-odds-quote.js";
@@ -103,6 +115,52 @@ function buildOddsFromPicks(picks: PickLeg[]): {
   return { oddsMap, allOddsMap };
 }
 
+function mulberry32(seed: number): () => number {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shufflePlayerLogsAmongRoster(
+  players: ModelPlayer[],
+  slateDate: string
+): Map<string, PlayerGameLog[]> {
+  const rng = mulberry32(
+    [...slateDate].reduce((s, c) => s + c.charCodeAt(0), 0) ^ players.length
+  );
+  const pools = players.map((p) => [...p.gameLogs]);
+  for (let i = pools.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pools[i], pools[j]] = [pools[j]!, pools[i]!];
+  }
+  const out = new Map<string, PlayerGameLog[]>();
+  players.forEach((p, i) => out.set(p.id, pools[i]!));
+  return out;
+}
+
+function playerMetaFromPicks(
+  picks: PickLeg[],
+  slate: SlateGame[],
+  cache: GameLogCacheFile
+): Map<string, { teamId: string; position?: string }> {
+  const meta = new Map<string, { teamId: string; position?: string }>();
+  for (const leg of picks) {
+    if (meta.has(leg.playerId)) continue;
+    const game = slate.find((g) => g.id === leg.gameId);
+    if (!game) continue;
+    const home = game.homeTeam === leg.team;
+    meta.set(leg.playerId, {
+      teamId: home ? game.homeTeamId : game.awayTeamId,
+      position: cache[leg.playerId]?.position,
+    });
+  }
+  return meta;
+}
+
 function playersFromPicks(
   picks: PickLeg[],
   slate: SlateGame[],
@@ -135,30 +193,49 @@ function playersFromPicks(
   return out;
 }
 
+export type RunOfflineSlateOpts = {
+  dataRoot?: string;
+  /** Permute game logs across slate players — placebo / anti-leak check. */
+  shufflePlayerLogs?: boolean;
+};
+
 export function runOfflineSlate(
   date: string,
   cache: GameLogCacheFile,
-  opts?: { dataRoot?: string }
+  opts?: RunOfflineSlateOpts
 ): {
   picks: PickLeg[];
   multis: MultiBet[];
   slate: SlateGame[];
 } {
   const dataRoot = opts?.dataRoot ?? ROOT;
-  const slate = readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
+  let slate: SlateGame[];
+  try {
+    slate = readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
+  } catch {
+    const histSlate = readHistorySlate(dataRoot, date);
+    if (!histSlate?.length) throw new Error(`no slate for ${date}`);
+    slate = histSlate;
+  }
   const historyInj = readHistoryInjuries<InjuryEntry[]>(dataRoot, date);
   const injuries =
     historyInj ??
     readJsonLocalOrBranch<InjuryEntry[]>(dataRoot, `public/data/${date}/injuries.json`);
   const published = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);
-  const defense = JSON.parse(fromDataBranch("public/data/defense-ratings.json")) as DefenseRatingsBundle;
-  const positionRanksRaw = tryFromData("public/data/player-position-ranks.json");
-  const positionRanks = positionRanksRaw
-    ? (JSON.parse(positionRanksRaw) as PlayerPositionRankMap)
-    : undefined;
-  const trackingRaw = tryFromData(`public/data/tracking/${date}.json`);
+  const slateGameIds = new Set(slate.map((g) => g.id));
+  const pitCache = pitScopedGameLogCache(cache, date, slateGameIds);
+  const playerMeta = playerMetaFromPicks(published, slate, pitCache);
+  const defense: DefenseRatingsBundle = buildDefenseRatings(pitCache, playerMeta);
+  const positionRanks: PlayerPositionRankMap | undefined = buildPlayerPositionRanks(
+    pitCache,
+    playerMeta
+  );
   const oddsAt = published[0]?.oddsPulledAt ?? new Date().toISOString();
-  const players = playersFromPicks(published, slate, cache);
+  let players = playersFromPicks(published, slate, pitCache);
+  if (opts?.shufflePlayerLogs) {
+    const shuffled = shufflePlayerLogsAmongRoster(players, date);
+    players = players.map((p) => ({ ...p, gameLogs: shuffled.get(p.id) ?? p.gameLogs }));
+  }
   const rosterIds = new Set(players.map((p) => p.id));
   const { oddsMap, allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, published);
 

@@ -49,6 +49,15 @@ export interface BacktestHistoryFile {
   decision: BacktestDecisionMeta;
   combined: Record<string, EvidenceBucketTotals>;
   note?: string;
+  placebos?: { pass: boolean; checks: { id: string; pass: boolean; detail: string }[] };
+  baselineBuckets?: {
+    bucket: string;
+    legs: number;
+    hits: number;
+    hitRate: number;
+    roi: number;
+    medianPrice: number;
+  }[];
 }
 
 export interface BacktestLatestPointer {

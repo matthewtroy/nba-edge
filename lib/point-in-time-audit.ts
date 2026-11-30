@@ -1,3 +1,5 @@
+import type { GameLogCacheFile } from "./game-log-cache.js";
+import { stampLegacyLogSources } from "./game-log-cache.js";
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "./types.js";
 
 /** Earliest scheduled tip on slate date (UTC ISO). */
@@ -70,6 +72,27 @@ export function buildPitLogsMap(
   const out = new Map<string, PlayerGameLog[]>();
   for (const [id, logs] of cacheLogs) {
     out.set(id, filterLogsPointInTime(logs, slateDate, slateGameIds));
+  }
+  return out;
+}
+
+/** Rebuild cache rows with logs visible only before slate tip (and never on-slate game ids). */
+export function pitScopedGameLogCache(
+  cache: GameLogCacheFile,
+  slateDate: string,
+  slateGameIds?: Set<string>
+): GameLogCacheFile {
+  const out: GameLogCacheFile = {};
+  for (const [id, row] of Object.entries(cache)) {
+    if (!row) continue;
+    out[id] = {
+      ...row,
+      logs: filterLogsPointInTime(
+        stampLegacyLogSources(row.logs ?? []),
+        slateDate,
+        slateGameIds
+      ),
+    };
   }
   return out;
 }

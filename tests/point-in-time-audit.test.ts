@@ -6,6 +6,34 @@ import {
 } from "../lib/point-in-time-audit";
 
 describe("point-in-time audit", () => {
+  it("filterLogsPointInTime drops on-slate game id even when date is before slate YMD", () => {
+    const logs: PlayerGameLog[] = [
+      {
+        gameId: "target",
+        date: "2026-11-27",
+        minutes: 20,
+        pts: 1,
+        reb: 1,
+        ast: 1,
+        threes: 0,
+        source: "espn",
+      },
+      {
+        gameId: "older",
+        date: "2026-11-25",
+        minutes: 22,
+        pts: 1,
+        reb: 1,
+        ast: 1,
+        threes: 0,
+        source: "espn",
+      },
+    ];
+    const filtered = filterLogsPointInTime(logs, "2026-11-28", new Set(["target"]));
+    expect(filtered).toHaveLength(1);
+    expect(filtered[0]!.gameId).toBe("older");
+  });
+
   it("filterLogsPointInTime drops game date on or after slate", () => {
     const logs: PlayerGameLog[] = [
       { gameId: "a", date: "2026-11-27", minutes: 20, pts: 1, reb: 1, ast: 1, threes: 0, source: "espn" },

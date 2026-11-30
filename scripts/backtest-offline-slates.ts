@@ -8,6 +8,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { runBacktestHistory } from "../lib/backtest-history.js";
 import type { BacktestArmMetrics } from "../lib/backtest-file.js";
+import { loadGameLogCache } from "../lib/game-log-cache.js";
+import { historyLegsFromData } from "../lib/model-calibration-offline.js";
+import { runBacktestPlacebos } from "../lib/backtest-placebo.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
@@ -52,6 +55,29 @@ async function main(): Promise<void> {
     now: new Date(`${to}T12:00:00Z`),
   });
 
+  let historyLegs: import("../lib/types.js").HistoryLeg[] = [];
+  try {
+    historyLegs = historyLegsFromData();
+  } catch {
+    const hp = path.join(dataRoot, "history.json");
+    if (fs.existsSync(hp)) {
+      historyLegs = (JSON.parse(fs.readFileSync(hp, "utf8")) as { legs: typeof historyLegs }).legs;
+    }
+  }
+  const cache = loadGameLogCache(dataRoot);
+  const { suite, baselineBuckets } = runBacktestPlacebos({
+    dates,
+    dataRoot,
+    historyLegs,
+    cache,
+    liveArm: report.live,
+  });
+  report.placebos = suite;
+  report.baselineBuckets = baselineBuckets;
+  for (const c of suite.checks) {
+    console.log(`placebo ${c.id}: ${c.pass ? "PASS" : "FAIL"} · ${c.detail}`);
+  }
+
   const outEvidence = path.join(dataRoot, "evidence", `backtest-${from}-${to}.json`);
   fs.mkdirSync(path.dirname(outEvidence), { recursive: true });
   fs.writeFileSync(outEvidence, JSON.stringify(report, null, 2));
@@ -73,6 +99,7 @@ async function main(): Promise<void> {
   );
   console.log(`wrote ${outEvidence}`);
   console.log(`wrote ${storePath}`);
+  if (!suite.pass) process.exit(1);
 }
 
 main().catch((e) => {

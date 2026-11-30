@@ -98,8 +98,20 @@ function runArmForRange(
         for (const [id, row] of Object.entries(cache)) {
           if (row?.logs?.length) logsFromCache.set(id, row.logs);
         }
-        const pitLogs = buildPitLogsMap(logsFromCache, date);
-        assertPointInTimeInputs({ slateDate: date, slate, logsByPlayer: pitLogs, injuries, picks });
+        const slateGameIds = new Set(slate.map((g) => g.id));
+        const pitLogs = buildPitLogsMap(logsFromCache, date, slateGameIds);
+        const pitCheck = assertPointInTimeInputs({
+          slateDate: date,
+          slate,
+          logsByPlayer: pitLogs,
+          injuries,
+          picks,
+        });
+        if (!pitCheck.ok) {
+          throw new Error(
+            `PIT audit failed slate ${date}: ${pitCheck.violations.slice(0, 3).join("; ")}`
+          );
+        }
 
         selectionByDate[date] = officialCardSelectionFingerprint(multis);
         const slateBets = countOfficialCardBets(multis);

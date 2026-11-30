@@ -12,6 +12,10 @@ import { runBacktestHistory, persistBacktestResults } from "../lib/backtest-hist
 import { buildHistoryOddsForRange, loadEspnSlateGames } from "../lib/history-build-run.js";
 import { historyOddsExists } from "../lib/history-odds-map.js";
 import type { BacktestArmMetrics } from "../lib/backtest-file.js";
+import { loadGameLogCache } from "../lib/game-log-cache.js";
+import { historyLegsFromData } from "../lib/model-calibration-offline.js";
+import { runBacktestPlacebos } from "../lib/backtest-placebo.js";
+import { slateDatesWithPicks } from "../lib/backtest-slate-dates.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
@@ -71,6 +75,34 @@ async function main(): Promise<void> {
   }
 
   const report = runBacktestHistory({ from, to, dataRoot });
+  let historyLegs: import("../lib/types.js").HistoryLeg[] = [];
+  try {
+    historyLegs = historyLegsFromData();
+  } catch {
+    /* optional local history.json */
+  }
+  const cache = loadGameLogCache(dataRoot);
+  const placeboDates = slateDatesWithPicks(dataRoot, report.slates);
+  if (!placeboDates.length) {
+    console.warn("backtest: no slates with picks — skipping placebo suite");
+    process.exit(0);
+  }
+  const { suite, baselineBuckets } = runBacktestPlacebos({
+    dates: placeboDates,
+    dataRoot,
+    historyLegs,
+    cache,
+    liveArm: report.live,
+  });
+  report.placebos = suite;
+  report.baselineBuckets = baselineBuckets;
+  for (const c of suite.checks) {
+    console.log(`placebo ${c.id}: ${c.pass ? "PASS" : "FAIL"} · ${c.detail}`);
+  }
+  if (!suite.pass) {
+    console.error("backtest: placebo suite failed — refusing persist");
+    process.exit(1);
+  }
   const paths = persistBacktestResults(dataRoot, report);
   const scored = range.dates.filter((d) => historyOddsExists(dataRoot, d)).length;
 
