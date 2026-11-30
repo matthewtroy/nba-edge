@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T10:13:05.878Z",
+  "lastUpdated": "2026-11-30T10:31:45.067Z",
   "oddsLastPulled": "2026-11-29T21:13:56.548Z",
   "sources": {
     "espn": "ok",
@@ -26,7 +26,7 @@
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): top modeled delta +1.3 pts on Darius Garland (below display threshold)",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -67,7 +67,7 @@
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 53,
-  "formGuardExcludedCount": 511,
+  "formGuardExcludedCount": 514,
   "gameOddsPriceAge": {
     "401910051": "Prices from 8:13 am",
     "401910052": "Prices from 8:13 am",
@@ -85,15 +85,15 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_05_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_05_30AM.pdf",
   "pricedLegCounts": {
+    "pts": {
+      "total": 581,
+      "priced": 447
+    },
     "reb": {
       "total": 494,
       "priced": 346
-    },
-    "pts": {
-      "total": 576,
-      "priced": 443
     },
     "ast": {
       "total": 351,
@@ -109,9 +109,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-11-30T10:13:05.990Z",
-    "passCount": 6,
-    "failCount": 2,
+    "ranAt": "2026-11-30T10:31:45.202Z",
+    "passCount": 7,
+    "failCount": 1,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -119,15 +119,15 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+16.3 fc=40"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.0 fc=36"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=3.6"
+        "pass": true,
+        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=1.9 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
-        "why": "NYK guard (Mikal Bridges) Hart out: Δ+8.0"
+        "why": "NYK guard (Landry Shamet) Hart out: Δ+4.8"
       },
       "grimes_reaves": {
         "pass": true,
