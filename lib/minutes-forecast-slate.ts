@@ -105,7 +105,7 @@ export function buildMinutesForecastsForPicks(
       };
     });
     const teamInj = injuries.filter(
-      (i) => i.teamName === team && (!i.gameId || i.gameId === gameId)
+      (i) => i.teamName === team && rosterIds.has(i.playerId)
     );
     const fc = buildTeamMinutesForecast({
       teamId: team,

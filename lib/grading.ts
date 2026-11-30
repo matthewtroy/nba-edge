@@ -1,8 +1,34 @@
 import type { PickLeg, HistoryJson, HistoryLeg, CalibrationBucket } from "./types.js";
 
+export type MilestoneBox = {
+  minutes: number;
+  pts: number;
+  reb: number;
+  ast: number;
+  threes: number;
+  stl?: number;
+  blk?: number;
+  q1?: { pts: number; reb: number; ast: number };
+};
+
+export function milestoneStatCount(box: MilestoneBox): number {
+  const cats = [box.pts, box.reb, box.ast, box.stl ?? 0, box.blk ?? 0];
+  return cats.filter((v) => v >= 10).length;
+}
+
+export function milestoneStatLine(box: MilestoneBox): string {
+  const parts: string[] = [];
+  if (box.pts >= 10) parts.push(`${box.pts} pts`);
+  if (box.reb >= 10) parts.push(`${box.reb} reb`);
+  if (box.ast >= 10) parts.push(`${box.ast} ast`);
+  if ((box.stl ?? 0) >= 10) parts.push(`${box.stl} stl`);
+  if ((box.blk ?? 0) >= 10) parts.push(`${box.blk} blk`);
+  return parts.join(" · ") || `${box.pts}/${box.reb}/${box.ast}`;
+}
+
 export function gradeLegFromBox(
   leg: PickLeg,
-  box: { minutes: number; pts: number; reb: number; ast: number; threes: number; q1?: { pts: number; reb: number; ast: number } }
+  box: MilestoneBox
 ): "hit" | "miss" | "void" {
   if (box.minutes <= 0) return "void";
   let val = 0;
@@ -29,11 +55,10 @@ export function gradeLegFromBox(
       val = box.q1?.ast ?? 0;
       break;
     case "dd": {
-      const cats = [box.pts >= 10, box.reb >= 10, box.ast >= 10].filter(Boolean).length;
-      return cats >= 2 ? "hit" : "miss";
+      return milestoneStatCount(box) >= 2 ? "hit" : "miss";
     }
     case "td":
-      return box.pts >= 10 && box.reb >= 10 && box.ast >= 10 ? "hit" : "miss";
+      return milestoneStatCount(box) >= 3 ? "hit" : "miss";
     default:
       return "miss";
   }

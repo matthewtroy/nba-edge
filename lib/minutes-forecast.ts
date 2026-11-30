@@ -1,6 +1,7 @@
 import type { InjuryEntry, InjuryStatus, PlayerGameLog, PlayerProfile } from "./types.js";
 import { projectedMinutes, logsForModelRates } from "./baseline.js";
 import { isOutOrDoubtful } from "./injury-match.js";
+import { isCurrentRotation } from "./rotation.js";
 import { teammateReturnProbability } from "./role-risk.js";
 import { findInjuryForPlayer } from "./injury-match.js";
 import { playerLastName } from "./player-last-name.js";
@@ -29,6 +30,17 @@ function positionGroup(pos: string): "guard" | "wing" | "big" {
   return "wing";
 }
 
+function absorbsForOutPosition(
+  beneficiary: string,
+  absent: string
+): boolean {
+  const b = positionGroup(beneficiary);
+  const a = positionGroup(absent);
+  if (b === a) return true;
+  if ((b === "big" || b === "wing") && (a === "big" || a === "wing")) return true;
+  return false;
+}
+
 export function pPlayTonight(
   inj: InjuryEntry | undefined,
   rosterPresent: boolean
@@ -46,7 +58,7 @@ function baselineMinutesForPlayer(logs: PlayerGameLog[]): number {
   return projectedMinutes(logs);
 }
 
-function missedTeamGamesStreak(logs: PlayerGameLog[], teamGameIds: string[]): number {
+export function missedTeamGamesStreak(logs: PlayerGameLog[], teamGameIds: string[]): number {
   let streak = 0;
   for (const gid of teamGameIds.slice(0, 15)) {
     if (playerAbsentInGame(logs, gid)) streak += 1;
@@ -121,7 +133,8 @@ function availableForecasts(
 }
 
 export function normalizeTeamMinutesTo240(
-  forecasts: Map<string, PlayerMinutesForecast>
+  forecasts: Map<string, PlayerMinutesForecast>,
+  opts?: { teamHasOut?: boolean }
 ): void {
   for (const f of forecasts.values()) {
     if (f.pPlayTonight < 0.01) {
@@ -147,14 +160,32 @@ export function normalizeTeamMinutesTo240(
     }
 
     if (total > TEAM_MINUTES_TOTAL + 0.5) {
-      const scale = TEAM_MINUTES_TOTAL / total;
-      for (const f of pool) {
-        const scaled = Math.round(f.forecastMinutes * scale * 10) / 10;
-        if (f.situation === "absence_beneficiary") {
-          f.forecastMinutes = Math.max(scaled, f.baselineMinutes);
-        } else {
-          f.forecastMinutes = scaled;
+      let excess = total - TEAM_MINUTES_TOTAL;
+      const protectedIds = new Set(
+        pool.filter((f) => f.situation === "absence_beneficiary").map((f) => f.playerId)
+      );
+      const trimPool = pool.filter((f) => !protectedIds.has(f.playerId));
+      const trimCap = trimPool.reduce(
+        (s, f) => s + Math.max(0, f.forecastMinutes - (opts?.teamHasOut ? f.baselineMinutes : 0)),
+        0
+      );
+      if (trimCap > 0.5) {
+        for (const f of trimPool) {
+          const floor = opts?.teamHasOut ? f.baselineMinutes : 0;
+          const headroom = Math.max(0, f.forecastMinutes - floor);
+          const take = (excess * headroom) / trimCap;
+          f.forecastMinutes = Math.max(floor, f.forecastMinutes - take);
         }
+      } else {
+        const scale = TEAM_MINUTES_TOTAL / total;
+        for (const f of pool) {
+          if (protectedIds.has(f.playerId)) continue;
+          const floor = opts?.teamHasOut ? f.baselineMinutes : 0;
+          const scaled = Math.round(f.forecastMinutes * scale * 10) / 10;
+          f.forecastMinutes = Math.max(scaled, floor);
+        }
+      }
+      for (const f of pool) {
         f.forecastMinutes = Math.min(MAX_PLAYER_MINUTES, f.forecastMinutes);
       }
     }
@@ -204,10 +235,8 @@ export interface TeamMinutesForecastInput {
 export function buildTeamMinutesForecast(
   input: TeamMinutesForecastInput
 ): Map<string, PlayerMinutesForecast> {
-  const teamInjuries = input.injuries.filter(
-    (i) =>
-      (i.gameId === input.gameId || !i.gameId) &&
-      input.players.some((p) => p.id === i.playerId)
+  const teamInjuries = input.injuries.filter((i) =>
+    input.players.some((p) => p.id === i.playerId)
   );
   const teamGameIds =
     input.teamGameIds ??
@@ -222,6 +251,9 @@ export function buildTeamMinutesForecast(
   for (const p of roster.length ? roster : input.players) {
     const inj = findInjuryForPlayer(teamInjuries, p);
     const onRoster = !input.rosterIds || input.rosterIds.has(p.id);
+    const out = inj != null && isOutOrDoubtful(inj.status);
+    const logs = input.gameLogsByPlayer.get(p.id) ?? p.gameLogs;
+    if (!out && !isCurrentRotation(logs)) continue;
     const pPlay = pPlayTonight(inj, onRoster);
     const baseline = baselineMinutesForPlayer(p.gameLogs);
     forecasts.set(p.id, {
@@ -255,12 +287,12 @@ export function buildTeamMinutesForecast(
 
     const pos = positionGroup(absent.position);
     const samePos = [...forecasts.entries()]
-      .filter(
-        ([id, f]) =>
-          id !== inj.playerId &&
-          f.pPlayTonight > 0.01 &&
-          positionGroup(f.position) === pos
-      )
+      .filter(([id, f]) => {
+        if (id === inj.playerId || f.pPlayTonight < 0.01) return false;
+        if (!absorbsForOutPosition(f.position, absent.position)) return false;
+        const logs = input.gameLogsByPlayer.get(id) ?? [];
+        return f.baselineMinutes >= 8 && isCurrentRotation(logs);
+      })
       .map(([id, f]) => ({
         playerId: id,
         baseline: f.baselineMinutes,
@@ -328,7 +360,7 @@ export function buildTeamMinutesForecast(
     }
   }
 
-  normalizeTeamMinutesTo240(forecasts);
+  normalizeTeamMinutesTo240(forecasts, { teamHasOut });
 
   if (teamHasOut) {
     for (const f of forecasts.values()) {
@@ -336,7 +368,7 @@ export function buildTeamMinutesForecast(
         f.forecastMinutes = Math.max(f.forecastMinutes, f.baselineMinutes);
       }
     }
-    normalizeTeamMinutesTo240(forecasts);
+    normalizeTeamMinutesTo240(forecasts, { teamHasOut });
   }
 
   if (teamHasOut) {

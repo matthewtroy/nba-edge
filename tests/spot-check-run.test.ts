@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types";
 import type { GameLogCacheFile } from "../lib/game-log-cache";
 import { runSpotChecks } from "../lib/spot-check-run";
+import type { MissedAnglesFile } from "../lib/missed-angles";
 
 const slate: SlateGame[] = [
   {
@@ -42,7 +43,27 @@ describe("spot-check-run", () => {
       injuries,
       cache,
     });
-    expect(r.checks.nurkic_not_in_feed.pass).toBe(true);
+    const missed: MissedAnglesFile = {
+      entries: [
+        {
+          slateDate: "2026-11-30",
+          playerId: "3102530",
+          playerName: "Jusuf Nurkic",
+          gameId: "g1",
+          angles: ["return-ramp", "hub-passer"],
+          note: "19-game absence",
+        },
+      ],
+    };
+    const r2 = runSpotChecks({
+      slateDate: "2026-11-30",
+      picks,
+      slate,
+      injuries,
+      cache,
+      missedAngles: missed,
+    });
+    expect(r2.checks.nurkic_not_in_feed.pass).toBe(true);
     expect(r.checks).toHaveProperty("queen_reb_zion");
     expect(Object.keys(r.checks)).toHaveLength(8);
   });

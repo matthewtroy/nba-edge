@@ -22,6 +22,8 @@ describe("espn boxscore parser", () => {
       fga: 2,
       fta: 4,
       to: 7,
+      stl: -1,
+      blk: -1,
     });
   });
 

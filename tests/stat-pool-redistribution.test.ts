@@ -41,7 +41,20 @@ describe("stat pool redistribution", () => {
     const players: PlayerProfile[] = [
       { id: "e1", name: "Edey", position: "C", teamId: "m", teamName: "MEM", gameLogs: mkLogs(12), gameId: "g", opponent: "x" },
       { id: "e2", name: "Boozer", position: "C", teamId: "m", teamName: "MEM", gameLogs: mkLogs(8), gameId: "g", opponent: "x" },
-      { id: "cow", name: "Coward", position: "PF", teamId: "m", teamName: "MEM", gameLogs: mkLogs(5), gameId: "g", opponent: "x" },
+      {
+        id: "cow",
+        name: "Coward",
+        position: "PF",
+        teamId: "m",
+        teamName: "MEM",
+        gameLogs: Array.from({ length: 10 }, (_, i) => ({
+          ...mkLogs(5)[0]!,
+          gameId: `cow${i}`,
+          date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+        })),
+        gameId: "g",
+        opponent: "x",
+      },
     ];
     const logs = new Map(players.map((p) => [p.id, p.gameLogs]));
     const rates = new Map(

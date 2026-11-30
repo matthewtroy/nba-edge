@@ -162,7 +162,7 @@ function teamHasSignificantAbsence(
 }
 
 export const MINUTES_SIGN_BUG_CAUSE =
-  "240 scaling ran on the full rotation including outs, shrinking same-position beneficiaries after redistribution.";
+  "15-man roster + wrong gameId on team outs + proportional 240 scaling shrank absence beneficiaries below their gain.";
 
 export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
   const { picks: modelPicks, slate } = runOfflineSlate(SLATE, cache);

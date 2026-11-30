@@ -10,6 +10,7 @@ import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
 import { readRostersFile, readRostersFromDataBranch, type RostersFile } from "../lib/rosters-file.js";
 import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
+import type { MissedAnglesFile } from "../lib/missed-angles.js";
 import { slateDataDir } from "../lib/data-index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -92,6 +93,26 @@ function main(): void {
       })()
     : loadGameLogCache(dataRoot);
 
+  let missedAngles: MissedAnglesFile | null = null;
+  const missedRaw = fromBranch
+    ? gitShow("public/data/missed-angles.json")
+    : fs.existsSync(path.join(dataRoot, "missed-angles.json"))
+      ? fs.readFileSync(path.join(dataRoot, "missed-angles.json"), "utf8")
+      : null;
+  if (missedRaw) {
+    try {
+      missedAngles = JSON.parse(missedRaw) as MissedAnglesFile;
+    } catch {
+      missedAngles = null;
+    }
+  }
+  if (!missedAngles?.entries?.length) {
+    const seedPath = path.join(rootDir, "config/missed-angles-seed.json");
+    if (fs.existsSync(seedPath)) {
+      missedAngles = JSON.parse(fs.readFileSync(seedPath, "utf8")) as MissedAnglesFile;
+    }
+  }
+
   const result = runSpotChecks({
     slateDate: date,
     picks: bundle.picks,
@@ -99,6 +120,7 @@ function main(): void {
     injuries: bundle.injuries,
     cache,
     rosters: bundle.rosters,
+    missedAngles,
   });
 
   console.log(`spot-check ${date} · ${result.passCount} pass / ${result.failCount} fail`);

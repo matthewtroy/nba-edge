@@ -1,5 +1,5 @@
 import type { Market, MultiType, PickLeg } from "./types.js";
-import { gradeLegFromBox } from "./grading.js";
+import { gradeLegFromBox, milestoneStatCount } from "./grading.js";
 import type { BoxLine } from "../scripts/espn-parse.js";
 import type { OfficialCardFile, OfficialLegSnapshot } from "./official-card-time.js";
 import { normalizeLegTier } from "./leg-tier.js";
@@ -27,6 +27,10 @@ export function boxStatForMarket(
       return box.q1?.reb ?? null;
     case "q1ast":
       return box.q1?.ast ?? null;
+    case "dd":
+      return milestoneStatCount(box);
+    case "td":
+      return milestoneStatCount(box);
     default:
       return null;
   }

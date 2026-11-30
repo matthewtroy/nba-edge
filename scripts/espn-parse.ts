@@ -419,6 +419,8 @@ interface BoxStatIdx {
   reb: number;
   ast: number;
   threes: number;
+  stl: number;
+  blk: number;
   fga: number;
   fta: number;
   to: number;
@@ -432,6 +434,10 @@ export function boxStatIndices(keys: string[] | undefined): BoxStatIdx | null {
   const reb = keys.findIndex((k) => k === "rebounds");
   const ast = keys.findIndex((k) => k === "assists");
   const threes = keys.findIndex((k) => k.includes("threePointFieldGoalsMade"));
+  const stl = keys.findIndex((k) => k === "steals");
+  const blk = keys.findIndex((k) => k === "blocks");
+  const stlIx = stl >= 0 ? stl : -1;
+  const blkIx = blk >= 0 ? blk : -1;
   if (pts < 0 || reb < 0 || ast < 0 || threes < 0) return null;
   return {
     min: 0,
@@ -439,6 +445,8 @@ export function boxStatIndices(keys: string[] | undefined): BoxStatIdx | null {
     reb,
     ast,
     threes,
+    stl: stlIx,
+    blk: blkIx,
     fga: idx("fieldGoalsAttempted") >= 0 ? idx("fieldGoalsAttempted") : idx("fieldGoalsMade"),
     fta: idx("freeThrowsAttempted") >= 0 ? idx("freeThrowsAttempted") : idx("freeThrowsMade"),
     to: keys.findIndex((k) => k === "turnovers"),
@@ -453,6 +461,8 @@ function lineFromBoxStats(stats: string[], ix: BoxStatIdx): Omit<BoxLine, "playe
   const reb = num(stats[ix.reb]);
   const ast = num(stats[ix.ast]);
   const threes = parseMade(stats[ix.threes]);
+  const stl = ix.stl >= 0 ? num(stats[ix.stl]) : undefined;
+  const blk = ix.blk >= 0 ? num(stats[ix.blk]) : undefined;
   if (pts === 0 && reb === 0 && ast === 0 && threes === 0 && minutes < 1) return null;
   return {
     minutes,
@@ -460,6 +470,8 @@ function lineFromBoxStats(stats: string[], ix: BoxStatIdx): Omit<BoxLine, "playe
     reb,
     ast,
     threes,
+    ...(stl != null ? { stl } : {}),
+    ...(blk != null ? { blk } : {}),
   };
 }
 
@@ -493,6 +505,8 @@ export interface BoxLine {
   reb: number;
   ast: number;
   threes: number;
+  stl?: number;
+  blk?: number;
   q1?: { pts: number; reb: number; ast: number };
 }
 

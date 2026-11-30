@@ -360,6 +360,32 @@ function EvidencePanel({ admin }: { admin: boolean }) {
   );
 }
 
+function MissedAnglesPanel() {
+  const [rows, setRows] = useState<{ playerName: string; slateDate: string; note?: string }[]>([]);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/missed-angles.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body: { entries?: { playerName: string; slateDate: string; note?: string }[] } | null) => {
+        setRows(body?.entries?.slice(0, 8) ?? []);
+      })
+      .catch(() => setRows([]));
+  }, []);
+  if (!rows.length) return null;
+  return (
+  <>
+      <p className="text-[10px] uppercase tracking-wide text-white/45 mt-3 mb-1">Missed angles</p>
+      <ul className="space-y-1 text-xs text-white/65">
+        {rows.map((row) => (
+          <li key={`${row.slateDate}|${row.playerName}`}>
+            <span className="text-white/80">{row.slateDate}</span> · {row.playerName}
+            {row.note ? <span className="text-white/45"> — {row.note.slice(0, 72)}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function AdminSection({
   valueLegs,
   closing,
@@ -368,10 +394,12 @@ function AdminSection({
   closing?: ResultsSlice["closingLine"];
 }) {
   const markets = Object.entries(valueLegs.byMarket);
+  const ddTd = markets.filter(([m]) => m === "dd" || m === "td");
   if (!markets.length) return null;
   return (
     <section className="bg-card rounded-xl p-4" data-results="admin">
       <h2 className="text-sm font-semibold mb-2">Admin</h2>
+      <MissedAnglesPanel />
       <p className="text-[10px] uppercase tracking-wide text-white/45 mb-1">Singles by market</p>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-white/65 tabular-nums">
         {markets.map(([m, row]) => (
@@ -383,6 +411,21 @@ function AdminSection({
           </li>
         ))}
       </ul>
+      {ddTd.length ? (
+        <>
+          <p className="text-[10px] uppercase tracking-wide text-white/45 mt-3 mb-1">DD / TD singles</p>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-white/65 tabular-nums">
+            {ddTd.map(([m, row]) => (
+              <li key={m} className="flex justify-between">
+                <span>{m}</span>
+                <span>
+                  {wl(row)} · {units(row.profit, true)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
       {closing?.adminByMarket?.length ? (
         <>
           <p className="text-[10px] uppercase tracking-wide text-white/45 mt-3 mb-1">CLV by market</p>
