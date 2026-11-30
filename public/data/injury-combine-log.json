@@ -342,6 +342,46 @@
       "appliedBoost": 0.9,
       "loggedAt": "2026-11-30T12:42:47.113Z",
       "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-01",
+      "playerId": "4397136",
+      "playerName": "Saddiq Bey",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4397688",
+          "playerName": "Trey Murphy III",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-11-30T23:02:41.253Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-01",
+      "playerId": "4869780",
+      "playerName": "Derik Queen",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4397688",
+          "playerName": "Trey Murphy III",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-11-30T23:02:41.253Z",
+      "actualStat": 11
     }
   ]
 }

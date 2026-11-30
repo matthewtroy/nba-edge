@@ -1,19 +1,9 @@
 {
-  "updatedAt": "2026-11-30T12:41:25.383Z",
-  "todayDate": "2026-11-30",
-  "tomorrowDate": "2026-12-01",
+  "updatedAt": "2026-11-30T23:01:38.232Z",
+  "todayDate": "2026-12-01",
+  "tomorrowDate": "2026-12-02",
   "defaultDate": "2026-12-01",
   "dates": [
-    {
-      "date": "2026-11-29",
-      "status": "locked_at_tip",
-      "statusLabel": "Locked at tip",
-      "gameCount": 5,
-      "legCount": 1256,
-      "multiCount": 1,
-      "lastUpdated": "2026-11-29T12:40:14.295Z",
-      "firstTipIso": "2026-11-28T22:00:00.000Z"
-    },
     {
       "date": "2026-11-30",
       "status": "locked_at_tip",
@@ -29,63 +19,80 @@
       "status": "official",
       "statusLabel": "Official · published 9:11pm",
       "gameCount": 7,
-      "legCount": 1474,
+      "legCount": 1380,
       "multiCount": 5,
-      "lastUpdated": "2026-11-30T12:42:56.116Z",
+      "lastUpdated": "2026-11-30T23:02:45.032Z",
       "firstTipIso": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "draft",
+      "statusLabel": "Draft · updates until 9:50pm",
+      "gameCount": 8,
+      "legCount": 1615,
+      "multiCount": 1,
+      "lastUpdated": "2026-11-30T23:02:51.463Z",
+      "firstTipIso": "2026-12-02T00:00:00.000Z"
     }
   ],
-  "nextPublishAt": "2026-12-01T10:50:25.383Z",
-  "nextSlateDate": "2026-12-01",
-  "firstTipAt": "2026-12-01T00:00:00.000Z",
+  "nextPublishAt": "2026-12-01T10:50:00.000Z",
+  "nextSlateDate": "2026-12-02",
+  "firstTipAt": "2026-12-02T00:00:00.000Z",
   "games": [
     {
-      "id": "401910061",
-      "away": "Washington Wizards",
-      "home": "Charlotte Hornets",
-      "tipIso": "2026-12-01T00:00Z",
+      "id": "401910068",
+      "away": "Indiana Pacers",
+      "home": "Cleveland Cavaliers",
+      "tipIso": "2026-12-02T00:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910062",
-      "away": "Denver Nuggets",
-      "home": "Detroit Pistons",
-      "tipIso": "2026-12-01T00:00Z",
+      "id": "401910069",
+      "away": "Memphis Grizzlies",
+      "home": "Philadelphia 76ers",
+      "tipIso": "2026-12-02T00:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910063",
-      "away": "Oklahoma City Thunder",
-      "home": "Brooklyn Nets",
-      "tipIso": "2026-12-01T00:30Z",
+      "id": "401910070",
+      "away": "Atlanta Hawks",
+      "home": "Miami Heat",
+      "tipIso": "2026-12-02T00:30Z",
       "status": "scheduled"
     },
     {
-      "id": "401910064",
-      "away": "Los Angeles Lakers",
+      "id": "401910071",
+      "away": "New York Knicks",
+      "home": "Chicago Bulls",
+      "tipIso": "2026-12-02T01:00Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910072",
+      "away": "Toronto Raptors",
       "home": "Houston Rockets",
-      "tipIso": "2026-12-01T00:30Z",
+      "tipIso": "2026-12-02T01:30Z",
       "status": "scheduled"
     },
     {
-      "id": "401910065",
-      "away": "Boston Celtics",
-      "home": "Dallas Mavericks",
-      "tipIso": "2026-12-01T01:00Z",
+      "id": "401910073",
+      "away": "LA Clippers",
+      "home": "Phoenix Suns",
+      "tipIso": "2026-12-02T02:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910066",
-      "away": "San Antonio Spurs",
-      "home": "Milwaukee Bucks",
-      "tipIso": "2026-12-01T01:00Z",
+      "id": "401910075",
+      "away": "Utah Jazz",
+      "home": "Golden State Warriors",
+      "tipIso": "2026-12-02T03:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910067",
-      "away": "New Orleans Pelicans",
-      "home": "Sacramento Kings",
-      "tipIso": "2026-12-01T03:00Z",
+      "id": "401910074",
+      "away": "Minnesota Timberwolves",
+      "home": "Portland Trail Blazers",
+      "tipIso": "2026-12-02T04:00Z",
       "status": "scheduled"
     }
   ]

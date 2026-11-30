@@ -4531,7 +4531,7 @@
       ],
       "tier": "radiant",
       "market": "pts",
-      "probability": 0.87,
+      "probability": 0.875,
       "officialBet": false,
       "groups": [
         "picks",
@@ -4547,7 +4547,7 @@
       "openPrice": 1.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.703,
+      "probability": 0.712,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4562,10 +4562,14 @@
       "openPrice": 2.1,
       "tier": "none",
       "market": "pts",
-      "probability": 0.51,
+      "probability": 0.522,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "3945274-pts-40": {
@@ -4577,7 +4581,7 @@
       "openPrice": 3.45,
       "tier": "none",
       "market": "pts",
-      "probability": 0.313,
+      "probability": 0.326,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4592,7 +4596,7 @@
       "openPrice": 6,
       "tier": "none",
       "market": "pts",
-      "probability": 0.166,
+      "probability": 0.177,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4607,7 +4611,7 @@
       "openPrice": 13,
       "tier": "none",
       "market": "pts",
-      "probability": 0.071,
+      "probability": 0.078,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4626,7 +4630,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.934,
+      "probability": 0.938,
       "officialBet": false,
       "groups": [
         "picks",
@@ -4645,7 +4649,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.711,
+      "probability": 0.719,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4663,7 +4667,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.824,
+      "probability": 0.821,
       "officialBet": false,
       "groups": [
         "picks",
@@ -4679,7 +4683,7 @@
       "openPrice": 1.63,
       "tier": "none",
       "market": "ast",
-      "probability": 0.582,
+      "probability": 0.578,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4743,7 +4747,7 @@
       "openPrice": 1.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.672,
+      "probability": 0.678,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4758,7 +4762,7 @@
       "openPrice": 4.25,
       "tier": "none",
       "market": "pts",
-      "probability": 0.173,
+      "probability": 0.181,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4777,7 +4781,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.734,
+      "probability": 0.739,
       "officialBet": false,
       "groups": [
         "picks",
@@ -4796,7 +4800,7 @@
       ],
       "tier": "bronze",
       "market": "reb",
-      "probability": 0.412,
+      "probability": 0.417,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4845,9 +4849,9 @@
       "publishedPrice": 3.6,
       "publishedBookie": "TABtouch",
       "openPrice": 3.6,
-      "tier": "none",
+      "tier": "bronze",
       "market": "ast",
-      "probability": 0.289,
+      "probability": 0.319,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4907,7 +4911,7 @@
       "openPrice": 1.22,
       "tier": "none",
       "market": "pts",
-      "probability": 0.678,
+      "probability": 0.673,
       "officialBet": false,
       "groups": [
         "picks"
@@ -4956,7 +4960,7 @@
       ],
       "tier": "radiant",
       "market": "pts",
-      "probability": 0.786,
+      "probability": 0.783,
       "officialBet": false,
       "groups": [
         "picks",
@@ -4973,18 +4977,16 @@
       "publishedBookie": "Picklebet (AU)",
       "openPrice": 1.62,
       "tags": [
-        "High probability",
         "Value"
       ],
       "tier": "radiant",
       "market": "reb",
-      "probability": 0.723,
+      "probability": 0.699,
       "officialBet": true,
       "groups": [
         "picks",
         "officialCard",
         "value",
-        "highProbability",
         "gamesSgm"
       ]
     },
@@ -4997,14 +4999,15 @@
       "openPrice": 6.75,
       "tags": [
         "Check prices",
-        "Check news"
+        "Value"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.302,
+      "probability": 0.272,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
       ]
     },
     "4433136-ast-3": {
@@ -5034,7 +5037,8 @@
       "publishedBookie": "Neds",
       "openPrice": 1.09,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -5058,6 +5062,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-pts-15": {
@@ -5073,6 +5080,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-pts-20": {
@@ -5088,6 +5098,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-reb-3": {
@@ -5098,7 +5111,8 @@
       "publishedBookie": "Unibet",
       "openPrice": 1.6,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -5116,7 +5130,8 @@
       "publishedBookie": "Neds",
       "openPrice": 2.95,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -5139,6 +5154,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-ast-7": {
@@ -5154,6 +5172,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-3pm-1": {
@@ -5169,6 +5190,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-3pm-2": {
@@ -5184,6 +5208,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4397014-3pm-3": {
@@ -5194,7 +5221,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 4.6,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -5213,7 +5241,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 11.5,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -5232,7 +5261,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 19,
       "tags": [
-        "Check prices"
+        "Check prices",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -5254,7 +5284,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.884,
+      "probability": 0.883,
       "officialBet": false,
       "groups": [
         "picks",
@@ -5270,7 +5300,7 @@
       "openPrice": 1.92,
       "tier": "none",
       "market": "pts",
-      "probability": 0.491,
+      "probability": 0.49,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5285,7 +5315,7 @@
       "openPrice": 4.25,
       "tier": "none",
       "market": "pts",
-      "probability": 0.147,
+      "probability": 0.145,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5330,7 +5360,7 @@
       "openPrice": 1.38,
       "tier": "none",
       "market": "pts",
-      "probability": 0.616,
+      "probability": 0.577,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5363,7 +5393,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.357,
+      "probability": 0.361,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5381,7 +5411,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.117,
+      "probability": 0.12,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5424,16 +5454,12 @@
       "publishedPrice": 1.59,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.59,
-      "tags": [
-        "Value"
-      ],
-      "tier": "radiant",
+      "tier": "diamond",
       "market": "pts",
-      "probability": 0.679,
+      "probability": 0.666,
       "officialBet": false,
       "groups": [
-        "picks",
-        "value"
+        "picks"
       ]
     },
     "4433137-ast-3": {
@@ -5445,7 +5471,7 @@
       "openPrice": 4.4,
       "tier": "none",
       "market": "ast",
-      "probability": 0.215,
+      "probability": 0.209,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5512,7 +5538,7 @@
       "tags": [
         "Check news"
       ],
-      "tier": "diamond",
+      "tier": "radiant",
       "market": "pts",
       "probability": 0.583,
       "officialBet": false,
@@ -5531,7 +5557,7 @@
         "Check prices",
         "Check news"
       ],
-      "tier": "bronze",
+      "tier": "diamond",
       "market": "pts",
       "probability": 0.357,
       "officialBet": false,
@@ -5697,7 +5723,7 @@
       "tags": [
         "Value"
       ],
-      "tier": "none",
+      "tier": "diamond",
       "market": "3pm",
       "probability": 0.581,
       "officialBet": false,
@@ -5757,7 +5783,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.833,
+      "probability": 0.887,
       "officialBet": false,
       "groups": [
         "picks",
@@ -5773,7 +5799,7 @@
       "openPrice": 1.61,
       "tier": "none",
       "market": "pts",
-      "probability": 0.412,
+      "probability": 0.576,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5781,14 +5807,14 @@
     },
     "4592479-pts-15": {
       "legId": "4592479-pts-15",
-      "gameId": "401910052",
-      "slateDate": "2026-11-30",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
       "publishedPrice": 3.3,
       "publishedBookie": "Picklebet (AU)",
       "openPrice": 3.3,
       "tier": "none",
       "market": "pts",
-      "probability": 0.167,
+      "probability": 0.24,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5807,7 +5833,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.747,
+      "probability": 0.817,
       "officialBet": false,
       "groups": [
         "picks",
@@ -5826,7 +5852,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.439,
+      "probability": 0.518,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5844,7 +5870,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.216,
+      "probability": 0.273,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5852,8 +5878,8 @@
     },
     "4592479-reb-10": {
       "legId": "4592479-reb-10",
-      "gameId": "401910052",
-      "slateDate": "2026-11-30",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
       "publishedPrice": 11,
       "publishedBookie": "SportsBet",
       "openPrice": 11,
@@ -5862,7 +5888,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.071,
+      "probability": 0.081,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5877,7 +5903,7 @@
       "openPrice": 2.85,
       "tier": "none",
       "market": "ast",
-      "probability": 0.267,
+      "probability": 0.32,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5895,7 +5921,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.828,
+      "probability": 0.866,
       "officialBet": false,
       "groups": [
         "picks",
@@ -5911,7 +5937,7 @@
       "openPrice": 1.28,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.608,
+      "probability": 0.659,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5926,7 +5952,7 @@
       "openPrice": 1.88,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.395,
+      "probability": 0.443,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5941,7 +5967,7 @@
       "openPrice": 3,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.241,
+      "probability": 0.278,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5956,7 +5982,7 @@
       "openPrice": 5.4,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.136,
+      "probability": 0.162,
       "officialBet": false,
       "groups": [
         "picks"
@@ -5970,11 +5996,12 @@
       "publishedBookie": "Neds",
       "openPrice": 1.13,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.763,
+      "probability": 0.815,
       "officialBet": false,
       "groups": [
         "picks",
@@ -5990,10 +6017,13 @@
       "openPrice": 1.78,
       "tier": "none",
       "market": "pts",
-      "probability": 0.313,
+      "probability": 0.409,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4395723-reb-3": {
@@ -6004,14 +6034,17 @@
       "publishedBookie": "Neds",
       "openPrice": 1.09,
       "tags": [
-        "boards shared"
+        "High probability",
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.668,
+      "probability": 0.746,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
       ]
     },
     "4395723-reb-5": {
@@ -6022,11 +6055,12 @@
       "publishedBookie": "Neds",
       "openPrice": 1.57,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.39,
+      "probability": 0.457,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6040,11 +6074,12 @@
       "publishedBookie": "Neds",
       "openPrice": 2.7,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.201,
+      "probability": 0.24,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6057,12 +6092,17 @@
       "publishedPrice": 2.8,
       "publishedBookie": "Neds",
       "openPrice": 2.8,
-      "tier": "none",
+      "tier": "bronze",
       "market": "ast",
-      "probability": 0.292,
+      "probability": 0.386,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value",
+        "Check news"
       ]
     },
     "4395723-3pm-1": {
@@ -6074,10 +6114,13 @@
       "openPrice": 1.55,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.394,
+      "probability": 0.418,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4395723-3pm-2": {
@@ -6089,10 +6132,13 @@
       "openPrice": 3.6,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.161,
+      "probability": 0.172,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4845367-pts-10": {
@@ -6107,7 +6153,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.878,
+      "probability": 0.94,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6123,10 +6169,14 @@
       "openPrice": 1.2,
       "tier": "none",
       "market": "pts",
-      "probability": 0.611,
+      "probability": 0.771,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
+      ],
+      "tags": [
+        "High probability"
       ]
     },
     "4845367-pts-20": {
@@ -6138,7 +6188,7 @@
       "openPrice": 1.67,
       "tier": "none",
       "market": "pts",
-      "probability": 0.329,
+      "probability": 0.517,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6157,7 +6207,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.729,
+      "probability": 0.804,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6176,7 +6226,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.884,
+      "probability": 0.95,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6192,10 +6242,14 @@
       "openPrice": 1.05,
       "tier": "none",
       "market": "ast",
-      "probability": 0.713,
+      "probability": 0.839,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
+      ],
+      "tags": [
+        "High probability"
       ]
     },
     "4845367-ast-7": {
@@ -6207,7 +6261,7 @@
       "openPrice": 1.35,
       "tier": "none",
       "market": "ast",
-      "probability": 0.487,
+      "probability": 0.623,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6225,7 +6279,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.83,
+      "probability": 0.866,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6239,9 +6293,9 @@
       "publishedPrice": 1.6,
       "publishedBookie": "Neds",
       "openPrice": 1.6,
-      "tier": "none",
+      "tier": "radiant",
       "market": "3pm",
-      "probability": 0.572,
+      "probability": 0.625,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6257,10 +6311,14 @@
       "openPrice": 2.65,
       "tier": "bronze",
       "market": "3pm",
-      "probability": 0.359,
+      "probability": 0.411,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "4845367-3pm-4": {
@@ -6272,10 +6330,14 @@
       "openPrice": 5,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.208,
+      "probability": 0.251,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "4845367-3pm-5": {
@@ -6290,7 +6352,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.115,
+      "probability": 0.146,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6309,7 +6371,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.904,
+      "probability": 0.938,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6325,7 +6387,7 @@
       "openPrice": 1.28,
       "tier": "none",
       "market": "pts",
-      "probability": 0.553,
+      "probability": 0.691,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6339,14 +6401,16 @@
       "publishedBookie": "Neds",
       "openPrice": 1.28,
       "tags": [
+        "High probability",
         "boards shared"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.661,
+      "probability": 0.724,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
       ]
     },
     "4395630-3pm-1": {
@@ -6361,7 +6425,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.724,
+      "probability": 0.765,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6377,7 +6441,7 @@
       "openPrice": 1.6,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.463,
+      "probability": 0.505,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6392,7 +6456,7 @@
       "openPrice": 2.65,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.277,
+      "probability": 0.31,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6407,7 +6471,7 @@
       "openPrice": 5,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.154,
+      "probability": 0.177,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6422,7 +6486,7 @@
       "openPrice": 10.5,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.082,
+      "probability": 0.097,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6600,7 +6664,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.868,
+      "probability": 0.905,
       "officialBet": false,
       "groups": [
         "picks",
@@ -6619,7 +6683,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.502,
+      "probability": 0.552,
       "officialBet": false,
       "groups": [
         "picks"
@@ -6637,7 +6701,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.722,
+      "probability": 0.781,
       "officialBet": false,
       "groups": [
         "picks",
@@ -7315,7 +7379,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.903,
+      "probability": 0.91,
       "officialBet": false,
       "groups": [
         "picks",
@@ -7331,7 +7395,7 @@
       "openPrice": 1.83,
       "tier": "none",
       "market": "pts",
-      "probability": 0.632,
+      "probability": 0.672,
       "officialBet": false,
       "groups": [
         "picks",
@@ -7348,15 +7412,16 @@
       "publishedPrice": 4.6,
       "publishedBookie": "SportsBet",
       "openPrice": 4.6,
-      "tier": "none",
+      "tier": "bronze",
       "market": "pts",
-      "probability": 0.282,
+      "probability": 0.351,
       "officialBet": false,
       "groups": [
         "picks",
         "value"
       ],
       "tags": [
+        "Check prices",
         "Value"
       ]
     },
@@ -7369,10 +7434,14 @@
       "openPrice": 12,
       "tier": "none",
       "market": "pts",
-      "probability": 0.082,
+      "probability": 0.129,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "4397424-reb-5": {
@@ -7383,7 +7452,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.18,
       "tags": [
-        "High probability"
+        "High probability",
+        "boards shared"
       ],
       "tier": "diamond",
       "market": "reb",
@@ -7407,6 +7477,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "boards shared"
       ]
     },
     "4397424-reb-10": {
@@ -7422,6 +7495,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "boards shared"
       ]
     },
     "4397424-reb-13": {
@@ -7432,6 +7508,7 @@
       "publishedBookie": "SportsBet",
       "openPrice": 7.75,
       "tags": [
+        "boards shared",
         "Value"
       ],
       "tier": "none",
@@ -10772,7 +10849,7 @@
       ],
       "tier": "radiant",
       "market": "pts",
-      "probability": 0.681,
+      "probability": 0.634,
       "officialBet": false,
       "groups": [
         "picks",
@@ -10788,7 +10865,7 @@
       "openPrice": 2.43,
       "tier": "none",
       "market": "pts",
-      "probability": 0.352,
+      "probability": 0.261,
       "officialBet": false,
       "groups": [
         "picks"
@@ -10806,7 +10883,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.457,
+      "probability": 0.378,
       "officialBet": false,
       "groups": [
         "picks"
@@ -10824,7 +10901,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.194,
+      "probability": 0.145,
       "officialBet": false,
       "groups": [
         "picks"
@@ -10930,7 +11007,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.493,
+      "probability": 0.553,
       "officialBet": false,
       "groups": [
         "picks"
@@ -10944,13 +11021,12 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 7.5,
       "tags": [
-        "Model capped",
         "Check prices",
         "Check news"
       ],
-      "tier": "bronze",
+      "tier": "diamond",
       "market": "pts",
-      "probability": 0.393,
+      "probability": 0.486,
       "officialBet": false,
       "groups": [
         "picks"
@@ -10967,7 +11043,7 @@
         "Check prices",
         "Check news"
       ],
-      "tier": "none",
+      "tier": "diamond",
       "market": "ast",
       "probability": 0.452,
       "officialBet": false,
@@ -11044,7 +11120,7 @@
         "Check prices",
         "Check news"
       ],
-      "tier": "none",
+      "tier": "bronze",
       "market": "3pm",
       "probability": 0.328,
       "officialBet": false,
@@ -11373,9 +11449,9 @@
       "tags": [
         "boards shared"
       ],
-      "tier": "bronze",
+      "tier": "none",
       "market": "reb",
-      "probability": 0.564,
+      "probability": 0.551,
       "officialBet": false,
       "groups": [
         "picks"
@@ -11393,7 +11469,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.273,
+      "probability": 0.262,
       "officialBet": false,
       "groups": [
         "picks"
@@ -11596,11 +11672,12 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.1,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.607,
+      "probability": 0.546,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11616,14 +11693,13 @@
       "openPrice": 5.8,
       "tier": "none",
       "market": "pts",
-      "probability": 0.202,
+      "probability": 0.14,
       "officialBet": false,
       "groups": [
-        "picks",
-        "value"
+        "picks"
       ],
       "tags": [
-        "Value"
+        "Check news"
       ]
     },
     "4278562-reb-3": {
@@ -11635,11 +11711,12 @@
       "openPrice": 1.13,
       "tags": [
         "High probability",
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.9,
+      "probability": 0.917,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11654,14 +11731,19 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.5,
       "tags": [
-        "boards shared"
+        "High probability",
+        "boards shared",
+        "Value",
+        "Check news"
       ],
       "tier": "radiant",
       "market": "reb",
-      "probability": 0.698,
+      "probability": 0.737,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value",
+        "highProbability"
       ]
     },
     "4278562-reb-7": {
@@ -11673,11 +11755,12 @@
       "openPrice": 2.4,
       "tags": [
         "boards shared",
-        "Value"
+        "Value",
+        "Check news"
       ],
-      "tier": "diamond",
+      "tier": "radiant",
       "market": "reb",
-      "probability": 0.458,
+      "probability": 0.508,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11692,7 +11775,8 @@
       "publishedBookie": "TAB",
       "openPrice": 4.5,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "bronze",
       "market": "ast",
@@ -11726,11 +11810,12 @@
       "publishedBookie": "TABtouch",
       "openPrice": 1.12,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.892,
+      "probability": 0.9,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11746,10 +11831,15 @@
       "openPrice": 1.68,
       "tier": "none",
       "market": "pts",
-      "probability": 0.612,
+      "probability": 0.645,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value",
+        "Check news"
       ]
     },
     "4066372-pts-15": {
@@ -11780,10 +11870,13 @@
       "openPrice": 9.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.08,
+      "probability": 0.108,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4066372-reb-3": {
@@ -11794,11 +11887,12 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.1,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.443,
+      "probability": 0.411,
       "officialBet": false,
       "groups": [
         "picks"
@@ -11812,11 +11906,12 @@
       "publishedBookie": "SportsBet",
       "openPrice": 5.5,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.192,
+      "probability": 0.171,
       "officialBet": false,
       "groups": [
         "picks"
@@ -11830,11 +11925,12 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.97,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "diamond",
       "market": "ast",
-      "probability": 0.44,
+      "probability": 0.425,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11850,11 +11946,12 @@
       "openPrice": 10,
       "tags": [
         "Check prices",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.198,
+      "probability": 0.186,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11870,10 +11967,13 @@
       "openPrice": 6.2,
       "tier": "none",
       "market": "ast",
-      "probability": 0.141,
+      "probability": 0.133,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4066372-3pm-1": {
@@ -11889,6 +11989,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4066372-3pm-2": {
@@ -11918,7 +12021,7 @@
       ],
       "tier": "radiant",
       "market": "pts",
-      "probability": 0.631,
+      "probability": 0.618,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11953,7 +12056,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.943,
+      "probability": 0.95,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11973,7 +12076,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.796,
+      "probability": 0.813,
       "officialBet": false,
       "groups": [
         "picks",
@@ -11988,14 +12091,16 @@
       "publishedBookie": "Neds",
       "openPrice": 1.77,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Value"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.587,
+      "probability": 0.61,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
       ]
     },
     "4684742-reb-10": {
@@ -12011,7 +12116,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.308,
+      "probability": 0.33,
       "officialBet": false,
       "groups": [
         "picks",
@@ -12064,16 +12169,10 @@
       "openPrice": 1.49,
       "tier": "radiant",
       "market": "ast",
-      "probability": 0.728,
+      "probability": 0.712,
       "officialBet": false,
       "groups": [
-        "picks",
-        "value",
-        "highProbability"
-      ],
-      "tags": [
-        "High probability",
-        "Value"
+        "picks"
       ]
     },
     "4684742-ast-5": {
@@ -12088,7 +12187,7 @@
       ],
       "tier": "diamond",
       "market": "ast",
-      "probability": 0.439,
+      "probability": 0.419,
       "officialBet": false,
       "groups": [
         "picks",
@@ -12108,7 +12207,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.233,
+      "probability": 0.216,
       "officialBet": false,
       "groups": [
         "picks",
@@ -12124,7 +12223,7 @@
       "openPrice": 8.5,
       "tier": "none",
       "market": "ast",
-      "probability": 0.121,
+      "probability": 0.112,
       "officialBet": false,
       "groups": [
         "picks"
@@ -16652,7 +16751,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.16,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -16676,6 +16776,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "3936299-pts-25": {
@@ -16686,7 +16789,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 2.5,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "diamond",
       "market": "pts",
@@ -16706,7 +16810,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 5.2,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -16726,7 +16831,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 10.5,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -16745,7 +16851,8 @@
       "publishedBookie": "TAB",
       "openPrice": 1.52,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "bronze",
       "market": "reb",
@@ -16763,7 +16870,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.97,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -16781,7 +16889,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 7.5,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -16799,7 +16908,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.13,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "ast",
@@ -16823,6 +16933,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "3936299-3pm-1": {
@@ -16833,7 +16946,8 @@
       "publishedBookie": "Ladbrokes",
       "openPrice": 1.33,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -16857,6 +16971,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "3936299-3pm-3": {
@@ -16872,6 +16989,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "3936299-3pm-4": {
@@ -16882,7 +17002,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 7,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -16901,7 +17022,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 14,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -17381,7 +17503,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.42,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "radiant",
       "market": "pts",
@@ -17402,7 +17525,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.9,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "bronze",
       "market": "pts",
@@ -17427,6 +17551,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4431767-reb-3": {
@@ -17439,7 +17566,8 @@
       "tags": [
         "High probability",
         "boards shared",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "radiant",
       "market": "reb",
@@ -17460,7 +17588,8 @@
       "openPrice": 2.75,
       "tags": [
         "boards shared",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -17480,7 +17609,8 @@
       "openPrice": 6.5,
       "tags": [
         "boards shared",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -17537,7 +17667,8 @@
       "openPrice": 4.6,
       "tags": [
         "Check prices",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "diamond",
       "market": "3pm",
@@ -17557,7 +17688,8 @@
       "openPrice": 11,
       "tags": [
         "Check prices",
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "3pm",
@@ -17576,7 +17708,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.04,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -17600,6 +17733,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "3064290-reb-3": {
@@ -17611,7 +17747,8 @@
       "openPrice": 1.3,
       "tags": [
         "High probability",
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "bronze",
       "market": "reb",
@@ -17630,7 +17767,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 2.05,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -17648,7 +17786,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 4.6,
       "tags": [
-        "Value"
+        "Value",
+        "Check news"
       ],
       "tier": "none",
       "market": "ast",
@@ -17672,6 +17811,9 @@
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4592427-3pm-1": {
@@ -18995,7 +19137,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.871,
+      "probability": 0.87,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19342,7 +19484,7 @@
       "openPrice": 1.4,
       "tier": "none",
       "market": "pts",
-      "probability": 0.837,
+      "probability": 0.838,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19423,7 +19565,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.799,
+      "probability": 0.806,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19442,7 +19584,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.51,
+      "probability": 0.519,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19460,7 +19602,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.259,
+      "probability": 0.266,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19478,7 +19620,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.07,
+      "probability": 0.073,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19621,7 +19763,7 @@
       ],
       "tier": "diamond",
       "market": "pts",
-      "probability": 0.85,
+      "probability": 0.851,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19717,7 +19859,7 @@
       "openPrice": 3.8,
       "tier": "none",
       "market": "ast",
-      "probability": 0.214,
+      "probability": 0.225,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19823,7 +19965,7 @@
       "openPrice": 1.8,
       "tier": "radiant",
       "market": "pts",
-      "probability": 0.749,
+      "probability": 0.78,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19862,16 +20004,16 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 11,
       "tags": [
+        "Model capped",
         "Check prices",
-        "Value"
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.229,
+      "probability": 0.255,
       "officialBet": false,
       "groups": [
-        "picks",
-        "value"
+        "picks"
       ]
     },
     "4869780-reb-3": {
@@ -19882,12 +20024,11 @@
       "publishedBookie": "Neds",
       "openPrice": 1.03,
       "tags": [
-        "High probability",
-        "boards shared"
+        "High probability"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.852,
+      "probability": 0.894,
       "officialBet": false,
       "groups": [
         "picks",
@@ -19901,12 +20042,9 @@
       "publishedPrice": 1.4,
       "publishedBookie": "Neds",
       "openPrice": 1.4,
-      "tags": [
-        "boards shared"
-      ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.611,
+      "probability": 0.669,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19919,12 +20057,9 @@
       "publishedPrice": 2.2,
       "publishedBookie": "Neds",
       "openPrice": 2.2,
-      "tags": [
-        "boards shared"
-      ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.388,
+      "probability": 0.446,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19938,14 +20073,15 @@
       "publishedBookie": "Neds",
       "openPrice": 5.6,
       "tags": [
-        "boards shared"
+        "Value"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.164,
+      "probability": 0.203,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
       ]
     },
     "4869780-ast-3": {
@@ -19957,7 +20093,7 @@
       "openPrice": 2.35,
       "tier": "none",
       "market": "ast",
-      "probability": 0.294,
+      "probability": 0.322,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19972,7 +20108,7 @@
       "openPrice": 6.5,
       "tier": "none",
       "market": "ast",
-      "probability": 0.109,
+      "probability": 0.124,
       "officialBet": false,
       "groups": [
         "picks"
@@ -19987,7 +20123,7 @@
       "openPrice": 3,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.264,
+      "probability": 0.285,
       "officialBet": false,
       "groups": [
         "picks"
@@ -20002,7 +20138,7 @@
       "openPrice": 6.5,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.121,
+      "probability": 0.133,
       "officialBet": false,
       "groups": [
         "picks"
@@ -25514,7 +25650,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.293,
+      "probability": 0.282,
       "officialBet": false,
       "groups": [
         "picks"
@@ -26763,7 +26899,7 @@
       "openPrice": 1.69,
       "tier": "none",
       "market": "ast",
-      "probability": 0.491,
+      "probability": 0.507,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28003,7 +28139,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.93,
+      "probability": 0.92,
       "officialBet": false,
       "groups": [
         "picks",
@@ -28037,7 +28173,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.441,
+      "probability": 0.519,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28055,7 +28191,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.234,
+      "probability": 0.286,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28063,8 +28199,8 @@
     },
     "4845367-reb-10": {
       "legId": "4845367-reb-10",
-      "gameId": "401910052",
-      "slateDate": "2026-11-30",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
       "publishedPrice": 7.5,
       "publishedBookie": "Neds",
       "openPrice": 7.5,
@@ -28073,7 +28209,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.096,
+      "probability": 0.092,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28673,53 +28809,67 @@
     },
     "4395628-pts-20": {
       "legId": "4395628-pts-20",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 1.44,
       "publishedBookie": "Neds",
       "openPrice": 1.44,
-      "tier": "none",
+      "tier": "radiant",
       "market": "pts",
-      "probability": 0.636,
+      "probability": 0.835,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value",
+        "highProbability"
+      ],
+      "tags": [
+        "High probability",
+        "Value"
       ]
     },
     "4395628-pts-25": {
       "legId": "4395628-pts-25",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 2.35,
       "publishedBookie": "SportsBet",
       "openPrice": 2.35,
-      "tier": "none",
+      "tier": "bronze",
       "market": "pts",
-      "probability": 0.327,
+      "probability": 0.517,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Model capped",
+        "Value"
       ]
     },
     "4395628-pts-30": {
       "legId": "4395628-pts-30",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 4.65,
       "publishedBookie": "SportsBet",
       "openPrice": 4.65,
       "tier": "none",
       "market": "pts",
-      "probability": 0.124,
+      "probability": 0.305,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Model capped"
       ]
     },
     "4395628-reb-3": {
       "legId": "4395628-reb-3",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 1.06,
       "publishedBookie": "Picklebet (AU)",
       "openPrice": 1.06,
@@ -28729,7 +28879,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.863,
+      "probability": 0.858,
       "officialBet": false,
       "groups": [
         "picks",
@@ -28738,8 +28888,8 @@
     },
     "4395628-reb-5": {
       "legId": "4395628-reb-5",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 1.42,
       "publishedBookie": "Neds",
       "openPrice": 1.42,
@@ -28748,7 +28898,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.619,
+      "probability": 0.611,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28756,8 +28906,8 @@
     },
     "4395628-reb-7": {
       "legId": "4395628-reb-7",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 2.45,
       "publishedBookie": "Betr",
       "openPrice": 2.45,
@@ -28766,7 +28916,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.366,
+      "probability": 0.358,
       "officialBet": false,
       "groups": [
         "picks"
@@ -28774,8 +28924,8 @@
     },
     "4395628-reb-10": {
       "legId": "4395628-reb-10",
-      "gameId": "401910058",
-      "slateDate": "2026-11-30",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
       "publishedPrice": 8,
       "publishedBookie": "SportsBet",
       "openPrice": 8,
@@ -28784,7 +28934,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.127,
+      "probability": 0.123,
       "officialBet": false,
       "groups": [
         "picks"
@@ -29150,7 +29300,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.316,
+      "probability": 0.376,
       "officialBet": false,
       "groups": [
         "picks"
@@ -29168,7 +29318,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.133,
+      "probability": 0.165,
       "officialBet": false,
       "groups": [
         "picks"
@@ -29257,8 +29407,8 @@
     },
     "4065648-ast-7": {
       "legId": "4065648-ast-7",
-      "gameId": "401910052",
-      "slateDate": "2026-11-30",
+      "gameId": "401910065",
+      "slateDate": "2026-12-01",
       "publishedPrice": 2.84,
       "publishedBookie": "SportsBet",
       "openPrice": 2.84,
@@ -29267,7 +29417,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.424,
+      "probability": 0.421,
       "officialBet": false,
       "groups": [
         "picks",
@@ -29276,14 +29426,14 @@
     },
     "4065648-ast-10": {
       "legId": "4065648-ast-10",
-      "gameId": "401910052",
-      "slateDate": "2026-11-30",
+      "gameId": "401910065",
+      "slateDate": "2026-12-01",
       "publishedPrice": 8.5,
       "publishedBookie": "TABtouch",
       "openPrice": 8.5,
       "tier": "none",
       "market": "ast",
-      "probability": 0.155,
+      "probability": 0.151,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30306,7 +30456,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.222,
+      "probability": 0.256,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30324,7 +30474,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.097,
+      "probability": 0.115,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30430,7 +30580,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 4.2,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -30448,7 +30599,8 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 10.5,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
@@ -30482,7 +30634,7 @@
       "openPrice": 11.5,
       "tier": "none",
       "market": "ast",
-      "probability": 0.077,
+      "probability": 0.083,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30690,7 +30842,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.873,
+      "probability": 0.881,
       "officialBet": false,
       "groups": [
         "picks",
@@ -30706,7 +30858,7 @@
       "openPrice": 1.82,
       "tier": "none",
       "market": "pts",
-      "probability": 0.513,
+      "probability": 0.514,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30721,7 +30873,7 @@
       "openPrice": 4.4,
       "tier": "none",
       "market": "pts",
-      "probability": 0.165,
+      "probability": 0.158,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30740,7 +30892,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.921,
+      "probability": 0.929,
       "officialBet": false,
       "groups": [
         "picks",
@@ -30757,9 +30909,9 @@
       "tags": [
         "boards shared"
       ],
-      "tier": "none",
+      "tier": "bronze",
       "market": "reb",
-      "probability": 0.674,
+      "probability": 0.693,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30807,7 +30959,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.828,
+      "probability": 0.841,
       "officialBet": false,
       "groups": [
         "picks",
@@ -30821,12 +30973,16 @@
       "publishedPrice": 1.87,
       "publishedBookie": "Neds",
       "openPrice": 1.87,
-      "tier": "none",
+      "tier": "radiant",
       "market": "pts",
-      "probability": 0.562,
+      "probability": 0.592,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "4396971-pts-25": {
@@ -30838,7 +30994,7 @@
       "openPrice": 3.45,
       "tier": "none",
       "market": "pts",
-      "probability": 0.269,
+      "probability": 0.303,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30853,7 +31009,7 @@
       "openPrice": 7.75,
       "tier": "none",
       "market": "pts",
-      "probability": 0.09,
+      "probability": 0.108,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30872,7 +31028,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.889,
+      "probability": 0.878,
       "officialBet": false,
       "groups": [
         "picks",
@@ -30891,7 +31047,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.671,
+      "probability": 0.652,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30909,7 +31065,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.309,
+      "probability": 0.292,
       "officialBet": false,
       "groups": [
         "picks"
@@ -30922,9 +31078,9 @@
       "publishedPrice": 1.8,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.8,
-      "tier": "diamond",
+      "tier": "bronze",
       "market": "ast",
-      "probability": 0.568,
+      "probability": 0.584,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31310,7 +31466,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.825,
+      "probability": 0.789,
       "officialBet": false,
       "groups": [
         "picks",
@@ -31326,7 +31482,7 @@
       "openPrice": 1.15,
       "tier": "none",
       "market": "pts",
-      "probability": 0.658,
+      "probability": 0.614,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31341,7 +31497,7 @@
       "openPrice": 1.53,
       "tier": "none",
       "market": "pts",
-      "probability": 0.446,
+      "probability": 0.406,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31356,7 +31512,7 @@
       "openPrice": 2.47,
       "tier": "none",
       "market": "pts",
-      "probability": 0.25,
+      "probability": 0.224,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31389,7 +31545,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.627,
+      "probability": 0.528,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31404,7 +31560,7 @@
       "openPrice": 1.38,
       "tier": "none",
       "market": "ast",
-      "probability": 0.618,
+      "probability": 0.625,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31419,7 +31575,7 @@
       "openPrice": 2.65,
       "tier": "none",
       "market": "ast",
-      "probability": 0.298,
+      "probability": 0.303,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31434,7 +31590,7 @@
       "openPrice": 6.4,
       "tier": "none",
       "market": "ast",
-      "probability": 0.117,
+      "probability": 0.12,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31452,7 +31608,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.899,
+      "probability": 0.89,
       "officialBet": false,
       "groups": [
         "picks",
@@ -31471,7 +31627,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.735,
+      "probability": 0.726,
       "officialBet": false,
       "groups": [
         "picks",
@@ -31487,7 +31643,7 @@
       "openPrice": 1.48,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.554,
+      "probability": 0.548,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31502,7 +31658,7 @@
       "openPrice": 2.2,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.382,
+      "probability": 0.381,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31517,7 +31673,7 @@
       "openPrice": 3.6,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.25,
+      "probability": 0.251,
       "officialBet": false,
       "groups": [
         "picks"
@@ -31549,7 +31705,7 @@
       "publishedPrice": 1.42,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.42,
-      "tier": "none",
+      "tier": "diamond",
       "market": "pts",
       "probability": 0.706,
       "officialBet": false,
@@ -35352,7 +35508,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.866,
+      "probability": 0.844,
       "officialBet": false,
       "groups": [
         "picks",
@@ -35366,16 +35522,12 @@
       "publishedPrice": 1.87,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.87,
-      "tags": [
-        "Value"
-      ],
-      "tier": "radiant",
+      "tier": "none",
       "market": "pts",
-      "probability": 0.626,
+      "probability": 0.57,
       "officialBet": false,
       "groups": [
-        "picks",
-        "value"
+        "picks"
       ]
     },
     "3202-pts-25": {
@@ -35704,16 +35856,14 @@
       "publishedBookie": "Ladbrokes",
       "openPrice": 1.28,
       "tags": [
-        "High probability",
-        "Value"
+        "High probability"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.878,
+      "probability": 0.824,
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
         "highProbability"
       ]
     },
@@ -36060,7 +36210,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.879,
+      "probability": 0.833,
       "officialBet": false,
       "groups": [
         "picks",
@@ -36076,7 +36226,7 @@
       "openPrice": 1.68,
       "tier": "none",
       "market": "ast",
-      "probability": 0.625,
+      "probability": 0.552,
       "officialBet": false,
       "groups": [
         "picks"
@@ -36091,7 +36241,7 @@
       "openPrice": 3.35,
       "tier": "none",
       "market": "ast",
-      "probability": 0.364,
+      "probability": 0.295,
       "officialBet": false,
       "groups": [
         "picks"
@@ -36106,7 +36256,7 @@
       "openPrice": 10,
       "tier": "none",
       "market": "ast",
-      "probability": 0.137,
+      "probability": 0.098,
       "officialBet": false,
       "groups": [
         "picks"
@@ -36260,11 +36410,12 @@
       "publishedBookie": "Ladbrokes",
       "openPrice": 1.01,
       "tags": [
-        "High probability"
+        "High probability",
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.94,
+      "probability": 0.909,
       "officialBet": false,
       "groups": [
         "picks",
@@ -36279,11 +36430,12 @@
       "publishedBookie": "Ladbrokes",
       "openPrice": 1.22,
       "tags": [
-        "High probability"
+        "High probability",
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.795,
+      "probability": 0.744,
       "officialBet": false,
       "groups": [
         "picks",
@@ -36299,10 +36451,13 @@
       "openPrice": 2.1,
       "tier": "none",
       "market": "reb",
-      "probability": 0.509,
+      "probability": 0.448,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "boards shared"
       ]
     },
     "4871144-ast-5": {
@@ -36385,7 +36540,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.757,
+      "probability": 0.731,
       "officialBet": false,
       "groups": [
         "picks",
@@ -36872,8 +37027,7 @@
       "publishedBookie": "Ladbrokes",
       "openPrice": 1.22,
       "tags": [
-        "High probability",
-        "Check news"
+        "High probability"
       ],
       "tier": "none",
       "market": "pts",
@@ -36892,8 +37046,7 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 2.3,
       "tags": [
-        "Value",
-        "Check news"
+        "Value"
       ],
       "tier": "diamond",
       "market": "pts",
@@ -36911,9 +37064,6 @@
       "publishedPrice": 6,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 6,
-      "tags": [
-        "Check news"
-      ],
       "tier": "none",
       "market": "pts",
       "probability": 0.182,
@@ -36931,8 +37081,7 @@
       "openPrice": 1.14,
       "tags": [
         "High probability",
-        "boards shared",
-        "Check news"
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
@@ -36951,8 +37100,7 @@
       "publishedBookie": "TABtouch",
       "openPrice": 1.48,
       "tags": [
-        "boards shared",
-        "Check news"
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
@@ -36970,8 +37118,7 @@
       "publishedBookie": "SportsBet",
       "openPrice": 2.45,
       "tags": [
-        "boards shared",
-        "Check news"
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
@@ -36989,8 +37136,7 @@
       "publishedBookie": "SportsBet",
       "openPrice": 6.5,
       "tags": [
-        "boards shared",
-        "Check news"
+        "boards shared"
       ],
       "tier": "none",
       "market": "reb",
@@ -37009,8 +37155,7 @@
       "openPrice": 6,
       "tags": [
         "Check prices",
-        "Value",
-        "Check news"
+        "Value"
       ],
       "tier": "bronze",
       "market": "ast",
@@ -38029,7 +38174,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.918,
+      "probability": 0.925,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38045,10 +38190,14 @@
       "openPrice": 1.36,
       "tier": "none",
       "market": "pts",
-      "probability": 0.706,
+      "probability": 0.731,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
+      ],
+      "tags": [
+        "High probability"
       ]
     },
     "5082206-pts-15": {
@@ -38060,11 +38209,15 @@
       "openPrice": 2.34,
       "tier": "bronze",
       "market": "pts",
-      "probability": 0.418,
+      "probability": 0.462,
       "officialBet": false,
       "groups": [
         "picks",
+        "value",
         "gamesSgm"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "5082206-pts-20": {
@@ -38076,10 +38229,14 @@
       "openPrice": 5.4,
       "tier": "none",
       "market": "pts",
-      "probability": 0.179,
+      "probability": 0.222,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "5082206-pts-25": {
@@ -38091,7 +38248,7 @@
       "openPrice": 12,
       "tier": "none",
       "market": "pts",
-      "probability": 0.064,
+      "probability": 0.089,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38109,7 +38266,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.875,
+      "probability": 0.895,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38126,9 +38283,9 @@
       "tags": [
         "Value"
       ],
-      "tier": "radiant",
+      "tier": "diamond",
       "market": "reb",
-      "probability": 0.598,
+      "probability": 0.637,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38147,7 +38304,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.352,
+      "probability": 0.395,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38166,7 +38323,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.118,
+      "probability": 0.144,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38180,9 +38337,9 @@
       "publishedPrice": 1.63,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.63,
-      "tier": "none",
+      "tier": "bronze",
       "market": "ast",
-      "probability": 0.556,
+      "probability": 0.588,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38227,7 +38384,7 @@
       "openPrice": 1.25,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.694,
+      "probability": 0.715,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38242,7 +38399,7 @@
       "openPrice": 2.15,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.377,
+      "probability": 0.399,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38290,7 +38447,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.908,
+      "probability": 0.918,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38309,7 +38466,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.81,
+      "probability": 0.834,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38325,7 +38482,7 @@
       "openPrice": 1.31,
       "tier": "none",
       "market": "pts",
-      "probability": 0.637,
+      "probability": 0.677,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38340,7 +38497,7 @@
       "openPrice": 1.95,
       "tier": "none",
       "market": "pts",
-      "probability": 0.422,
+      "probability": 0.472,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38356,7 +38513,7 @@
       "openPrice": 3.45,
       "tier": "none",
       "market": "pts",
-      "probability": 0.236,
+      "probability": 0.284,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38372,7 +38529,7 @@
       "openPrice": 7,
       "tier": "none",
       "market": "pts",
-      "probability": 0.112,
+      "probability": 0.149,
       "officialBet": true,
       "groups": [
         "picks",
@@ -38391,7 +38548,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.673,
+      "probability": 0.703,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38409,7 +38566,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.376,
+      "probability": 0.405,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38427,7 +38584,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.183,
+      "probability": 0.202,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38445,7 +38602,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.771,
+      "probability": 0.798,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38461,10 +38618,14 @@
       "openPrice": 2.15,
       "tier": "none",
       "market": "ast",
-      "probability": 0.472,
+      "probability": 0.508,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
+      ],
+      "tags": [
+        "Value"
       ]
     },
     "4395725-ast-7": {
@@ -38479,7 +38640,7 @@
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.232,
+      "probability": 0.262,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38495,7 +38656,7 @@
       "openPrice": 12,
       "tier": "none",
       "market": "ast",
-      "probability": 0.09,
+      "probability": 0.106,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38513,7 +38674,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.865,
+      "probability": 0.883,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38529,7 +38690,7 @@
       "openPrice": 1.2,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.68,
+      "probability": 0.706,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38544,7 +38705,7 @@
       "openPrice": 1.63,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.486,
+      "probability": 0.511,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38559,7 +38720,7 @@
       "openPrice": 2.5,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.321,
+      "probability": 0.343,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38574,7 +38735,7 @@
       "openPrice": 4.4,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.197,
+      "probability": 0.214,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38588,11 +38749,12 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.07,
       "tags": [
-        "High probability"
+        "High probability",
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.907,
+      "probability": 0.915,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38608,10 +38770,13 @@
       "openPrice": 1.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.638,
+      "probability": 0.672,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4432848-pts-15": {
@@ -38623,10 +38788,13 @@
       "openPrice": 3.1,
       "tier": "none",
       "market": "pts",
-      "probability": 0.291,
+      "probability": 0.341,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4432848-pts-20": {
@@ -38638,10 +38806,13 @@
       "openPrice": 7.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.091,
+      "probability": 0.121,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4432848-reb-3": {
@@ -38652,11 +38823,12 @@
       "publishedBookie": "Neds",
       "openPrice": 1.16,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.683,
+      "probability": 0.718,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38670,11 +38842,12 @@
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 2.1,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Check news"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.327,
+      "probability": 0.356,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38689,10 +38862,13 @@
       "openPrice": 1.72,
       "tier": "none",
       "market": "ast",
-      "probability": 0.503,
+      "probability": 0.536,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "4432848-3pm-1": {
@@ -38704,10 +38880,13 @@
       "openPrice": 1.33,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.637,
+      "probability": 0.657,
       "officialBet": false,
       "groups": [
         "picks"
+      ],
+      "tags": [
+        "Check news"
       ]
     },
     "5164559-pts-5": {
@@ -38719,7 +38898,7 @@
       "openPrice": 1.33,
       "tier": "none",
       "market": "pts",
-      "probability": 0.64,
+      "probability": 0.668,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38735,9 +38914,9 @@
       "tags": [
         "boards shared"
       ],
-      "tier": "none",
+      "tier": "diamond",
       "market": "reb",
-      "probability": 0.573,
+      "probability": 0.607,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38755,7 +38934,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.916,
+      "probability": 0.923,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38771,10 +38950,14 @@
       "openPrice": 1.27,
       "tier": "none",
       "market": "pts",
-      "probability": 0.711,
+      "probability": 0.739,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
+      ],
+      "tags": [
+        "High probability"
       ]
     },
     "3134907-pts-15": {
@@ -38786,7 +38969,7 @@
       "openPrice": 2.02,
       "tier": "none",
       "market": "pts",
-      "probability": 0.417,
+      "probability": 0.463,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38801,7 +38984,7 @@
       "openPrice": 4.5,
       "tier": "none",
       "market": "pts",
-      "probability": 0.17,
+      "probability": 0.209,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38820,7 +39003,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.757,
+      "probability": 0.79,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38905,7 +39088,7 @@
       ],
       "tier": "none",
       "market": "3pm",
-      "probability": 0.781,
+      "probability": 0.801,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38919,9 +39102,9 @@
       "publishedPrice": 1.77,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.77,
-      "tier": "none",
+      "tier": "bronze",
       "market": "3pm",
-      "probability": 0.511,
+      "probability": 0.536,
       "officialBet": false,
       "groups": [
         "picks"
@@ -38934,9 +39117,9 @@
       "publishedPrice": 3.35,
       "publishedBookie": "SportsBet",
       "openPrice": 3.35,
-      "tier": "none",
+      "tier": "bronze",
       "market": "3pm",
-      "probability": 0.296,
+      "probability": 0.318,
       "officialBet": false,
       "groups": [
         "picks",
@@ -38985,7 +39168,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.861,
+      "probability": 0.873,
       "officialBet": false,
       "groups": [
         "picks",
@@ -39001,7 +39184,7 @@
       "openPrice": 1.56,
       "tier": "none",
       "market": "pts",
-      "probability": 0.546,
+      "probability": 0.586,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39015,14 +39198,16 @@
       "publishedBookie": "Neds",
       "openPrice": 1.36,
       "tags": [
+        "High probability",
         "boards shared"
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.696,
+      "probability": 0.726,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "highProbability"
       ]
     },
     "4591725-reb-5": {
@@ -39033,14 +39218,16 @@
       "publishedBookie": "Picklebet (AU)",
       "openPrice": 2.75,
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Value"
       ],
       "tier": "bronze",
       "market": "reb",
-      "probability": 0.372,
+      "probability": 0.406,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "value"
       ]
     },
     "4591725-reb-7": {
@@ -39055,7 +39242,7 @@
       ],
       "tier": "none",
       "market": "reb",
-      "probability": 0.173,
+      "probability": 0.198,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39070,7 +39257,7 @@
       "openPrice": 1.41,
       "tier": "none",
       "market": "ast",
-      "probability": 0.67,
+      "probability": 0.7,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39085,7 +39272,7 @@
       "openPrice": 1.21,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.592,
+      "probability": 0.611,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39100,7 +39287,7 @@
       "openPrice": 8.75,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.099,
+      "probability": 0.106,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39118,7 +39305,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.745,
+      "probability": 0.759,
       "officialBet": false,
       "groups": [
         "picks",
@@ -39132,9 +39319,9 @@
       "publishedPrice": 2.25,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 2.25,
-      "tier": "none",
+      "tier": "bronze",
       "market": "pts",
-      "probability": 0.398,
+      "probability": 0.431,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39149,7 +39336,7 @@
       "openPrice": 5.25,
       "tier": "none",
       "market": "pts",
-      "probability": 0.146,
+      "probability": 0.176,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39162,9 +39349,9 @@
       "publishedPrice": 2.15,
       "publishedBookie": "SportsBet",
       "openPrice": 2.15,
-      "tier": "none",
+      "tier": "diamond",
       "market": "reb",
-      "probability": 0.431,
+      "probability": 0.476,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39179,7 +39366,7 @@
       "openPrice": 5.25,
       "tier": "none",
       "market": "reb",
-      "probability": 0.164,
+      "probability": 0.193,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39194,7 +39381,7 @@
       "openPrice": 1.52,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.535,
+      "probability": 0.554,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39209,7 +39396,7 @@
       "openPrice": 3.4,
       "tier": "none",
       "market": "3pm",
-      "probability": 0.24,
+      "probability": 0.254,
       "officialBet": false,
       "groups": [
         "picks"
@@ -39229,7 +39416,526 @@
       "groups": [
         "picks"
       ]
+    },
+    "4433287-reb-5": {
+      "legId": "4433287-reb-5",
+      "gameId": "401910061",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 1.94,
+      "publishedBookie": "Neds",
+      "openPrice": 1.94,
+      "tags": [
+        "boards shared"
+      ],
+      "tier": "none",
+      "market": "reb",
+      "probability": 0.265,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4432194-3pm-1": {
+      "legId": "4432194-3pm-1",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 2.3,
+      "publishedBookie": "TAB",
+      "openPrice": 2.3,
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.294,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4432194-3pm-2": {
+      "legId": "4432194-3pm-2",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 7.5,
+      "publishedBookie": "TAB",
+      "openPrice": 7.5,
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.097,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4278073-pts-35": {
+      "legId": "4278073-pts-35",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 2.41,
+      "publishedBookie": "SportsBet",
+      "openPrice": 2.41,
+      "tags": [
+        "Model capped",
+        "Value"
+      ],
+      "tier": "bronze",
+      "market": "pts",
+      "probability": 0.513,
+      "officialBet": false,
+      "groups": [
+        "picks",
+        "value"
+      ]
+    },
+    "4278073-pts-40": {
+      "legId": "4278073-pts-40",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 4.25,
+      "publishedBookie": "SportsBet",
+      "openPrice": 4.25,
+      "tags": [
+        "Model capped",
+        "Value"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.356,
+      "officialBet": false,
+      "groups": [
+        "picks",
+        "value"
+      ]
+    },
+    "4278073-pts-45": {
+      "legId": "4278073-pts-45",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 9,
+      "publishedBookie": "PointsBet (AU)",
+      "openPrice": 9,
+      "tags": [
+        "Model capped",
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.22,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4278073-pts-50": {
+      "legId": "4278073-pts-50",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 21,
+      "publishedBookie": "Neds",
+      "openPrice": 21,
+      "tags": [
+        "Model capped",
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.195,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4683778-pts-25": {
+      "legId": "4683778-pts-25",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 8.25,
+      "publishedBookie": "Neds",
+      "openPrice": 8.25,
+      "tags": [
+        "Model capped",
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.224,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4683778-pts-30": {
+      "legId": "4683778-pts-30",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 14,
+      "publishedBookie": "SportsBet",
+      "openPrice": 14,
+      "tags": [
+        "Model capped",
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.204,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4900671-pts-20": {
+      "legId": "4900671-pts-20",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 2.42,
+      "publishedBookie": "SportsBet",
+      "openPrice": 2.42,
+      "tags": [
+        "Model capped"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.503,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4900671-pts-30": {
+      "legId": "4900671-pts-30",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 14,
+      "publishedBookie": "Neds",
+      "openPrice": 14,
+      "tags": [
+        "Model capped",
+        "Check prices",
+        "Check news"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.247,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4222252-pts-10": {
+      "legId": "4222252-pts-10",
+      "gameId": "401910063",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 2,
+      "publishedBookie": "SportsBet",
+      "openPrice": 2,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.641,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "5211175-pts-20": {
+      "legId": "5211175-pts-20",
+      "gameId": "401910065",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 14,
+      "publishedBookie": "SportsBet",
+      "openPrice": 14,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.106,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "5211175-3pm-2": {
+      "legId": "5211175-3pm-2",
+      "gameId": "401910065",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 8.5,
+      "publishedBookie": "Ladbrokes",
+      "openPrice": 8.5,
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.168,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "5211175-3pm-3": {
+      "legId": "5211175-3pm-3",
+      "gameId": "401910065",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 21,
+      "publishedBookie": "SportsBet",
+      "openPrice": 21,
+      "tags": [
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.08,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "3134907-pts-25": {
+      "legId": "3134907-pts-25",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 10,
+      "publishedBookie": "PointsBet (AU)",
+      "openPrice": 10,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.078,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395725-pts-40": {
+      "legId": "4395725-pts-40",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 12,
+      "publishedBookie": "SportsBet",
+      "openPrice": 12,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.076,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395725-reb-10": {
+      "legId": "4395725-reb-10",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 14,
+      "publishedBookie": "SportsBet",
+      "openPrice": 14,
+      "tags": [
+        "boards shared"
+      ],
+      "tier": "none",
+      "market": "reb",
+      "probability": 0.061,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-pts-15": {
+      "legId": "4591725-pts-15",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 3.12,
+      "publishedBookie": "SportsBet",
+      "openPrice": 3.12,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.262,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-pts-20": {
+      "legId": "4591725-pts-20",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 7.5,
+      "publishedBookie": "SportsBet",
+      "openPrice": 7.5,
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.083,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-ast-5": {
+      "legId": "4591725-ast-5",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 2.15,
+      "publishedBookie": "PointsBet (AU)",
+      "openPrice": 2.15,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.429,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-ast-7": {
+      "legId": "4591725-ast-7",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 6.25,
+      "publishedBookie": "Neds",
+      "openPrice": 6.25,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.184,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-ast-10": {
+      "legId": "4591725-ast-10",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 17,
+      "publishedBookie": "SportsBet",
+      "openPrice": 17,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.058,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-3pm-2": {
+      "legId": "4591725-3pm-2",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 1.9,
+      "publishedBookie": "PointsBet (AU)",
+      "openPrice": 1.9,
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.371,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-3pm-3": {
+      "legId": "4591725-3pm-3",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 3.8,
+      "publishedBookie": "SportsBet",
+      "openPrice": 3.8,
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.202,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4591725-3pm-5": {
+      "legId": "4591725-3pm-5",
+      "gameId": "401910066",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 19,
+      "publishedBookie": "SportsBet",
+      "openPrice": 19,
+      "tags": [
+        "Value"
+      ],
+      "tier": "none",
+      "market": "3pm",
+      "probability": 0.059,
+      "officialBet": false,
+      "groups": [
+        "picks",
+        "value"
+      ]
+    },
+    "4395628-pts-35": {
+      "legId": "4395628-pts-35",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 10.5,
+      "publishedBookie": "PointsBet (AU)",
+      "openPrice": 10.5,
+      "tags": [
+        "Model capped",
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.214,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395628-pts-40": {
+      "legId": "4395628-pts-40",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 17,
+      "publishedBookie": "SportsBet",
+      "openPrice": 17,
+      "tags": [
+        "Check prices"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.146,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395628-ast-3": {
+      "legId": "4395628-ast-3",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 1.75,
+      "publishedBookie": "Neds",
+      "openPrice": 1.75,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.497,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395628-ast-5": {
+      "legId": "4395628-ast-5",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 5,
+      "publishedBookie": "Picklebet (AU)",
+      "openPrice": 5,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.199,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
+    },
+    "4395628-ast-7": {
+      "legId": "4395628-ast-7",
+      "gameId": "401910067",
+      "slateDate": "2026-12-01",
+      "publishedPrice": 11.5,
+      "publishedBookie": "Neds",
+      "openPrice": 11.5,
+      "tier": "none",
+      "market": "ast",
+      "probability": 0.082,
+      "officialBet": false,
+      "groups": [
+        "picks"
+      ]
     }
   },
-  "updatedAt": "2026-11-30T12:42:56.288Z"
+  "updatedAt": "2026-11-30T23:02:45.146Z"
 }

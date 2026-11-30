@@ -1,0 +1,54 @@
+{
+  "bets": [
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "3136195-q1reb-3",
+        "4601023-q1reb-2",
+        "3059318-q1reb-2",
+        "4396993-q1reb-2",
+        "4431680-q1reb-2",
+        "5175737-q1reb-2"
+      ],
+      "combinedProbability": 0.08596650881942323,
+      "combinedFairPrice": 11.63,
+      "combinedTakeAt": 12.56,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "diamond"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Only 0 legs meet Diamond+ main rules (need 2–4)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No Double Up legs at Bronze+ edge (best =0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool =0; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 8 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)"
+    }
+  ]
+}
