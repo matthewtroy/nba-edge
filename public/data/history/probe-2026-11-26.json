@@ -3,18 +3,83 @@
   "eventsUrl": "https://api.the-odds-api.com/v4/historical/sports/basketball_nba/events?apiKey=REDACTED&date=2026-11-26T18%3A00%3A00Z",
   "eventsIso": "2026-11-26T18:00:00Z",
   "stepA": {
-    "status": 422,
-    "eventCount": 0,
-    "sampleEvents": [],
+    "status": 200,
+    "timestamp": "2026-11-26T17:55:36Z",
+    "previousTimestamp": "2026-11-26T17:50:36Z",
+    "nextTimestamp": "2026-11-26T18:00:36Z",
+    "eventCount": 11,
+    "sampleEvents": [
+      {
+        "id": "3c522e32c3035d7dc3e1734903b84654",
+        "home_team": "New York Knicks",
+        "away_team": "Miami Heat"
+      },
+      {
+        "id": "709de4f76f95aebf383d180ac3c6f679",
+        "home_team": "Toronto Raptors",
+        "away_team": "Brooklyn Nets"
+      },
+      {
+        "id": "326e8215b0369df0d4d65e5c0afe9ff5",
+        "home_team": "Detroit Pistons",
+        "away_team": "Milwaukee Bucks"
+      }
+    ],
     "credits": {
-      "used": 454,
-      "remaining": 19546,
-      "last": 0
+      "used": 455,
+      "remaining": 19545,
+      "last": 1
     }
   },
   "verdict": {
-    "access": "invalid_request",
-    "accessDetail": "invalid request (422, stored row corrected — re-run probe for body)"
+    "auHistory": true,
+    "usHistory": true,
+    "access": "ok",
+    "accessDetail": "ok (200)"
   },
-  "writtenAt": "2026-11-30T03:09:18.957Z"
+  "writtenAt": "2026-11-30T04:21:26.775Z",
+  "stepB": {
+    "eventId": "3c522e32c3035d7dc3e1734903b84654",
+    "oddsIso": "2026-11-27T23:10:00Z",
+    "au": {
+      "status": 200,
+      "timestamp": "2026-11-27T23:05:36Z",
+      "bookmakerKeys": [
+        "sportsbet",
+        "betright",
+        "unibet",
+        "tab",
+        "ladbrokes_au",
+        "neds",
+        "pointsbetau"
+      ],
+      "outcomesClass": "ok",
+      "credits": {
+        "used": 465,
+        "remaining": 19535,
+        "last": 10
+      }
+    },
+    "us": {
+      "status": 200,
+      "timestamp": "2026-11-27T23:05:36Z",
+      "bookmakerKeys": [
+        "draftkings",
+        "fanduel",
+        "williamhill_us",
+        "betrivers",
+        "fanatics",
+        "betmgm",
+        "bovada",
+        "betonlineag",
+        "circasports"
+      ],
+      "outcomesClass": "ok",
+      "credits": {
+        "used": 475,
+        "remaining": 19525,
+        "last": 10
+      }
+    }
+  }
 }
