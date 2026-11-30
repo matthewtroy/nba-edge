@@ -102,17 +102,20 @@ function resultsBySlate(slates: string[]): Map<string, { bets: number; staked: n
 function parseModelSanityFromLog(logPath: string): string[] {
   if (!fs.existsSync(logPath)) return [];
   const lines = fs.readFileSync(logPath, "utf8").split("\n");
-  const out: string[] = [];
+  const byDate = new Map<string, string>();
   let curDate = "";
   for (const line of lines) {
     const dm = line.match(/injury-angle legs \((\d{4}-\d{2}-\d{2})\)/);
     if (dm) curDate = dm[1]!;
     const sm = line.match(/model sanity: (\d+)\/(\d+) failed(.*)/);
     if (sm && curDate) {
-      out.push(`${curDate}: ${sm[1]}/${sm[2]} failed${sm[3] ?? ""}`.trim());
+      byDate.set(
+        curDate,
+        `${curDate}: ${sm[1]}/${sm[2]} failed${sm[3] ?? ""}`.trim()
+      );
     }
   }
-  return out;
+  return [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, v]) => v);
 }
 
 async function perSlateLiveOfficialPnl(
