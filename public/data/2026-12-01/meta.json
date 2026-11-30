@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T03:47:47.059Z",
+  "lastUpdated": "2026-11-30T04:00:36.146Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -23,9 +23,8 @@
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "Zion Williamson (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): top modeled delta +0.9 pts on Trendon Watford (below display threshold)",
+    "Dejounte Murray (New Orleans Pelicans): top modeled delta +1.1 pts on Trendon Watford (below display threshold)",
     "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Aday Mara (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Nikola Topic (Oklahoma City Thunder): no redistribution reasons on slate legs",
@@ -47,7 +46,7 @@
   ],
   "modelSanityChecked": 137,
   "modelSanityFailures": 22,
-  "formGuardExcludedCount": 366,
+  "formGuardExcludedCount": 369,
   "gameOddsPriceAge": {
     "401910061": "Prices from 8:13 am",
     "401910062": "Prices from 8:13 am",
@@ -59,24 +58,25 @@
   },
   "slateTipDate": "2026-12-01",
   "whatChanged": [
-    "Steven Adams out → Jabari Smith Jr. +3.2 pts"
+    "Steven Adams out → Jabari Smith Jr. +3.2 pts",
+    "Zion Williamson out → Jordan Poole +2.6 pts"
   ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_10_45PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 375,
+      "total": 379,
       "priced": 0
     },
     "reb": {
-      "total": 359,
+      "total": 355,
       "priced": 0
     },
     "ast": {
-      "total": 229,
+      "total": 230,
       "priced": 0
     },
     "3pm": {
-      "total": 417,
+      "total": 415,
       "priced": 0
     },
     "q1reb": {
@@ -85,7 +85,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-11-30T03:47:47.140Z",
+    "ranAt": "2026-11-30T04:00:36.210Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -95,7 +95,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+16.3 fc=40"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.0 fc=36"
       },
       "lac_beal": {
         "pass": false,
