@@ -14,6 +14,10 @@ import { officialStakeUnits } from "./pricing-config.js";
 import { freezeLegTier, type LegTier } from "./leg-tier.js";
 import { readHistoryOddsMap } from "./history-odds-map.js";
 import { readJsonLocalOrBranch } from "./backtest-data-read.js";
+import { readHistorySlate } from "./history-slate.js";
+import { gameIdsFromArchives } from "./history-odds-from-archive.js";
+import { historyQuotePrice } from "./history-odds-quote.js";
+import type { HistoryOddsQuote } from "./history-odds-quote.js";
 
 export const OFFICIAL_CARD_TYPES = [
   "mainPlay",
@@ -295,6 +299,23 @@ export function finalizeBacktestBucketViews(views: BacktestBucketViews): void {
   for (const t of Object.values(views.byAngle)) finalizeTotals(t);
 }
 
+function slateForHistoricalCoverage(dataRoot: string, date: string): SlateGame[] {
+  try {
+    return readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
+  } catch {
+    return readHistorySlate(dataRoot, date) ?? [];
+  }
+}
+
+function pickHasOnlyHistoricalPrice(
+  leg: PickLeg,
+  hist: Map<string, Record<string, HistoryOddsQuote>>
+): boolean {
+  const key = `${leg.playerName}|${leg.market}|${leg.line}`;
+  const books = hist.get(key);
+  return Boolean(books && Object.values(books).some((q) => historyQuotePrice(q) > 1));
+}
+
 /** Coverage from history/<date>/odds.json only (no published-pick fallback). */
 export function historicalOddsGameCoverage(
   dates: string[],
@@ -303,15 +324,26 @@ export function historicalOddsGameCoverage(
   let gamesTotal = 0;
   let gamesCovered = 0;
   for (const date of dates) {
-    let slate: SlateGame[] = [];
-    try {
-      slate = readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
-    } catch {
-      continue;
-    }
+    const slate = slateForHistoricalCoverage(dataRoot, date);
+    if (!slate.length) continue;
     gamesTotal += slate.length;
     const hist = readHistoryOddsMap(dataRoot, date);
-    if (hist && hist.size > 0) gamesCovered += slate.length;
+    if (!hist || hist.size === 0) continue;
+    let picks: PickLeg[] = [];
+    try {
+      picks = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);
+    } catch {
+      picks = [];
+    }
+    const archivedGameIds = gameIdsFromArchives(dataRoot, date);
+    for (const g of slate) {
+      const gamePicks = picks.filter((p) => p.gameId === g.id);
+      const priced =
+        gamePicks.length > 0
+          ? gamePicks.some((p) => pickHasOnlyHistoricalPrice(p, hist))
+          : archivedGameIds.has(g.id);
+      if (priced) gamesCovered += 1;
+    }
   }
   const pct = gamesTotal ? gamesCovered / gamesTotal : 0;
   return { pct, gamesTotal, gamesCovered };

@@ -19,12 +19,17 @@ import {
   regionHasHistoricalOdds,
 } from "./historical-odds-access.js";
 import { mergeRegionalHistoricalBundles } from "./history-odds-merge.js";
+import {
+  archiveToRegionalParts,
+  mergeRegionalOddsMaps,
+  buildOddsMapFromDateArchives,
+} from "./history-odds-from-archive.js";
+import { writeHistorySlate } from "./history-slate.js";
 import type { HistoryOddsQuote } from "./history-odds-quote.js";
 import { historyQuotePrice, historyQuoteRegion } from "./history-odds-quote.js";
 import {
   appendHistoricalOddsArchivePayload,
   historicalArchiveExists,
-  listHistoricalArchiveEventIds,
   readHistoricalOddsArchivePayload,
 } from "./odds-archive.js";
 import {
@@ -86,7 +91,7 @@ export type BackfillReport = {
   deniedHistoricalAccess?: boolean;
 };
 
-function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
+export function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
   return games.filter((g) => sydneyTipDate(g.startTime) === slateYmd);
 }
 
@@ -133,16 +138,6 @@ function creditDelta(
   return { credits: 0, attempt };
 }
 
-function oddsPayloadFromArchive(raw: unknown): unknown | null {
-  if (!raw || typeof raw !== "object") return null;
-  const row = raw as { data?: unknown };
-  if (row.data && typeof row.data === "object" && "data" in (row.data as object)) {
-    return (row.data as { data?: unknown }).data ?? row.data;
-  }
-  if (row.data) return row.data;
-  return raw;
-}
-
 async function loadGamesForSlateDate(
   slateYmd: string,
   fetchScoreboard: BackfillDeps["fetchScoreboard"],
@@ -172,52 +167,6 @@ async function loadGamesForSlateDate(
     }
   }
   return gamesOnSlateDate(merged, slateYmd);
-}
-
-function archiveToRegionalParts(raw: unknown): { region: string; payload: unknown }[] {
-  if (!raw || typeof raw !== "object") return [];
-  const row = raw as {
-    regions?: Record<string, unknown>;
-    data?: unknown;
-  };
-  if (row.regions && typeof row.regions === "object") {
-    return Object.entries(row.regions).map(([region, payload]) => ({ region, payload }));
-  }
-  const legacy = oddsPayloadFromArchive(raw);
-  if (legacy) return [{ region: "au", payload: legacy }];
-  return [];
-}
-
-function mergeRegionalMaps(
-  maps: Map<string, Record<string, HistoryOddsQuote>>[]
-): Map<string, Record<string, HistoryOddsQuote>> {
-  const out = new Map<string, Record<string, HistoryOddsQuote>>();
-  for (const map of maps) {
-    for (const [key, books] of map) {
-      const row = out.get(key) ?? {};
-      for (const [bookie, quote] of Object.entries(books)) {
-        const prev = row[bookie];
-        if (historyQuotePrice(quote) > historyQuotePrice(prev)) {
-          row[bookie] = quote;
-        }
-      }
-      out.set(key, row);
-    }
-  }
-  return out;
-}
-
-function rebuildArchiveRegionalMaps(
-  dataRoot: string,
-  slateYmd: string
-): Map<string, Record<string, HistoryOddsQuote>>[] {
-  const maps: Map<string, Record<string, HistoryOddsQuote>>[] = [];
-  for (const eventId of listHistoricalArchiveEventIds(dataRoot, slateYmd)) {
-    const raw = readHistoricalOddsArchivePayload(dataRoot, slateYmd, eventId);
-    const parts = archiveToRegionalParts(raw);
-    if (parts.length) maps.push(mergeRegionalHistoricalBundles(parts));
-  }
-  return maps;
 }
 
 const BACKFILL_EMPTY_STOP_RATIO = 0.5;
@@ -276,6 +225,7 @@ export async function runHistoryBackfill(input: {
     }
 
     const games = await loadGamesForSlateDate(slateYmd, input.deps.fetchScoreboard, b2b);
+    if (games.length) writeHistorySlate(input.dataRoot, slateYmd, games);
     day.games = games.length;
     const slateEventsIso = historicalEventsIsoBeforeEarliestTip(games, slateYmd);
     day.eventsListIso = slateEventsIso;
@@ -426,10 +376,8 @@ export async function runHistoryBackfill(input: {
 
     const combined =
       mergedMaps.length > 0
-        ? mergeRegionalMaps(mergedMaps)
-        : mergeRegionalMaps(
-            rebuildArchiveRegionalMaps(input.dataRoot, slateYmd).map((m) => m)
-          );
+        ? mergeRegionalOddsMaps(mergedMaps)
+        : buildOddsMapFromDateArchives(input.dataRoot, slateYmd);
     if (combined.size) {
       let auPriced = 0;
       let usPriced = 0;

@@ -36,7 +36,8 @@ const game = (
 describe("odds team match", () => {
   it("resolves all 30 NBA teams from full Odds API names", () => {
     for (const full of Object.keys(NAME_TO_TRICODE)) {
-      expect(resolveCanonicalTeamName(full)).toBe(full);
+      const canonical = full === "Los Angeles Clippers" ? "LA Clippers" : full;
+      expect(resolveCanonicalTeamName(full)).toBe(canonical);
     }
   });
 
@@ -44,8 +45,25 @@ describe("odds team match", () => {
     expect(resolveCanonicalTeamName("Trail Blazers")).toBe("Portland Trail Blazers");
     expect(resolveCanonicalTeamName("76ers")).toBe("Philadelphia 76ers");
     expect(resolveCanonicalTeamName("Lakers")).toBe("Los Angeles Lakers");
+    expect(resolveCanonicalTeamName("Los Angeles Clippers")).toBe("LA Clippers");
     expect(oddsTeamMatchesSlate("Celtics", "Boston Celtics")).toBe(true);
     expect(oddsTeamMatchesSlate("Knicks", "New York Knicks")).toBe(true);
+    expect(oddsTeamMatchesSlate("LA Clippers", "Los Angeles Clippers")).toBe(true);
+  });
+
+  const DRY_RUN_UNMATCHED_PAIRS: [string, string][] = [
+    ["LA Clippers", "Los Angeles Clippers"],
+    ["Clippers", "Los Angeles Clippers"],
+    ["LA Clippers", "LA Clippers"],
+    ["Warriors", "Golden State Warriors"],
+    ["Blazers", "Portland Trail Blazers"],
+    ["76ers", "Philadelphia 76ers"],
+  ];
+
+  it("dry-run six previously unmatched Odds API labels now match ESPN slate", () => {
+    for (const pair of DRY_RUN_UNMATCHED_PAIRS) {
+      expect(oddsTeamMatchesSlate(pair[0], pair[1])).toBe(true);
+    }
   });
 
   it("does not match on a single shared nickname (Raptors vs wrong opponent)", () => {

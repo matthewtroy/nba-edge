@@ -22,6 +22,7 @@ import {
 import { resolveBackfillRange } from "../lib/backfill-history-range.js";
 import { countBackfillGamesToPull, runHistoryBackfill } from "../lib/backfill-history-run.js";
 import { persistBacktestResults, runBacktestHistory } from "../lib/backtest-history.js";
+import { buildHistoryOddsForRange } from "../lib/history-build-run.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
@@ -119,6 +120,16 @@ async function main(): Promise<void> {
     console.error(
       "backfill-history: historical Odds API access denied — injuries may be written but backtest/runtime auto-enable skipped"
     );
+  }
+
+  if (!dryRun) {
+    const histBuild = buildHistoryOddsForRange({
+      dataRoot,
+      from: report.from,
+      to: report.to,
+    });
+    const wrote = histBuild.days.filter((d) => d.wroteOdds).length;
+    if (wrote) console.log(`history-build: merged archives → odds.json on ${wrote} slate day(s)`);
   }
 
   const skipBacktest =

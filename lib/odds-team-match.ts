@@ -92,8 +92,12 @@ export function resolveCanonicalTeamName(label: string): string | undefined {
   const n = norm(label);
   if (!n) return undefined;
   if (SLATE_SHORT[n]) return SLATE_SHORT[n];
+  if (n === "los angeles clippers") return "LA Clippers";
   const exact = FULL_NAMES.find((f) => norm(f) === n);
-  if (exact) return exact;
+  if (exact) {
+    if (exact === "Los Angeles Clippers") return "LA Clippers";
+    return exact;
+  }
   const tri = label.trim().toUpperCase();
   if (TRICODE_TO_FULL[tri]) return TRICODE_TO_FULL[tri];
   const viaNick = UNIQUE_NICK[n];
@@ -101,6 +105,7 @@ export function resolveCanonicalTeamName(label: string): string | undefined {
   if (n.includes("trail") && n.includes("blazer")) return "Portland Trail Blazers";
   if (n === "76ers" || n.includes("philadelphia")) return "Philadelphia 76ers";
   if (n === "la clippers") return "LA Clippers";
+  if (n === "los angeles lakers") return "Los Angeles Lakers";
   return undefined;
 }
 
