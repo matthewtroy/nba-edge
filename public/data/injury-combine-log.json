@@ -3,43 +3,63 @@
   "entries": [
     {
       "slateDate": "2026-11-30",
-      "playerId": "3934672",
-      "playerName": "Jalen Brunson",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "3062679",
-          "playerName": "Josh Hart",
+          "playerId": "4600663",
+          "playerName": "Zach Edey",
           "stat": "pts",
-          "n": 2,
-          "individualEffect": 4.8
+          "n": 1,
+          "individualEffect": 1.6
         }
       ],
       "method": "sum",
-      "combinedBoost": 4.8,
-      "appliedBoost": 4.8,
-      "loggedAt": "2026-11-30T00:29:05.022Z",
-      "actualStat": 19
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-11-30T01:15:55.107Z",
+      "actualStat": 16
     },
     {
       "slateDate": "2026-11-30",
-      "playerId": "3136195",
-      "playerName": "Karl-Anthony Towns",
+      "playerId": "4431675",
+      "playerName": "Trendon Watford",
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "3062679",
-          "playerName": "Josh Hart",
+          "playerId": "3907497",
+          "playerName": "Dejounte Murray",
           "stat": "pts",
-          "n": 1,
-          "individualEffect": 2
+          "n": 2,
+          "individualEffect": 0.9
         }
       ],
       "method": "sum",
-      "combinedBoost": 2,
-      "appliedBoost": 2,
-      "loggedAt": "2026-11-30T00:29:05.022Z",
-      "actualStat": 12
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-11-30T01:15:58.544Z",
+      "actualStat": 0
+    },
+    {
+      "slateDate": "2026-12-01",
+      "playerId": "4431675",
+      "playerName": "Trendon Watford",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3907497",
+          "playerName": "Dejounte Murray",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-11-30T01:16:07.962Z",
+      "actualStat": 0
     }
   ]
 }

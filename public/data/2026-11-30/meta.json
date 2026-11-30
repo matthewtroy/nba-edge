@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T00:29:13.905Z",
+  "lastUpdated": "2026-11-30T01:16:06.983Z",
   "oddsLastPulled": "2026-11-29T21:13:56.548Z",
   "sources": {
     "espn": "ok",
@@ -9,7 +9,6 @@
   "slateSize": 10,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Yanic Konan Niederhauser (LA Clippers): injured player not meaningful rotation",
     "Duncan Robinson (Detroit Pistons): no redistribution reasons on slate legs",
     "Jock Landale (Atlanta Hawks): no redistribution reasons on slate legs",
     "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
@@ -23,13 +22,12 @@
     "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Stephen Curry (Golden State Warriors): no redistribution reasons on slate legs",
+    "Stephen Curry (Golden State Warriors): top modeled delta +0.5 pts on Brandon Williams (below display threshold)",
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
-    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -41,7 +39,8 @@
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Zion Williamson (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Dejounte Murray (New Orleans Pelicans): top modeled delta +0.9 pts on Trendon Watford (below display threshold)",
+    "Josh Hart (New York Knicks): no redistribution reasons on slate legs",
     "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
     "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
     "Izaiyah Nelson (Orlando Magic): no redistribution reasons on slate legs",
@@ -67,9 +66,12 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Ja'Kobi Gillespie (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
+  "q1ExclusionLog": [
+    "Kris Murray q1reb 2+: last-10 Q1 20% vs model 45%"
+  ],
   "modelSanityChecked": 195,
-  "modelSanityFailures": 52,
-  "formGuardExcludedCount": 442,
+  "modelSanityFailures": 61,
+  "formGuardExcludedCount": 637,
   "gameOddsPriceAge": {
     "401910051": "Prices from 8:13 am",
     "401910052": "Prices from 8:13 am",
@@ -84,71 +86,74 @@
   },
   "slateTipDate": "2026-11-30",
   "whatChanged": [
-    "Josh Hart out → Jalen Brunson +4.8 pts"
+    "Zach Edey out → Cam Spencer +1.6 pts",
+    "Yanic Konan Niederhauser out → Kobe Sanders +1.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_00PM.pdf",
   "pricedLegCounts": {
-    "reb": {
-      "total": 434,
-      "priced": 309
-    },
     "pts": {
-      "total": 518,
-      "priced": 421
+      "total": 603,
+      "priced": 435
+    },
+    "reb": {
+      "total": 468,
+      "priced": 319
     },
     "ast": {
-      "total": 302,
-      "priced": 208
+      "total": 323,
+      "priced": 204
     },
     "q1reb": {
-      "total": 72,
+      "total": 77,
       "priced": 0
     },
     "3pm": {
-      "total": 520,
-      "priced": 409
+      "total": 537,
+      "priced": 417
     }
   },
   "gateViolations": [
     "Booster: Victor Wembanyama has Check news",
-    "Booster: Franz Wagner has Check news"
+    "Booster: Jordan Poole has Check news",
+    "Booster: Franz Wagner has Check news",
+    "Cross-Game: leg fails cross SGM eligibility"
   ],
   "spotCheck": {
-    "ranAt": "2026-11-30T00:29:13.994Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-11-30T01:16:07.082Z",
+    "passCount": 7,
+    "failCount": 1,
     "checks": {
       "queen_reb_zion": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=-6.8, angles=ABSENCE,ROLE"
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 20→31 min (Δ+11.2)"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=-10.3, angles=ROLE"
+        "pass": true,
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE: Δ+18.3"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "pass": true,
+        "why": "LAC rotation (Draymond Green) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "pass": true,
+        "why": "NYK beneficiary (Landry Shamet) Hart out confirmed: Δ+0.0"
       },
       "grimes_reaves": {
         "pass": true,
-        "why": "Quentin Grimes: 30→24 min (Δ-5.8)"
+        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-2.8"
       },
       "coward_edey_boozer": {
-        "pass": false,
-        "why": "pool=false Δ=0.0 p=0.91 reb line 5"
+        "pass": true,
+        "why": "pool=true Δ=4.4 p=0.78 reb line 7"
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=0.0 min"
+        "why": "Δ=5.9 min, spurious ABSENCE=false"
       },
       "nurkic_not_in_feed": {
-        "pass": true,
-        "why": "not in feed"
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
       }
     }
   },

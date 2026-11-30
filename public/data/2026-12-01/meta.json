@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T00:29:18.718Z",
+  "lastUpdated": "2026-11-30T01:16:12.083Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,7 +8,6 @@
   "slateSize": 7,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Sergio de Larrea (Dallas Mavericks): injured player not meaningful rotation",
     "Duncan Robinson (Detroit Pistons): no redistribution reasons on slate legs",
     "Mitchell Robinson (Boston Celtics): no redistribution reasons on slate legs",
     "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
@@ -17,16 +16,16 @@
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
     "Tobi Lawal (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Steven Adams (Houston Rockets): top modeled delta +1 pts on Reed Sheppard (below display threshold)",
     "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
     "Zion Williamson (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Dejounte Murray (New Orleans Pelicans): top modeled delta +0.9 pts on Trendon Watford (below display threshold)",
     "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Aday Mara (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Nikola Topic (Oklahoma City Thunder): no redistribution reasons on slate legs",
@@ -47,8 +46,8 @@
     "Ja'Kobi Gillespie (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 137,
-  "modelSanityFailures": 24,
-  "formGuardExcludedCount": 335,
+  "modelSanityFailures": 30,
+  "formGuardExcludedCount": 472,
   "gameOddsPriceAge": {
     "401910061": "Prices from 8:13 am",
     "401910062": "Prices from 8:13 am",
@@ -59,54 +58,56 @@
     "401910067": "Prices from 8:13 am"
   },
   "slateTipDate": "2026-12-01",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_15PM.pdf",
+  "whatChanged": [
+    "Steven Adams out → Jabari Smith Jr. +3.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_00PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 308,
+      "total": 355,
       "priced": 0
     },
     "reb": {
-      "total": 333,
-      "priced": 0
-    },
-    "ast": {
-      "total": 207,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 408,
+      "total": 356,
       "priced": 0
     },
     "q1reb": {
-      "total": 59,
+      "total": 65,
+      "priced": 0
+    },
+    "ast": {
+      "total": 229,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 420,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-11-30T00:29:18.766Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-11-30T01:16:12.127Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 20→31 min (Δ+11.2)"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "pass": true,
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE: Δ+18.3"
       },
       "lac_beal": {
         "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "why": "no LAC ast leg (excl Beal)"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "want ABSENCE Δup; got Δ=0.0, angles=none"
+        "why": "no NYK pts leg (excl Hart)"
       },
       "grimes_reaves": {
         "pass": true,
-        "why": "Quentin Grimes: 30→24 min (Δ-5.8)"
+        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-2.8"
       },
       "coward_edey_boozer": {
         "pass": false,
@@ -117,8 +118,8 @@
         "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
-        "pass": true,
-        "why": "not in feed"
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
       }
     }
   },
