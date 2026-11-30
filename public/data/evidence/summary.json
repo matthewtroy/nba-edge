@@ -1,0 +1,178 @@
+{
+  "updatedAt": "2026-11-30T00:29:58.653Z",
+  "slateCount": 1,
+  "legCount": 867,
+  "slates": [
+    "2026-11-30"
+  ],
+  "note": "Value-only ROI uses EV≥8% legs; combined includes all matched history legs on slate.",
+  "valueOnly": {
+    "ABSENCE": {
+      "legs": 7,
+      "hits": 4,
+      "hitRate": 0.5714285714285714,
+      "avgModelP": 0.41071428571428575,
+      "roi": 6.87
+    },
+    "ROLE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 169,
+      "hits": 41,
+      "hitRate": 0.24260355029585798,
+      "avgModelP": 0.3046094674556214,
+      "roi": -39.17
+    }
+  },
+  "combined": {
+    "ABSENCE": {
+      "legs": 34,
+      "hits": 20,
+      "hitRate": 0.5882352941176471,
+      "avgModelP": 0.013638408304498272,
+      "roi": 6.84,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "ROLE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 833,
+      "hits": 317,
+      "hitRate": 0.38055222088835533,
+      "avgModelP": 0.0004867839092419682,
+      "roi": -224.07999999999998,
+      "clvSamples": 0,
+      "clvAvg": 0
+    }
+  },
+  "byMarket": [
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "pts",
+      "legs": 233,
+      "hits": 101,
+      "hitRate": 0.4334763948497854,
+      "avgModelP": 0.4718841201716738,
+      "roi": -49.39,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "3pm",
+      "legs": 228,
+      "hits": 96,
+      "hitRate": 0.42105263157894735,
+      "avgModelP": 0.39087280701754373,
+      "roi": -33.41999999999999,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "reb",
+      "legs": 193,
+      "hits": 63,
+      "hitRate": 0.32642487046632124,
+      "avgModelP": 0.396637305699482,
+      "roi": -71.3,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "ast",
+      "legs": 141,
+      "hits": 43,
+      "hitRate": 0.3049645390070922,
+      "avgModelP": 0.3537375886524823,
+      "roi": -59.97,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "q1reb",
+      "legs": 38,
+      "hits": 14,
+      "hitRate": 0.3684210526315789,
+      "avgModelP": 0.32310526315789473,
+      "roi": -10,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ABSENCE",
+      "market": "pts",
+      "legs": 15,
+      "hits": 7,
+      "hitRate": 0.4666666666666667,
+      "avgModelP": 0.40466666666666673,
+      "roi": -1.1600000000000001,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ABSENCE",
+      "market": "reb",
+      "legs": 10,
+      "hits": 7,
+      "hitRate": 0.7,
+      "avgModelP": 0.5730000000000001,
+      "roi": 5.8100000000000005,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ABSENCE",
+      "market": "q1reb",
+      "legs": 5,
+      "hits": 3,
+      "hitRate": 0.6,
+      "avgModelP": 0.3412,
+      "roi": 1,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ABSENCE",
+      "market": "ast",
+      "legs": 4,
+      "hits": 3,
+      "hitRate": 0.75,
+      "avgModelP": 0.565,
+      "roi": 1.19,
+      "clvSamples": 0,
+      "clvAvg": 0
+    }
+  ]
+}
