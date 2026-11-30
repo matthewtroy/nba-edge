@@ -1,0 +1,337 @@
+{
+  "from": "2026-11-12",
+  "to": "2026-11-29",
+  "writtenAt": "2026-11-30T04:38:16.820Z",
+  "slates": [
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29"
+  ],
+  "live": {
+    "label": "LIVE",
+    "valueLegRoi": 0.6226502311248072,
+    "valueLegHitRate": 0.3898305084745763,
+    "valueLegSample": 649,
+    "unpricedExcluded": 2302,
+    "officialPnlUnits": -3.84,
+    "officialBets": 12,
+    "maeOverall": 5.324393281819995,
+    "maeBeneficiaries": 0,
+    "maxOfficialBetsOnSlate": 5,
+    "selectionByDate": {
+      "2026-11-25": "mainPlay:4065804-3pm-2|5041939-ast-7|5142718-reb-7;boostSgm:4065804-3pm-1|5174563-3pm-2;crossGameSgm:;doubleUp:5142718-pts-15;q1Multi:",
+      "2026-11-26": "mainPlay:2991230-3pm-3|3448-pts-15|4278053-pts-15;boostSgm:4066648-pts-15|4433083-ast-5;crossGameSgm:;doubleUp:4278053-pts-15;q1Multi:3032977-q1reb-3|3136195-q1reb-3|3155942-q1reb-2|4432194-q1reb-2|4433249-q1reb-2|4601023-q1reb-2",
+      "2026-11-28": "mainPlay:3448-pts-15|4278053-pts-15|4683021-pts-25;boostSgm:3133603-pts-10|4017837-reb-10;crossGameSgm:3032977-pts-20|3064514-pts-15|3133603-pts-10|3134907-pts-10|3945274-pts-25|3995-pts-10|4066457-3pm-1|4066648-pts-10|4278039-pts-15|4278053-pts-10|4395628-pts-15|4397002-pts-15|4431671-reb-5|4431767-pts-10|4433134-pts-20|4709138-pts-10|4869342-reb-7|5082206-pts-10;doubleUp:5082206-pts-10;q1Multi:3133628-q1reb-2|3136195-q1reb-3|4065648-q1reb-3|4432194-q1reb-2|4601023-q1reb-2|4683021-q1reb-2",
+      "2026-11-29": "mainPlay:;boostSgm:;crossGameSgm:;doubleUp:;q1Multi:3059318-q1reb-2|3149673-q1reb-2|4222252-q1reb-2|4433249-q1reb-2|6583-q1reb-3"
+    },
+    "buckets": {
+      "officialCard": {
+        "legs": 33,
+        "hits": 23,
+        "hitRate": 0.696969696969697,
+        "avgModelP": 0.7062121212121211,
+        "roi": 1.4400000000000006,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "allPicks": {
+        "legs": 2324,
+        "hits": 1086,
+        "hitRate": 0.46729776247848537,
+        "avgModelP": 0.4571626506024098,
+        "roi": 183.6399999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "allPriced": {
+        "legs": 2324,
+        "hits": 1086,
+        "hitRate": 0.46729776247848537,
+        "avgModelP": 0.4571626506024098,
+        "roi": 183.6399999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "valueEv8": {
+        "legs": 649,
+        "hits": 253,
+        "hitRate": 0.3898305084745763,
+        "avgModelP": 0.3347812018489987,
+        "roi": 404.0999999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "highProb": {
+        "legs": 981,
+        "hits": 436,
+        "hitRate": 0.4444444444444444,
+        "avgModelP": 0.40000509683995933,
+        "roi": 442.22999999999985,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "byTier": {
+        "radiant": {
+          "legs": 83,
+          "hits": 60,
+          "hitRate": 0.7228915662650602,
+          "avgModelP": 0.6187590361445786,
+          "roi": 40.230000000000004,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "diamond": {
+          "legs": 79,
+          "hits": 37,
+          "hitRate": 0.46835443037974683,
+          "avgModelP": 0.5116835443037977,
+          "roi": 9.919999999999998,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "bronze": {
+          "legs": 159,
+          "hits": 81,
+          "hitRate": 0.5094339622641509,
+          "avgModelP": 0.4369433962264151,
+          "roi": 75.05999999999999,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "none": {
+          "legs": 2003,
+          "hits": 908,
+          "hitRate": 0.45332001997004495,
+          "avgModelP": 0.4499211183225165,
+          "roi": 58.43000000000004,
+          "clvSamples": 0,
+          "clvAvg": 0
+        }
+      },
+      "byAngle": {
+        "ABSENCE": {
+          "legs": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "avgModelP": 0,
+          "roi": 0,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "ROLE": {
+          "legs": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "avgModelP": 0,
+          "roi": 0,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "PRICE_ONLY": {
+          "legs": 2324,
+          "hits": 1086,
+          "hitRate": 0.46729776247848537,
+          "avgModelP": 0.4571626506024098,
+          "roi": 183.6399999999999,
+          "clvSamples": 0,
+          "clvAvg": 0
+        }
+      },
+      "bestSgm": {
+        "legs": 6,
+        "hits": 3,
+        "hitRate": 0.5,
+        "avgModelP": 0.6463333333333334,
+        "roi": -0.17000000000000015,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "sgmsTab": {
+        "legs": 27,
+        "hits": 21,
+        "hitRate": 0.7777777777777778,
+        "avgModelP": 0.764888888888889,
+        "roi": 2.2,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "unpricedExcluded": 2302
+    }
+  },
+  "experimental": {
+    "label": "EXPERIMENTAL",
+    "valueLegRoi": 0.6226502311248072,
+    "valueLegHitRate": 0.3898305084745763,
+    "valueLegSample": 649,
+    "unpricedExcluded": 2302,
+    "officialPnlUnits": 0.6099999999999999,
+    "officialBets": 3,
+    "maeOverall": 5.324393281819995,
+    "maeBeneficiaries": 0,
+    "maxOfficialBetsOnSlate": 1,
+    "selectionByDate": {
+      "2026-11-25": "mainPlay:;boostSgm:4065804-3pm-1|5174563-3pm-2;crossGameSgm:;doubleUp:;q1Multi:",
+      "2026-11-26": "mainPlay:;boostSgm:4066648-pts-15|4433083-ast-5;crossGameSgm:;doubleUp:;q1Multi:",
+      "2026-11-28": "mainPlay:;boostSgm:3133603-pts-10|4017837-reb-10;crossGameSgm:;doubleUp:;q1Multi:",
+      "2026-11-29": "mainPlay:;boostSgm:;crossGameSgm:;doubleUp:;q1Multi:"
+    },
+    "buckets": {
+      "officialCard": {
+        "legs": 6,
+        "hits": 3,
+        "hitRate": 0.5,
+        "avgModelP": 0.6463333333333333,
+        "roi": -0.17000000000000015,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "allPicks": {
+        "legs": 2324,
+        "hits": 1086,
+        "hitRate": 0.46729776247848537,
+        "avgModelP": 0.4571626506024098,
+        "roi": 183.6399999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "allPriced": {
+        "legs": 2324,
+        "hits": 1086,
+        "hitRate": 0.46729776247848537,
+        "avgModelP": 0.4571626506024098,
+        "roi": 183.6399999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "valueEv8": {
+        "legs": 649,
+        "hits": 253,
+        "hitRate": 0.3898305084745763,
+        "avgModelP": 0.3347812018489987,
+        "roi": 404.0999999999999,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "highProb": {
+        "legs": 981,
+        "hits": 436,
+        "hitRate": 0.4444444444444444,
+        "avgModelP": 0.40000509683995933,
+        "roi": 442.22999999999985,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "byTier": {
+        "radiant": {
+          "legs": 83,
+          "hits": 60,
+          "hitRate": 0.7228915662650602,
+          "avgModelP": 0.6187590361445786,
+          "roi": 40.230000000000004,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "diamond": {
+          "legs": 79,
+          "hits": 37,
+          "hitRate": 0.46835443037974683,
+          "avgModelP": 0.5116835443037977,
+          "roi": 9.919999999999998,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "bronze": {
+          "legs": 159,
+          "hits": 81,
+          "hitRate": 0.5094339622641509,
+          "avgModelP": 0.4369433962264151,
+          "roi": 75.05999999999999,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "none": {
+          "legs": 2003,
+          "hits": 908,
+          "hitRate": 0.45332001997004495,
+          "avgModelP": 0.4499211183225165,
+          "roi": 58.43000000000004,
+          "clvSamples": 0,
+          "clvAvg": 0
+        }
+      },
+      "byAngle": {
+        "ABSENCE": {
+          "legs": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "avgModelP": 0,
+          "roi": 0,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "ROLE": {
+          "legs": 0,
+          "hits": 0,
+          "hitRate": 0,
+          "avgModelP": 0,
+          "roi": 0,
+          "clvSamples": 0,
+          "clvAvg": 0
+        },
+        "PRICE_ONLY": {
+          "legs": 2324,
+          "hits": 1086,
+          "hitRate": 0.46729776247848537,
+          "avgModelP": 0.4571626506024098,
+          "roi": 183.6399999999999,
+          "clvSamples": 0,
+          "clvAvg": 0
+        }
+      },
+      "bestSgm": {
+        "legs": 6,
+        "hits": 3,
+        "hitRate": 0.5,
+        "avgModelP": 0.6463333333333334,
+        "roi": -0.17000000000000015,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "sgmsTab": {
+        "legs": 6,
+        "hits": 3,
+        "hitRate": 0.5,
+        "avgModelP": 0.6463333333333334,
+        "roi": -0.17000000000000015,
+        "clvSamples": 0,
+        "clvAvg": 0
+      },
+      "unpricedExcluded": 2302
+    }
+  },
+  "decision": {
+    "experimentalCard": false,
+    "reason": "Suspect value-leg ROI (|roi|>0.3): LIVE ROI 0.623; EXP ROI 0.623",
+    "oddsCoveragePct": 0.8148148148148148,
+    "armsDiffer": true,
+    "gamesCovered": 22,
+    "gamesTotal": 27
+  },
+  "combined": {},
+  "note": "Value ROI uses priced legs at EV≥8%; official metrics from rebuilt card multis."
+}
