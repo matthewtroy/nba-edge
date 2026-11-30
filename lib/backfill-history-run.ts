@@ -4,8 +4,19 @@ import {
   fetchHistoricalJson,
   historicalEventOddsUrl,
   historicalEventsUrl,
+  historicalSlateEventsIso,
+  parseBackfillRegions,
   shouldStopOnLowCredits,
 } from "./historical-odds-request.js";
+import {
+  classifyHistoricalResponse,
+  isHistoricalAccessDenied,
+  parseHistoricalEventsList,
+  regionHasHistoricalOdds,
+} from "./historical-odds-access.js";
+import { mergeRegionalHistoricalBundles } from "./history-odds-merge.js";
+import type { HistoryOddsQuote } from "./history-odds-quote.js";
+import { historyQuotePrice, historyQuoteRegion } from "./history-odds-quote.js";
 import {
   appendHistoricalOddsArchivePayload,
   historicalArchiveExists,
@@ -18,7 +29,6 @@ import {
   writeHistoryInjuries,
 } from "./history-odds-map.js";
 import { injuriesAtPublishCutoff } from "./historical-injury-backfill.js";
-import { extractOddsBundles } from "../scripts/fetch/odds-events.js";
 import { matchOddsEventIdForGame } from "./odds-team-match.js";
 import {
   createB2bScoreboardParser,
@@ -48,6 +58,10 @@ export type BackfillDayReport = {
   requestAttempts: number;
   remaining?: number;
   stoppedLowCredits?: boolean;
+  stoppedEmptyMajority?: boolean;
+  emptyEvents?: number;
+  auPricedLegs?: number;
+  usPricedLegs?: number;
 };
 
 export type BackfillReport = {
@@ -66,6 +80,25 @@ function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
 function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
   const ms = Date.parse(tipIso) - minutesBefore * 60_000;
   return new Date(ms).toISOString();
+}
+
+function backfillAccessDenied(res: {
+  status: number;
+  json: unknown;
+  lastCost?: number;
+}): boolean {
+  if (historicalAccessDenied(res)) return true;
+  return isHistoricalAccessDenied(res.status, res.json, res.lastCost);
+}
+
+function applyCreditDelta(
+  day: BackfillDayReport,
+  res: { lastCost?: number; remaining?: number; attempted?: boolean },
+  prevRemaining?: number
+): void {
+  const delta = creditDelta(res, prevRemaining);
+  day.creditsUsed += delta.credits;
+  if (delta.attempt) day.requestAttempts += 1;
 }
 
 function creditDelta(
@@ -123,14 +156,56 @@ async function loadGamesForSlateDate(
   return gamesOnSlateDate(merged, slateYmd);
 }
 
-function rebuildPayloadsFromArchives(dataRoot: string, slateYmd: string): unknown[] {
-  const payloads: unknown[] = [];
+function archiveToRegionalParts(raw: unknown): { region: string; payload: unknown }[] {
+  if (!raw || typeof raw !== "object") return [];
+  const row = raw as {
+    regions?: Record<string, unknown>;
+    data?: unknown;
+  };
+  if (row.regions && typeof row.regions === "object") {
+    return Object.entries(row.regions).map(([region, payload]) => ({ region, payload }));
+  }
+  const legacy = oddsPayloadFromArchive(raw);
+  if (legacy) return [{ region: "au", payload: legacy }];
+  return [];
+}
+
+function mergeRegionalMaps(
+  maps: Map<string, Record<string, HistoryOddsQuote>>[]
+): Map<string, Record<string, HistoryOddsQuote>> {
+  const out = new Map<string, Record<string, HistoryOddsQuote>>();
+  for (const map of maps) {
+    for (const [key, books] of map) {
+      const row = out.get(key) ?? {};
+      for (const [bookie, quote] of Object.entries(books)) {
+        const prev = row[bookie];
+        if (historyQuotePrice(quote) > historyQuotePrice(prev)) {
+          row[bookie] = quote;
+        }
+      }
+      out.set(key, row);
+    }
+  }
+  return out;
+}
+
+function rebuildArchiveRegionalMaps(
+  dataRoot: string,
+  slateYmd: string
+): Map<string, Record<string, HistoryOddsQuote>>[] {
+  const maps: Map<string, Record<string, HistoryOddsQuote>>[] = [];
   for (const eventId of listHistoricalArchiveEventIds(dataRoot, slateYmd)) {
     const raw = readHistoricalOddsArchivePayload(dataRoot, slateYmd, eventId);
-    const inner = oddsPayloadFromArchive(raw);
-    if (inner) payloads.push(inner);
+    const parts = archiveToRegionalParts(raw);
+    if (parts.length) maps.push(mergeRegionalHistoricalBundles(parts));
   }
-  return payloads;
+  return maps;
+}
+
+const BACKFILL_EMPTY_STOP_RATIO = 0.5;
+
+export function shouldStopBackfillOnEmptyMajority(emptyEvents: number, gameCount: number): boolean {
+  return gameCount > 0 && emptyEvents / gameCount > BACKFILL_EMPTY_STOP_RATIO;
 }
 
 export async function runHistoryBackfill(input: {
@@ -140,7 +215,9 @@ export async function runHistoryBackfill(input: {
   to?: string;
   deps: BackfillDeps;
   now?: Date;
+  regions?: string[];
 }): Promise<BackfillReport> {
+  const regions = input.regions ?? parseBackfillRegions();
   const range = resolveBackfillRange({ from: input.from, to: input.to, now: input.now });
   if ("error" in range) throw new Error(range.error);
 
@@ -177,7 +254,23 @@ export async function runHistoryBackfill(input: {
 
     const games = await loadGamesForSlateDate(slateYmd, input.deps.fetchScoreboard, b2b);
     day.games = games.length;
-    const payloads: unknown[] = [];
+    const slateEventsIso = historicalSlateEventsIso(slateYmd);
+    const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, slateEventsIso));
+    const beforeEvents = remaining;
+    remaining = eventsRes.remaining ?? remaining;
+    applyCreditDelta(day, eventsRes, beforeEvents);
+    if (backfillAccessDenied(eventsRes)) {
+      deniedHistoricalAccess = true;
+      console.error(
+        `HISTORICAL_ACCESS_DENIED: status=${eventsRes.status} body=${snippetForLog(eventsRes.json)}`
+      );
+      stopAll = true;
+      days.push(day);
+      break;
+    }
+    const historicalEvents = parseHistoricalEventsList(eventsRes.json).events;
+    const mergedMaps: Map<string, Record<string, HistoryOddsQuote>>[] = [];
+    let emptyEvents = 0;
 
     for (const game of games) {
       if (shouldStopOnLowCredits(remaining)) {
@@ -185,86 +278,108 @@ export async function runHistoryBackfill(input: {
         stopAll = true;
         break;
       }
-      const snapIso = snapshotIsoBeforeTip(game.startTime);
-      const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, snapIso));
-      const beforeEvents = remaining;
-      remaining = eventsRes.remaining ?? remaining;
-      const evDelta = creditDelta(eventsRes, beforeEvents);
-      day.creditsUsed += evDelta.credits;
-      if (evDelta.attempt) day.requestAttempts += 1;
-      if (historicalAccessDenied(eventsRes)) {
-        deniedHistoricalAccess = true;
-        const msg = snippetForLog(eventsRes.json);
-        console.error(
-          `HISTORICAL_ACCESS_DENIED: status=${eventsRes.status} body=${msg}`
-        );
-        stopAll = true;
-        break;
-      }
-      if (shouldStopOnLowCredits(remaining)) {
-        day.stoppedLowCredits = true;
-        stopAll = true;
-        break;
-      }
-      if (!eventsRes.ok) {
-        console.warn(
-          `backfill ${slateYmd} events: status=${eventsRes.status} body=${snippetForLog(eventsRes.json)}`
-        );
+      const eventId = matchOddsEventIdForGame(game, historicalEvents);
+      if (!eventId) {
+        console.warn(`backfill ${slateYmd}: no historical event for ${game.awayTeam}@${game.homeTeam}`);
+        emptyEvents += 1;
         continue;
       }
-      const body = eventsRes.json as {
-        data?: { id: string; home_team: string; away_team: string; commence_time?: string }[];
-      };
-      const eventId = matchOddsEventIdForGame(game, body.data ?? []);
-      if (!eventId) continue;
+      const histEvent = historicalEvents.find((e) => e.id === eventId);
+      const snapIso = snapshotIsoBeforeTip(histEvent?.commence_time ?? game.startTime);
 
       if (historicalArchiveExists(input.dataRoot, slateYmd, eventId)) {
-        const archived = oddsPayloadFromArchive(
-          readHistoricalOddsArchivePayload(input.dataRoot, slateYmd, eventId)
+        const archived = readHistoricalOddsArchivePayload(input.dataRoot, slateYmd, eventId);
+        const tagged = archiveToRegionalParts(archived);
+        if (tagged.length) {
+          mergedMaps.push(mergeRegionalHistoricalBundles(tagged));
+          continue;
+        }
+      }
+
+      const regionalParts: { region: string; payload: unknown }[] = [];
+      let eventHasPrice = false;
+      for (const region of regions) {
+        const oddsRes = await input.deps.fetchJson(
+          historicalEventOddsUrl(input.apiKey, eventId, snapIso, { region })
         );
-        if (archived) payloads.push(archived);
+        const beforeOdds = remaining;
+        remaining = oddsRes.remaining ?? remaining;
+        applyCreditDelta(day, oddsRes, beforeOdds);
+        if (shouldStopOnLowCredits(remaining)) {
+          day.stoppedLowCredits = true;
+          stopAll = true;
+          break;
+        }
+        if (backfillAccessDenied(oddsRes)) {
+          deniedHistoricalAccess = true;
+          console.error(
+            `HISTORICAL_ACCESS_DENIED: event=${eventId} region=${region} status=${oddsRes.status} body=${snippetForLog(oddsRes.json)}`
+          );
+          stopAll = true;
+          break;
+        }
+        const bucket = classifyHistoricalResponse(oddsRes.status, oddsRes.json, oddsRes.lastCost);
+        if (regionHasHistoricalOdds(oddsRes.json)) {
+          eventHasPrice = true;
+          regionalParts.push({ region, payload: oddsRes.json });
+        } else {
+          console.log(
+            `backfill ${slateYmd}: empty historical odds event=${eventId} region=${region} class=${bucket} status=${oddsRes.status}`
+          );
+        }
+      }
+      if (stopAll) break;
+      if (!eventHasPrice) {
+        emptyEvents += 1;
         continue;
       }
-
-      const oddsRes = await input.deps.fetchJson(
-        historicalEventOddsUrl(input.apiKey, eventId, snapIso)
-      );
-      const beforeOdds = remaining;
-      remaining = oddsRes.remaining ?? remaining;
-      const oddsDelta = creditDelta(oddsRes, beforeOdds);
-      day.creditsUsed += oddsDelta.credits;
-      if (oddsDelta.attempt) day.requestAttempts += 1;
-      if (historicalAccessDenied(oddsRes)) {
-        deniedHistoricalAccess = true;
-        console.error(
-          `HISTORICAL_ACCESS_DENIED: status=${oddsRes.status} body=${snippetForLog(oddsRes.json)}`
-        );
-        stopAll = true;
-        break;
-      }
-      if (shouldStopOnLowCredits(remaining)) {
-        day.stoppedLowCredits = true;
-        stopAll = true;
-        break;
-      }
-      if (!oddsRes.ok || !oddsRes.json) continue;
-      const archivePayload = { pulledAt: snapIso, eventId, gameId: game.id, data: oddsRes.json };
+      const archivePayload = {
+        pulledAt: snapIso,
+        eventId,
+        gameId: game.id,
+        regions: Object.fromEntries(regionalParts.map((p) => [p.region, p.payload])),
+      };
       appendHistoricalOddsArchivePayload(input.dataRoot, slateYmd, eventId, archivePayload);
-      const inner = oddsPayloadFromArchive(oddsRes.json) ?? oddsRes.json;
-      payloads.push(inner);
+      mergedMaps.push(mergeRegionalHistoricalBundles(regionalParts));
     }
 
-    const mergedPayloads =
-      payloads.length > 0 ? payloads : rebuildPayloadsFromArchives(input.dataRoot, slateYmd);
-    if (mergedPayloads.length) {
-      const { all } = extractOddsBundles(mergedPayloads);
-      writeHistoryOddsMap(input.dataRoot, slateYmd, all);
+    day.emptyEvents = emptyEvents;
+    if (shouldStopBackfillOnEmptyMajority(emptyEvents, games.length)) {
+      console.warn(
+        `backfill ${slateYmd}: stop date — ${emptyEvents}/${games.length} events empty (>50%)`
+      );
+      day.stoppedEmptyMajority = true;
+      stopAll = true;
+    }
+
+    const combined =
+      mergedMaps.length > 0
+        ? mergeRegionalMaps(mergedMaps)
+        : mergeRegionalMaps(
+            rebuildArchiveRegionalMaps(input.dataRoot, slateYmd).map((m) => m)
+          );
+    if (combined.size) {
+      let auPriced = 0;
+      let usPriced = 0;
+      for (const books of combined.values()) {
+        const hasAu = Object.values(books).some(
+          (q) => historyQuoteRegion(q) === "au" && historyQuotePrice(q) > 1
+        );
+        const hasUs = Object.values(books).some(
+          (q) => historyQuoteRegion(q) === "us" && historyQuotePrice(q) > 1
+        );
+        if (hasAu) auPriced += 1;
+        else if (hasUs) usPriced += 1;
+      }
+      day.auPricedLegs = auPriced;
+      day.usPricedLegs = usPriced;
+      writeHistoryOddsMap(input.dataRoot, slateYmd, combined);
       console.log(
-        `backfill ${slateYmd}: wrote odds.json · games=${games.length} · lines=${all.size} · credits≈${day.creditsUsed}` +
+        `backfill ${slateYmd}: wrote odds.json · games=${games.length} · lines=${combined.size} · auKeys=${auPriced} usKeys=${usPriced} · credits≈${day.creditsUsed}` +
           (remaining != null ? ` · remaining=${remaining}` : "")
       );
     } else {
-      console.log(`backfill ${slateYmd}: no odds payloads · games=${games.length}`);
+      console.log(`backfill ${slateYmd}: no odds payloads · games=${games.length} · emptyEvents=${emptyEvents}`);
     }
 
     try {

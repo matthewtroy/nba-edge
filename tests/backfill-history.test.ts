@@ -11,9 +11,12 @@ import {
   HISTORICAL_ODDS_MARKETS,
   historicalEventOddsUrl,
   historicalEventsUrl,
+  historicalSlateEventsIso,
   shouldStopOnLowCredits,
   ODDS_API_STOP_REMAINING,
+  parseBackfillRegions,
 } from "../lib/historical-odds-request";
+import { classifyHistoricalResponse } from "../lib/historical-odds-access";
 import {
   oddsMapToSerializable,
   oddsMapFromSerializable,
@@ -25,7 +28,7 @@ import {
   historicalArchiveExists,
 } from "../lib/odds-archive";
 import { publishCutoffForSlate, injuriesAtPublishCutoff } from "../lib/historical-injury-backfill";
-import { runHistoryBackfill } from "../lib/backfill-history-run";
+import { runHistoryBackfill, shouldStopBackfillOnEmptyMajority } from "../lib/backfill-history-run";
 import { historicalAccessDenied } from "../lib/historical-access-denied";
 import type { SlateGame } from "../lib/types";
 import { EXPERIMENTAL_CARD, experimentalCardEnabled, setExperimentalCardRuntimeOverride } from "../lib/experimental-card-config";
@@ -48,9 +51,9 @@ describe("backfill history range", () => {
 describe("historical odds request", () => {
   it("builds URLs with au decimal markets", () => {
     const iso = "2026-11-01T02:00:00.000Z";
-    const events = historicalEventsUrl("key", iso);
+    const events = historicalEventsUrl("key", historicalSlateEventsIso("2026-11-01"));
     expect(events).toContain("historical/sports/basketball_nba/events");
-    expect(events).toContain(`date=${encodeURIComponent(iso)}`);
+    expect(events).toContain(encodeURIComponent("2026-11-01T18:00:00.000Z"));
     const odds = historicalEventOddsUrl("key", "ev1", iso);
     expect(odds).toContain("regions=au");
     expect(odds).toContain("oddsFormat=decimal");
@@ -166,6 +169,19 @@ describe("backfill run with mocks", () => {
     expect(fetchJson).not.toHaveBeenCalled();
   });
 
+  it("defaults backfill regions to au,us", () => {
+    expect(parseBackfillRegions("")).toEqual(["au", "us"]);
+  });
+
+  it("does not call empty snapshots denial", () => {
+    expect(classifyHistoricalResponse(200, { data: { bookmakers: [] } }, 0)).toBe("empty");
+  });
+
+  it("stops slate when more than half of events are empty", () => {
+    expect(shouldStopBackfillOnEmptyMajority(3, 5)).toBe(true);
+    expect(shouldStopBackfillOnEmptyMajority(2, 5)).toBe(false);
+  });
+
   it("stops when credits low", async () => {
     // Tip in Sydney on 2026-11-07 (AEDT = UTC+11): 10:00 Sydney = 23:00Z previous day.
     const game: SlateGame = {
@@ -195,6 +211,13 @@ describe("backfill run with mocks", () => {
             },
           ],
         },
+        remaining: 5000,
+        lastCost: 1,
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: { data: { bookmakers: [{ markets: [{ outcomes: [{ price: 2 }] }] }] } },
         remaining: ODDS_API_STOP_REMAINING - 5,
         lastCost: 1,
       });

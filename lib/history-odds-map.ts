@@ -1,21 +1,21 @@
 import fs from "fs";
 import path from "path";
 import { atomicWriteJsonSync } from "./atomic-json.js";
+import type { HistoryOddsQuote } from "./history-odds-quote.js";
+import { normalizeHistoryOddsMap } from "./history-odds-quote.js";
 
-export type SerializableOddsMap = Record<string, Record<string, number>>;
+export type SerializableOddsMap = Record<string, Record<string, HistoryOddsQuote>>;
 
-export function oddsMapToSerializable(all: Map<string, Record<string, number>>): SerializableOddsMap {
+export function oddsMapToSerializable(
+  all: Map<string, Record<string, HistoryOddsQuote>>
+): SerializableOddsMap {
   const out: SerializableOddsMap = {};
   for (const [k, v] of all) out[k] = { ...v };
   return out;
 }
 
-export function oddsMapFromSerializable(raw: SerializableOddsMap): Map<string, Record<string, number>> {
-  const map = new Map<string, Record<string, number>>();
-  for (const [k, v] of Object.entries(raw)) {
-    if (v && typeof v === "object") map.set(k, { ...v });
-  }
-  return map;
+export function oddsMapFromSerializable(raw: SerializableOddsMap): Map<string, Record<string, HistoryOddsQuote>> {
+  return normalizeHistoryOddsMap(raw);
 }
 
 export function historyOddsRelPath(dateYmd: string): string {
@@ -33,7 +33,7 @@ export function historyOddsExists(dataRoot: string, dateYmd: string): boolean {
 export function readHistoryOddsMap(
   dataRoot: string,
   dateYmd: string
-): Map<string, Record<string, number>> | null {
+): Map<string, Record<string, HistoryOddsQuote>> | null {
   const p = historyOddsAbsPath(dataRoot, dateYmd);
   if (!fs.existsSync(p)) return null;
   try {
@@ -47,7 +47,7 @@ export function readHistoryOddsMap(
 export function writeHistoryOddsMap(
   dataRoot: string,
   dateYmd: string,
-  all: Map<string, Record<string, number>>
+  all: Map<string, Record<string, HistoryOddsQuote>>
 ): string {
   const file = historyOddsAbsPath(dataRoot, dateYmd);
   atomicWriteJsonSync(file, oddsMapToSerializable(all));

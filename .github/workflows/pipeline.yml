@@ -66,6 +66,10 @@ on:
         description: Backfill through date (YYYY-MM-DD); empty = yesterday Sydney
         type: string
         default: ""
+      history_probe_date:
+        description: Probe historical Odds API for one date (YYYY-MM-DD); skips pipeline when set
+        type: string
+        default: ""
 
 concurrency:
   group: nba-edge-pipeline-${{ github.workflow }}
@@ -109,6 +113,7 @@ jobs:
           INPUT_RESTORE_CARD_FROM: ${{ inputs.restore_card_from }}
           INPUT_BACKFILL_HISTORY_FROM: ${{ inputs.backfill_history_from }}
           INPUT_BACKFILL_HISTORY_TO: ${{ inputs.backfill_history_to }}
+          INPUT_HISTORY_PROBE_DATE: ${{ inputs.history_probe_date }}
         run: |
           while IFS='=' read -r k v; do
             echo "$k=$v" >> "$GITHUB_OUTPUT"
@@ -130,6 +135,17 @@ jobs:
       - name: ESPN health check
         continue-on-error: true
         run: npx tsx scripts/espn-health-check.ts
+
+      - name: Historical odds access probe
+        if: steps.mode.outputs.history_probe == '1'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          HISTORY_PROBE_DATE: ${{ steps.mode.outputs.history_probe_date }}
+        run: npx tsx scripts/history-probe.ts
+
+      - name: Persist history probe to data branch
+        if: steps.mode.outputs.history_probe == '1'
+        run: bash scripts/persist-data-branch.sh
 
       - name: Backfill historical odds + backtest
         if: steps.mode.outputs.backfill_history == '1'
@@ -176,7 +192,7 @@ jobs:
           npm run pipeline
 
       - name: Build site
-        if: (steps.mode.outputs.run_pipeline != '0' || (github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')) && steps.mode.outputs.backfill_history != '1'
+        if: (steps.mode.outputs.run_pipeline != '0' || (github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')) && steps.mode.outputs.backfill_history != '1' && steps.mode.outputs.history_probe != '1'
         env:
           VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
@@ -196,7 +212,7 @@ jobs:
         run: bash scripts/persist-data-branch.sh
 
       - name: Web push notify
-        if: steps.mode.outputs.backfill_history != '1'
+        if: steps.mode.outputs.backfill_history != '1' && steps.mode.outputs.history_probe != '1'
         env:
           NBA_EDGE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           NBA_EDGE_SUPABASE_SECRET_KEY: ${{ secrets.NBA_EDGE_SUPABASE_SECRET_KEY }}
@@ -207,7 +223,7 @@ jobs:
         run: npx tsx scripts/notify.ts
 
       - name: Upload Pages artifact
-        if: steps.mode.outputs.backfill_history != '1'
+        if: steps.mode.outputs.backfill_history != '1' && steps.mode.outputs.history_probe != '1'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -216,7 +232,8 @@ jobs:
     needs: pipeline
     if: |
       needs.pipeline.result == 'success' &&
-      !(github.event_name == 'workflow_dispatch' && inputs.backfill_history_from != '')
+      !(github.event_name == 'workflow_dispatch' && inputs.backfill_history_from != '') &&
+      !(github.event_name == 'workflow_dispatch' && inputs.history_probe_date != '')
     runs-on: ubuntu-latest
     permissions:
       pages: write

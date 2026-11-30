@@ -11,6 +11,8 @@ import type { TrackingCacheFile } from "./player-tracking-cache.js";
 import { stampLegacyLogSources } from "./game-log-cache.js";
 import { runModel, type ModelPlayer } from "../scripts/model-engine.js";
 import { parseOddsKey } from "./odds.js";
+import { bestHistoryQuoteForKey, historyQuotePrice } from "./history-odds-quote.js";
+import type { HistoryOddsQuote } from "./history-odds-quote.js";
 import { computeCalibration } from "./grading.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { freezeLegTier, type LegTier } from "./leg-tier.js";
@@ -58,8 +60,8 @@ export function loadOddsForOfflineSlate(
       const raw = tryFromData(rel);
       if (!raw) return null;
       try {
-        const parsed = JSON.parse(raw) as Record<string, Record<string, number>>;
-        const map = new Map<string, Record<string, number>>();
+        const parsed = JSON.parse(raw) as Record<string, Record<string, HistoryOddsQuote>>;
+        const map = new Map<string, Record<string, HistoryOddsQuote>>();
         for (const [k, v] of Object.entries(parsed)) map.set(k, v);
         return map;
       } catch {
@@ -68,18 +70,17 @@ export function loadOddsForOfflineSlate(
     })();
   if (hist && hist.size > 0) {
     const oddsMap = new Map<string, { price: number; bookie: string }>();
+    const allOddsMap = new Map<string, Record<string, number>>();
     for (const [key, books] of hist) {
-      let best = 0;
-      let bookie = "";
-      for (const [b, price] of Object.entries(books)) {
-        if (price > best) {
-          best = price;
-          bookie = b;
-        }
+      const best = bestHistoryQuoteForKey(books);
+      if (best && best.price > 1) oddsMap.set(key, { price: best.price, bookie: best.bookie });
+      const flat: Record<string, number> = {};
+      for (const [bookie, quote] of Object.entries(books)) {
+        flat[bookie] = historyQuotePrice(quote);
       }
-      if (best > 1) oddsMap.set(key, { price: best, bookie });
+      allOddsMap.set(key, flat);
     }
-    return { oddsMap, allOddsMap: hist };
+    return { oddsMap, allOddsMap };
   }
   return buildOddsFromPicks(published);
 }

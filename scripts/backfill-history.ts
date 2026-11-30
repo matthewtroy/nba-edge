@@ -55,7 +55,9 @@ async function main(): Promise<void> {
   for (const d of report.days) {
     console.log(
       `  ${d.date}: skipped=${d.skipped} games=${d.games} credits=${d.creditsUsed}` +
-        (d.stoppedLowCredits ? " STOP(low credits)" : "")
+        (d.stoppedLowCredits ? " STOP(low credits)" : "") +
+        (d.stoppedEmptyMajority ? " STOP(empty majority)" : "") +
+        (d.auPricedLegs != null ? ` auLegs=${d.auPricedLegs} usLegs=${d.usPricedLegs ?? 0}` : "")
     );
   }
 

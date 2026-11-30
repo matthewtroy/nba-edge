@@ -25,6 +25,7 @@ function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
         restore_card_from: process.env.INPUT_RESTORE_CARD_FROM,
         backfill_history_from: process.env.INPUT_BACKFILL_HISTORY_FROM,
         backfill_history_to: process.env.INPUT_BACKFILL_HISTORY_TO,
+        history_probe_date: process.env.INPUT_HISTORY_PROBE_DATE,
       },
     };
   }

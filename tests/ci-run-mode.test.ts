@@ -37,6 +37,16 @@ describe("ci run mode", () => {
     expect(m.skip_odds).toBe("0");
   });
 
+  it("workflow_dispatch history_probe_date skips pipeline", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: { history_probe_date: "2026-11-26" },
+    });
+    expect(m.history_probe).toBe("1");
+    expect(m.run_pipeline).toBe("0");
+    expect(m.history_probe_date).toBe("2026-11-26");
+  });
+
   it("workflow_dispatch backfill_history skips pipeline", () => {
     const m = resolveCiRunMode({
       event_name: "workflow_dispatch",

@@ -21,6 +21,8 @@ export type CiRunModeOutput = {
   backfill_history: string;
   backfill_history_from: string;
   backfill_history_to: string;
+  history_probe: string;
+  history_probe_date: string;
 };
 
 export type CiRunModeInput = {
@@ -37,6 +39,7 @@ export type CiRunModeInput = {
     restore_card_from?: string;
     backfill_history_from?: string;
     backfill_history_to?: string;
+    history_probe_date?: string;
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
   utc_hm?: string;
@@ -67,6 +70,8 @@ function empty(): CiRunModeOutput {
     backfill_history: FALSE,
     backfill_history_from: "",
     backfill_history_to: "",
+    history_probe: FALSE,
+    history_probe_date: "",
   };
 }
 
@@ -229,6 +234,15 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
   const i = input.inputs ?? {};
   if (input.event_name === "workflow_dispatch") {
     const base = empty();
+    const probeDate =
+      typeof i.history_probe_date === "string" ? i.history_probe_date.trim() : "";
+    if (probeDate.length >= 8) {
+      base.history_probe = TRUE;
+      base.history_probe_date = probeDate;
+      base.run_pipeline = FALSE;
+      base.skip_odds = TRUE;
+      return base;
+    }
     const backfillFrom =
       typeof i.backfill_history_from === "string" ? i.backfill_history_from.trim() : "";
     if (backfillFrom.length >= 8) {

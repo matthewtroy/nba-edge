@@ -8,30 +8,67 @@ export const HISTORICAL_ODDS_MARKETS = [
 ] as const;
 
 export const HISTORICAL_ODDS_REGION = "au";
+export const DEFAULT_BACKFILL_REGIONS = "au,us";
 export const HISTORICAL_ODDS_FORMAT = "decimal";
+export const HISTORICAL_PROBE_MARKETS = ["player_points"] as const;
 export const ODDS_API_STOP_REMAINING = 1000;
 
 const BASE = "https://api.the-odds-api.com/v4/historical/sports/basketball_nba";
+
+/** Slate-day historical events snapshot (18:00 UTC on YYYY-MM-DD). */
+export function historicalSlateEventsIso(ymd: string): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 18, 0, 0)).toISOString();
+}
+
+export function parseBackfillRegions(envValue?: string): string[] {
+  const raw =
+    (envValue && envValue.trim()) ||
+    process.env.BACKFILL_REGIONS?.trim() ||
+    DEFAULT_BACKFILL_REGIONS;
+  return [...new Set(raw.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))];
+}
 
 export function historicalEventsUrl(apiKey: string, dateIso: string): string {
   const q = new URLSearchParams({ apiKey, date: dateIso });
   return `${BASE}/events?${q.toString()}`;
 }
 
+export type HistoricalEventOddsUrlOpts = {
+  markets?: readonly string[];
+  region?: string;
+};
+
 export function historicalEventOddsUrl(
   apiKey: string,
   eventId: string,
   dateIso: string,
-  markets: readonly string[] = HISTORICAL_ODDS_MARKETS
+  marketsOrOpts?: readonly string[] | HistoricalEventOddsUrlOpts
 ): string {
+  let markets: readonly string[] = HISTORICAL_ODDS_MARKETS;
+  let region = HISTORICAL_ODDS_REGION;
+  if (Array.isArray(marketsOrOpts)) {
+    markets = marketsOrOpts;
+  } else if (marketsOrOpts) {
+    const opts = marketsOrOpts as HistoricalEventOddsUrlOpts;
+    markets = opts.markets ?? HISTORICAL_ODDS_MARKETS;
+    region = opts.region ?? HISTORICAL_ODDS_REGION;
+  }
   const q = new URLSearchParams({
     apiKey,
-    regions: HISTORICAL_ODDS_REGION,
+    regions: region,
     oddsFormat: HISTORICAL_ODDS_FORMAT,
     markets: markets.join(","),
     date: dateIso,
   });
   return `${BASE}/events/${encodeURIComponent(eventId)}/odds?${q.toString()}`;
+}
+
+export function parseOddsCreditsUsed(headers: Headers): number | undefined {
+  const raw = headers.get("x-requests-used");
+  if (raw == null || raw === "") return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
 }
 
 export function parseOddsCreditsRemaining(headers: Headers): number | undefined {
@@ -58,6 +95,7 @@ export type HistoricalFetchResult = {
   json: unknown;
   remaining?: number;
   lastCost?: number;
+  used?: number;
   /** True when a network round-trip completed (even if lastCost header was 0). */
   attempted?: boolean;
 };
@@ -69,18 +107,12 @@ export async function fetchHistoricalJson(
   const res = await fetchImpl(url, { cache: "no-store" });
   const remaining = parseOddsCreditsRemaining(res.headers);
   const lastCost = parseOddsCreditsLast(res.headers);
+  const used = parseOddsCreditsUsed(res.headers);
   let json: unknown = null;
   try {
     json = await res.json();
   } catch {
     json = null;
   }
-  return {
-    ok: res.ok,
-    status: res.status,
-    json,
-    remaining,
-    lastCost,
-    attempted: true,
-  };
+  return { ok: res.ok, status: res.status, json, remaining, lastCost, used, attempted: true };
 }
