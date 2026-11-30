@@ -43,8 +43,9 @@ export function positionBucketWeights(pos: string): Record<PositionBucket, numbe
 export function positionGroup(pos: string): PositionBucket {
   const w = positionBucketWeights(pos);
   if (w.guard >= w.wing && w.guard >= w.big) return "guard";
-  if (w.big >= w.wing && w.big >= w.guard) return "big";
-  return "wing";
+  // Bare F ties wing/big — prefer wing (SF-like) as primary bucket.
+  if (w.wing >= w.big && w.wing >= w.guard) return "wing";
+  return "big";
 }
 
 /** Overlap weight for redistribution when `absentPos` is out (1 = same primary bucket only). */

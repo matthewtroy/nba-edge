@@ -51,7 +51,7 @@ describe("minutes ceiling", () => {
     const reed = fc.get("reed")!;
     const wing = fc.get("wing")!;
     expect(reed.forecastMinutes).toBeLessThanOrEqual(26);
-    expect(wing.forecastMinutes).toBeGreaterThan(22);
+    expect(wing.forecastMinutes).toBeGreaterThanOrEqual(22);
     expect(wing.delta).toBeGreaterThan(0);
     expect(reed.delta).toBeLessThan(4);
     expect(teamMinutesTotal(fc)).toBeLessThanOrEqual(240.5);

@@ -39,13 +39,15 @@ export type MinutesValidateReport = {
 function actualMinutesForSlate(
   slateDate: string,
   rosterIds: Set<string>,
-  logsByPlayer: Map<string, PlayerGameLog[]>
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  slateGameIds?: Set<string>
 ): Map<string, number> {
   const out = new Map<string, number>();
   for (const id of rosterIds) {
-    const log = (logsByPlayer.get(id) ?? []).find(
-      (g) => g.date === slateDate || g.date.startsWith(slateDate)
-    );
+    const logs = logsByPlayer.get(id) ?? [];
+    const log =
+      (slateGameIds && logs.find((g) => slateGameIds.has(g.gameId))) ||
+      logs.find((g) => g.date === slateDate || g.date.startsWith(slateDate));
     if (log && log.minutes >= 0) out.set(id, log.minutes);
   }
   return out;
@@ -65,7 +67,8 @@ export function buildMinutesValidateReport(input: {
   for (const [id, row] of Object.entries(input.cache)) {
     if (row?.logs?.length) logsFromCache.set(id, row.logs);
   }
-  const pitLogs = buildPitLogsMap(logsFromCache, input.slateDate);
+  const slateGameIds = new Set(input.slate.map((g) => g.id));
+  const pitLogs = buildPitLogsMap(logsFromCache, input.slateDate, slateGameIds);
   const forecasts = buildMinutesForecastsForPicks(input.picks, input.injuries, pitLogs, {
     cache: input.cache,
     slate: input.slate,
@@ -81,7 +84,13 @@ export function buildMinutesValidateReport(input: {
   );
 
   const rosterIds = new Set<string>([...forecasts.keys(), ...input.picks.map((p) => p.playerId)]);
-  const actualMinutes = actualMinutesForSlate(input.slateDate, rosterIds, pitLogs);
+  // Actuals from full cache (post-tip); forecasts are PIT.
+  const actualMinutes = actualMinutesForSlate(
+    input.slateDate,
+    rosterIds,
+    logsFromCache,
+    slateGameIds
+  );
 
   const pendingGames = input.slate
     .filter((g) => input.finalGameIds && !input.finalGameIds.has(g.id))
@@ -90,9 +99,27 @@ export function buildMinutesValidateReport(input: {
     .filter((g) => !input.finalGameIds || input.finalGameIds.has(g.id))
     .map((g) => g.id);
 
+  const finalIds =
+    input.finalGameIds ??
+    new Set(
+      [...actualMinutes.entries()]
+        .filter(([, m]) => m >= 0)
+        .flatMap(([pid]) => {
+          const pick = input.picks.find((p) => p.playerId === pid);
+          return pick ? [pick.gameId] : [];
+        })
+    );
+  // Prefer games with any box-score actual as final when caller omitted finalGameIds.
+  const inferredFinal = new Set<string>();
+  for (const p of input.picks) {
+    if (actualMinutes.has(p.playerId)) inferredFinal.add(p.gameId);
+  }
+  const finals = input.finalGameIds?.size ? input.finalGameIds : inferredFinal;
+
   const rows: MinutesValidatePlayerRow[] = [];
   for (const [id, f] of forecasts) {
     const pick = input.picks.find((p) => p.playerId === id);
+    if (pick && finals.size && !finals.has(pick.gameId)) continue;
     const actual = actualMinutes.get(id) ?? null;
     rows.push({
       playerId: id,

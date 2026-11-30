@@ -9,8 +9,13 @@ export function firstTipOnSlate(slate: SlateGame[], slateDate: string): string {
   return onDay[0] ?? `${slateDate}T23:59:59.000Z`;
 }
 
-export function filterLogsPointInTime(logs: PlayerGameLog[], slateDate: string): PlayerGameLog[] {
+export function filterLogsPointInTime(
+  logs: PlayerGameLog[],
+  slateDate: string,
+  slateGameIds?: Set<string>
+): PlayerGameLog[] {
   return logs.filter((g) => {
+    if (slateGameIds?.has(g.gameId)) return false;
     const d = g.date?.slice(0, 10) ?? "";
     return d < slateDate;
   });
@@ -59,11 +64,12 @@ export function assertPointInTimeInputs(input: {
 
 export function buildPitLogsMap(
   cacheLogs: Map<string, PlayerGameLog[]>,
-  slateDate: string
+  slateDate: string,
+  slateGameIds?: Set<string>
 ): Map<string, PlayerGameLog[]> {
   const out = new Map<string, PlayerGameLog[]>();
   for (const [id, logs] of cacheLogs) {
-    out.set(id, filterLogsPointInTime(logs, slateDate));
+    out.set(id, filterLogsPointInTime(logs, slateDate, slateGameIds));
   }
   return out;
 }

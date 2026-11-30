@@ -24,6 +24,11 @@ export function forecastMinuteCeiling(
   logs: PlayerGameLog[],
   sameBucketOutCount: number
 ): number {
+  const played = logs.filter((g) => g.minutes >= 1).slice(0, 30);
+  // Thin sample (e.g. long-absence return): allow up to 26 so ramp band is reachable.
+  if (played.length < 3) {
+    return Math.min(ABSOLUTE_CAP, Math.max(26, seasonMaxMinutes(logs) + 2));
+  }
   const hard = Math.min(seasonMaxMinutes(logs) + 2, ABSOLUTE_CAP);
   const soft = Math.min(percentile90Minutes(logs) + 4, hard);
   return sameBucketOutCount >= 2 ? hard : soft;

@@ -12,16 +12,22 @@ export const HUB_PASSER_SEASON_AST = 4;
 export function isHubPasser(logs: PlayerGameLog[], position: string): boolean {
   const pos = (position ?? "").toUpperCase();
   const big = pos.includes("C") || pos === "PF";
-  const played = logsForModelRates(logs);
-  if (played.length < 5) return false;
+  let played = logsForModelRates(logs);
+  // Return sample may be thin — fall back to any ≥1 min logs with stats.
+  if (played.length < 2) {
+    played = logs.filter((g) => g.minutes >= 1 && g.pts + g.reb + g.ast > 0);
+  }
+  if (played.length < 1) return false;
   const astPm =
     played.reduce((s, g) => s + g.ast, 0) /
     Math.max(1, played.reduce((s, g) => s + g.minutes, 0));
   const seasonAst =
     played.reduce((s, g) => s + g.ast, 0) / Math.max(1, played.length);
+  // Thin return sample: one strong assist game still counts as hub-passer.
   if (big && astPm >= HUB_PASSER_AST_PM && seasonAst >= HUB_PASSER_SEASON_AST) {
     return true;
   }
+  if (played.length < 5) return false;
   return astPm >= 0.14 && seasonAst >= 5;
 }
 

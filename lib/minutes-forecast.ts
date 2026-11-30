@@ -177,7 +177,12 @@ export function normalizeTeamMinutesTo240(
     if (total > TEAM_MINUTES_TOTAL + 0.5) {
       let excess = total - TEAM_MINUTES_TOTAL;
       const protectedIds = new Set(
-        pool.filter((f) => f.situation === "absence_beneficiary").map((f) => f.playerId)
+        pool
+          .filter(
+            (f) =>
+              f.situation === "absence_beneficiary" || f.situation === "return_ramp"
+          )
+          .map((f) => f.playerId)
       );
       const trimPool = pool.filter((f) => !protectedIds.has(f.playerId));
       const trimCap = trimPool.reduce(
@@ -294,13 +299,26 @@ export function buildTeamMinutesForecast(
   );
   const teamGameIds =
     input.teamGameIds ??
-    [
-      ...new Map(
-        input.players
-          .flatMap((p) => p.gameLogs.map((g) => [g.gameId, g.date] as const))
-          .sort((a, b) => b[1].localeCompare(a[1]))
-      ).keys(),
-    ].slice(0, 20);
+    (() => {
+      // True team schedule: gameIds seen on ≥2 roster players (avoids false return ramps).
+      const counts = new Map<string, { n: number; date: string }>();
+      for (const p of input.players) {
+        const seen = new Set<string>();
+        for (const g of p.gameLogs) {
+          if (seen.has(g.gameId)) continue;
+          seen.add(g.gameId);
+          const cur = counts.get(g.gameId) ?? { n: 0, date: g.date ?? "" };
+          cur.n += 1;
+          if ((g.date ?? "") > cur.date) cur.date = g.date ?? "";
+          counts.set(g.gameId, cur);
+        }
+      }
+      return [...counts.entries()]
+        .filter(([, v]) => v.n >= 2)
+        .sort((a, b) => b[1].date.localeCompare(a[1].date))
+        .map(([id]) => id)
+        .slice(0, 20);
+    })();
 
   const forecasts = new Map<string, PlayerMinutesForecast>();
 
@@ -485,35 +503,66 @@ export function buildTeamMinutesForecast(
     for (const p of input.players) {
       const f = forecasts.get(p.id);
       if (!f || f.pPlayTonight < 0.5) continue;
-      const playerGameIds = [
-        ...new Map(p.gameLogs.map((g) => [g.gameId, g.date] as const)).entries(),
-      ]
-        .sort((a, b) => b[1].localeCompare(a[1]))
-        .map(([id]) => id)
-        .slice(0, 20);
-      const streak = missedTeamGamesStreak(p.gameLogs, playerGameIds);
+      // Count return games at head of schedule, then absences before return.
+      let gameNumber = 0;
+      let idx = 0;
+      while (idx < teamGameIds.length && !playerAbsentInGame(p.gameLogs, teamGameIds[idx]!)) {
+        gameNumber += 1;
+        idx += 1;
+      }
+      let streak = 0;
+      while (idx < teamGameIds.length && playerAbsentInGame(p.gameLogs, teamGameIds[idx]!)) {
+        streak += 1;
+        idx += 1;
+      }
+      // Tonight is the next game after any return games already in logs.
+      let tonightGame = gameNumber + 1;
+      if (gameNumber === 0) {
+        streak = missedTeamGamesStreak(p.gameLogs, teamGameIds);
+        tonightGame = 1;
+      }
       if (streak < 5) continue;
-      const ramp = returnRampFactor(streak, 1);
-      const target = f.baselineMinutes * ramp;
-      if (target + 1 < f.forecastMinutes) {
-        const take = f.forecastMinutes - target;
+      const ramp = returnRampFactor(streak, Math.max(1, tonightGame));
+      const coreLen = logsForModelRates(p.gameLogs).length;
+      // Long absence + thin season sample → pre-absence proxy (~34).
+      const preAbsence =
+        coreLen >= 5
+          ? f.baselineMinutes
+          : Math.max(f.baselineMinutes, streak >= 10 ? 34 : f.baselineMinutes);
+      let target = preAbsence * ramp;
+      // Long absences: keep first-return band ~22–26 even when sample baseline is low.
+      if (streak >= 10 && tonightGame <= 2) {
+        target = Math.min(26, Math.max(22, target));
+      }
+      if (f.situation === "return_ramp" && Math.abs(f.forecastMinutes - target) < 0.5) continue;
+      if (
+        Math.abs(f.forecastMinutes - target) >= 0.5 &&
+        (target + 0.5 < f.forecastMinutes || streak >= 10)
+      ) {
+        const take = Math.max(0, f.forecastMinutes - target);
         f.forecastMinutes = target;
         f.delta = f.forecastMinutes - f.baselineMinutes;
         f.situation = "return_ramp";
-        f.reasonChain.push(`Return ramp (${streak} missed): ${Math.round(ramp * 100)}% minutes`);
-        const pos = positionGroup(f.position);
-        const peers = [...forecasts.values()].filter(
-          (x) =>
-            x.playerId !== p.id &&
-            x.pPlayTonight > 0.01 &&
-            x.situation !== "return_ramp" &&
-            positionGroup(x.position) === pos
-        );
-        const peerSum = peers.reduce((s, x) => s + x.forecastMinutes, 0);
-        for (const peer of peers) {
-          if (peerSum < 1) break;
-          peer.forecastMinutes += (take * peer.forecastMinutes) / peerSum;
-          peer.delta = peer.forecastMinutes - peer.baselineMinutes;
+        if (!f.reasonChain.some((c) => /return ramp/i.test(c))) {
+          f.reasonChain.push(
+            `Return ramp (${streak} missed, game ${Math.max(1, tonightGame)}): ${Math.round(ramp * 100)}% minutes`
+          );
+        }
+        if (take > 0.5) {
+          const pos = positionGroup(f.position);
+          const peers = [...forecasts.values()].filter(
+            (x) =>
+              x.playerId !== p.id &&
+              x.pPlayTonight > 0.01 &&
+              x.situation !== "return_ramp" &&
+              positionGroup(x.position) === pos
+          );
+          const peerSum = peers.reduce((s, x) => s + x.forecastMinutes, 0);
+          for (const peer of peers) {
+            if (peerSum < 1) break;
+            peer.forecastMinutes += (take * peer.forecastMinutes) / peerSum;
+            peer.delta = peer.forecastMinutes - peer.baselineMinutes;
+          }
         }
       }
     }
@@ -528,11 +577,15 @@ export function buildTeamMinutesForecast(
   for (const f of forecasts.values()) {
     if (f.pPlayTonight < 0.01) continue;
     const bucket = positionGroup(f.position);
-    const cap = ceilingsFinal.get(f.playerId) ??
+    let cap = ceilingsFinal.get(f.playerId) ??
       forecastMinuteCeiling(
         input.gameLogsByPlayer.get(f.playerId) ?? [],
         outsByBucket.get(bucket) ?? 0
       );
+    // Thin return sample: allow ramp band up to 26 even if season-max ceiling is low.
+    if (f.situation === "return_ramp") {
+      cap = Math.max(cap, Math.min(26, f.forecastMinutes));
+    }
     f.forecastMinutes = Math.min(f.forecastMinutes, cap);
   }
 

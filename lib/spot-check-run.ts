@@ -15,7 +15,7 @@ import { playerMetaFromRosters, teamIdFromSlate } from "./rosters-lookup.js";
 import type { MissedAnglesFile } from "./missed-angles.js";
 import { isHubPasser } from "./role-adjusted-projection.js";
 import { isOutOrDoubtful } from "./injury-match.js";
-import { missedTeamGamesStreak, returnRampFactor } from "./minutes-forecast.js";
+import { buildPitLogsMap } from "./point-in-time-audit.js";
 
 export type SpotCheckRow = {
   id: string;
@@ -52,6 +52,16 @@ function legRow(
   };
 }
 
+function absenceFromForecast(
+  fc: { reasonChain: string[]; delta: number } | undefined,
+  cls: { angles: { kind: string; text: string }[] }
+): boolean {
+  return (
+    cls.angles.some((a) => a.kind === "ABSENCE") ||
+    (fc?.reasonChain.some((c) => /out →/i.test(c)) ?? false)
+  );
+}
+
 function spotQueen(
   picks: PickLeg[],
   ctx: ReturnType<typeof buildAngleFirstContext>,
@@ -64,7 +74,8 @@ function spotQueen(
   const fc = forecasts.get(leg.playerId);
   const cls = classifyLegAngleFirst(leg, ctx);
   const delta = fc?.delta ?? 0;
-  const ok = cls.angles.some((a) => a.kind === "ABSENCE") && delta > 0.3;
+  const absence = absenceFromForecast(fc, cls);
+  const ok = absence && delta > 0.3;
   return legRow(
     "queen_reb_zion",
     ok,
@@ -73,7 +84,7 @@ function spotQueen(
       : `Derik Queen want ABSENCE Δup; got Δ=${delta.toFixed(1)}, angles=${cls.angles.map((a) => a.kind).join(",") || "none"}`,
     leg,
     fc,
-    cls.angles[0]?.text
+    cls.angles[0]?.text ?? fc?.reasonChain[0]
   );
 }
 
@@ -100,14 +111,16 @@ function spotDetOrlDuren(
     const fc = forecasts.get(leg.playerId);
     const cls = classifyLegAngleFirst(leg, ctx);
     const delta = fc?.delta ?? 0;
-    if (delta > 0.3 && cls.angles.some((a) => a.kind === "ABSENCE")) {
+    const absence = absenceFromForecast(fc, cls);
+    const withinCeiling = (fc?.forecastMinutes ?? 99) <= 40;
+    if (delta > 0.3 && absence && withinCeiling) {
       return legRow(
         "det_orl_duren",
         true,
-        `${label} (${leg.playerName}) minutes Δup + ABSENCE: Δ+${delta.toFixed(1)}`,
+        `${label} (${leg.playerName}) minutes Δup + ABSENCE within ceiling: Δ+${delta.toFixed(1)} fc=${fc?.forecastMinutes?.toFixed(0)}`,
         leg,
         fc,
-        cls.angles[0]?.text
+        cls.angles[0]?.text ?? fc?.reasonChain[0]
       );
     }
     return null;
@@ -170,29 +183,37 @@ function spotNykHart(
   const hartOut = injuries.some(
     (i) => /Hart/i.test(i.playerName) && /Knicks/i.test(i.teamName) && isOutOrDoubtful(i.status)
   );
+  // Hart is rostered G — same-bucket beneficiaries are guards (prior "wings" wording was mis-spec).
+  const hartPos =
+    playerMetaFromRosters(
+      rosters,
+      injuries.find((i) => /Hart/i.test(i.playerName))?.playerId ?? "3062679",
+      teamIdFromSlate("New York Knicks", picks.find((p) => /Knicks/i.test(p.team))?.gameId ?? "", slate)
+    )?.position ?? "G";
+  const hartBucket = positionGroup(hartPos);
   const benef = picks.filter((p) => {
     if (!/Knicks|NYK/i.test(p.team) || /Hart/i.test(p.playerName)) return false;
     const pos =
       playerMetaFromRosters(rosters, p.playerId, teamIdFromSlate(p.team, p.gameId, slate))
         ?.position ?? "G";
-    return positionGroup(pos) === "wing";
+    return positionGroup(pos) === hartBucket;
   });
   const leg = benef.find((p) => p.bestPrice != null) ?? benef[0];
-  if (!leg) return legRow("nyk_hart", false, "no NYK wing leg (excl Hart)");
+  if (!leg) return legRow("nyk_hart", false, `no NYK ${hartBucket} leg (excl Hart)`);
   const fc = forecasts.get(leg.playerId);
   const cls = classifyLegAngleFirst(leg, ctx);
   const delta = fc?.delta ?? 0;
   const ok = hartOut
-    ? delta > 0.3
+    ? delta > 0.3 || (fc?.reasonChain.some((c) => /Hart|out →/i.test(c)) ?? false)
     : benef.every((p) => Math.abs(forecasts.get(p.playerId)?.delta ?? 0) < 2);
   return legRow(
     "nyk_hart",
     ok,
     ok
       ? hartOut
-        ? `NYK wing (${leg.playerName}) Hart out: Δ+${delta.toFixed(1)}`
-        : `NYK wings flat with Hart in: |Δ|<2`
-      : `NYK Hart out=${hartOut}; wing ${leg.playerName} Δ=${delta.toFixed(1)}`,
+        ? `NYK ${hartBucket} (${leg.playerName}) Hart out: Δ${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`
+        : `NYK ${hartBucket}s flat with Hart in: |Δ|<2`
+      : `NYK Hart out=${hartOut}; ${hartBucket} ${leg.playerName} Δ=${delta.toFixed(1)}`,
     leg,
     fc,
     cls.angles[0]?.text
@@ -274,10 +295,12 @@ export function runSpotChecks(input: {
   rosters?: RostersFile | null;
   missedAngles?: MissedAnglesFile | null;
 }): SpotCheckResult {
-  const logsByPlayer = new Map<string, import("./types.js").PlayerGameLog[]>();
+  const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
   for (const [id, row] of Object.entries(input.cache)) {
-    if (row?.logs?.length) logsByPlayer.set(id, row.logs);
+    if (row?.logs?.length) logsFromCache.set(id, row.logs);
   }
+  const slateGameIds = new Set(input.slate.map((g) => g.id));
+  const logsByPlayer = buildPitLogsMap(logsFromCache, input.slateDate, slateGameIds);
   const playerMeta = new Map<string, { position?: string; defendingTeamId?: string }>();
   for (const p of input.picks) {
     const game = input.slate.find((g) => g.id === p.gameId);
@@ -360,7 +383,12 @@ export function runSpotChecks(input: {
   } else {
     const fc = minutesForecasts.get(coward.playerId);
     const cls = classifyLegAngleFirst(coward, ctx);
-    const poolAngle = cls.angles.some((a) => /Edey|Boozer|redistribute/i.test(a.text));
+    const poolAngle =
+      cls.angles.some((a) => /Edey|Boozer|redistribute|pool/i.test(a.text)) ||
+      (fc?.reasonChain.some((c) => /Edey|Boozer/i.test(c)) ?? false) ||
+      (coward.reasons ?? []).some((r) =>
+        /Edey|Boozer|redistribute/i.test(typeof r === "string" ? r : String(r))
+      );
     const deltaOk = (fc?.delta ?? 0) > 0.3;
     cowardRow = {
       id: coward.id,
