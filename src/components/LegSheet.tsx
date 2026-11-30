@@ -4,6 +4,7 @@ import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { rungStepIndex, siblingRungs } from "@lib/leg-rungs";
 import { marketLabel } from "../utils/format";
+import { bookieMarketLabel } from "@lib/market-label";
 import { legReasonLineUi } from "../lib/leg-reason-ui";
 import { sortLegRowBadgeTags, visibleLegReasons } from "@lib/leg-display";
 import { displayLegRowTags, hasValueAtBookie } from "@lib/value-at-bookie";
@@ -30,6 +31,13 @@ import {
   legSheetPriceAboveFair,
 } from "@lib/leg-sheet-quote";
 import { formatSydneyDdMmFromYmd } from "@lib/leg-sheet-date";
+import {
+  formatLegSheetEdgePct,
+  formatLegSheetLastTenSummary,
+  legSheetEdgeVsFairPercent,
+  legSheetLastTenSummary,
+} from "@lib/leg-sheet-display";
+import { PlayerAvatar } from "./PlayerAvatar";
 
 interface Props {
   leg: PickLeg | null;
@@ -47,6 +55,9 @@ interface Props {
 
 const CHART_PX = 220;
 const BAR_AREA_PX = 168;
+
+const SECTION_CARD =
+  "rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4";
 
 function LastTenBarChart({
   ticks,
@@ -179,47 +190,60 @@ function LastTenBar({
   );
 }
 
-function RungNav({
+function HeroRungNav({
   rungs,
   activeId,
+  headline,
   onSelect,
 }: {
   rungs: PickLeg[];
   activeId: string;
+  headline: string;
   onSelect: (leg: PickLeg) => void;
 }) {
   const idx = rungs.findIndex((r) => r.id === activeId);
-  if (rungs.length <= 1 || idx < 0) return null;
   const prev = idx > 0 ? rungs[idx - 1] : null;
-  const next = idx < rungs.length - 1 ? rungs[idx + 1] : null;
+  const next = idx >= 0 && idx < rungs.length - 1 ? rungs[idx + 1] : null;
+  const showArrows = rungs.length > 1 && idx >= 0;
   return (
     <div
-      className="flex items-center justify-between gap-2 mt-2"
+      className="flex items-center gap-2 min-h-[44px]"
       data-testid="leg-rung-nav"
     >
-      <button
-        type="button"
-        disabled={!prev}
-        aria-label="Previous rung"
-        data-testid="leg-rung-prev"
-        onClick={() => prev && onSelect(prev)}
-        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/[0.08] text-white/80 disabled:opacity-30"
+      {showArrows ? (
+        <button
+          type="button"
+          disabled={!prev}
+          aria-label="Previous rung"
+          data-testid="leg-rung-prev"
+          onClick={() => prev && onSelect(prev)}
+          className="min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-full bg-white/[0.08] text-white/80 disabled:opacity-30 text-xl leading-none"
+        >
+          ‹
+        </button>
+      ) : (
+        <span className="w-[44px] shrink-0" aria-hidden />
+      )}
+      <p
+        className="flex-1 min-w-0 text-center text-xl sm:text-2xl font-semibold text-white leading-tight"
+        data-testid="leg-sheet-headline"
       >
-        ‹
-      </button>
-      <span className="text-xs text-white/50 tabular-nums">
-        {marketLabel(rungs[idx]!.market, rungs[idx]!.line)}
-      </span>
-      <button
-        type="button"
-        disabled={!next}
-        aria-label="Next rung"
-        data-testid="leg-rung-next"
-        onClick={() => next && onSelect(next)}
-        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/[0.08] text-white/80 disabled:opacity-30"
-      >
-        ›
-      </button>
+        {headline}
+      </p>
+      {showArrows ? (
+        <button
+          type="button"
+          disabled={!next}
+          aria-label="Next rung"
+          data-testid="leg-rung-next"
+          onClick={() => next && onSelect(next)}
+          className="min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-full bg-white/[0.08] text-white/80 disabled:opacity-30 text-xl leading-none"
+        >
+          ›
+        </button>
+      ) : (
+        <span className="w-[44px] shrink-0" aria-hidden />
+      )}
     </div>
   );
 }
@@ -244,6 +268,8 @@ export function LegSheet({
   const [dragY, setDragY] = useState(0);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [whyExpanded, setWhyExpanded] = useState(false);
+  const [heroPulseKey, setHeroPulseKey] = useState(0);
 
   const rungs = useMemo(() => (leg ? siblingRungs(catalog, leg) : []), [leg, catalog]);
 
@@ -252,6 +278,8 @@ export function LegSheet({
     const def = legSheetDefaultBookie(leg, quoteBookie);
     setSelectedBookie(def?.bookie ?? "");
     setDragY(0);
+    setWhyExpanded(false);
+    setHeroPulseKey((k) => k + 1);
   }, [leg, quoteBookie]);
 
   useEffect(() => {
@@ -292,7 +320,8 @@ export function LegSheet({
   const displayPrice = bookieView.displayPrice;
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
-  const whyLines = visibleLegReasons(modelLeg.reasons).slice(0, 4);
+  const allWhyLines = visibleLegReasons(modelLeg.reasons);
+  const whyVisible = whyExpanded ? allWhyLines : allWhyLines.slice(0, 3);
   const tierBookie = selectedBookie || modelLeg.bestBookie || undefined;
   const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
   const legNameClass = tierLegTitleLineClass(legTier);
@@ -311,6 +340,25 @@ export function LegSheet({
     displayPrice != null && displayPrice > 1
       ? legSheetPriceAboveFair(displayPrice, modelLeg.fairPrice)
       : null;
+
+  const edgePct =
+    displayPrice != null && displayPrice > 1
+      ? legSheetEdgeVsFairPercent(displayPrice, modelLeg.fairPrice)
+      : null;
+
+  const lastTenSummary =
+    last10.length > 0
+      ? formatLegSheetLastTenSummary(legSheetLastTenSummary(last10, last10Vals))
+      : null;
+
+  const headline = bookieMarketLabel(modelLeg.market, modelLeg.line);
+  const showProgress =
+    liveView != null &&
+    liveView.state !== "pending" &&
+    (liveView.state === "live" ||
+      liveView.state === "won" ||
+      liveView.state === "lost" ||
+      liveView.state === "void");
 
   const onTouchStart = (e: TouchEvent) => {
     setTouchStartY(e.touches[0].clientY);
@@ -337,6 +385,11 @@ export function LegSheet({
     setTouchStartX(null);
   };
 
+  const onBookieChange = (bookie: string) => {
+    setSelectedBookie(bookie);
+    setHeroPulseKey((k) => k + 1);
+  };
+
   if (typeof document === "undefined") return null;
   const portalTarget = document.body;
 
@@ -348,117 +401,196 @@ export function LegSheet({
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <MotionHandleRow onClose={onClose} />
+        <div className="flex justify-center pt-2 sm:hidden" aria-hidden>
+          <div className="w-9 h-1 bg-white/15 rounded-full" />
+        </div>
 
-        <header className="min-h-[56px] pr-8 flex flex-col justify-center">
-          <h2
-            className="text-base font-semibold text-white theme-adaptive-title leading-tight flex items-start gap-1.5"
-            data-leg-tier={legTier && legTier !== "none" ? legTier : undefined}
+        <header
+          className="sticky top-0 z-10 -mx-4 px-4 pt-2 pb-3 mb-4 bg-[#121821]/95 backdrop-blur-sm border-b border-white/[0.06]"
+          data-testid="leg-sheet-header"
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute right-0 top-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/50 text-lg leading-none"
+            aria-label="Close"
           >
-            <span className={`min-w-0 flex-1 ${legNameClass}`}>{leg.playerName}</span>
-            {legTitleShowsLiveDot(liveView) && (
-              <span
-                className="leg-title-live-dot inline-block w-1.5 h-1.5 rounded-full bg-sky-400 mt-1 shrink-0"
-                data-testid="leg-title-live-dot"
-                aria-hidden
-              />
-            )}
-          </h2>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
-            <LegProgress
-              view={liveView}
-              valueAtBookie={hasValueAtBookie(leg, selectedBookie)}
-              className="w-full max-w-[220px]"
+            ✕
+          </button>
+          <div className="flex gap-3 items-start pr-10">
+            <PlayerAvatar
+              name={leg.playerName}
+              playerId={leg.playerId}
+              headshotUrl={leg.headshotUrl}
+              className="w-12 h-12 rounded-full bg-white/10 object-cover shrink-0"
             />
-            <InjuryStatusBadge status={injuryStatusForPlayer(injuries, leg.playerId)} />
+            <div className="flex-1 min-w-0">
+              <h2
+                className="text-base font-semibold text-white theme-adaptive-title leading-tight flex items-start gap-1.5"
+                data-leg-tier={legTier && legTier !== "none" ? legTier : undefined}
+              >
+                <span className={`min-w-0 flex-1 ${legNameClass}`}>{leg.playerName}</span>
+                {legTitleShowsLiveDot(liveView) && (
+                  <span
+                    className="leg-title-live-dot inline-block w-1.5 h-1.5 rounded-full bg-sky-400 mt-1 shrink-0"
+                    data-testid="leg-title-live-dot"
+                    aria-hidden
+                  />
+                )}
+              </h2>
+              <div className="mt-1 space-y-1">
+                {subtitle ? (
+                  <p className="text-xs text-white/45 leading-snug">{subtitle}</p>
+                ) : null}
+                <LegLiveGameStatus
+                  board={liveBoard}
+                  slateGame={slateGame}
+                  liveView={liveView}
+                  className="!text-left !text-xs text-white/50"
+                  reserveWhenLive={false}
+                />
+                {showProgress ? (
+                  <LegProgress
+                    view={liveView}
+                    valueAtBookie={hasValueAtBookie(leg, selectedBookie)}
+                    className="w-full max-w-full mt-1"
+                  />
+                ) : null}
+                <div className="flex flex-wrap items-center gap-2">
+                  <InjuryStatusBadge status={injuryStatusForPlayer(injuries, leg.playerId)} />
+                  {bookieView.lineShift ? (
+                    <span className="text-[10px] text-white/40">{bookieView.lineShift}</span>
+                  ) : null}
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="text-sm text-white/55 mt-0.5">
-            {marketLabel(modelLeg.market, modelLeg.line)}
-          </p>
-          {bookieView.lineShift && (
-            <p className="text-[11px] text-white/45 mt-0.5">{bookieView.lineShift}</p>
-          )}
-          {subtitle && <p className="text-[11px] text-white/40 mt-0.5">{subtitle}</p>}
-          <LegLiveGameStatus
-            board={liveBoard}
-            slateGame={slateGame}
-            liveView={liveView}
-            className="mt-1"
-            reserveWhenLive={false}
-          />
         </header>
 
-        {onSelectLeg && (
-          <RungNav rungs={rungs} activeId={leg.id} onSelect={onSelectLeg} />
-        )}
-
         <section
-          className="mt-3 grid grid-cols-2 gap-3 items-start border-b border-white/[0.06] pb-3"
-          data-testid="leg-sheet-price-row"
+          className={`${SECTION_CARD} space-y-4 mb-4 leg-sheet-hero-animate`}
+          data-testid="leg-sheet-hero"
+          key={`hero-${leg.id}-${heroPulseKey}`}
         >
-          <div className="min-w-0">
-            <dt className="text-white/35 text-[11px]">Price</dt>
-            {displayPrice != null && displayPrice > 1 ? (
-              <dd
-                className={`text-lg font-bold tabular-nums leading-tight ${
-                  priceAboveFair ? "text-price-green" : "text-red-400"
-                }`}
-                data-testid="leg-sheet-price"
-              >
-                ${displayPrice.toFixed(2)}
-              </dd>
-            ) : (
-              <dd className="text-sm text-white/45">—</dd>
-            )}
-            {valuePills.length > 0 && (
-              <div className="flex flex-wrap gap-1 mt-1">
-                {valuePills.map((pill) => (
-                  <span key={pill} className={ui.badge}>
-                    {pill}
-                  </span>
-                ))}
-              </div>
-            )}
-            {!bookieView.offered && selectedLabel && (
-              <p className="text-[10px] text-red-400/90 mt-1">Not at {selectedLabel}</p>
-            )}
-          </div>
-          <div>
-            <dt className="text-white/35 text-[11px]">Fair</dt>
-            <dd className="font-medium tabular-nums text-price-green text-lg leading-tight">
-              ${modelLeg.fairPrice.toFixed(2)}
-            </dd>
-            {movement ? (
-              <div className="mt-1">
-                <LineMovementBadge badge={movement} testId="leg-sheet-line-movement" />
-              </div>
-            ) : null}
+          {onSelectLeg ? (
+            <HeroRungNav
+              rungs={rungs}
+              activeId={leg.id}
+              headline={headline}
+              onSelect={onSelectLeg}
+            />
+          ) : (
+            <p
+              className="text-xl sm:text-2xl font-semibold text-white text-center leading-tight"
+              data-testid="leg-sheet-headline"
+            >
+              {headline}
+            </p>
+          )}
+
+          <div className="grid grid-cols-2 gap-4 items-start" data-testid="leg-sheet-price-row">
+            <div className="min-w-0">
+              {displayPrice != null && displayPrice > 1 ? (
+                <>
+                  <p
+                    className={`text-3xl font-bold tabular-nums leading-none ${
+                      priceAboveFair ? "text-price-green" : "text-red-400"
+                    }`}
+                    data-testid="leg-sheet-price"
+                  >
+                    ${displayPrice.toFixed(2)}
+                  </p>
+                  {selectedLabel ? (
+                    <p className="text-[11px] text-white/50 mt-2 inline-flex px-2 py-0.5 rounded-full bg-white/[0.06]">
+                      {selectedLabel}
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="text-sm text-white/45">—</p>
+              )}
+              {!bookieView.offered && selectedLabel ? (
+                <p className="text-[10px] text-red-400/90 mt-1">Not at {selectedLabel}</p>
+              ) : null}
+              {valuePills.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                  {valuePills.map((pill) => (
+                    <span key={pill} className={`${ui.badge} !text-[10px]`}>
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            <div className="text-right min-w-0">
+              <p className="text-[11px] text-white/40 uppercase tracking-wide">Fair</p>
+              <p className="text-lg tabular-nums text-white/55 font-medium mt-0.5">
+                ${modelLeg.fairPrice.toFixed(2)}
+              </p>
+              {edgePct != null ? (
+                <p
+                  className={`inline-flex mt-2 text-xs font-medium tabular-nums px-2.5 py-1 rounded-full ${
+                    edgePct > 0
+                      ? "bg-price-green/15 text-price-green"
+                      : edgePct < 0
+                        ? "bg-red-400/15 text-red-400"
+                        : "bg-white/10 text-white/55"
+                  }`}
+                  data-testid="leg-sheet-edge-pill"
+                >
+                  {formatLegSheetEdgePct(edgePct)} vs fair
+                </p>
+              ) : null}
+              {movement ? (
+                <div className="mt-2 flex justify-end">
+                  <LineMovementBadge badge={movement} testId="leg-sheet-line-movement" />
+                </div>
+              ) : null}
+            </div>
           </div>
         </section>
 
-        {bookieOptions.length > 0 && (
-          <section className="mt-3" data-testid="leg-sheet-bookie-select">
-            <label className="block text-[11px] text-white/45 mb-1" htmlFor="leg-bookie">
-              Bookie
-            </label>
-            <select
-              id="leg-bookie"
-              value={selectedBookie}
-              onChange={(e) => setSelectedBookie(e.target.value)}
-              className="w-full bg-white/[0.06] border border-white/[0.08] rounded-xl px-3 py-2.5 text-sm text-white outline-none"
-            >
-              {bookieOptions.map((o) => (
-                <option key={o.bookie} value={o.bookie} className="bg-[#121821]">
-                  {bookieShortDisplayName(o.bookie)} — ${o.price.toFixed(2)}
-                </option>
-              ))}
-            </select>
+        {allWhyLines.length > 0 ? (
+          <section className={`${SECTION_CARD} mb-4`} data-testid="leg-sheet-why">
+            <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">Why</p>
+            <ul className="space-y-2">
+              {whyVisible.map((line, i) => {
+                const uiLine = legReasonLineUi(line);
+                const emphasise = i === 0 && !whyExpanded;
+                return (
+                  <li
+                    key={line}
+                    className={`${uiLine.className} ${emphasise ? "font-medium text-white/85" : ""}`}
+                  >
+                    {uiLine.prefix}
+                    {line}
+                  </li>
+                );
+              })}
+            </ul>
+            {allWhyLines.length > 3 && !whyExpanded ? (
+              <button
+                type="button"
+                className="mt-3 min-h-[44px] text-sm text-sky-400/90"
+                onClick={() => setWhyExpanded(true)}
+                data-testid="leg-sheet-why-more"
+              >
+                Show more
+              </button>
+            ) : null}
           </section>
-        )}
+        ) : null}
 
-        {last10.length > 0 && (
-          <section className="mt-4">
-            <p className="text-[11px] text-white/45 mb-2">Last 10</p>
+        {last10.length > 0 ? (
+          <section className={`${SECTION_CARD} mb-4`} data-testid="leg-sheet-last10">
+            <div className="flex items-baseline justify-between gap-2 mb-3">
+              <p className="text-xs font-medium text-white/50 uppercase tracking-wide">Last 10</p>
+              {lastTenSummary ? (
+                <p className="text-[11px] text-white/45 tabular-nums text-right shrink-0">
+                  {lastTenSummary}
+                </p>
+              ) : null}
+            </div>
             <div
               className="relative min-h-[220px] sm:min-h-[240px]"
               style={{ minHeight: `${CHART_PX}px` }}
@@ -472,22 +604,37 @@ export function LegSheet({
               />
             </div>
           </section>
-        )}
+        ) : null}
 
-        {whyLines.length > 0 && (
-          <section className="mt-4 space-y-1.5">
-            <p className="text-[11px] text-white/45">Why</p>
-            {whyLines.map((line) => {
-              const uiLine = legReasonLineUi(line);
-              return (
-                <p key={line} className={uiLine.className}>
-                  {uiLine.prefix}
-                  {line}
-                </p>
-              );
-            })}
+        {bookieOptions.length > 0 ? (
+          <section className={SECTION_CARD} data-testid="leg-sheet-prices">
+            <label
+              className="block text-xs font-medium text-white/50 uppercase tracking-wide mb-2"
+              htmlFor="leg-bookie"
+            >
+              Prices
+            </label>
+            <select
+              id="leg-bookie"
+              value={selectedBookie}
+              onChange={(e) => onBookieChange(e.target.value)}
+              className="w-full min-h-[44px] bg-white/[0.06] border border-white/[0.08] rounded-xl px-3 py-2.5 text-sm text-white outline-none"
+            >
+              {bookieOptions.map((o) => (
+                <option key={o.bookie} value={o.bookie} className="bg-[#121821]">
+                  {bookieShortDisplayName(o.bookie)} — ${o.price.toFixed(2)}
+                </option>
+              ))}
+            </select>
+            <p className="text-[11px] text-white/40 mt-2 tabular-nums">
+              {selectedLabel}:{" "}
+              {displayPrice != null && displayPrice > 1
+                ? `$${displayPrice.toFixed(2)}`
+                : "—"}{" "}
+              · {marketLabel(modelLeg.market, modelLeg.line)}
+            </p>
           </section>
-        )}
+        ) : null}
       </MotionPanel>
     </MotionOverlay>,
     portalTarget
@@ -511,12 +658,12 @@ function MotionOverlay({
     >
       <button
         type="button"
-        className="absolute inset-0 bg-black/60"
+        className="absolute inset-0 bg-black/55 backdrop-blur-sm"
         aria-label="Close leg details"
         onClick={onClose}
       />
-      <div className="absolute inset-x-0 bottom-0 flex justify-center pointer-events-none">
-        <div className="w-full max-w-phone pointer-events-auto">{children}</div>
+      <div className="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none sm:p-4">
+        <div className="w-full max-w-phone sm:max-w-[560px] pointer-events-auto">{children}</div>
       </div>
     </div>
   );
@@ -537,12 +684,12 @@ function MotionPanel({
 }) {
   return (
     <div
-      className="w-full border-t border-white/[0.08] shadow-[0_-8px_40px_rgba(0,0,0,0.45)]"
+      className="w-full border-t sm:border border-white/[0.08] shadow-[0_-8px_40px_rgba(0,0,0,0.45)] sm:shadow-2xl sm:rounded-2xl overflow-hidden"
       style={{ backgroundColor: "#121821" }}
       onClick={(e) => e.stopPropagation()}
     >
       <div
-        className="rounded-t-[20px] px-4 pt-1 pb-6 max-h-[80vh] overflow-y-auto overscroll-contain w-full"
+        className="rounded-t-[20px] sm:rounded-2xl px-4 pt-1 pb-6 max-h-[85vh] sm:max-h-[min(92vh,760px)] overflow-y-auto overflow-x-hidden overscroll-contain w-full"
         style={{ transform: dragY ? `translateY(${dragY}px)` : undefined }}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
@@ -550,22 +697,6 @@ function MotionPanel({
       >
         {children}
       </div>
-    </div>
-  );
-}
-
-function MotionHandleRow({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="relative flex justify-center pt-1 pb-3">
-      <div className="w-9 h-1 bg-white/15 rounded-full" aria-hidden />
-      <button
-        type="button"
-        onClick={onClose}
-        className="absolute right-0 top-0 p-2 text-white/45 text-lg leading-none"
-        aria-label="Close"
-      >
-        ✕
-      </button>
     </div>
   );
 }

@@ -113,5 +113,6 @@ describe("leg sheet UI source", () => {
     expect(legSheet).toContain("leg-last10-line-marker");
     expect(legSheet).toContain("lastTenGameDates");
     expect(legSheet).toContain("formatSydneyDdMmFromYmd");
+    expect(legSheet).toContain("leg-sheet-last10");
   });
 });

@@ -24,6 +24,6 @@ describe("best line bookie chip UI", () => {
       "utf8"
     );
     expect(src).toContain("legSheetBookieOptions");
-    expect(src).toContain("leg-sheet-bookie-select");
+    expect(src).toContain("leg-sheet-prices");
   });
 });
