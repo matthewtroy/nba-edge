@@ -65,109 +65,112 @@ function runArmForRange(
   if (label === "LIVE") applyLiveArm();
   else applyExperimentalArm();
 
-  const cache = loadGameLogCache(dataRoot);
-  const valueAcc = emptyValueLegAccumulator();
-  let maeOverallSum = 0;
-  let maeOverallN = 0;
-  let maeBenSum = 0;
-  let maeBenN = 0;
-  let officialUnits = 0;
-  let officialBets = 0;
-  let maxOfficialOnSlate = 0;
-  const selectionByDate: Record<string, string> = {};
-  const buckets = emptyBacktestBucketViews();
+  try {
+    const cache = loadGameLogCache(dataRoot);
+    const valueAcc = emptyValueLegAccumulator();
+    let maeOverallSum = 0;
+    let maeOverallN = 0;
+    let maeBenSum = 0;
+    let maeBenN = 0;
+    let officialUnits = 0;
+    let officialBets = 0;
+    let maxOfficialOnSlate = 0;
+    const selectionByDate: Record<string, string> = {};
+    const buckets = emptyBacktestBucketViews();
 
-  for (const date of dates) {
-    try {
-      const { picks, multis, slate } = runOfflineSlate(date, cache, { dataRoot });
-      const injuries =
-        (readHistoryInjuries<InjuryEntry[]>(dataRoot, date) as InjuryEntry[] | null) ??
-        (JSON.parse(
-          fs.existsSync(path.join(dataRoot, date, "injuries.json"))
-            ? fs.readFileSync(path.join(dataRoot, date, "injuries.json"), "utf8")
-            : "[]"
-        ) as InjuryEntry[]);
-      const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
-      for (const [id, row] of Object.entries(cache)) {
-        if (row?.logs?.length) logsFromCache.set(id, row.logs);
+    for (const date of dates) {
+      try {
+        const { picks, multis, slate } = runOfflineSlate(date, cache, { dataRoot });
+        const injuries =
+          (readHistoryInjuries<InjuryEntry[]>(dataRoot, date) as InjuryEntry[] | null) ??
+          (JSON.parse(
+            fs.existsSync(path.join(dataRoot, date, "injuries.json"))
+              ? fs.readFileSync(path.join(dataRoot, date, "injuries.json"), "utf8")
+              : "[]"
+          ) as InjuryEntry[]);
+        const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
+        for (const [id, row] of Object.entries(cache)) {
+          if (row?.logs?.length) logsFromCache.set(id, row.logs);
+        }
+        const pitLogs = buildPitLogsMap(logsFromCache, date);
+        assertPointInTimeInputs({ slateDate: date, slate, logsByPlayer: pitLogs, injuries, picks });
+
+        selectionByDate[date] = officialCardSelectionFingerprint(multis);
+        const slateBets = countOfficialCardBets(multis);
+        maxOfficialOnSlate = Math.max(maxOfficialOnSlate, slateBets);
+
+        const cardPnl = officialCardPnlFromHistory({ date, multis, picks, historyLegs });
+        officialUnits += cardPnl.units;
+        officialBets += cardPnl.bets;
+
+        const { allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, picks);
+        const rows = settledAngleRows({
+          date,
+          historyLegs,
+          picks,
+          injuries,
+          logsByPlayer: pitLogs,
+          playerMeta: new Map(),
+        });
+        const pickById = new Map(picks.map((p) => [p.id, p]));
+        for (const row of rows) {
+          const pick = pickById.get(row.id);
+          const priced = pick
+            ? pickHasHistoricalOrPublishedPrice(pick, allOddsMap.size ? allOddsMap : null)
+            : false;
+          accumulateValueLegRow(valueAcc, row, pick, priced);
+        }
+
+        accumulateSlateBucketMetrics({
+          views: buckets,
+          multis,
+          picks,
+          rows,
+          allOddsMap: allOddsMap.size ? allOddsMap : null,
+          injuries,
+          logsByPlayer: pitLogs,
+        });
+
+        const maeReport = buildMinutesValidateReport({
+          slateDate: date,
+          picks,
+          slate,
+          injuries,
+          cache,
+        });
+        if (maeReport.withActual) {
+          maeOverallSum += maeReport.maeOverall * maeReport.withActual;
+          maeOverallN += maeReport.withActual;
+        }
+        if (maeReport.maeBeneficiaries > 0) {
+          maeBenSum += maeReport.maeBeneficiaries;
+          maeBenN += 1;
+        }
+      } catch (e) {
+        console.warn(`backtest ${label} slate ${date}:`, e instanceof Error ? e.message : e);
       }
-      const pitLogs = buildPitLogsMap(logsFromCache, date);
-      assertPointInTimeInputs({ slateDate: date, slate, logsByPlayer: pitLogs, injuries, picks });
-
-      selectionByDate[date] = officialCardSelectionFingerprint(multis);
-      const slateBets = countOfficialCardBets(multis);
-      maxOfficialOnSlate = Math.max(maxOfficialOnSlate, slateBets);
-
-      const cardPnl = officialCardPnlFromHistory({ date, multis, picks, historyLegs });
-      officialUnits += cardPnl.units;
-      officialBets += cardPnl.bets;
-
-      const { allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, picks);
-      const rows = settledAngleRows({
-        date,
-        historyLegs,
-        picks,
-        injuries,
-        logsByPlayer: pitLogs,
-        playerMeta: new Map(),
-      });
-      const pickById = new Map(picks.map((p) => [p.id, p]));
-      for (const row of rows) {
-        const pick = pickById.get(row.id);
-        const priced = pick
-          ? pickHasHistoricalOrPublishedPrice(pick, allOddsMap.size ? allOddsMap : null)
-          : false;
-        accumulateValueLegRow(valueAcc, row, pick, priced);
-      }
-
-      accumulateSlateBucketMetrics({
-        views: buckets,
-        multis,
-        picks,
-        rows,
-        allOddsMap: allOddsMap.size ? allOddsMap : null,
-        injuries,
-        logsByPlayer: pitLogs,
-      });
-
-      const maeReport = buildMinutesValidateReport({
-        slateDate: date,
-        picks,
-        slate,
-        injuries,
-        cache,
-      });
-      if (maeReport.withActual) {
-        maeOverallSum += maeReport.maeOverall * maeReport.withActual;
-        maeOverallN += maeReport.withActual;
-      }
-      if (maeReport.maeBeneficiaries > 0) {
-        maeBenSum += maeReport.maeBeneficiaries;
-        maeBenN += 1;
-      }
-    } catch (e) {
-      console.warn(`backtest ${label} slate ${date}:`, e instanceof Error ? e.message : e);
     }
+
+    finalizeBacktestBucketViews(buckets);
+    const valueStats = finalizeValueLegAccumulator(valueAcc);
+
+    return {
+      label,
+      valueLegRoi: valueStats.roi,
+      valueLegHitRate: valueStats.hitRate,
+      valueLegSample: valueStats.legs,
+      unpricedExcluded: valueStats.unpricedExcluded,
+      officialPnlUnits: officialUnits,
+      officialBets,
+      maeOverall: maeOverallN ? maeOverallSum / maeOverallN : 0,
+      maeBeneficiaries: maeBenN ? maeBenSum / maeBenN : 0,
+      maxOfficialBetsOnSlate: maxOfficialOnSlate,
+      selectionByDate,
+      buckets,
+    };
+  } finally {
+    clearArmOverrides();
   }
-
-  clearArmOverrides();
-  finalizeBacktestBucketViews(buckets);
-  const valueStats = finalizeValueLegAccumulator(valueAcc);
-
-  return {
-    label,
-    valueLegRoi: valueStats.roi,
-    valueLegHitRate: valueStats.hitRate,
-    valueLegSample: valueStats.legs,
-    unpricedExcluded: valueStats.unpricedExcluded,
-    officialPnlUnits: officialUnits,
-    officialBets,
-    maeOverall: maeOverallN ? maeOverallSum / maeOverallN : 0,
-    maeBeneficiaries: maeBenN ? maeBenSum / maeBenN : 0,
-    maxOfficialBetsOnSlate: maxOfficialOnSlate,
-    selectionByDate,
-    buckets,
-  };
 }
 
 export { decideExperimentalCard };

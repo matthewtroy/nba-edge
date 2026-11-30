@@ -1,13 +1,15 @@
 /** Odds API historical endpoint denied (plan / auth). */
 export function messageLooksHistoricalDenied(text: string): boolean {
   const t = text.toLowerCase();
-  if (!t.includes("historical")) return false;
-  return (
+  if (
     t.includes("usage plan") ||
-    t.includes("not available") ||
-    t.includes("upgrade") ||
-    t.includes("not included")
-  );
+    t.includes("not included in your") ||
+    t.includes("upgrade your plan")
+  ) {
+    return true;
+  }
+  if (!t.includes("historical")) return false;
+  return t.includes("not available") || t.includes("upgrade") || t.includes("not included");
 }
 
 export function historicalAccessDenied(input: {
