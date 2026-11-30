@@ -11,8 +11,10 @@ import {
   BACKFILL_HISTORICAL_MARKETS,
   HISTORICAL_ODDS_MARKETS,
   historicalEventOddsUrl,
+  historicalEventsIsoBeforeEarliestTip,
   historicalEventsUrl,
   historicalSlateEventsIso,
+  HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP,
   shouldStopOnLowCredits,
   ODDS_API_STOP_REMAINING,
   parseBackfillRegions,
@@ -36,7 +38,12 @@ import {
   historicalArchiveExists,
 } from "../lib/odds-archive";
 import { publishCutoffForSlate, injuriesAtPublishCutoff } from "../lib/historical-injury-backfill";
-import { runHistoryBackfill, shouldStopBackfillOnEmptyMajority } from "../lib/backfill-history-run";
+import {
+  runHistoryBackfill,
+  shouldStopBackfillOnEmptyMajority,
+  snapshotIsoBeforeTip,
+} from "../lib/backfill-history-run";
+import { commenceTimeMatchesSlate, matchOddsEventIdForGame } from "../lib/odds-team-match";
 import { historicalAccessDenied } from "../lib/historical-access-denied";
 import type { SlateGame } from "../lib/types";
 import { EXPERIMENTAL_CARD, experimentalCardEnabled, setExperimentalCardRuntimeOverride } from "../lib/experimental-card-config";
@@ -202,9 +209,140 @@ describe("backfill run with mocks", () => {
     expect(classifyHistoricalResponse(200, { data: { bookmakers: [] } }, 0)).toBe("empty");
   });
 
-  it("stops slate when more than half of events are empty", () => {
+  it("stops slate when more than half of matched events return empty odds", () => {
     expect(shouldStopBackfillOnEmptyMajority(3, 5)).toBe(true);
     expect(shouldStopBackfillOnEmptyMajority(2, 5)).toBe(false);
+    expect(shouldStopBackfillOnEmptyMajority(10, 0)).toBe(false);
+  });
+
+  it("events list snapshot is ~2h before earliest Sydney slate tip", () => {
+    const games: SlateGame[] = [
+      {
+        id: "g1",
+        startTime: "2026-11-12T01:00:00.000Z",
+        startTimeSydney: "",
+        homeTeam: "Knicks",
+        awayTeam: "Celtics",
+        homeTeamId: "18",
+        awayTeamId: "2",
+        homeB2B: false,
+        awayB2B: false,
+        status: "Scheduled",
+      },
+      {
+        id: "g2",
+        startTime: "2026-11-12T03:30:00.000Z",
+        startTimeSydney: "",
+        homeTeam: "Lakers",
+        awayTeam: "Bucks",
+        homeTeamId: "13",
+        awayTeamId: "15",
+        homeB2B: false,
+        awayB2B: false,
+        status: "Scheduled",
+      },
+    ];
+    const iso = historicalEventsIsoBeforeEarliestTip(games, "2026-11-12");
+    expect(iso).toBe(snapshotIsoBeforeTip("2026-11-12T01:00:00.000Z"));
+    expect(iso).not.toBe(historicalSlateEventsIso("2026-11-12"));
+    expect(HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP).toBe(120);
+  });
+
+  it("matches teams and commence within ±12h", () => {
+    const game: SlateGame = {
+      id: "g1",
+      startTime: "2026-11-12T01:00:00.000Z",
+      startTimeSydney: "",
+      homeTeam: "New York Knicks",
+      awayTeam: "Boston Celtics",
+      homeTeamId: "18",
+      awayTeamId: "2",
+      homeB2B: false,
+      awayB2B: false,
+      status: "Scheduled",
+    };
+    expect(commenceTimeMatchesSlate(game.startTime, "2026-11-12T00:30:00.000Z")).toBe(true);
+    expect(commenceTimeMatchesSlate(game.startTime, "2026-11-13T12:00:00.000Z")).toBe(false);
+    const id = matchOddsEventIdForGame(game, [
+      {
+        id: "ev1",
+        home_team: "New York Knicks",
+        away_team: "Boston Celtics",
+        commence_time: "2026-11-12T00:30:00.000Z",
+      },
+    ]);
+    expect(id).toBe("ev1");
+  });
+
+  it("dry-run fetches events only and logs planned requests", async () => {
+    const game: SlateGame = {
+      id: "g1",
+      startTime: "2026-11-06T23:00:00.000Z",
+      startTimeSydney: "",
+      homeTeam: "Lakers",
+      awayTeam: "Celtics",
+      homeTeamId: "13",
+      awayTeamId: "2",
+      homeB2B: false,
+      awayB2B: false,
+      status: "Scheduled",
+    };
+    const fetchJson = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: {
+        data: [
+          {
+            id: "oev",
+            home_team: "Los Angeles Lakers",
+            away_team: "Boston Celtics",
+            commence_time: game.startTime,
+          },
+        ],
+      },
+      remaining: 9000,
+      lastCost: 1,
+    });
+    const report = await runHistoryBackfill({
+      dataRoot: tmp,
+      apiKey: "k",
+      from: "2026-11-07",
+      to: "2026-11-07",
+      dryRun: true,
+      deps: {
+        fetchScoreboard: async () => ({
+          events: [
+            {
+              id: "e1",
+              date: game.startTime,
+              competitions: [
+                {
+                  id: "c1",
+                  date: game.startTime,
+                  competitors: [
+                    {
+                      id: "13",
+                      homeAway: "home",
+                      team: { id: "13", displayName: "Los Angeles Lakers" },
+                    },
+                    {
+                      id: "2",
+                      homeAway: "away",
+                      team: { id: "2", displayName: "Boston Celtics" },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        }),
+        fetchJson,
+      },
+    });
+    expect(fetchJson).toHaveBeenCalledTimes(1);
+    expect(report.days[0]?.dryRun).toBe(true);
+    expect(report.days[0]?.plannedOddsRequests).toBe(1);
+    expect(historyOddsExists(tmp, "2026-11-07")).toBe(false);
   });
 
   it("stops when credits low", async () => {

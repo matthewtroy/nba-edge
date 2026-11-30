@@ -27,6 +27,7 @@ function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
         backfill_history_to: process.env.INPUT_BACKFILL_HISTORY_TO,
         backfill_regions: process.env.INPUT_BACKFILL_REGIONS,
         backfill_max_credits: process.env.INPUT_BACKFILL_MAX_CREDITS,
+        backfill_dry_run: process.env.INPUT_BACKFILL_DRY_RUN,
         history_probe_date: process.env.INPUT_HISTORY_PROBE_DATE,
       },
     };

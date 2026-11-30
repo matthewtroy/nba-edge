@@ -75,10 +75,21 @@ async function main(): Promise<void> {
       creditsRemaining,
     })
   );
-  const guard = evaluateBackfillCreditGuard({ estimate, maxCredits, creditsRemaining });
-  if (guard.abort) {
-    console.error(`backfill-history: ABORT — ${guard.reason}`);
-    process.exit(2);
+  const dryRun =
+    process.env.BACKFILL_DRY_RUN === "1" ||
+    process.env.BACKFILL_DRY_RUN === "true" ||
+    readArg("dry-run") === "true";
+
+  if (!dryRun) {
+    const guard = evaluateBackfillCreditGuard({ estimate, maxCredits, creditsRemaining });
+    if (guard.abort) {
+      console.error(`backfill-history: ABORT — ${guard.reason}`);
+      process.exit(2);
+    }
+  } else {
+    console.log(
+      `backfill-history: DRY RUN — ${range.dates.length} slate day(s); events list only (~1 credit/day), no odds fetch`
+    );
   }
 
   const report = await runHistoryBackfill({
@@ -86,6 +97,7 @@ async function main(): Promise<void> {
     apiKey,
     from,
     to,
+    dryRun,
     deps: {
       fetchScoreboard,
       fetchJson: fetchHistoricalJson,
@@ -110,7 +122,9 @@ async function main(): Promise<void> {
   }
 
   const skipBacktest =
-    process.env.BACKFILL_SKIP_BACKTEST === "1" || report.deniedHistoricalAccess === true;
+    dryRun ||
+    process.env.BACKFILL_SKIP_BACKTEST === "1" ||
+    report.deniedHistoricalAccess === true;
   if (!skipBacktest) {
     const backtest = runBacktestHistory({ from: report.from, to: report.to, dataRoot });
     const paths = persistBacktestResults(dataRoot, backtest);

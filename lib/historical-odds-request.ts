@@ -18,10 +18,35 @@ import { formatHistoricalOddsDateParam } from "./historical-date-iso.js";
 
 const BASE = "https://api.the-odds-api.com/v4/historical/sports/basketball_nba";
 
-/** Slate-day historical events snapshot (18:00 UTC on YYYY-MM-DD). */
+/** Legacy fallback when a slate has no parseable tips (18:00 UTC on YYYY-MM-DD). */
 export function historicalSlateEventsIso(ymd: string): string {
   const [y, m, d] = ymd.split("-").map(Number);
   return formatHistoricalOddsDateParam(new Date(Date.UTC(y, m - 1, d, 18, 0, 0)));
+}
+
+/** Minutes before tip for historical snapshots (events list + per-event odds). */
+export const HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP = 120;
+
+export function earliestSlateTipMs(games: { startTime: string }[]): number | undefined {
+  let min: number | undefined;
+  for (const g of games) {
+    const t = Date.parse(g.startTime);
+    if (!Number.isFinite(t)) continue;
+    if (min == null || t < min) min = t;
+  }
+  return min;
+}
+
+/** Historical events list at ~2h before the earliest tip on the slate (not fixed 18:00 UTC). */
+export function historicalEventsIsoBeforeEarliestTip(
+  games: { startTime: string }[],
+  slateYmd: string,
+  minutesBefore = HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP
+): string {
+  const tip = earliestSlateTipMs(games);
+  if (tip == null) return historicalSlateEventsIso(slateYmd);
+  const snap = tip - minutesBefore * 60_000;
+  return formatHistoricalOddsDateParam(new Date(snap));
 }
 
 export function parseBackfillRegions(envValue?: string): string[] {

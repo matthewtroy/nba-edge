@@ -74,6 +74,10 @@ on:
         description: Abort when pre-pull credit estimate exceeds this cap
         type: number
         default: 8000
+      backfill_dry_run:
+        description: List matched events and planned odds requests only (~1 credit/slate day)
+        type: boolean
+        default: false
       history_probe_date:
         description: Probe historical Odds API for one date (YYYY-MM-DD); skips pipeline when set
         type: string
@@ -123,6 +127,7 @@ jobs:
           INPUT_BACKFILL_HISTORY_TO: ${{ inputs.backfill_history_to }}
           INPUT_BACKFILL_REGIONS: ${{ inputs.backfill_regions }}
           INPUT_BACKFILL_MAX_CREDITS: ${{ inputs.backfill_max_credits }}
+          INPUT_BACKFILL_DRY_RUN: ${{ inputs.backfill_dry_run }}
           INPUT_HISTORY_PROBE_DATE: ${{ inputs.history_probe_date }}
         run: |
           while IFS='=' read -r k v; do
@@ -169,6 +174,7 @@ jobs:
           BACKFILL_HISTORY_TO: ${{ steps.mode.outputs.backfill_history_to }}
           BACKFILL_REGIONS: ${{ steps.mode.outputs.backfill_regions }}
           BACKFILL_MAX_CREDITS: ${{ steps.mode.outputs.backfill_max_credits }}
+          BACKFILL_DRY_RUN: ${{ steps.mode.outputs.backfill_dry_run }}
         run: npm run backfill:history
 
       - name: Persist history to data branch

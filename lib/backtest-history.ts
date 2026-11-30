@@ -10,14 +10,20 @@ import { loadGameLogCache } from "./game-log-cache.js";
 import { buildMinutesValidateReport } from "./minutes-validate-report.js";
 import { loadOddsForOfflineSlate } from "./model-calibration-offline.js";
 import { buildPitLogsMap, assertPointInTimeInputs } from "./point-in-time-audit.js";
-import { readHistoryInjuries } from "./history-odds-map.js";
+import { historyOddsExists, readHistoryInjuries } from "./history-odds-map.js";
 import { atomicWriteJsonSync } from "./atomic-json.js";
 import { writeRuntimeConfig } from "./runtime-config.js";
-import type { BacktestArmMetrics, BacktestHistoryFile, BacktestLatestPointer } from "./backtest-file.js";
-import { BACKTEST_LATEST_POINTER } from "./backtest-file.js";
+import type {
+  BacktestArmMetrics,
+  BacktestHistoryFile,
+  BacktestLatestPointer,
+  BacktestStatusFile,
+} from "./backtest-file.js";
+import { BACKTEST_LATEST_POINTER, BACKTEST_STATUS_FILE } from "./backtest-file.js";
 import {
   decideExperimentalCard,
   armsSelectionFingerprintsDiffer,
+  ODDS_COVERAGE_MIN,
   valueLegRoiSuspect,
 } from "./backtest-failclosed.js";
 import {
@@ -28,9 +34,9 @@ import {
   emptyValueLegAccumulator,
   finalizeBacktestBucketViews,
   finalizeValueLegAccumulator,
+  historicalOddsGameCoverage,
   officialCardPnlFromHistory,
   officialCardSelectionFingerprint,
-  oddsCoverageForDates,
   pickHasHistoricalOrPublishedPrice,
   settledAngleRows,
 } from "./backtest-scoring.js";
@@ -185,7 +191,12 @@ export function runBacktestHistory(input: {
 }): BacktestHistoryFile {
   const range = resolveBackfillRange({ from: input.from, to: input.to, now: input.now });
   if ("error" in range) throw new Error(range.error);
-  const dates = input.slateDates?.length ? input.slateDates : range.dates;
+  const rangeDates = input.slateDates?.length ? input.slateDates : range.dates;
+  const dates = rangeDates.filter((d) => {
+    if (historyOddsExists(input.dataRoot, d)) return true;
+    console.warn(`backtest: exclude slate ${d} — no usable historical odds`);
+    return false;
+  });
   let historyLegs: HistoryLeg[] = [];
   try {
     historyLegs = historyLegsFromData();
@@ -198,11 +209,16 @@ export function runBacktestHistory(input: {
   }
   const live = runArmForRange("LIVE", dates, input.dataRoot, historyLegs);
   const experimental = runArmForRange("EXPERIMENTAL", dates, input.dataRoot, historyLegs);
-  const coverage = oddsCoverageForDates(dates, input.dataRoot);
+  const coverage = historicalOddsGameCoverage(rangeDates, input.dataRoot);
   const armsDiffer = armsSelectionFingerprintsDiffer(
     live.selectionByDate,
     experimental.selectionByDate
   );
+  if (dates.length > 0 && !armsDiffer) {
+    console.warn(
+      "backtest: LIVE and EXPERIMENTAL official-card selections identical on all scored slates (arms must differ to enable experimental)"
+    );
+  }
   const decisionCore = decideExperimentalCard({
     live,
     experimental,
@@ -219,7 +235,7 @@ export function runBacktestHistory(input: {
     from: range.from,
     to: range.to,
     writtenAt: new Date().toISOString(),
-    slates: dates,
+    slates: rangeDates,
     live,
     experimental,
     decision: {
@@ -239,11 +255,34 @@ export function persistBacktestResults(dataRoot: string, report: BacktestHistory
   reportPath: string;
   pointerPath: string;
   runtimePath: string;
+  insufficientHistoricalOdds?: boolean;
 } {
-  const corrected = applyRuntimeExperimentalCorrection(dataRoot, report);
-  const name = `backtest-${report.from}-${report.to}.json`;
+  const histCoverage = historicalOddsGameCoverage(report.slates, dataRoot);
   const evidenceDir = path.join(dataRoot, "evidence");
   fs.mkdirSync(evidenceDir, { recursive: true });
+  if (histCoverage.pct < ODDS_COVERAGE_MIN) {
+    const status: BacktestStatusFile = {
+      writtenAt: new Date().toISOString(),
+      from: report.from,
+      to: report.to,
+      gamesCovered: histCoverage.gamesCovered,
+      gamesTotal: histCoverage.gamesTotal,
+      oddsCoveragePct: histCoverage.pct,
+      status: `insufficient historical odds: ${histCoverage.gamesCovered} of ${histCoverage.gamesTotal} games`,
+    };
+    const statusPath = path.join(dataRoot, BACKTEST_STATUS_FILE);
+    atomicWriteJsonSync(statusPath, status);
+    console.warn(`backtest: skipped result write — ${status.status}`);
+    return {
+      reportPath: "",
+      pointerPath: "",
+      runtimePath: "",
+      insufficientHistoricalOdds: true,
+    };
+  }
+
+  const corrected = applyRuntimeExperimentalCorrection(dataRoot, report);
+  const name = `backtest-${report.from}-${report.to}.json`;
   const reportPath = path.join(evidenceDir, name);
   atomicWriteJsonSync(reportPath, report);
   const pointer: BacktestLatestPointer = {

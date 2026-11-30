@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeEach, afterEach } from "vitest";
+import fs from "fs";
+import path from "path";
+import os from "os";
 import {
   armsSelectionFingerprintsDiffer,
   decideExperimentalCard,
@@ -15,7 +18,9 @@ import {
   historicalAccessDenied,
   messageLooksHistoricalDenied,
 } from "../lib/historical-access-denied";
-import type { BacktestArmMetrics } from "../lib/backtest-file";
+import type { BacktestArmMetrics, BacktestHistoryFile } from "../lib/backtest-file";
+import { BACKTEST_STATUS_FILE } from "../lib/backtest-file";
+import { persistBacktestResults } from "../lib/backtest-history";
 import { emptyBacktestBucketViews } from "../lib/backtest-scoring";
 import type { MultiBet } from "../lib/types";
 
@@ -179,5 +184,45 @@ describe("valueLegRoiSuspect", () => {
     expect(valueLegRoiSuspect(0.31)).toBe(true);
     expect(valueLegRoiSuspect(-0.31)).toBe(true);
     expect(valueLegRoiSuspect(0.1)).toBe(false);
+  });
+});
+
+describe("persistBacktestResults coverage guard", () => {
+  let tmp: string;
+  beforeEach(() => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bt-guard-"));
+  });
+  afterEach(() => {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  const stubReport = (): BacktestHistoryFile => ({
+    from: "2026-11-12",
+    to: "2026-11-14",
+    writtenAt: new Date().toISOString(),
+    slates: ["2026-11-12", "2026-11-13", "2026-11-14"],
+    live: arm({ label: "LIVE" }),
+    experimental: arm({
+      label: "EXPERIMENTAL",
+      selectionByDate: { "2026-11-12": "a" },
+    }),
+    decision: {
+      experimentalCard: false,
+      oddsCoveragePct: 0,
+      armsDiffer: true,
+      gamesCovered: 0,
+      gamesTotal: 30,
+    },
+    combined: {},
+  });
+
+  it("writes status file instead of backtest result when historical coverage <70%", () => {
+    const out = persistBacktestResults(tmp, stubReport());
+    expect(out.insufficientHistoricalOdds).toBe(true);
+    expect(out.reportPath).toBe("");
+    const status = JSON.parse(
+      fs.readFileSync(path.join(tmp, BACKTEST_STATUS_FILE), "utf8")
+    ) as { status: string };
+    expect(status.status).toMatch(/^insufficient historical odds: \d+ of \d+ games$/);
   });
 });

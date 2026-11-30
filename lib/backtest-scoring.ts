@@ -295,6 +295,28 @@ export function finalizeBacktestBucketViews(views: BacktestBucketViews): void {
   for (const t of Object.values(views.byAngle)) finalizeTotals(t);
 }
 
+/** Coverage from history/<date>/odds.json only (no published-pick fallback). */
+export function historicalOddsGameCoverage(
+  dates: string[],
+  dataRoot: string
+): { pct: number; gamesTotal: number; gamesCovered: number } {
+  let gamesTotal = 0;
+  let gamesCovered = 0;
+  for (const date of dates) {
+    let slate: SlateGame[] = [];
+    try {
+      slate = readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
+    } catch {
+      continue;
+    }
+    gamesTotal += slate.length;
+    const hist = readHistoryOddsMap(dataRoot, date);
+    if (hist && hist.size > 0) gamesCovered += slate.length;
+  }
+  const pct = gamesTotal ? gamesCovered / gamesTotal : 0;
+  return { pct, gamesTotal, gamesCovered };
+}
+
 export function oddsCoverageForDates(
   dates: string[],
   dataRoot: string

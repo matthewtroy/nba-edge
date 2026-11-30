@@ -3,6 +3,17 @@ import type { LegTier } from "./leg-tier.js";
 import type { BacktestBucketViews } from "./backtest-scoring.js";
 
 export const BACKTEST_LATEST_POINTER = "evidence/backtest-latest.json";
+export const BACKTEST_STATUS_FILE = "evidence/backtest-status.json";
+
+export type BacktestStatusFile = {
+  writtenAt: string;
+  from: string;
+  to: string;
+  status: string;
+  gamesCovered: number;
+  gamesTotal: number;
+  oddsCoveragePct: number;
+};
 
 export interface BacktestArmMetrics {
   label: "LIVE" | "EXPERIMENTAL";

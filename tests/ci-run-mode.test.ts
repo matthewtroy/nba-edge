@@ -77,6 +77,17 @@ describe("ci run mode", () => {
     expect(m.backfill_max_credits).toBe("12000");
   });
 
+  it("workflow_dispatch backfill_dry_run flag", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: {
+        backfill_history_from: "2026-11-12",
+        backfill_dry_run: true,
+      },
+    });
+    expect(m.backfill_dry_run).toBe("1");
+  });
+
   it("workflow_dispatch republish_card respects force_odds", () => {
     const m = resolveCiRunMode({
       event_name: "workflow_dispatch",

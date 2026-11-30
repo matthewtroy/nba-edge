@@ -26,6 +26,7 @@ export type CiRunModeOutput = {
   /** Comma regions for backfill; empty = au only in script. */
   backfill_regions: string;
   backfill_max_credits: string;
+  backfill_dry_run: string;
   history_probe: string;
   history_probe_date: string;
 };
@@ -46,6 +47,7 @@ export type CiRunModeInput = {
     backfill_history_to?: string;
     backfill_regions?: string;
     backfill_max_credits?: number | string;
+    backfill_dry_run?: boolean | string;
     history_probe_date?: string;
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
@@ -79,6 +81,7 @@ function empty(): CiRunModeOutput {
     backfill_history_to: "",
     backfill_regions: "",
     backfill_max_credits: "",
+    backfill_dry_run: FALSE,
     history_probe: FALSE,
     history_probe_date: "",
   };
@@ -272,6 +275,7 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
         maxStr && Number.isFinite(Number(maxStr)) && Number(maxStr) > 0
           ? maxStr
           : String(DEFAULT_BACKFILL_MAX_CREDITS);
+      base.backfill_dry_run = boolish(i.backfill_dry_run) ? TRUE : FALSE;
       base.run_pipeline = FALSE;
       base.skip_odds = TRUE;
       return base;

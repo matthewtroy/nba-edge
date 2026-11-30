@@ -2,9 +2,10 @@ import type { SlateGame } from "./types.js";
 import { resolveBackfillRange } from "./backfill-history-range.js";
 import {
   fetchHistoricalJson,
+  HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP,
   historicalEventOddsUrl,
   historicalEventsUrl,
-  historicalSlateEventsIso,
+  historicalEventsIsoBeforeEarliestTip,
   parseBackfillRegions,
   shouldStopOnLowCredits,
 } from "./historical-odds-request.js";
@@ -62,9 +63,18 @@ export type BackfillDayReport = {
   remaining?: number;
   stoppedLowCredits?: boolean;
   stoppedEmptyMajority?: boolean;
-  emptyEvents?: number;
+  /** Matched Odds API events that returned no regional prices. */
+  emptyOddsEvents?: number;
+  /** Slate games with no matching historical event row. */
+  unmatchedEvents?: number;
+  eventsListIso?: string;
+  eventsListCount?: number;
+  eventsListStatus?: number;
   auPricedLegs?: number;
   usPricedLegs?: number;
+  dryRun?: boolean;
+  plannedOddsRequests?: number;
+  matchedGames?: number;
 };
 
 export type BackfillReport = {
@@ -80,7 +90,10 @@ function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
   return games.filter((g) => sydneyTipDate(g.startTime) === slateYmd);
 }
 
-function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
+export function snapshotIsoBeforeTip(
+  tipIso: string,
+  minutesBefore = HISTORICAL_SNAPSHOT_MINUTES_BEFORE_TIP
+): string {
   const ms = Date.parse(tipIso) - minutesBefore * 60_000;
   return formatHistoricalOddsDateParam(new Date(ms));
 }
@@ -209,8 +222,12 @@ function rebuildArchiveRegionalMaps(
 
 const BACKFILL_EMPTY_STOP_RATIO = 0.5;
 
-export function shouldStopBackfillOnEmptyMajority(emptyEvents: number, gameCount: number): boolean {
-  return gameCount > 0 && emptyEvents / gameCount > BACKFILL_EMPTY_STOP_RATIO;
+/** Stop only when matched events mostly returned empty odds (unmatched games do not count). */
+export function shouldStopBackfillOnEmptyMajority(
+  emptyOddsEvents: number,
+  matchedGames: number
+): boolean {
+  return matchedGames > 0 && emptyOddsEvents / matchedGames > BACKFILL_EMPTY_STOP_RATIO;
 }
 
 export async function runHistoryBackfill(input: {
@@ -221,6 +238,7 @@ export async function runHistoryBackfill(input: {
   deps: BackfillDeps;
   now?: Date;
   regions?: string[];
+  dryRun?: boolean;
 }): Promise<BackfillReport> {
   const regions = input.regions ?? parseBackfillRegions();
   const range = resolveBackfillRange({ from: input.from, to: input.to, now: input.now });
@@ -259,8 +277,10 @@ export async function runHistoryBackfill(input: {
 
     const games = await loadGamesForSlateDate(slateYmd, input.deps.fetchScoreboard, b2b);
     day.games = games.length;
-    const slateEventsIso = historicalSlateEventsIso(slateYmd);
+    const slateEventsIso = historicalEventsIsoBeforeEarliestTip(games, slateYmd);
+    day.eventsListIso = slateEventsIso;
     const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, slateEventsIso));
+    day.eventsListStatus = eventsRes.status;
     logHistoricalNon2xx(`backfill ${slateYmd} events`, eventsRes);
     const beforeEvents = remaining;
     remaining = eventsRes.remaining ?? remaining;
@@ -275,8 +295,47 @@ export async function runHistoryBackfill(input: {
       break;
     }
     const historicalEvents = parseHistoricalEventsList(eventsRes.json).events;
+    day.eventsListCount = historicalEvents.length;
     const mergedMaps: Map<string, Record<string, HistoryOddsQuote>>[] = [];
-    let emptyEvents = 0;
+    let emptyOddsEvents = 0;
+    let unmatchedEvents = 0;
+    let matchedGames = 0;
+    let plannedOddsRequests = 0;
+
+    if (input.dryRun) {
+      day.dryRun = true;
+      for (const game of games) {
+        const eventId = matchOddsEventIdForGame(game, historicalEvents);
+        if (!eventId) {
+          unmatchedEvents += 1;
+          console.log(
+            `backfill ${slateYmd} [dry-run]: no match ${game.awayTeam}@${game.homeTeam} · events=${historicalEvents.length} @ ${slateEventsIso}`
+          );
+          continue;
+        }
+        matchedGames += 1;
+        if (historicalArchiveExists(input.dataRoot, slateYmd, eventId)) {
+          console.log(`backfill ${slateYmd} [dry-run]: skip archived event=${eventId}`);
+          continue;
+        }
+        plannedOddsRequests += regions.length;
+        console.log(
+          `backfill ${slateYmd} [dry-run]: match event=${eventId} ${game.awayTeam}@${game.homeTeam} · planned regional odds=${regions.length}`
+        );
+      }
+      day.unmatchedEvents = unmatchedEvents;
+      day.matchedGames = matchedGames;
+      day.plannedOddsRequests = plannedOddsRequests;
+      console.log(
+        `backfill ${slateYmd} summary [dry-run]: games=${games.length} eventsList=${historicalEvents.length} status=${eventsRes.status} matched=${matchedGames} unmatched=${unmatchedEvents} plannedOddsReq=${plannedOddsRequests} credits≈${day.creditsUsed}` +
+          (remaining != null ? ` remaining=${remaining}` : "")
+      );
+      day.remaining = remaining;
+      totalCredits += day.creditsUsed;
+      totalAttempts += day.requestAttempts;
+      days.push(day);
+      continue;
+    }
 
     for (const game of games) {
       if (shouldStopOnLowCredits(remaining)) {
@@ -287,9 +346,10 @@ export async function runHistoryBackfill(input: {
       const eventId = matchOddsEventIdForGame(game, historicalEvents);
       if (!eventId) {
         console.warn(`backfill ${slateYmd}: no historical event for ${game.awayTeam}@${game.homeTeam}`);
-        emptyEvents += 1;
+        unmatchedEvents += 1;
         continue;
       }
+      matchedGames += 1;
       const histEvent = historicalEvents.find((e) => e.id === eventId);
       const snapIso = snapshotIsoBeforeTip(histEvent?.commence_time ?? game.startTime);
 
@@ -340,7 +400,7 @@ export async function runHistoryBackfill(input: {
       }
       if (stopAll) break;
       if (!eventHasPrice) {
-        emptyEvents += 1;
+        emptyOddsEvents += 1;
         continue;
       }
       const archivePayload = {
@@ -353,10 +413,12 @@ export async function runHistoryBackfill(input: {
       mergedMaps.push(mergeRegionalHistoricalBundles(regionalParts));
     }
 
-    day.emptyEvents = emptyEvents;
-    if (shouldStopBackfillOnEmptyMajority(emptyEvents, games.length)) {
+    day.emptyOddsEvents = emptyOddsEvents;
+    day.unmatchedEvents = unmatchedEvents;
+    day.matchedGames = matchedGames;
+    if (shouldStopBackfillOnEmptyMajority(emptyOddsEvents, matchedGames)) {
       console.warn(
-        `backfill ${slateYmd}: stop date — ${emptyEvents}/${games.length} events empty (>50%)`
+        `backfill ${slateYmd}: stop date — ${emptyOddsEvents}/${matchedGames} matched events returned empty odds (>50%)`
       );
       day.stoppedEmptyMajority = true;
       stopAll = true;
@@ -385,11 +447,13 @@ export async function runHistoryBackfill(input: {
       day.usPricedLegs = usPriced;
       writeHistoryOddsMap(input.dataRoot, slateYmd, combined);
       console.log(
-        `backfill ${slateYmd}: wrote odds.json · games=${games.length} · lines=${combined.size} · auKeys=${auPriced} usKeys=${usPriced} · credits≈${day.creditsUsed}` +
+        `backfill ${slateYmd} summary: wrote odds.json · games=${games.length} · matched=${matchedGames} · unmatched=${unmatchedEvents} · emptyOdds=${emptyOddsEvents} · eventsList=${historicalEvents.length}@${slateEventsIso} · lines=${combined.size} · auKeys=${auPriced} usKeys=${usPriced} · credits≈${day.creditsUsed}` +
           (remaining != null ? ` · remaining=${remaining}` : "")
       );
     } else {
-      console.log(`backfill ${slateYmd}: no odds payloads · games=${games.length} · emptyEvents=${emptyEvents}`);
+      console.log(
+        `backfill ${slateYmd} summary: no odds payloads · games=${games.length} · matched=${matchedGames} · unmatched=${unmatchedEvents} · emptyOdds=${emptyOddsEvents} · eventsList=${historicalEvents.length}@${slateEventsIso} · credits≈${day.creditsUsed}`
+      );
     }
 
     try {
