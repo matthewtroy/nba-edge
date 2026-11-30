@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T04:00:30.004Z",
+  "lastUpdated": "2026-11-30T04:16:19.253Z",
   "oddsLastPulled": "2026-11-29T21:13:56.548Z",
   "sources": {
     "espn": "ok",
@@ -14,7 +14,7 @@
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 54,
-  "formGuardExcludedCount": 503,
+  "formGuardExcludedCount": 505,
   "gameOddsPriceAge": {
     "401910051": "Prices from 8:13 am",
     "401910052": "Prices from 8:13 am",
@@ -31,13 +31,13 @@
   "whatChanged": [
     "Zion Williamson out → Jordan Poole +2.6 pts",
     "Josh Hart out → Jalen Brunson +2.4 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
+    "Yanic Konan Niederhauser out → Derrick Jones Jr. +1.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_10_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_11_00PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 574,
-      "priced": 437
+      "total": 577,
+      "priced": 439
     },
     "reb": {
       "total": 468,
@@ -47,19 +47,19 @@
       "total": 345,
       "priced": 237
     },
-    "3pm": {
-      "total": 542,
-      "priced": 420
-    },
     "q1reb": {
       "total": 84,
       "priced": 0
+    },
+    "3pm": {
+      "total": 542,
+      "priced": 420
     }
   },
   "spotCheck": {
-    "ranAt": "2026-11-30T04:00:30.144Z",
-    "passCount": 6,
-    "failCount": 2,
+    "ranAt": "2026-11-30T04:16:19.429Z",
+    "passCount": 7,
+    "failCount": 1,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -70,8 +70,8 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.0 fc=36"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=3.6"
+        "pass": true,
+        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=1.9 < 2 min"
       },
       "nyk_hart": {
         "pass": true,

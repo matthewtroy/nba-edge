@@ -246,6 +246,24 @@
       "cardTier": "bronze"
     },
     {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "3136195-q1reb-3",
+        "3032977-q1reb-3",
+        "3155942-q1reb-2",
+        "4601023-q1reb-2",
+        "4065648-q1reb-3",
+        "4433136-q1reb-2"
+      ],
+      "combinedProbability": 0.13532458688521923,
+      "combinedFairPrice": 7.39,
+      "combinedTakeAt": 7.98,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "bronze"
+    },
+    {
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
@@ -802,24 +820,6 @@
       "stakeUnits": 0.05,
       "summary": "Main Play chain: +1 rung where offered (3 stepped @ Ladbrokes) · Trixie if treble ≥60",
       "cardTier": "diamond"
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "3136195-q1reb-3",
-        "3032977-q1reb-3",
-        "3155942-q1reb-2",
-        "4601023-q1reb-2",
-        "4065648-q1reb-3",
-        "4433136-q1reb-2"
-      ],
-      "combinedProbability": 0.13532458688521923,
-      "combinedFairPrice": 7.39,
-      "combinedTakeAt": 7.98,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "bronze"
     }
   ],
   "notBuilt": []
