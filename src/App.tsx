@@ -16,6 +16,7 @@ import { GamesScreen } from "./screens/GamesScreen";
 import { SignInScreen } from "./screens/SignInScreen";
 import { OnboardingScreen } from "./screens/OnboardingScreen";
 import type { PickLeg } from "@lib/types";
+import type { LegSheetOpenContext, LegTapHandler } from "@lib/leg-sheet-open";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { LoadingSkeleton } from "./components/LoadingSkeleton";
 import { BrandedLoadState } from "./components/BrandedLoadState";
@@ -79,6 +80,11 @@ export default function App() {
   const { settings, setSettings } = useSettings();
   const [tab, setTab] = useState<Tab>("today");
   const [leg, setLeg] = useState<PickLeg | null>(null);
+  const [legOpenContext, setLegOpenContext] = useState<LegSheetOpenContext | undefined>();
+  const openLeg: LegTapHandler = (next, ctx) => {
+    setLeg(next);
+    setLegOpenContext(ctx);
+  };
   const [toast, setToast] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -179,7 +185,7 @@ export default function App() {
             viewerTimeZone={timeZone}
             onIndexRefreshed={refreshIndex}
             onSlateDateChange={setSlateDate}
-            onLegTap={setLeg}
+            onLegTap={openLeg}
             onCopy={copy}
             onShareError={shareError}
             showQ1
@@ -202,7 +208,7 @@ export default function App() {
             onIndexRefreshed={refreshIndex}
             onSlateDateChange={setSlateDate}
             myBookie={myBookie}
-            onLegTap={setLeg}
+            onLegTap={openLeg}
             liveTracking={liveTracking}
           />
         </ErrorBoundary>
@@ -220,7 +226,7 @@ export default function App() {
             onIndexRefreshed={refreshIndex}
             onSlateDateChange={setSlateDate}
             myBookie={myBookie}
-            onLegTap={setLeg}
+            onLegTap={openLeg}
             onCopy={copy}
             onShareError={shareError}
             liveTracking={liveTracking}
@@ -259,8 +265,11 @@ export default function App() {
         picks={data.picks}
         slate={data.slate}
         injuries={badgeInjuries}
-        myBookie={myBookie}
-        onClose={() => setLeg(null)}
+        openContext={legOpenContext}
+        onClose={() => {
+          setLeg(null);
+          setLegOpenContext(undefined);
+        }}
         onSelectLeg={setLeg}
         liveView={leg ? liveTracking.legViews.get(leg.id) : undefined}
         liveBoard={

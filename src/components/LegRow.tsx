@@ -1,4 +1,5 @@
 import type { PickLeg, SlateGame } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { displayLegRowTags } from "@lib/value-at-bookie";
 import { marketLabel } from "../utils/format";
@@ -10,7 +11,7 @@ interface Props {
   leg: PickLeg;
   slate?: SlateGame[];
   myBookie?: string;
-  onTap: (leg: PickLeg) => void;
+  onTap: LegTapHandler;
 }
 
 export function LegRow({ leg, slate, myBookie = "bet365", onTap }: Props) {

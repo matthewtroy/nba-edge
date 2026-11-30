@@ -112,6 +112,8 @@ export interface PickLeg {
   lastTenStatValues?: (number | null)[];
   /** Opponent labels under last-10 bars (MEM / @BOS), aligned to recentTenVsLine. */
   lastTenOpponentAbbrevs?: string[];
+  /** Game dates (YYYY-MM-DD) under last-10 bars, aligned to recentTenVsLine. */
+  lastTenGameDates?: string[];
   questionable?: boolean;
   boardsShared?: boolean;
   b2b?: boolean;

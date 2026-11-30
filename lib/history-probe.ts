@@ -20,6 +20,7 @@ import {
   type HistoryProbeAccess,
 } from "./history-probe-verdict.js";
 import { logHistoricalNon2xx } from "./historical-fetch-log.js";
+import { snippetForLog } from "./historical-access-denied.js";
 
 export { buildHistoryProbeVerdict } from "./history-probe-verdict.js";
 
@@ -39,6 +40,7 @@ export type HistoryProbeFile = {
     eventCount: number;
     sampleEvents: { id: string; home_team: string; away_team: string }[];
     credits: { used?: number; remaining?: number; last?: number };
+    responseBodyRedacted?: string;
   };
   stepB?: {
     eventId: string;
@@ -49,6 +51,7 @@ export type HistoryProbeFile = {
       bookmakerKeys: string[];
       outcomesClass: string;
       credits: { used?: number; remaining?: number; last?: number };
+      responseBodyRedacted?: string;
     };
     us: {
       status: number;
@@ -56,6 +59,7 @@ export type HistoryProbeFile = {
       bookmakerKeys: string[];
       outcomesClass: string;
       credits: { used?: number; remaining?: number; last?: number };
+      responseBodyRedacted?: string;
     };
   };
   verdict: {
@@ -80,6 +84,11 @@ function oddsTimestamp(json: unknown): string | undefined {
 function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
   const ms = Date.parse(tipIso) - minutesBefore * 60_000;
   return formatHistoricalOddsDateParam(new Date(ms));
+}
+
+function redactedBodyIfError(res: HistoricalFetchResult): { responseBodyRedacted?: string } {
+  if (res.status >= 200 && res.status < 300) return {};
+  return { responseBodyRedacted: snippetForLog(res.json) };
 }
 
 export function sanitizeHistoryProbeForPersist(probe: HistoryProbeFile): HistoryProbeFile {
@@ -126,6 +135,7 @@ export async function runHistoryProbe(input: {
       eventCount: parsed.events.length,
       sampleEvents,
       credits: creditBlock(eventsRes),
+      ...redactedBodyIfError(eventsRes),
     },
     verdict: buildHistoryProbeVerdict({ eventsRes }),
     writtenAt: new Date().toISOString(),
@@ -158,6 +168,7 @@ export async function runHistoryProbe(input: {
         bookmakerKeys: historicalBookmakerKeys(auRes.json),
         outcomesClass: classifyHistoricalResponse(auRes.status, auRes.json, auRes.lastCost),
         credits: creditBlock(auRes),
+        ...redactedBodyIfError(auRes),
       },
       us: {
         status: usRes.status,
@@ -165,6 +176,7 @@ export async function runHistoryProbe(input: {
         bookmakerKeys: historicalBookmakerKeys(usRes.json),
         outcomesClass: classifyHistoricalResponse(usRes.status, usRes.json, usRes.lastCost),
         credits: creditBlock(usRes),
+        ...redactedBodyIfError(usRes),
       },
     };
     file.verdict = buildHistoryProbeVerdict({ eventsRes, auRes, usRes });

@@ -10,6 +10,7 @@ import { legStatesForMulti } from "@lib/live-tracking";
 import { BetProgress } from "./BetProgress";
 import { FEED_BOOKIES, isFeedBookie } from "@lib/card-bookie";
 import { MultiLegRow } from "./MultiLegRow";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { renderMultiCardCopyText } from "@lib/multi-card-text";
 import {
   useMultiBookieSelect,
@@ -63,7 +64,7 @@ interface Props {
   slateDate?: string;
   bookieStorageScope?: MultiBookieStorageScope;
   republishedAt?: string;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   onCopy: (text: string) => void;
   onShareError?: (message: string) => void;
   /** Draft admin preview — hide share until publish. */
@@ -517,7 +518,7 @@ function CrossLegGroups({
   injuries: InjuryEntry[];
   allPicks: PickLeg[];
   isEdited: (id: string) => boolean;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   swapLeg: (id: string) => void;
   resetLeg: (id: string) => void;
   compact: boolean;
@@ -602,7 +603,7 @@ function MotionBlock(props: {
   showFairOnly: boolean;
   isEdited: (id: string) => boolean;
   compact: boolean;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   swapLeg: (id: string) => void;
   resetLeg: (id: string) => void;
   gameId: string;

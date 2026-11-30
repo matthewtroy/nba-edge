@@ -10,9 +10,10 @@ const legSheet = readFileSync(
 );
 
 describe("leg sheet last 10 layout", () => {
-  it("labels Last 10 above bars with top padding on chart", () => {
-    expect(legSheet).toMatch(/Last 10[\s\S]*pt-5/);
+  it("labels Last 10 above tall chart with opponent abbrevs", () => {
+    expect(legSheet).toMatch(/Last 10[\s\S]*min-h-\[220px\]/);
     expect(legSheet).toContain("lastTenOpponentAbbrevs");
+    expect(legSheet).toContain("lastTenGameDates");
   });
 
   it("opponent abbrevs from game logs use @ for away", () => {

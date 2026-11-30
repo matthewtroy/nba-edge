@@ -222,7 +222,6 @@ describe("tier viewer UI", () => {
           leg,
           picks,
           onClose: () => {},
-          myBookie: "Ladbrokes",
         })
       );
       requestAnimationFrame(() => resolve());

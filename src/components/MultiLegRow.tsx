@@ -27,6 +27,7 @@ import {
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
+import type { LegSheetOpenContext } from "@lib/leg-sheet-open";
 import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
 import { legLineMovement } from "@lib/clv-leg-display";
@@ -46,7 +47,7 @@ interface Props {
   compact?: boolean;
   onSwap?: () => void;
   onReset?: () => void;
-  onTap: (leg: PickLeg) => void;
+  onTap: (leg: PickLeg, ctx?: LegSheetOpenContext) => void;
   liveView?: LiveLegView;
   liveBoard?: LiveGameBoard;
   reasonsAtTip?: ReasonAtTipSnapshot[];
@@ -115,7 +116,12 @@ export function MultiLegRow({
       type="button"
       data-testid="leg-row"
       data-leg-tier={tierRow["data-leg-tier"]}
-      onClick={() => onTap(leg)}
+      onClick={() =>
+        onTap(leg, {
+          quoteBookie: bookie || undefined,
+          catalog: pool,
+        })
+      }
       className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${rowLiveClass}`}
     >
       <span className="inline-flex shrink-0 mt-0.5">

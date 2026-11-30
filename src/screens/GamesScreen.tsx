@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { DataBundle } from "../hooks/useData";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { InjuryEntry, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { gameSgmBlocks } from "@lib/games-sgm";
 import { frozenGameSgmBlocks } from "@lib/games-sgm-freeze";
 import { gameSgmAsMulti, gameListRowLabel } from "@lib/games-sgm-ui";
@@ -50,7 +51,7 @@ interface Props {
   onIndexRefreshed?: (index: import("@lib/data-index").DataIndexFile) => void;
   onSlateDateChange: (d: string) => void;
   myBookie?: string;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   onCopy: (text: string) => void;
   onShareError: (message: string) => void;
   liveTracking: LiveTrackingState;
@@ -382,7 +383,7 @@ function PricesPendingGames({
   picks: PickLeg[];
   injuries: InjuryEntry[];
   myBookie?: string;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   reasonsAtTip?: ReasonAtTipSnapshot[];
 }) {
   return (

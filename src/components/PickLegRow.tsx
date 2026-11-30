@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import type { LiveLegView } from "@lib/live-leg";
 import type { LiveGameBoard } from "@lib/live-source";
 import { LegProgress } from "./LegProgress";
@@ -38,7 +39,7 @@ interface Props {
   injuries: InjuryEntry[];
   slate?: SlateGame[];
   myBookie: string;
-  onTap: (leg: PickLeg) => void;
+  onTap: LegTapHandler;
   liveView?: LiveLegView;
   liveBoard?: LiveGameBoard;
   trackPlaceholder?: boolean;

@@ -4,6 +4,7 @@ import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { InjuryEntry, MultiBet, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { MultiCard } from "./MultiCard";
 import {
   pickBestSgmFromTab,
@@ -32,7 +33,7 @@ interface Props {
   oddsLastPulled?: string;
   adminDraftPreview: boolean;
   previewAsPublished: boolean;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   onCopy: (text: string) => void;
   onShareError: (message: string) => void;
   liveTracking: LiveTrackingState;

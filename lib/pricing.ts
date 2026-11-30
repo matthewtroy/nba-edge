@@ -22,6 +22,7 @@ import {
   lastFiveVsLine,
   lastTenVsLine,
   lastTenOpponentAbbrevs,
+  lastTenGameLogDates,
   statValue,
   q1HitRateLast10,
   q1HitRateLast5,
@@ -319,6 +320,7 @@ export function buildLegsForPlayer(
         .slice(0, 10)
         .map((g) => statValue(g, market)),
       lastTenOpponentAbbrevs: lastTenOpponentAbbrevs(displayLogs),
+      lastTenGameDates: lastTenGameLogDates(displayLogs),
       ...(market.startsWith("q1")
         ? {
             q1Last10HitRate: q1HitRateLast10(

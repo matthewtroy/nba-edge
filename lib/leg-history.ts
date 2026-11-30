@@ -90,6 +90,12 @@ export function lastTenOpponentAbbrevs(logs: PlayerGameLog[]): string[] {
   return sorted.slice(0, 10).map(opponentAbbrevForGameLog);
 }
 
+/** YYYY-MM-DD for each last-10 row, most recent first. */
+export function lastTenGameLogDates(logs: PlayerGameLog[]): string[] {
+  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+  return sorted.slice(0, 10).map((g) => g.date);
+}
+
 /** Last up to 10 full-game stat clears (✓/✗), most recent first. */
 export function lastTenVsLine(
   logs: PlayerGameLog[],

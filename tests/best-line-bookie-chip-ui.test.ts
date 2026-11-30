@@ -18,15 +18,12 @@ describe("best line bookie chip UI", () => {
     ).toContain('data-testid="best-line-bookie-chip"');
   });
 
-  it("LegSheet chip sits above bookie list", () => {
+  it("LegSheet uses bookie dropdown from legSheetBookieOptions", () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/components/LegSheet.tsx"),
       "utf8"
     );
-    expect(src).toContain("bestLineBookieChip");
-    const bookiesIdx = src.indexOf(">Bookies<");
-    const listIdx = src.indexOf("max-h-32 overflow-y-auto");
-    const section = src.slice(bookiesIdx, listIdx);
-    expect(section).toContain("<BestLineBookieChip");
+    expect(src).toContain("legSheetBookieOptions");
+    expect(src).toContain("leg-sheet-bookie-select");
   });
 });

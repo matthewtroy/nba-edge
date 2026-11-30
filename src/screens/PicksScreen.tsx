@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from "react";
 import type { DataBundle } from "../hooks/useData";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { PickLeg, Market } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { PickLegRow } from "../components/PickLegRow";
 import { DateSwitcher } from "../components/DateSwitcher";
 import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
@@ -28,7 +29,7 @@ interface Props {
   onIndexRefreshed?: (index: import("@lib/data-index").DataIndexFile) => void;
   onSlateDateChange: (d: string) => void;
   myBookie?: string;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   liveTracking: LiveTrackingState;
 }
 

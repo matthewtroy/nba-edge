@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   formatHistoryProbeLogLines,
+  runHistoryProbe,
   sanitizeHistoryProbeForPersist,
+  writeHistoryProbeFile,
 } from "../lib/history-probe";
+import fs from "fs";
+import os from "os";
+import path from "path";
 import { buildHistoryProbeVerdict } from "../lib/history-probe-verdict";
 import {
   classifyHistoricalResponse,
@@ -182,6 +187,33 @@ describe("region fallback merge", () => {
       "BookA@us": tagHistoryQuote(2.1, "us"),
     });
     expect(usOnly?.region).toBe("us");
+  });
+});
+
+describe("history probe persist", () => {
+  it("writes fresh writtenAt and redacted body on 422", async () => {
+    const probe = await runHistoryProbe({
+      apiKey: "secret-key",
+      dateYmd: "2026-11-26",
+      deps: {
+        fetchJson: async () => ({
+          ok: false,
+          status: 422,
+          json: { message: "Invalid date format", detail: "date" },
+          lastCost: 0,
+        }),
+      },
+    });
+    expect(probe.stepA.status).toBe(422);
+    expect(probe.stepA.responseBodyRedacted).toContain("Invalid date");
+    expect(probe.verdict.access).toBe("invalid_request");
+    expect(probe.writtenAt.length).toBeGreaterThan(10);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "probe-"));
+  const file = writeHistoryProbeFile(dir, probe);
+    const saved = JSON.parse(fs.readFileSync(file, "utf8")) as typeof probe;
+    expect(saved.stepA.responseBodyRedacted).toBe(probe.stepA.responseBodyRedacted);
+    expect(saved.writtenAt).toBe(probe.writtenAt);
+    fs.rmSync(dir, { recursive: true });
   });
 });
 

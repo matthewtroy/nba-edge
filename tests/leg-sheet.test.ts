@@ -10,5 +10,6 @@ describe("LegSheet", () => {
     );
     expect(src).not.toMatch(/Model p/);
     expect(src).not.toMatch(/modelLeg\.probability/);
+    expect(src).not.toMatch(/Take at/);
   });
 });

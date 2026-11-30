@@ -3,6 +3,7 @@ import type { DataBundle } from "../hooks/useData";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import { liveMultiKey } from "@lib/live-tracking";
 import type { MultiType, PickLeg } from "@lib/types";
+import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { MultiCard } from "../components/MultiCard";
 import { BestSgmHomeCard } from "../components/BestSgmHomeCard";
 import { DateSwitcher } from "../components/DateSwitcher";
@@ -38,7 +39,7 @@ interface Props {
   viewerTimeZone?: string;
   onIndexRefreshed?: (index: import("@lib/data-index").DataIndexFile) => void;
   onSlateDateChange: (d: string) => void;
-  onLegTap: (leg: PickLeg) => void;
+  onLegTap: LegTapHandler;
   onCopy: (t: string) => void;
   onShareError: (message: string) => void;
   showQ1: boolean;
