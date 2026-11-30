@@ -26,6 +26,7 @@ import {
 } from "../lib/odds-archive";
 import { publishCutoffForSlate, injuriesAtPublishCutoff } from "../lib/historical-injury-backfill";
 import { runHistoryBackfill } from "../lib/backfill-history-run";
+import { historicalAccessDenied } from "../lib/historical-access-denied";
 import type { SlateGame } from "../lib/types";
 import { EXPERIMENTAL_CARD, experimentalCardEnabled, setExperimentalCardRuntimeOverride } from "../lib/experimental-card-config";
 
@@ -234,6 +235,79 @@ describe("backfill run with mocks", () => {
       },
     });
     expect(report.days[0]?.stoppedLowCredits).toBe(true);
+  });
+});
+
+describe("historical access denied in backfill", () => {
+  let tmp: string;
+  beforeEach(() => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "backfill-denied-"));
+  });
+  afterEach(() => {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  it("stops with deniedHistoricalAccess on 403 events", async () => {
+    const game: SlateGame = {
+      id: "g1",
+      startTime: "2026-11-06T23:00:00.000Z",
+      startTimeSydney: "",
+      homeTeam: "Lakers",
+      awayTeam: "Celtics",
+      homeTeamId: "13",
+      awayTeamId: "2",
+      homeB2B: false,
+      awayB2B: false,
+      status: "Scheduled",
+    };
+    const fetchJson = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 403,
+      json: { message: "Historical endpoint not available on usage plan" },
+      attempted: true,
+      lastCost: 0,
+    });
+    expect(
+      historicalAccessDenied({ status: 403, json: { message: "historical usage plan" } })
+    ).toBe(true);
+    const report = await runHistoryBackfill({
+      dataRoot: tmp,
+      apiKey: "k",
+      from: "2026-11-07",
+      to: "2026-11-07",
+      deps: {
+        fetchScoreboard: async () => ({
+          events: [
+            {
+              id: "e1",
+              date: game.startTime,
+              competitions: [
+                {
+                  id: "c1",
+                  date: game.startTime,
+                  competitors: [
+                    {
+                      id: "13",
+                      homeAway: "home",
+                      team: { id: "13", displayName: "Los Angeles Lakers" },
+                    },
+                    {
+                      id: "2",
+                      homeAway: "away",
+                      team: { id: "2", displayName: "Boston Celtics" },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        }),
+        fetchJson,
+        fetchInjuryPdf: async () => [],
+      },
+    });
+    expect(report.deniedHistoricalAccess).toBe(true);
+    expect(report.days[0]?.requestAttempts).toBeGreaterThanOrEqual(1);
   });
 });
 

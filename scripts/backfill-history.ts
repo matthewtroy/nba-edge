@@ -59,7 +59,14 @@ async function main(): Promise<void> {
     );
   }
 
-  const skipBacktest = process.env.BACKFILL_SKIP_BACKTEST === "1";
+  if (report.deniedHistoricalAccess) {
+    console.error(
+      "backfill-history: historical Odds API access denied — injuries may be written but backtest/runtime auto-enable skipped"
+    );
+  }
+
+  const skipBacktest =
+    process.env.BACKFILL_SKIP_BACKTEST === "1" || report.deniedHistoricalAccess === true;
   if (!skipBacktest) {
     const backtest = runBacktestHistory({ from: report.from, to: report.to, dataRoot });
     const paths = persistBacktestResults(dataRoot, backtest);

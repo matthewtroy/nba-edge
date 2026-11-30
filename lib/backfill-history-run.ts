@@ -27,6 +27,10 @@ import {
   previousEtYyyymmdd,
 } from "../scripts/espn-parse.js";
 import { sydneyTipDate } from "./slate-today.js";
+import {
+  historicalAccessDenied,
+  snippetForLog,
+} from "./historical-access-denied.js";
 
 const ET = "America/New_York";
 
@@ -41,6 +45,7 @@ export type BackfillDayReport = {
   skipped: boolean;
   games: number;
   creditsUsed: number;
+  requestAttempts: number;
   remaining?: number;
   stoppedLowCredits?: boolean;
 };
@@ -50,6 +55,8 @@ export type BackfillReport = {
   to: string;
   days: BackfillDayReport[];
   totalCreditsUsed: number;
+  totalRequestAttempts: number;
+  deniedHistoricalAccess?: boolean;
 };
 
 function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
@@ -61,12 +68,18 @@ function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
   return new Date(ms).toISOString();
 }
 
-function creditDelta(res: { lastCost?: number; remaining?: number }, prevRemaining?: number): number {
-  if (res.lastCost != null && Number.isFinite(res.lastCost)) return Math.max(0, res.lastCost);
-  if (prevRemaining != null && res.remaining != null && prevRemaining >= res.remaining) {
-    return prevRemaining - res.remaining;
+function creditDelta(
+  res: { lastCost?: number; remaining?: number; attempted?: boolean },
+  prevRemaining?: number
+): { credits: number; attempt: boolean } {
+  const attempt = res.attempted === true;
+  if (res.lastCost != null && Number.isFinite(res.lastCost) && res.lastCost > 0) {
+    return { credits: res.lastCost, attempt };
   }
-  return 1;
+  if (prevRemaining != null && res.remaining != null && prevRemaining > res.remaining) {
+    return { credits: prevRemaining - res.remaining, attempt };
+  }
+  return { credits: 0, attempt };
 }
 
 function oddsPayloadFromArchive(raw: unknown): unknown | null {
@@ -134,7 +147,9 @@ export async function runHistoryBackfill(input: {
   const b2b = createB2bScoreboardParser(input.deps.fetchScoreboard);
   const days: BackfillDayReport[] = [];
   let totalCredits = 0;
+  let totalAttempts = 0;
   let stopAll = false;
+  let deniedHistoricalAccess = false;
   let remaining: number | undefined;
 
   for (const slateYmd of range.dates) {
@@ -144,6 +159,7 @@ export async function runHistoryBackfill(input: {
       skipped: false,
       games: 0,
       creditsUsed: 0,
+      requestAttempts: 0,
     };
     if (historyOddsExists(input.dataRoot, slateYmd)) {
       day.skipped = true;
@@ -173,13 +189,29 @@ export async function runHistoryBackfill(input: {
       const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, snapIso));
       const beforeEvents = remaining;
       remaining = eventsRes.remaining ?? remaining;
-      day.creditsUsed += creditDelta(eventsRes, beforeEvents);
+      const evDelta = creditDelta(eventsRes, beforeEvents);
+      day.creditsUsed += evDelta.credits;
+      if (evDelta.attempt) day.requestAttempts += 1;
+      if (historicalAccessDenied(eventsRes)) {
+        deniedHistoricalAccess = true;
+        const msg = snippetForLog(eventsRes.json);
+        console.error(
+          `HISTORICAL_ACCESS_DENIED: status=${eventsRes.status} body=${msg}`
+        );
+        stopAll = true;
+        break;
+      }
       if (shouldStopOnLowCredits(remaining)) {
         day.stoppedLowCredits = true;
         stopAll = true;
         break;
       }
-      if (!eventsRes.ok) continue;
+      if (!eventsRes.ok) {
+        console.warn(
+          `backfill ${slateYmd} events: status=${eventsRes.status} body=${snippetForLog(eventsRes.json)}`
+        );
+        continue;
+      }
       const body = eventsRes.json as {
         data?: { id: string; home_team: string; away_team: string; commence_time?: string }[];
       };
@@ -199,7 +231,17 @@ export async function runHistoryBackfill(input: {
       );
       const beforeOdds = remaining;
       remaining = oddsRes.remaining ?? remaining;
-      day.creditsUsed += creditDelta(oddsRes, beforeOdds);
+      const oddsDelta = creditDelta(oddsRes, beforeOdds);
+      day.creditsUsed += oddsDelta.credits;
+      if (oddsDelta.attempt) day.requestAttempts += 1;
+      if (historicalAccessDenied(oddsRes)) {
+        deniedHistoricalAccess = true;
+        console.error(
+          `HISTORICAL_ACCESS_DENIED: status=${oddsRes.status} body=${snippetForLog(oddsRes.json)}`
+        );
+        stopAll = true;
+        break;
+      }
       if (shouldStopOnLowCredits(remaining)) {
         day.stoppedLowCredits = true;
         stopAll = true;
@@ -235,10 +277,18 @@ export async function runHistoryBackfill(input: {
 
     day.remaining = remaining;
     totalCredits += day.creditsUsed;
+    totalAttempts += day.requestAttempts;
     days.push(day);
   }
 
-  return { from: range.from, to: range.to, days, totalCreditsUsed: totalCredits };
+  return {
+    from: range.from,
+    to: range.to,
+    days,
+    totalCreditsUsed: totalCredits,
+    totalRequestAttempts: totalAttempts,
+    deniedHistoricalAccess: deniedHistoricalAccess || undefined,
+  };
 }
 
 /** ESPN scoreboard helper: YYYY-MM-DD → UTC noon Date */

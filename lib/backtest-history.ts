@@ -5,22 +5,36 @@ import { resolveBackfillRange } from "./backfill-history-range.js";
 import { setExperimentalCardRuntimeOverride } from "./experimental-card-config.js";
 import { setAngleFirstOfficialOverride } from "./angle-first-config.js";
 import { setMinutesForecastLiveOverride } from "./minutes-forecast-config.js";
-import {
-  historyLegsFromData,
-  runOfflineSlate,
-} from "./model-calibration-offline.js";
+import { historyLegsFromData, runOfflineSlate } from "./model-calibration-offline.js";
 import { loadGameLogCache } from "./game-log-cache.js";
 import { buildMinutesValidateReport } from "./minutes-validate-report.js";
-import { settledAngleRows, summarizeValueOnlyEvidence } from "./angle-history-mapper.js";
+import { loadOddsForOfflineSlate } from "./model-calibration-offline.js";
 import { buildPitLogsMap, assertPointInTimeInputs } from "./point-in-time-audit.js";
 import { readHistoryInjuries } from "./history-odds-map.js";
 import { atomicWriteJsonSync } from "./atomic-json.js";
 import { writeRuntimeConfig } from "./runtime-config.js";
 import type { BacktestArmMetrics, BacktestHistoryFile, BacktestLatestPointer } from "./backtest-file.js";
 import { BACKTEST_LATEST_POINTER } from "./backtest-file.js";
-
-const MAE_OVERALL_MAX = 5.5;
-const MAE_BENEFICIARIES_MAX = 7.0;
+import {
+  decideExperimentalCard,
+  armsSelectionFingerprintsDiffer,
+  valueLegRoiSuspect,
+} from "./backtest-failclosed.js";
+import {
+  accumulateSlateBucketMetrics,
+  accumulateValueLegRow,
+  countOfficialCardBets,
+  emptyBacktestBucketViews,
+  emptyValueLegAccumulator,
+  finalizeBacktestBucketViews,
+  finalizeValueLegAccumulator,
+  officialCardPnlFromHistory,
+  officialCardSelectionFingerprint,
+  oddsCoverageForDates,
+  pickHasHistoricalOrPublishedPrice,
+  settledAngleRows,
+} from "./backtest-scoring.js";
+import { applyRuntimeExperimentalCorrection } from "./correct-runtime-experimental.js";
 
 function clearArmOverrides(): void {
   setExperimentalCardRuntimeOverride(null);
@@ -31,6 +45,8 @@ function clearArmOverrides(): void {
 function applyLiveArm(): void {
   clearArmOverrides();
   setExperimentalCardRuntimeOverride(false);
+  setAngleFirstOfficialOverride(false);
+  setMinutesForecastLiveOverride(false);
 }
 
 function applyExperimentalArm(): void {
@@ -38,20 +54,6 @@ function applyExperimentalArm(): void {
   setExperimentalCardRuntimeOverride(true);
   setAngleFirstOfficialOverride(true);
   setMinutesForecastLiveOverride(true);
-}
-
-function officialPnlFromHistory(legs: HistoryLeg[], dates: string[]): { units: number; bets: number } {
-  let units = 0;
-  let bets = 0;
-  for (const leg of legs) {
-    if (!dates.includes(leg.date)) continue;
-    const win = leg.result === "won" || leg.result === "hit";
-    const loss = leg.result === "lost" || leg.result === "miss";
-    if (!win && !loss) continue;
-    bets += 1;
-    units += win ? 1 : -1;
-  }
-  return { units, bets };
 }
 
 function runArmForRange(
@@ -64,17 +66,20 @@ function runArmForRange(
   else applyExperimentalArm();
 
   const cache = loadGameLogCache(dataRoot);
-  let valueLegs = 0;
-  let valueHits = 0;
-  let valueRoiSum = 0;
+  const valueAcc = emptyValueLegAccumulator();
   let maeOverallSum = 0;
   let maeOverallN = 0;
   let maeBenSum = 0;
   let maeBenN = 0;
+  let officialUnits = 0;
+  let officialBets = 0;
+  let maxOfficialOnSlate = 0;
+  const selectionByDate: Record<string, string> = {};
+  const buckets = emptyBacktestBucketViews();
 
   for (const date of dates) {
     try {
-      const { picks, slate } = runOfflineSlate(date, cache, { dataRoot });
+      const { picks, multis, slate } = runOfflineSlate(date, cache, { dataRoot });
       const injuries =
         (readHistoryInjuries<InjuryEntry[]>(dataRoot, date) as InjuryEntry[] | null) ??
         (JSON.parse(
@@ -89,6 +94,15 @@ function runArmForRange(
       const pitLogs = buildPitLogsMap(logsFromCache, date);
       assertPointInTimeInputs({ slateDate: date, slate, logsByPlayer: pitLogs, injuries, picks });
 
+      selectionByDate[date] = officialCardSelectionFingerprint(multis);
+      const slateBets = countOfficialCardBets(multis);
+      maxOfficialOnSlate = Math.max(maxOfficialOnSlate, slateBets);
+
+      const cardPnl = officialCardPnlFromHistory({ date, multis, picks, historyLegs });
+      officialUnits += cardPnl.units;
+      officialBets += cardPnl.bets;
+
+      const { allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, picks);
       const rows = settledAngleRows({
         date,
         historyLegs,
@@ -97,12 +111,25 @@ function runArmForRange(
         logsByPlayer: pitLogs,
         playerMeta: new Map(),
       });
-      const vo = summarizeValueOnlyEvidence(picks, rows);
-      for (const b of Object.values(vo)) {
-        valueLegs += b.legs;
-        valueHits += b.hits;
-        valueRoiSum += b.roi;
+      const pickById = new Map(picks.map((p) => [p.id, p]));
+      for (const row of rows) {
+        const pick = pickById.get(row.id);
+        const priced = pick
+          ? pickHasHistoricalOrPublishedPrice(pick, allOddsMap.size ? allOddsMap : null)
+          : false;
+        accumulateValueLegRow(valueAcc, row, pick, priced);
       }
+
+      accumulateSlateBucketMetrics({
+        views: buckets,
+        multis,
+        picks,
+        rows,
+        allOddsMap: allOddsMap.size ? allOddsMap : null,
+        injuries,
+        logsByPlayer: pitLogs,
+      });
+
       const maeReport = buildMinutesValidateReport({
         slateDate: date,
         picks,
@@ -124,67 +151,38 @@ function runArmForRange(
   }
 
   clearArmOverrides();
-  const valueStats = {
-    roi: valueLegs ? valueRoiSum / valueLegs : 0,
-    hits: valueHits,
-    legs: valueLegs,
-  };
-  const official = officialPnlFromHistory(historyLegs, dates);
+  finalizeBacktestBucketViews(buckets);
+  const valueStats = finalizeValueLegAccumulator(valueAcc);
+
   return {
     label,
     valueLegRoi: valueStats.roi,
-    valueLegHitRate: valueStats.legs ? valueStats.hits / valueStats.legs : 0,
+    valueLegHitRate: valueStats.hitRate,
     valueLegSample: valueStats.legs,
-    officialPnlUnits: official.units,
-    officialBets: official.bets,
+    unpricedExcluded: valueStats.unpricedExcluded,
+    officialPnlUnits: officialUnits,
+    officialBets,
     maeOverall: maeOverallN ? maeOverallSum / maeOverallN : 0,
     maeBeneficiaries: maeBenN ? maeBenSum / maeBenN : 0,
+    maxOfficialBetsOnSlate: maxOfficialOnSlate,
+    selectionByDate,
+    buckets,
   };
 }
 
-/** One-SE allowance on a rate/mean difference (conservative floor). */
-function oneSeAllowance(sample: number, scale = 1): number {
-  const n = Math.max(sample, 2);
-  return Math.max(0.01, scale / Math.sqrt(n));
-}
-
-export function decideExperimentalCard(
-  live: BacktestArmMetrics,
-  exp: BacktestArmMetrics
-): { experimentalCard: boolean; reason?: string } {
-  const maeOk =
-    exp.maeOverall <= MAE_OVERALL_MAX && exp.maeBeneficiaries <= MAE_BENEFICIARIES_MAX;
-  if (!maeOk) {
-    return {
-      experimentalCard: false,
-      reason: `EXPERIMENTAL MAE out of band (overall ${exp.maeOverall.toFixed(2)}, ben ${exp.maeBeneficiaries.toFixed(2)}; targets ≤${MAE_OVERALL_MAX}/${MAE_BENEFICIARIES_MAX})`,
-    };
-  }
-  const roiSe = oneSeAllowance(Math.max(live.valueLegSample, exp.valueLegSample));
-  const pnlSe = oneSeAllowance(Math.max(live.officialBets, exp.officialBets), 2);
-  if (exp.valueLegRoi < live.valueLegRoi - roiSe) {
-    return {
-      experimentalCard: false,
-      reason: `EXPERIMENTAL value ROI ${exp.valueLegRoi.toFixed(3)} worse than LIVE ${live.valueLegRoi.toFixed(3)} by more than one SE (${roiSe.toFixed(3)})`,
-    };
-  }
-  if (exp.officialPnlUnits < live.officialPnlUnits - pnlSe) {
-    return {
-      experimentalCard: false,
-      reason: `EXPERIMENTAL official P&L ${exp.officialPnlUnits.toFixed(1)}u worse than LIVE ${live.officialPnlUnits.toFixed(1)}u by more than one SE (${pnlSe.toFixed(2)})`,
-    };
-  }
-  return { experimentalCard: true };
-}
+export { decideExperimentalCard };
 
 export function runBacktestHistory(input: {
   from: string;
   to?: string;
   dataRoot: string;
   now?: Date;
+  /** When set, only these slate YYYY-MM-DD keys are evaluated (inclusive list, not a range). */
+  slateDates?: string[];
 }): BacktestHistoryFile {
   const range = resolveBackfillRange({ from: input.from, to: input.to, now: input.now });
   if ("error" in range) throw new Error(range.error);
+  const dates = input.slateDates?.length ? input.slateDates : range.dates;
   let historyLegs: HistoryLeg[] = [];
   try {
     historyLegs = historyLegsFromData();
@@ -195,18 +193,41 @@ export function runBacktestHistory(input: {
       historyLegs = h.legs;
     }
   }
-  const live = runArmForRange("LIVE", range.dates, input.dataRoot, historyLegs);
-  const experimental = runArmForRange("EXPERIMENTAL", range.dates, input.dataRoot, historyLegs);
-  const decision = decideExperimentalCard(live, experimental);
+  const live = runArmForRange("LIVE", dates, input.dataRoot, historyLegs);
+  const experimental = runArmForRange("EXPERIMENTAL", dates, input.dataRoot, historyLegs);
+  const coverage = oddsCoverageForDates(dates, input.dataRoot);
+  const armsDiffer = armsSelectionFingerprintsDiffer(
+    live.selectionByDate,
+    experimental.selectionByDate
+  );
+  const decisionCore = decideExperimentalCard({
+    live,
+    experimental,
+    oddsCoveragePct: coverage.pct,
+    armsDiffer,
+    maxOfficialBetsPerSlate: Math.max(
+      live.maxOfficialBetsOnSlate,
+      experimental.maxOfficialBetsOnSlate
+    ),
+    suspectLiveValueRoi: valueLegRoiSuspect(live.valueLegRoi),
+    suspectExpValueRoi: valueLegRoiSuspect(experimental.valueLegRoi),
+  });
   const file: BacktestHistoryFile = {
     from: range.from,
     to: range.to,
     writtenAt: new Date().toISOString(),
-    slates: range.dates,
+    slates: dates,
     live,
     experimental,
-    decision,
+    decision: {
+      ...decisionCore,
+      oddsCoveragePct: coverage.pct,
+      armsDiffer,
+      gamesCovered: coverage.gamesCovered,
+      gamesTotal: coverage.gamesTotal,
+    },
     combined: {},
+    note: "Value ROI uses priced legs at EV≥8%; official metrics from rebuilt card multis.",
   };
   return file;
 }
@@ -216,6 +237,7 @@ export function persistBacktestResults(dataRoot: string, report: BacktestHistory
   pointerPath: string;
   runtimePath: string;
 } {
+  const corrected = applyRuntimeExperimentalCorrection(dataRoot, report);
   const name = `backtest-${report.from}-${report.to}.json`;
   const evidenceDir = path.join(dataRoot, "evidence");
   fs.mkdirSync(evidenceDir, { recursive: true });
@@ -230,8 +252,8 @@ export function persistBacktestResults(dataRoot: string, report: BacktestHistory
   const pointerPath = path.join(dataRoot, BACKTEST_LATEST_POINTER);
   atomicWriteJsonSync(pointerPath, pointer);
   const runtimePath = writeRuntimeConfig(dataRoot, {
-    experimentalCard: report.decision.experimentalCard,
-    reason: report.decision.reason,
+    experimentalCard: corrected.experimentalCard,
+    reason: corrected.reason,
     updatedAt: report.writtenAt,
     backtestFrom: report.from,
     backtestTo: report.to,

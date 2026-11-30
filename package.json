@@ -33,7 +33,9 @@
     "angle:audit": "tsx scripts/angle-first-audit.ts",
     "spot:check": "tsx scripts/spot-check.ts",
     "minutes:validate": "tsx scripts/minutes-validate.ts",
-    "backfill:history": "tsx scripts/backfill-history.ts"
+    "backfill:history": "tsx scripts/backfill-history.ts",
+    "backtest:offline": "tsx scripts/backtest-offline-slates.ts",
+    "correct:runtime-experimental": "tsx scripts/correct-runtime-experimental.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

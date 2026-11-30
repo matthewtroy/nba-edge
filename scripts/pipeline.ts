@@ -12,6 +12,7 @@ import {
 import { computeCalibration } from "../lib/grading.js";
 import { runFreezeTippedReasons } from "./freeze-tipped-reasons.js";
 import { refreshInjuryStatusHistoryFile } from "../lib/injury-status-history.js";
+import { correctRuntimeFromLatestBacktest } from "../lib/correct-runtime-experimental.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -116,6 +117,11 @@ async function main() {
       process.exit(1);
     }
     throw e;
+  }
+  try {
+    correctRuntimeFromLatestBacktest(outDir);
+  } catch (e) {
+    console.warn("pipeline runtime experimental guard:", e instanceof Error ? e.message : e);
   }
   try {
     const backfill = refreshInjuryStatusHistoryFile(rootDir, new Date());

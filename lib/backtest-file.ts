@@ -1,4 +1,6 @@
 import type { EvidenceBucketTotals } from "./evidence-file.js";
+import type { LegTier } from "./leg-tier.js";
+import type { BacktestBucketViews } from "./backtest-scoring.js";
 
 export const BACKTEST_LATEST_POINTER = "evidence/backtest-latest.json";
 
@@ -7,10 +9,23 @@ export interface BacktestArmMetrics {
   valueLegRoi: number;
   valueLegHitRate: number;
   valueLegSample: number;
+  unpricedExcluded: number;
   officialPnlUnits: number;
   officialBets: number;
   maeOverall: number;
   maeBeneficiaries: number;
+  maxOfficialBetsOnSlate: number;
+  selectionByDate: Record<string, string>;
+  buckets: BacktestBucketViews;
+}
+
+export interface BacktestDecisionMeta {
+  experimentalCard: boolean;
+  reason?: string;
+  oddsCoveragePct?: number;
+  armsDiffer?: boolean;
+  gamesCovered?: number;
+  gamesTotal?: number;
 }
 
 export interface BacktestHistoryFile {
@@ -20,11 +35,9 @@ export interface BacktestHistoryFile {
   slates: string[];
   live: BacktestArmMetrics;
   experimental: BacktestArmMetrics;
-  decision: {
-    experimentalCard: boolean;
-    reason?: string;
-  };
+  decision: BacktestDecisionMeta;
   combined: Record<string, EvidenceBucketTotals>;
+  note?: string;
 }
 
 export interface BacktestLatestPointer {
@@ -33,3 +46,18 @@ export interface BacktestLatestPointer {
   from: string;
   to: string;
 }
+
+export type BacktestArmSummaryRow = {
+  label: string;
+  officialBets: number;
+  officialPnlUnits: number;
+  valueLegs: number;
+  valueLegRoi: number;
+  valueLegHitRate: number;
+  unpricedExcluded: number;
+  maeOverall: number;
+  maeBeneficiaries: number;
+  officialCardLegs: number;
+  allPicksLegs: number;
+  byTier: Record<LegTier, number>;
+};

@@ -318,18 +318,36 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
 }
 
 type BacktestLatestPointer = { file: string; from: string; to: string; writtenAt: string };
+type BacktestBucketSlice = {
+  legs: number;
+  hits: number;
+  hitRate: number;
+  roi: number;
+};
 type BacktestArmMetrics = {
   valueLegRoi: number;
   valueLegHitRate: number;
   valueLegSample: number;
+  unpricedExcluded?: number;
   officialPnlUnits: number;
+  officialBets?: number;
   maeOverall: number;
   maeBeneficiaries: number;
+  buckets?: {
+    officialCard: BacktestBucketSlice;
+    allPicks: BacktestBucketSlice;
+    valueEv8: BacktestBucketSlice;
+  };
 };
 type BacktestHistoryFile = {
   live: BacktestArmMetrics;
   experimental: BacktestArmMetrics;
-  decision: { experimentalCard: boolean; reason?: string };
+  decision: {
+    experimentalCard: boolean;
+    reason?: string;
+    oddsCoveragePct?: number;
+    armsDiffer?: boolean;
+  };
 };
 
 function BacktestPanel({ admin }: { admin: boolean }) {
@@ -355,14 +373,26 @@ function BacktestPanel({ admin }: { admin: boolean }) {
       .catch(() => setReport(null));
   }, [admin]);
   if (!admin || !report) return null;
+  const bucketLine = (title: string, b: BacktestBucketSlice | undefined) =>
+    b && b.legs > 0 ? (
+      <span key={title} className="tabular-nums text-white/50">
+        {title}: {b.legs} legs · ROI {b.roi >= 0 ? "+" : ""}
+        {b.roi.toFixed(2)}u · {pct(b.hitRate)}
+      </span>
+    ) : null;
+
   const armRow = (label: string, m: BacktestArmMetrics) => (
     <li key={label} className="flex flex-col gap-0.5 border-t border-white/5 pt-2 first:border-t-0 first:pt-0">
       <span className="text-white/80 font-medium">{label}</span>
       <span className="tabular-nums text-white/60">
         Value {m.valueLegSample} legs · ROI {m.valueLegRoi >= 0 ? "+" : ""}
-        {m.valueLegRoi.toFixed(3)}u · {pct(m.valueLegHitRate)} · official {m.officialPnlUnits >= 0 ? "+" : ""}
+        {m.valueLegRoi.toFixed(3)}u · {pct(m.valueLegHitRate)}
+        {typeof m.unpricedExcluded === "number" ? ` · unpriced excl ${m.unpricedExcluded}` : ""} · official{" "}
+        {m.officialBets ?? "—"} bets · {m.officialPnlUnits >= 0 ? "+" : ""}
         {m.officialPnlUnits.toFixed(1)}u
       </span>
+      {bucketLine("Official card", m.buckets?.officialCard)}
+      {bucketLine("All picks", m.buckets?.allPicks)}
       <span className="tabular-nums text-white/50">
         MAE overall {m.maeOverall.toFixed(2)} · beneficiaries {m.maeBeneficiaries.toFixed(2)}
       </span>
@@ -378,6 +408,10 @@ function BacktestPanel({ admin }: { admin: boolean }) {
       <ul className="text-xs space-y-1">{armRow("LIVE", report.live)}{armRow("EXPERIMENTAL", report.experimental)}</ul>
       <p className="text-[11px] text-white/50">
         Decision: {report.decision.experimentalCard ? "enable experimental card" : "keep live path"}
+        {report.decision.oddsCoveragePct != null
+          ? ` · coverage ${(report.decision.oddsCoveragePct * 100).toFixed(0)}%`
+          : ""}
+        {report.decision.armsDiffer === false ? " · arms identical" : ""}
         {report.decision.reason ? ` — ${report.decision.reason}` : ""}
       </p>
     </section>

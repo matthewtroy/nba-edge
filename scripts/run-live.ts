@@ -201,6 +201,7 @@ import {
 } from "../lib/publish-now-probe.js";
 import { runPublishNowProbe } from "./publish-now-probe.js";
 import { loadRuntimeConfig } from "../lib/runtime-config.js";
+import { correctRuntimeFromLatestBacktest } from "../lib/correct-runtime-experimental.js";
 import {
   experimentalCardEnabled,
   setExperimentalCardRuntimeOverride,
@@ -238,6 +239,16 @@ export async function runLivePipeline(
   const forceRepublish =
     opts.forceRepublish === true || process.env.PIPELINE_FORCE_REPUBLISH === "1";
   loadAliasMap(rootDir);
+  try {
+    const guard = correctRuntimeFromLatestBacktest(outDir);
+    if (guard?.corrected) {
+      console.log(
+        `runtime guard: experimentalCard=${guard.experimentalCard}${guard.reason ? ` (${guard.reason})` : ""}`
+      );
+    }
+  } catch (e) {
+    console.warn("runtime experimental guard:", e instanceof Error ? e.message : e);
+  }
   const runtimeCfg = loadRuntimeConfig(outDir);
   if (runtimeCfg?.experimentalCard) {
     setExperimentalCardRuntimeOverride(true);

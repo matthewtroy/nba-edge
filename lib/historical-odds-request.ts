@@ -58,6 +58,8 @@ export type HistoricalFetchResult = {
   json: unknown;
   remaining?: number;
   lastCost?: number;
+  /** True when a network round-trip completed (even if lastCost header was 0). */
+  attempted?: boolean;
 };
 
 export async function fetchHistoricalJson(
@@ -73,5 +75,12 @@ export async function fetchHistoricalJson(
   } catch {
     json = null;
   }
-  return { ok: res.ok, status: res.status, json, remaining, lastCost };
+  return {
+    ok: res.ok,
+    status: res.status,
+    json,
+    remaining,
+    lastCost,
+    attempted: true,
+  };
 }
