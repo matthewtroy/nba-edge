@@ -77,6 +77,11 @@ if ! npx tsx "$ROOT/scripts/persist-guard-check.ts" "$WT/public/data"; then
   exit 1
 fi
 
+if ! npx tsx "$ROOT/scripts/persist-secret-guard.ts" "$WT/public/data"; then
+  echo "::error::persist blocked: leaked secrets in staged data"
+  exit 1
+fi
+
 git -C "$WT" \
   -c user.name="github-actions[bot]" \
   -c user.email="github-actions[bot]@users.noreply.github.com" \

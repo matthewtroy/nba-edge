@@ -27,6 +27,7 @@
     "screenshots:bookie-switch": "npm run build && tsx scripts/capture-bookie-switch-screenshots.ts",
     "test:watch": "vitest",
     "check:tracked-data": "bash scripts/check-tracked-data.sh",
+    "check:secrets": "tsx scripts/secret-scan-repo.ts",
     "vapid:generate": "tsx scripts/vapid-generate.ts",
     "injury-sweep": "tsx scripts/injury-sweep.ts",
     "notify": "tsx scripts/notify.ts",

@@ -53,7 +53,7 @@ describe("historical odds request", () => {
     const iso = "2026-11-01T02:00:00.000Z";
     const events = historicalEventsUrl("key", historicalSlateEventsIso("2026-11-01"));
     expect(events).toContain("historical/sports/basketball_nba/events");
-    expect(events).toContain(encodeURIComponent("2026-11-01T18:00:00.000Z"));
+    expect(events).toContain(encodeURIComponent("2026-11-01T18:00:00Z"));
     const odds = historicalEventOddsUrl("key", "ev1", iso);
     expect(odds).toContain("regions=au");
     expect(odds).toContain("oddsFormat=decimal");

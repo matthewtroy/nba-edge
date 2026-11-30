@@ -13,12 +13,14 @@ export const HISTORICAL_ODDS_FORMAT = "decimal";
 export const HISTORICAL_PROBE_MARKETS = ["player_points"] as const;
 export const ODDS_API_STOP_REMAINING = 1000;
 
+import { formatHistoricalOddsDateParam } from "./historical-date-iso.js";
+
 const BASE = "https://api.the-odds-api.com/v4/historical/sports/basketball_nba";
 
 /** Slate-day historical events snapshot (18:00 UTC on YYYY-MM-DD). */
 export function historicalSlateEventsIso(ymd: string): string {
   const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d, 18, 0, 0)).toISOString();
+  return formatHistoricalOddsDateParam(new Date(Date.UTC(y, m - 1, d, 18, 0, 0)));
 }
 
 export function parseBackfillRegions(envValue?: string): string[] {

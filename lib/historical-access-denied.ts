@@ -1,3 +1,5 @@
+import { redactSecretsInText } from "./redact-url.js";
+
 /** Odds API historical endpoint denied (plan / auth). */
 export function messageLooksHistoricalDenied(text: string): boolean {
   const t = text.toLowerCase();
@@ -29,5 +31,6 @@ export function historicalAccessDenied(input: {
 export function snippetForLog(json: unknown, max = 240): string {
   const s =
     typeof json === "string" ? json : json != null ? JSON.stringify(json) : "(empty)";
-  return s.length <= max ? s : `${s.slice(0, max)}…`;
+  const clipped = s.length <= max ? s : `${s.slice(0, max)}…`;
+  return redactSecretsInText(clipped);
 }

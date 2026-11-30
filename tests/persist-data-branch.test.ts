@@ -24,12 +24,23 @@ describe("persist-data-branch.sh", () => {
         stdio: "pipe",
       });
       fs.mkdirSync(path.join(work, "scripts"), { recursive: true });
+      fs.mkdirSync(path.join(work, "scripts/lib"), { recursive: true });
       fs.mkdirSync(path.join(work, "public/data"), { recursive: true });
       fs.writeFileSync(path.join(work, "public/data/history.json"), "{}");
-      for (const rel of ["persist-data-branch.sh", "persist-guard-check.ts"]) {
+      for (const rel of [
+        "persist-data-branch.sh",
+        "persist-guard-check.ts",
+        "persist-secret-guard.ts",
+      ]) {
         fs.copyFileSync(
           path.join(repoRoot, "scripts", rel),
           path.join(work, "scripts", rel)
+        );
+      }
+      for (const rel of ["env.ts", "supabase-env.ts"]) {
+        fs.copyFileSync(
+          path.join(repoRoot, "scripts/lib", rel),
+          path.join(work, "scripts/lib", rel)
         );
       }
       fs.cpSync(path.join(repoRoot, "lib"), path.join(work, "lib"), { recursive: true });

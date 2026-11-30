@@ -143,6 +143,10 @@ jobs:
           HISTORY_PROBE_DATE: ${{ steps.mode.outputs.history_probe_date }}
         run: npx tsx scripts/history-probe.ts
 
+      - name: Redact probe data and scan for secrets
+        if: steps.mode.outputs.history_probe == '1'
+        run: npx tsx scripts/correct-data-branch-secrets.ts
+
       - name: Persist history probe to data branch
         if: steps.mode.outputs.history_probe == '1'
         run: bash scripts/persist-data-branch.sh

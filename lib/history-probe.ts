@@ -10,11 +10,18 @@ import {
 import {
   classifyHistoricalResponse,
   historicalBookmakerKeys,
-  isHistoricalAccessDenied,
   parseHistoricalEventsList,
-  regionHasHistoricalOdds,
 } from "./historical-odds-access.js";
 import { atomicWriteJsonSync } from "./atomic-json.js";
+import { formatHistoricalOddsDateParam } from "./historical-date-iso.js";
+import { redactUrl } from "./redact-url.js";
+import {
+  buildHistoryProbeVerdict,
+  type HistoryProbeAccess,
+} from "./history-probe-verdict.js";
+import { logHistoricalNon2xx } from "./historical-fetch-log.js";
+
+export { buildHistoryProbeVerdict } from "./history-probe-verdict.js";
 
 export type HistoryProbeDeps = {
   fetchJson: (url: string) => Promise<HistoricalFetchResult>;
@@ -54,7 +61,7 @@ export type HistoryProbeFile = {
   verdict: {
     auHistory: boolean;
     usHistory: boolean;
-    access: "ok" | "denied";
+    access: HistoryProbeAccess;
     accessDetail: string;
   };
   writtenAt: string;
@@ -71,57 +78,15 @@ function oddsTimestamp(json: unknown): string | undefined {
 }
 
 function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
-  return new Date(Date.parse(tipIso) - minutesBefore * 60_000).toISOString();
+  const ms = Date.parse(tipIso) - minutesBefore * 60_000;
+  return formatHistoricalOddsDateParam(new Date(ms));
 }
 
-export function buildHistoryProbeVerdict(input: {
-  eventsRes: HistoricalFetchResult;
-  auRes?: HistoricalFetchResult;
-  usRes?: HistoricalFetchResult;
-}): HistoryProbeFile["verdict"] {
-  const eventsDenied = isHistoricalAccessDenied(
-    input.eventsRes.status,
-    input.eventsRes.json,
-    input.eventsRes.lastCost
-  );
-  if (eventsDenied) {
-    const msg =
-      typeof input.eventsRes.json === "object" && input.eventsRes.json
-        ? JSON.stringify(input.eventsRes.json).slice(0, 240)
-        : String(input.eventsRes.json ?? "");
-    return {
-      auHistory: false,
-      usHistory: false,
-      access: "denied",
-      accessDetail: `denied (${input.eventsRes.status}, ${msg})`,
-    };
-  }
-  const auHistory = input.auRes ? regionHasHistoricalOdds(input.auRes.json) : false;
-  const usHistory = input.usRes ? regionHasHistoricalOdds(input.usRes.json) : false;
-  const auDenied =
-    input.auRes &&
-    isHistoricalAccessDenied(input.auRes.status, input.auRes.json, input.auRes.lastCost);
-  const usDenied =
-    input.usRes &&
-    isHistoricalAccessDenied(input.usRes.status, input.usRes.json, input.usRes.lastCost);
-  if (auDenied || usDenied) {
-    const res = auDenied ? input.auRes! : input.usRes!;
-    const msg =
-      typeof res.json === "object" && res.json
-        ? JSON.stringify(res.json).slice(0, 240)
-        : String(res.json ?? "");
-    return {
-      auHistory,
-      usHistory,
-      access: "denied",
-      accessDetail: `denied (${res.status}, ${msg})`,
-    };
-  }
+export function sanitizeHistoryProbeForPersist(probe: HistoryProbeFile): HistoryProbeFile {
   return {
-    auHistory,
-    usHistory,
-    access: "ok",
-    accessDetail: `ok (${input.eventsRes.status})`,
+    ...probe,
+    eventsUrl: redactUrl(probe.eventsUrl),
+    eventsIso: probe.eventsIso.replace(/\.\d{3}Z$/, "Z"),
   };
 }
 
@@ -141,6 +106,7 @@ export async function runHistoryProbe(input: {
   const eventsIso = historicalSlateEventsIso(input.dateYmd);
   const eventsUrl = historicalEventsUrl(input.apiKey, eventsIso);
   const eventsRes = await input.deps.fetchJson(eventsUrl);
+  logHistoricalNon2xx("history-probe events", eventsRes);
   const parsed = parseHistoricalEventsList(eventsRes.json);
   const sampleEvents = parsed.events.slice(0, 3).map((e) => ({
     id: e.id,
@@ -150,7 +116,7 @@ export async function runHistoryProbe(input: {
 
   const file: HistoryProbeFile = {
     date: input.dateYmd,
-    eventsUrl,
+    eventsUrl: redactUrl(eventsUrl),
     eventsIso,
     stepA: {
       status: eventsRes.status,
@@ -175,12 +141,14 @@ export async function runHistoryProbe(input: {
         region: "au",
       })
     );
+    logHistoricalNon2xx("history-probe au odds", auRes);
     const usRes = await input.deps.fetchJson(
       historicalEventOddsUrl(input.apiKey, first.id, oddsIso, {
         markets: HISTORICAL_PROBE_MARKETS,
         region: "us",
       })
     );
+    logHistoricalNon2xx("history-probe us odds", usRes);
     file.stepB = {
       eventId: first.id,
       oddsIso,
@@ -211,7 +179,7 @@ export function historyProbeRelPath(dateYmd: string): string {
 
 export function writeHistoryProbeFile(dataRoot: string, probe: HistoryProbeFile): string {
   const file = path.join(dataRoot, historyProbeRelPath(probe.date));
-  atomicWriteJsonSync(file, probe);
+  atomicWriteJsonSync(file, sanitizeHistoryProbeForPersist(probe));
   return file;
 }
 

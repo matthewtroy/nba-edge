@@ -8,6 +8,9 @@ import {
   parseBackfillRegions,
   shouldStopOnLowCredits,
 } from "./historical-odds-request.js";
+import { formatHistoricalOddsDateParam } from "./historical-date-iso.js";
+import { logHistoricalNon2xx } from "./historical-fetch-log.js";
+import { historicalHttpVerdict } from "./history-probe-verdict.js";
 import {
   classifyHistoricalResponse,
   isHistoricalAccessDenied,
@@ -79,7 +82,7 @@ function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
 
 function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
   const ms = Date.parse(tipIso) - minutesBefore * 60_000;
-  return new Date(ms).toISOString();
+  return formatHistoricalOddsDateParam(new Date(ms));
 }
 
 function backfillAccessDenied(res: {
@@ -87,6 +90,8 @@ function backfillAccessDenied(res: {
   json: unknown;
   lastCost?: number;
 }): boolean {
+  const http = historicalHttpVerdict(res.status);
+  if (http === "denied" || http === "invalid_request" || http === "rate_limited") return true;
   if (historicalAccessDenied(res)) return true;
   return isHistoricalAccessDenied(res.status, res.json, res.lastCost);
 }
@@ -256,6 +261,7 @@ export async function runHistoryBackfill(input: {
     day.games = games.length;
     const slateEventsIso = historicalSlateEventsIso(slateYmd);
     const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, slateEventsIso));
+    logHistoricalNon2xx(`backfill ${slateYmd} events`, eventsRes);
     const beforeEvents = remaining;
     remaining = eventsRes.remaining ?? remaining;
     applyCreditDelta(day, eventsRes, beforeEvents);
@@ -301,6 +307,10 @@ export async function runHistoryBackfill(input: {
       for (const region of regions) {
         const oddsRes = await input.deps.fetchJson(
           historicalEventOddsUrl(input.apiKey, eventId, snapIso, { region })
+        );
+        logHistoricalNon2xx(
+          `backfill ${slateYmd} odds event=${eventId} region=${region}`,
+          oddsRes
         );
         const beforeOdds = remaining;
         remaining = oddsRes.remaining ?? remaining;

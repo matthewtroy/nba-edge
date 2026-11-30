@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildHistoryProbeVerdict,
   formatHistoryProbeLogLines,
+  sanitizeHistoryProbeForPersist,
 } from "../lib/history-probe";
+import { buildHistoryProbeVerdict } from "../lib/history-probe-verdict";
 import {
   classifyHistoricalResponse,
   isHistoricalAccessDenied,
@@ -17,9 +18,10 @@ import { bestHistoryQuoteForKey, tagHistoryQuote } from "../lib/history-odds-quo
 import { resolveCiRunMode } from "../lib/ci-run-mode";
 
 describe("history probe URLs", () => {
-  it("uses 18:00 UTC slate events date", () => {
+  it("uses 18:00 UTC slate events date without fractional seconds", () => {
     const iso = historicalSlateEventsIso("2026-11-26");
-    expect(iso).toBe("2026-11-26T18:00:00.000Z");
+    expect(iso).toBe("2026-11-26T18:00:00Z");
+    expect(iso).not.toMatch(/\.\d{3}Z$/);
     const url = historicalEventsUrl("key", iso);
     expect(url).toContain(encodeURIComponent(iso));
   });
@@ -47,6 +49,61 @@ describe("history access classification", () => {
 });
 
 describe("history probe verdict", () => {
+  it("422 is invalid_request not ok", () => {
+    const verdict = buildHistoryProbeVerdict({
+      eventsRes: {
+        ok: false,
+        status: 422,
+        json: { message: "Invalid date" },
+      },
+    });
+    expect(verdict.access).toBe("invalid_request");
+    expect(verdict.accessDetail).toContain("422");
+  });
+
+  it("401 is denied", () => {
+    const verdict = buildHistoryProbeVerdict({
+      eventsRes: {
+        ok: false,
+        status: 401,
+        json: { message: "Invalid API key" },
+        lastCost: 1,
+      },
+    });
+    expect(verdict.access).toBe("denied");
+  });
+
+  it("429 is rate_limited", () => {
+    const verdict = buildHistoryProbeVerdict({
+      eventsRes: { ok: false, status: 429, json: { message: "Too many" } },
+    });
+    expect(verdict.access).toBe("rate_limited");
+  });
+
+  it("redacts eventsUrl before persist", () => {
+    const clean = sanitizeHistoryProbeForPersist({
+      date: "2026-11-26",
+      eventsUrl:
+        "https://api.the-odds-api.com/v4/historical/sports/basketball_nba/events?apiKey=207b2de17ecdbd2966c5114654aae86d&date=2026-11-26T18%3A00%3A00Z",
+      eventsIso: "2026-11-26T18:00:00.000Z",
+      stepA: {
+        status: 200,
+        eventCount: 0,
+        sampleEvents: [],
+        credits: {},
+      },
+      verdict: {
+        auHistory: false,
+        usHistory: false,
+        access: "ok",
+        accessDetail: "ok",
+      },
+      writtenAt: "",
+    });
+    expect(clean.eventsUrl).toContain("apiKey=REDACTED");
+    expect(clean.eventsIso).toBe("2026-11-26T18:00:00Z");
+  });
+
   it("formats AU/US/access lines", () => {
     const verdict = buildHistoryProbeVerdict({
       eventsRes: { ok: true, status: 200, json: { data: [{ id: "1" }] } },
