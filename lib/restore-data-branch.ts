@@ -15,6 +15,9 @@ export const DATA_BRANCH_ROOT_FILES = [
   "team-ppg-cache.json",
 ] as const;
 
+/** Nested config persisted on the data branch. */
+export const DATA_BRANCH_CONFIG_FILES = ["config/runtime.json"] as const;
+
 /** Required before pipeline reads (results.json is optional on older data commits). */
 export const DATA_BRANCH_REQUIRED_ROOT_FILES = [
   "history.json",
@@ -164,6 +167,12 @@ export function restorePersistedDataFromBranch(
       restored.push(rel);
     }
   }
+  for (const name of DATA_BRANCH_CONFIG_FILES) {
+    const rel = `public/data/${name}`;
+    if (restoreOne(rootDir, dataRef, rel, path.join(dataRoot, name))) {
+      restored.push(rel);
+    }
+  }
 
   if (require && hasData) {
     const missingRoot = DATA_BRANCH_REQUIRED_ROOT_FILES.filter((name) => {
@@ -200,6 +209,22 @@ export function restorePersistedDataFromBranch(
     }
   } catch {
     /* optional headshots folder */
+  }
+
+  for (const prefix of ["public/data/history", "public/data/evidence", "public/data/odds-archive"]) {
+    try {
+      const list = execFileSync(
+        "git",
+        ["ls-tree", "-r", "--name-only", dataRef, prefix],
+        { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+      );
+      for (const rel of list.split("\n").map((l) => l.trim()).filter(Boolean)) {
+        const out = path.join(rootDir, rel);
+        if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
+      }
+    } catch {
+      /* optional */
+    }
   }
 
   for (const ymd of allSlateFolders) {

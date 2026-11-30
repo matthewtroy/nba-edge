@@ -55,3 +55,31 @@ export function estimateOddsArchiveBytesPerNight(
 ): number {
   return games * pullsPerGame * avgGzipBytes;
 }
+
+export function historicalArchiveFileName(eventId: string): string {
+  return `historical-${eventId}.json.gz`;
+}
+
+export function historicalArchiveAbsPath(dataRoot: string, dateYmd: string, eventId: string): string {
+  return path.join(dataRoot, ARCHIVE_ROOT, dateYmd, historicalArchiveFileName(eventId));
+}
+
+export function historicalArchiveExists(dataRoot: string, dateYmd: string, eventId: string): boolean {
+  return fs.existsSync(historicalArchiveAbsPath(dataRoot, dateYmd, eventId));
+}
+
+/** Gzip raw historical odds payload under odds-archive/<date>/historical-<eventId>.json.gz */
+export function appendHistoricalOddsArchivePayload(
+  dataRoot: string,
+  dateYmd: string,
+  eventId: string,
+  payload: unknown
+): string {
+  const dir = path.join(dataRoot, ARCHIVE_ROOT, dateYmd);
+  fs.mkdirSync(dir, { recursive: true });
+  const name = historicalArchiveFileName(eventId);
+  const filePath = path.join(dir, name);
+  const gz = gzipSync(Buffer.from(JSON.stringify(payload), "utf8"));
+  fs.writeFileSync(filePath, gz);
+  return path.relative(dataRoot, filePath);
+}

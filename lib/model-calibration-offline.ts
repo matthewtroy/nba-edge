@@ -1,6 +1,8 @@
 import { execSync } from "child_process";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { readHistoryOddsMap, readHistoryInjuries } from "./history-odds-map.js";
 import type { HistoryLeg, InjuryEntry, MultiBet, PickLeg, SlateGame } from "./types.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
@@ -30,6 +32,56 @@ function tryFromData(rel: string): string | null {
   } catch {
     return null;
   }
+}
+
+function readJsonLocalOrBranch<T>(dataRoot: string, rel: string): T {
+  const local = path.join(dataRoot, rel.replace(/^public\/data\//, ""));
+  if (fs.existsSync(local)) {
+    return JSON.parse(fs.readFileSync(local, "utf8")) as T;
+  }
+  return JSON.parse(fromDataBranch(rel)) as T;
+}
+
+/** Prefer public/data/history/<date>/odds.json when present (local or data branch). */
+export function loadOddsForOfflineSlate(
+  date: string,
+  dataRoot: string,
+  published: PickLeg[]
+): {
+  oddsMap: Map<string, { price: number; bookie: string }>;
+  allOddsMap: Map<string, Record<string, number>>;
+} {
+  const hist =
+    readHistoryOddsMap(dataRoot, date) ??
+    (() => {
+      const rel = `public/data/history/${date}/odds.json`;
+      const raw = tryFromData(rel);
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw) as Record<string, Record<string, number>>;
+        const map = new Map<string, Record<string, number>>();
+        for (const [k, v] of Object.entries(parsed)) map.set(k, v);
+        return map;
+      } catch {
+        return null;
+      }
+    })();
+  if (hist && hist.size > 0) {
+    const oddsMap = new Map<string, { price: number; bookie: string }>();
+    for (const [key, books] of hist) {
+      let best = 0;
+      let bookie = "";
+      for (const [b, price] of Object.entries(books)) {
+        if (price > best) {
+          best = price;
+          bookie = b;
+        }
+      }
+      if (best > 1) oddsMap.set(key, { price: best, bookie });
+    }
+    return { oddsMap, allOddsMap: hist };
+  }
+  return buildOddsFromPicks(published);
 }
 
 function buildOddsFromPicks(picks: PickLeg[]): {
@@ -82,14 +134,22 @@ function playersFromPicks(
   return out;
 }
 
-export function runOfflineSlate(date: string, cache: GameLogCacheFile): {
+export function runOfflineSlate(
+  date: string,
+  cache: GameLogCacheFile,
+  opts?: { dataRoot?: string }
+): {
   picks: PickLeg[];
   multis: MultiBet[];
   slate: SlateGame[];
 } {
-  const slate = JSON.parse(fromDataBranch(`public/data/${date}/slate.json`)) as SlateGame[];
-  const injuries = JSON.parse(fromDataBranch(`public/data/${date}/injuries.json`)) as InjuryEntry[];
-  const published = JSON.parse(fromDataBranch(`public/data/${date}/picks.json`)) as PickLeg[];
+  const dataRoot = opts?.dataRoot ?? ROOT;
+  const slate = readJsonLocalOrBranch<SlateGame[]>(dataRoot, `public/data/${date}/slate.json`);
+  const historyInj = readHistoryInjuries<InjuryEntry[]>(dataRoot, date);
+  const injuries =
+    historyInj ??
+    readJsonLocalOrBranch<InjuryEntry[]>(dataRoot, `public/data/${date}/injuries.json`);
+  const published = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);
   const defense = JSON.parse(fromDataBranch("public/data/defense-ratings.json")) as DefenseRatingsBundle;
   const positionRanksRaw = tryFromData("public/data/player-position-ranks.json");
   const positionRanks = positionRanksRaw
@@ -99,7 +159,7 @@ export function runOfflineSlate(date: string, cache: GameLogCacheFile): {
   const oddsAt = published[0]?.oddsPulledAt ?? new Date().toISOString();
   const players = playersFromPicks(published, slate, cache);
   const rosterIds = new Set(players.map((p) => p.id));
-  const { oddsMap, allOddsMap } = buildOddsFromPicks(published);
+  const { oddsMap, allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, published);
 
   const modelOut = runModel({
     rootDir: ROOT,

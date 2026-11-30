@@ -1,0 +1,76 @@
+#!/usr/bin/env npx tsx
+/**
+ * Historical Odds API backfill + optional auto backtest.
+ * Env: ODDS_API_KEY, BACKFILL_HISTORY_FROM, BACKFILL_HISTORY_TO (optional)
+ */
+import path from "path";
+import { fileURLToPath } from "url";
+import { fetchScoreboard } from "./fetch/espn.js";
+import { loadOddsApiKey } from "./lib/env.js";
+import { fetchHistoricalJson } from "../lib/historical-odds-request.js";
+import { runHistoryBackfill } from "../lib/backfill-history-run.js";
+import { persistBacktestResults, runBacktestHistory } from "../lib/backtest-history.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dataRoot = path.join(root, "public/data");
+
+function readArg(name: string): string | undefined {
+  const idx = process.argv.indexOf(`--${name}`);
+  if (idx >= 0 && process.argv[idx + 1]) return process.argv[idx + 1];
+  return undefined;
+}
+
+async function main(): Promise<void> {
+  const from =
+    process.env.BACKFILL_HISTORY_FROM?.trim() ||
+    readArg("from") ||
+    "";
+  const to =
+    process.env.BACKFILL_HISTORY_TO?.trim() ||
+    readArg("to") ||
+    undefined;
+  if (!from) {
+    console.error("backfill-history: set BACKFILL_HISTORY_FROM or --from YYYY-MM-DD");
+    process.exit(2);
+  }
+  const apiKey = loadOddsApiKey(root);
+  if (!apiKey) {
+    console.error("backfill-history: ODDS_API_KEY missing");
+    process.exit(2);
+  }
+
+  const report = await runHistoryBackfill({
+    dataRoot,
+    apiKey,
+    from,
+    to,
+    deps: {
+      fetchScoreboard,
+      fetchJson: fetchHistoricalJson,
+    },
+  });
+  console.log(
+    `backfill-history: ${report.from}→${report.to} · days=${report.days.length} · credits≈${report.totalCreditsUsed}`
+  );
+  for (const d of report.days) {
+    console.log(
+      `  ${d.date}: skipped=${d.skipped} games=${d.games} credits=${d.creditsUsed}` +
+        (d.stoppedLowCredits ? " STOP(low credits)" : "")
+    );
+  }
+
+  const skipBacktest = process.env.BACKFILL_SKIP_BACKTEST === "1";
+  if (!skipBacktest) {
+    const backtest = runBacktestHistory({ from: report.from, to: report.to, dataRoot });
+    const paths = persistBacktestResults(dataRoot, backtest);
+    console.log(
+      `backtest: experimentalCard=${backtest.decision.experimentalCard} · ${paths.reportPath}`
+    );
+    if (backtest.decision.reason) console.log(`backtest decision: ${backtest.decision.reason}`);
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

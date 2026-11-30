@@ -317,6 +317,73 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
   );
 }
 
+type BacktestLatestPointer = { file: string; from: string; to: string; writtenAt: string };
+type BacktestArmMetrics = {
+  valueLegRoi: number;
+  valueLegHitRate: number;
+  valueLegSample: number;
+  officialPnlUnits: number;
+  maeOverall: number;
+  maeBeneficiaries: number;
+};
+type BacktestHistoryFile = {
+  live: BacktestArmMetrics;
+  experimental: BacktestArmMetrics;
+  decision: { experimentalCard: boolean; reason?: string };
+};
+
+function BacktestPanel({ admin }: { admin: boolean }) {
+  const [report, setReport] = useState<BacktestHistoryFile | null>(null);
+  const [runtimeOn, setRuntimeOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!admin) return;
+    const base = import.meta.env.BASE_URL;
+    fetch(`${base}data/config/runtime.json?v=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setRuntimeOn(typeof j?.experimentalCard === "boolean" ? j.experimentalCard : null))
+      .catch(() => setRuntimeOn(null));
+    fetch(`${base}data/evidence/backtest-latest.json?v=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(async (ptr: BacktestLatestPointer | null) => {
+        if (!ptr?.file) return;
+        const detail = await fetch(`${base}data/evidence/${ptr.file}?v=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (!detail.ok) return;
+        setReport((await detail.json()) as BacktestHistoryFile);
+      })
+      .catch(() => setReport(null));
+  }, [admin]);
+  if (!admin || !report) return null;
+  const armRow = (label: string, m: BacktestArmMetrics) => (
+    <li key={label} className="flex flex-col gap-0.5 border-t border-white/5 pt-2 first:border-t-0 first:pt-0">
+      <span className="text-white/80 font-medium">{label}</span>
+      <span className="tabular-nums text-white/60">
+        Value {m.valueLegSample} legs · ROI {m.valueLegRoi >= 0 ? "+" : ""}
+        {m.valueLegRoi.toFixed(3)}u · {pct(m.valueLegHitRate)} · official {m.officialPnlUnits >= 0 ? "+" : ""}
+        {m.officialPnlUnits.toFixed(1)}u
+      </span>
+      <span className="tabular-nums text-white/50">
+        MAE overall {m.maeOverall.toFixed(2)} · beneficiaries {m.maeBeneficiaries.toFixed(2)}
+      </span>
+    </li>
+  );
+  return (
+    <section className="bg-card rounded-xl p-4 space-y-2" data-results="backtest">
+      <h2 className="text-sm font-semibold">Backtest</h2>
+      <p className="text-xs text-white/55">
+        Point-in-time LIVE vs EXPERIMENTAL · runtime experimentalCard{" "}
+        {runtimeOn == null ? "—" : runtimeOn ? "on" : "off"}
+      </p>
+      <ul className="text-xs space-y-1">{armRow("LIVE", report.live)}{armRow("EXPERIMENTAL", report.experimental)}</ul>
+      <p className="text-[11px] text-white/50">
+        Decision: {report.decision.experimentalCard ? "enable experimental card" : "keep live path"}
+        {report.decision.reason ? ` — ${report.decision.reason}` : ""}
+      </p>
+    </section>
+  );
+}
+
 function EvidencePanel({ admin }: { admin: boolean }) {
   const [summary, setSummary] = useState<EvidenceSummaryFile | null>(null);
   useEffect(() => {
@@ -541,6 +608,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       {admin ? (
         <>
           <EvidencePanel admin={admin} />
+          <BacktestPanel admin={admin} />
           <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} />
         </>
       ) : null}

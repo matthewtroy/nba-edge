@@ -23,6 +23,8 @@ function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
         force_odds: process.env.INPUT_FORCE_ODDS,
         odds_games: process.env.INPUT_ODDS_GAMES,
         restore_card_from: process.env.INPUT_RESTORE_CARD_FROM,
+        backfill_history_from: process.env.INPUT_BACKFILL_HISTORY_FROM,
+        backfill_history_to: process.env.INPUT_BACKFILL_HISTORY_TO,
       },
     };
   }

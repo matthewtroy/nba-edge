@@ -18,6 +18,9 @@ export type CiRunModeOutput = {
   scheduled_950: string;
   /** When an evening cron fires outside 21:20–23:59 Sydney, skip the pipeline job. */
   run_pipeline: string;
+  backfill_history: string;
+  backfill_history_from: string;
+  backfill_history_to: string;
 };
 
 export type CiRunModeInput = {
@@ -32,6 +35,8 @@ export type CiRunModeInput = {
     force_odds?: boolean | string;
     odds_games?: number | string;
     restore_card_from?: string;
+    backfill_history_from?: string;
+    backfill_history_to?: string;
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
   utc_hm?: string;
@@ -59,6 +64,9 @@ function empty(): CiRunModeOutput {
     evening_missed_guard: FALSE,
     scheduled_950: FALSE,
     run_pipeline: TRUE,
+    backfill_history: FALSE,
+    backfill_history_from: "",
+    backfill_history_to: "",
   };
 }
 
@@ -221,6 +229,17 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
   const i = input.inputs ?? {};
   if (input.event_name === "workflow_dispatch") {
     const base = empty();
+    const backfillFrom =
+      typeof i.backfill_history_from === "string" ? i.backfill_history_from.trim() : "";
+    if (backfillFrom.length >= 8) {
+      base.backfill_history = TRUE;
+      base.backfill_history_from = backfillFrom;
+      base.backfill_history_to =
+        typeof i.backfill_history_to === "string" ? i.backfill_history_to.trim() : "";
+      base.run_pipeline = FALSE;
+      base.skip_odds = TRUE;
+      return base;
+    }
     const restoreFrom =
       typeof i.restore_card_from === "string" ? i.restore_card_from.trim() : "";
     if (restoreFrom.length >= 7) {

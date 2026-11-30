@@ -1,0 +1,211 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import fs from "fs";
+import path from "path";
+import os from "os";
+import {
+  resolveBackfillRange,
+  yesterdaySydneyYmd,
+  parseBackfillYmd,
+} from "../lib/backfill-history-range";
+import {
+  HISTORICAL_ODDS_MARKETS,
+  historicalEventOddsUrl,
+  historicalEventsUrl,
+  shouldStopOnLowCredits,
+  ODDS_API_STOP_REMAINING,
+} from "../lib/historical-odds-request";
+import {
+  oddsMapToSerializable,
+  oddsMapFromSerializable,
+  historyOddsExists,
+  writeHistoryOddsMap,
+} from "../lib/history-odds-map";
+import {
+  appendHistoricalOddsArchivePayload,
+  historicalArchiveExists,
+} from "../lib/odds-archive";
+import { publishCutoffForSlate, injuriesAtPublishCutoff } from "../lib/historical-injury-backfill";
+import { runHistoryBackfill } from "../lib/backfill-history-run";
+import type { SlateGame } from "../lib/types";
+import { EXPERIMENTAL_CARD, experimentalCardEnabled, setExperimentalCardRuntimeOverride } from "../lib/experimental-card-config";
+
+describe("backfill history range", () => {
+  it("parses YYYY-MM-DD and iterates inclusive", () => {
+    expect(parseBackfillYmd("2026-11-01")).not.toBeNull();
+    const r = resolveBackfillRange({ from: "2026-11-01", to: "2026-11-03" });
+    expect("dates" in r && r.dates).toEqual(["2026-11-01", "2026-11-02", "2026-11-03"]);
+  });
+
+  it("defaults to through yesterday Sydney", () => {
+    const now = new Date("2026-12-01T14:00:00.000Z");
+    const y = yesterdaySydneyYmd(now);
+    const r = resolveBackfillRange({ from: y, now });
+    expect("to" in r && r.to).toBe(y);
+  });
+});
+
+describe("historical odds request", () => {
+  it("builds URLs with au decimal markets", () => {
+    const iso = "2026-11-01T02:00:00.000Z";
+    const events = historicalEventsUrl("key", iso);
+    expect(events).toContain("historical/sports/basketball_nba/events");
+    expect(events).toContain(`date=${encodeURIComponent(iso)}`);
+    const odds = historicalEventOddsUrl("key", "ev1", iso);
+    expect(odds).toContain("regions=au");
+    expect(odds).toContain("oddsFormat=decimal");
+    for (const m of HISTORICAL_ODDS_MARKETS) {
+      expect(odds).toContain(m);
+    }
+  });
+
+  it("stops on low credits", () => {
+    expect(shouldStopOnLowCredits(ODDS_API_STOP_REMAINING - 1)).toBe(true);
+    expect(shouldStopOnLowCredits(ODDS_API_STOP_REMAINING)).toBe(false);
+  });
+});
+
+describe("history odds map + archive", () => {
+  let tmp: string;
+  beforeEach(() => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hist-odds-"));
+  });
+  afterEach(() => {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  it("writes serializable odds map and skips when present", () => {
+    const map = new Map<string, Record<string, number>>();
+    map.set("a|pts|10", { SportsBet: 1.9 });
+    writeHistoryOddsMap(tmp, "2026-11-01", map);
+    expect(historyOddsExists(tmp, "2026-11-01")).toBe(true);
+    const round = oddsMapFromSerializable(
+      oddsMapToSerializable(map)
+    );
+    expect(round.get("a|pts|10")?.SportsBet).toBe(1.9);
+  });
+
+  it("archives historical gzip per event", () => {
+    appendHistoricalOddsArchivePayload(tmp, "2026-11-01", "evt-9", { x: 1 });
+    expect(historicalArchiveExists(tmp, "2026-11-01", "evt-9")).toBe(true);
+  });
+});
+
+describe("injuries at publish cutoff", () => {
+  it("uses Sydney publish cutoff and mocked PDF", async () => {
+    const cutoff = publishCutoffForSlate("2026-11-30");
+    expect(cutoff).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    const games: SlateGame[] = [
+      {
+        id: "g1",
+        startTime: "2026-11-30T23:00:00.000Z",
+        startTimeSydney: "",
+        homeTeam: "H",
+        awayTeam: "A",
+        homeTeamId: "10",
+        awayTeamId: "11",
+        homeB2B: false,
+        awayB2B: false,
+        status: "Scheduled",
+      },
+    ];
+    const rows = await injuriesAtPublishCutoff("2026-11-30", games, async () => ({
+      ok: true as const,
+      result: {
+        text: "Cunningham,CadeProbableInjury Duren,JalenOutInjury Robinson,DuncanOutInjury",
+        url: "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_09_50PM.pdf",
+        tryLog: [],
+        playersParsed: 2,
+      },
+    }));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows[0]).toMatchObject({ source: "NBA Official" });
+  });
+});
+
+describe("backfill run with mocks", () => {
+  let tmp: string;
+  beforeEach(() => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "backfill-run-"));
+    setExperimentalCardRuntimeOverride(null);
+  });
+  afterEach(() => {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  it("idempotent skip when odds.json exists", async () => {
+    writeHistoryOddsMap(tmp, "2026-11-05", new Map());
+    const fetchJson = vi.fn();
+    const report = await runHistoryBackfill({
+      dataRoot: tmp,
+      apiKey: "k",
+      from: "2026-11-05",
+      to: "2026-11-05",
+      deps: {
+        fetchScoreboard: async () => ({ events: [] }),
+        fetchJson,
+      },
+    });
+    expect(report.days[0]?.skipped).toBe(true);
+    expect(fetchJson).not.toHaveBeenCalled();
+  });
+
+  it("stops when credits low", async () => {
+    const game: SlateGame = {
+      id: "g1",
+      startTime: "2026-11-06T23:00:00.000Z",
+      startTimeSydney: "",
+      homeTeam: "Lakers",
+      awayTeam: "Celtics",
+      homeTeamId: "13",
+      awayTeamId: "2",
+      homeB2B: false,
+      awayB2B: false,
+      status: "Scheduled",
+    };
+    const fetchJson = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: { data: [{ id: "oev", home_team: "Los Angeles Lakers", away_team: "Boston Celtics", commence_time: game.startTime }] },
+        remaining: ODDS_API_STOP_REMAINING - 5,
+      });
+    const report = await runHistoryBackfill({
+      dataRoot: tmp,
+      apiKey: "k",
+      from: "2026-11-06",
+      to: "2026-11-06",
+      deps: {
+        fetchScoreboard: async () => ({
+          events: [
+            {
+              id: "e1",
+              date: game.startTime,
+              competitions: [
+                {
+                  id: "c1",
+                  date: game.startTime,
+                  competitors: [
+                    { id: "13", homeAway: "home", team: { id: "13", displayName: "Los Angeles Lakers" } },
+                    { id: "2", homeAway: "away", team: { id: "2", displayName: "Boston Celtics" } },
+                  ],
+                },
+              ],
+            },
+          ],
+        }),
+        fetchJson,
+        fetchInjuryPdf: async () => [],
+      },
+    });
+    expect(report.days[0]?.stoppedLowCredits).toBe(true);
+  });
+});
+
+describe("experimental card default", () => {
+  it("compile-time false", () => {
+    setExperimentalCardRuntimeOverride(null);
+    expect(EXPERIMENTAL_CARD).toBe(false);
+    expect(experimentalCardEnabled()).toBe(false);
+  });
+});

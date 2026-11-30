@@ -200,6 +200,11 @@ import {
   type ProbedGameRow,
 } from "../lib/publish-now-probe.js";
 import { runPublishNowProbe } from "./publish-now-probe.js";
+import { loadRuntimeConfig } from "../lib/runtime-config.js";
+import {
+  experimentalCardEnabled,
+  setExperimentalCardRuntimeOverride,
+} from "../lib/experimental-card-config.js";
 
 export async function runLivePipeline(
   rootDir: string,
@@ -233,6 +238,11 @@ export async function runLivePipeline(
   const forceRepublish =
     opts.forceRepublish === true || process.env.PIPELINE_FORCE_REPUBLISH === "1";
   loadAliasMap(rootDir);
+  const runtimeCfg = loadRuntimeConfig(outDir);
+  if (runtimeCfg?.experimentalCard) {
+    setExperimentalCardRuntimeOverride(true);
+  }
+  console.log(`runtime experimentalCard=${experimentalCardEnabled()} (file=${runtimeCfg?.experimentalCard ?? false})`);
   const now = new Date();
   const priorIndex = loadDataIndexFile(outDir);
   const sources: Record<string, string> = {
@@ -1323,6 +1333,7 @@ export async function runLivePipeline(
           republishedAt,
           preservePublishedAt: existing?.publishedAt,
         });
+        console.log(`official-card publish experimentalCard=${experimentalCardEnabled()}`);
         meta.officialCard = {
           lockedAt: official.lockedAt,
           publishedAt: official.publishedAt ?? official.lockedAt,

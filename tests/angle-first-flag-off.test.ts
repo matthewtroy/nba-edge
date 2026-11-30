@@ -3,7 +3,11 @@ import fs from "fs";
 import path from "path";
 import type { PickLeg } from "../lib/types";
 import { buildMultis } from "../lib/multis";
-import { ANGLE_FIRST_OFFICIAL, angleFirstOfficialEnabled } from "../lib/angle-first-config";
+import {
+  ANGLE_FIRST_OFFICIAL,
+  angleFirstOfficialEnabled,
+  setAngleFirstOfficialOverride,
+} from "../lib/angle-first-config";
 import { applyAngleFirstPickTags, buildAngleFirstContext, PRICE_ONLY_TAG } from "../lib/angle-first-official";
 import { legRowBadgeLabels } from "../lib/value-at-bookie";
 
@@ -37,6 +41,14 @@ describe("ANGLE_FIRST_OFFICIAL flag", () => {
   it("defaults to false", () => {
     expect(ANGLE_FIRST_OFFICIAL).toBe(false);
     expect(angleFirstOfficialEnabled()).toBe(false);
+    setAngleFirstOfficialOverride(null);
+  });
+
+  it("runtime override without changing constant", () => {
+    setAngleFirstOfficialOverride(true);
+    expect(ANGLE_FIRST_OFFICIAL).toBe(false);
+    expect(angleFirstOfficialEnabled()).toBe(true);
+    setAngleFirstOfficialOverride(null);
   });
 
   it("does not expose Price only badge when flag off", () => {

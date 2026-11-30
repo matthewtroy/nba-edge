@@ -5,6 +5,12 @@
  */
 export const MINUTES_FORECAST_LIVE = false;
 
+let minutesForecastOverride: boolean | null = null;
+
+export function setMinutesForecastLiveOverride(v: boolean | null): void {
+  minutesForecastOverride = v;
+}
+
 export function minutesForecastLiveEnabled(): boolean {
-  return MINUTES_FORECAST_LIVE;
+  return minutesForecastOverride ?? MINUTES_FORECAST_LIVE;
 }
