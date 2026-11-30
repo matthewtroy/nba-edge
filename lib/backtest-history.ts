@@ -47,6 +47,13 @@ import {
 } from "./backtest-scoring.js";
 import { settledRowsForSlatePicks } from "./angle-history-mapper.js";
 import { applyRuntimeExperimentalCorrection } from "./correct-runtime-experimental.js";
+import {
+  coverageRowFromSnapshot,
+  pitInjurySnapshotForSlate,
+  taggedLegCountsByPlay,
+  type PlaybookInjuryCoverageRow,
+} from "./backtest-pit-injuries.js";
+import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
 
 function loadGameLogCacheOrBranch(dataRoot: string): GameLogCacheFile {
   const p = gameLogCachePath(dataRoot);
@@ -82,17 +89,39 @@ function runArmForRange(
     let maxOfficialOnSlate = 0;
     const selectionByDate: Record<string, string> = {};
     const buckets = emptyBacktestBucketViews();
+    const playbookCoverage: PlaybookInjuryCoverageRow[] = [];
 
     for (const date of dates) {
       try {
-        const { picks, multis, slate } = runOfflineSlate(date, cache, { dataRoot });
+        let pitInjuries: InjuryEntry[] | undefined;
+        if (label === "PLAYBOOK") {
+          const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
+          playbookCoverage.push(coverageRowFromSnapshot(date, pit));
+          if (!pit.ok) {
+            console.warn(`backtest PLAYBOOK skip slate ${date}: ${pit.reason}`);
+            continue;
+          }
+          pitInjuries = pit.injuries;
+        }
+
+        const { picks, multis, slate } = runOfflineSlate(date, cache, {
+          dataRoot,
+          injuries: pitInjuries,
+        });
+
+        if (label === "PLAYBOOK" && pitInjuries) {
+          const row = playbookCoverage[playbookCoverage.length - 1];
+          if (row && !row.skipped) row.taggedByPlay = taggedLegCountsByPlay(picks);
+        }
+
         const injuries =
-          (readHistoryInjuries<InjuryEntry[]>(dataRoot, date) as InjuryEntry[] | null) ??
-          (JSON.parse(
-            fs.existsSync(path.join(dataRoot, date, "injuries.json"))
-              ? fs.readFileSync(path.join(dataRoot, date, "injuries.json"), "utf8")
-              : "[]"
-          ) as InjuryEntry[]);
+          pitInjuries ??
+          ((readHistoryInjuries<InjuryEntry[]>(dataRoot, date) as InjuryEntry[] | null) ??
+            (JSON.parse(
+              fs.existsSync(path.join(dataRoot, date, "injuries.json"))
+                ? fs.readFileSync(path.join(dataRoot, date, "injuries.json"), "utf8")
+                : "[]"
+            ) as InjuryEntry[]));
         const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
         for (const [id, row] of Object.entries(cache)) {
           if (row?.logs?.length) logsFromCache.set(id, row.logs);
@@ -207,6 +236,7 @@ function runArmForRange(
       maxOfficialBetsOnSlate: maxOfficialOnSlate,
       selectionByDate,
       buckets,
+      ...(label === "PLAYBOOK" ? { playbookInjuryCoverage: playbookCoverage } : {}),
     };
   } finally {
     clearArmOverrides();
@@ -279,6 +309,7 @@ export function runBacktestHistory(input: {
     live,
     experimental,
     playbook,
+    playbookInjuryCoverage: playbook.playbookInjuryCoverage,
     decision: {
       ...decisionCore,
       oddsCoveragePct: coverage.pct,

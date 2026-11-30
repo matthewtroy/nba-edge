@@ -198,6 +198,8 @@ export type RunOfflineSlateOpts = {
   dataRoot?: string;
   /** Permute game logs across slate players — placebo / anti-leak check. */
   shufflePlayerLogs?: boolean;
+  /** When set (PLAYBOOK PIT backtest), use this injury snapshot instead of history/final slate file. */
+  injuries?: InjuryEntry[];
 };
 
 export function runOfflineSlate(
@@ -220,6 +222,7 @@ export function runOfflineSlate(
   }
   const historyInj = readHistoryInjuries<InjuryEntry[]>(dataRoot, date);
   const injuries =
+    opts?.injuries ??
     historyInj ??
     readJsonLocalOrBranch<InjuryEntry[]>(dataRoot, `public/data/${date}/injuries.json`);
   let published: PickLeg[] = [];

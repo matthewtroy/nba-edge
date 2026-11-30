@@ -30,6 +30,8 @@ import {
 } from "./backtest-arm-overrides.js";
 import { runOfflineSlate } from "./model-calibration-offline.js";
 import { settledAngleRows } from "./angle-history-mapper.js";
+import { pitInjurySnapshotForSlate } from "./backtest-pit-injuries.js";
+import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
 
 export type Backtest17SlateTables = {
   writtenAt: string;
@@ -46,6 +48,7 @@ export type Backtest17SlateTables = {
   };
   playbookPlays: PlaybookPlayRow[];
   playbookGate: { playbookCardAdmin: boolean; reason?: string };
+  playbookInjuryCoverage: import("./backtest-pit-injuries.js").PlaybookInjuryCoverageRow[];
   highlights: BucketCompareRow[];
   anchor: {
     weights: AnchorWeightMap;
@@ -133,7 +136,7 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     cache,
     baselineBuckets,
   });
-  const playbookGate =
+  const gateEval =
     report.playbook != null
       ? decidePlaybookCardAdmin({
           live: report.live,
@@ -141,8 +144,12 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
           baselineBuckets,
         })
       : { playbookCardAdmin: false, reason: "no PLAYBOOK arm" };
+  const playbookGate = {
+    playbookCardAdmin: false,
+    reason: gateEval.reason ? `${gateEval.reason} (gate held off)` : "playbookCardAdmin held false for backtest",
+  };
   report.playbookDecision = playbookGate;
-  report.decision.playbookCardAdmin = playbookGate.playbookCardAdmin;
+  report.decision.playbookCardAdmin = false;
 
   const conclusion = buildConclusion(report, probDiff, anchor.eval, highlights, playbookGate);
 
@@ -161,6 +168,7 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     },
     playbookPlays,
     playbookGate,
+    playbookInjuryCoverage: report.playbookInjuryCoverage ?? [],
     highlights,
     anchor: {
       ...anchor,
@@ -266,7 +274,12 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
   applyBacktestPlaybookArm();
   try {
     for (const date of input.slates) {
-      const { picks } = runOfflineSlate(date, input.cache, { dataRoot: input.dataRoot });
+      const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
+      if (!pit.ok) continue;
+      const { picks } = runOfflineSlate(date, input.cache, {
+        dataRoot: input.dataRoot,
+        injuries: pit.injuries,
+      });
       const rows = settledAngleRows({
         date,
         historyLegs: input.historyLegs,

@@ -1,6 +1,7 @@
 import type { EvidenceBucketTotals } from "./evidence-file.js";
 import type { LegTier } from "./leg-tier.js";
 import type { BacktestBucketViews } from "./backtest-scoring.js";
+import type { PlaybookInjuryCoverageRow } from "./backtest-pit-injuries.js";
 
 export const BACKTEST_LATEST_POINTER = "evidence/backtest-latest.json";
 export const BACKTEST_STATUS_FILE = "evidence/backtest-status.json";
@@ -28,6 +29,7 @@ export interface BacktestArmMetrics {
   maxOfficialBetsOnSlate: number;
   selectionByDate: Record<string, string>;
   buckets: BacktestBucketViews;
+  playbookInjuryCoverage?: PlaybookInjuryCoverageRow[];
 }
 
 export interface BacktestDecisionMeta {
@@ -48,6 +50,7 @@ export interface BacktestHistoryFile {
   live: BacktestArmMetrics;
   experimental: BacktestArmMetrics;
   playbook?: BacktestArmMetrics;
+  playbookInjuryCoverage?: PlaybookInjuryCoverageRow[];
   decision: BacktestDecisionMeta;
   playbookDecision?: { playbookCardAdmin: boolean; reason?: string };
   combined: Record<string, EvidenceBucketTotals>;

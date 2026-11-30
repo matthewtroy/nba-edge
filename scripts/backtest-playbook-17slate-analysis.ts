@@ -73,10 +73,28 @@ function main(): void {
     `**playbookCardAdmin:** ${t.playbookGate.playbookCardAdmin}` +
       (t.playbookGate.reason ? ` — ${t.playbookGate.reason}` : ""),
     "",
+    "## PLAYBOOK injury coverage (PIT)",
+    "",
+    mdTable(
+      ["Slate", "Skipped", "Injury snapshot", "Out", "P1", "P2", "P3", "P4", "P5", "P6", "P7"],
+      t.playbookInjuryCoverage.map((c) => {
+        const tags = c.taggedByPlay ?? {};
+        return [
+          c.slateDate,
+          c.skipped ? `yes — ${c.skipReason ?? ""}` : "no",
+          c.skipped
+            ? ""
+            : `${c.injurySnapshotCommit?.slice(0, 8)} @ ${c.injurySnapshotAt ?? ""}`,
+          c.skipped ? "" : String(c.outCount ?? 0),
+          ...["P1", "P2", "P3", "P4", "P5", "P6", "P7"].map((p) => String(tags[p as keyof typeof tags] ?? 0)),
+        ];
+      })
+    ),
+    "",
     "## By play (P1–P7)",
     "",
     mdTable(
-      ["Play", "Legs", "Hit%", "Avg p", "ROI", "Δ vs baseline pp"],
+      ["Play", "Legs", "Hit%", "Avg p", "ROI", "Δ vs baseline pp", "Note"],
       t.playbookPlays.map((p) => [
         p.play,
         String(p.legs),
@@ -84,6 +102,7 @@ function main(): void {
         `${(p.avgP * 100).toFixed(1)}%`,
         `${(p.roi * 100).toFixed(1)}%`,
         p.roiDeltaPp.toFixed(1),
+        p.legs < 30 ? "too small to judge" : "",
       ])
     ),
     "",
@@ -112,6 +131,7 @@ function main(): void {
           playbook: r.playbook,
         },
         playbookPlays: t.playbookPlays,
+        playbookInjuryCoverage: t.playbookInjuryCoverage,
         playbookGate: t.playbookGate,
         bucketCompare: t.bucketCompare,
         baselineBuckets: t.baselineBuckets,
