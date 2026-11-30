@@ -343,7 +343,7 @@ export function MultiCard({
       )}
 
       <div
-        className={ui.legRowsStack}
+        className={`${ui.legRowsStack} -mx-4`}
         data-testid="multi-card-leg-rows"
       >
         {multi.type === "crossGameSgm" ? (

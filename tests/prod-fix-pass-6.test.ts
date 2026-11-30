@@ -328,6 +328,7 @@ describe("item 4: Results display — no ROI, Singles, no row dots, admin by-mar
     expect(host.querySelector("[data-results='singles'] h2")?.textContent).toBe("Singles");
     expect(host.querySelector("[data-results='other-bets']")?.textContent).not.toMatch(/[▸▾]/);
     expect(host.querySelector("[data-results='admin']")).toBeNull();
+    expect(host.querySelector("[data-results='by-market']")?.textContent).toMatch(/By market/);
     done();
   });
 
@@ -471,7 +472,7 @@ describe("item 7: Cross SGM tint spans the card inner width like Main Play", () 
       done();
     }
     expect(widths.mainPlay).toBe(widths.crossGameSgm);
-    expect(widths.mainPlay).toBe(16);
+    expect(widths.mainPlay).toBe(0);
   });
 
   it("a mounted card settles after one commit (no render loop)", async () => {

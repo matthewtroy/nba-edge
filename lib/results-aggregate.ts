@@ -9,6 +9,7 @@ import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import { edgeBand } from "./value-leg-track.js";
 import { summarizeResultsByTier } from "./results-tier.js";
+import { normalizeResultsMarketKey } from "./extra-single-value-legs.js";
 import type { ClosingLineResults } from "./clv-aggregate.js";
 
 function emptyStat(): StatRow {
@@ -60,31 +61,32 @@ function aggregateValueStats(legs: ValueLegRow[]): ResultsSlice["valueLegs"] {
 
   for (const leg of legs) {
     if (leg.result === "pending") continue;
+    const stake = leg.stakeUnits != null && leg.stakeUnits > 0 ? leg.stakeUnits : 1;
     record.legs += 1;
     if (leg.result === "won") {
       record.won += 1;
       wins += 1;
-      record.staked += 1;
-      record.profit += leg.price - 1;
+      record.staked += stake;
+      record.profit += stake * (leg.price - 1);
     } else if (leg.result === "lost") {
       record.lost += 1;
-      record.staked += 1;
-      record.profit -= 1;
+      record.staked += stake;
+      record.profit -= stake;
     }
     priceSum += leg.price;
     impliedSum += 1 / leg.price;
 
-    const mKey = leg.market;
+    const mKey = normalizeResultsMarketKey(leg.market);
     const mRow = byMarket[mKey] ?? { ...emptyStat(), legs: 0 };
     mRow.legs += 1;
     if (leg.result === "won") {
       mRow.won += 1;
-      mRow.staked += 1;
-      mRow.profit += leg.price - 1;
+      mRow.staked += stake;
+      mRow.profit += stake * (leg.price - 1);
     } else if (leg.result === "lost") {
       mRow.lost += 1;
-      mRow.staked += 1;
-      mRow.profit -= 1;
+      mRow.staked += stake;
+      mRow.profit -= stake;
     }
     finishRoi(mRow);
     byMarket[mKey] = mRow;
@@ -94,12 +96,12 @@ function aggregateValueStats(legs: ValueLegRow[]): ResultsSlice["valueLegs"] {
     bRow.legs += 1;
     if (leg.result === "won") {
       bRow.won += 1;
-      bRow.staked += 1;
-      bRow.profit += leg.price - 1;
+      bRow.staked += stake;
+      bRow.profit += stake * (leg.price - 1);
     } else if (leg.result === "lost") {
       bRow.lost += 1;
-      bRow.staked += 1;
-      bRow.profit -= 1;
+      bRow.staked += stake;
+      bRow.profit -= stake;
     }
     finishRoi(bRow);
     byEdgeBand[band] = bRow;

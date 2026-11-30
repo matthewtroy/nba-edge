@@ -2,6 +2,7 @@ import type { PickLeg, ReasonAtTipSnapshot } from "./types.js";
 import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
 import { gateLegReasons } from "./reason-gate.js";
 import { backfillDisplayReasons } from "./leg-reason-display.js";
+import { filterRenderableReasonTexts, isProjectedTeamScoreReason } from "./reason-render-filter.js";
 
 /** Up to three short reason lines for leg rows (structured reasons only). */
 export function legRowReasonLines(
@@ -29,9 +30,12 @@ export function legRowReasonLines(
     out.push(t);
     if (out.length >= 3) break;
   }
-  return out.map((text) => ({
+  const filtered = filterRenderableReasonTexts(out);
+  return filtered.map((text) => ({
     text,
     injury: /out →|only big|Teammate/i.test(text),
     roleRisk: /^role risk:/i.test(text),
   }));
 }
+
+export { isProjectedTeamScoreReason };

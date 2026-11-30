@@ -107,6 +107,8 @@ export interface ValueLegRow {
   edgeVsFair: number;
   probability: number;
   legTier?: LegTier;
+  /** Defaults to 1u flat single; official extras can use published stake (e.g. 0.2u longshot). */
+  stakeUnits?: number;
 }
 
 export function valueLegRowsFromSingles(

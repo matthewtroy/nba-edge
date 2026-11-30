@@ -37,6 +37,9 @@ describe("formatLiveGameClockLabel", () => {
   it("passes through quarter clock", () => {
     expect(formatLiveGameClockLabel("Q3 4:12", 3)).toBe("Q3 4:12");
   });
+  it("formats overtime clock from period", () => {
+    expect(formatLiveGameClockLabel("0:45", 5)).toBe("OT1 0:45");
+  });
 });
 
 describe("formatLiveGameScoreboardLine", () => {

@@ -25,6 +25,7 @@ import {
 import { loadPreAppMainPlays, preAppMainPlayRows } from "../lib/pre-app-main-plays.js";
 import { settleGamesSgms, type GamesSgmBetRow } from "../lib/games-sgm-freeze.js";
 import { valueLegRowsFromSingles } from "../lib/value-leg-track.js";
+import { valueLegRowsFromExtraSingleLegBets } from "../lib/extra-single-value-legs.js";
 import { valueSinglesForSlate, valueSinglesSourceLabel } from "../lib/value-singles-source.js";
 import { loadPicksAtCommit } from "../lib/reasons-at-tip-restore.js";
 import type { MetaJson } from "../lib/types.js";
@@ -264,7 +265,15 @@ async function main() {
       currentPicks: picks,
       loadPicksAtCommit: (commit) => loadPicksAtCommit(rootDir, slateDate, commit),
     });
-    const valueRows = valueLegRowsFromSingles(slateDate, singles, graded);
+    const gradedMap = new Map(graded.map((g) => [g.id, g]));
+    const legResultsMap = new Map<string, import("../lib/settle-core.js").CardLegResult>([
+      ...graded.map((g) => [g.id, g.result] as const),
+      ...officialLegs.map((l) => [l.id, l.result] as const),
+    ]);
+    const valueRows = [
+      ...valueLegRowsFromSingles(slateDate, singles, graded),
+      ...valueLegRowsFromExtraSingleLegBets(officialBets, gradedMap, legResultsMap, picks),
+    ];
     console.log(
       `settle: singles ${slateDate} · ${singles.length} frozen (${valueSinglesSourceLabel(source)}) · ${valueRows.length} settled`
     );

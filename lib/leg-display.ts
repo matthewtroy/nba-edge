@@ -7,6 +7,7 @@ import {
 } from "./leg-reason-builder.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache.js";
 import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
+import { filterRenderableReasonTexts } from "./reason-render-filter.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 
 const INTERNAL_LEG_TAGS = new Set([
@@ -51,8 +52,10 @@ export function sortLegRowBadgeTags(labels: string[]): string[] {
 }
 
 export function visibleLegReasons(reasons: PickLeg["reasons"]): string[] {
-  return reasonTexts(normalizeLegReasons(reasons)).filter(
-    (r) => r.toLowerCase() !== "boards shared" && !/voids if out/i.test(r)
+  return filterRenderableReasonTexts(
+    reasonTexts(normalizeLegReasons(reasons)).filter(
+      (r) => r.toLowerCase() !== "boards shared" && !/voids if out/i.test(r)
+    )
   );
 }
 

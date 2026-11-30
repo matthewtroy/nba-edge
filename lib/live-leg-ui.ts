@@ -115,6 +115,13 @@ export function legProgressPillClass(view: LiveLegView): string {
   }
 }
 
+/** True when the player has cleared the prop line (settled win or live stat ≥ line). */
+export function legProgressLineCleared(view: LiveLegView): boolean {
+  if (view.state === "won") return true;
+  if (view.actual != null && view.line > 0 && view.actual >= view.line) return true;
+  return false;
+}
+
 export function legProgressFillClass(view: LiveLegView): string {
   switch (view.state) {
     case "won":
@@ -122,9 +129,10 @@ export function legProgressFillClass(view: LiveLegView): string {
     case "lost":
       return "bg-red-400/55";
     case "live":
-      return "bg-green-500/85";
+      return legProgressLineCleared(view) ? "bg-green-500/85" : "bg-white/25";
     case "void":
       return "bg-white/25";
+    case "pending":
     default:
       return "bg-white/15";
   }

@@ -33,7 +33,6 @@ import {
   formerTeamReasonPhrase,
   seasonCeilingVsOpponentPhrase,
 } from "./long-shot-reason.js";
-import { impliedPointsReasonPhrase } from "./implied-team-total-reason.js";
 import type { SlateGame } from "./types.js";
 
 function hitCountL10(
@@ -255,16 +254,6 @@ export function buildLegReasons(input: {
   } else if (m === "3pm") {
     const t = threesVolumeFromLogs(input.logs);
     if (t) put("tracking", t);
-  }
-
-  if (!q1Market && input.leg.market === "pts") {
-    const imp = impliedPointsReasonPhrase(
-      input.teamName ?? input.leg.team,
-      input.slateGame,
-      input.teamSeasonPpg,
-      input.playerHome === true
-    );
-    if (imp) put("context", imp.text);
   }
 
   if (!q1Market) {

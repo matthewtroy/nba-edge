@@ -23,8 +23,8 @@ export function LegLiveGameStatus({
   const reserve = row?.reserveSpace && reserveWhenLive;
   return (
     <p
-      className={`text-[9px] leading-tight tabular-nums text-white/40 truncate ${
-        reserve ? "min-h-[13px]" : ""
+      className={`text-[9px] leading-snug tabular-nums text-white/40 whitespace-normal break-words text-right ${
+        reserve ? "min-h-[26px]" : ""
       } ${className}`}
       data-testid="leg-live-game-status"
     >

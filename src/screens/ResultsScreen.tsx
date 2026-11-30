@@ -9,6 +9,10 @@ import { AccountMenu } from "../components/AccountMenu";
 import type { OfficialBetRow } from "@lib/official-bet-settle";
 import type { ResultsSlice } from "@lib/results-types";
 import {
+  milestoneMarketEmptyCopy,
+  sortedByMarketEntries,
+} from "@lib/results-by-market-display";
+import {
   OTHER_BET_ROWS,
   betLegLines,
   summarizeBets,
@@ -246,6 +250,33 @@ function BetsTable({
         {rows.map((row) => (
           <TableRowItem key={row.key} row={row} results={results} />
         ))}
+      </ul>
+    </section>
+  );
+}
+
+function ByMarketSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
+  const rows = sortedByMarketEntries(valueLegs.byMarket);
+  if (!rows.length) return null;
+  return (
+    <section className="bg-card rounded-xl p-4" data-results="by-market">
+      <h2 className="text-sm font-semibold mb-2">By market</h2>
+      <ul className="space-y-1 text-xs text-white/65 tabular-nums">
+        {rows.map(([market, row]) => {
+          const empty = milestoneMarketEmptyCopy(market, row);
+          return (
+            <li key={market} className="flex justify-between gap-3" data-market={market}>
+              <span className="text-white/80 uppercase">{market}</span>
+              <span className="text-right">
+                {empty ?? (
+                  <>
+                    {wl(row)} · {units(row.profit, true)}
+                  </>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -614,6 +645,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
+      <ByMarketSection valueLegs={results.valueLegs} />
       {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
       {results.byTier?.length ? (
         <section className="bg-card rounded-xl p-4 space-y-3" data-results="by-tier">
