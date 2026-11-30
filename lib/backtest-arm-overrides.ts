@@ -4,12 +4,14 @@ import {
   setMinutesForecastBacktestForce,
   setMinutesForecastLiveOverride,
 } from "./minutes-forecast-config.js";
+import { setPlaybookBacktestOverride } from "./playbook/config.js";
 
 export function clearBacktestArmOverrides(): void {
   setExperimentalCardRuntimeOverride(null);
   setAngleFirstOfficialOverride(null);
   setMinutesForecastLiveOverride(null);
   setMinutesForecastBacktestForce(false);
+  setPlaybookBacktestOverride(null);
 }
 
 export function applyBacktestLiveArm(): void {
@@ -25,4 +27,13 @@ export function applyBacktestExperimentalArm(): void {
   setAngleFirstOfficialOverride(true);
   setMinutesForecastLiveOverride(true);
   setMinutesForecastBacktestForce(true);
+}
+
+export function applyBacktestPlaybookArm(): void {
+  clearBacktestArmOverrides();
+  setExperimentalCardRuntimeOverride(false);
+  setAngleFirstOfficialOverride(false);
+  setMinutesForecastLiveOverride(false);
+  setMinutesForecastBacktestForce(false);
+  setPlaybookBacktestOverride(true);
 }

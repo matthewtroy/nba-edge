@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { atomicWriteJsonSync } from "./atomic-json.js";
+import { tryFromDataBranch } from "./backtest-data-read.js";
 import type { HistoryOddsQuote } from "./history-odds-quote.js";
 import { normalizeHistoryOddsMap } from "./history-odds-quote.js";
 
@@ -27,7 +28,8 @@ export function historyOddsAbsPath(dataRoot: string, dateYmd: string): string {
 }
 
 export function historyOddsExists(dataRoot: string, dateYmd: string): boolean {
-  return fs.existsSync(historyOddsAbsPath(dataRoot, dateYmd));
+  if (fs.existsSync(historyOddsAbsPath(dataRoot, dateYmd))) return true;
+  return tryFromDataBranch(`public/data/history/${dateYmd}/odds.json`) != null;
 }
 
 export function readHistoryOddsMap(
@@ -35,7 +37,16 @@ export function readHistoryOddsMap(
   dateYmd: string
 ): Map<string, Record<string, HistoryOddsQuote>> | null {
   const p = historyOddsAbsPath(dataRoot, dateYmd);
-  if (!fs.existsSync(p)) return null;
+  if (!fs.existsSync(p)) {
+    const branch = tryFromDataBranch(`public/data/history/${dateYmd}/odds.json`);
+    if (!branch) return null;
+    try {
+      const raw = JSON.parse(branch) as SerializableOddsMap;
+      return oddsMapFromSerializable(raw);
+    } catch {
+      return null;
+    }
+  }
   try {
     const raw = JSON.parse(fs.readFileSync(p, "utf8")) as SerializableOddsMap;
     return oddsMapFromSerializable(raw);
@@ -60,7 +71,15 @@ export function historyInjuriesAbsPath(dataRoot: string, dateYmd: string): strin
 
 export function readHistoryInjuries<T>(dataRoot: string, dateYmd: string): T | null {
   const p = historyInjuriesAbsPath(dataRoot, dateYmd);
-  if (!fs.existsSync(p)) return null;
+  if (!fs.existsSync(p)) {
+    const branch = tryFromDataBranch(`public/data/history/${dateYmd}/injuries.json`);
+    if (!branch) return null;
+    try {
+      return JSON.parse(branch) as T;
+    } catch {
+      return null;
+    }
+  }
   try {
     return JSON.parse(fs.readFileSync(p, "utf8")) as T;
   } catch {

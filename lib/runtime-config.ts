@@ -6,6 +6,7 @@ export const RUNTIME_CONFIG_REL = "config/runtime.json";
 
 export interface RuntimeConfigFile {
   experimentalCard: boolean;
+  playbookCardAdmin?: boolean;
   reason?: string;
   updatedAt: string;
   backtestFrom?: string;

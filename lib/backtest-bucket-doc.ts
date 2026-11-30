@@ -9,6 +9,11 @@ import {
 } from "./angle-first-official.js";
 import { freezeLegTier, type LegTier } from "./leg-tier.js";
 import { priceBucketLabel } from "./backtest-placebo.js";
+import {
+  bumpPriceBucketCount,
+  priceBaselineRoiMap,
+  weightedPriceBaselineRoi,
+} from "./backtest-slice-baseline.js";
 
 export type BucketCompareRow = {
   dimension: string;
@@ -44,13 +49,20 @@ function bump(
 
 function finalizeAcc(
   acc: Map<string, { legs: number; hits: number; roi: number; pSum: number }>,
+  priceMix: Map<string, Record<string, number>>,
   dimension: string,
   baseline: Map<string, number>
 ): BucketCompareRow[] {
   const rows: BucketCompareRow[] = [];
   for (const [bucket, c] of acc) {
     const modelRoi = c.legs ? c.roi / c.legs : 0;
-    const baselineRoi = baseline.get(bucket) ?? modelRoi;
+    const mix = priceMix.get(bucket) ?? {};
+    const baselineRoi =
+      dimension === "price"
+        ? (baseline.get(bucket) ?? modelRoi)
+        : weightedPriceBaselineRoi(new Map(Object.entries(mix)), baseline) ||
+          baseline.get(bucket) ||
+          modelRoi;
     const hitRate = c.legs ? c.hits / c.legs : 0;
     const avgModelP = c.legs ? c.pSum / c.legs : 0;
     rows.push({
@@ -79,9 +91,7 @@ function pCalibrationBin(p: number): string {
 }
 
 function baselineMapFromPriceRows(rows: PriceBucketRow[]): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const r of rows) m.set(r.bucket, r.roi);
-  return m;
+  return priceBaselineRoiMap(rows);
 }
 
 export function buildBucketCompareTables(input: {
@@ -106,6 +116,16 @@ export function buildBucketCompareTables(input: {
   const angle = new Map<string, { legs: number; hits: number; roi: number; pSum: number }>();
   const tag = new Map<string, { legs: number; hits: number; roi: number; pSum: number }>();
   const cal = new Map<string, { legs: number; hits: number; roi: number; pSum: number }>();
+  const mixPrice = new Map<string, Record<string, number>>();
+  const mixMarket = new Map<string, Record<string, number>>();
+  const mixTier = new Map<string, Record<string, number>>();
+  const mixAngle = new Map<string, Record<string, number>>();
+
+  const touchMix = (m: Map<string, Record<string, number>>, key: string, legPrice: number) => {
+    const cur = m.get(key) ?? {};
+    bumpPriceBucketCount(cur, legPrice);
+    m.set(key, cur);
+  };
 
   for (const row of input.rows) {
     if (row.result === "other" || !row.matchedPick) continue;
@@ -123,21 +143,26 @@ export function buildBucketCompareTables(input: {
     const tagKey =
       pick.tags.find((t) => t !== "admin") ??
       (pick.tags[0] ?? "untagged");
-    bump(price, priceBucketLabel(pick.bestPrice), hit, pick.bestPrice, row.modelP);
+    const pb = priceBucketLabel(pick.bestPrice);
+    bump(price, pb, hit, pick.bestPrice, row.modelP);
     bump(market, pick.market, hit, pick.bestPrice, row.modelP);
     bump(tier, tierKey, hit, pick.bestPrice, row.modelP);
     bump(angle, `${input.armLabel}/${angleKey}`, hit, pick.bestPrice, row.modelP);
     bump(tag, tagKey, hit, pick.bestPrice, row.modelP);
     bump(cal, pCalibrationBin(row.modelP), hit, pick.bestPrice, row.modelP);
+    touchMix(mixPrice, pb, pick.bestPrice);
+    touchMix(mixMarket, pick.market, pick.bestPrice);
+    touchMix(mixTier, tierKey, pick.bestPrice);
+    touchMix(mixAngle, `${input.armLabel}/${angleKey}`, pick.bestPrice);
   }
 
   return [
-    ...finalizeAcc(price, "price", priceBaseline),
-    ...finalizeAcc(market, "market", new Map()),
-    ...finalizeAcc(tier, "tier", new Map()),
-    ...finalizeAcc(angle, "angle", new Map()),
-    ...finalizeAcc(tag, "tag", new Map()),
-    ...finalizeAcc(cal, "calibration", new Map()),
+    ...finalizeAcc(price, mixPrice, "price", priceBaseline),
+    ...finalizeAcc(market, mixMarket, "market", priceBaseline),
+    ...finalizeAcc(tier, mixTier, "tier", priceBaseline),
+    ...finalizeAcc(angle, mixAngle, "angle", priceBaseline),
+    ...finalizeAcc(tag, new Map(), "tag", priceBaseline),
+    ...finalizeAcc(cal, new Map(), "calibration", priceBaseline),
   ];
 }
 

@@ -16,7 +16,7 @@ export type BacktestStatusFile = {
 };
 
 export interface BacktestArmMetrics {
-  label: "LIVE" | "EXPERIMENTAL";
+  label: "LIVE" | "EXPERIMENTAL" | "PLAYBOOK";
   valueLegRoi: number;
   valueLegHitRate: number;
   valueLegSample: number;
@@ -37,6 +37,7 @@ export interface BacktestDecisionMeta {
   armsDiffer?: boolean;
   gamesCovered?: number;
   gamesTotal?: number;
+  playbookCardAdmin?: boolean;
 }
 
 export interface BacktestHistoryFile {
@@ -46,7 +47,9 @@ export interface BacktestHistoryFile {
   slates: string[];
   live: BacktestArmMetrics;
   experimental: BacktestArmMetrics;
+  playbook?: BacktestArmMetrics;
   decision: BacktestDecisionMeta;
+  playbookDecision?: { playbookCardAdmin: boolean; reason?: string };
   combined: Record<string, EvidenceBucketTotals>;
   note?: string;
   placebos?: { pass: boolean; checks: { id: string; pass: boolean; detail: string }[] };

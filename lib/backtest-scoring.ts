@@ -12,6 +12,9 @@ import { buildAngleFirstContext, classifyLegAngleFirst } from "./angle-first-off
 import { settleMultiLegs, type CardLegResult } from "./settle-core.js";
 import { officialStakeUnits } from "./pricing-config.js";
 import { freezeLegTier, type LegTier } from "./leg-tier.js";
+import { priceBucketLabel } from "./backtest-placebo.js";
+import type { SlicePriceMix } from "./backtest-slice-baseline.js";
+import { bumpPriceBucketCount } from "./backtest-slice-baseline.js";
 import { readHistoryOddsMap } from "./history-odds-map.js";
 import { readJsonLocalOrBranch } from "./backtest-data-read.js";
 import { readHistorySlate } from "./history-slate.js";
@@ -21,9 +24,11 @@ import type { HistoryOddsQuote } from "./history-odds-quote.js";
 
 export const OFFICIAL_CARD_TYPES = [
   "mainPlay",
+  "doubleUp",
+  "booster",
   "boostSgm",
   "crossGameSgm",
-  "doubleUp",
+  "longshot",
   "q1Multi",
 ] as const;
 
@@ -50,21 +55,74 @@ function historyLegResultToCard(leg: HistoryLeg | undefined): CardLegResult {
   return "pending";
 }
 
+function settledRowToCard(row: SettledAngleRow | undefined): CardLegResult {
+  if (!row || row.result === "other") return "pending";
+  if (row.result === "hit") return "won";
+  if (row.result === "miss") return "lost";
+  return "pending";
+}
+
+function cardLegResultForId(input: {
+  id: string;
+  pick?: PickLeg;
+  byHistoryId: Map<string, HistoryLeg>;
+  dayHistory: HistoryLeg[];
+  rowById: Map<string, SettledAngleRow>;
+}): CardLegResult {
+  const fromId = historyLegResultToCard(input.byHistoryId.get(input.id));
+  if (fromId !== "pending") return fromId;
+  const row = input.rowById.get(input.id);
+  const fromRow = settledRowToCard(row);
+  if (fromRow !== "pending") return fromRow;
+  const pick = input.pick;
+  if (pick) {
+    const match = input.dayHistory.find(
+      (h) =>
+        (h.id === input.id || h.id === pick.id) &&
+        (h.result === "hit" ||
+          h.result === "miss" ||
+          h.result === "won" ||
+          h.result === "lost")
+    );
+    if (match) return historyLegResultToCard(match);
+    const alt = input.dayHistory.find(
+      (h) =>
+        h.playerId === pick.playerId &&
+        h.market === pick.market &&
+        h.line === pick.line &&
+        (!h.gameId || h.gameId === pick.gameId)
+    );
+    if (alt) return historyLegResultToCard(alt);
+  }
+  return "pending";
+}
+
 export function officialCardPnlFromHistory(input: {
   date: string;
   multis: MultiBet[];
   picks: PickLeg[];
   historyLegs: HistoryLeg[];
+  settledRows?: SettledAngleRow[];
 }): { units: number; bets: number } {
   const dayLegs = input.historyLegs.filter((h) => h.date === input.date);
   const byId = new Map(dayLegs.map((h) => [h.id, h]));
+  const rowById = new Map((input.settledRows ?? []).map((r) => [r.id, r]));
+  const pickById = new Map(input.picks.map((p) => [p.id, p]));
   let units = 0;
   let bets = 0;
 
   for (const type of OFFICIAL_CARD_TYPES) {
     const bet = input.multis.find((m) => m.type === type);
     if (!bet || !bet.legs.length) continue;
-    const legResults = bet.legs.map((id) => historyLegResultToCard(byId.get(id)));
+    const legResults = bet.legs.map((id) =>
+      cardLegResultForId({
+        id,
+        pick: pickById.get(id),
+        byHistoryId: byId,
+        dayHistory: dayLegs,
+        rowById,
+      })
+    );
     const betResult = settleMultiLegs(legResults);
     if (betResult === "pending" || betResult === "void") continue;
     bets += 1;
@@ -151,6 +209,11 @@ export type BacktestBucketViews = {
   bestSgm: EvidenceBucketTotals;
   sgmsTab: EvidenceBucketTotals;
   unpricedExcluded: number;
+  priceMixByTier: Record<LegTier, SlicePriceMix>;
+  priceMixByAngle: Record<"ABSENCE" | "ROLE" | "PRICE_ONLY", SlicePriceMix>;
+  priceMixValueEv8: SlicePriceMix;
+  priceMixOfficial: SlicePriceMix;
+  priceMixAllPriced: SlicePriceMix;
 };
 
 function bumpTotals(
@@ -192,7 +255,25 @@ export function emptyBacktestBucketViews(): BacktestBucketViews {
     bestSgm: emptyEvidenceBucketTotals(),
     sgmsTab: emptyEvidenceBucketTotals(),
     unpricedExcluded: 0,
+    priceMixByTier: {
+      radiant: {},
+      diamond: {},
+      bronze: {},
+      none: {},
+    },
+    priceMixByAngle: {
+      ABSENCE: {},
+      ROLE: {},
+      PRICE_ONLY: {},
+    },
+    priceMixValueEv8: {},
+    priceMixOfficial: {},
+    priceMixAllPriced: {},
   };
+}
+
+function bumpSlicePrice(mix: SlicePriceMix, price: number | undefined): void {
+  bumpPriceBucketCount(mix, price);
 }
 
 export function accumulateSlateBucketMetrics(input: {
@@ -238,11 +319,15 @@ export function accumulateSlateBucketMetrics(input: {
     bumpTotals(input.views.allPriced, hit, row.modelP, row.profitUnits);
     bumpTotals(input.views.byTier[tier], hit, row.modelP, row.profitUnits);
     bumpTotals(input.views.byAngle[angleKey], hit, row.modelP, row.profitUnits);
+    bumpSlicePrice(input.views.priceMixAllPriced, pick.bestPrice);
+    bumpSlicePrice(input.views.priceMixByTier[tier], pick.bestPrice);
+    bumpSlicePrice(input.views.priceMixByAngle[angleKey], pick.bestPrice);
 
     if (pick.bestPrice && pick.bestPrice > 1) {
       const ev = pick.probability * pick.bestPrice - 1;
       if (ev >= 0.08 - 1e-9) {
         bumpTotals(input.views.valueEv8, hit, row.modelP, row.profitUnits);
+        bumpSlicePrice(input.views.priceMixValueEv8, pick.bestPrice);
       }
       if (pick.bestPrice >= pick.fairPrice - 1e-6) {
         bumpTotals(input.views.highProb, hit, row.modelP, row.profitUnits);
@@ -251,6 +336,7 @@ export function accumulateSlateBucketMetrics(input: {
 
     if (officialLegIds.has(pick.id)) {
       bumpTotals(input.views.officialCard, hit, row.modelP, row.profitUnits);
+      bumpSlicePrice(input.views.priceMixOfficial, pick.bestPrice);
     }
   }
 

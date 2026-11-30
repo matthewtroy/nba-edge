@@ -144,7 +144,7 @@ describe("official card bet counting", () => {
       { type: "mainPlay", legs: ["a"], label: "", combinedProbability: 0.5, combinedFairPrice: 2 },
       { type: "booster", legs: ["b"], label: "", combinedProbability: 0.1, combinedFairPrice: 10 },
     ];
-    expect(countOfficialCardBets(multis)).toBe(1);
+    expect(countOfficialCardBets(multis)).toBe(2);
     expect(officialCardSelectionFingerprint(multis)).toContain("mainPlay:a");
   });
 });

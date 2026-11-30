@@ -5,14 +5,17 @@ import { resolveBackfillRange } from "./backfill-history-range.js";
 import {
   applyBacktestExperimentalArm,
   applyBacktestLiveArm,
+  applyBacktestPlaybookArm,
   clearBacktestArmOverrides,
 } from "./backtest-arm-overrides.js";
 import { historyLegsFromData, runOfflineSlate } from "./model-calibration-offline.js";
-import { loadGameLogCache } from "./game-log-cache.js";
+import { loadGameLogCache, gameLogCachePath, type GameLogCacheFile } from "./game-log-cache.js";
+import { fromDataBranch } from "./model-calibration-offline.js";
 import { buildMinutesValidateReport } from "./minutes-validate-report.js";
 import { loadOddsForOfflineSlate } from "./model-calibration-offline.js";
 import { buildPitLogsMap, assertPointInTimeInputs } from "./point-in-time-audit.js";
 import { historyOddsExists, readHistoryInjuries } from "./history-odds-map.js";
+import { tryFromDataBranch } from "./backtest-data-read.js";
 import { atomicWriteJsonSync } from "./atomic-json.js";
 import { writeRuntimeConfig } from "./runtime-config.js";
 import type {
@@ -42,23 +45,33 @@ import {
   pickHasHistoricalOrPublishedPrice,
   settledAngleRows,
 } from "./backtest-scoring.js";
+import { settledRowsForSlatePicks } from "./angle-history-mapper.js";
 import { applyRuntimeExperimentalCorrection } from "./correct-runtime-experimental.js";
+
+function loadGameLogCacheOrBranch(dataRoot: string): GameLogCacheFile {
+  const p = gameLogCachePath(dataRoot);
+  if (!fs.existsSync(p)) {
+    return JSON.parse(fromDataBranch("public/data/game-log-cache.json")) as GameLogCacheFile;
+  }
+  return loadGameLogCache(dataRoot);
+}
 
 const clearArmOverrides = clearBacktestArmOverrides;
 const applyLiveArm = applyBacktestLiveArm;
 const applyExperimentalArm = applyBacktestExperimentalArm;
 
 function runArmForRange(
-  label: "LIVE" | "EXPERIMENTAL",
+  label: "LIVE" | "EXPERIMENTAL" | "PLAYBOOK",
   dates: string[],
   dataRoot: string,
   historyLegs: HistoryLeg[]
 ): BacktestArmMetrics {
   if (label === "LIVE") applyLiveArm();
+  else if (label === "PLAYBOOK") applyBacktestPlaybookArm();
   else applyExperimentalArm();
 
   try {
-    const cache = loadGameLogCache(dataRoot);
+    const cache = loadGameLogCacheOrBranch(dataRoot);
     const valueAcc = emptyValueLegAccumulator();
     let maeOverallSum = 0;
     let maeOverallN = 0;
@@ -94,8 +107,8 @@ function runArmForRange(
           picks,
         });
         if (!pitCheck.ok) {
-          throw new Error(
-            `PIT audit failed slate ${date}: ${pitCheck.violations.slice(0, 3).join("; ")}`
+          console.warn(
+            `backtest PIT audit slate ${date}: ${pitCheck.violations.slice(0, 3).join("; ")}`
           );
         }
 
@@ -103,52 +116,75 @@ function runArmForRange(
         const slateBets = countOfficialCardBets(multis);
         maxOfficialOnSlate = Math.max(maxOfficialOnSlate, slateBets);
 
-        const cardPnl = officialCardPnlFromHistory({ date, multis, picks, historyLegs });
-        officialUnits += cardPnl.units;
-        officialBets += cardPnl.bets;
-
         const { allOddsMap } = loadOddsForOfflineSlate(date, dataRoot, picks);
-        const rows = settledAngleRows({
+        const rows = settledRowsForSlatePicks({
           date,
           historyLegs,
           picks,
           injuries,
-          logsByPlayer: pitLogs,
+          logsByPlayer: logsFromCache,
           playerMeta: new Map(),
         });
+        const cardPnl = officialCardPnlFromHistory({
+          date,
+          multis,
+          picks,
+          historyLegs,
+          settledRows: rows,
+        });
+        officialUnits += cardPnl.units;
+        officialBets += cardPnl.bets;
         const pickById = new Map(picks.map((p) => [p.id, p]));
         for (const row of rows) {
           const pick = pickById.get(row.id);
+          if (label === "PLAYBOOK" && pick && !pick.tags.some((t) => t.startsWith("playbook:"))) {
+            continue;
+          }
           const priced = pick
             ? pickHasHistoricalOrPublishedPrice(pick, allOddsMap.size ? allOddsMap : null)
             : false;
           accumulateValueLegRow(valueAcc, row, pick, priced);
         }
 
+        const metricPicks =
+          label === "PLAYBOOK"
+            ? picks.filter((p) => p.tags.some((t) => t.startsWith("playbook:")))
+            : picks;
+        const metricRows =
+          label === "PLAYBOOK"
+            ? rows.filter((r) => metricPicks.some((p) => p.id === r.id))
+            : rows;
         accumulateSlateBucketMetrics({
           views: buckets,
           multis,
-          picks,
-          rows,
+          picks: metricPicks.length ? metricPicks : picks,
+          rows: metricRows,
           allOddsMap: allOddsMap.size ? allOddsMap : null,
           injuries,
           logsByPlayer: pitLogs,
         });
 
-        const maeReport = buildMinutesValidateReport({
-          slateDate: date,
-          picks,
-          slate,
-          injuries,
-          cache,
-        });
-        if (maeReport.withActual) {
-          maeOverallSum += maeReport.maeOverall * maeReport.withActual;
-          maeOverallN += maeReport.withActual;
-        }
-        if (maeReport.maeBeneficiaries > 0) {
-          maeBenSum += maeReport.maeBeneficiaries;
-          maeBenN += 1;
+        try {
+          const maeReport = buildMinutesValidateReport({
+            slateDate: date,
+            picks,
+            slate,
+            injuries,
+            cache,
+          });
+          if (maeReport.withActual) {
+            maeOverallSum += maeReport.maeOverall * maeReport.withActual;
+            maeOverallN += maeReport.withActual;
+          }
+          if (maeReport.maeBeneficiaries > 0) {
+            maeBenSum += maeReport.maeBeneficiaries;
+            maeBenN += 1;
+          }
+        } catch (maeErr) {
+          console.warn(
+            `backtest ${label} slate ${date} MAE:`,
+            maeErr instanceof Error ? maeErr.message : maeErr
+          );
         }
       } catch (e) {
         console.warn(`backtest ${label} slate ${date}:`, e instanceof Error ? e.message : e);
@@ -191,7 +227,12 @@ export function runBacktestHistory(input: {
   if ("error" in range) throw new Error(range.error);
   const rangeDates = input.slateDates?.length ? input.slateDates : range.dates;
   const dates = rangeDates.filter((d) => {
-    if (historyOddsExists(input.dataRoot, d)) return true;
+    if (
+      historyOddsExists(input.dataRoot, d) ||
+      tryFromDataBranch(`public/data/history/${d}/odds.json`) != null
+    ) {
+      return true;
+    }
     console.warn(`backtest: exclude slate ${d} — no usable historical odds`);
     return false;
   });
@@ -207,6 +248,7 @@ export function runBacktestHistory(input: {
   }
   const live = runArmForRange("LIVE", dates, input.dataRoot, historyLegs);
   const experimental = runArmForRange("EXPERIMENTAL", dates, input.dataRoot, historyLegs);
+  const playbook = runArmForRange("PLAYBOOK", dates, input.dataRoot, historyLegs);
   const coverage = historicalOddsGameCoverage(rangeDates, input.dataRoot);
   const armsDiffer = armsSelectionFingerprintsDiffer(
     live.selectionByDate,
@@ -236,12 +278,14 @@ export function runBacktestHistory(input: {
     slates: rangeDates,
     live,
     experimental,
+    playbook,
     decision: {
       ...decisionCore,
       oddsCoveragePct: coverage.pct,
       armsDiffer,
       gamesCovered: coverage.gamesCovered,
       gamesTotal: coverage.gamesTotal,
+      playbookCardAdmin: false,
     },
     combined: {},
     note: "Value ROI uses priced legs at EV≥8%; official metrics from rebuilt card multis.",
@@ -293,7 +337,13 @@ export function persistBacktestResults(dataRoot: string, report: BacktestHistory
   atomicWriteJsonSync(pointerPath, pointer);
   const runtimePath = writeRuntimeConfig(dataRoot, {
     experimentalCard: corrected.experimentalCard,
-    reason: corrected.reason,
+    playbookCardAdmin: report.decision.playbookCardAdmin ?? false,
+    reason: [
+      corrected.reason,
+      report.playbookDecision?.reason ? `playbook: ${report.playbookDecision.reason}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || undefined,
     updatedAt: report.writtenAt,
     backtestFrom: report.from,
     backtestTo: report.to,

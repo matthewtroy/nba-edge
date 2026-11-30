@@ -1,4 +1,5 @@
-import type { HistoryLeg, PickLeg } from "./types.js";
+import type { HistoryLeg, PickLeg, PlayerGameLog } from "./types.js";
+import { gradeLegFromBox } from "./grading.js";
 import {
   buildAngleFirstContext,
   classifyLegAngleFirst,
@@ -6,7 +7,7 @@ import {
 } from "./angle-first-official.js";
 import { matchupCountsAsAngle } from "./angle-first-config.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
-import type { InjuryEntry, PlayerGameLog } from "./types.js";
+import type { InjuryEntry } from "./types.js";
 
 export type SettledAngleRow = {
   id: string;
@@ -83,6 +84,73 @@ export function settledAngleRows(input: {
       matchedPick: pick != null,
     };
   });
+}
+
+function gameLogToBox(log: PlayerGameLog): {
+  minutes: number;
+  pts: number;
+  reb: number;
+  ast: number;
+  threes: number;
+  q1?: { pts: number; reb: number; ast: number };
+} {
+  return {
+    minutes: log.minutes,
+    pts: log.pts,
+    reb: log.reb,
+    ast: log.ast,
+    threes: log.threes ?? 0,
+    q1: undefined,
+  };
+}
+
+/** History legs when present; otherwise grade each priced pick from PIT game log on slate date. */
+export function settledRowsForSlatePicks(input: {
+  date: string;
+  historyLegs: HistoryLeg[];
+  picks: PickLeg[];
+  injuries?: InjuryEntry[];
+  logsByPlayer?: Map<string, PlayerGameLog[]>;
+  defense?: DefenseRatingsBundle;
+  playerMeta?: Map<string, { defendingTeamId?: string; position?: string }>;
+}): SettledAngleRow[] {
+  const fromHistory = settledAngleRows(input);
+  const covered = new Set(
+    fromHistory.filter((r) => r.matchedPick && r.result !== "other").map((r) => r.id)
+  );
+  const ctx = buildAngleFirstContext({
+    picks: input.picks,
+    injuries: input.injuries,
+    logsByPlayer: input.logsByPlayer,
+    defense: input.defense,
+    playerMeta: input.playerMeta,
+  });
+  const extras: SettledAngleRow[] = [];
+  for (const pick of input.picks) {
+    if (covered.has(pick.id)) continue;
+    if (!pick.bestPrice || pick.bestPrice <= 1) continue;
+    const logs = input.logsByPlayer?.get(pick.playerId);
+    const onDate = logs?.find((g) => g.date === input.date || g.date?.startsWith(input.date));
+    if (!onDate) continue;
+    const grade = gradeLegFromBox(pick, gameLogToBox(onDate));
+    if (grade === "void") continue;
+    const result = grade === "hit" ? "hit" : "miss";
+    const profitUnits = result === "hit" ? pick.bestPrice - 1 : -1;
+    const cls = classifyLegAngleFirst(pick, ctx);
+    extras.push({
+      id: pick.id,
+      date: input.date,
+      market: pick.market,
+      line: pick.line,
+      result,
+      modelP: pick.probability,
+      profitUnits,
+      classification: cls,
+      matchedPick: true,
+    });
+    covered.add(pick.id);
+  }
+  return [...fromHistory.filter((r) => r.matchedPick), ...extras];
 }
 
 export function summarizeSettledRows(rows: SettledAngleRow[]): {
