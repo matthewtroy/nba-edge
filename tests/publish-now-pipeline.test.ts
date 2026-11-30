@@ -59,15 +59,23 @@ describe("publish_now probe", () => {
       listed: 2,
       total: 3,
     });
-    expect(publishNowReady(2)).toBe(false);
-    expect(publishNowReady(PUBLISH_NOW_MIN_GAMES)).toBe(true);
+    expect(publishNowReady(2, 3, true)).toBe(false);
+    expect(publishNowReady(PUBLISH_NOW_MIN_GAMES, 12, true)).toBe(true);
   });
 
-  it("skips when fewer than 8 games listed", () => {
+  it("skips when big slate has fewer than 8 games listed", () => {
     expect(publishNowProbeSkipMessage(3, 11)).toBe(
-      "publish_now skipped: props listed for 3/11 games"
+      "publish_now skipped: props listed for 3/11 games, need 8"
     );
-    expect(publishNowReady(7)).toBe(false);
+    expect(publishNowReady(7, 12, true)).toBe(false);
+  });
+
+  it("publishNowReady thresholds by slate size", () => {
+    expect(publishNowReady(1, 1, true)).toBe(true);
+    expect(publishNowReady(1, 1, false)).toBe(false);
+    expect(publishNowReady(7, 7, true)).toBe(true);
+    expect(publishNowReady(6, 12, true)).toBe(false);
+    expect(publishNowReady(3, 3, true)).toBe(true);
   });
 
   it("formats admin skip line for meta.json", () => {
@@ -79,9 +87,11 @@ describe("publish_now probe", () => {
       ],
       checkedAt: "2026-11-29T10:18:00.000Z",
       reason: "props",
+      listed: 5,
+      total: 7,
     });
     expect(line).toMatch(/checked 3 games at/);
-    expect(line).toMatch(/props not listed yet/);
+    expect(line).toMatch(/props listed for 5\/7 games, need 7/);
   });
 
   it("detects AU player_points on probe payload", () => {
@@ -221,7 +231,7 @@ describe("publish_now run-live probe path", () => {
     vi.restoreAllMocks();
   });
 
-  it("probe-only path makes zero budgeted odds pulls when <8 games", async () => {
+  it("probe-only path makes zero budgeted odds pulls when big slate below threshold", async () => {
     vi.doMock("../scripts/publish-now-probe.js", () => ({
       runPublishNowProbe: vi.fn().mockResolvedValue({
         listed: 2,
@@ -235,6 +245,8 @@ describe("publish_now run-live probe path", () => {
     const { runPublishNowProbe } = await import("../scripts/publish-now-probe.js");
     const probe = await runPublishNowProbe("key", [game("g1", "Celtics", "Knicks")]);
     expect(probe.listed).toBe(2);
-    expect(publishNowReady(probe.listed)).toBe(false);
+    expect(publishNowReady(probe.listed, probe.total, probe.anyProbedHasProps)).toBe(
+      false
+    );
   });
 });

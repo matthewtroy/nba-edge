@@ -716,7 +716,7 @@ export async function runLivePipeline(
     }
     console.log(oddsCreditsLogLine(cache));
     const checkedAt = now.toISOString();
-    if (!publishNowReady(probe.listed)) {
+    if (!publishNowReady(probe.listed, probe.total, probe.anyProbedHasProps)) {
       console.log(publishNowProbeSkipMessage(probe.listed, probe.total));
       publishNowProbeOnly = true;
       publishVisibility = {
@@ -724,6 +724,8 @@ export async function runLivePipeline(
           probedGames: probe.probedGames,
           checkedAt,
           reason: "props",
+          listed: probe.listed,
+          total: probe.total,
         }),
         probedGames: probe.probedGames,
         publishCheckedAt: checkedAt,

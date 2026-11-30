@@ -70,12 +70,22 @@ export function countPropsListedGames(
   return { listed, total };
 }
 
-export function publishNowProbeSkipMessage(listed: number, total: number): string {
-  return `publish_now skipped: props listed for ${listed}/${total} games`;
+export function publishNowRequiredCount(slateLength: number): number {
+  return Math.min(PUBLISH_NOW_MIN_GAMES, slateLength);
 }
 
-export function publishNowReady(listed: number, minGames = PUBLISH_NOW_MIN_GAMES): boolean {
-  return listed >= minGames;
+export function publishNowProbeSkipMessage(listed: number, total: number): string {
+  const need = publishNowRequiredCount(total);
+  return `publish_now skipped: props listed for ${listed}/${total} games, need ${need}`;
+}
+
+export function publishNowReady(
+  listed: number,
+  slateLength: number,
+  anyProbedHasProps = true
+): boolean {
+  if (!anyProbedHasProps) return false;
+  return listed >= publishNowRequiredCount(slateLength);
 }
 
 /** Admin Home line under draft banner. */
@@ -83,6 +93,8 @@ export function formatPublishSkipAdminLine(opts: {
   probedGames: ProbedGameRow[];
   checkedAt: string;
   reason?: "props" | "credits" | "scheduled";
+  listed?: number;
+  total?: number;
 }): string {
   const n = opts.probedGames.length;
   const tip = new Date(opts.checkedAt);
@@ -94,6 +106,14 @@ export function formatPublishSkipAdminLine(opts: {
   });
   if (opts.reason === "credits") {
     return `Card not published: not enough odds credits (checked ${n} games at ${time})`;
+  }
+  if (
+    opts.reason === "props" &&
+    opts.listed != null &&
+    opts.total != null
+  ) {
+    const need = publishNowRequiredCount(opts.total);
+    return `Card not published: props listed for ${opts.listed}/${opts.total} games, need ${need} (checked ${n} games at ${time})`;
   }
   return `Card not published: props not listed yet (checked ${n} games at ${time})`;
 }
