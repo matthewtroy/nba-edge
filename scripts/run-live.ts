@@ -8,7 +8,14 @@ import {
   fetchPlayerGameLog,
 } from "./fetch/espn.js";
 import { fetchLatestInjuryPdf, parsePdfInjuries } from "./fetch/nba-pdf.js";
-import { injuryReportTimeFromPdfUrl } from "../lib/injury-report-time.js";
+import {
+  mergeOfficialPdfIntoInjuries,
+  officialReportUnappliedAdminLine,
+  shouldWarnOfficialReportUnapplied,
+  slateUsEtGameDates,
+  countRowsMatchedToSlate,
+  type OfficialPdfRow,
+} from "../lib/official-injury-report.js";
 import { shouldPauseOdds } from "../lib/odds.js";
 import { oddsPullReserveCredits, oddsReserveCredits } from "../lib/odds-reserve.js";
 import { sydneyYmd, type OddsBudgetConfig } from "../lib/odds-budget.js";
@@ -18,7 +25,6 @@ import {
   createB2bScoreboardParser,
   previousEtYyyymmdd,
   parseEspnLeagueInjuries,
-  mergeOfficialInjuries,
   parseGameLogsFromEspn,
   parseBoxscore,
   parseQ1FromPlays,
@@ -431,22 +437,34 @@ export async function runLivePipeline(
 
   let nbaOfficialUrl: string | undefined;
   let nbaOfficialLastTriedUrl: string | undefined;
+  let officialParsedRows: OfficialPdfRow[] = [];
+  let baseOfficialReport:
+    | import("../lib/types.js").OfficialReportMeta
+    | undefined;
   try {
-    const pdfOutcome = await fetchLatestInjuryPdf(now);
+    const pdfOutcome = await fetchLatestInjuryPdf(now, {
+      slateEtYmds: slateUsEtGameDates(slate),
+    });
     if (pdfOutcome.ok) {
       const pdf = pdfOutcome.result;
       nbaOfficialUrl = pdf.url;
       sources.nbaOfficial = "ok";
-      const reportTime =
-        injuryReportTimeFromPdfUrl(pdf.url) ?? now.toISOString();
-      const parsed = parsePdfInjuries(pdf.text).map((p) => ({
-        ...p,
-        updatedAt: reportTime,
-        reportTime,
-      }));
-      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup, {
-        officialParsedOk: true,
+      officialParsedRows = parsePdfInjuries(pdf.text);
+      const merged = mergeOfficialPdfIntoInjuries({
+        injuries,
+        officialRows: officialParsedRows,
+        slate,
+        slateByTeam,
+        playerTeamLookup,
+        pdfUrl: pdf.url,
+        fallbackReportTime: now.toISOString(),
       });
+      injuries = merged.injuries;
+      baseOfficialReport = merged.officialReport;
+      if (shouldWarnOfficialReportUnapplied(slate, merged.officialReport, now)) {
+        const line = officialReportUnappliedAdminLine(merged.officialReport);
+        console.warn(`nbaOfficial: ${line}`);
+      }
     } else {
       if (pdfOutcome.blocked403) {
         console.log("nba pdf blocked (403), using ESPN injuries");
@@ -1087,6 +1105,40 @@ export async function runLivePipeline(
       now,
       nbaOfficialUrl,
       nbaOfficialLastTriedUrl,
+      ...(baseOfficialReport
+        ? {
+            officialReport: {
+              ...baseOfficialReport,
+              rowsMatchedToSlate: countRowsMatchedToSlate(
+                officialParsedRows,
+                oneSlate,
+                playerTeamLookup
+              ),
+            },
+            officialReportUnapplied:
+              shouldWarnOfficialReportUnapplied(
+                oneSlate,
+                {
+                  ...baseOfficialReport,
+                  rowsMatchedToSlate: countRowsMatchedToSlate(
+                    officialParsedRows,
+                    oneSlate,
+                    playerTeamLookup
+                  ),
+                },
+                now
+              )
+                ? officialReportUnappliedAdminLine({
+                    ...baseOfficialReport,
+                    rowsMatchedToSlate: countRowsMatchedToSlate(
+                      officialParsedRows,
+                      oneSlate,
+                      playerTeamLookup
+                    ),
+                  })
+                : undefined,
+          }
+        : {}),
       unpulledGameIds: tip ? unpulledBySlateDate.get(tip) : undefined,
       skipOfficialPublish:
         skipOfficialPublish ||

@@ -216,6 +216,13 @@ export interface MultiBet {
 
 export type SourceHealth = "ok" | "stale" | "failed" | "paused";
 
+export interface OfficialReportMeta {
+  url: string;
+  reportTime: string;
+  rowsParsed: number;
+  rowsMatchedToSlate: number;
+}
+
 export interface MetaJson {
   lastUpdated: string;
   oddsLastPulled?: string;
@@ -226,6 +233,9 @@ export interface MetaJson {
   whatChanged?: string[];
   nbaOfficialUrl?: string;
   nbaOfficialLastTriedUrl?: string;
+  officialReport?: OfficialReportMeta;
+  /** Admin Home when official PDF parsed but zero slate roster matches */
+  officialReportUnapplied?: string;
   oddsCoverageNote?: string;
   pricedLegCounts?: Record<string, { total: number; priced: number }>;
   oddsAttachWarnings?: string[];

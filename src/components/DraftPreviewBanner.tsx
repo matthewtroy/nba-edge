@@ -10,10 +10,15 @@ interface Props {
   index: DataIndexFile | null;
   /** Admin-only publish_now / scheduled skip line from meta.json */
   publishSkipReason?: string;
+  officialReportUnapplied?: string;
 }
 
 /** Slim banner for admin-only draft multis / SGMs before official publish. */
-export function DraftPreviewBanner({ index, publishSkipReason }: Props) {
+export function DraftPreviewBanner({
+  index,
+  publishSkipReason,
+  officialReportUnapplied,
+}: Props) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
@@ -59,6 +64,14 @@ export function DraftPreviewBanner({ index, publishSkipReason }: Props) {
           data-testid="publish-skip-reason"
         >
           {publishSkipReason}
+        </p>
+      ) : null}
+      {officialReportUnapplied ? (
+        <p
+          className="text-[11px] text-amber-100/75 mt-1 leading-snug"
+          data-testid="official-report-unapplied"
+        >
+          {officialReportUnapplied}
         </p>
       ) : null}
     </section>

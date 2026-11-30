@@ -146,6 +146,7 @@ export function TodayScreen({
         <DraftPreviewBanner
           index={data.index}
           publishSkipReason={data.meta.publishSkipReason}
+          officialReportUnapplied={data.meta.officialReportUnapplied}
         />
       ) : null}
 

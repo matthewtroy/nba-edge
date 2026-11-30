@@ -74,7 +74,22 @@ export function buildInjuryReportUrl(
   return `${NBA_PDF_BASE}_${ymd}_${hh}${ampm}.pdf`;
 }
 
-/** Newest first; at most 8 fifteen-minute slots. */
+function pushEtSlots(
+  slots: { ymd: string; hour: number; minute: number }[],
+  ymd: string,
+  stopMins: number,
+  step: number,
+  maxSlots: number
+): void {
+  for (let m = stopMins; m >= 0 && slots.length < maxSlots; m -= step) {
+    const hour = Math.floor(m / 60);
+    const minute = m % 60;
+    if (!slotUsesNewFormat(ymd, hour, minute) && minute === 30) continue;
+    slots.push({ ymd, hour, minute });
+  }
+}
+
+/** Newest first; at most 8 fifteen-minute slots from `now` ET and the prior ET day. */
 export function listCandidateSlots(now: Date, maxSlots = 8): { ymd: string; hour: number; minute: number }[] {
   const cur = easternParts(now);
   const curMins = cur.hour * 60 + cur.minute;
@@ -86,14 +101,44 @@ export function listCandidateSlots(now: Date, maxSlots = 8): { ymd: string; hour
     const base = new Date(now.getTime() - dayOff * 86_400_000);
     const { ymd } = easternParts(base);
     const stopMins = dayOff === 0 ? rounded : 24 * 60 - step;
-    for (let m = stopMins; m >= 0 && slots.length < maxSlots; m -= step) {
-      const hour = Math.floor(m / 60);
-      const minute = m % 60;
-      if (!slotUsesNewFormat(ymd, hour, minute) && minute === 30) {
-        continue;
-      }
-      slots.push({ ymd, hour, minute });
-    }
+    pushEtSlots(slots, ymd, stopMins, step, maxSlots);
+  }
+  const seen = new Set<string>();
+  return slots.filter((s) => {
+    const key = `${s.ymd}|${s.hour}|${s.minute}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
+ * Candidate NBA injury PDF slots for US ET game dates on the slate (newest first).
+ * Falls back to `listCandidateSlots(now)` when no game dates are passed.
+ */
+export function listCandidateSlotsForSlate(
+  now: Date,
+  slateEtYmds: string[],
+  maxSlots = 8
+): { ymd: string; hour: number; minute: number }[] {
+  const cur = easternParts(now);
+  const step = cur.ymd >= "2025-12-22" ? 15 : 30;
+  const curMins = cur.hour * 60 + cur.minute;
+  const rounded = Math.floor(curMins / step) * step;
+  const dateSet = new Set(slateEtYmds.length > 0 ? slateEtYmds : [cur.ymd]);
+  dateSet.add(cur.ymd);
+
+  const slots: { ymd: string; hour: number; minute: number }[] = [];
+  pushEtSlots(slots, cur.ymd, rounded, step, maxSlots);
+
+  const others = [...dateSet]
+    .filter((d) => d !== cur.ymd)
+    .sort((a, b) => b.localeCompare(a));
+  for (const ymd of others) {
+    if (slots.length >= maxSlots) break;
+    const stopMins =
+      ymd < cur.ymd ? 24 * 60 - step : ymd > cur.ymd ? 24 * 60 - step : rounded;
+    pushEtSlots(slots, ymd, stopMins, step, maxSlots);
   }
   const seen = new Set<string>();
   return slots.filter((s) => {
@@ -156,11 +201,20 @@ export type PdfFetchOutcome =
   | { ok: true; result: PdfFetchResult }
   | { ok: false; tryLog: PdfTryLog[]; blocked403?: boolean };
 
+export interface FetchInjuryPdfOptions {
+  /** US Eastern YYYY-MM-DD game dates for the slate (not Sydney tip date). */
+  slateEtYmds?: string[];
+}
+
 export async function fetchLatestInjuryPdf(
-  gameDate: Date
+  gameDate: Date,
+  opts?: FetchInjuryPdfOptions
 ): Promise<PdfFetchOutcome> {
   const tryLog: PdfTryLog[] = [];
-  const slots = listCandidateSlots(gameDate, 8);
+  const slots =
+    opts?.slateEtYmds?.length
+      ? listCandidateSlotsForSlate(gameDate, opts.slateEtYmds, 8)
+      : listCandidateSlots(gameDate, 8);
   let forbiddenCount = 0;
 
   for (const slot of slots) {
@@ -226,16 +280,17 @@ export function normalizePdfInjuryText(text: string): string {
     .replace(/\s{2,}/g, " ");
 }
 
-/** Parse "Last,FirstStatus" tuples from flattened PDF text */
+const PDF_PLAYER_RE =
+  /([A-Z][a-z]+(?:II|III|IV|Jr|Sr)?),([A-Z][A-Za-z'’\-\.]*(?:II|III|IV|Jr|Sr)?)(Out|Doubtful|Questionable|Probable|Available)(?=Injury|GLeague|Rest|Personal|Health|Management|Suspension|NOT|$|[^a-z])/g;
+
+/** Parse "Last,FirstStatus" tuples from flattened PDF text (table + legacy CDN shapes). */
 export function parsePdfInjuries(text: string): { name: string; status: string }[] {
   const flat = normalizePdfInjuryText(text);
   const out: { name: string; status: string }[] = [];
   const seen = new Set<string>();
-  const re =
-    /([A-Za-z][A-Za-z'’\-\.]+),([A-Za-z][A-Za-z'’\-\.]*?)(Out|Doubtful|Questionable|Probable|Available)/g;
-  for (const m of flat.matchAll(re)) {
+  for (const m of flat.matchAll(PDF_PLAYER_RE)) {
     const name = `${m[2].trim()} ${m[1].trim()}`.replace(/\s+/g, " ");
-    if (name.length < 4) continue;
+    if (name.length < 3) continue;
     const status = capitalizeStatus(m[3]);
     const key = `${name}|${status}`;
     if (seen.has(key)) continue;

@@ -66,6 +66,8 @@ export interface SlateBundleInput {
   now: Date;
   nbaOfficialUrl?: string;
   nbaOfficialLastTriedUrl?: string;
+  officialReport?: import("../lib/types.js").OfficialReportMeta;
+  officialReportUnapplied?: string;
   unpulledGameIds?: Set<string>;
   skipOfficialPublish?: boolean;
   publishNow?: boolean;
@@ -238,6 +240,10 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     whatChanged,
     ...(input.nbaOfficialUrl ? { nbaOfficialUrl: input.nbaOfficialUrl } : {}),
     ...(input.nbaOfficialLastTriedUrl ? { nbaOfficialLastTriedUrl: input.nbaOfficialLastTriedUrl } : {}),
+    ...(input.officialReport ? { officialReport: input.officialReport } : {}),
+    ...(input.officialReportUnapplied
+      ? { officialReportUnapplied: input.officialReportUnapplied }
+      : {}),
     pricedLegCounts,
     ...(oddsAttachWarnings.length ? { oddsAttachWarnings } : {}),
     ...(multisPayload.gateViolations?.length

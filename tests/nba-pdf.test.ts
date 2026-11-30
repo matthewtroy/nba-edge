@@ -3,6 +3,7 @@ import fs from "fs";
 import {
   buildInjuryReportUrl,
   listCandidateSlots,
+  listCandidateSlotsForSlate,
   normalizePdfInjuryText,
   parsePdfInjuries,
 } from "../scripts/fetch/nba-pdf";
@@ -29,6 +30,23 @@ describe("listCandidateSlots", () => {
     const slots = listCandidateSlots(new Date("2026-11-24T22:00:00Z"), 8);
     expect(slots.length).toBeLessThanOrEqual(8);
     expect(slots.length).toBeGreaterThan(0);
+  });
+});
+
+describe("listCandidateSlotsForSlate", () => {
+  it("prioritizes current ET day then other slate US game dates", () => {
+    const slots = listCandidateSlotsForSlate(
+      new Date("2026-11-30T20:00:00Z"),
+      ["2026-11-30", "2026-12-01"],
+      16
+    );
+    expect(slots.some((s) => s.ymd === "2026-11-30")).toBe(true);
+    const onDec1 = listCandidateSlotsForSlate(
+      new Date("2026-12-01T18:00:00Z"),
+      ["2026-11-30", "2026-12-01"],
+      12
+    );
+    expect(onDec1.some((s) => s.ymd === "2026-12-01")).toBe(true);
   });
 });
 

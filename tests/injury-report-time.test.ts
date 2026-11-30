@@ -14,6 +14,14 @@ describe("injuryReportTimeFromPdfUrl", () => {
     expect(new Date(t!).toISOString()).toMatch(/2026-11-25T/);
   });
 
+  it("parses early-morning _04_45AM filename", () => {
+    const url =
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_04_45AM.pdf";
+    const t = injuryReportTimeFromPdfUrl(url);
+    expect(t).toBeTruthy();
+    expect(new Date(t!).toISOString()).toMatch(/2026-11-30T/);
+  });
+
   it("older reportTime never wins over newer", () => {
     const older: InjuryEntry = {
       playerId: "3136195",

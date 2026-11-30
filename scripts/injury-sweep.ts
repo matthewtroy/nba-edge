@@ -7,11 +7,15 @@ import {
   fetchRoster,
 } from "./fetch/espn.js";
 import { fetchLatestInjuryPdf, parsePdfInjuries } from "./fetch/nba-pdf.js";
-import { injuryReportTimeFromPdfUrl } from "../lib/injury-report-time.js";
+import {
+  mergeOfficialPdfIntoInjuries,
+  officialReportUnappliedAdminLine,
+  shouldWarnOfficialReportUnapplied,
+  slateUsEtGameDates,
+} from "../lib/official-injury-report.js";
 import {
   createB2bScoreboardParser,
   formatYyyymmddInZone,
-  mergeOfficialInjuries,
   parseEspnLeagueInjuries,
 } from "./espn-parse.js";
 import { normalizePlayerName } from "../lib/player-names.js";
@@ -139,18 +143,24 @@ async function fetchInjuriesForSlate(
   injuries = injuries.filter((i) => teamIds.includes(i.teamId));
 
   try {
-    const pdfOutcome = await fetchLatestInjuryPdf(now);
+    const pdfOutcome = await fetchLatestInjuryPdf(now, {
+      slateEtYmds: slateUsEtGameDates(slate),
+    });
     if (pdfOutcome.ok) {
       const pdf = pdfOutcome.result;
-      const reportTime = injuryReportTimeFromPdfUrl(pdf.url) ?? now.toISOString();
-      const parsed = parsePdfInjuries(pdf.text).map((p) => ({
-        ...p,
-        updatedAt: reportTime,
-        reportTime,
-      }));
-      injuries = mergeOfficialInjuries(injuries, parsed, slateByTeam, playerTeamLookup, {
-        officialParsedOk: true,
+      const merged = mergeOfficialPdfIntoInjuries({
+        injuries,
+        officialRows: parsePdfInjuries(pdf.text),
+        slate,
+        slateByTeam,
+        playerTeamLookup,
+        pdfUrl: pdf.url,
+        fallbackReportTime: now.toISOString(),
       });
+      injuries = merged.injuries;
+      if (shouldWarnOfficialReportUnapplied(slate, merged.officialReport, now)) {
+        console.warn(`injury-sweep: ${officialReportUnappliedAdminLine(merged.officialReport)}`);
+      }
     }
   } catch {
     /* NBA PDF optional */

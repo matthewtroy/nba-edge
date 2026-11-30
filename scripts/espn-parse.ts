@@ -1,6 +1,7 @@
 import type { InjuryEntry, InjuryStatus, PlayerGameLog, SlateGame } from "../lib/types.js";
 import { normalizeEspnGameStatus, slateStatusLabel } from "../lib/slate-espn-status.js";
 import { toSydney } from "../lib/sydney.js";
+import { normalizePlayerName } from "../lib/player-names.js";
 
 const STATUS_MAP: Record<string, InjuryStatus> = {
   out: "Out",
@@ -211,13 +212,13 @@ export function mergeOfficialInjuries(
   opts?: { officialParsedOk?: boolean }
 ): InjuryEntry[] {
   const byPlayer = new Map<string, InjuryEntry>();
-  for (const e of espn) byPlayer.set(normalizeName(e.playerName), e);
+  for (const e of espn) byPlayer.set(normalizePlayerName(e.playerName), e);
 
   const officialKeys = new Set<string>();
   for (const o of official) {
-    const key = normalizeName(o.name);
+    const key = normalizePlayerName(o.name);
     officialKeys.add(key);
-    const team = [...playerTeamLookup.entries()].find(([k]) => k === key || o.name.includes(k))?.[1];
+    const team = playerTeamLookup.get(key);
     const existing = byPlayer.get(key);
     const status = mapStatus(o.status);
     const entry: InjuryEntry = {
@@ -233,7 +234,11 @@ export function mergeOfficialInjuries(
     };
     const entryMs = Date.parse(o.reportTime ?? o.updatedAt);
     const existingMs = Date.parse(existing?.reportTime ?? existing?.updatedAt ?? "");
-    if (!existing || entryMs >= existingMs) {
+  const officialWins =
+    !existing ||
+    existing.source === "ESPN" ||
+    (existing.source === "NBA Official" && entryMs >= existingMs);
+  if (officialWins) {
       byPlayer.set(key, entry);
     }
   }
@@ -248,10 +253,6 @@ export function mergeOfficialInjuries(
     }
   }
   return [...byPlayer.values()];
-}
-
-function normalizeName(n: string): string {
-  return n.toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 export function parseGameLogsFromEspn(
