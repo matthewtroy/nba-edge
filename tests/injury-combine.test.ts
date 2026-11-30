@@ -5,10 +5,12 @@ import { describe, expect, it } from "vitest";
 import { applyInjuryRedistribution } from "../lib/injury-redistribution";
 import {
   applyInjuryCombineActuals,
+  appendInjuryCombineLog,
   loadInjuryCombineLog,
   mergeInjuryCombineEntries,
   writeInjuryCombineLog,
 } from "../lib/injury-combine-log";
+import type { InjuryCombineLogEntry } from "../lib/injury-combine-log-ui";
 import { measuredSplitEffect } from "../lib/injury-combine-measured";
 import {
   combineTeammateInjuryReasonForMarket,
@@ -228,6 +230,38 @@ describe("injury combine measured", () => {
     expect(cowardReasons.join(" ")).not.toMatch(/Grant|Jackson/i);
     expect(combineTeammateInjuryReasonForMarket(cowardReasons, "pts")).toBeUndefined();
     expect(combineTeammateInjuryReasonForMarket(cowardReasons, "ast")).toBeUndefined();
+  });
+
+  it("append preserves existing entries and dedupes by slateDate:playerId:stat", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "inj-combine-merge-"));
+    const dataDir = path.join(tmp, "public/data");
+    fs.mkdirSync(dataDir, { recursive: true });
+    const mk = (i: number): InjuryCombineLogEntry => ({
+      slateDate: "2026-11-28",
+      playerId: `p${i}`,
+      playerName: `P${i}`,
+      stat: "pts",
+      outSplits: [],
+      method: "sum",
+      combinedBoost: 1,
+      appliedBoost: 1,
+      loggedAt: new Date().toISOString(),
+    });
+    const existing = Array.from({ length: 15 }, (_, i) => mk(i));
+    writeInjuryCombineLog(
+      path.join(dataDir, "injury-combine-log.json"),
+      { version: 1, entries: existing }
+    );
+    const incoming = [
+      mk(0),
+      mk(99),
+      { ...mk(100), slateDate: "2026-11-30", playerId: "new" },
+    ];
+    appendInjuryCombineLog(tmp, incoming);
+    const loaded = loadInjuryCombineLog(path.join(dataDir, "injury-combine-log.json"));
+    expect(loaded.entries).toHaveLength(17);
+    expect(loaded.entries.some((e) => e.playerId === "new")).toBe(true);
+    expect(loaded.entries.some((e) => e.playerId === "p99")).toBe(true);
   });
 
   it("persist log and settle actual stat", () => {

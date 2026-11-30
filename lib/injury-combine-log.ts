@@ -48,6 +48,17 @@ export function mergeInjuryCombineEntries(
   return { version: 1, entries: [...byKey.values()] };
 }
 
+/** Load existing log under `rootDir/public/data`, merge additions, write. */
+export function appendInjuryCombineLog(
+  rootDir: string,
+  additions: InjuryCombineLogEntry[]
+): void {
+  if (!additions.length) return;
+  const combinePath = path.join(rootDir, "public/data", INJURY_COMBINE_LOG_FILE);
+  const merged = mergeInjuryCombineEntries(loadInjuryCombineLog(combinePath), additions);
+  writeInjuryCombineLog(combinePath, merged);
+}
+
 export function injuryCombineEntryCount(file: InjuryCombineLogFile | null | undefined): number {
   if (!file || !Array.isArray(file.entries)) {
     console.warn("injuryCombineEntryCount: unexpected shape — treating as 0 entries");

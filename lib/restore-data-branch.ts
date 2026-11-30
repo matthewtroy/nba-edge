@@ -10,6 +10,8 @@ export const DATA_BRANCH_ROOT_FILES = [
   "odds-cache.json",
   "index.json",
   "game-log-cache.json",
+  "h2h-season-cache.json",
+  "injury-combine-log.json",
   "injury-status-history.json",
   "notify-state.json",
   "team-ppg-cache.json",

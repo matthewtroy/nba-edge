@@ -5,6 +5,7 @@ import path from "path";
 import { execFileSync } from "child_process";
 import {
   DataBranchRestoreError,
+  DATA_BRANCH_ROOT_FILES,
   DATA_BRANCH_SLATE_DIR_FILES,
   resolveDataGitRef,
   restorePersistedDataFromBranch,
@@ -127,6 +128,52 @@ describe("restorePersistedDataFromBranch", () => {
       return false;
     }
   }
+
+  it("DATA_BRANCH_ROOT_FILES includes persist-guard shrink-checked root JSON", () => {
+    expect(DATA_BRANCH_ROOT_FILES).toEqual(
+      expect.arrayContaining([
+        "game-log-cache.json",
+        "h2h-season-cache.json",
+        "history.json",
+        "injury-combine-log.json",
+        "injury-status-history.json",
+      ])
+    );
+  });
+
+  it("restores injury-combine-log and h2h-season-cache from data branch", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nba-restore-shrinks-"));
+    const repo = path.join(tmp, "repo");
+    try {
+      git(tmp, "init", repo);
+      fs.mkdirSync(path.join(repo, "public/data"), { recursive: true });
+      const base = ["history.json", "odds-cache.json", "index.json", "game-log-cache.json"];
+      for (const name of base) {
+        fs.writeFileSync(path.join(repo, "public/data", name), "{}");
+        git(repo, "add", `public/data/${name}`);
+      }
+      fs.writeFileSync(
+        path.join(repo, "public/data/injury-combine-log.json"),
+        JSON.stringify({ version: 1, entries: Array.from({ length: 15 }, (_, i) => ({ i })) })
+      );
+      fs.writeFileSync(
+        path.join(repo, "public/data/h2h-season-cache.json"),
+        JSON.stringify({ "a|b|2024": { season: 2024, fetchedAt: "2026-01-01T00:00:00Z" } })
+      );
+      git(repo, "add", "public/data/injury-combine-log.json", "public/data/h2h-season-cache.json");
+      git(repo, "-c", "user.email=t@t.com", "-c", "user.name=T", "commit", "-m", "data");
+      git(repo, "branch", "-M", "data");
+      const { restored } = restorePersistedDataFromBranch(repo);
+      expect(restored).toContain("public/data/injury-combine-log.json");
+      expect(restored).toContain("public/data/h2h-season-cache.json");
+      const combine = JSON.parse(
+        fs.readFileSync(path.join(repo, "public/data/injury-combine-log.json"), "utf8")
+      ) as { entries: unknown[] };
+      expect(combine.entries).toHaveLength(15);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 
   it("restores all slate dir files listed for retained dates", () => {
     expect(DATA_BRANCH_SLATE_DIR_FILES).toEqual(

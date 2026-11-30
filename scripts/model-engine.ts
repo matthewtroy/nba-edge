@@ -7,12 +7,7 @@ import type {
   MultiBet,
   MetaJson,
 } from "../lib/types.js";
-import {
-  INJURY_COMBINE_LOG_FILE,
-  loadInjuryCombineLog,
-  mergeInjuryCombineEntries,
-  writeInjuryCombineLog,
-} from "../lib/injury-combine-log.js";
+import { appendInjuryCombineLog } from "../lib/injury-combine-log.js";
 import { perMinuteRates, projectedMinutes, projectBaseline } from "../lib/baseline.js";
 import {
   applyInjuryRedistribution,
@@ -95,6 +90,8 @@ export interface ModelRunInput {
   slateTipDate?: string;
   positionRanks?: PlayerPositionRankMap;
   teamSeasonPpgByTeamId?: Map<string, number>;
+  /** When false (PIT/offline backtest), never write injury-combine-log.json. Default true. */
+  persistInjuryCombineLog?: boolean;
 }
 
 export function runModel(input: ModelRunInput): {
@@ -596,14 +593,9 @@ export function runModel(input: ModelRunInput): {
     formGuardExcludedCount,
   };
 
-  if (input.slateTipDate && allCombineLog.length) {
-    const logPath = path.join(input.rootDir, "public/data", INJURY_COMBINE_LOG_FILE);
+  if (input.persistInjuryCombineLog !== false && input.slateTipDate && allCombineLog.length) {
     try {
-      const merged = mergeInjuryCombineEntries(
-        loadInjuryCombineLog(logPath),
-        allCombineLog
-      );
-      writeInjuryCombineLog(logPath, merged);
+      appendInjuryCombineLog(input.rootDir, allCombineLog);
     } catch (err) {
       console.warn("injury-combine-log: write skipped", err);
     }

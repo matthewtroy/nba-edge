@@ -277,6 +277,7 @@ export function runOfflineSlate(
     positionRanks,
     matchupSignalsEnabled: true,
     slateTipDate: date,
+    persistInjuryCombineLog: false,
   });
 
   return { picks: modelOut.picks, multis: modelOut.multis, slate };
