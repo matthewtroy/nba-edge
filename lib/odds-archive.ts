@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { gzipSync } from "zlib";
+import { gzipSync, gunzipSync } from "zlib";
 
 const ARCHIVE_ROOT = "odds-archive";
 
@@ -82,4 +82,27 @@ export function appendHistoricalOddsArchivePayload(
   const gz = gzipSync(Buffer.from(JSON.stringify(payload), "utf8"));
   fs.writeFileSync(filePath, gz);
   return path.relative(dataRoot, filePath);
+}
+
+export function readHistoricalOddsArchivePayload(
+  dataRoot: string,
+  dateYmd: string,
+  eventId: string
+): unknown | null {
+  const filePath = historicalArchiveAbsPath(dataRoot, dateYmd, eventId);
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(gunzipSync(fs.readFileSync(filePath)).toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+export function listHistoricalArchiveEventIds(dataRoot: string, dateYmd: string): string[] {
+  const dir = path.join(dataRoot, ARCHIVE_ROOT, dateYmd);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((n) => n.startsWith("historical-") && n.endsWith(".json.gz"))
+    .map((n) => n.replace(/^historical-/, "").replace(/\.json\.gz$/, ""));
 }

@@ -142,37 +142,36 @@ function runArmForRange(
   };
 }
 
-function seDiff(a: number, b: number, n: number): number {
-  if (n < 2) return Math.abs(a - b);
-  return Math.abs(a - b) / Math.sqrt(n);
+/** One-SE allowance on a rate/mean difference (conservative floor). */
+function oneSeAllowance(sample: number, scale = 1): number {
+  const n = Math.max(sample, 2);
+  return Math.max(0.01, scale / Math.sqrt(n));
 }
 
 export function decideExperimentalCard(
   live: BacktestArmMetrics,
   exp: BacktestArmMetrics
 ): { experimentalCard: boolean; reason?: string } {
-  if (live.maeOverall > MAE_OVERALL_MAX || live.maeBeneficiaries > MAE_BENEFICIARIES_MAX) {
+  const maeOk =
+    exp.maeOverall <= MAE_OVERALL_MAX && exp.maeBeneficiaries <= MAE_BENEFICIARIES_MAX;
+  if (!maeOk) {
     return {
       experimentalCard: false,
-      reason: `LIVE MAE out of band (overall ${live.maeOverall.toFixed(2)}, ben ${live.maeBeneficiaries.toFixed(2)})`,
+      reason: `EXPERIMENTAL MAE out of band (overall ${exp.maeOverall.toFixed(2)}, ben ${exp.maeBeneficiaries.toFixed(2)}; targets ≤${MAE_OVERALL_MAX}/${MAE_BENEFICIARIES_MAX})`,
     };
   }
-  if (exp.maeOverall > MAE_OVERALL_MAX || exp.maeBeneficiaries > MAE_BENEFICIARIES_MAX) {
+  const roiSe = oneSeAllowance(Math.max(live.valueLegSample, exp.valueLegSample));
+  const pnlSe = oneSeAllowance(Math.max(live.officialBets, exp.officialBets), 2);
+  if (exp.valueLegRoi < live.valueLegRoi - roiSe) {
     return {
       experimentalCard: false,
-      reason: `EXPERIMENTAL MAE out of band (overall ${exp.maeOverall.toFixed(2)}, ben ${exp.maeBeneficiaries.toFixed(2)})`,
+      reason: `EXPERIMENTAL value ROI ${exp.valueLegRoi.toFixed(3)} worse than LIVE ${live.valueLegRoi.toFixed(3)} by more than one SE (${roiSe.toFixed(3)})`,
     };
   }
-  const n = Math.max(live.valueLegSample, exp.valueLegSample, 1);
-  const roiMargin = seDiff(live.valueLegRoi, exp.valueLegRoi, n);
-  const pnlMargin = seDiff(live.officialPnlUnits, exp.officialPnlUnits, Math.max(live.officialBets, 1));
-  if (
-    exp.valueLegRoi < live.valueLegRoi - roiMargin ||
-    exp.officialPnlUnits < live.officialPnlUnits - pnlMargin
-  ) {
+  if (exp.officialPnlUnits < live.officialPnlUnits - pnlSe) {
     return {
       experimentalCard: false,
-      reason: "EXPERIMENTAL worse than LIVE on value ROI or official P&L beyond one SE",
+      reason: `EXPERIMENTAL official P&L ${exp.officialPnlUnits.toFixed(1)}u worse than LIVE ${live.officialPnlUnits.toFixed(1)}u by more than one SE (${pnlSe.toFixed(2)})`,
     };
   }
   return { experimentalCard: true };

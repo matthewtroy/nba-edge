@@ -62,6 +62,22 @@ describe("historical odds request", () => {
     expect(shouldStopOnLowCredits(ODDS_API_STOP_REMAINING - 1)).toBe(true);
     expect(shouldStopOnLowCredits(ODDS_API_STOP_REMAINING)).toBe(false);
   });
+
+  it("parses last-cost header via fetchHistoricalJson", async () => {
+    const { fetchHistoricalJson, parseOddsCreditsLast } = await import(
+      "../lib/historical-odds-request"
+    );
+    const headers = new Headers({
+      "x-requests-remaining": "5000",
+      "x-requests-last": "60",
+    });
+    expect(parseOddsCreditsLast(headers)).toBe(60);
+    const res = await fetchHistoricalJson("https://example.test/odds", async () =>
+      new Response(JSON.stringify({ data: [] }), { status: 200, headers })
+    );
+    expect(res.lastCost).toBe(60);
+    expect(res.remaining).toBe(5000);
+  });
 });
 
 describe("history odds map + archive", () => {
@@ -150,6 +166,7 @@ describe("backfill run with mocks", () => {
   });
 
   it("stops when credits low", async () => {
+    // Tip in Sydney on 2026-11-07 (AEDT = UTC+11): 10:00 Sydney = 23:00Z previous day.
     const game: SlateGame = {
       id: "g1",
       startTime: "2026-11-06T23:00:00.000Z",
@@ -167,14 +184,24 @@ describe("backfill run with mocks", () => {
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
-        json: { data: [{ id: "oev", home_team: "Los Angeles Lakers", away_team: "Boston Celtics", commence_time: game.startTime }] },
+        json: {
+          data: [
+            {
+              id: "oev",
+              home_team: "Los Angeles Lakers",
+              away_team: "Boston Celtics",
+              commence_time: game.startTime,
+            },
+          ],
+        },
         remaining: ODDS_API_STOP_REMAINING - 5,
+        lastCost: 1,
       });
     const report = await runHistoryBackfill({
       dataRoot: tmp,
       apiKey: "k",
-      from: "2026-11-06",
-      to: "2026-11-06",
+      from: "2026-11-07",
+      to: "2026-11-07",
       deps: {
         fetchScoreboard: async () => ({
           events: [
@@ -186,8 +213,16 @@ describe("backfill run with mocks", () => {
                   id: "c1",
                   date: game.startTime,
                   competitors: [
-                    { id: "13", homeAway: "home", team: { id: "13", displayName: "Los Angeles Lakers" } },
-                    { id: "2", homeAway: "away", team: { id: "2", displayName: "Boston Celtics" } },
+                    {
+                      id: "13",
+                      homeAway: "home",
+                      team: { id: "13", displayName: "Los Angeles Lakers" },
+                    },
+                    {
+                      id: "2",
+                      homeAway: "away",
+                      team: { id: "2", displayName: "Boston Celtics" },
+                    },
                   ],
                 },
               ],

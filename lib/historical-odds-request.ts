@@ -41,6 +41,13 @@ export function parseOddsCreditsRemaining(headers: Headers): number | undefined 
   return Number.isFinite(n) ? n : undefined;
 }
 
+export function parseOddsCreditsLast(headers: Headers): number | undefined {
+  const raw = headers.get("x-requests-last");
+  if (raw == null || raw === "") return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
+}
+
 export function shouldStopOnLowCredits(remaining: number | undefined): boolean {
   return remaining != null && remaining < ODDS_API_STOP_REMAINING;
 }
@@ -50,6 +57,7 @@ export type HistoricalFetchResult = {
   status: number;
   json: unknown;
   remaining?: number;
+  lastCost?: number;
 };
 
 export async function fetchHistoricalJson(
@@ -58,11 +66,12 @@ export async function fetchHistoricalJson(
 ): Promise<HistoricalFetchResult> {
   const res = await fetchImpl(url, { cache: "no-store" });
   const remaining = parseOddsCreditsRemaining(res.headers);
+  const lastCost = parseOddsCreditsLast(res.headers);
   let json: unknown = null;
   try {
     json = await res.json();
   } catch {
     json = null;
   }
-  return { ok: res.ok, status: res.status, json, remaining };
+  return { ok: res.ok, status: res.status, json, remaining, lastCost };
 }

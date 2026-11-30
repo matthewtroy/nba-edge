@@ -1,4 +1,3 @@
-import path from "path";
 import type { SlateGame } from "./types.js";
 import { resolveBackfillRange } from "./backfill-history-range.js";
 import {
@@ -10,6 +9,8 @@ import {
 import {
   appendHistoricalOddsArchivePayload,
   historicalArchiveExists,
+  listHistoricalArchiveEventIds,
+  readHistoricalOddsArchivePayload,
 } from "./odds-archive.js";
 import {
   historyOddsExists,
@@ -23,7 +24,9 @@ import {
   createB2bScoreboardParser,
   dateFromYyyymmddEt,
   formatYyyymmddInZone,
+  previousEtYyyymmdd,
 } from "../scripts/espn-parse.js";
+import { sydneyTipDate } from "./slate-today.js";
 
 const ET = "America/New_York";
 
@@ -50,12 +53,71 @@ export type BackfillReport = {
 };
 
 function gamesOnSlateDate(games: SlateGame[], slateYmd: string): SlateGame[] {
-  return games.filter((g) => g.startTime.slice(0, 10) === slateYmd);
+  return games.filter((g) => sydneyTipDate(g.startTime) === slateYmd);
 }
 
 function snapshotIsoBeforeTip(tipIso: string, minutesBefore = 60): string {
   const ms = Date.parse(tipIso) - minutesBefore * 60_000;
   return new Date(ms).toISOString();
+}
+
+function creditDelta(res: { lastCost?: number; remaining?: number }, prevRemaining?: number): number {
+  if (res.lastCost != null && Number.isFinite(res.lastCost)) return Math.max(0, res.lastCost);
+  if (prevRemaining != null && res.remaining != null && prevRemaining >= res.remaining) {
+    return prevRemaining - res.remaining;
+  }
+  return 1;
+}
+
+function oddsPayloadFromArchive(raw: unknown): unknown | null {
+  if (!raw || typeof raw !== "object") return null;
+  const row = raw as { data?: unknown };
+  if (row.data && typeof row.data === "object" && "data" in (row.data as object)) {
+    return (row.data as { data?: unknown }).data ?? row.data;
+  }
+  if (row.data) return row.data;
+  return raw;
+}
+
+async function loadGamesForSlateDate(
+  slateYmd: string,
+  fetchScoreboard: BackfillDeps["fetchScoreboard"],
+  b2b: ReturnType<typeof createB2bScoreboardParser>
+): Promise<SlateGame[]> {
+  const slateUtc = slateYmdToUtcDate(slateYmd);
+  const etPrimary = formatYyyymmddInZone(slateUtc, ET);
+  const etPrev = previousEtYyyymmdd(etPrimary);
+  const etNext = formatYyyymmddInZone(
+    new Date(slateUtc.getTime() + 86_400_000),
+    ET
+  );
+  const etDays = [...new Set([etPrev, etPrimary, etNext])];
+  const merged: SlateGame[] = [];
+  const seen = new Set<string>();
+  for (const etYmd of etDays) {
+    try {
+      const board = await fetchScoreboard(dateFromYyyymmddEt(etYmd));
+      const parsed = await b2b.parseScoreboardForEtDay(etYmd, board);
+      for (const g of parsed) {
+        if (seen.has(g.id)) continue;
+        seen.add(g.id);
+        merged.push(g);
+      }
+    } catch {
+      /* optional board day */
+    }
+  }
+  return gamesOnSlateDate(merged, slateYmd);
+}
+
+function rebuildPayloadsFromArchives(dataRoot: string, slateYmd: string): unknown[] {
+  const payloads: unknown[] = [];
+  for (const eventId of listHistoricalArchiveEventIds(dataRoot, slateYmd)) {
+    const raw = readHistoricalOddsArchivePayload(dataRoot, slateYmd, eventId);
+    const inner = oddsPayloadFromArchive(raw);
+    if (inner) payloads.push(inner);
+  }
+  return payloads;
 }
 
 export async function runHistoryBackfill(input: {
@@ -73,6 +135,7 @@ export async function runHistoryBackfill(input: {
   const days: BackfillDayReport[] = [];
   let totalCredits = 0;
   let stopAll = false;
+  let remaining: number | undefined;
 
   for (const slateYmd of range.dates) {
     if (stopAll) break;
@@ -85,30 +148,32 @@ export async function runHistoryBackfill(input: {
     if (historyOddsExists(input.dataRoot, slateYmd)) {
       day.skipped = true;
       days.push(day);
+      console.log(`backfill ${slateYmd}: skip (odds.json present)`);
       continue;
     }
 
-    const slateUtc = slateYmdToUtcDate(slateYmd);
-    const etYmd = formatYyyymmddInZone(slateUtc, ET);
-    let board: unknown;
-    try {
-      board = await input.deps.fetchScoreboard(dateFromYyyymmddEt(etYmd));
-    } catch {
+    if (shouldStopOnLowCredits(remaining)) {
+      day.stoppedLowCredits = true;
+      stopAll = true;
       days.push(day);
-      continue;
+      break;
     }
-    const parsed = await b2b.parseScoreboardForEtDay(etYmd, board);
-    const games = gamesOnSlateDate(parsed, slateYmd);
-    day.games = games.length;
 
+    const games = await loadGamesForSlateDate(slateYmd, input.deps.fetchScoreboard, b2b);
+    day.games = games.length;
     const payloads: unknown[] = [];
-    let remaining: number | undefined;
 
     for (const game of games) {
+      if (shouldStopOnLowCredits(remaining)) {
+        day.stoppedLowCredits = true;
+        stopAll = true;
+        break;
+      }
       const snapIso = snapshotIsoBeforeTip(game.startTime);
       const eventsRes = await input.deps.fetchJson(historicalEventsUrl(input.apiKey, snapIso));
-      day.creditsUsed += 1;
+      const beforeEvents = remaining;
       remaining = eventsRes.remaining ?? remaining;
+      day.creditsUsed += creditDelta(eventsRes, beforeEvents);
       if (shouldStopOnLowCredits(remaining)) {
         day.stoppedLowCredits = true;
         stopAll = true;
@@ -120,13 +185,21 @@ export async function runHistoryBackfill(input: {
       };
       const eventId = matchOddsEventIdForGame(game, body.data ?? []);
       if (!eventId) continue;
-      if (historicalArchiveExists(input.dataRoot, slateYmd, eventId)) continue;
+
+      if (historicalArchiveExists(input.dataRoot, slateYmd, eventId)) {
+        const archived = oddsPayloadFromArchive(
+          readHistoricalOddsArchivePayload(input.dataRoot, slateYmd, eventId)
+        );
+        if (archived) payloads.push(archived);
+        continue;
+      }
 
       const oddsRes = await input.deps.fetchJson(
         historicalEventOddsUrl(input.apiKey, eventId, snapIso)
       );
-      day.creditsUsed += 1;
+      const beforeOdds = remaining;
       remaining = oddsRes.remaining ?? remaining;
+      day.creditsUsed += creditDelta(oddsRes, beforeOdds);
       if (shouldStopOnLowCredits(remaining)) {
         day.stoppedLowCredits = true;
         stopAll = true;
@@ -135,13 +208,21 @@ export async function runHistoryBackfill(input: {
       if (!oddsRes.ok || !oddsRes.json) continue;
       const archivePayload = { pulledAt: snapIso, eventId, gameId: game.id, data: oddsRes.json };
       appendHistoricalOddsArchivePayload(input.dataRoot, slateYmd, eventId, archivePayload);
-      const inner = (oddsRes.json as { data?: unknown }).data ?? oddsRes.json;
+      const inner = oddsPayloadFromArchive(oddsRes.json) ?? oddsRes.json;
       payloads.push(inner);
     }
 
-    if (payloads.length) {
-      const { all } = extractOddsBundles(payloads);
+    const mergedPayloads =
+      payloads.length > 0 ? payloads : rebuildPayloadsFromArchives(input.dataRoot, slateYmd);
+    if (mergedPayloads.length) {
+      const { all } = extractOddsBundles(mergedPayloads);
       writeHistoryOddsMap(input.dataRoot, slateYmd, all);
+      console.log(
+        `backfill ${slateYmd}: wrote odds.json · games=${games.length} · lines=${all.size} · credits≈${day.creditsUsed}` +
+          (remaining != null ? ` · remaining=${remaining}` : "")
+      );
+    } else {
+      console.log(`backfill ${slateYmd}: no odds payloads · games=${games.length}`);
     }
 
     try {

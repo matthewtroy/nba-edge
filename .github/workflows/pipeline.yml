@@ -79,7 +79,8 @@ permissions:
 jobs:
   pipeline:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Backfill ranges can exceed the normal 45m pipeline window.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
