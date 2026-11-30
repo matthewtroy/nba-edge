@@ -13,6 +13,8 @@ import {
   recordInjuryStatusChanges,
   writeInjuryStatusHistoryFile,
 } from "./injury-status-history.js";
+import { dedupeInjurySlateRows } from "./injury-slate-merge.js";
+import { readRostersFile, rosterIndexFromFile } from "./rosters-file.js";
 
 export function prepareInjuriesForPersist(
   rootOutDir: string,
@@ -25,7 +27,10 @@ export function prepareInjuriesForPersist(
   const cache = loadGameLogCache(rootOutDir);
   const ctx = buildInjuryStatusMetaContext(cache, teamPlayerIdsByTeam);
   ctx.sweepIso = sweepIso;
-  const injuries = applyInjuryStatusMeta(previous, incoming, ctx);
+  const rosterIndex = rosterIndexFromFile(readRostersFile(rootOutDir));
+  const dedupedIncoming = dedupeInjurySlateRows(incoming, rosterIndex);
+  const withMeta = applyInjuryStatusMeta(previous, dedupedIncoming, ctx);
+  const injuries = dedupeInjurySlateRows(withMeta, rosterIndex);
   const historyPath = path.join(rootOutDir, INJURY_STATUS_HISTORY_FILE);
   let statusHistory = loadInjuryStatusHistoryFile(historyPath);
   statusHistory = recordInjuryStatusChanges(statusHistory, {

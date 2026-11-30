@@ -24,7 +24,8 @@ export function gameListRowLabel(game: SlateGame): string {
 export function gameSgmAsMulti(
   card: GameSgmCard,
   game: SlateGame,
-  catalog?: PickLeg[]
+  catalog?: PickLeg[],
+  opts?: { lockBookie?: boolean; exactLine?: boolean }
 ): MultiBet {
   const pool = catalog ?? card.legs;
   const p = card.legs.reduce((acc, l) => acc * l.probability, 1);
@@ -38,12 +39,16 @@ export function gameSgmAsMulti(
           card.style
         )
       : GAMES_TAB_SGM_RULES;
-  const resolved = bestEdgeMultiQuote(card.legs, {
-    buildBookie: card.bestBookie,
-    catalog: pool,
-    legQualifies: (leg, bookie) =>
-      qualifiesGamesTabSgmLeg(leg, bookie, DEFAULT_MIN_EDGE, pool, legRules),
-  });
+  const exactLine = opts?.exactLine ?? true;
+  const resolved = opts?.lockBookie
+    ? { bookie: card.bestBookie, total: card.bestTotal }
+    : bestEdgeMultiQuote(card.legs, {
+        buildBookie: card.bestBookie,
+        catalog: pool,
+        exactLine,
+        legQualifies: (leg, bookie) =>
+          qualifiesGamesTabSgmLeg(leg, bookie, DEFAULT_MIN_EDGE, pool, legRules),
+      });
   const bestBookie = resolved?.bookie ?? card.bestBookie;
   const bestTotal = resolved?.total ?? card.bestTotal;
   const bookieTotals = catalog ? bookieTotalsForLegs(card.legs) : { [bestBookie]: bestTotal };

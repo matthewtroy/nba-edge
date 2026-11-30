@@ -4,6 +4,10 @@ import {
   injuryEntryRecencyMs,
   newerInjuryEntry,
 } from "./injury-report-time.js";
+import {
+  dedupeInjurySlateRows,
+  injurySlateMergeKey,
+} from "./injury-slate-merge.js";
 
 function tipMsForGame(slate: SlateGame[], gameId: string): number | null {
   const g = slate.find((x) => x.id === gameId);
@@ -79,19 +83,11 @@ export function freezeInjuriesAtTip(
   return out;
 }
 
-/** Dedupe key for injury rows; some feed rows have no playerId. */
+/** Dedupe key for injury rows (team + normalized name). */
 export function injuryRowKey(entry: InjuryEntry): string {
-  return entry.playerId || `${entry.teamId}:${entry.playerName}`;
+  return injurySlateMergeKey(entry);
 }
 
-export function mergeInjuriesReportTime(
-  rows: InjuryEntry[]
-): InjuryEntry[] {
-  const map = new Map<string, InjuryEntry>();
-  for (const entry of rows) {
-    const key = injuryRowKey(entry);
-    const prev = map.get(key);
-    map.set(key, prev ? newerInjuryEntry(entry, prev) : entry);
-  }
-  return [...map.values()];
+export function mergeInjuriesReportTime(rows: InjuryEntry[]): InjuryEntry[] {
+  return dedupeInjurySlateRows(rows);
 }

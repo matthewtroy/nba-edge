@@ -2,6 +2,11 @@ import type { PickLeg } from "./types.js";
 import { canonBookiePrices } from "./bookie-totals.js";
 import { bookieShortDisplayName, bookieTieKey, bookieTieRank } from "./bookie-display.js";
 import { AU_BOOKMAKERS } from "./types.js";
+import { edgeFairPrice } from "./leg-edge-fair.js";
+import {
+  bookieHighProbMeetsFair,
+  bookiePriceMeetsMinEdge,
+} from "./pricing-config.js";
 
 export interface BestLineBookieChip {
   bookie: string;
@@ -51,6 +56,44 @@ export function bestExactLineAuPriceExBet365(
 }
 
 /** Best AU price at this leg's line; ties break on bookie order, label is short name only. */
+/** Decimal price at this leg's exact line for one AU bookie (no nearest rung). */
+export function legExactLinePriceAtBookie(
+  leg: PickLeg,
+  bookie: string
+): number | undefined {
+  const key = bookieTieKey(bookie);
+  for (const e of pricedEntriesAtExactLine(leg)) {
+    if (bookieTieKey(e.key) === key) return e.price;
+  }
+  return undefined;
+}
+
+/** Product of exact-line leg prices; undefined if any leg missing at the bookie. */
+export function combinedExactLineAtBookie(
+  legs: PickLeg[],
+  bookie: string
+): number | undefined {
+  if (!legs.length) return undefined;
+  let total = 1;
+  for (const leg of legs) {
+    const p = legExactLinePriceAtBookie(leg, bookie);
+    if (p == null || p <= 1) return undefined;
+    total *= p;
+  }
+  return total;
+}
+
+export function legMeetsExactLineBookieEdge(
+  leg: PickLeg,
+  bookie: string
+): boolean {
+  const price = legExactLinePriceAtBookie(leg, bookie);
+  if (price == null || price <= 1) return false;
+  const fair = edgeFairPrice(leg);
+  if (bookiePriceMeetsMinEdge(price, fair)) return true;
+  return bookieHighProbMeetsFair(price, fair, leg.probability);
+}
+
 export function bestLineBookieChip(leg: PickLeg): BestLineBookieChip | null {
   const entries = pricedEntriesAtExactLine(leg);
   if (!entries.length) return null;

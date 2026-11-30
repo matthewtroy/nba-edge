@@ -124,12 +124,23 @@ export function pickGameSgmLegsWithReason(
   const band = formatOddsBand(oddsMin, oddsMax);
 
   const minLegs = rules.minLegs;
+  let maxPool = 0;
+  let maxPoolBookie = "";
+  for (const bookie of bookiesByCoverage(eligible)) {
+    const n = eligible.filter((l) =>
+      qualifiesGamesTabSgmLeg(l, bookie, minEdgeFraction, pool, rules)
+    ).length;
+    if (n > maxPool) {
+      maxPool = n;
+      maxPoolBookie = bookie;
+    }
+  }
   if (eligible.length < minLegs) {
     return {
       legs: [],
       bookie: "",
       total: 0,
-      reason: plainEnglishGamesSgmReason(label, band, eligible.length, 0, rules),
+      reason: plainEnglishGamesSgmReason(label, band, maxPool, 0, rules),
     };
   }
 
@@ -141,8 +152,6 @@ export function pickGameSgmLegsWithReason(
     edge: number;
     valueCount: number;
   } | null = null;
-  let maxPool = 0;
-  let maxPoolBookie = "";
   let inBandAttempts = 0;
 
   for (const bookie of bookiesByCoverage(eligible)) {
@@ -216,6 +225,7 @@ export function pickGameSgmLegsWithReason(
   const resolved = bestEdgeMultiQuote(bestAcross.legs, {
     buildBookie: bestAcross.bookie,
     catalog: pool,
+    exactLine: true,
     legQualifies: (leg, bookie) =>
       qualifiesGamesTabSgmLeg(leg, bookie, minEdgeFraction, pool, rules),
   });

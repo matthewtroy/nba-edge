@@ -181,7 +181,8 @@ describe("item 2: Games tab SGMs backfilled from pre-tip, settled, in Other bets
     const frozen = freezeGamesSgms([sas.game], sas.picks);
     const top = frozen.bets.find((b) => b.filter === "1.5–4" && b.style === "value")!;
     expect(top.filter).toBe("1.5–4");
-    expect(top).toMatchObject({ bookie: "Neds", total: 3.56, stakeUnits: 1 });
+    expect(top).toMatchObject({ bookie: "Neds", stakeUnits: 1 });
+    expect(top.total).toBeCloseTo(3.56, 2);
     const allWon = new Map(frozen.bets.flatMap((b) => b.legs).map((id) => [id, "won" as const]));
     const [row] = settleGamesSgms("2026-11-26", { ...frozen, bets: [top] }, allWon);
     expect(row?.result).toBe("won");
@@ -282,7 +283,7 @@ describe("item 3: Injuries tab shows today's teams after tip", () => {
     const a = { playerName: "A", teamId: "1", teamName: "T", gameId: "g", status: "Out", source: "ESPN", updatedAt: "2026-11-25T00:00Z" } as InjuryEntry;
     const b = { ...a, playerName: "B" };
     expect(mergeInjuriesReportTime([a, b])).toHaveLength(2);
-    expect(injuryRowKey(a)).toBe("1:A");
+    expect(injuryRowKey(a)).toBe("1|a");
   });
 });
 

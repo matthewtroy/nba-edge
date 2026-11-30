@@ -34,6 +34,8 @@ import {
 import { writeInjuryStatusHistoryFile } from "../lib/injury-status-history.js";
 import { mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
+import { dedupeInjurySlateRows } from "../lib/injury-slate-merge.js";
+import { readRostersFile, rosterIndexFromFile } from "../lib/rosters-file.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -217,7 +219,11 @@ async function main(): Promise<void> {
       fs.writeFileSync(path.join(outSlateDir, "slate.json"), JSON.stringify(games, null, 2));
     }
     const teams = slateTeamIds(games);
-    const merged = mergeInjuriesReportTime(injuriesAll.filter((i) => teams.has(i.teamId)));
+    const rosterIndex = rosterIndexFromFile(readRostersFile(outDir));
+    const merged = dedupeInjurySlateRows(
+      mergeInjuriesReportTime(injuriesAll.filter((i) => teams.has(i.teamId))),
+      rosterIndex
+    );
     const priorPath = path.join(outSlateDir, "injuries.json");
     const prior = fs.existsSync(priorPath)
       ? (JSON.parse(fs.readFileSync(priorPath, "utf8")) as InjuryEntry[])

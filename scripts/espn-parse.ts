@@ -2,6 +2,11 @@ import type { InjuryEntry, InjuryStatus, PlayerGameLog, SlateGame } from "../lib
 import { normalizeEspnGameStatus, slateStatusLabel } from "../lib/slate-espn-status.js";
 import { toSydney } from "../lib/sydney.js";
 import { normalizePlayerName } from "../lib/player-names.js";
+import {
+  dedupeInjurySlateRows,
+  injurySlateMergeKey,
+  isResolvedPlayerId,
+} from "../lib/injury-slate-merge.js";
 
 const STATUS_MAP: Record<string, InjuryStatus> = {
   out: "Out",
@@ -211,48 +216,48 @@ export function mergeOfficialInjuries(
   playerTeamLookup: Map<string, { teamId: string; teamName: string; playerId?: string }>,
   opts?: { officialParsedOk?: boolean }
 ): InjuryEntry[] {
-  const byPlayer = new Map<string, InjuryEntry>();
-  for (const e of espn) byPlayer.set(normalizePlayerName(e.playerName), e);
-
   const officialKeys = new Set<string>();
+  const officialRows: InjuryEntry[] = [];
   for (const o of official) {
-    const key = normalizePlayerName(o.name);
-    officialKeys.add(key);
-    const team = playerTeamLookup.get(key);
-    const existing = byPlayer.get(key);
-    const status = mapStatus(o.status);
-    const entry: InjuryEntry = {
-      playerId: existing?.playerId ?? team?.playerId ?? key,
+    const nameKey = normalizePlayerName(o.name);
+    officialKeys.add(nameKey);
+    const team = playerTeamLookup.get(nameKey);
+    const existing = espn.find((e) => injurySlateMergeKey(e) === injurySlateMergeKey({
+      teamId: team?.teamId ?? "",
       playerName: o.name,
-      teamId: existing?.teamId ?? team?.teamId ?? "",
+      playerId: "",
+    })) ?? espn.find((e) => normalizePlayerName(e.playerName) === nameKey);
+    const status = mapStatus(o.status);
+    const teamId = existing?.teamId ?? team?.teamId ?? "";
+    const playerId =
+      (existing?.playerId && isResolvedPlayerId(existing.playerId) && existing.playerId) ||
+      (team?.playerId && isResolvedPlayerId(team.playerId) ? team.playerId : "") ||
+      (existing?.playerId && isResolvedPlayerId(existing.playerId) ? existing.playerId : "");
+    officialRows.push({
+      playerId: playerId || "",
+      playerName: o.name,
+      teamId,
       teamName: existing?.teamName ?? team?.teamName ?? "",
-      gameId: existing?.gameId ?? slateByTeam.get(existing?.teamId ?? team?.teamId ?? "") ?? "",
+      gameId: existing?.gameId ?? slateByTeam.get(teamId) ?? "",
       status,
       source: "NBA Official",
       updatedAt: o.updatedAt,
       reportTime: o.reportTime,
-    };
-    const entryMs = Date.parse(o.reportTime ?? o.updatedAt);
-    const existingMs = Date.parse(existing?.reportTime ?? existing?.updatedAt ?? "");
-  const officialWins =
-    !existing ||
-    existing.source === "ESPN" ||
-    (existing.source === "NBA Official" && entryMs >= existingMs);
-  if (officialWins) {
-      byPlayer.set(key, entry);
-    }
+    });
   }
 
+  let merged = dedupeInjurySlateRows([...espn, ...officialRows]);
+
   if (opts?.officialParsedOk) {
-    for (const [key, row] of byPlayer) {
-      if (officialKeys.has(key)) continue;
-      if (row.source !== "ESPN") continue;
+    merged = merged.map((row) => {
+      if (officialKeys.has(normalizePlayerName(row.playerName))) return row;
+      if (row.source !== "ESPN") return row;
       const flags = new Set(row.adminFlags ?? []);
       flags.add(NOT_ON_OFFICIAL_REPORT_FLAG);
-      byPlayer.set(key, { ...row, adminFlags: [...flags] });
-    }
+      return { ...row, adminFlags: [...flags] };
+    });
   }
-  return [...byPlayer.values()];
+  return merged;
 }
 
 export function parseGameLogsFromEspn(

@@ -67,7 +67,7 @@ describe("games SGM", () => {
     });
     expect(text).toContain("SGMs");
     expect(text).toMatch(
-      /SGM @|not enough starter legs|nothing fits|No game SGM/i
+      /SGM @|not enough starter legs|nothing fits|No game SGM|paying fair or better/i
     );
   });
 });

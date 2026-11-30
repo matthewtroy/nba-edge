@@ -346,9 +346,12 @@ export function plainEnglishGamesSgmReason(
   rules: GamesTabSgmLegRules = GAMES_TAB_SGM_RULES
 ): string {
   if (eligibleCount < rules.minLegs) {
-    const legBand = rules.roughie
-      ? `Roughie mix (normal $${rules.normalMin ?? ROUGHIE_NORMAL_MIN}–$${rules.normalMax ?? ROUGHIE_NORMAL_MAX}, up to ${rules.maxRoughieLegs ?? ROUGHIE_MAX_ROUGHIE_LEGS} legs $${ROUGHIE_LEG_MIN}–$${ROUGHIE_LEG_MAX})`
-      : "this bookie band";
+    if (!rules.roughie) {
+      const need = rules.minLegs;
+      const legWord = eligibleCount === 1 ? "leg is" : "legs are";
+      return `${gameLabel}: Only ${eligibleCount} ${legWord} paying fair or better at one bookie (need ${need}).`;
+    }
+    const legBand = `Roughie mix (normal $${rules.normalMin ?? ROUGHIE_NORMAL_MIN}–$${rules.normalMax ?? ROUGHIE_NORMAL_MAX}, up to ${rules.maxRoughieLegs ?? ROUGHIE_MAX_ROUGHIE_LEGS} legs $${ROUGHIE_LEG_MIN}–$${ROUGHIE_LEG_MAX})`;
     return `${gameLabel}: not enough starter legs priced for ${legBand}.`;
   }
   if (inBandAttempts === 0) {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { mergeViewerBundleOnRefresh } from "@lib/viewer-bundle-freeze";
 import { freezeInjuriesAtTip } from "@lib/injury-tip-freeze";
 import { mergeInjuriesReportTime } from "@lib/injury-tip-freeze";
+import { dedupeInjurySlateRows } from "@lib/injury-slate-merge";
 import type {
   SlateGame,
   InjuryEntry,
@@ -149,7 +150,7 @@ export function useData(selectedDate: string): DataBundle {
           let slateOut = slate;
           let picksOut = picks;
           let multisOut = bets;
-          let injuriesOut = mergeInjuriesReportTime(injuries);
+          let injuriesOut = dedupeInjurySlateRows(mergeInjuriesReportTime(injuries));
           if (
             prev &&
             prev.date === date &&

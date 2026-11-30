@@ -507,9 +507,11 @@ describe("prod fix pass 5 — Games tab SGMs freeze at publish", () => {
       "10–20",
       "20–50",
     ]);
-    expect(low).toMatchObject({ game: "MIA @ PHI", bookie: "Ladbrokes", total: 3.45, stakeUnits: 1 });
+    expect(low).toMatchObject({ game: "MIA @ PHI", bookie: "Ladbrokes", stakeUnits: 1 });
+    expect(low.total).toBeCloseTo(3.45, 2);
     expect(low.legs).toEqual(["4601025-3pm-2", "4431678-ast-5"]);
-    expect(high).toMatchObject({ bookie: "Ladbrokes", total: 20.15, stakeUnits: 0.5 });
+    expect(high).toMatchObject({ bookie: "Ladbrokes", stakeUnits: 0.5 });
+    expect(high.total).toBeCloseTo(20.15, 2);
     for (const id of [...low.legs, ...high.legs]) expect(frozen.legSnapshots[id]).toBeDefined();
   });
 

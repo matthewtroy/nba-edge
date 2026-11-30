@@ -3,9 +3,11 @@ import type { DataBundle } from "../hooks/useData";
 import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { InjuryEntry, PickLeg, ReasonAtTipSnapshot, SlateGame } from "@lib/types";
 import type { LegTapHandler } from "@lib/leg-sheet-open";
-import { gameSgmBlocks } from "@lib/games-sgm";
-import { frozenGameSgmBlocks } from "@lib/games-sgm-freeze";
 import { gameSgmAsMulti, gameListRowLabel } from "@lib/games-sgm-ui";
+import {
+  gameSgmUseFrozenPublish,
+  gameSgmViewerBlocks,
+} from "@lib/games-sgm-viewer";
 import { gamesForGamesTab } from "@lib/slate-game-ui";
 import {
   PRICES_PENDING_LABEL,
@@ -109,21 +111,32 @@ export function GamesScreen({
     [bestSgmMulti, picksById]
   );
 
+  const viewerNow = useMemo(() => new Date(), [data.meta.lastUpdated, liveTracking.snapshot]);
   const blocks = useMemo(
     () =>
-      frozenGamesSgms && !roughiesOn
-        ? frozenGameSgmBlocks(activeSlate, frozenGamesSgms, preset, picksById, style)
-        : gameSgmBlocks(
-            activeSlate,
-            data.picks,
-            multis,
-            picksById,
-            preset.min,
-            preset.max,
-            roughiesOn,
-            style
-          ),
-    [activeSlate, data.picks, multis, picksById, preset, roughiesOn, frozenGamesSgms, style]
+      gameSgmViewerBlocks(
+        activeSlate,
+        data.picks,
+        multis,
+        picksById,
+        preset,
+        roughiesOn,
+        style,
+        useOfficial ? frozenGamesSgms : undefined,
+        viewerNow
+      ),
+    [
+      activeSlate,
+      data.picks,
+      multis,
+      picksById,
+      preset,
+      roughiesOn,
+      frozenGamesSgms,
+      style,
+      useOfficial,
+      viewerNow,
+    ]
   );
 
   const built = useMemo(() => blocks.filter((b) => b.card), [blocks]);
@@ -265,7 +278,15 @@ export function GamesScreen({
           const isTabBestSgm =
             game.id === bestSgmGameId &&
             gameSgmCardMatchesBestSgm(card, bestSgmMulti);
-          const multi = gameSgmAsMulti(card, game, data.picks);
+          const lockPublish = Boolean(
+            useOfficial &&
+              frozenGamesSgms &&
+              gameSgmUseFrozenPublish(game, viewerNow, frozenGamesSgms)
+          );
+          const multi = gameSgmAsMulti(card, game, data.picks, {
+            lockBookie: lockPublish,
+            exactLine: true,
+          });
           const gameLiveBetView = liveBetView(
             legStatesForMulti(multi, liveTracking.legViews)
           );
@@ -326,7 +347,11 @@ export function GamesScreen({
                 fairOnly={slateFairOnly && !adminDraftPreview}
                 oddsNote={oddsNote}
                 hideBookieSelect={slateFairOnly && !adminDraftPreview}
-                lockedBookie={adminDraftPreview && multi.bestBookie ? multi.bestBookie : undefined}
+                lockedBookie={
+                  lockPublish || (adminDraftPreview && multi.bestBookie)
+                    ? card.bestBookie
+                    : undefined
+                }
                 officialDisplayOnly={adminDraftPreview && !slateFairOnly}
                 disableShare={adminDraftPreview}
                 liveCatalog={data.picks}

@@ -1,6 +1,11 @@
 import type { PickLeg } from "./types.js";
 import { FEED_BOOKIES } from "./card-bookie.js";
 import {
+  combinedExactLineAtBookie,
+  legExactLinePriceAtBookie,
+  legMeetsExactLineBookieEdge,
+} from "./best-line-bookie.js";
+import {
   combinedPriceForBookieWithCatalog,
   legPriceAtBookieWithCatalog,
 } from "./single-bookie.js";
@@ -17,6 +22,8 @@ export type BestEdgeMultiOpts = {
   bookies?: readonly string[];
   /** Every leg must pass this at the candidate bookie (default: book edge rules). */
   legQualifies?: (leg: PickLeg, bookie: string) => boolean;
+  /** Use bookiePrices at the leg line (no nearest rung). Default for SGMs. */
+  exactLine?: boolean;
 };
 
 export function legMeetsBookieEdgeWithCatalog(
@@ -39,15 +46,19 @@ export function bestEdgeMultiQuote(
   if (!legs.length) return undefined;
   const pool = opts?.catalog ?? legs;
   const bookies = opts?.bookies ?? FEED_BOOKIES;
-  const qualifies =
-    opts?.legQualifies ??
-    ((leg, bookie) => legMeetsBookieEdgeWithCatalog(leg, bookie, pool));
+  const exactLine = opts?.exactLine ?? false;
+  const defaultQualifies = exactLine
+    ? (leg: PickLeg, bookie: string) => legMeetsExactLineBookieEdge(leg, bookie)
+    : (leg: PickLeg, bookie: string) => legMeetsBookieEdgeWithCatalog(leg, bookie, pool);
+  const qualifies = opts?.legQualifies ?? defaultQualifies;
 
   let maxTotal = -1;
   const atMax: { bookie: string; total: number }[] = [];
 
   for (const bookie of bookies) {
-    const total = combinedPriceForBookieWithCatalog(legs, bookie, pool);
+    const total = exactLine
+      ? combinedExactLineAtBookie(legs, bookie)
+      : combinedPriceForBookieWithCatalog(legs, bookie, pool);
     if (total == null) continue;
     if (!legs.every((leg) => qualifies(leg, bookie))) continue;
     if (total > maxTotal + 1e-9) {
