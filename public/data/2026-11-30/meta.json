@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T09:55:09.006Z",
+  "lastUpdated": "2026-11-30T10:13:05.878Z",
   "oddsLastPulled": "2026-11-29T21:13:56.548Z",
   "sources": {
     "espn": "ok",
@@ -26,9 +26,9 @@
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
-    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -38,9 +38,9 @@
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Zion Williamson (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Zion Williamson (New Orleans Pelicans): top modeled delta +0.9 pts on Herbert Jones (below display threshold)",
     "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Dejounte Murray (New Orleans Pelicans): top modeled delta +0.6 pts on Trendon Watford (below display threshold)",
     "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
     "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
     "Izaiyah Nelson (Orlando Magic): no redistribution reasons on slate legs",
@@ -66,8 +66,8 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 195,
-  "modelSanityFailures": 72,
-  "formGuardExcludedCount": 480,
+  "modelSanityFailures": 53,
+  "formGuardExcludedCount": 511,
   "gameOddsPriceAge": {
     "401910051": "Prices from 8:13 am",
     "401910052": "Prices from 8:13 am",
@@ -82,39 +82,36 @@
   },
   "slateTipDate": "2026-11-30",
   "whatChanged": [
-    "Josh Hart out → Jalen Brunson +5.4 pts",
-    "Yanic Konan Niederhauser out → Rui Hachimura +1.6 pts"
+    "Josh Hart out → Jalen Brunson +3.2 pts",
+    "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_04_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_05_00AM.pdf",
   "pricedLegCounts": {
     "reb": {
-      "total": 461,
-      "priced": 323
+      "total": 494,
+      "priced": 346
     },
     "pts": {
-      "total": 570,
-      "priced": 442
+      "total": 576,
+      "priced": 443
     },
     "ast": {
-      "total": 326,
-      "priced": 226
+      "total": 351,
+      "priced": 236
     },
     "3pm": {
-      "total": 533,
-      "priced": 416
+      "total": 548,
+      "priced": 425
     },
     "q1reb": {
-      "total": 72,
+      "total": 82,
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Booster: Walker Kessler has Check news"
-  ],
   "spotCheck": {
-    "ranAt": "2026-11-30T09:55:09.147Z",
-    "passCount": 7,
-    "failCount": 1,
+    "ranAt": "2026-11-30T10:13:05.990Z",
+    "passCount": 6,
+    "failCount": 2,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -122,15 +119,15 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.0 fc=36"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+16.3 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=1.9 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=3.6"
       },
       "nyk_hart": {
         "pass": true,
-        "why": "NYK guard (Jalen Brunson) Hart out: Δ+4.4"
+        "why": "NYK guard (Mikal Bridges) Hart out: Δ+8.0"
       },
       "grimes_reaves": {
         "pass": true,

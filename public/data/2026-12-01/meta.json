@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-11-30T09:55:14.837Z",
+  "lastUpdated": "2026-11-30T10:13:21.681Z",
+  "oddsLastPulled": "2026-11-30T10:11:57.486Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -22,11 +23,10 @@
     "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Steven Adams (Houston Rockets): top modeled delta +1 pts on Reed Sheppard (below display threshold)",
     "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "Zion Williamson (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Zion Williamson (New Orleans Pelicans): top modeled delta +0.9 pts on Herbert Jones (below display threshold)",
     "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Dejounte Murray (New Orleans Pelicans): top modeled delta +0.6 pts on Trendon Watford (below display threshold)",
     "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Aday Mara (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Nikola Topic (Oklahoma City Thunder): no redistribution reasons on slate legs",
@@ -45,54 +45,54 @@
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 138,
-  "modelSanityFailures": 24,
-  "formGuardExcludedCount": 327,
+  "modelSanityFailures": 23,
+  "formGuardExcludedCount": 358,
   "gameOddsPriceAge": {
-    "401910061": "Prices from 8:13 am",
-    "401910062": "Prices from 8:13 am",
-    "401910063": "Prices from 8:13 am",
-    "401910064": "Prices from 8:13 am",
-    "401910065": "Prices from 8:13 am",
-    "401910066": "Prices from 8:13 am",
-    "401910067": "Prices from 8:13 am"
+    "401910061": "Prices from 9:11 pm",
+    "401910062": "Prices from 9:11 pm",
+    "401910063": "Prices from 9:11 pm",
+    "401910064": "Prices from 9:11 pm",
+    "401910065": "Prices from 9:11 pm",
+    "401910066": "Prices from 9:11 pm",
+    "401910067": "Prices from 9:11 pm"
   },
   "slateTipDate": "2026-12-01",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_04_45AM.pdf",
+  "whatChanged": [
+    "Steven Adams out → Jabari Smith Jr. +3.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_05_00AM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 343,
-      "priced": 0
+      "total": 380,
+      "priced": 287
     },
     "reb": {
-      "total": 335,
-      "priced": 0
+      "total": 364,
+      "priced": 254
     },
     "ast": {
-      "total": 224,
-      "priced": 0
+      "total": 244,
+      "priced": 155
     },
     "3pm": {
-      "total": 399,
-      "priced": 0
+      "total": 425,
+      "priced": 300
     },
     "q1reb": {
-      "total": 59,
+      "total": 71,
       "priced": 0
     }
   },
-  "publishSkipReason": "Card not published: props not listed yet (checked 1 games at 8:53 pm)",
-  "probedGames": [
-    {
-      "homeTeam": "Charlotte Hornets",
-      "awayTeam": "Washington Wizards",
-      "hasProps": true,
-      "eventId": "162f2ba4faa79fcb40684730850ad756"
-    }
+  "gateViolations": [
+    "Booster: Walker Kessler has Check news"
   ],
-  "publishCheckedAt": "2026-11-30T09:53:58.651Z",
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-11-30T09:55:14.905Z",
+    "ranAt": "2026-11-30T10:13:21.756Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -102,7 +102,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.7 fc=36"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+14.1 fc=40"
       },
       "lac_beal": {
         "pass": false,
@@ -130,7 +130,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "officialCard": {
+    "lockedAt": "2026-11-30T10:11:57.486Z",
+    "publishedAt": "2026-11-30T10:11:57.486Z",
+    "slateDate": "2026-12-01",
+    "bookie": "Picklebet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 9:11pm",
   "injuriesAtTip": []
 }

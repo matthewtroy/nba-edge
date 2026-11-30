@@ -1,19 +1,122 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4433136-reb-10",
+        "3064514-pts-25",
+        "4431767-pts-10"
+      ],
+      "combinedProbability": 0.24825940200000002,
+      "combinedFairPrice": 4.03,
+      "combinedTakeAt": 4.35,
+      "buildBookie": "Picklebet",
+      "buildBookieTotal": 8.93,
+      "bestBookie": "Picklebet",
+      "bestBookieTotal": 8.93,
+      "bookieTotals": {
+        "Sportsbet": 8.57,
+        "TAB": 5.4,
+        "Ladbrokes": 8.27,
+        "Neds": 8.27,
+        "PointsBet": 8.63,
+        "Betr": 8.87,
+        "Picklebet": 8.93,
+        "Bet Right": 8.93
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "4433136-reb-10"
+      ],
+      "combinedProbability": 0.723,
+      "combinedFairPrice": 1.38,
+      "combinedTakeAt": 1.49,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 1.87,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 1.87,
+      "bookieTotals": {
+        "Sportsbet": 1.67,
+        "TAB": 1.62,
+        "TABtouch": 1.68,
+        "Ladbrokes": 1.87,
+        "Neds": 1.87,
+        "PointsBet": 1.77,
+        "Unibet": 1.66,
+        "Betr": 1.74,
+        "Picklebet": 1.75,
+        "Bet Right": 1.75
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "3133626-3pm-2",
+        "3064514-pts-20"
+      ],
+      "combinedProbability": 0.34190099999999995,
+      "combinedFairPrice": 2.92,
+      "combinedTakeAt": 3.15,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.39,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.39,
+      "bookieTotals": {
+        "Sportsbet": 4.39,
+        "TAB": 2.89,
+        "TABtouch": 4.21,
+        "Ladbrokes": 4,
+        "Neds": 4,
+        "PointsBet": 4.09,
+        "Unibet": 4.11
+      },
+      "cardTier": "diamond",
+      "summary": "Thunder @ Nets · Value · bookie total $1.5–4"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5041939-pts-30",
+        "4395725-pts-35"
+      ],
+      "combinedProbability": 0.035836,
+      "combinedFairPrice": 27.9,
+      "combinedTakeAt": 30.13,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 124.8,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 124.8,
+      "bookieTotals": {
+        "Sportsbet": 57.6,
+        "Ladbrokes": 124.8,
+        "Neds": 124.8
+      },
+      "summary": "2 legs · EV-ranked @ Neds"
+    },
+    {
       "type": "q1Multi",
       "label": "Q1 Multi",
       "legs": [
         "5104157-q1reb-2",
+        "4433249-q1reb-2",
         "3155942-q1reb-2",
         "4432194-q1reb-2",
         "4065648-q1reb-3",
-        "4433136-q1reb-2",
-        "4433249-q1reb-3"
+        "4433136-q1reb-2"
       ],
-      "combinedProbability": 0.11890877099864257,
-      "combinedFairPrice": 8.41,
-      "combinedTakeAt": 9.08,
+      "combinedProbability": 0.13906856712973537,
+      "combinedFairPrice": 7.19,
+      "combinedTakeAt": 7.77,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "bronze"
@@ -21,34 +124,19 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "Only 0 legs meet Diamond+ main rules (need 2–4)"
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "No Double Up legs at Bronze+ edge (best =0)"
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 7 games @ one bookie; pool Neds=23; missing @ Neds: SAS @ MIL)"
     },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 7 games @ one bookie; pool =0; missing @ Sportsbet: WAS @ CHA, DEN @ DET, OKC @ BKN, LAL @ HOU, BOS @ DAL, SAS @ MIL, NOP @ SAC)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 7 games, 0 built)"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "reason": "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)"
+      "reason": "Gate: Walker Kessler has Check news (legs: Walker Kessler Over 14.5 reb, Julius Randle Over 24.5 pts, Christian Braun Over 14.5 pts)",
+      "players": [
+        "Walker Kessler",
+        "Julius Randle",
+        "Christian Braun"
+      ]
     }
   ]
 }
