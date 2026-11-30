@@ -416,6 +416,22 @@ export async function runHistoryBackfill(input: {
   };
 }
 
+/** Count games that would trigger historical odds pulls (skips days with odds.json). */
+export async function countBackfillGamesToPull(input: {
+  dataRoot: string;
+  dates: string[];
+  fetchScoreboard: BackfillDeps["fetchScoreboard"];
+}): Promise<number> {
+  const b2b = createB2bScoreboardParser(input.fetchScoreboard);
+  let total = 0;
+  for (const slateYmd of input.dates) {
+    if (historyOddsExists(input.dataRoot, slateYmd)) continue;
+    const games = await loadGamesForSlateDate(slateYmd, input.fetchScoreboard, b2b);
+    total += games.length;
+  }
+  return total;
+}
+
 /** ESPN scoreboard helper: YYYY-MM-DD → UTC noon Date */
 export function slateYmdToUtcDate(ymd: string): Date {
   const [y, m, d] = ymd.split("-").map(Number);

@@ -66,6 +66,14 @@ on:
         description: Backfill through date (YYYY-MM-DD); empty = yesterday Sydney
         type: string
         default: ""
+      backfill_regions:
+        description: Historical backfill regions (e.g. us or au,us); default AU only
+        type: string
+        default: ""
+      backfill_max_credits:
+        description: Abort when pre-pull credit estimate exceeds this cap
+        type: number
+        default: 8000
       history_probe_date:
         description: Probe historical Odds API for one date (YYYY-MM-DD); skips pipeline when set
         type: string
@@ -113,6 +121,8 @@ jobs:
           INPUT_RESTORE_CARD_FROM: ${{ inputs.restore_card_from }}
           INPUT_BACKFILL_HISTORY_FROM: ${{ inputs.backfill_history_from }}
           INPUT_BACKFILL_HISTORY_TO: ${{ inputs.backfill_history_to }}
+          INPUT_BACKFILL_REGIONS: ${{ inputs.backfill_regions }}
+          INPUT_BACKFILL_MAX_CREDITS: ${{ inputs.backfill_max_credits }}
           INPUT_HISTORY_PROBE_DATE: ${{ inputs.history_probe_date }}
         run: |
           while IFS='=' read -r k v; do
@@ -157,6 +167,8 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BACKFILL_HISTORY_FROM: ${{ steps.mode.outputs.backfill_history_from }}
           BACKFILL_HISTORY_TO: ${{ steps.mode.outputs.backfill_history_to }}
+          BACKFILL_REGIONS: ${{ steps.mode.outputs.backfill_regions }}
+          BACKFILL_MAX_CREDITS: ${{ steps.mode.outputs.backfill_max_credits }}
         run: npm run backfill:history
 
       - name: Persist history to data branch

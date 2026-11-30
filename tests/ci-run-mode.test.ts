@@ -60,6 +60,21 @@ describe("ci run mode", () => {
     expect(m.backfill_history_from).toBe("2026-11-01");
     expect(m.backfill_history_to).toBe("2026-11-10");
     expect(m.skip_odds).toBe("1");
+    expect(m.backfill_regions).toBe("");
+    expect(m.backfill_max_credits).toBe("8000");
+  });
+
+  it("workflow_dispatch backfill passes regions and max credits", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: {
+        backfill_history_from: "2026-11-01",
+        backfill_regions: "us",
+        backfill_max_credits: 12000,
+      },
+    });
+    expect(m.backfill_regions).toBe("us");
+    expect(m.backfill_max_credits).toBe("12000");
   });
 
   it("workflow_dispatch republish_card respects force_odds", () => {

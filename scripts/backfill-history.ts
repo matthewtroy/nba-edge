@@ -7,8 +7,20 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { fetchScoreboard } from "./fetch/espn.js";
 import { loadOddsApiKey } from "./lib/env.js";
-import { fetchHistoricalJson } from "../lib/historical-odds-request.js";
-import { runHistoryBackfill } from "../lib/backfill-history-run.js";
+import {
+  BACKFILL_HISTORICAL_MARKETS,
+  fetchHistoricalJson,
+  parseBackfillRegions,
+} from "../lib/historical-odds-request.js";
+import {
+  estimateBackfillCredits,
+  evaluateBackfillCreditGuard,
+  formatBackfillCreditEstimateLog,
+  parseBackfillMaxCredits,
+  resolveBackfillCreditsRemaining,
+} from "../lib/backfill-credit-guard.js";
+import { resolveBackfillRange } from "../lib/backfill-history-range.js";
+import { countBackfillGamesToPull, runHistoryBackfill } from "../lib/backfill-history-run.js";
 import { persistBacktestResults, runBacktestHistory } from "../lib/backtest-history.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +48,36 @@ async function main(): Promise<void> {
   const apiKey = loadOddsApiKey(root);
   if (!apiKey) {
     console.error("backfill-history: ODDS_API_KEY missing");
+    process.exit(2);
+  }
+
+  const range = resolveBackfillRange({ from, to });
+  if ("error" in range) {
+    console.error(`backfill-history: ${range.error}`);
+    process.exit(2);
+  }
+  const regions = parseBackfillRegions();
+  const games = await countBackfillGamesToPull({
+    dataRoot,
+    dates: range.dates,
+    fetchScoreboard,
+  });
+  const estimate = estimateBackfillCredits(games, regions);
+  const maxCredits = parseBackfillMaxCredits();
+  const creditsRemaining = resolveBackfillCreditsRemaining(dataRoot);
+  console.log(
+    formatBackfillCreditEstimateLog({
+      games,
+      regions,
+      markets: BACKFILL_HISTORICAL_MARKETS,
+      estimate,
+      maxCredits,
+      creditsRemaining,
+    })
+  );
+  const guard = evaluateBackfillCreditGuard({ estimate, maxCredits, creditsRemaining });
+  if (guard.abort) {
+    console.error(`backfill-history: ABORT — ${guard.reason}`);
     process.exit(2);
   }
 

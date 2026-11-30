@@ -1,14 +1,15 @@
-export const HISTORICAL_ODDS_MARKETS = [
+/** Alternate player props only (no standard duplicates, no DD/TD). */
+export const BACKFILL_HISTORICAL_MARKETS = [
   "player_points_alternate",
   "player_rebounds_alternate",
   "player_assists_alternate",
   "player_threes_alternate",
-  "player_double_double",
-  "player_triple_double",
 ] as const;
 
+export const HISTORICAL_ODDS_MARKETS = BACKFILL_HISTORICAL_MARKETS;
+
 export const HISTORICAL_ODDS_REGION = "au";
-export const DEFAULT_BACKFILL_REGIONS = "au,us";
+export const DEFAULT_BACKFILL_REGIONS = "au";
 export const HISTORICAL_ODDS_FORMAT = "decimal";
 export const HISTORICAL_PROBE_MARKETS = ["player_points"] as const;
 export const ODDS_API_STOP_REMAINING = 1000;

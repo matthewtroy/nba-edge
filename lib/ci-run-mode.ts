@@ -3,6 +3,8 @@
  * Single source for workflow YAML and vitest.
  */
 
+import { DEFAULT_BACKFILL_MAX_CREDITS } from "./backfill-credit-guard.js";
+
 export type CiRunModeOutput = {
   settle_only: string;
   fill_missing: string;
@@ -21,6 +23,9 @@ export type CiRunModeOutput = {
   backfill_history: string;
   backfill_history_from: string;
   backfill_history_to: string;
+  /** Comma regions for backfill; empty = au only in script. */
+  backfill_regions: string;
+  backfill_max_credits: string;
   history_probe: string;
   history_probe_date: string;
 };
@@ -39,6 +44,8 @@ export type CiRunModeInput = {
     restore_card_from?: string;
     backfill_history_from?: string;
     backfill_history_to?: string;
+    backfill_regions?: string;
+    backfill_max_credits?: number | string;
     history_probe_date?: string;
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
@@ -70,6 +77,8 @@ function empty(): CiRunModeOutput {
     backfill_history: FALSE,
     backfill_history_from: "",
     backfill_history_to: "",
+    backfill_regions: "",
+    backfill_max_credits: "",
     history_probe: FALSE,
     history_probe_date: "",
   };
@@ -250,6 +259,19 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
       base.backfill_history_from = backfillFrom;
       base.backfill_history_to =
         typeof i.backfill_history_to === "string" ? i.backfill_history_to.trim() : "";
+      base.backfill_regions =
+        typeof i.backfill_regions === "string" ? i.backfill_regions.trim() : "";
+      const maxRaw = i.backfill_max_credits;
+      const maxStr =
+        typeof maxRaw === "number"
+          ? String(maxRaw)
+          : typeof maxRaw === "string"
+            ? maxRaw.trim()
+            : "";
+      base.backfill_max_credits =
+        maxStr && Number.isFinite(Number(maxStr)) && Number(maxStr) > 0
+          ? maxStr
+          : String(DEFAULT_BACKFILL_MAX_CREDITS);
       base.run_pipeline = FALSE;
       base.skip_odds = TRUE;
       return base;

@@ -8,6 +8,7 @@ import {
   parseBackfillYmd,
 } from "../lib/backfill-history-range";
 import {
+  BACKFILL_HISTORICAL_MARKETS,
   HISTORICAL_ODDS_MARKETS,
   historicalEventOddsUrl,
   historicalEventsUrl,
@@ -16,6 +17,13 @@ import {
   ODDS_API_STOP_REMAINING,
   parseBackfillRegions,
 } from "../lib/historical-odds-request";
+import {
+  BACKFILL_MIN_REMAINING_AFTER,
+  DEFAULT_BACKFILL_MAX_CREDITS,
+  estimateBackfillCredits,
+  evaluateBackfillCreditGuard,
+  parseBackfillMaxCredits,
+} from "../lib/backfill-credit-guard";
 import { classifyHistoricalResponse } from "../lib/historical-odds-access";
 import {
   oddsMapToSerializable,
@@ -60,6 +68,18 @@ describe("historical odds request", () => {
     for (const m of HISTORICAL_ODDS_MARKETS) {
       expect(odds).toContain(m);
     }
+    expect(odds).not.toContain("player_double_double");
+    expect(odds).not.toContain("player_triple_double");
+  });
+
+  it("backfill uses exactly four alternate markets", () => {
+    expect(BACKFILL_HISTORICAL_MARKETS).toEqual([
+      "player_points_alternate",
+      "player_rebounds_alternate",
+      "player_assists_alternate",
+      "player_threes_alternate",
+    ]);
+    expect(HISTORICAL_ODDS_MARKETS.length).toBe(4);
   });
 
   it("stops on low credits", () => {
@@ -169,8 +189,13 @@ describe("backfill run with mocks", () => {
     expect(fetchJson).not.toHaveBeenCalled();
   });
 
-  it("defaults backfill regions to au,us", () => {
-    expect(parseBackfillRegions("")).toEqual(["au", "us"]);
+  it("defaults backfill regions to au only", () => {
+    expect(parseBackfillRegions("")).toEqual(["au"]);
+  });
+
+  it("includes us when explicitly requested", () => {
+    expect(parseBackfillRegions("us")).toEqual(["us"]);
+    expect(parseBackfillRegions("au,us")).toEqual(["au", "us"]);
   });
 
   it("does not call empty snapshots denial", () => {
@@ -331,6 +356,36 @@ describe("historical access denied in backfill", () => {
     });
     expect(report.deniedHistoricalAccess).toBe(true);
     expect(report.days[0]?.requestAttempts).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("backfill credit guard", () => {
+  it("estimates games × markets × regions × 10", () => {
+    expect(estimateBackfillCredits(8, ["au"])).toBe(8 * 4 * 1 * 10);
+    expect(estimateBackfillCredits(5, ["au", "us"])).toBe(5 * 4 * 2 * 10);
+  });
+
+  it("aborts when estimate exceeds cap", () => {
+    const v = evaluateBackfillCreditGuard({
+      estimate: DEFAULT_BACKFILL_MAX_CREDITS + 1,
+      maxCredits: DEFAULT_BACKFILL_MAX_CREDITS,
+    });
+    expect(v.abort).toBe(true);
+  });
+
+  it("aborts when remaining would dip below floor", () => {
+    const estimate = 2000;
+    const v = evaluateBackfillCreditGuard({
+      estimate,
+      maxCredits: DEFAULT_BACKFILL_MAX_CREDITS,
+      creditsRemaining: estimate + BACKFILL_MIN_REMAINING_AFTER - 1,
+    });
+    expect(v.abort).toBe(true);
+  });
+
+  it("parses max credits from env default", () => {
+    expect(parseBackfillMaxCredits()).toBe(DEFAULT_BACKFILL_MAX_CREDITS);
+    expect(parseBackfillMaxCredits("12000")).toBe(12000);
   });
 });
 
