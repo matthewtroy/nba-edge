@@ -87,7 +87,14 @@ export function writeOfficialCard(
   );
   const dataRoot = path.dirname(outDir);
   const clvStore = loadClvStore(dataRoot);
-  seedClvStoreFromPicks(clvStore, input.picks, multisWithStake, file.slateDate, input.now);
+  seedClvStoreFromPicks(
+    clvStore,
+    input.picks,
+    multisWithStake,
+    file.slateDate,
+    input.now,
+    file.gamesSgms
+  );
   writeClvStore(dataRoot, clvStore);
   return file;
 }

@@ -39,6 +39,7 @@ jobs:
       - name: Injury sweep (48h, no odds)
         id: sweep
         env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NBA_EDGE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           NBA_EDGE_SUPABASE_SECRET_KEY: ${{ secrets.NBA_EDGE_SUPABASE_SECRET_KEY }}
           NBA_EDGE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}

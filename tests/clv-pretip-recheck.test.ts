@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  gamesInClvFinalWindow,
   gamesInClvRecheckWindow,
   legsForClvRecheckGame,
   officialLegIdsFromMultis,
+  PRE_TIP_FINAL_MAX_MS,
+  PRE_TIP_FINAL_MIN_MS,
 } from "../lib/clv-pretip-recheck";
+import { gameClvPassDone, markGameClvRechecked, emptySweepState } from "../lib/sweep-state";
 import type { PickLeg, SlateGame } from "../lib/types";
 
 describe("CLV pre-tip re-check", () => {
@@ -27,6 +31,38 @@ describe("CLV pre-tip re-check", () => {
     expect(gamesInClvRecheckWindow(games, now)).toHaveLength(1);
     const early = new Date("2026-11-30T08:00:00.000Z");
     expect(gamesInClvRecheckWindow(games, early)).toHaveLength(0);
+  });
+
+  it("selects games tipping in 5–20 minutes for final close", () => {
+    const tip = new Date("2026-11-30T10:00:00.000Z").toISOString();
+    const games: SlateGame[] = [
+      {
+        id: "a",
+        startTime: tip,
+        startTimeSydney: "",
+        homeTeam: "H",
+        awayTeam: "A",
+        homeTeamId: "1",
+        awayTeamId: "2",
+        homeB2B: false,
+        awayB2B: false,
+        status: "scheduled",
+      },
+    ];
+    const inWindow = new Date(Date.parse(tip) - 12 * 60 * 1000);
+    expect(PRE_TIP_FINAL_MIN_MS).toBe(5 * 60 * 1000);
+    expect(PRE_TIP_FINAL_MAX_MS).toBe(20 * 60 * 1000);
+    expect(gamesInClvFinalWindow(games, inWindow)).toHaveLength(1);
+  });
+
+  it("tracks early and final passes separately", () => {
+    const state = emptySweepState(new Date());
+    const at = new Date("2026-11-30T09:00:00.000Z");
+    markGameClvRechecked(state, "g1", at, 1, "early");
+    expect(gameClvPassDone(state, "g1", "early")).toBe(true);
+    expect(gameClvPassDone(state, "g1", "final")).toBe(false);
+    markGameClvRechecked(state, "g1", at, 1, "final");
+    expect(gameClvPassDone(state, "g1", "final")).toBe(true);
   });
 
   it("collects official multi leg ids", () => {

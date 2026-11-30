@@ -300,25 +300,42 @@ function SinglesSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] })
   );
 }
 
+function formatClvSlice(row: {
+  legs: number;
+  beatClosePct: number | null;
+  avgLegClv: number | null;
+  avgBestLineClv: number | null;
+  tooSmallToJudge?: boolean;
+}): string {
+  if (row.tooSmallToJudge) return `too small to judge (${row.legs} legs)`;
+  const same =
+    row.avgLegClv != null ? `${(row.avgLegClv * 100).toFixed(1)}% same-book` : "— same-book";
+  const best =
+    row.avgBestLineClv != null
+      ? `${(row.avgBestLineClv * 100).toFixed(1)}% vs best`
+      : "— vs best";
+  return `${pct(row.beatClosePct)} beat · ${same} · ${best}`;
+}
+
 function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["closingLine"]> }) {
+  const groupRows = closing.byGroup?.length
+    ? closing.byGroup
+    : [closing.allPriced, closing.valueLegs, closing.highProbability, closing.officialBetLegs].filter(
+        Boolean
+      );
   return (
     <section className="bg-card rounded-xl p-4 space-y-3" data-results="closing-line">
-      <h2 className="text-sm font-semibold">Closing line</h2>
+      <h2 className="text-sm font-semibold">Closing line (CLV)</h2>
       <div className="grid grid-cols-2 gap-2">
         <Stat label="Legs beat close" value={pct(closing.legsBeatClosePct)} />
-        <Stat label="Avg CLV" value={closing.avgLegClv != null ? `${(closing.avgLegClv * 100).toFixed(1)}%` : "—"} />
+        <Stat label="Avg CLV same-book" value={closing.avgLegClv != null ? `${(closing.avgLegClv * 100).toFixed(1)}%` : "—"} />
       </div>
-      {[closing.allPriced, closing.valueLegs, closing.highProbability, closing.officialBetLegs]
-        .filter(Boolean)
-        .map((row) => (
-          <div key={row!.label} className="grid grid-cols-2 gap-2 border-t border-white/5 pt-2">
-            <Stat label={row!.label} value={pct(row!.beatClosePct)} />
-            <Stat
-              label={`Avg CLV · ${row!.legs} legs`}
-              value={row!.avgLegClv != null ? `${(row!.avgLegClv * 100).toFixed(1)}%` : "—"}
-            />
-          </div>
-        ))}
+      {groupRows.map((row) => (
+        <div key={row!.label} className="border-t border-white/5 pt-2">
+          <p className="text-[10px] uppercase tracking-wide text-white/45">{row!.label}</p>
+          <p className="text-sm tabular-nums text-white/85">{formatClvSlice(row!)}</p>
+        </div>
+      ))}
       {closing.byTier?.length ? (
         <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2">
           {closing.byTier.map((row) => (

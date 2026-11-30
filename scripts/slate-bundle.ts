@@ -454,7 +454,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     stampPickOpenPrices(picksOut);
     const dataRoot = path.dirname(outDir);
     const clvStore = loadClvStore(dataRoot);
-    seedClvStoreFromPicks(clvStore, picksOut, officialAfterBuild.multis, tipDate, input.now);
+    seedClvStoreFromPicks(
+      clvStore,
+      picksOut,
+      officialAfterBuild.multis,
+      tipDate,
+      input.now,
+      officialAfterBuild.gamesSgms
+    );
     writeClvStore(dataRoot, clvStore);
   }
   fs.writeFileSync(path.join(outDir, "picks.json"), JSON.stringify(picksOut, null, 2));

@@ -4,6 +4,8 @@ import { betClvFromLegRatios, legBeatClose, legClvRatio } from "../lib/clv-math"
 describe("CLV maths", () => {
   it("leg CLV = published/closing − 1", () => {
     expect(legClvRatio(2.1, 1.85)).toBeCloseTo(2.1 / 1.85 - 1, 5);
+    expect(legClvRatio(2.4, 2.1)).toBeCloseTo(0.142857, 3);
+    expect(((legClvRatio(2.4, 2.1)! * 100).toFixed(1))).toBe("14.3");
   });
 
   it("bet CLV is product of price ratios minus 1", () => {

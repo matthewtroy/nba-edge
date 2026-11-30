@@ -6,6 +6,7 @@ import { slateDataDir } from "../lib/data-index.js";
 import { loadDataIndexFile } from "../lib/index-guard.js";
 import {
   gamesInClvRecheckWindow,
+  gamesInClvFinalWindow,
   runClvPretipRecheckForGame,
   type ClvRecheckContext,
 } from "../lib/clv-pretip-recheck.js";
@@ -18,6 +19,7 @@ import { loadSweepState, writeSweepState } from "../lib/sweep-state.js";
 import { persistClosingSnapshots } from "../lib/clv-picks-persist.js";
 import { listOddsEvents, matchOddsEventId, fetchOddsForEventMarkets } from "./fetch/odds-events.js";
 import { extractOddsBundles } from "./fetch/odds-events.js";
+import { gamesSgmLegIdSet } from "../lib/clv-groups.js";
 import type { PickLeg, SlateGame } from "../lib/types.js";
 
 export async function runClvInjurySweepStep(
@@ -33,9 +35,10 @@ export async function runClvInjurySweepStep(
   }
 
   const outDir = path.join(rootDir, "public/data");
-  const recheckGames = gamesInClvRecheckWindow(slate, now);
-  if (!recheckGames.length) {
-    console.log("clv pretip: no games in 45–75m window");
+  const finalGames = gamesInClvFinalWindow(slate, now);
+  const earlyGames = gamesInClvRecheckWindow(slate, now);
+  if (!finalGames.length && !earlyGames.length) {
+    console.log("clv pretip: no games in early (45–75m) or final (5–20m) windows");
     return;
   }
 
@@ -73,6 +76,7 @@ export async function runClvInjurySweepStep(
     officialLegs: official?.legSnapshots ?? {},
     multis: official?.multis ?? [],
     picksById,
+    gamesSgmLegIds: gamesSgmLegIdSet(official?.gamesSgms),
     oddsEventIdByGameId,
     fetchMarkets: fetchOddsForEventMarkets,
     extractAllOdds: (payload) => extractOddsBundles([payload]).all,
@@ -81,13 +85,16 @@ export async function runClvInjurySweepStep(
 
   const sessionRecords: import("../lib/clv-store.js").ClvLegRecord[] = [];
 
-  for (const g of recheckGames) {
-    const res = await runClvPretipRecheckForGame(ctx, g, slateDate);
-    if (!res) continue;
-    sessionCredits += res.creditsUsed;
-    if (res.records.length) {
-      mergeClvClosing(store, res.records);
-      sessionRecords.push(...res.records);
+  for (const pass of ["final", "early"] as const) {
+    const batch = pass === "final" ? finalGames : earlyGames;
+    for (const g of batch) {
+      const res = await runClvPretipRecheckForGame(ctx, g, slateDate, pass);
+      if (!res) continue;
+      sessionCredits += res.creditsUsed;
+      if (res.records.length) {
+        mergeClvClosing(store, res.records);
+        sessionRecords.push(...res.records);
+      }
     }
   }
 

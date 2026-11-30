@@ -2,6 +2,8 @@ import { freezeLegTier } from "./leg-tier.js";
 import type { ClvLegRecord, ClvStoreFile } from "./clv-store.js";
 import type { MultiBet, PickLeg } from "./types.js";
 import { officialLegIdSet, pickLegHasPublishPrice } from "./clv-priced.js";
+import { clvGroupsForLeg, gamesSgmLegIdSet } from "./clv-groups.js";
+import type { FrozenGamesSgms } from "./games-sgm-freeze.js";
 
 export function stampPickOpenPrices(picks: PickLeg[]): boolean {
   let changed = false;
@@ -21,9 +23,11 @@ export function seedClvStoreFromPicks(
   picks: PickLeg[],
   multis: MultiBet[],
   slateDate: string,
-  now: Date
+  now: Date,
+  gamesSgms?: FrozenGamesSgms
 ): number {
   const official = officialLegIdSet(multis);
+  const sgmLegs = gamesSgmLegIdSet(gamesSgms);
   let count = 0;
   for (const leg of picks) {
     if (!pickLegHasPublishPrice(leg)) continue;
@@ -44,12 +48,18 @@ export function seedClvStoreFromPicks(
       market: leg.market,
       probability: leg.probability,
       officialBet: official.has(leg.id),
+      groups: clvGroupsForLeg(leg, official.has(leg.id), sgmLegs),
       ...(prev?.closingAt
         ? {
             closingPrice: prev.closingPrice,
             closingBestPrice: prev.closingBestPrice,
             closingBestBookie: prev.closingBestBookie,
             closingAt: prev.closingAt,
+            closeSource: prev.closeSource,
+            closeMissing: prev.closeMissing,
+            closeMissingReason: prev.closeMissingReason,
+            clvSameBook: prev.clvSameBook,
+            clvVsBestClose: prev.clvVsBestClose,
           }
         : {}),
     };
@@ -62,11 +72,14 @@ export function seedClvStoreFromPicks(
 export function enrichClvRecordFromLeg(
   rec: ClvLegRecord,
   leg: PickLeg,
-  official: boolean
+  official: boolean,
+  gamesSgmLegIds?: Set<string>
 ): ClvLegRecord {
+  const sgm = gamesSgmLegIds ?? new Set<string>();
   return {
     ...rec,
     tags: leg.tags?.length ? [...leg.tags] : rec.tags,
+    groups: rec.groups ?? clvGroupsForLeg(leg, official, sgm),
     tier: rec.tier ?? leg.legTier ?? undefined,
     market: rec.market ?? leg.market,
     probability: rec.probability ?? leg.probability,

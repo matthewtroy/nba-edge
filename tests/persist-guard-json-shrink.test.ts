@@ -12,6 +12,7 @@ describe("persist guard json shrink paths", () => {
     expect(rels).toContain("public/data/history.json");
     expect(rels).toContain("public/data/injury-status-history.json");
     expect(rels).toContain("public/data/injury-combine-log.json");
+    expect(rels).toContain("public/data/clv-legs.json");
   });
 
   it("injury-status-history uses changes length, not history legs/multis", () => {
