@@ -6,6 +6,7 @@ import {
   buildTeamMinutesForecast,
   type PlayerMinutesForecast,
 } from "./minutes-forecast.js";
+import type { MissedAnglesFile } from "./missed-angles.js";
 
 export function teamIdForSide(
   teamName: string,
@@ -108,15 +109,86 @@ export function buildMinutesForecastsForPicks(
       (i) => i.teamName === team && rosterIds.has(i.playerId)
     );
     const fc = buildTeamMinutesForecast({
-      teamId: team,
+      teamId: teamId ?? team,
       gameId,
-      players,
+      players: players.filter((p) => rosterIds.has(p.id)),
       injuries: teamInj,
       gameLogsByPlayer: logsByPlayer,
+      rosterIds,
     });
     for (const [id, row] of fc) out.set(id, row);
   }
   return out;
+}
+
+/** Add team forecasts for missed-angle players not on the picks feed. */
+export function mergeMissedAngleForecasts(
+  out: Map<string, PlayerMinutesForecast>,
+  missed: MissedAnglesFile | null | undefined,
+  picks: PickLeg[],
+  injuries: InjuryEntry[],
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  opts?: { cache?: GameLogCacheFile; slate?: SlateGame[]; rosters?: RostersFile | null }
+): void {
+  for (const entry of missed?.entries ?? []) {
+    if (out.has(entry.playerId)) continue;
+    const gameId = entry.gameId;
+    const game = opts?.slate?.find((g) => g.id === gameId);
+    const leg = picks.find((p) => p.gameId === entry.gameId);
+    let teamName =
+      leg?.team ??
+      picks.find((p) => p.gameId === entry.gameId)?.team;
+    if (!teamName && game && opts?.rosters) {
+      const onSide = (teamId: string, name: string) => {
+        if (
+          opts.rosters!.players.some(
+            (p) =>
+              p.playerId === entry.playerId &&
+              String(p.teamId) === String(teamId)
+          )
+        ) {
+          teamName = name;
+        }
+      };
+      onSide(game.homeTeamId, game.homeTeam);
+      onSide(game.awayTeamId, game.awayTeam);
+    }
+    if (!teamName) continue;
+    const teamId = opts?.slate ? teamIdFromSlate(teamName, gameId, opts.slate) : undefined;
+    const rosterIds = rosterPlayerIdsForTeamGame({
+      team: teamName,
+      gameId,
+      picks,
+      injuries,
+      cache: opts?.cache,
+      slate: opts?.slate,
+      rosters: opts?.rosters,
+    });
+    rosterIds.add(entry.playerId);
+    const players = [...rosterIds].map((id) => {
+      const meta = resolveNamePosition(id, picks, injuries, opts?.cache, opts?.rosters, teamId);
+      return {
+        id,
+        name: meta.name,
+        position: meta.position,
+        gameLogs: logsByPlayer.get(id) ?? opts?.cache?.[id]?.logs ?? [],
+      };
+    });
+    const teamInj = injuries.filter(
+      (i) => rosterIds.has(i.playerId) && (!i.gameId || i.gameId === gameId)
+    );
+    const fc = buildTeamMinutesForecast({
+      teamId: teamId ?? teamName,
+      gameId,
+      players: players.filter((p) => rosterIds.has(p.id)),
+      injuries: teamInj,
+      gameLogsByPlayer: logsByPlayer,
+      rosterIds,
+      includePlayerIds: new Set([entry.playerId]),
+    });
+    const row = fc.get(entry.playerId);
+    if (row) out.set(entry.playerId, row);
+  }
 }
 
 export function minutesMaeBySituation(

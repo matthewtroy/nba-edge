@@ -39,6 +39,7 @@ import { settleInjuryCombineForSlate } from "../lib/injury-combine-log.js";
 import { loadClvStore } from "../lib/clv-store.js";
 import { aggregateClosingLine } from "../lib/clv-aggregate.js";
 import { appendNightlyEvidenceForSlate } from "../lib/evidence-nightly.js";
+import { appendMinutesEvidenceForSlate } from "../lib/minutes-evidence.js";
 
 const ET = "America/New_York";
 
@@ -290,6 +291,12 @@ async function main() {
         if (ev) {
           console.log(
             `evidence: ${slateDate} · ${ev.legCount} legs · pit ${ev.pitOk ? "ok" : "violations"}`
+          );
+        }
+        const minsEv = appendMinutesEvidenceForSlate(rootDir, slateDate, boxes.size ? new Set([...boxes.keys()]) : undefined);
+        if (minsEv) {
+          console.log(
+            `minutes evidence: ${slateDate} · MAE ${minsEv.maeOverall.toFixed(2)} · ${minsEv.withActual} actuals`
           );
         }
       } catch (e) {

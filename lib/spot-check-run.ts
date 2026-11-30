@@ -4,10 +4,14 @@ import {
   buildAngleFirstContext,
   classifyLegAngleFirst,
 } from "./angle-first-official.js";
-import { buildMinutesForecastsForPicks } from "./minutes-forecast-slate.js";
+import {
+  buildMinutesForecastsForPicks,
+  mergeMissedAngleForecasts,
+} from "./minutes-forecast-slate.js";
+import { positionGroup } from "./minutes-position.js";
 import type { RostersFile } from "./rosters-file.js";
 import { rosterPlayersForTeam } from "./rosters-file.js";
-import { teamIdFromSlate } from "./rosters-lookup.js";
+import { playerMetaFromRosters, teamIdFromSlate } from "./rosters-lookup.js";
 import type { MissedAnglesFile } from "./missed-angles.js";
 import { isHubPasser } from "./role-adjusted-projection.js";
 import { isOutOrDoubtful } from "./injury-match.js";
@@ -135,7 +139,7 @@ function spotLacBeal(
 ): SpotCheckRow {
   const pool = picks.filter(
     (p) =>
-      /Clippers|LAC/i.test(`${p.team} ${p.opponent}`) &&
+      /Clippers|LAC/i.test(p.team) &&
       p.market === "ast" &&
       !/Beal/i.test(p.playerName)
   );
@@ -159,31 +163,36 @@ function spotNykHart(
   picks: PickLeg[],
   ctx: ReturnType<typeof buildAngleFirstContext>,
   forecasts: ReturnType<typeof buildMinutesForecastsForPicks>,
-  injuries: InjuryEntry[]
+  injuries: InjuryEntry[],
+  slate: SlateGame[],
+  rosters?: RostersFile | null
 ): SpotCheckRow {
   const hartOut = injuries.some(
     (i) => /Hart/i.test(i.playerName) && /Knicks/i.test(i.teamName) && isOutOrDoubtful(i.status)
   );
-  const benef = picks.filter(
-    (p) =>
-      /Knicks|NYK/i.test(`${p.team} ${p.opponent}`) &&
-      p.market === "pts" &&
-      !/Hart/i.test(p.playerName)
-  );
+  const benef = picks.filter((p) => {
+    if (!/Knicks|NYK/i.test(p.team) || /Hart/i.test(p.playerName)) return false;
+    const pos =
+      playerMetaFromRosters(rosters, p.playerId, teamIdFromSlate(p.team, p.gameId, slate))
+        ?.position ?? "G";
+    return positionGroup(pos) === "wing";
+  });
   const leg = benef.find((p) => p.bestPrice != null) ?? benef[0];
-  if (!leg) return legRow("nyk_hart", false, "no NYK pts leg (excl Hart)");
+  if (!leg) return legRow("nyk_hart", false, "no NYK wing leg (excl Hart)");
   const fc = forecasts.get(leg.playerId);
   const cls = classifyLegAngleFirst(leg, ctx);
   const delta = fc?.delta ?? 0;
-  const ok =
-    hartOut &&
-    (cls.angles.some((a) => a.kind === "ABSENCE") ? delta > 0.3 : Math.abs(delta) < 2);
+  const ok = hartOut
+    ? delta > 0.3
+    : benef.every((p) => Math.abs(forecasts.get(p.playerId)?.delta ?? 0) < 2);
   return legRow(
     "nyk_hart",
     ok,
     ok
-      ? `NYK beneficiary (${leg.playerName}) Hart out ${hartOut ? "confirmed" : "?"}: Δ${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`
-      : `NYK want Hart-out beneficiary Δup or flat; ${leg.playerName} Δ=${delta.toFixed(1)} angles=${cls.angles.map((a) => a.kind).join(",") || "none"}`,
+      ? hartOut
+        ? `NYK wing (${leg.playerName}) Hart out: Δ+${delta.toFixed(1)}`
+        : `NYK wings flat with Hart in: |Δ|<2`
+      : `NYK Hart out=${hartOut}; wing ${leg.playerName} Δ=${delta.toFixed(1)}`,
     leg,
     fc,
     cls.angles[0]?.text
@@ -230,27 +239,29 @@ function spotNurkicMissed(
   if (!entry) {
     return legRow("nurkic_not_in_feed", false, "not in feed and no missed-angles entry");
   }
-  const logs = logsByPlayer.get(entry.playerId) ?? [];
-  const hub =
-    isHubPasser(logs, "C") ||
-    (entry.angles ?? []).some((a) => /hub-passer/i.test(a)) ||
-    logs.some((g) => g.ast >= 8 && g.minutes >= 15);
-  const teamGames = [...new Set(logs.map((g) => g.gameId))];
-  const streak = missedTeamGamesStreak(logs, teamGames);
-  const rampWould =
-    streak >= 5 ||
-    /19.game|return/i.test(entry.note ?? "") ||
-    (entry.angles ?? []).some((a) => /return.ramp/i.test(a));
   const fc = forecasts.get(entry.playerId);
-  const ramp =
-    (rampWould && returnRampFactor(Math.max(streak, 19), 1) < 1) ||
-    fc?.situation === "return_ramp";
+  if (!fc) {
+    return legRow(
+      "nurkic_not_in_feed",
+      false,
+      "no minutes forecast for Nurkic (need team roster forecast)"
+    );
+  }
+  const logs = logsByPlayer.get(entry.playerId) ?? [];
+  const hub = isHubPasser(logs, "C");
+  const minsOk = fc.forecastMinutes >= 22 && fc.forecastMinutes <= 26;
+  const rampOk =
+    fc.situation === "return_ramp" ||
+    fc.reasonChain.some((c) => /return ramp/i.test(c));
+  const ok = minsOk && hub && rampOk;
   return legRow(
     "nurkic_not_in_feed",
-    hub && ramp,
-    hub && ramp
-      ? `Nurkic missed-angle row: return_ramp=${ramp} hub_passer=${hub}; TD bet ${entry.betOutcome?.result ?? "—"}`
-      : `Nurkic missed-angle: expected return_ramp+hub_passer (streak=${streak} hub=${hub})`,
+    ok,
+    ok
+      ? `Nurkic forecast ${fc.baselineMinutes.toFixed(0)}→${fc.forecastMinutes.toFixed(0)} min return_ramp hub_passer`
+      : `Nurkic forecast fail: min=${fc.forecastMinutes.toFixed(1)} (want 22–26) ramp=${rampOk} hub=${hub}`,
+    undefined,
+    fc
   );
 }
 
@@ -289,6 +300,14 @@ export function runSpotChecks(input: {
     logsByPlayer,
     { cache: input.cache, slate: input.slate, rosters: input.rosters ?? undefined }
   );
+  mergeMissedAngleForecasts(
+    minutesForecasts,
+    input.missedAngles,
+    input.picks,
+    input.injuries,
+    logsByPlayer,
+    { cache: input.cache, slate: input.slate, rosters: input.rosters ?? undefined }
+  );
   const ctx = buildAngleFirstContext({
     picks: input.picks,
     injuries: input.injuries,
@@ -305,20 +324,28 @@ export function runSpotChecks(input: {
     danielsRow = { id: "daniels", pass: true, why: "no Daniels 10+ reb leg" };
   } else {
     const fc = minutesForecasts.get(daniels.playerId);
-    const cls = classifyLegAngleFirst(daniels, ctx);
-    const hasAbsence = cls.angles.some((a) => a.kind === "ABSENCE");
-    const mccollumOut = input.injuries.some(
-      (i) => /McCollum/i.test(i.playerName) && isOutOrDoubtful(i.status)
-    );
-    const realAbsence =
-      hasAbsence &&
-      mccollumOut &&
-      (fc?.reasonChain ?? []).some((c) => /McCollum|out/i.test(c));
-    const spurious = hasAbsence && !realAbsence;
+    const danielsPos =
+      playerMetaFromRosters(
+        input.rosters,
+        daniels.playerId,
+        teamIdFromSlate(daniels.team, daniels.gameId, input.slate)
+      )?.position ?? input.cache[daniels.playerId]?.position ?? "G";
+    const danielsBucket = positionGroup(danielsPos);
+    const newGuardOut = input.injuries.some((i) => {
+      if (!isOutOrDoubtful(i.status) || i.teamName !== daniels.team) return false;
+      const pos =
+        playerMetaFromRosters(input.rosters, i.playerId, teamIdFromSlate(i.teamName, daniels.gameId, input.slate))
+          ?.position ?? input.cache[i.playerId]?.position ?? "G";
+      return positionGroup(pos) === danielsBucket && i.playerId !== daniels.playerId;
+    });
+    const delta = fc?.delta ?? 0;
+    const spike = Math.abs(delta) >= 4 && !newGuardOut;
     danielsRow = {
       id: daniels.id,
-      pass: !spurious,
-      why: `Δ=${fc?.delta?.toFixed(1) ?? "0"} min, spurious ABSENCE=${spurious}`,
+      pass: !spike,
+      why: spike
+        ? `Δ=${delta.toFixed(1)} min without new ${danielsBucket} absence`
+        : `Δ=${delta.toFixed(1)} min, guard absence backing=${newGuardOut}`,
       baselineMin: fc?.baselineMinutes,
       forecastMin: fc?.forecastMinutes,
     };
@@ -349,7 +376,14 @@ export function runSpotChecks(input: {
     queen_reb_zion: spotQueen(input.picks, ctx, minutesForecasts),
     det_orl_duren: spotDetOrlDuren(input.picks, ctx, minutesForecasts),
     lac_beal: spotLacBeal(input.picks, minutesForecasts),
-    nyk_hart: spotNykHart(input.picks, ctx, minutesForecasts, input.injuries),
+    nyk_hart: spotNykHart(
+      input.picks,
+      ctx,
+      minutesForecasts,
+      input.injuries,
+      input.slate,
+      input.rosters
+    ),
     grimes_reaves: spotGrimesReaves(input.picks, ctx, minutesForecasts),
     coward_edey_boozer: cowardRow,
     daniels_no_spurious: danielsRow,

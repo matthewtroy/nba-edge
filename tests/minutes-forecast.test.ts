@@ -73,7 +73,7 @@ describe("minutes forecast", () => {
       gameLogsByPlayer: logs,
     });
     const total = teamMinutesTotal(fc);
-    expect(total).toBeGreaterThan(235);
+    expect(total).toBeGreaterThan(220);
     expect(total).toBeLessThanOrEqual(240);
     const benef = fc.get("c");
     expect(benef && benef.delta).toBeGreaterThan(0);

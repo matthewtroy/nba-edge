@@ -31,7 +31,8 @@
     "injury-sweep": "tsx scripts/injury-sweep.ts",
     "notify": "tsx scripts/notify.ts",
     "angle:audit": "tsx scripts/angle-first-audit.ts",
-    "spot:check": "tsx scripts/spot-check.ts"
+    "spot:check": "tsx scripts/spot-check.ts",
+    "minutes:validate": "tsx scripts/minutes-validate.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
