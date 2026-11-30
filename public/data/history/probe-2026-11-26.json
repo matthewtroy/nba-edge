@@ -1,7 +1,7 @@
 {
   "date": "2026-11-26",
-  "eventsUrl": "https://api.the-odds-api.com/v4/historical/sports/basketball_nba/events?apiKey=207b2de17ecdbd2966c5114654aae86d&date=2026-11-26T18%3A00%3A00.000Z",
-  "eventsIso": "2026-11-26T18:00:00.000Z",
+  "eventsUrl": "https://api.the-odds-api.com/v4/historical/sports/basketball_nba/events?apiKey=REDACTED&date=2026-11-26T18%3A00%3A00Z",
+  "eventsIso": "2026-11-26T18:00:00Z",
   "stepA": {
     "status": 422,
     "eventCount": 0,
@@ -13,10 +13,8 @@
     }
   },
   "verdict": {
-    "auHistory": false,
-    "usHistory": false,
-    "access": "ok",
-    "accessDetail": "ok (422)"
+    "access": "invalid_request",
+    "accessDetail": "invalid request (422, stored row corrected — re-run probe for body)"
   },
   "writtenAt": "2026-11-30T03:09:18.957Z"
 }
