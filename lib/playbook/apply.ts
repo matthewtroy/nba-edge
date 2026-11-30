@@ -1,6 +1,6 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../types.js";
 import { detectPlaybookSituations, playForPick } from "./detect.js";
-import { playbookGuardrailOk, playbookPriceOk } from "./guardrails.js";
+import { playbookGuardrailOk } from "./guardrails.js";
 import type { PeckingBuildContext } from "../pecking-order.js";
 
 export const PLAYBOOK_TAG_PREFIX = "playbook:";
@@ -32,7 +32,6 @@ export function applyPlaybookToPicks(input: {
       playRelievesPecking: play === "P1" || play === "P2" || play === "P3",
     });
     if (!guard.ok) continue;
-    if (play !== "P5" && !playbookPriceOk(leg)) continue;
     leg.tags = leg.tags.filter((t) => !t.startsWith(PLAYBOOK_TAG_PREFIX));
     leg.tags.push(`${PLAYBOOK_TAG_PREFIX}${play}`);
     if (situation) {

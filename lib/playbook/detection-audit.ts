@@ -2,7 +2,7 @@ import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../types.js
 import { logsForModelRates } from "../baseline.js";
 import { isOutOrDoubtful } from "../injury-match.js";
 import { detectPlaybookSituations } from "./detect.js";
-import { playbookGuardrailOk, playbookPriceOk } from "./guardrails.js";
+import { playbookGuardrailOk } from "./guardrails.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { playbookPlayFromLeg } from "./apply.js";
 import type { PeckingBuildContext } from "../pecking-order.js";
@@ -53,10 +53,6 @@ function whyNoTag(input: {
     });
     if (!guard.ok) {
       blockers.push(`${leg.playerName}:${guard.why ?? "guard"}`);
-      continue;
-    }
-    if (input.situation.play !== "P5" && !playbookPriceOk(leg)) {
-      blockers.push(`${leg.playerName}:price/EV`);
     }
   }
   if (blockers.length) return blockers.slice(0, 2).join("; ");
