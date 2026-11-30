@@ -5,6 +5,8 @@ import { WINSOR_PERCENTILE } from "./rate-window.js";
 import { playerLastName } from "./player-last-name.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { isNewAbsenceForBeneficiary } from "./absence-baked.js";
+import type { InjuryStatusHistoryFile } from "./injury-status-history-ui.js";
+import { resolveBaselineInjuryStatus } from "./injury-status-scope.js";
 
 export const POOL_THRESH_REB = 8;
 export const POOL_THRESH_REB_SINGLE_BIG = 6;
@@ -68,7 +70,10 @@ export function applyCombinedAbsentStatPools(input: {
   rates: Map<string, PerMinuteRates>;
   gameLogsByPlayer: Map<string, PlayerGameLog[]>;
   reasons: Map<string, string[]>;
+  injuryStatusHistory?: InjuryStatusHistoryFile | null;
+  priorSlatesByScope?: Map<string, InjuryEntry>;
 }): StatPoolAngle[] {
+  const priorScope = input.priorSlatesByScope ?? new Map<string, InjuryEntry>();
   const outs = input.injuries.filter((i) => isOutOrDoubtful(i.status));
   if (outs.length < 1) return [];
 
@@ -91,7 +96,14 @@ export function applyCombinedAbsentStatPools(input: {
         input.gameLogsByPlayer.get(inj.playerId) ??
         input.players.find((p) => p.id === inj.playerId)?.gameLogs ??
         [];
-      return isNewAbsenceForBeneficiary(absentLogs, beneficiaryLogs);
+      if (!isNewAbsenceForBeneficiary(absentLogs, beneficiaryLogs)) return false;
+      const baseline = resolveBaselineInjuryStatus(inj, {
+        previousOnSlate: new Map(),
+        priorSlatesByScope: priorScope,
+        history: input.injuryStatusHistory,
+      });
+      if (baseline === inj.status) return false;
+      return true;
     });
 
   const poolForBeneficiary = (

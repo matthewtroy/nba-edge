@@ -1,5 +1,6 @@
 import type { InjuryEntry, PlayerGameLog } from "./types.js";
 import { injuryEntryRecencyMs } from "./injury-report-time.js";
+import { injuryStatusScopeKey } from "./injury-status-scope.js";
 import {
   playerAbsentInGame,
   teamGamesChronological,
@@ -96,9 +97,9 @@ export function applyInjuryStatusMeta(
   incoming: InjuryEntry[],
   ctx: InjuryStatusMetaContext
 ): InjuryEntry[] {
-  const prevMap = new Map(previous.map((e) => [e.playerId, e]));
+  const prevMap = new Map(previous.map((e) => [injuryStatusScopeKey(e), e]));
   return incoming.map((entry) => {
-    const prev = prevMap.get(entry.playerId);
+    const prev = prevMap.get(injuryStatusScopeKey(entry));
     const firstObservedAt =
       prev?.firstObservedAt ?? injurySourceTimestampIso(entry, ctx.sweepIso);
     const teamGames = ctx.teamGamesByTeamId.get(entry.teamId) ?? [];

@@ -41,6 +41,7 @@ export function prepareInjuriesForPersist(
     ctx: {
       playerLogsById: ctx.playerLogsById,
       teamGamesByTeamId: ctx.teamGamesByTeamId,
+      rootOutDir,
     },
   });
   return { injuries, history: statusHistory };

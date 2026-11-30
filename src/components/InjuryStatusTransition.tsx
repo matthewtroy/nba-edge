@@ -5,16 +5,20 @@ import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 
 export function InjuryStatusTransition({
   playerId,
+  gameId,
   status,
   history,
   now,
 }: {
   playerId: string;
+  gameId?: string;
   status?: InjuryStatus;
   history?: InjuryStatusHistoryFile | null;
   now: Date;
 }) {
-  const transition = recentActiveStatusTransition(history, playerId, now);
+  const transition = recentActiveStatusTransition(history, playerId, now, undefined, {
+    gameId,
+  });
   const current = status ?? transition?.toStatus;
   if (transition && current) {
     return (

@@ -17,20 +17,22 @@ import {
   recentActiveStatusTransition,
   INJURY_STATUS_TRANSITION_WINDOW_MS,
 } from "../lib/injury-status-history-ui";
+import { injuriesByStatusScope } from "../lib/injury-status-scope";
 import { persistJsonShrinkReason } from "../lib/espn-cache-guard";
 
 function inj(
   playerId: string,
   name: string,
   status: InjuryEntry["status"],
-  updatedAt: string
+  updatedAt: string,
+  gameId = "g1"
 ): InjuryEntry {
   return {
     playerId,
     playerName: name,
     teamId: "1",
     teamName: "Team",
-    gameId: "g1",
+    gameId,
     status,
     source: "NBA",
     updatedAt,
@@ -175,6 +177,96 @@ describe("injury status history", () => {
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it("2026-12-01: long-term Out on new game — Simmons / Raynaud no fake Active→Out", () => {
+    const priorScope = injuriesByStatusScope([
+      inj("3907387", "Ben Simmons", "Out", "2026-10-21T04:22:00.000Z", "401910067"),
+      inj("4898371", "Maxime Raynaud", "Out", "2026-11-25T21:38:00.000Z", "401910067"),
+    ]);
+    const next = [
+      inj("3907387", "Ben Simmons", "Out", "2026-12-01T06:00:00.000Z", "401910099"),
+      inj("4898371", "Maxime Raynaud", "Out", "2026-12-01T06:00:00.000Z", "401910099"),
+    ];
+    const updated = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-12-01",
+      previous: [],
+      next,
+      observedAt: "2026-12-01T06:00:00.000Z",
+      ctx: { priorSlatesByScope: priorScope },
+    });
+    expect(updated.changes).toHaveLength(0);
+    const now = new Date("2026-12-01T12:00:00.000Z");
+    expect(
+      recentActiveStatusTransition(updated, "3907387", now, INJURY_STATUS_TRANSITION_WINDOW_MS, {
+        gameId: "401910099",
+      })
+    ).toBeNull();
+  });
+
+  it("2026-12-01: Okpara Questionable→Out and Caleb Martin Q→Doubtful are real changes", () => {
+    const prev = [
+      inj("okpara", "Okpara", "Questionable", "2026-11-30T20:00:00.000Z", "401910050"),
+    ];
+    const next = [
+      inj("okpara", "Okpara", "Out", "2026-12-01T05:00:00.000Z", "401910050"),
+    ];
+    let h = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-12-01",
+      previous: prev,
+      next,
+      observedAt: "2026-12-01T05:00:00.000Z",
+    });
+    expect(h.changes).toHaveLength(1);
+    expect(h.changes[0]?.fromStatus).toBe("Questionable");
+    expect(h.changes[0]?.toStatus).toBe("Out");
+
+    const prevMartin = [
+      inj("caleb", "Caleb Martin", "Questionable", "2026-11-30T18:00:00.000Z", "401910051"),
+    ];
+    const nextMartin = [
+      inj("caleb", "Caleb Martin", "Doubtful", "2026-12-01T04:00:00.000Z", "401910051"),
+    ];
+    h = recordInjuryStatusChanges(h, {
+      slateDate: "2026-12-01",
+      previous: prevMartin,
+      next: nextMartin,
+      observedAt: "2026-12-01T04:00:00.000Z",
+    });
+    expect(h.changes.filter((c) => c.playerId === "caleb")).toHaveLength(1);
+    expect(h.changes.find((c) => c.playerId === "caleb")?.toStatus).toBe("Doubtful");
+  });
+
+  it("B2B prior-game Available row does not log change on next slate game", () => {
+    const priorScope = injuriesByStatusScope([
+      inj("p1", "Star", "Available", "2026-11-29T14:00:00.000Z", "401909888"),
+    ]);
+    const next = [inj("p1", "Star", "Out", "2026-12-01T06:00:00.000Z", "401909999")];
+    const updated = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-12-01",
+      previous: [],
+      next,
+      observedAt: "2026-12-01T06:00:00.000Z",
+      ctx: { priorSlatesByScope: priorScope },
+    });
+    expect(updated.changes).toHaveLength(0);
+  });
+
+  it("distinct games on same team do not cross-compare status", () => {
+    const prev = [
+      inj("p1", "Star", "Available", "2026-11-30T12:00:00.000Z", "game-a"),
+      inj("p1", "Star", "Out", "2026-11-30T12:00:00.000Z", "game-b"),
+    ];
+    const next = [
+      inj("p1", "Star", "Out", "2026-11-30T18:00:00.000Z", "game-b"),
+    ];
+    const updated = recordInjuryStatusChanges(emptyInjuryStatusHistory(), {
+      slateDate: "2026-11-30",
+      previous: prev,
+      next,
+      observedAt: "2026-11-30T18:00:00.000Z",
+    });
+    expect(updated.changes).toHaveLength(0);
   });
 
   it("merges on-disk and backfill without duplicates", () => {

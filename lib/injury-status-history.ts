@@ -2,8 +2,12 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
 import type { InjuryEntry, InjuryStatus } from "./types.js";
-import { injuriesByPlayerId } from "./player-eligibility.js";
 import { injuryEntryRecencyMs } from "./injury-report-time.js";
+import {
+  injuriesByStatusScope,
+  loadPriorSlateInjuriesByScope,
+  resolveBaselineInjuryStatus,
+} from "./injury-status-scope.js";
 import { resolveDataGitRef } from "./restore-data-branch.js";
 import { SLATE_FOLDER_PATTERN } from "./slate-retention.js";
 import type { InjuryStatusChange, InjuryStatusHistoryFile } from "./injury-status-history-ui.js";
@@ -58,7 +62,8 @@ export function injuryStatusHistoryEntryCount(
 }
 
 function changeKey(c: InjuryStatusChange): string {
-  return `${c.playerId}:${c.slateDate}:${c.fromStatus}:${c.toStatus}:${c.observedAt.slice(0, 16)}`;
+  const g = c.gameId ?? "";
+  return `${c.playerId}:${g}:${c.slateDate}:${c.fromStatus}:${c.toStatus}:${c.observedAt.slice(0, 16)}`;
 }
 
 function observedAtForEntry(entry: InjuryEntry, fallbackIso: string): string {
@@ -69,6 +74,8 @@ function observedAtForEntry(entry: InjuryEntry, fallbackIso: string): string {
 export interface RecordInjuryStatusChangeContext {
   playerLogsById?: Map<string, PlayerGameLog[]>;
   teamGamesByTeamId?: Map<string, { gameId: string; date: string }[]>;
+  priorSlatesByScope?: Map<string, InjuryEntry>;
+  rootOutDir?: string;
 }
 
 /** Append status transitions when a slate `injuries.json` is written. */
@@ -82,19 +89,28 @@ export function recordInjuryStatusChanges(
     ctx?: RecordInjuryStatusChangeContext;
   }
 ): InjuryStatusHistoryFile {
-  const prevMap = injuriesByPlayerId(opts.previous);
-  const nextMap = injuriesByPlayerId(opts.next);
+  const prevMap = injuriesByStatusScope(opts.previous);
+  const nextMap = injuriesByStatusScope(opts.next);
+  const priorSlatesByScope =
+    opts.ctx?.priorSlatesByScope ??
+    (opts.ctx?.rootOutDir
+      ? loadPriorSlateInjuriesByScope(opts.ctx.rootOutDir, opts.slateDate)
+      : new Map<string, InjuryEntry>());
   const seen = new Set(history.changes.map(changeKey));
   const additions: InjuryStatusChange[] = [];
 
-  for (const [playerId, entry] of nextMap) {
-    const prev = prevMap.get(playerId);
-    if (!prev) continue;
-    const fromStatus: InjuryStatus = prev.status;
+  for (const [, entry] of nextMap) {
+    const baseline = resolveBaselineInjuryStatus(entry, {
+      previousOnSlate: prevMap,
+      priorSlatesByScope,
+      history,
+    });
+    if (baseline == null) continue;
+    const fromStatus: InjuryStatus = baseline;
     const toStatus = entry.status;
     if (fromStatus === toStatus) continue;
     const row: InjuryStatusChange = {
-      playerId,
+      playerId: entry.playerId,
       playerName: entry.playerName,
       teamId: entry.teamId,
       gameId: entry.gameId,

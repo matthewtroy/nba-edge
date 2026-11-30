@@ -143,6 +143,7 @@ export function InjuriesScreen({
                       <span className="text-sm font-medium truncate">{inj.playerName}</span>
                       <InjuryStatusTransition
                         playerId={inj.playerId}
+                        gameId={inj.gameId}
                         status={inj.status}
                         history={data.injuryStatusHistory}
                         now={now}

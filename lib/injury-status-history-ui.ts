@@ -29,7 +29,8 @@ export function recentActiveStatusTransition(
   history: InjuryStatusHistoryFile | null | undefined,
   playerId: string,
   now: Date,
-  windowMs = INJURY_STATUS_TRANSITION_WINDOW_MS
+  windowMs = INJURY_STATUS_TRANSITION_WINDOW_MS,
+  opts?: { gameId?: string; slateDate?: string }
 ): InjuryStatusChange | null {
   if (!history?.changes?.length) return null;
   const minMs = now.getTime() - windowMs;
@@ -37,6 +38,8 @@ export function recentActiveStatusTransition(
   let bestMs = -1;
   for (const c of history.changes) {
     if (c.playerId !== playerId) continue;
+    if (opts?.gameId && c.gameId && c.gameId !== opts.gameId) continue;
+    if (opts?.slateDate && c.slateDate !== opts.slateDate) continue;
     if (!injuryStatusHealthyForTransition(c.fromStatus)) continue;
     const ms = Date.parse(c.observedAt);
     if (!Number.isFinite(ms) || ms < minMs) continue;
