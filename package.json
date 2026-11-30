@@ -38,6 +38,7 @@
     "history:build": "tsx scripts/history-build.ts",
     "backtest": "tsx scripts/backtest.ts",
     "backtest:offline": "tsx scripts/backtest-offline-slates.ts",
+    "backtest:17slate": "tsx scripts/backtest-17slate-analysis.ts",
     "correct:runtime-experimental": "tsx scripts/correct-runtime-experimental.ts"
   },
   "dependencies": {

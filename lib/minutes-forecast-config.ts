@@ -6,9 +6,19 @@
 export const MINUTES_FORECAST_LIVE = false;
 
 let minutesForecastOverride: boolean | null = null;
+/** Backtest EXPERIMENTAL only: apply role/minutes forecast even without injury list gating. */
+let minutesForecastBacktestForce = false;
 
 export function setMinutesForecastLiveOverride(v: boolean | null): void {
   minutesForecastOverride = v;
+}
+
+export function setMinutesForecastBacktestForce(v: boolean): void {
+  minutesForecastBacktestForce = v;
+}
+
+export function minutesForecastBacktestForceEnabled(): boolean {
+  return minutesForecastBacktestForce;
 }
 
 export function minutesForecastLiveEnabled(): boolean {

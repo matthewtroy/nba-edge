@@ -1,0 +1,28 @@
+import { setExperimentalCardRuntimeOverride } from "./experimental-card-config.js";
+import { setAngleFirstOfficialOverride } from "./angle-first-config.js";
+import {
+  setMinutesForecastBacktestForce,
+  setMinutesForecastLiveOverride,
+} from "./minutes-forecast-config.js";
+
+export function clearBacktestArmOverrides(): void {
+  setExperimentalCardRuntimeOverride(null);
+  setAngleFirstOfficialOverride(null);
+  setMinutesForecastLiveOverride(null);
+  setMinutesForecastBacktestForce(false);
+}
+
+export function applyBacktestLiveArm(): void {
+  clearBacktestArmOverrides();
+  setExperimentalCardRuntimeOverride(false);
+  setAngleFirstOfficialOverride(false);
+  setMinutesForecastLiveOverride(false);
+}
+
+export function applyBacktestExperimentalArm(): void {
+  clearBacktestArmOverrides();
+  setExperimentalCardRuntimeOverride(true);
+  setAngleFirstOfficialOverride(true);
+  setMinutesForecastLiveOverride(true);
+  setMinutesForecastBacktestForce(true);
+}

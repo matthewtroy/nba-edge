@@ -2,9 +2,11 @@ import fs from "fs";
 import path from "path";
 import type { HistoryLeg, InjuryEntry, PickLeg } from "./types.js";
 import { resolveBackfillRange } from "./backfill-history-range.js";
-import { setExperimentalCardRuntimeOverride } from "./experimental-card-config.js";
-import { setAngleFirstOfficialOverride } from "./angle-first-config.js";
-import { setMinutesForecastLiveOverride } from "./minutes-forecast-config.js";
+import {
+  applyBacktestExperimentalArm,
+  applyBacktestLiveArm,
+  clearBacktestArmOverrides,
+} from "./backtest-arm-overrides.js";
 import { historyLegsFromData, runOfflineSlate } from "./model-calibration-offline.js";
 import { loadGameLogCache } from "./game-log-cache.js";
 import { buildMinutesValidateReport } from "./minutes-validate-report.js";
@@ -42,25 +44,9 @@ import {
 } from "./backtest-scoring.js";
 import { applyRuntimeExperimentalCorrection } from "./correct-runtime-experimental.js";
 
-function clearArmOverrides(): void {
-  setExperimentalCardRuntimeOverride(null);
-  setAngleFirstOfficialOverride(null);
-  setMinutesForecastLiveOverride(null);
-}
-
-function applyLiveArm(): void {
-  clearArmOverrides();
-  setExperimentalCardRuntimeOverride(false);
-  setAngleFirstOfficialOverride(false);
-  setMinutesForecastLiveOverride(false);
-}
-
-function applyExperimentalArm(): void {
-  clearArmOverrides();
-  setExperimentalCardRuntimeOverride(true);
-  setAngleFirstOfficialOverride(true);
-  setMinutesForecastLiveOverride(true);
-}
+const clearArmOverrides = clearBacktestArmOverrides;
+const applyLiveArm = applyBacktestLiveArm;
+const applyExperimentalArm = applyBacktestExperimentalArm;
 
 function runArmForRange(
   label: "LIVE" | "EXPERIMENTAL",

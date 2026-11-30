@@ -63,7 +63,10 @@ import {
   isHubPasser,
 } from "../lib/role-adjusted-projection.js";
 import { isOutOrDoubtful } from "../lib/injury-match.js";
-import { minutesForecastLiveEnabled } from "../lib/minutes-forecast-config.js";
+import {
+  minutesForecastBacktestForceEnabled,
+  minutesForecastLiveEnabled,
+} from "../lib/minutes-forecast-config.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -277,12 +280,14 @@ export function runModel(input: ModelRunInput): {
         gameLogsByPlayer,
         rosterIds: input.rosterIds,
       });
-      const applyMinutesForecast = teamInjuries.some(
-        (i) =>
-          isOutOrDoubtful(i.status) ||
-          i.status === "Questionable" ||
-          i.status === "Probable"
-      );
+      const applyMinutesForecast =
+        minutesForecastBacktestForceEnabled() ||
+        teamInjuries.some(
+          (i) =>
+            isOutOrDoubtful(i.status) ||
+            i.status === "Questionable" ||
+            i.status === "Probable"
+        );
       const usageOuts = teamInjuries
         .filter((i) => isOutOrDoubtful(i.status))
         .map((i) => {

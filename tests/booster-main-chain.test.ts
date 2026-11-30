@@ -52,11 +52,7 @@ describe("Booster chains from Main Play", () => {
       "tests/fixtures/booster-nov30-30fb/main-legs-picks.json"
     );
     if (!fs.existsSync(picksPath)) return;
-    const subset = JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[];
-    const fullPath = path.join(process.cwd(), "public/data/2026-11-30/picks.json");
-    const picks = fs.existsSync(fullPath)
-      ? (JSON.parse(fs.readFileSync(fullPath, "utf8")) as PickLeg[])
-      : subset;
+    const picks = JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[];
     const slate = new Set(picks.map((p) => p.gameId)).size;
     const { bets, notBuilt } = buildMultis(picks, slate);
     const main = bets.find((b) => b.type === "mainPlay");

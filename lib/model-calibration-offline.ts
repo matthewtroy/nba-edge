@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { readHistoryOddsMap, readHistoryInjuries } from "./history-odds-map.js";
 import { readHistorySlate } from "./history-slate.js";
+import { bootstrapStemPicksFromHistoryOdds } from "./offline-slate-bootstrap.js";
 import type {
   HistoryLeg,
   InjuryEntry,
@@ -221,7 +222,27 @@ export function runOfflineSlate(
   const injuries =
     historyInj ??
     readJsonLocalOrBranch<InjuryEntry[]>(dataRoot, `public/data/${date}/injuries.json`);
-  const published = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);
+  let published: PickLeg[] = [];
+  try {
+    published = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);
+  } catch {
+    published = [];
+  }
+  if (!published.length) {
+    const histOdds = readHistoryOddsMap(dataRoot, date);
+    if (histOdds?.size) {
+      published = bootstrapStemPicksFromHistoryOdds({
+        slate,
+        historyOdds: histOdds,
+        cache,
+        rootDir: ROOT,
+        slateDate: date,
+      });
+    }
+    if (!published.length) {
+      throw new Error(`no published or bootstrap stem picks for ${date}`);
+    }
+  }
   const slateGameIds = new Set(slate.map((g) => g.id));
   const pitCache = pitScopedGameLogCache(cache, date, slateGameIds);
   const playerMeta = playerMetaFromPicks(published, slate, pitCache);
