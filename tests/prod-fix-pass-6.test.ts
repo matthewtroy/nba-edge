@@ -148,13 +148,13 @@ describe("item 1: Singles = Value rule at the publish freeze", () => {
     expect(slice.valueLegs.record).toMatchObject({ legs: 2, won: 1, lost: 1, staked: 2, profit: 0.5 });
   });
 
-  it("26 Nov frozen pre-tip copy (81fb442) yields 323 singles", () => {
+  it("26 Nov frozen pre-tip copy (81fb442) yields exact-line value singles", () => {
     const singles = freezeValueSingles(valueFx.picks);
     expect(valueFx.commit.startsWith("81fb442")).toBe(true);
-    expect(singles).toHaveLength(323);
+    expect(singles).toHaveLength(377);
     expect(singles.every((s) => s.bookie !== "bet365" && !s.market.startsWith("q1"))).toBe(true);
     expect(singles.every((s) => s.price >= s.fairPrice * 1.08)).toBe(true);
-    expect(new Set(singles.map((s) => `${s.playerId}:${s.market}:${s.line}`)).size).toBe(323);
+    expect(new Set(singles.map((s) => `${s.playerId}:${s.market}:${s.line}`)).size).toBe(377);
   });
 });
 

@@ -37,6 +37,19 @@ function pricedEntriesAtExactLine(leg: PickLeg): { key: string; price: number }[
   return [...out.entries()].map(([key, price]) => ({ key, price }));
 }
 
+/** Best AU price at this leg's exact line (ex bet365); same source as leg sheet / SGMs. */
+export function bestExactLineAuPriceExBet365(
+  leg: PickLeg
+): { price: number; bookie: string } | null {
+  const entries = pricedEntriesAtExactLine(leg).filter((e) => e.key !== "bet365");
+  if (!entries.length) return null;
+  const max = Math.max(...entries.map((e) => e.price));
+  const tied = entries.filter((e) => e.price === max);
+  tied.sort((a, b) => bookieTieRank(a.key) - bookieTieRank(b.key));
+  const winner = tied[0]!;
+  return { price: max, bookie: winner.key };
+}
+
 /** Best AU price at this leg's line; ties break on bookie order, label is short name only. */
 export function bestLineBookieChip(leg: PickLeg): BestLineBookieChip | null {
   const entries = pricedEntriesAtExactLine(leg);

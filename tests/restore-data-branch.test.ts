@@ -143,6 +143,18 @@ describe("restorePersistedDataFromBranch", () => {
     );
   });
 
+  it("DATA_BRANCH_ROOT_FILES lists every pipeline persist root JSON", async () => {
+    const { PERSIST_ROOT_JSON_FILES, PERSIST_JSON_SHRINK_CHECKS } = await import(
+      "../lib/persist-guard-json-count"
+    );
+    const shrinkBasenames = PERSIST_JSON_SHRINK_CHECKS.map((c) =>
+      c.rel.replace(/^public\/data\//, "")
+    );
+  const persistRoots = [...new Set([...PERSIST_ROOT_JSON_FILES, ...shrinkBasenames])];
+    const missing = persistRoots.filter((name) => !(DATA_BRANCH_ROOT_FILES as readonly string[]).includes(name));
+    expect(missing, `restore list missing: ${missing.join(", ")}`).toEqual([]);
+  });
+
   it("restores injury-combine-log and h2h-season-cache from data branch", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nba-restore-shrinks-"));
     const repo = path.join(tmp, "repo");

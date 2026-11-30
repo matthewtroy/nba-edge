@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PickLeg } from "../lib/types";
-import { bestLineBookieChip } from "../lib/best-line-bookie";
+import { bestExactLineAuPriceExBet365, bestLineBookieChip } from "../lib/best-line-bookie";
 import { bookieShortDisplayName } from "../lib/bookie-display";
 
 function leg(partial: Partial<PickLeg>): PickLeg {
@@ -22,6 +22,19 @@ function leg(partial: Partial<PickLeg>): PickLeg {
     ...partial,
   };
 }
+
+describe("bestExactLineAuPriceExBet365", () => {
+  it("uses bookiePrices at the leg line, not stale leg.bestPrice", () => {
+    const quote = bestExactLineAuPriceExBet365(
+      leg({
+        bestBookie: "Neds",
+        bestPrice: 3.9,
+        bookiePrices: { SportsBet: 1.67, Neds: 1.62 },
+      })
+    );
+    expect(quote).toEqual({ bookie: "Sportsbet", price: 1.67 });
+  });
+});
 
 describe("bestLineBookieChip", () => {
   it("picks highest price and short display name", () => {

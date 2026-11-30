@@ -8,6 +8,23 @@ import {
 } from "./injury-combine-log.js";
 import { clvLegsEntryCount, type ClvStoreFile } from "./clv-store.js";
 
+/**
+ * Root-level `public/data/*.json` the live pipeline and sweeps may write.
+ * Every entry must appear in `DATA_BRANCH_ROOT_FILES` (restore list).
+ */
+export const PERSIST_ROOT_JSON_FILES = [
+  "history.json",
+  "results.json",
+  "odds-cache.json",
+  "index.json",
+  "game-log-cache.json",
+  "h2h-season-cache.json",
+  "injury-combine-log.json",
+  "injury-status-history.json",
+  "notify-state.json",
+  "team-ppg-cache.json",
+] as const;
+
 export const PERSIST_JSON_SHRINK_CHECKS: { rel: string; label: string }[] = [
   { rel: "public/data/game-log-cache.json", label: "game-log-cache.json" },
   { rel: "public/data/h2h-season-cache.json", label: "h2h-season-cache.json" },

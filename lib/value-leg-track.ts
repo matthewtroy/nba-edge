@@ -2,7 +2,7 @@ import type { PickLeg } from "./types.js";
 import type { LegTier } from "./leg-tier.js";
 import { freezeLegTier } from "./leg-tier.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
-import { AU_BOOKMAKERS } from "./types.js";
+import { bestExactLineAuPriceExBet365 } from "./best-line-bookie.js";
 import type { CardLegResult } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
 
@@ -15,24 +15,7 @@ export const VALUE_SINGLE_STAKE_UNITS = 1;
 export function bestAuPriceExBet365(
   leg: Pick<PickLeg, "bookiePrices" | "bestBookie" | "bestPrice">
 ): { price: number; bookie: string } | null {
-  let best: { price: number; bookie: string } | null = null;
-  const au = new Set<string>(AU_BOOKMAKERS);
-  for (const [bookie, price] of Object.entries(leg.bookiePrices ?? {})) {
-    if (bookie === "bet365") continue;
-    if (!au.has(bookie)) continue;
-    if (price > 1 && (!best || price > best.price)) best = { price, bookie };
-  }
-  if (
-    leg.bestBookie &&
-    leg.bestBookie !== "bet365" &&
-    au.has(leg.bestBookie) &&
-    leg.bestPrice != null &&
-    leg.bestPrice > 1 &&
-    (!best || leg.bestPrice > best.price)
-  ) {
-    best = { price: leg.bestPrice, bookie: leg.bestBookie };
-  }
-  return best;
+  return bestExactLineAuPriceExBet365(leg as PickLeg);
 }
 
 /** One Value single frozen at the 9pm publish (1u at the best AU price, ex bet365). */
