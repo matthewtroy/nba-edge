@@ -9,9 +9,9 @@
         "3064514-pts-20",
         "4845367-3pm-3"
       ],
-      "combinedProbability": 0.17046687636,
-      "combinedFairPrice": 5.87,
-      "combinedTakeAt": 6.34,
+      "combinedProbability": 0.16770539742,
+      "combinedFairPrice": 5.96,
+      "combinedTakeAt": 6.44,
       "buildBookie": "Ladbrokes",
       "buildBookieTotal": 16.83,
       "bestBookie": "Ladbrokes",
@@ -61,9 +61,9 @@
         "3064514-pts-25",
         "4845367-3pm-4"
       ],
-      "combinedProbability": 0.04280508287999999,
-      "combinedFairPrice": 23.36,
-      "combinedTakeAt": 25.23,
+      "combinedProbability": 0.042176948352,
+      "combinedFairPrice": 23.71,
+      "combinedTakeAt": 25.61,
       "buildBookie": "Sportsbet",
       "buildBookieTotal": 126.29,
       "bestBookie": "Sportsbet",
@@ -84,7 +84,7 @@
         "4395628-pts-20",
         "4594327-pts-10"
       ],
-      "combinedProbability": 0.570624,
+      "combinedProbability": 0.57216,
       "combinedFairPrice": 1.75,
       "combinedTakeAt": 1.89,
       "buildBookie": "Sportsbet",
@@ -200,16 +200,16 @@
       "type": "q1Multi",
       "label": "Q1 Multi",
       "legs": [
-        "4433249-q1reb-2",
         "3155942-q1reb-2",
+        "4433249-q1reb-2",
         "4845367-q1reb-2",
         "4065648-q1reb-3",
         "4433136-q1reb-2",
         "3112335-q1reb-3"
       ],
-      "combinedProbability": 0.1087712285132673,
-      "combinedFairPrice": 9.19,
-      "combinedTakeAt": 9.93,
+      "combinedProbability": 0.10343459829430343,
+      "combinedFairPrice": 9.67,
+      "combinedTakeAt": 10.44,
       "bookieTotals": {},
       "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
       "cardTier": "diamond"
@@ -219,7 +219,7 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 7 games @ one bookie; pool Neds=22; missing @ Neds: BOS @ DAL)"
+      "reason": "No cross-game SGM (fewer than 7 games @ one bookie; pool Neds=23; missing @ Neds: BOS @ DAL)"
     }
   ]
 }

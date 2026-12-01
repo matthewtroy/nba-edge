@@ -424,6 +424,26 @@
       "appliedBoost": 1.1,
       "loggedAt": "2026-12-01T08:58:43.106Z",
       "actualStat": 18
+    },
+    {
+      "slateDate": "2026-12-02",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4600663",
+          "playerName": "Zach Edey",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-01T11:26:46.555Z",
+      "actualStat": 16
     }
   ]
 }

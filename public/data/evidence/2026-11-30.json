@@ -1,9 +1,9 @@
 {
   "slateDate": "2026-11-30",
-  "writtenAt": "2026-12-01T08:59:15.895Z",
+  "writtenAt": "2026-12-01T11:27:52.523Z",
   "pitOk": true,
   "pitViolations": [],
-  "legCount": 2486,
+  "legCount": 2487,
   "note": "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.",
   "valueOnly": {
     "ABSENCE": {
@@ -64,11 +64,11 @@
       "clvAvg": 0
     },
     "PRICE_ONLY": {
-      "legs": 2396,
-      "hits": 879,
-      "hitRate": 0.3668614357262103,
-      "avgModelP": 0.37167320534223725,
-      "roi": -513.03,
+      "legs": 2397,
+      "hits": 880,
+      "hitRate": 0.3671255736337088,
+      "avgModelP": 0.37162494785148126,
+      "roi": -512.03,
       "clvSamples": 0,
       "clvAvg": 0
     }
@@ -77,11 +77,11 @@
     {
       "bucket": "PRICE_ONLY",
       "market": "pts",
-      "legs": 724,
-      "hits": 258,
-      "hitRate": 0.356353591160221,
-      "avgModelP": 0.3991284530386747,
-      "roi": -138.44,
+      "legs": 725,
+      "hits": 259,
+      "hitRate": 0.35724137931034483,
+      "avgModelP": 0.39893103448275935,
+      "roi": -137.44,
       "clvSamples": 0,
       "clvAvg": 0
     },
