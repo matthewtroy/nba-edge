@@ -21,6 +21,8 @@ import type { InjuryStatusHistoryFile } from "@lib/injury-status-history-ui";
 import { INJURY_STATUS_HISTORY_FILE } from "@lib/injury-status-history-ui";
 import type { ClvStoreFile } from "@lib/clv-store";
 import { CLV_STORE_FILE } from "@lib/clv-store";
+import type { SweepMetaFile } from "@lib/sweep-meta";
+import { SWEEP_META_FILE } from "@lib/sweep-meta";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -36,6 +38,7 @@ export interface DataBundle {
   injuryStatusHistory: InjuryStatusHistoryFile | null;
   results: ResultsJson | null;
   clvStore: ClvStoreFile | null;
+  sweepMeta: SweepMetaFile | null;
   loading: boolean;
   error?: string;
   errorKind?: DataLoadKind;
@@ -88,6 +91,7 @@ export function useData(selectedDate: string): DataBundle {
     injuryStatusHistory: null,
     results: null,
     clvStore: null,
+    sweepMeta: null,
     loading: true,
   });
 
@@ -133,6 +137,12 @@ export function useData(selectedDate: string): DataBundle {
           clvStore = await fetchDataJson<ClvStoreFile>(CLV_STORE_FILE, v);
         } catch {
           clvStore = null;
+        }
+        let sweepMeta: SweepMetaFile | null = null;
+        try {
+          sweepMeta = await fetchDataJson<SweepMetaFile>(SWEEP_META_FILE, v);
+        } catch {
+          sweepMeta = null;
         }
         const { bets, notBuilt } = parseMultisJson(multisRaw);
         let officialCard: OfficialCardFile | null = null;
@@ -203,6 +213,7 @@ export function useData(selectedDate: string): DataBundle {
             injuryStatusHistory,
             results,
             clvStore,
+            sweepMeta,
             loading: false,
           });
         }
@@ -239,6 +250,7 @@ export function useData(selectedDate: string): DataBundle {
               injuryStatusHistory: null,
               results: null,
               clvStore: null,
+              sweepMeta: null,
               loading: false,
               previewSlate: true,
             });

@@ -23,6 +23,7 @@ export const PERSIST_ROOT_JSON_FILES = [
   "injury-status-history.json",
   "notify-state.json",
   "team-ppg-cache.json",
+  "sweep-meta.json",
 ] as const;
 
 export const PERSIST_JSON_SHRINK_CHECKS: { rel: string; label: string }[] = [

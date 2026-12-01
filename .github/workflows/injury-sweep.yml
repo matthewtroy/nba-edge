@@ -1,5 +1,8 @@
 name: NBA Edge Injury Sweep
 
+# Scheduled workflows only fire from default branch.
+# Public repos: GitHub may run high-frequency crons sparsely — use workflow_dispatch backup (docs/injury-sweep-scheduler.md).
+
 on:
   schedule:
     - cron: "2,17,32,47 * * * *"
@@ -7,7 +10,7 @@ on:
 
 concurrency:
   group: nba-edge-injury-sweep
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -55,6 +58,9 @@ jobs:
 
       - name: Persist history to data branch
         run: bash scripts/persist-data-branch.sh
+
+      - name: Sweep heartbeat watchdog
+        run: npx tsx scripts/sweep-watchdog-ci.ts
 
       - name: Build site (injury JSON changed only)
         if: steps.sweep.outputs.injury_changed == '1'

@@ -36,6 +36,7 @@ import { mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
 import { dedupeInjurySlateRows } from "../lib/injury-slate-merge.js";
 import { readRostersFile, rosterIndexFromFile } from "../lib/rosters-file.js";
+import { touchLastSweepAt } from "../lib/sweep-meta.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -194,6 +195,7 @@ async function main(): Promise<void> {
 
   const slate = await fetchSlateGames(now);
   if (!slate.length) {
+    touchLastSweepAt(outDir, "injury-sweep", now);
     console.log("injury-sweep: no games in 48h window — exit");
     return;
   }
@@ -258,6 +260,7 @@ async function main(): Promise<void> {
     const { runNotify } = await import("./notify.js");
     await runNotify({ source: "injury-sweep", injuryOnly: true });
   }
+  touchLastSweepAt(outDir, "injury-sweep", now);
   if (changed) {
     process.env.INJURY_JSON_CHANGED = "1";
   }

@@ -139,6 +139,7 @@ describe("restorePersistedDataFromBranch", () => {
         "injury-status-history.json",
         "clv-legs.json",
         "sweep-state.json",
+        "sweep-meta.json",
       ])
     );
   });

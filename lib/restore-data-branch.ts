@@ -17,6 +17,7 @@ export const DATA_BRANCH_ROOT_FILES = [
   "team-ppg-cache.json",
   "clv-legs.json",
   "sweep-state.json",
+  "sweep-meta.json",
 ] as const;
 
 /** Nested config persisted on the data branch. */
