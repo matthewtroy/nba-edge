@@ -22,7 +22,7 @@ const dataRoot = path.join(root, "public/data");
 const STORE_REPORT =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/full-season-playbook-backtest-2026-12-01.md";
 
-const SUBAGENT = "bc-a8a68ca2-4964-53ce-91b4-8e43e5aa4066";
+const SUBAGENT = "bc-8947a4a1-490d-5675-aacd-9090fa4c3a5a";
 
 function mdTable(headers: string[], rows: string[][]): string {
   if (!rows.length) return "_No rows._";
@@ -161,6 +161,24 @@ function main(): void {
     "",
     `**No $1.50+ rung (groups):** ${t.playbookSlateCoverage.reduce((s, c) => s + c.noQualifyingRungGroups, 0)} across window.`,
     "",
+    t.noQualifyingRungExamples.length
+      ? [
+          "### No $1.50+ rung — sample diagnostics (up to 10)",
+          "",
+          mdTable(
+            ["Slate", "Player", "Stat", "Rule", "Reason", "Detail"],
+            t.noQualifyingRungExamples.map((e) => [
+              e.slateDate,
+              e.playerName,
+              e.market,
+              e.play,
+              e.reason,
+              e.detail,
+            ])
+          ),
+          "",
+        ].join("\n")
+      : "_All tagged player-stat-situation groups have at least one $1.50+ rung._\n",
     mdTable(
       ["Slate", "Situations", "Tagged", "Priced", "Scored (1st rung)", "No $1.50+ grp"],
       t.playbookSlateCoverage.map((c) => [
@@ -357,6 +375,7 @@ function main(): void {
     ladderViolationsBySlate: t.ladderViolationsBySlate,
     earlyLateSplit: t.earlyLateSplit,
     playbookDetectionAudit: t.playbookDetectionAudit,
+    noQualifyingRungExamples: t.noQualifyingRungExamples,
     modelSanityBySlate: t.modelSanityBySlate,
     probabilityLadder: t.probabilityLadder,
     playbookGate: t.playbookGate,

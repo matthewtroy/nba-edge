@@ -118,18 +118,18 @@ export function bootstrapStemPicksFromHistoryOdds(input: HistoryOddsBootstrapInp
 
 const PLAYBOOK_POOL_MARKETS: Market[] = ["pts", "reb", "ast", "3pm"];
 
-/** Lowest priced rung per player+market — playbook audit/backtest without published picks.json. */
+/** Every player-stat rung in slate history odds (pts/reb/ast/3pm) — playbook pool, not model lines. */
 export function picksFromHistoryOddsMap(input: HistoryOddsBootstrapInput): PickLeg[] {
   const ctx = historyOddsRosterContext(input.rootDir, input.cache);
-  const byPlayerMarket = new Map<string, PickLeg>();
+  const legs: PickLeg[] = [];
+  const seen = new Set<string>();
   for (const [key, books] of input.historyOdds) {
     const market = key.split("|")[1] as Market | undefined;
     if (!market || !PLAYBOOK_POOL_MARKETS.includes(market)) continue;
     const leg = pickLegFromHistoryKey(input, ctx, key, books);
-    if (!leg) continue;
-    const pk = `${leg.playerId}|${leg.market}`;
-    const prev = byPlayerMarket.get(pk);
-    if (!prev || leg.line < prev.line) byPlayerMarket.set(pk, leg);
+    if (!leg || seen.has(leg.id)) continue;
+    seen.add(leg.id);
+    legs.push(leg);
   }
-  return [...byPlayerMarket.values()];
+  return legs;
 }

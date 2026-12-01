@@ -65,32 +65,41 @@ export function playbookPickPoolForSlate(input: {
 }): { picks: PickLeg[]; slate: SlateGame[] } {
   const historyOdds = readHistoryOddsMap(input.dataRoot, input.slateDate);
   const pubN = publishedPickCount(input.dataRoot, input.slateDate);
-  if (pubN >= PLAYBOOK_PICK_POOL_MIN || !historyOdds?.size) {
+
+  if (historyOdds?.size) {
+    const slate = slateForDate(input.dataRoot, input.slateDate);
+    const fromHist = picksFromHistoryOddsMap({
+      slate,
+      historyOdds,
+      cache: input.cache,
+      rootDir: input.rootDir,
+      slateDate: input.slateDate,
+    });
+    if (!fromHist.length && pubN >= PLAYBOOK_PICK_POOL_MIN) {
+      const offline = runOfflineSlate(input.slateDate, input.cache, {
+        dataRoot: input.dataRoot,
+        injuries: input.injuries,
+      });
+      return { picks: offline.picks, slate: offline.slate };
+    }
+    if (!pubN || fromHist.length >= PLAYBOOK_PICK_POOL_MIN) {
+      return { picks: fromHist, slate };
+    }
     const offline = runOfflineSlate(input.slateDate, input.cache, {
       dataRoot: input.dataRoot,
       injuries: input.injuries,
     });
-    return { picks: offline.picks, slate: offline.slate };
+    return {
+      picks: mergePickPools(offline.picks, fromHist),
+      slate: offline.slate,
+    };
   }
-  const slate = slateForDate(input.dataRoot, input.slateDate);
-  const fromHist = picksFromHistoryOddsMap({
-    slate,
-    historyOdds,
-    cache: input.cache,
-    rootDir: input.rootDir,
-    slateDate: input.slateDate,
-  });
-  if (!pubN) {
-    return { picks: fromHist, slate };
-  }
+
   const offline = runOfflineSlate(input.slateDate, input.cache, {
     dataRoot: input.dataRoot,
     injuries: input.injuries,
   });
-  return {
-    picks: mergePickPools(offline.picks, fromHist),
-    slate: offline.slate,
-  };
+  return { picks: offline.picks, slate: offline.slate };
 }
 
 export function applyPlaybookTagsOffline(input: {

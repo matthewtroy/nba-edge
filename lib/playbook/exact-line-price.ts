@@ -5,13 +5,16 @@ import {
   historyQuotePrice,
   type HistoryOddsQuote,
 } from "../history-odds-quote.js";
+import { legOddsLookupKey } from "../odds.js";
 
 export function exactLinePreTipPrice(
   pick: PickLeg,
   historyOdds?: Map<string, Record<string, HistoryOddsQuote>> | null
 ): { price: number; bookie: string; source: "history" | "leg" } | null {
-  const key = `${pick.playerName}|${pick.market}|${pick.line}`;
-  const books = historyOdds?.get(key);
+  const key = legOddsLookupKey(pick.playerName, pick.market, pick.line);
+  const books =
+    historyOdds?.get(key) ??
+    historyOdds?.get(`${pick.playerName}|${pick.market}|${pick.line}`);
   if (books) {
     const best = bestHistoryQuoteForKey(books);
     if (best && best.price > 1) {

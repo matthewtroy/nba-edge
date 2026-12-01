@@ -57,6 +57,10 @@ import {
   playbookPickPoolForSlate,
   rosterIdsByTeamOnSlate,
 } from "./playbook-offline-pool.js";
+import {
+  collectNoQualifyingRungExamples,
+  type NoQualifyingRungExample,
+} from "./playbook/no-qualifying-rung-audit.js";
 
 export type Backtest17SlateTables = {
   writtenAt: string;
@@ -81,6 +85,7 @@ export type Backtest17SlateTables = {
   playbookInjuryCoverage: import("./backtest-pit-injuries.js").PlaybookInjuryCoverageRow[];
   officialSettlement: OfficialSettlementSlateRow[];
   playbookDetectionAudit: PlaybookDetectionAuditRow[];
+  noQualifyingRungExamples: NoQualifyingRungExample[];
   modelSanityBySlate: { slateDate: string; failed: number; checked: number; examples: string[] }[];
   probabilityLadder: LadderViolation[];
   ladderViolationsBySlate: { slateDate: string; violations: LadderViolation[] }[];
@@ -177,6 +182,7 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     baselineBuckets,
   });
   const playbookDetectionAudit = collectPlaybookDetectionAudit(slates, dataRoot, cache);
+  const noQualifyingRungExamples = collectNoQualifyingRungAudit(slates, dataRoot, cache);
   const modelSanityBySlate = collectModelSanity(slates, dataRoot, cache);
   const ladderViolationsBySlate = collectLadderViolationsBySlate(slates, dataRoot, cache);
   const probabilityLadder = ladderViolationsBySlate.flatMap((s) => s.violations);
@@ -224,6 +230,7 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     playbookInjuryCoverage: report.playbookInjuryCoverage ?? [],
     officialSettlement,
     playbookDetectionAudit,
+    noQualifyingRungExamples,
     modelSanityBySlate,
     probabilityLadder,
     ladderViolationsBySlate,
@@ -320,6 +327,52 @@ function armBucketCompareRows(
     mix.priceMixAllPriced
   );
   return rows;
+}
+
+function collectNoQualifyingRungAudit(
+  slates: string[],
+  dataRoot: string,
+  cache: import("./game-log-cache.js").GameLogCacheFile
+): NoQualifyingRungExample[] {
+  const out: NoQualifyingRungExample[] = [];
+  applyBacktestPlaybookArm();
+  try {
+    for (const date of slates) {
+      if (out.length >= 10) break;
+      const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
+      if (!pit.ok) continue;
+      const pool = playbookPickPoolForSlate({
+        slateDate: date,
+        cache,
+        dataRoot,
+        rootDir: BACKTEST_REPO_ROOT,
+        injuries: pit.injuries,
+      });
+      const logs = new Map<string, import("./types.js").PlayerGameLog[]>();
+      for (const [id, row] of Object.entries(cache)) {
+        if (row?.logs?.length) logs.set(id, row.logs);
+      }
+      const picks = applyPlaybookTagsOffline({
+        picks: pool.picks,
+        injuries: pit.injuries,
+        logsByPlayer: logs,
+        slate: pool.slate,
+        rootDir: BACKTEST_REPO_ROOT,
+      });
+      const historyOdds = readHistoryOddsMap(dataRoot, date);
+      out.push(
+        ...collectNoQualifyingRungExamples({
+          slateDate: date,
+          picks,
+          historyOdds,
+          max: 10 - out.length,
+        })
+      );
+    }
+  } finally {
+    clearBacktestArmOverrides();
+  }
+  return out;
 }
 
 function collectPlaybookDetectionAudit(
