@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:19:10.269Z",
+  "lastUpdated": "2026-12-01T21:34:09.542Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -71,7 +71,10 @@
     "Rafael Castro (Atlanta Hawks): no redistribution reasons on slate legs",
     "Jalen Wilson (Atlanta Hawks): no redistribution reasons on slate legs",
     "Cam Christie (LA Clippers): no redistribution reasons on slate legs",
-    "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs"
+    "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs",
+    "Joshua Jefferson (Brooklyn Nets): no redistribution reasons on slate legs",
+    "Drake Powell (Brooklyn Nets): no redistribution reasons on slate legs",
+    "Ben Saraf (Brooklyn Nets): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 224,
   "modelSanityFailures": 43,
@@ -94,14 +97,18 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_15PM.pdf",
-    "reportTime": "2026-12-01T21:15:00.000Z",
-    "rowsParsed": 80,
-    "rowsMatchedToSlate": 36
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
+    "reportTime": "2026-12-01T21:30:00.000Z",
+    "rowsParsed": 85,
+    "rowsMatchedToSlate": 41
   },
   "pricedLegCounts": {
+    "ast": {
+      "total": 362,
+      "priced": 0
+    },
     "pts": {
       "total": 580,
       "priced": 0
@@ -114,17 +121,13 @@
       "total": 641,
       "priced": 0
     },
-    "ast": {
-      "total": 362,
-      "priced": 0
-    },
     "q1reb": {
       "total": 140,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T21:19:10.389Z",
+    "ranAt": "2026-12-01T21:34:09.669Z",
     "passCount": 7,
     "failCount": 1,
     "checks": {
@@ -134,7 +137,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
       },
       "lac_beal": {
         "pass": true,
