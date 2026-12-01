@@ -3827,14 +3827,16 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.555,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ]
     },
     "4684806-reb-5": {
@@ -3847,14 +3849,16 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.271,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ]
     },
     "4684806-reb-7": {
@@ -3867,14 +3871,16 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.079,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ]
     },
     "4684806-3pm-1": {
@@ -15031,7 +15037,8 @@
       "publishedBookie": "SportsBet",
       "openPrice": 1.12,
       "tags": [
-        "High probability"
+        "High probability",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "pts",
@@ -15039,7 +15046,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "3934672-pts-25": {
@@ -15054,7 +15062,11 @@
       "probability": 0.634,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
+      ],
+      "tags": [
+        "playbook:R7"
       ]
     },
     "3934672-pts-30": {
@@ -15069,10 +15081,12 @@
       "probability": 0.366,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ],
       "tags": [
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ]
     },
     "3934672-pts-35": {
@@ -15087,10 +15101,12 @@
       "probability": 0.152,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ],
       "tags": [
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ]
     },
     "3934672-pts-40": {
@@ -48982,5 +48998,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T16:48:43.942Z"
+  "updatedAt": "2026-12-01T17:03:53.160Z"
 }
