@@ -64,6 +64,7 @@ import {
 } from "../lib/minutes-forecast-config.js";
 import { playbookEngineEnabled } from "../lib/playbook/config.js";
 import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.js";
+import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -514,12 +515,20 @@ export function runModel(input: ModelRunInput): {
   const logsByPlayer = new Map(input.players.map((p) => [p.id, p.gameLogs]));
   const formGuardExcludedCount = applyFormGuardExclusions(eligiblePicks, logsByPlayer);
   if (playbookEngineEnabled()) {
+    applyLegRules({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+      slate: input.slate,
+      slateDate: input.slateTipDate ?? "",
+    });
     applyPlaybookToPicks({
       picks: eligiblePicks,
       injuries: input.injuries,
       logsByPlayer,
       slate: input.slate,
     });
+    sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
   }
   let multisPicks = playbookEngineEnabled()
     ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))

@@ -44,6 +44,7 @@ import {
   reweightedLogsForPlayer,
   type PlayerReturnContext,
 } from "./returning-teammate.js";
+import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -408,6 +409,8 @@ export function buildLegsForPlayer(
   const pTd = probTripleDouble(comboMeans);
   if (pDd >= 0.03) addLeg("dd", 1, pDd);
   if (pTd >= 0.03) addLeg("td", 1, pTd);
+
+  enforceMonotonicModelProbabilities(legs);
 
   return legs.filter(
     (l) => (l.reasons?.length ?? 0) > 0 || Boolean(l.reasonLine?.trim())

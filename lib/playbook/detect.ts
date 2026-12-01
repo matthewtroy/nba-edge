@@ -130,7 +130,10 @@ export function detectPlaybookSituations(input: {
     const isBig = mins >= 15 && rebPerMin(logs) >= 0.12;
     if (isBig && reb36 >= 4) {
       const beneficiaries = ranked
-        .filter((r) => r.id !== inj.playerId && r.reb >= 0.1)
+        .filter((r) => {
+          if (r.id === inj.playerId) return false;
+          return isBig ? r.reb >= 0.125 : r.reb >= 0.1;
+        })
         .slice(0, 3)
         .map((r) => r.id);
       out.push({

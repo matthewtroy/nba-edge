@@ -3,6 +3,9 @@ import type { AngleLegClassification } from "./angle-first-official.js";
 import { strongestAngleText } from "./leg-angle.js";
 import { PRICE_ONLY_TAG, PRICE_ONLY_ADMIN_NOTE } from "./angle-first-official.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import { STARTER_REPLACED_TAG } from "./leg-rules/starter-replaced.js";
+import { BOOKIE_DISAGREEMENT_TAG } from "./leg-rules/bookie-disagreement.js";
+import { OPPONENT_SIZE_TAG } from "./leg-rules/opponent-size.js";
 import { combineTeammateInjuryReasonForMarket } from "./injury-reason.js";
 import { injuryReasonForMarket } from "./injury-reason.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
@@ -68,8 +71,14 @@ export function legAngleRuleChip(
 
 /** Rule chip from a published leg (playbook tag, injury angle, or price-only). */
 export function legRuleChipFromLeg(leg: PickLeg): string {
+  if (leg.tags.includes(STARTER_REPLACED_TAG)) return STARTER_REPLACED_TAG;
   const pb = leg.tags.find((t) => t.startsWith(PLAYBOOK_TAG_PREFIX));
   if (pb) return `Playbook ${pb.slice(PLAYBOOK_TAG_PREFIX.length)}`;
+  if (leg.tags.includes(BOOKIE_DISAGREEMENT_TAG) && leg.tags.includes(OPPONENT_SIZE_TAG)) {
+    return `${BOOKIE_DISAGREEMENT_TAG} · ${OPPONENT_SIZE_TAG}`;
+  }
+  if (leg.tags.includes(OPPONENT_SIZE_TAG)) return OPPONENT_SIZE_TAG;
+  if (leg.tags.includes(BOOKIE_DISAGREEMENT_TAG)) return BOOKIE_DISAGREEMENT_TAG;
   const injury = combineTeammateInjuryReasonForMarket(leg.reasons ?? [], leg.market);
   if (injury) return injury;
   const priceOnly =

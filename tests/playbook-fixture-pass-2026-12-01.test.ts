@@ -12,6 +12,10 @@ import { legsClash } from "../lib/clash";
 import type { PickLeg } from "../lib/types";
 import { legRuleChipFromLeg } from "../lib/leg-display";
 import { pickMultiLegSubsetResolved } from "../lib/same-game-leg-resolve";
+import { STARTER_REPLACED_TAG } from "../lib/leg-rules/starter-replaced";
+import { probabilityLadderViolations } from "../lib/model-probability-ladder";
+import { peckingVerdictForLeg } from "../lib/pecking-order";
+import { buildAngleFirstContext } from "../lib/angle-first-official";
 
 const FIX = playbookFixtureRoot();
 
@@ -34,10 +38,17 @@ describe("playbook fixture pass 2026-12-01", () => {
   const bundle = loadPlaybookFixture();
   const picks = applyPlaybookFixture(bundle);
 
-  it("a · Kel'el Ware — no playbook tag without Turner beneficiary", () => {
-    const ware = legs(picks, "Kel'el Ware", "reb", 7);
-    expect(ware.length).toBeGreaterThan(0);
-    expect(playbookPlayFromLeg(ware[0]!)).toBeNull();
+  it("a · Kel'el Ware — Starter replaced reb 10+ cites 29 Nov starter line", () => {
+    const reb10 = legs(picks, "Kel'el Ware", "reb", 10)[0]!;
+    expect(reb10.tags).toContain(STARTER_REPLACED_TAG);
+    expect(playbookPlayFromLeg(reb10)).toBeNull();
+    const why = `${reb10.reasonLine ?? ""} ${reb10.reasons?.map((r) => r.text).join(" ")}`;
+    expect(why).toMatch(/steps in/i);
+    expect(why).toMatch(/29 Nov.*31min.*13reb/i);
+    const cj = legs(picks, "Cameron Johnson", "pts", 10)[0];
+    if (cj) {
+      expect(cj.tags).toContain(STARTER_REPLACED_TAG);
+    }
   });
 
   it("b · Isaiah Hartenstein — P2 reb + Wagner opponent Why", () => {
@@ -52,10 +63,12 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(legs(picks, "Anthony Davis", "reb", 5)[0]!.reasonLine).toMatch(/Champagnie/i);
   });
 
-  it("d · Walker Kessler — could not reproduce playbook tag on this slate", () => {
-    const k = legs(picks, "Walker Kessler");
-    expect(k.length).toBeGreaterThan(0);
-    expect(k.some((l) => playbookPlayFromLeg(l))).toBe(false);
+  it("d · Walker Kessler — R7 opponent size (Sengun); reb clash", () => {
+    const k = legs(picks, "Walker Kessler", "reb", 10)[0]!;
+    const s = legs(picks, "Alperen Sengun", "reb", 7)[0]!;
+    expect(k.reasons?.some((r) => /Sengun|opponent still has size/i.test(r.text))).toBe(true);
+    expect(legsClash(k, s)).toBe(true);
+    expect(playbookPlayFromLeg(k)).toBeNull();
   });
 
   it("e · Derik Queen — P1 pts Murphy out", () => {
@@ -63,11 +76,15 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(legs(picks, "Derik Queen", "pts", 10)[0]!.reasonLine).toMatch(/Murphy/i);
   });
 
-  it("f · Trae Young — no playbook tag on fixture feed", () => {
-    expect(legs(picks, "Trae Young").some((l) => playbookPlayFromLeg(l))).toBe(false);
+  it("f · Trae Young — narrative coaching note only (no playbook)", () => {
+    const trae = legs(picks, "Trae Young", "pts", 10)[0]!;
+    expect(playbookPlayFromLeg(trae)).toBeNull();
+    expect(trae.reasons?.some((r) => /coaching change/i.test(r.text))).toBe(true);
+    expect(trae.tags.some((t) => t.startsWith("playbook:"))).toBe(false);
   });
 
-  it("g · Jeremiah Fears — P2 reb Yves Missi (James family out N/A on feed)", () => {
+  it("g · Sion James + Jeremiah Fears — no Sion playbook; Fears P2 Missi", () => {
+    expect(legs(picks, "Sion James").some((l) => playbookPlayFromLeg(l))).toBe(false);
     expect(taggedPlay(picks, "Jeremiah Fears", "reb", 3)).toBe("P2");
     expect(legs(picks, "Jeremiah Fears", "reb", 3)[0]!.reasonLine).toMatch(/Missi/i);
   });
@@ -90,9 +107,13 @@ describe("playbook fixture pass 2026-12-01", () => {
     if (subset) expect(multiHasClash(subset)).toBe(false);
   });
 
-  it("j · Tyler Herro (MIL) — P2 reb Turner out same game", () => {
-    expect(taggedPlay(picks, "Tyler Herro", "reb", 3)).toBe("P2");
-    expect(legs(picks, "Tyler Herro", "reb", 3)[0]!.reasonLine).toMatch(/Turner/i);
+  it("j · Tyler Herro — R13 bookie disagreement + R7 opponent, not P2", () => {
+    const leg = legs(picks, "Tyler Herro", "reb", 3)[0]!;
+    expect(playbookPlayFromLeg(leg)).toBeNull();
+    expect(leg.tags).toContain("Bookie disagreement");
+    expect(leg.tags).toContain("Opponent size");
+    expect(legRuleChipFromLeg(leg)).toMatch(/Bookie disagreement/);
+    expect(leg.reasons?.some((r) => /opponent still has size/i.test(r.text))).toBe(true);
   });
 
   it("k · OKC SGM — Best SGM legs no clash", () => {
@@ -104,6 +125,10 @@ describe("playbook fixture pass 2026-12-01", () => {
     const sgmLegs = sgm!.legs.map((id) => picks.find((p) => p.id === id)).filter(Boolean) as PickLeg[];
     expect(sgmLegs.length).toBe(2);
     expect(multiHasClash(sgmLegs)).toBe(false);
+  });
+
+  it("model probabilities monotonic per player market on fixture", () => {
+    expect(probabilityLadderViolations(picks)).toEqual([]);
   });
 });
 
@@ -128,18 +153,42 @@ describe("playbook fixture pass earlier slates (l)", () => {
 
   it("l · Cedric Coward — value legs present on 11-30 slice", () => {
     const sub = path.join(FIX, "coward-2026-11-30");
-    if (!fs.existsSync(path.join(sub, "picks.json"))) return;
+    if (!fs.existsSync(path.join(sub, "picks.json"))) {
+      throw new Error("missing tests/fixtures/playbook-2026-12-01/coward-2026-11-30/picks.json");
+    }
     const picks = JSON.parse(fs.readFileSync(path.join(sub, "picks.json"), "utf8")) as PickLeg[];
     expect(picks.some((p) => /Coward/i.test(p.playerName))).toBe(true);
   });
 
-  it("l · Dyson Daniels — no 10+ reb leg (spot check behaviour)", () => {
+  it("l · Dyson Daniels — 3rd-rebounder pecking on 10+ reb", () => {
     const picks = applyPlaybookFixture(loadPlaybookFixture());
-    expect(picks.find((p) => p.playerName === "Dyson Daniels" && p.market === "reb" && p.line === 10)).toBeFalsy();
+    const daniels10 = picks.find(
+      (p) => p.playerName === "Dyson Daniels" && p.market === "reb" && p.line === 10
+    );
+    const ctx = buildAngleFirstContext({
+      picks,
+      logsByPlayer: loadPlaybookFixture().logsByPlayer,
+    });
+  if (daniels10) {
+      const v = peckingVerdictForLeg(daniels10, ctx);
+      expect(v.blocked).toBe(true);
+      expect(v.label).toMatch(/3rd rebounder/i);
+    }
+    const anyDaniels = picks.filter((p) => p.playerName === "Dyson Daniels" && p.market === "reb");
+    for (const leg of anyDaniels.filter((p) => p.line >= 10)) {
+      expect(leg.reasons?.some((r) => /pecking order|discounted/i.test(r.text)) ?? leg.probability < 0.25).toBe(
+        true
+      );
+    }
   });
 
-  it("l · Nurkic — not in main 12-01 feed (missed-angle only)", () => {
+  it("l · Nurkic — R6 ramp context; not in main 12-01 picks feed", () => {
     const picks = applyPlaybookFixture(loadPlaybookFixture());
     expect(picks.some((p) => /Nurkic|Nurkić/i.test(p.playerName))).toBe(false);
+    const seedPath = path.join(import.meta.dirname, "..", "config/missed-angles-seed.json");
+    expect(fs.existsSync(seedPath)).toBe(true);
+    const seed = JSON.parse(fs.readFileSync(seedPath, "utf8")) as { entries: { playerName: string; angles: string[] }[] };
+    const nurk = seed.entries.find((e) => /Nurkic/i.test(e.playerName));
+    expect(nurk?.angles).toContain("return-ramp");
   });
 });

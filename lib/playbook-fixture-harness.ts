@@ -4,6 +4,8 @@ import type { InjuryEntry, PickLeg, SlateGame } from "./types.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import { applyPlaybookToPicks } from "./playbook/apply.js";
 import { buildPitLogsMap } from "./point-in-time-audit.js";
+import { applyLegRules, sanitizePlaybookTagsAfterRules } from "./leg-rules/index.js";
+import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
 
 const FIXTURE_ROOT = path.join(import.meta.dirname, "..", "tests/fixtures/playbook-2026-12-01");
 
@@ -39,14 +41,33 @@ export function loadPlaybookFixture(
   return { slateDate, slate, injuries, picks, logsByPlayer };
 }
 
+export function loadPlaybookFixtureCache(
+  subdir = FIXTURE_ROOT
+): GameLogCacheFile {
+  return JSON.parse(
+    fs.readFileSync(path.join(subdir, "game-log-cache.json"), "utf8")
+  ) as GameLogCacheFile;
+}
+
 export function applyPlaybookFixture(bundle: PlaybookFixtureBundle): PickLeg[] {
   const picks = structuredClone(bundle.picks);
+  const cache = loadPlaybookFixtureCache();
+  applyLegRules({
+    picks,
+    injuries: bundle.injuries,
+    logsByPlayer: bundle.logsByPlayer,
+    slate: bundle.slate,
+    slateDate: bundle.slateDate,
+    cache,
+  });
   applyPlaybookToPicks({
     picks,
     injuries: bundle.injuries,
     logsByPlayer: bundle.logsByPlayer,
     slate: bundle.slate,
   });
+  sanitizePlaybookTagsAfterRules(picks, bundle.logsByPlayer);
+  enforceMonotonicModelProbabilities(picks);
   return picks;
 }
 
