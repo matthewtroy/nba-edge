@@ -9116,7 +9116,7 @@
       "openPrice": 1.18,
       "tags": [
         "High probability",
-        "playbook:R7"
+        "playbook:R3"
       ],
       "tier": "none",
       "market": "pts",
@@ -9148,7 +9148,7 @@
         "Model capped",
         "Value",
         "Bookie disagreement",
-        "playbook:R7"
+        "playbook:R3"
       ]
     },
     "4433627-pts-25": {
@@ -9170,7 +9170,7 @@
         "Model capped",
         "Check news",
         "Bookie disagreement",
-        "playbook:R7"
+        "playbook:R3"
       ]
     },
     "4433627-pts-30": {
@@ -9193,7 +9193,7 @@
         "Check prices",
         "Check news",
         "Bookie disagreement",
-        "playbook:R7"
+        "playbook:R3"
       ]
     },
     "4433627-reb-3": {
@@ -20220,7 +20220,8 @@
         "High probability",
         "boards shared",
         "Opponent size",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "reb",
@@ -20228,7 +20229,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "5105565-reb-10": {
@@ -20242,7 +20244,8 @@
         "High probability",
         "boards shared",
         "Opponent size",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ],
       "tier": "none",
       "market": "reb",
@@ -20250,7 +20253,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "5105565-ast-5": {
@@ -48713,5 +48717,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T15:36:24.956Z"
+  "updatedAt": "2026-12-01T15:49:16.689Z"
 }
