@@ -224973,6 +224973,69 @@
       "gameId": "401910070",
       "market": "pts",
       "line": 5
+    },
+    {
+      "id": "4277869-pts-10",
+      "date": "2026-12-02",
+      "probability": 0.069,
+      "playerId": "4277869",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 10
+    },
+    {
+      "id": "5211983-reb-3",
+      "date": "2026-12-02",
+      "probability": 0.086,
+      "playerId": "5211983",
+      "gameId": "401910071",
+      "market": "reb",
+      "line": 3
+    },
+    {
+      "id": "3934672-pts-40",
+      "date": "2026-12-02",
+      "probability": 0.129,
+      "playerId": "3934672",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 40
+    },
+    {
+      "id": "3136195-pts-25",
+      "date": "2026-12-02",
+      "probability": 0.415,
+      "playerId": "3136195",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "3136195-pts-30",
+      "date": "2026-12-02",
+      "probability": 0.184,
+      "playerId": "3136195",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 30
+    },
+    {
+      "id": "3136195-pts-35",
+      "date": "2026-12-02",
+      "probability": 0.054,
+      "playerId": "3136195",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 35
+    },
+    {
+      "id": "3136195-ast-10",
+      "date": "2026-12-02",
+      "probability": 0.065,
+      "playerId": "3136195",
+      "gameId": "401910071",
+      "market": "ast",
+      "line": 10
     }
   ],
   "multis": [
@@ -228631,6 +228694,15 @@
       "legIds": [
         "4903027-pts-20",
         "2990984-pts-15"
+      ]
+    },
+    {
+      "id": "mainPlay-2026-12-02",
+      "type": "mainPlay",
+      "date": "2026-12-02",
+      "legIds": [
+        "2990984-pts-15",
+        "4903027-pts-20"
       ]
     }
   ],

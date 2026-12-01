@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T18:04:41.253Z",
+  "lastUpdated": "2026-12-01T18:19:11.748Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -41,6 +41,7 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
     "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
     "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
     "Aday Mara (Oklahoma City Thunder): no redistribution reasons on slate legs",
@@ -71,9 +72,9 @@
     "Cam Christie (LA Clippers): no redistribution reasons on slate legs",
     "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 226,
+  "modelSanityChecked": 225,
   "modelSanityFailures": 43,
-  "formGuardExcludedCount": 510,
+  "formGuardExcludedCount": 512,
   "gameOddsPriceAge": {
     "401910076": "Prices from 1:17 am",
     "401910077": "Prices from 1:17 am",
@@ -89,41 +90,42 @@
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
+    "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_00PM.pdf",
-    "reportTime": "2026-12-01T18:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_15PM.pdf",
+    "reportTime": "2026-12-01T18:15:00.000Z",
     "rowsParsed": 76,
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
+    "ast": {
+      "total": 362,
+      "priced": 0
+    },
     "pts": {
-      "total": 569,
+      "total": 572,
       "priced": 0
     },
     "reb": {
-      "total": 530,
+      "total": 524,
       "priced": 0
     },
     "3pm": {
-      "total": 645,
-      "priced": 0
-    },
-    "ast": {
-      "total": 364,
+      "total": 641,
       "priced": 0
     },
     "q1reb": {
-      "total": 141,
+      "total": 140,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T18:04:41.402Z",
-    "passCount": 6,
-    "failCount": 2,
+    "ranAt": "2026-12-01T18:19:11.874Z",
+    "passCount": 7,
+    "failCount": 1,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -138,8 +140,8 @@
         "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
-        "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.4"
+        "pass": true,
+        "why": "NYK guard (Jose Alvarado) Hart out: Δ+7.6"
       },
       "grimes_reaves": {
         "pass": true,
