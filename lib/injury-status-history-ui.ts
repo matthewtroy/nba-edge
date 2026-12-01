@@ -25,6 +25,42 @@ export function injuryStatusHealthyForTransition(status: InjuryStatus): boolean 
 }
 
 /** Latest transition within `windowMs` from a healthy (Available) status. */
+const REPORT_TIME_TOLERANCE_MS = 2 * 60 * 1000;
+
+/** Status change on this game's latest report (statusChangedAt aligns with history). */
+export function statusTransitionOnLatestReport(
+  history: InjuryStatusHistoryFile | null | undefined,
+  entry: {
+    playerId: string;
+    gameId?: string;
+    status?: InjuryStatus;
+    statusChangedAt?: string;
+  },
+  now: Date,
+  windowMs = INJURY_STATUS_TRANSITION_WINDOW_MS
+): InjuryStatusChange | null {
+  if (!history?.changes?.length || !entry.status || !entry.statusChangedAt) return null;
+  const changedMs = Date.parse(entry.statusChangedAt);
+  if (!Number.isFinite(changedMs)) return null;
+  if (now.getTime() - changedMs > windowMs) return null;
+
+  let best: InjuryStatusChange | null = null;
+  let bestObs = -1;
+  for (const c of history.changes) {
+    if (c.playerId !== entry.playerId) continue;
+    if (entry.gameId && c.gameId && c.gameId !== entry.gameId) continue;
+    if (c.toStatus !== entry.status) continue;
+    if (c.fromStatus === c.toStatus) continue;
+    const obs = Date.parse(c.observedAt);
+    if (!Number.isFinite(obs) || Math.abs(obs - changedMs) > REPORT_TIME_TOLERANCE_MS) continue;
+    if (obs > bestObs) {
+      bestObs = obs;
+      best = c;
+    }
+  }
+  return best;
+}
+
 export function recentActiveStatusTransition(
   history: InjuryStatusHistoryFile | null | undefined,
   playerId: string,

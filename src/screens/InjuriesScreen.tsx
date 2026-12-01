@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import type { InjuryEntry } from "@lib/types";
 import type { DataBundle } from "../hooks/useData";
 import { useData } from "../hooks/useData";
-import { topTeammateInjuryEffects } from "@lib/injury-beneficiaries";
 import { sydneyTimeFromIso, viewerTimeFromIso } from "../utils/format";
 import {
   clearQuestionableAsOutStorage,
@@ -10,7 +9,12 @@ import {
 } from "@lib/injuries-standalone";
 import { filterInjuryBlocks } from "@lib/injuries-search";
 import { InjuryStatusTransition } from "../components/InjuryStatusTransition";
+import { InjuryBeneficiaryPanel } from "../components/InjuryBeneficiaryPanel";
 import { useAdminMode } from "../hooks/useAdminMode";
+import {
+  logsByPlayerFromCache,
+  teamPlayerIdsByTeamFromCache,
+} from "@lib/game-log-cache-ui";
 
 interface Props {
   data: DataBundle;
@@ -22,33 +26,6 @@ interface Props {
 function teamAbbr(name: string): string {
   const parts = name.trim().split(/\s+/);
   return parts.length > 1 ? parts[parts.length - 1]! : name;
-}
-
-function statLabel(stat: "pts" | "reb" | "ast" | "threes"): string {
-  return stat === "threes" ? "3pm" : stat;
-}
-
-function TeammateInjuryEffects({ inj }: { inj: InjuryEntry }) {
-  const effects = topTeammateInjuryEffects(inj);
-  if (!effects.length) return null;
-  return (
-    <p className="text-[11px] mt-1">
-      {effects.map((e, i) => {
-        const last = e.playerName.split(/\s+/).pop() ?? e.playerName;
-        const sign = e.delta >= 0 ? "+" : "−";
-        const tone = e.delta >= 0 ? "text-emerald-400/85" : "text-red-400/70";
-        return (
-          <span key={`${e.playerId}:${e.stat}`}>
-            {i > 0 ? <span className="text-white/45"> · </span> : null}
-            <span className={tone}>
-              {last} {sign}
-              {Math.abs(e.delta).toFixed(1)} {statLabel(e.stat)}
-            </span>
-          </span>
-        );
-      })}
-    </p>
-  );
 }
 
 export function InjuriesScreen({
@@ -65,6 +42,19 @@ export function InjuriesScreen({
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
   const isAdmin = useAdminMode(viewerEmail);
+
+  const logsByPlayer = useMemo(
+    () => logsByPlayerFromCache(data.gameLogCache),
+    [data.gameLogCache]
+  );
+  const teamPlayerIdsByTeam = useMemo(
+    () => teamPlayerIdsByTeamFromCache(data.gameLogCache),
+    [data.gameLogCache]
+  );
+  const allInjuries = useMemo(
+    () => [...data.injuries, ...nextBundle.injuries],
+    [data.injuries, nextBundle.injuries]
+  );
 
   const blocks = useMemo(
     () =>
@@ -96,7 +86,7 @@ export function InjuriesScreen({
     <div className="pb-24">
       <h1 className="text-xl font-bold mb-1">Injuries</h1>
       <p className="text-xs text-white/45 mb-3">
-        Live list · today{tomorrowDate ? " + next slate" : ""} teams · tip order
+        Live list · teams A–Z · players by first name
       </p>
       <div className="relative mb-4">
         <input
@@ -147,21 +137,25 @@ export function InjuriesScreen({
                         playerId={inj.playerId}
                         gameId={inj.gameId}
                         status={inj.status}
+                        statusChangedAt={inj.statusChangedAt}
                         history={data.injuryStatusHistory}
                         now={now}
                       />
                     </div>
                     <p className="text-[11px] text-white/45 mt-0.5">
                       Latest update:{" "}
-                      {viewerTimeFromIso(inj.reportTime ?? inj.updatedAt)} (
-                      {inj.source})
+                      {viewerTimeFromIso(inj.reportTime ?? inj.updatedAt)} ({inj.source})
                     </p>
                     {isAdmin && inj.adminFlags?.length ? (
                       <p className="text-[11px] text-amber-300/80 mt-0.5">{inj.adminFlags.join(" · ")}</p>
                     ) : null}
-                    {(inj.status === "Out" || inj.status === "Doubtful") && (
-                      <TeammateInjuryEffects inj={inj} />
-                    )}
+                    <InjuryBeneficiaryPanel
+                      injury={inj}
+                      injuries={allInjuries}
+                      picks={[...data.picks, ...nextBundle.picks]}
+                      logsByPlayer={logsByPlayer}
+                      teamPlayerIdsByTeam={teamPlayerIdsByTeam}
+                    />
                   </li>
                 ))}
               </ul>

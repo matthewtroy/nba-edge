@@ -1,5 +1,6 @@
 import type { InjuryEntry, InjuryStatus } from "./types.js";
 import type { InjuryTeamBlock } from "./injuries-standalone.js";
+import { playerFirstName } from "./player-first-name.js";
 
 const STATUS_RANK: Record<InjuryStatus, number> = {
   Out: 0,
@@ -13,12 +14,11 @@ export function injuryStatusSortKey(status: InjuryStatus): number {
   return STATUS_RANK[status] ?? 5;
 }
 
+/** Players A–Z by first name within a team block. */
 export function sortInjuriesForDisplay(entries: InjuryEntry[]): InjuryEntry[] {
-  return [...entries].sort((a, b) => {
-    const d = injuryStatusSortKey(a.status) - injuryStatusSortKey(b.status);
-    if (d !== 0) return d;
-    return a.playerName.localeCompare(b.playerName);
-  });
+  return [...entries].sort((a, b) =>
+    playerFirstName(a.playerName).localeCompare(playerFirstName(b.playerName))
+  );
 }
 
 export function filterInjuryBlocks(

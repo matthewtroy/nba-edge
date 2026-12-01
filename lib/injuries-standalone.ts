@@ -2,6 +2,22 @@ import type { InjuryEntry, SlateGame } from "./types.js";
 import { injuriesForInjuryPanel } from "./injuries-at-tip.js";
 import { sortInjuriesForDisplay } from "./injuries-search.js";
 
+function alignInjuryGameIdsToSlate(
+  injuries: InjuryEntry[],
+  slate: SlateGame[]
+): InjuryEntry[] {
+  const teamToGame = new Map<string, string>();
+  for (const g of slate) {
+    teamToGame.set(g.homeTeamId, g.id);
+    teamToGame.set(g.awayTeamId, g.id);
+  }
+  return injuries.map((inj) => {
+    const gid = teamToGame.get(inj.teamId);
+    if (gid && inj.gameId !== gid) return { ...inj, gameId: gid };
+    return inj;
+  });
+}
+
 export interface InjuryTeamBlock {
   gameId: string;
   teamId: string;
@@ -23,8 +39,9 @@ export function standaloneInjuryBlocks(input: {
     ...(input.next?.slate.length ? [{ label: "next", ...input.next }] : []),
   ] as const;
   for (const seg of segments) {
+    const aligned = alignInjuryGameIdsToSlate(seg.injuries, seg.slate);
     const panel = injuriesForInjuryPanel(
-      seg.injuries,
+      aligned,
       seg.injuriesAtTip,
       seg.slate,
       input.now
@@ -57,7 +74,11 @@ export function standaloneInjuryBlocks(input: {
       }
     }
   }
-  blocks.sort((a, b) => Date.parse(a.tipIso) - Date.parse(b.tipIso));
+  blocks.sort((a, b) => {
+    const byTeam = a.teamName.localeCompare(b.teamName);
+    if (byTeam !== 0) return byTeam;
+    return Date.parse(a.tipIso) - Date.parse(b.tipIso);
+  });
   return blocks;
 }
 

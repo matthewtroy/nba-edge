@@ -7,6 +7,7 @@ import {
   injurySlateMergeKey,
   isResolvedPlayerId,
 } from "../lib/injury-slate-merge.js";
+import { refineInjuryOfficialFlags } from "../lib/injury-official-coverage.js";
 
 const STATUS_MAP: Record<string, InjuryStatus> = {
   out: "Out",
@@ -202,7 +203,8 @@ function mapStatus(s: string): InjuryStatus {
   return STATUS_MAP[key] ?? "Questionable";
 }
 
-export const NOT_ON_OFFICIAL_REPORT_FLAG = "Not on parsed official report";
+export { NOT_ON_OFFICIAL_REPORT_FLAG } from "../lib/injury-admin-flags.js";
+import { NOT_ON_OFFICIAL_REPORT_FLAG } from "../lib/injury-admin-flags.js";
 
 export function mergeOfficialInjuries(
   espn: InjuryEntry[],
@@ -214,7 +216,7 @@ export function mergeOfficialInjuries(
   }[],
   slateByTeam: Map<string, string>,
   playerTeamLookup: Map<string, { teamId: string; teamName: string; playerId?: string }>,
-  opts?: { officialParsedOk?: boolean }
+  opts?: { officialParsedOk?: boolean; slate?: import("../lib/types.js").SlateGame[] }
 ): InjuryEntry[] {
   const officialKeys = new Set<string>();
   const officialRows: InjuryEntry[] = [];
@@ -256,6 +258,9 @@ export function mergeOfficialInjuries(
       flags.add(NOT_ON_OFFICIAL_REPORT_FLAG);
       return { ...row, adminFlags: [...flags] };
     });
+    if (opts.slate?.length) {
+      merged = refineInjuryOfficialFlags(merged, opts.slate, officialKeys);
+    }
   }
   return merged;
 }

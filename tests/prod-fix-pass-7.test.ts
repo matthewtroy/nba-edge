@@ -101,7 +101,7 @@ describe("item 2: injuries standalone", () => {
     expect(src).toContain("clearQuestionableAsOutStorage");
   });
 
-  it("standalone blocks sort by tip and group by team", () => {
+  it("standalone blocks sort teams A–Z and group by team", () => {
     const blocks = standaloneInjuryBlocks({
       today: {
         slate: injFixture.slate,
@@ -112,9 +112,9 @@ describe("item 2: injuries standalone", () => {
     });
     expect(blocks.length).toBeGreaterThan(0);
     for (let i = 1; i < blocks.length; i++) {
-      expect(Date.parse(blocks[i]!.tipIso)).toBeGreaterThanOrEqual(
-        Date.parse(blocks[i - 1]!.tipIso)
-      );
+      expect(
+        blocks[i]!.teamName.localeCompare(blocks[i - 1]!.teamName)
+      ).toBeGreaterThanOrEqual(0);
     }
   });
 });

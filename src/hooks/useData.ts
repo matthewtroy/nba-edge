@@ -26,6 +26,7 @@ import { SWEEP_META_FILE } from "@lib/sweep-meta-ui";
 import type { ScoutMetaFile } from "@lib/scout-budget-ui";
 import { SCOUT_META_FILE } from "@lib/scout-budget-ui";
 import type { OddsCacheFile } from "@lib/odds-cache-file";
+import type { GameLogCacheFile } from "@lib/game-log-cache-ui";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -43,6 +44,7 @@ export interface DataBundle {
   clvStore: ClvStoreFile | null;
   sweepMeta: SweepMetaFile | null;
   scoutMeta: ScoutMetaFile | null;
+  gameLogCache: GameLogCacheFile | null;
   oddsCacheCreditsRemaining?: number;
   loading: boolean;
   error?: string;
@@ -98,6 +100,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
     clvStore: null,
     sweepMeta: null,
     scoutMeta: null,
+    gameLogCache: null,
     loading: true,
   });
 
@@ -121,7 +124,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           dateKey || "bootstrap"
         );
         const v = meta.lastUpdated || "0";
-        const [slate, injuries, picks, multisRaw, history, injuryStatusHistory] =
+        const [slate, injuries, picks, multisRaw, history, injuryStatusHistory, gameLogCache] =
           await Promise.all([
           fetchDataJson<SlateGame[]>(`${prefix}slate.json`, v),
           fetchDataJson<InjuryEntry[]>(`${prefix}injuries.json`, v),
@@ -131,6 +134,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           fetchDataJson<InjuryStatusHistoryFile>(INJURY_STATUS_HISTORY_FILE, v).catch(
             () => null
           ),
+          fetchDataJson<GameLogCacheFile>("game-log-cache.json", v).catch(() => null),
         ]);
         let results: ResultsJson | null = null;
         try {
@@ -236,6 +240,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             clvStore,
             sweepMeta,
             scoutMeta,
+            gameLogCache,
             oddsCacheCreditsRemaining,
             loading: false,
           });
@@ -275,6 +280,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
               clvStore: null,
               sweepMeta: null,
               scoutMeta: null,
+              gameLogCache: null,
               loading: false,
               previewSlate: true,
             });

@@ -74,7 +74,7 @@ export function mergeOfficialPdfIntoInjuries(input: {
     official,
     input.slateByTeam,
     input.playerTeamLookup,
-    { officialParsedOk: true }
+    { officialParsedOk: true, slate: input.slate }
   );
   const officialReport: OfficialReportMeta = {
     url: input.pdfUrl,

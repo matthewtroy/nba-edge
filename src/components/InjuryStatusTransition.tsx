@@ -1,31 +1,33 @@
 import type { InjuryStatus } from "@lib/types";
 import type { InjuryStatusHistoryFile } from "@lib/injury-status-history-ui";
-import { recentActiveStatusTransition } from "@lib/injury-status-history-ui";
+import { statusTransitionOnLatestReport } from "@lib/injury-status-history-ui";
 import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 
 export function InjuryStatusTransition({
   playerId,
   gameId,
   status,
+  statusChangedAt,
   history,
   now,
 }: {
   playerId: string;
   gameId?: string;
   status?: InjuryStatus;
+  statusChangedAt?: string;
   history?: InjuryStatusHistoryFile | null;
   now: Date;
 }) {
-  const transition = recentActiveStatusTransition(history, playerId, now, undefined, {
-    gameId,
-  });
+  const transition = statusTransitionOnLatestReport(
+    history,
+    { playerId, gameId, status, statusChangedAt },
+    now
+  );
   const current = status ?? transition?.toStatus;
   if (transition && current) {
     return (
       <span className="inline-flex items-center gap-1 shrink-0">
-        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400/90">
-          Active
-        </span>
+        <InjuryStatusBadge status={transition.fromStatus} />
         <span className="text-white/35 text-[10px]" aria-hidden>
           →
         </span>

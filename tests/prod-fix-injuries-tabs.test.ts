@@ -62,6 +62,7 @@ describe("prod fix injuries tabs — item 1 Out badge", () => {
           meta: { lastUpdated: "", sources: {}, slateSize: 1 },
           history: { legs: [], multis: [], calibration: [] },
           results: null,
+          gameLogCache: null,
           loading: false,
         },
         todayDate: "2026-11-28",
