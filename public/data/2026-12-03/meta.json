@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T15:19:49.033Z",
+  "lastUpdated": "2026-12-01T15:30:13.362Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -99,10 +99,6 @@
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
-    "ast": {
-      "total": 364,
-      "priced": 0
-    },
     "pts": {
       "total": 569,
       "priced": 0
@@ -118,10 +114,14 @@
     "q1reb": {
       "total": 141,
       "priced": 0
+    },
+    "ast": {
+      "total": 364,
+      "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T15:19:49.197Z",
+    "ranAt": "2026-12-01T15:30:13.479Z",
     "passCount": 6,
     "failCount": 2,
     "checks": {
@@ -135,7 +135,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,

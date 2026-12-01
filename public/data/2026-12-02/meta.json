@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T15:19:28.832Z",
+  "lastUpdated": "2026-12-01T15:29:59.791Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -112,12 +112,13 @@
     }
   },
   "gateViolations": [
+    "Best Double Up: Ace Bailey has Check news",
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T15:19:28.993Z",
+    "ranAt": "2026-12-01T15:29:59.907Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -131,7 +132,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -156,10 +157,11 @@
     }
   },
   "officialCard": {
-    "lockedAt": "2026-12-01T14:58:52.998Z",
+    "lockedAt": "2026-12-01T15:29:01.974Z",
     "publishedAt": "2026-12-01T11:24:59.225Z",
+    "republishedAt": "2026-12-01T15:29:01.974Z",
     "slateDate": "2026-12-02",
-    "bookie": "PointsBet"
+    "bookie": "TABtouch"
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 10:24pm",
