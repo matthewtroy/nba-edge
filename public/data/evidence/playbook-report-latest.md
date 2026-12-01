@@ -1,13 +1,56 @@
 ---
 cursor:
-  subagentId: "bc-551fb930-7ef4-5b76-9f47-739966be045a"
+  subagentId: "bc-e74faa30-318b-5863-8c9a-b4eeb62f60cf"
 ---
 
 # Full-season playbook backtest (Oct 21 – Nov 29, PIT)
 
-**Written:** 2026-12-01T04:49:13.836Z
+**Written:** 2026-12-01T06:16:53.184Z
 
 **Slates:** 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-24, 2026-10-25, 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-03, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-14, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-28, 2026-11-29
+
+## Per-slate PIT injury coverage (PLAYBOOK tagged by rule)
+
+| Slate | Source | Snapshot time | Out | R1 | R2 | R3 | R4 | R6 | R7 | Reports |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-10-21 | official-report | 2026-10-20T10:45:00.000Z | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 124 |
+| 2026-10-22 | official-report | 2026-10-21T10:45:00.000Z | 50 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-23 | official-report | 2026-10-22T10:45:00.000Z | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-24 | official-report | 2026-10-23T10:45:00.000Z | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-25 | official-report | 2026-10-24T10:45:00.000Z | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-26 | official-report | 2026-10-25T10:45:00.000Z | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-27 | official-report | 2026-10-26T10:45:00.000Z | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-28 | official-report | 2026-10-27T10:45:00.000Z | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-29 | official-report | 2026-10-28T10:45:00.000Z | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-30 | official-report | 2026-10-29T10:45:00.000Z | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-10-31 | official-report | 2026-10-30T10:00:00.000Z | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 153 |
+| 2026-11-01 | official-report | 2026-10-31T10:45:00.000Z | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 153 |
+| 2026-11-02 | official-report | 2026-11-01T10:45:00.000Z | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-03 | official-report | 2026-11-02T10:45:00.000Z | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-05 | official-report | 2026-11-04T10:45:00.000Z | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 127 |
+| 2026-11-06 | official-report | 2026-11-05T10:45:00.000Z | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-07 | official-report | 2026-11-06T10:45:00.000Z | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-08 | official-report | 2026-11-07T10:45:00.000Z | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-09 | official-report | 2026-11-08T10:45:00.000Z | 37 | 4 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-10 | official-report | 2026-11-09T10:45:00.000Z | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-11 | official-report | 2026-11-10T10:45:00.000Z | 33 | 5 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-12 | official-report | 2026-11-11T10:45:00.000Z | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-13 | official-report | 2026-11-12T10:45:00.000Z | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-14 | official-report | 2026-11-13T10:45:00.000Z | 66 | 6 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-15 | official-report | 2026-11-14T10:45:00.000Z | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-16 | official-report | 2026-11-15T10:45:00.000Z | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-17 | official-report | 2026-11-16T10:45:00.000Z | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-18 | official-report | 2026-11-17T10:45:00.000Z | 30 | 0 | 0 | 0 | 0 | 7 | 0 | 192 |
+| 2026-11-19 | official-report | 2026-11-18T10:45:00.000Z | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-20 | official-report | 2026-11-19T10:45:00.000Z | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-21 | official-report | 2026-11-20T10:45:00.000Z | 74 | 9 | 0 | 0 | 0 | 1 | 0 | 192 |
+| 2026-11-22 | official-report | 2026-11-21T10:45:00.000Z | 37 | 3 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-23 | official-report | 2026-11-22T10:45:00.000Z | 49 | 11 | 0 | 0 | 0 | 1 | 0 | 192 |
+| 2026-11-24 | official-report | 2026-11-23T10:45:00.000Z | 52 | 4 | 0 | 0 | 0 | 12 | 0 | 192 |
+| 2026-11-25 | official-report | 2026-11-24T10:45:00.000Z | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| 2026-11-26 | official-report | 2026-11-25T10:45:00.000Z | 61 | 0 | 64 | 132 | 59 | 2 | 0 | 192 |
+| 2026-11-28 | official-report | 2026-11-27T10:45:00.000Z | 74 | 8 | 0 | 0 | 0 | 2 | 0 | 137 |
+| 2026-11-29 | injuries.json | 2026-11-28 10:10:18 +0000 | 39 | 3 | 9 | 38 | 2 | 2 | 0 | 192 |
 
 ## Settlement (LIVE rebuilt official multis)
 
@@ -50,32 +93,32 @@ Unsettled multis are **not** counted as 0.00u profit; they are **UNSETTLED** (re
 | 2026-11-23 | 5 | 1 | 4 | UNSETTLED | -0.10 | mainPlay: leg 6475-pts-15 (klay thompson pts 15+): no settled history row or box score; leg 4431680-pts-15 (onyeka okongwu pts 15+): no settled history row or box score |
 | 2026-11-24 | 6 | 5 | 1 | UNSETTLED | -3.30 | q1Multi: leg 5104157-q1reb-3 (victor wembanyama q1reb 3+): no settled history row or box score; leg 4432194-q1reb-2 (dayron sharpe q1reb 2+): no settled history row or box score; leg 4222252-q1reb-2 (isaiah hartenstein q1reb 2+): no settled history row or box score; +3 more pending legs |
 | 2026-11-25 | 4 | 4 | 0 | SETTLED | -2.15 |  |
-| 2026-11-26 | 5 | 5 | 0 | SETTLED | -3.10 |  |
+| 2026-11-26 | 6 | 6 | 0 | SETTLED | -4.15 |  |
 | 2026-11-28 | 7 | 7 | 0 | SETTLED | -4.35 |  |
-| 2026-11-29 | 4 | 1 | 3 | UNSETTLED | 4.30 | doubleUp: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score |
+| 2026-11-29 | 4 | 1 | 3 | UNSETTLED | -1.00 | doubleUp: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score |
 
-**Totals:** built **109** · settled **85** · unsettled **24** · P&L (settled only) **-25.80u**
+**Totals:** built **110** · settled **86** · unsettled **24** · P&L (settled only) **-32.15u**
 
 ## (b) Three arms — official bets / units / value ROI
 
 | Arm | Official built | Settled | Unsettled | Settled u | Tagged priced legs | Hit% | ROI |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| LIVE | 109 | 85 | 24 | -25.80 | 2767 | 24.8% | -16.9% |
-| EXPERIMENTAL | 17 | 15 | 2 | -4.29 | 5231 | 27.8% | -16.0% |
-| PLAYBOOK | 0 | 0 | 0 | 0.00 | 231 | 51.9% | 0.5% |
+| LIVE | 110 | 86 | 24 | -32.15 | 2714 | 24.9% | -16.4% |
+| EXPERIMENTAL | 17 | 15 | 2 | -4.29 | 5183 | 27.8% | -16.0% |
+| PLAYBOOK | 1 | 1 | 0 | -1.00 | 264 | 53.0% | 6.3% |
 
-**playbookCardAdmin:** false — PLAYBOOK built no official multis across backtest window (gate held off)
+**playbookCardAdmin:** false — playbookCardAdmin held false for backtest
 
 ## (a) PLAYBOOK rule × stat (tagged legs by play)
 
 | Rule | Tagged | Priced | Scored | Hit% | ROI |
 | --- | --- | --- | --- | --- | --- |
-| R1 Starter replaced | 53 | 51 | 37 | 56.8% | -23.1% |
-| R2 Rebound pool | 73 | 52 | 52 | 61.5% | 28.9% |
-| R3 Usage | 170 | 123 | 123 | 48.0% | 1.8% |
-| R4 Ball-handler | 12 | 2 | 2 | 100.0% | 21.5% |
-| R6 Returning | 27 | 18 | 17 | 35.3% | -47.6% |
-| R7 Opponent | 0 | 0 | 0 | 0.0% | 0.0% |
+| R1 Starter replaced | 0 | 0 | 0 | 0.0% | 0.0% |
+| R2 Rebound pool | 413 | 413 | 331 | 92.1% | -0.8% |
+| R3 Usage | 623 | 623 | 494 | 87.2% | -4.7% |
+| R4 Ball-handler | 260 | 260 | 203 | 91.6% | 0.1% |
+| R6 Returning | 20 | 20 | 10 | 70.0% | -26.2% |
+| R7 Opponent | 63 | 63 | 54 | 98.1% | 1.1% |
 
 ## (b) PLAYBOOK rule × price band (from bucket compare)
 
@@ -85,18 +128,18 @@ _No rows._
 
 - **Early** (2026-10-21…2026-11-09): 19 slates
 - **Late** (2026-11-10…2026-11-29): 19 slates
-- Value ROI (full window reference): LIVE -16.9%, PLAYBOOK 0.5%
+- Value ROI (full window reference): LIVE -16.4%, PLAYBOOK 6.3%
 
 ## (d) PLAYBOOK by rule — exact-line pre-tip (not EV≥8%)
 
 | Rule | Tagged | Priced | Scored | Hit% | Avg p | Implied | ROI | Δ baseline pp | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 Starter replaced | 53 | 51 | 37 | 56.8% | 59.2% | 67.4% | -23.1% | -9.9 |  |
-| R2 Rebound pool | 73 | 52 | 52 | 61.5% | 42.7% | 54.7% | 28.9% | 40.6 |  |
-| R3 Usage | 170 | 123 | 123 | 48.0% | 42.3% | 49.5% | 1.8% | 14.7 |  |
-| R4 Ball-handler | 12 | 2 | 2 | 100.0% | 68.1% | 83.9% | 21.5% | 30.1 | too small to judge |
-| R6 Returning | 27 | 18 | 17 | 35.3% | 48.1% | 50.1% | -47.6% | -47.6 | too small to judge |
-| R7 Opponent | 0 | 0 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
+| R1 Starter replaced | 0 | 0 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
+| R2 Rebound pool | 413 | 413 | 331 | 92.1% | 50.0% | 93.0% | -0.8% | 7.8 |  |
+| R3 Usage | 623 | 623 | 494 | 87.2% | 50.0% | 91.6% | -4.7% | 3.9 |  |
+| R4 Ball-handler | 260 | 260 | 203 | 91.6% | 50.0% | 91.7% | 0.1% | 8.7 |  |
+| R6 Returning | 20 | 20 | 10 | 70.0% | 50.0% | 91.8% | -26.2% | -26.2 | too small to judge |
+| R7 Opponent | 63 | 63 | 54 | 98.1% | 50.0% | 97.0% | 1.1% | 1.1 |  |
 
 ## Playbook detection audit (Out/Doubtful, season min≥20)
 
@@ -105,69 +148,62 @@ _No rows._
 | 2026-10-22 | Anthony Black | Out | 33.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
 | 2026-10-22 | Anthony Black | Out | 33.3 | R2 | 0 | 0 | no pick pool for beneficiaries |
 | 2026-10-22 | Anthony Black | Out | 33.3 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | AJ Dybantsa | Out | 35.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | AJ Dybantsa | Out | 35.3 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Coby White | Out | 22.4 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Coby White | Out | 22.4 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Nic Claxton | Out | 21.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Nic Claxton | Out | 21.6 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Aaron Nesmith | Out | 30.1 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Braden Smith | Doubtful | 21.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Caleb Martin | Out | 23.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Caleb Martin | Out | 23.3 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Brandin Podziemski | Out | 32.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Brandin Podziemski | Out | 32.6 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Brandon Ingram | Out | 28.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Brandon Ingram | Out | 28.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-22 | Max Strus | Out | 24 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Nic Claxton | Out | 21.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Nic Claxton | Out | 21.6 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Coby White | Out | 22.4 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Coby White | Out | 22.4 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Caleb Martin | Out | 23.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Caleb Martin | Out | 23.3 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Braden Smith | Doubtful | 21.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
+| 2026-10-22 | AJ Dybantsa | Out | 35.3 | R3 | 8 | 4 | tagged |
+| 2026-10-22 | AJ Dybantsa | Out | 35.3 | R2 | 3 | 3 | tagged |
+| 2026-10-22 | Coby White | Out | 22.4 | R4 | 2 | 4 | tagged |
+| 2026-10-22 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-22 | Nic Claxton | Out | 21.6 | R2 | 3 | 3 | tagged |
+| 2026-10-22 | Aaron Nesmith | Out | 30.1 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-22 | Braden Smith | Doubtful | 21.3 | R4 | 3 | 4 | tagged |
+| 2026-10-22 | Caleb Martin | Out | 23.3 | R4 | 3 | 4 | tagged |
+| 2026-10-22 | Brandin Podziemski | Out | 32.6 | R2 | 3 | 3 | tagged |
+| 2026-10-22 | Brandon Ingram | Out | 28.8 | R3 | 8 | 4 | tagged |
+| 2026-10-22 | Brandon Ingram | Out | 28.8 | R2 | 3 | 3 | tagged |
+| 2026-10-22 | Brandon Ingram | Out | 28.8 | R4 | 2 | 4 | tagged |
+| 2026-10-22 | Max Strus | Out | 24 | R4 | 2 | 4 | tagged |
+| 2026-10-24 | Nic Claxton | Out | 21.6 | R2 | 3 | 3 | tagged |
+| 2026-10-24 | Coby White | Out | 22.4 | R4 | 2 | 4 | tagged |
+| 2026-10-24 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-24 | Caleb Martin | Out | 23.3 | R4 | 3 | 4 | tagged |
+| 2026-10-24 | Braden Smith | Doubtful | 21.3 | R4 | 3 | 4 | tagged |
 | 2026-10-24 | Anthony Black | Out | 33.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
 | 2026-10-24 | Anthony Black | Out | 33.3 | R2 | 0 | 0 | no pick pool for beneficiaries |
 | 2026-10-24 | Anthony Black | Out | 33.3 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | AJ Dybantsa | Out | 35.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | AJ Dybantsa | Out | 35.3 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Brandon Ingram | Out | 28.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Brandon Ingram | Out | 28.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Max Strus | Out | 24 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Cedric Coward | Doubtful | 29 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-24 | Cedric Coward | Doubtful | 29 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-25 | Cameron Johnson | Out | 30.2 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-25 | Oso Ighodaro | Doubtful | 24.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-25 | Oso Ighodaro | Doubtful | 24.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-26 | Braden Smith | Doubtful | 21.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-26 | Brandon Ingram | Out | 28.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-26 | Brandon Ingram | Out | 28.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-26 | Max Strus | Out | 24 | R3 | 0 | 0 | no pick pool for beneficiaries |
+| 2026-10-24 | AJ Dybantsa | Out | 35.3 | R3 | 8 | 4 | tagged |
+| 2026-10-24 | AJ Dybantsa | Out | 35.3 | R2 | 3 | 3 | tagged |
+| 2026-10-24 | Brandon Ingram | Out | 28.8 | R3 | 8 | 4 | tagged |
+| 2026-10-24 | Brandon Ingram | Out | 28.8 | R2 | 3 | 3 | tagged |
+| 2026-10-24 | Brandon Ingram | Out | 28.8 | R4 | 2 | 4 | tagged |
+| 2026-10-24 | Max Strus | Out | 24 | R4 | 2 | 4 | tagged |
+| 2026-10-24 | Cedric Coward | Doubtful | 29 | R3 | 6 | 4 | tagged |
+| 2026-10-24 | Cedric Coward | Doubtful | 29 | R2 | 1 | 3 | tagged |
+| 2026-10-24 | Cedric Coward | Doubtful | 29 | R4 | 3 | 4 | tagged |
+| 2026-10-25 | Cameron Johnson | Out | 30.2 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-25 | Oso Ighodaro | Doubtful | 24.8 | R2 | 3 | 3 | tagged |
+| 2026-10-25 | Oso Ighodaro | Doubtful | 24.8 | R4 | 1 | 4 | tagged |
+| 2026-10-26 | Braden Smith | Doubtful | 21.3 | R4 | 2 | 4 | tagged |
+| 2026-10-26 | Brandon Ingram | Out | 28.8 | R3 | 8 | 4 | tagged |
+| 2026-10-26 | Brandon Ingram | Out | 28.8 | R2 | 3 | 3 | tagged |
+| 2026-10-26 | Brandon Ingram | Out | 28.8 | R4 | 2 | 4 | tagged |
+| 2026-10-26 | Max Strus | Out | 24 | R4 | 2 | 4 | tagged |
 | 2026-10-26 | Paolo Banchero | Out | 33.5 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | AJ Dybantsa | Out | 35.3 | R3 | 0 | 1 | market mismatch on beneficiaries |
-| 2026-10-27 | AJ Dybantsa | Out | 35.3 | R2 | 0 | 1 | market mismatch on beneficiaries |
-| 2026-10-27 | Coby White | Out | 22.4 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Coby White | Out | 22.4 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Nic Claxton | Out | 21.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Nic Claxton | Out | 21.6 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Naji Marshall | Out | 23.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Caleb Martin | Doubtful | 23.3 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Caleb Martin | Doubtful | 23.3 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Oso Ighodaro | Doubtful | 24.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Oso Ighodaro | Doubtful | 24.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-27 | Cameron Johnson | Doubtful | 30.2 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-28 | Keegan Murray | Out | 31.8 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-28 | Keegan Murray | Out | 31.8 | R2 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-29 | Coby White | Out | 22.4 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-29 | Coby White | Out | 22.4 | R4 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-29 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no pick pool for beneficiaries |
-| 2026-10-29 | Ivica Zubac | Out | 25.9 | R3 | 0 | 1 | tyrese haliburton:questionable; tyrese haliburton:questionable |
-| 2026-10-29 | Ivica Zubac | Out | 25.9 | R2 | 0 | 1 | tyrese haliburton:questionable; tyrese haliburton:questionable |
+| 2026-10-26 | Paolo Banchero | Out | 33.5 | R4 | 0 | 0 | no pick pool for beneficiaries |
+| 2026-10-27 | AJ Dybantsa | Out | 35.3 | R3 | 8 | 4 | tagged |
+| 2026-10-27 | AJ Dybantsa | Out | 35.3 | R2 | 3 | 3 | tagged |
+| 2026-10-27 | Coby White | Out | 22.4 | R4 | 2 | 4 | tagged |
+| 2026-10-27 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-27 | Nic Claxton | Out | 21.6 | R2 | 3 | 3 | tagged |
+| 2026-10-27 | Naji Marshall | Out | 23.8 | R4 | 2 | 4 | tagged |
+| 2026-10-27 | Caleb Martin | Doubtful | 23.3 | R4 | 2 | 4 | tagged |
+| 2026-10-27 | Oso Ighodaro | Doubtful | 24.8 | R2 | 3 | 3 | tagged |
+| 2026-10-27 | Oso Ighodaro | Doubtful | 24.8 | R4 | 2 | 4 | tagged |
+| 2026-10-27 | Cameron Johnson | Doubtful | 30.2 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-28 | Keegan Murray | Out | 31.8 | R2 | 3 | 3 | tagged |
+| 2026-10-29 | Coby White | Out | 22.4 | R4 | 2 | 4 | tagged |
+| 2026-10-29 | Grant Williams | Out | 20.6 | R3 | 0 | 0 | no situation detected (thresholds not met) |
+| 2026-10-29 | Ivica Zubac | Out | 25.9 | R2 | 2 | 3 | tagged |
 | 2026-10-29 | Paolo Banchero | Out | 33.5 | R3 | 0 | 0 | no pick pool for beneficiaries |
+| 2026-10-29 | Paolo Banchero | Out | 33.5 | R4 | 0 | 0 | no pick pool for beneficiaries |
 
 ## (e) LIVE backtest vs results.json (settled slates only)
 
@@ -208,11 +244,11 @@ _No rows._
 | 2026-11-23 | 5 | UNSETTLED | 0 | — | — |
 | 2026-11-24 | 6 | UNSETTLED | 0 | — | — |
 | 2026-11-25 | 4 | -2.15 | 0 | — | — |
-| 2026-11-26 | 5 | -3.10 | 7 | 4.63 | -7.72 |
+| 2026-11-26 | 6 | -4.15 | 7 | 4.63 | -8.78 |
 | 2026-11-28 | 7 | -4.35 | 11 | -1.10 | -3.25 |
 | 2026-11-29 | 4 | UNSETTLED | 0 | — | — |
 
-Sum settled-only LIVE units: **-8.64** · results.json profit (excl pending): **18.32**
+Sum settled-only LIVE units: **-9.69** · results.json profit (excl pending): **18.32**
 
 ## Model sanity (per slate)
 
@@ -255,9 +291,9 @@ Sum settled-only LIVE units: **-8.64** · results.json profit (excl pending): **
 - 2026-11-28: 8/199 failed (e.g. Tyler Kolek: proj 0.0/0.0/0.0 vs season×min 3.8/2.0/3.0)
 - 2026-11-29: 0/200 failed
 
-## (e) Case g — Sion James (no erroneous R4 ball-handler tag)
+## Case g — Sion James R4 · Jeremiah Fears R2 (fixture 2026-12-01)
 
-_Fixture: `tests/playbook-fixture-pass-2026-12-01.test.ts` — Sion James has no playbook tag; Jeremiah Fears R2._
+_Fixture `tests/playbook-fixture-pass-2026-12-01.test.ts`: Dennis Schroder out → Sion James `ast` legs tagged **R4**; Yves Missi out → Jeremiah Fears `reb` **R2**._
 
 ## Ladder violations only (per slate)
 
@@ -272,4 +308,5 @@ _No ladder violations in window._
 | Evidence (data branch) | `public/data/evidence/playbook-report-latest.md`, `playbook-report-latest.json` |
 | Results UI | Results → Admin → Backtest view |
 | Play id map (legacy P→R) | `lib/playbook/play-ids.ts` (R1, R2, R3, R4, R6, R7, R13 leg rule) |
+| History odds pick pool | `lib/playbook-offline-pool.ts`, `lib/offline-slate-bootstrap.ts` (`picksFromHistoryOddsMap`) |
 | Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries`, `npm run history:injuries` |
