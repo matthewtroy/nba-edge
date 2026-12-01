@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T20:19:26.142Z",
+  "lastUpdated": "2026-12-01T20:35:03.457Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -94,10 +94,10 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_15PM.pdf",
-    "reportTime": "2026-12-01T20:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_30PM.pdf",
+    "reportTime": "2026-12-01T20:30:00.000Z",
     "rowsParsed": 80,
     "rowsMatchedToSlate": 36
   },
@@ -124,9 +124,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T20:19:26.295Z",
-    "passCount": 6,
-    "failCount": 2,
+    "ranAt": "2026-12-01T20:35:03.609Z",
+    "passCount": 7,
+    "failCount": 1,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -134,11 +134,11 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=5.4"
+        "pass": true,
+        "why": "LAC rotation (Kobe Sanders) Beal out baked-in: |Δ|=0.5 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
