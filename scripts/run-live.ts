@@ -230,6 +230,8 @@ export async function runLivePipeline(
   const publishNow = opts.publishNow === true || process.env.PIPELINE_PUBLISH_NOW === "1";
   const reserveCredits = oddsReserveCredits();
   const scheduled950 = process.env.PIPELINE_SCHEDULED_950 === "1";
+  const scoutMode = process.env.PIPELINE_SCOUT === "1";
+  const missedPublishSafety = process.env.PIPELINE_MISSED_PUBLISH_SAFETY === "1";
   const pullReserveCredits = oddsPullReserveCredits(
     publishNow,
     scheduled950 ? "scheduled_950" : undefined
@@ -806,7 +808,17 @@ export async function runLivePipeline(
   if (scheduled950 && !publishNowProbeOnly && !fromLive && !skipOddsEnv) {
     pullTrigger = "scheduled_950";
   }
-  if (publishNow && !publishNowProbeOnly && !fromLive) {
+  if (
+    scoutMode &&
+    !publishNowProbeOnly &&
+    !fromLive &&
+    !skipOddsEnv &&
+    !scheduled950 &&
+    !publishNow
+  ) {
+    pullTrigger = "scout";
+  }
+  if ((publishNow || missedPublishSafety) && !publishNowProbeOnly && !fromLive) {
     pullTrigger = "scheduled_9pm";
   }
   if (skipOddsEnv && (pullTrigger === "scheduled_9pm" || pullTrigger === "scheduled_950")) {
@@ -1142,8 +1154,10 @@ export async function runLivePipeline(
       unpulledGameIds: tip ? unpulledBySlateDate.get(tip) : undefined,
       skipOfficialPublish:
         skipOfficialPublish ||
+        scoutMode ||
         publishNowProbeOnly ||
         (fullSlateOddsIncomplete && tip === nextSlateTip),
+      scoutDraft: scoutMode && tip === nextSlateTip,
       publishNow: publishNow && !publishNowProbeOnly && tip === nextSlateTip,
       ...(tip === nextSlateTip && lastQ1MarketsNote
         ? {
@@ -1256,6 +1270,14 @@ export async function runLivePipeline(
   writeMarketPlattFile(outDir, history.legs);
   atomicWriteJsonSync(oddsCachePath, cache);
   console.log(oddsCreditsLogLine(cache));
+  if (scoutMode && lastCreditsUsed > 0) {
+    const { loadScoutMeta, writeScoutMeta, recordScoutPull, scoutCreditsLogLine } =
+      await import("../lib/scout-budget.js");
+    const prior = loadScoutMeta(outDir);
+    const next = recordScoutPull(prior, now, lastCreditsUsed);
+    writeScoutMeta(outDir, next);
+    console.log(scoutCreditsLogLine(next, cache));
+  }
   const mergedIndexEntries = rebuildIndexEntriesFromDisk(indexEntries, outDir, now);
   const defaultSlate =
     slatesToPublish.find(

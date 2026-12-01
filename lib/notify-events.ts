@@ -14,6 +14,8 @@ export const NOTIFY_TYPES = {
   QUIET_DIGEST: "5b",
   /** Admin-only: injury JSON stale with game within 24h. */
   STALE_INJURY_ADMIN: "6",
+  /** Admin-only: early scout value (playbook tag + price edge). */
+  SCOUT_EARLY_VALUE: "7",
 } as const;
 
 export type NotifyTypeId = (typeof NOTIFY_TYPES)[keyof typeof NOTIFY_TYPES];
@@ -28,6 +30,7 @@ export const DEFAULT_NOTIFY_PREFS = {
     [NOTIFY_TYPES.EVENING_PUBLISH]: true,
     [NOTIFY_TYPES.QUIET_DIGEST]: true,
     [NOTIFY_TYPES.STALE_INJURY_ADMIN]: false,
+    [NOTIFY_TYPES.SCOUT_EARLY_VALUE]: true,
   },
   quietHoursStart: "23:00",
   quietHoursEnd: "07:00",

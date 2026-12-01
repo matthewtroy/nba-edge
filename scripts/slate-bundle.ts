@@ -49,6 +49,7 @@ import { prepareInjuriesForPersist } from "../lib/injury-status-persist.js";
 import type { GameLogCacheFile } from "../lib/game-log-cache.js";
 import type { RostersFile } from "../lib/rosters-file.js";
 import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
+import { writeDraftCardBundle } from "../lib/draft-card-write.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -84,6 +85,8 @@ export interface SlateBundleInput {
   teamSeasonPpgByTeamId?: Map<string, number>;
   gameLogCache?: GameLogCacheFile;
   rostersFile?: RostersFile | null;
+  /** Scout run: write draft-card.json (never official-card.json). */
+  scoutDraft?: boolean;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -289,7 +292,21 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     }
   }
 
-  if (
+  if (input.scoutDraft && hasAuPropPrices(picks)) {
+    const logsByPlayer = new Map(players.map((p) => [p.id, p.gameLogs] as const));
+    const { draft } = writeDraftCardBundle(outDir, {
+      now: input.now,
+      slate: input.slate,
+      multis,
+      notBuilt: multisPayload.notBuilt,
+      injuries,
+      meta: metaOut,
+      picks,
+      logsByPlayer,
+    });
+    metaOut.draftCard = { slateDate: tipDate, scoutedAt: draft.scoutedAt, draft: true };
+    console.log(`draft-card: ${tipDate} scouted ${draft.scoutedAt}`);
+  } else if (
     !input.skipOfficialPublish &&
     !blockOfficialRepublish &&
     !input.blockOfficialRepublish &&

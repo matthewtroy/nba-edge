@@ -1,15 +1,23 @@
 import { injuryStaleAlert } from "@lib/injury-stale-alert";
 import { sweepWatchdogAlert } from "@lib/sweep-watchdog";
+import { slateUnpublishedForSlate } from "@lib/publish-watchdog";
 import type { DataBundle } from "../hooks/useData";
 
 export function StaleInjuryBanner({ data }: { data: DataBundle }) {
   const now = new Date();
   const alert = injuryStaleAlert(data.injuries, data.slate, now, data.meta.lastUpdated);
   const sweepAlert = sweepWatchdogAlert(data.sweepMeta?.lastSweepAt, data.slate, now);
+  const publishAlert = slateUnpublishedForSlate(
+    data.selectedDate,
+    data.index?.nextSlateDate,
+    Boolean(data.officialCard?.publishedAt),
+    now
+  );
   const unapplied = data.meta.officialReportUnapplied;
   if (
     (!alert.stale || !alert.message) &&
     (!sweepAlert.stale || !sweepAlert.message) &&
+    !publishAlert.show &&
     !unapplied
   ) {
     return null;
@@ -21,6 +29,9 @@ export function StaleInjuryBanner({ data }: { data: DataBundle }) {
     >
       {sweepAlert.message ? (
         <p data-testid="sweep-stale-banner">{sweepAlert.message}</p>
+      ) : null}
+      {publishAlert.message ? (
+        <p data-testid="slate-unpublished-banner">{publishAlert.message}</p>
       ) : null}
       {alert.message ? <p className={sweepAlert.message ? "mt-1" : undefined}>{alert.message}</p> : null}
       {unapplied ? (

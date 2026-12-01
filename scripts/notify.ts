@@ -20,6 +20,10 @@ import { teamGamesChronological } from "../lib/teammate-log-absence.js";
 import { loadOfficialCard } from "../lib/official-card.js";
 import { slateDataDir } from "../lib/data-index.js";
 import { loadDataIndexFile } from "../lib/index-guard.js";
+import { scoutAlertCandidates, formatScoutAlertBody, scoutAlertRunId } from "../lib/scout-alert.js";
+import { DRAFT_PLAYBOOK_FILE } from "../lib/draft-card-file.js";
+import type { PickLeg } from "../lib/types.js";
+import type { DraftPlaybookFile } from "../lib/draft-card-file.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -224,6 +228,23 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
     }
   }
 
+  let scoutAlerts: ReturnType<typeof scoutAlertCandidates> = [];
+  if (process.env.PIPELINE_SCOUT === "1" && slateDate) {
+    const slateDir = slateDataDir(outDir, slateDate);
+    const picksPath = path.join(slateDir, "picks.json");
+    const playbookPath = path.join(slateDir, DRAFT_PLAYBOOK_FILE);
+    const official = loadOfficialCard(slateDir);
+    if (fs.existsSync(picksPath) && !official?.publishedAt) {
+      const picks = JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[];
+      let situations: DraftPlaybookFile["situations"] = [];
+      if (fs.existsSync(playbookPath)) {
+        situations = (JSON.parse(fs.readFileSync(playbookPath, "utf8")) as DraftPlaybookFile)
+          .situations;
+      }
+      scoutAlerts = scoutAlertCandidates(picks, situations, new Map());
+    }
+  }
+
   const pending: PendingPush[] = [];
   const officialPublished =
     opts.source === "pipeline" &&
@@ -296,6 +317,30 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
     }
 
     const adminDevice = prefs.adminDevice === true;
+    if (adminDevice && scoutAlerts.length) {
+      for (const c of scoutAlerts.slice(0, 3)) {
+        const tag = scoutAlertRunId(c.legId, slateDate ?? runId);
+        if (
+          prefs.types[NOTIFY_TYPES.SCOUT_EARLY_VALUE] &&
+          !alreadySent(state, row.user_id, NOTIFY_TYPES.SCOUT_EARLY_VALUE, tag)
+        ) {
+          if (quiet) {
+            const digest = state.quietDigest[row.user_id] ?? [];
+            digest.push(`Scout: ${formatScoutAlertBody(c)}`);
+            state.quietDigest[row.user_id] = digest.slice(-20);
+          } else {
+            pending.push({
+              userId: row.user_id,
+              typeId: NOTIFY_TYPES.SCOUT_EARLY_VALUE,
+              title: "Early value (scout)",
+              body: formatScoutAlertBody(c),
+              tag,
+            });
+            markSent(state, row.user_id, NOTIFY_TYPES.SCOUT_EARLY_VALUE, tag);
+          }
+        }
+      }
+    }
     if (
       staleAlertBody &&
       stalePeriodKey &&

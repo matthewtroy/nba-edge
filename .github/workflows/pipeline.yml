@@ -230,6 +230,8 @@ jobs:
           PIPELINE_FILL_MISSING: ${{ steps.mode.outputs.fill_missing }}
           PIPELINE_SCHEDULED_950: ${{ steps.mode.outputs.scheduled_950 }}
           PIPELINE_EVENING_PRIMARY: ${{ steps.mode.outputs.evening_primary }}
+          PIPELINE_SCOUT: ${{ steps.mode.outputs.scout_mode }}
+          PIPELINE_MISSED_PUBLISH_SAFETY: ${{ steps.mode.outputs.missed_publish_safety }}
         run: |
           echo "Workflow pipeline (dual-slate) force_odds=${{ steps.mode.outputs.force_odds }} skip_odds=${{ steps.mode.outputs.skip_odds }} republish_card=${{ steps.mode.outputs.republish_card }} publish_now=${{ steps.mode.outputs.publish_now }} fill_missing=${{ steps.mode.outputs.fill_missing }} odds_games=${PIPELINE_ODDS_GAMES}"
           npm run pipeline

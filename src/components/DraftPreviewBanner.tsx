@@ -5,12 +5,14 @@ import {
   dropCountdownParts,
   formatCountdownClock,
 } from "@lib/premium-drop-countdown";
+import { formatDraftAsOfLabel } from "@lib/draft-card-file";
 
 interface Props {
   index: DataIndexFile | null;
   /** Admin-only publish_now / scheduled skip line from meta.json */
   publishSkipReason?: string;
   officialReportUnapplied?: string;
+  draftScoutedAt?: string;
 }
 
 /** Slim banner for admin-only draft multis / SGMs before official publish. */
@@ -18,6 +20,7 @@ export function DraftPreviewBanner({
   index,
   publishSkipReason,
   officialReportUnapplied,
+  draftScoutedAt,
 }: Props) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -40,7 +43,9 @@ export function DraftPreviewBanner({
       aria-label="Draft preview, not published"
     >
       <p className="text-[12px] text-amber-100/90 leading-snug">
-        Preview, not published · publishes at 9:00 pm
+        {draftScoutedAt
+          ? formatDraftAsOfLabel(draftScoutedAt)
+          : "Preview, not published · publishes at 9:50 pm"}
         {parts && !parts.done ? (
           <span className="tabular-nums text-amber-50 font-semibold ml-1.5">
             · {formatCountdownClock(parts)}

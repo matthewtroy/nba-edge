@@ -269,6 +269,8 @@ export interface MetaJson {
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
+  /** Admin scout draft on data branch (never official publish). */
+  draftCard?: { slateDate: string; scoutedAt: string; draft: true };
   /** Post-model spot checks (admin). */
   spotCheck?: {
     ranAt: string;

@@ -3,18 +3,25 @@
  * Prints GitHub Actions outputs for pipeline mode (used in workflow + local debug).
  * Example: GITHUB_EVENT_NAME=schedule GITHUB_EVENT_SCHEDULE="35 10 * * *" npx tsx scripts/ci-run-mode.ts
  */
+import path from "path";
+import { fileURLToPath } from "url";
 import {
   applyEveningSydneyWallClockGuard,
   resolveBuildSite,
   resolveCiRunMode,
   type CiRunModeOutput,
 } from "../lib/ci-run-mode.js";
+import { loadExternalTickContext } from "../lib/ci-external-context.js";
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dataRoot = path.join(rootDir, "public/data");
 
 function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
   const event = (process.env.GITHUB_EVENT_NAME ?? "schedule") as "schedule" | "workflow_dispatch";
   if (event === "workflow_dispatch") {
     return {
       event_name: "workflow_dispatch",
+      externalTick: loadExternalTickContext(dataRoot),
       inputs: {
         fill_missing: process.env.INPUT_FILL_MISSING,
         settle_only: process.env.INPUT_SETTLE_ONLY,

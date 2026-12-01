@@ -6,6 +6,7 @@ import { logsForModelRates, perMinuteRates, projectedMinutes } from "../baseline
 import { detectReturningFromNotes } from "../player-eligibility.js";
 import { teammateReturnProbability } from "../role-risk.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
+import { minutesRampEvidence } from "../returning-minutes-ramp.js";
 
 function shotShare(logs: PlayerGameLog[]): number {
   const played = logsForModelRates(logs);
@@ -198,13 +199,15 @@ export function detectPlaybookSituations(input: {
         : 0;
     if (gap < 5) continue;
     const name = input.picks.find((p) => p.playerId === playerId)?.playerName ?? playerId;
+    const ramp = minutesRampEvidence(logs);
+    const evidence = ramp ? [ramp.reasonLine] : ["minutes ramp / DD-TD watch"];
     out.push({
       play: "R6",
       team: input.picks.find((p) => p.playerId === playerId)?.team ?? "",
       headline: `${name} return (${gap}+ days between games)`,
       causePlayerIds: [playerId],
       beneficiaryPlayerIds: [playerId],
-      evidence: ["minutes ramp / DD-TD watch"],
+      evidence,
     });
   }
 

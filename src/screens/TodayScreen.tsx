@@ -147,6 +147,7 @@ export function TodayScreen({
           index={data.index}
           publishSkipReason={data.meta.publishSkipReason}
           officialReportUnapplied={data.meta.officialReportUnapplied}
+          draftScoutedAt={data.meta.draftCard?.scoutedAt}
         />
       ) : null}
 

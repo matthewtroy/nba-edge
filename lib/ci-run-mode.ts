@@ -4,6 +4,11 @@
  */
 
 import { DEFAULT_BACKFILL_MAX_CREDITS } from "./backfill-credit-guard.js";
+import {
+  resolveCiRunModeFromWallClock,
+  workflowDispatchHasExplicitInputs,
+  type ExternalTickContext,
+} from "./ci-external-tick.js";
 
 export type CiRunModeOutput = {
   settle_only: string;
@@ -18,6 +23,10 @@ export type CiRunModeOutput = {
   evening_backup: string;
   evening_missed_guard: string;
   scheduled_950: string;
+  /** After 9:50pm Sydney when next slate still lacks official-card.json */
+  missed_publish_safety: string;
+  /** Early odds scout: draft card only until 9:50pm publish */
+  scout_mode: string;
   /** When an evening cron fires outside 21:20–23:59 Sydney, skip the pipeline job. */
   run_pipeline: string;
   backfill_history: string;
@@ -36,6 +45,7 @@ export type CiRunModeOutput = {
 export type CiRunModeInput = {
   event_name: "schedule" | "workflow_dispatch";
   schedule?: string;
+  externalTick?: ExternalTickContext;
   inputs?: {
     fill_missing?: boolean | string;
     settle_only?: boolean | string;
@@ -76,7 +86,9 @@ function empty(): CiRunModeOutput {
     evening_primary: FALSE,
     evening_backup: FALSE,
     evening_missed_guard: FALSE,
+    missed_publish_safety: FALSE,
     scheduled_950: FALSE,
+    scout_mode: FALSE,
     run_pipeline: TRUE,
     backfill_history: FALSE,
     backfill_history_from: "",
@@ -116,7 +128,9 @@ export function modeTargetsEveningPublish(mode: CiRunModeOutput): boolean {
   return (
     mode.evening_primary === TRUE ||
     mode.evening_backup === TRUE ||
-    mode.evening_missed_guard === TRUE
+    mode.evening_missed_guard === TRUE ||
+    mode.missed_publish_safety === TRUE ||
+    mode.publish_now === TRUE
   );
 }
 
@@ -256,9 +270,16 @@ function resolveSchedule(cron: string): CiRunModeOutput {
   return base;
 }
 
+export function emptyCiRunMode(): CiRunModeOutput {
+  return empty();
+}
+
 export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
   const i = input.inputs ?? {};
   if (input.event_name === "workflow_dispatch") {
+    if (!workflowDispatchHasExplicitInputs(i)) {
+      return resolveCiRunModeFromWallClock(new Date(), input.externalTick ?? {});
+    }
     const base = empty();
     const probeDate =
       typeof i.history_probe_date === "string" ? i.history_probe_date.trim() : "";
