@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T19:04:56.270Z",
+  "lastUpdated": "2026-12-01T19:18:45.540Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -11,9 +11,9 @@
   "injuryImpactLog": [
     "Jock Landale (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 157,
+  "modelSanityChecked": 155,
   "modelSanityFailures": 62,
-  "formGuardExcludedCount": 453,
+  "formGuardExcludedCount": 460,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -27,32 +27,32 @@
   "slateTipDate": "2026-12-02",
   "whatChanged": [
     "Josh Hart out → Jalen Brunson +3.2 pts",
-    "Norchad Omier out → Tyrese Proctor +2.1 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
+    "Norchad Omier out → Jarrett Allen +2.1 pts",
+    "Fred VanVleet out → Jabari Smith Jr. +2.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_00PM.pdf",
-    "reportTime": "2026-12-01T19:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_15PM.pdf",
+    "reportTime": "2026-12-01T19:15:00.000Z",
     "rowsParsed": 80,
     "rowsMatchedToSlate": 71
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 498,
-      "priced": 368
+      "total": 508,
+      "priced": 377
     },
     "reb": {
-      "total": 406,
+      "total": 405,
       "priced": 273
     },
     "ast": {
-      "total": 292,
-      "priced": 194
+      "total": 290,
+      "priced": 192
     },
     "3pm": {
-      "total": 429,
-      "priced": 353
+      "total": 426,
+      "priced": 350
     },
     "q1reb": {
       "total": 91,
@@ -64,10 +64,11 @@
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best SGM: Matas Buzelis edge miss at Sportsbet"
+    "Best SGM: Darius Garland edge miss at Betr",
+    "Best SGM: leg fails starter/main-line/Bronze eligibility"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T19:04:56.452Z",
+    "ranAt": "2026-12-01T19:18:45.674Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -81,7 +82,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
       },
       "nyk_hart": {
         "pass": true,

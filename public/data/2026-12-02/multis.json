@@ -1,6 +1,34 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "3936099-pts-10",
+        "2990984-pts-15"
+      ],
+      "combinedProbability": 0.292236,
+      "combinedFairPrice": 3.42,
+      "combinedTakeAt": 3.69,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 5.39,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 5.39,
+      "bookieTotals": {
+        "Sportsbet": 4.97,
+        "TAB": 3.8,
+        "Ladbrokes": 4.51,
+        "Neds": 4.51,
+        "PointsBet": 4.84,
+        "Unibet": 4.07,
+        "Betr": 5.39,
+        "Picklebet": 5.28,
+        "Bet Right": 5.28
+      },
+      "summary": "2 starter main lines",
+      "cardTier": "bronze"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -30,19 +58,14 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=4, range-cands 0)"
-    },
-    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Derrick Jones Jr. Over 9.5 pts @ Betr: 1 higher rung(s), none priced; Buddy Hield Over 14.5 pts @ Betr: 2 higher rung(s), none priced)"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool =0; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool Sportsbet=1; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
     },
     {
       "type": "longshot",
@@ -52,10 +75,10 @@
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Gate: Matas Buzelis edge miss at Sportsbet (legs: Buddy Hield Over 14.5 pts, Matas Buzelis Over 1.5 3PM)",
+      "reason": "Gate: Darius Garland edge miss at Betr; leg fails starter/main-line/Bronze eligibility (legs: Derrick Jones Jr. Over 9.5 pts, Darius Garland Over 1.5 3PM)",
       "players": [
-        "Buddy Hield",
-        "Matas Buzelis"
+        "Derrick Jones Jr.",
+        "Darius Garland"
       ]
     },
     {
