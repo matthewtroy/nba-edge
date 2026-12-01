@@ -52,14 +52,14 @@ describe("playbook fixture pass 2026-12-01", () => {
   });
 
   it("b · Isaiah Hartenstein — P2 reb + Wagner opponent Why", () => {
-    expect(taggedPlay(picks, "Isaiah Hartenstein", "reb", 10)).toBe("P2");
+    expect(taggedPlay(picks, "Isaiah Hartenstein", "reb", 10)).toBe("R2");
     const leg = legs(picks, "Isaiah Hartenstein", "reb", 10)[0]!;
     expect(leg.reasonLine ?? "").toMatch(/Wagner/i);
-    expect(legRuleChipFromLeg(leg)).toMatch(/Playbook P2/);
+    expect(legRuleChipFromLeg(leg)).toMatch(/Playbook R2/);
   });
 
   it("c · Anthony Davis — P2 reb Champagnie frontcourt", () => {
-    expect(taggedPlay(picks, "Anthony Davis", "reb", 5)).toBe("P2");
+    expect(taggedPlay(picks, "Anthony Davis", "reb", 5)).toBe("R2");
     expect(legs(picks, "Anthony Davis", "reb", 5)[0]!.reasonLine).toMatch(/Champagnie/i);
   });
 
@@ -72,7 +72,7 @@ describe("playbook fixture pass 2026-12-01", () => {
   });
 
   it("e · Derik Queen — P1 pts Murphy out", () => {
-    expect(taggedPlay(picks, "Derik Queen", "pts", 10)).toBe("P1");
+    expect(taggedPlay(picks, "Derik Queen", "pts", 10)).toBe("R3");
     expect(legs(picks, "Derik Queen", "pts", 10)[0]!.reasonLine).toMatch(/Murphy/i);
   });
 
@@ -85,7 +85,7 @@ describe("playbook fixture pass 2026-12-01", () => {
 
   it("g · Sion James + Jeremiah Fears — no Sion playbook; Fears P2 Missi", () => {
     expect(legs(picks, "Sion James").some((l) => playbookPlayFromLeg(l))).toBe(false);
-    expect(taggedPlay(picks, "Jeremiah Fears", "reb", 3)).toBe("P2");
+    expect(taggedPlay(picks, "Jeremiah Fears", "reb", 3)).toBe("R2");
     expect(legs(picks, "Jeremiah Fears", "reb", 3)[0]!.reasonLine).toMatch(/Missi/i);
   });
 

@@ -76,7 +76,7 @@ function main(): void {
     "## PLAYBOOK injury coverage (PIT)",
     "",
     mdTable(
-      ["Slate", "Skipped", "Injury snapshot", "Out", "P1", "P2", "P3", "P4", "P5", "P6", "P7"],
+      ["Slate", "Skipped", "Injury snapshot", "Out", "R1", "R2", "R3", "R4", "R6", "R7"],
       t.playbookInjuryCoverage.map((c) => {
         const tags = c.taggedByPlay ?? {};
         return [
@@ -86,12 +86,12 @@ function main(): void {
             ? ""
             : `${c.injurySnapshotCommit?.slice(0, 8)} @ ${c.injurySnapshotAt ?? ""}`,
           c.skipped ? "" : String(c.outCount ?? 0),
-          ...["P1", "P2", "P3", "P4", "P5", "P6", "P7"].map((p) => String(tags[p as keyof typeof tags] ?? 0)),
+          ...(["R1", "R2", "R3", "R4", "R6", "R7"] as const).map((p) => String(tags[p] ?? 0)),
         ];
       })
     ),
     "",
-    "## By play (P1–P7)",
+    "## By rule (R plays)",
     "",
     mdTable(
       ["Play", "Legs", "Hit%", "Avg p", "ROI", "Δ vs baseline pp", "Note"],

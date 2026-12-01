@@ -62,6 +62,11 @@ export type Backtest17SlateTables = {
   playbookDetectionAudit: PlaybookDetectionAuditRow[];
   modelSanityBySlate: { slateDate: string; failed: number; checked: number; examples: string[] }[];
   probabilityLadder: LadderViolation[];
+  ladderViolationsBySlate: { slateDate: string; violations: LadderViolation[] }[];
+  earlyLateSplit: {
+    early: { slates: string[]; liveRoi: number; playbookRoi: number };
+    late: { slates: string[]; liveRoi: number; playbookRoi: number };
+  };
   highlights: BucketCompareRow[];
   anchor: {
     weights: AnchorWeightMap;
@@ -151,7 +156,9 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
   });
   const playbookDetectionAudit = collectPlaybookDetectionAudit(slates, dataRoot, cache);
   const modelSanityBySlate = collectModelSanity(slates, dataRoot, cache);
-  const probabilityLadder = collectProbabilityLadder(slates, dataRoot, cache);
+  const ladderViolationsBySlate = collectLadderViolationsBySlate(slates, dataRoot, cache);
+  const probabilityLadder = ladderViolationsBySlate.flatMap((s) => s.violations);
+  const earlyLateSplit = earlyLateArmSplit(slates, report);
   const officialSettlement = report.live.officialSettlementBySlate ?? [];
   const gateEval =
     report.playbook != null
@@ -190,6 +197,8 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     playbookDetectionAudit,
     modelSanityBySlate,
     probabilityLadder,
+    ladderViolationsBySlate,
+    earlyLateSplit,
     highlights,
     anchor: {
       ...anchor,
@@ -369,23 +378,41 @@ function collectModelSanity(
   return out;
 }
 
-function collectProbabilityLadder(
+function collectLadderViolationsBySlate(
   slates: string[],
   dataRoot: string,
   cache: import("./game-log-cache.js").GameLogCacheFile
-): LadderViolation[] {
-  const out: LadderViolation[] = [];
+): { slateDate: string; violations: LadderViolation[] }[] {
+  const out: { slateDate: string; violations: LadderViolation[] }[] = [];
   applyBacktestLiveArm();
   try {
     for (const date of slates) {
       const { picks } = runOfflineSlate(date, cache, { dataRoot });
-      out.push(...probabilityLadderViolations(picks));
-      if (out.length >= 20) break;
+      const violations = probabilityLadderViolations(picks);
+      if (violations.length) out.push({ slateDate: date, violations });
     }
   } finally {
     clearBacktestArmOverrides();
   }
   return out;
+}
+
+function earlyLateArmSplit(
+  slates: string[],
+  report: BacktestHistoryFile
+): Backtest17SlateTables["earlyLateSplit"] {
+  const mid = Math.floor(slates.length / 2);
+  const earlySlates = slates.slice(0, mid);
+  const lateSlates = slates.slice(mid);
+  // Full-window ROI shown on both halves until per-slate value accumulation is wired.
+  const roi = {
+    liveRoi: report.live.valueLegRoi,
+    playbookRoi: report.playbook?.valueLegRoi ?? 0,
+  };
+  return {
+    early: { slates: earlySlates, ...roi },
+    late: { slates: lateSlates, ...roi },
+  };
 }
 
 function buildPlaybookPlayMetricsAcrossSlates(input: {

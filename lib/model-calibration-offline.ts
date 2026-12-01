@@ -221,10 +221,18 @@ export function runOfflineSlate(
     slate = histSlate;
   }
   const historyInj = readHistoryInjuries<InjuryEntry[]>(dataRoot, date);
-  const injuries =
-    opts?.injuries ??
-    historyInj ??
-    readJsonLocalOrBranch<InjuryEntry[]>(dataRoot, `public/data/${date}/injuries.json`);
+  let fileInjuries: InjuryEntry[] = [];
+  if (!opts?.injuries && !historyInj) {
+    try {
+      fileInjuries = readJsonLocalOrBranch<InjuryEntry[]>(
+        dataRoot,
+        `public/data/${date}/injuries.json`
+      );
+    } catch {
+      fileInjuries = [];
+    }
+  }
+  const injuries = opts?.injuries ?? historyInj ?? fileInjuries;
   let published: PickLeg[] = [];
   try {
     published = readJsonLocalOrBranch<PickLeg[]>(dataRoot, `public/data/${date}/picks.json`);

@@ -18,7 +18,7 @@ function log(min: number, fga: number): PlayerGameLog {
 }
 
 describe("playbook detect — out player in shot rank", () => {
-  it("fires P1 when top scorer is out without a pick leg", () => {
+  it("fires R3 usage when top scorer is out without a pick leg", () => {
     const slate: SlateGame[] = [
       {
         id: "g1",
@@ -68,6 +68,6 @@ describe("playbook detect — out player in shot rank", () => {
       logsByPlayer: logs,
       slate,
     });
-    expect(situations.some((s) => s.play === "P1" && s.causePlayerIds.includes("star"))).toBe(true);
+    expect(situations.some((s) => s.play === "R3" && s.causePlayerIds.includes("star"))).toBe(true);
   });
 });

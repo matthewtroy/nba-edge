@@ -47,9 +47,9 @@ function whyNoTag(input: {
       slate: input.slate,
       pecking: input.pecking,
       playRelievesPecking:
-        input.situation.play === "P1" ||
-        input.situation.play === "P2" ||
-        input.situation.play === "P3",
+        input.situation.play === "R3" ||
+        input.situation.play === "R2" ||
+        input.situation.play === "R4",
     });
     if (!guard.ok) {
       blockers.push(`${leg.playerName}:${guard.why ?? "guard"}`);
@@ -90,7 +90,7 @@ export function auditPlaybookDetectionForSlate(input: {
         seasonMin: Math.round(seasonMin * 10) / 10,
         situations: [
           {
-            play: "P1",
+            play: "R3",
             headline: "—",
             beneficiaries: 0,
             tagged: 0,

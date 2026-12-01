@@ -56,7 +56,7 @@ export function sanitizePlaybookTagsAfterRules(
       leg.tags = leg.tags.filter((t) => !t.startsWith(PLAYBOOK_TAG_PREFIX));
     }
     const play = playbookPlayFromLeg(leg);
-    if (play !== "P2" || leg.market !== "reb" || !logsByPlayer) continue;
+    if (play !== "R2" || leg.market !== "reb" || !logsByPlayer) continue;
     if (
       !leg.tags.includes(BOOKIE_DISAGREEMENT_TAG) ||
       !leg.tags.includes(OPPONENT_SIZE_TAG)

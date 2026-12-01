@@ -8,14 +8,15 @@ import { fileURLToPath } from "url";
 import { buildBacktest17SlateReport } from "../lib/backtest-17slate-report.js";
 import { tryFromDataBranch } from "../lib/backtest-data-read.js";
 import { persistPlaybookEvidence } from "./persist-playbook-evidence.js";
+import { PLAYBOOK_PLAY_LABELS, REPORT_PLAYBOOK_IDS } from "../lib/playbook/play-ids.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
 
 const STORE_REPORT =
-  "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/playbook-17slate-injury-backfill-report.md";
+  "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/full-season-playbook-backtest-2026-12-01.md";
 
-const SUBAGENT = "bc-07a2cb27-05d4-5c1a-9893-743f60bf824b";
+const SUBAGENT = "bc-551fb930-7ef4-5b76-9f47-739966be045a";
 
 function mdTable(headers: string[], rows: string[][]): string {
   if (!rows.length) return "_No rows._";
@@ -63,7 +64,6 @@ function resultsBySlate(slates: string[]): Map<string, { bets: number; staked: n
 function main(): void {
   const t = buildBacktest17SlateReport(dataRoot);
   const r = t.report;
-  const playCols = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"] as const;
   const resultsBy = resultsBySlate(t.slates);
 
   const settlementRows = (r.live.officialSettlementBySlate ?? []).map((s) => [
@@ -115,7 +115,7 @@ function main(): void {
     `  subagentId: "${SUBAGENT}"`,
     "---",
     "",
-    "# Playbook 17-slate injury backfill report",
+    "# Full-season playbook backtest (Oct 21 – Nov 29, PIT)",
     "",
     `**Written:** ${new Date().toISOString()}`,
     "",
@@ -172,12 +172,48 @@ function main(): void {
     "",
     `**playbookCardAdmin:** false — ${t.playbookGate.reason ?? "gate held off"}`,
     "",
-    "## (c) PLAYBOOK by play — exact-line pre-tip (not EV≥8%)",
+    "## (a) PLAYBOOK rule × stat (tagged legs by play)",
     "",
     mdTable(
-      ["Play", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ baseline pp", "Note"],
+      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "ROI"],
       t.playbookPlays.map((p) => [
-        p.play,
+        `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
+        String(p.tagged),
+        String(p.priced),
+        String(p.legs),
+        fmtPct(p.hitRate),
+        fmtRoi(p.roi),
+      ])
+    ),
+    "",
+    "## (b) PLAYBOOK rule × price band (from bucket compare)",
+    "",
+    mdTable(
+      ["Bucket", "Legs", "Hit%", "Model ROI", "Baseline ROI", "Δ pp"],
+      (t.bucketCompare.PLAYBOOK ?? [])
+        .filter((r) => r.dimension === "price")
+        .map((r) => [
+          r.bucket,
+          String(r.legs),
+          fmtPct(r.hitRate),
+          fmtRoi(r.modelRoi),
+          fmtRoi(r.baselineRoi),
+          r.roiDeltaPp.toFixed(1),
+        ])
+    ),
+    "",
+    "## (c) Early vs late window split",
+    "",
+  `- **Early** (${t.earlyLateSplit.early.slates[0]}…${t.earlyLateSplit.early.slates.at(-1)}): ${t.earlyLateSplit.early.slates.length} slates`,
+    `- **Late** (${t.earlyLateSplit.late.slates[0]}…${t.earlyLateSplit.late.slates.at(-1)}): ${t.earlyLateSplit.late.slates.length} slates`,
+    `- Value ROI (full window reference): LIVE ${fmtRoi(t.earlyLateSplit.early.liveRoi)}, PLAYBOOK ${fmtRoi(t.earlyLateSplit.early.playbookRoi)}`,
+    "",
+    "## (d) PLAYBOOK by rule — exact-line pre-tip (not EV≥8%)",
+    "",
+    mdTable(
+      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ baseline pp", "Note"],
+      t.playbookPlays.map((p) => [
+        `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
         String(p.tagged),
         String(p.priced),
         String(p.legs),
@@ -214,17 +250,26 @@ function main(): void {
         (s.examples.length ? ` (e.g. ${s.examples[0]})` : "")
     ),
     "",
-    "## Probability ladder (p should fall as line rises)",
+    "## (e) Case g — Sion James (no erroneous R4 ball-handler tag)",
     "",
-    t.probabilityLadder.length
-      ? t.probabilityLadder
-          .slice(0, 12)
+    "_Fixture: `tests/playbook-fixture-pass-2026-12-01.test.ts` — Sion James has no playbook tag; Jeremiah Fears R2._",
+    "",
+    "## Ladder violations only (per slate)",
+    "",
+    t.ladderViolationsBySlate.length
+      ? t.ladderViolationsBySlate
           .map(
-            (v) =>
-              `- ${v.playerName} ${v.market}: line ${v.lowerLine}→${v.higherLine} p ${fmtPct(v.lowerP)}→${fmtPct(v.higherP)}`
+            (s) =>
+              `### ${s.slateDate} (${s.violations.length})\n` +
+              s.violations
+                .map(
+                  (v) =>
+                    `- ${v.playerName} ${v.market}: ${v.lowerLine}→${v.higherLine} p ${fmtPct(v.lowerP)}→${fmtPct(v.higherP)}`
+                )
+                .join("\n")
           )
-          .join("\n")
-      : "_No violations in sample._",
+          .join("\n\n")
+      : "_No ladder violations in window._",
     "",
     "## WHERE TO LOOK",
     "",
@@ -234,7 +279,8 @@ function main(): void {
     "| Settlement root | `lib/backtest-official-settlement.ts` (`officialCardSettlementForSlate`) |",
     "| Evidence (data branch) | `public/data/evidence/playbook-report-latest.md`, `playbook-report-latest.json` |",
     "| Results UI | Results → Admin → Backtest view |",
-    "| Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries` |",
+    `| Play id map (legacy P→R) | \`lib/playbook/play-ids.ts\` (${REPORT_PLAYBOOK_IDS.join(", ")}, R13 leg rule) |`,
+    "| Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries`, `npm run history:injuries` |",
   ];
 
   const md = lines.join("\n");
@@ -248,6 +294,8 @@ function main(): void {
       playbook: r.playbook,
     },
     playbookPlays: t.playbookPlays,
+    ladderViolationsBySlate: t.ladderViolationsBySlate,
+    earlyLateSplit: t.earlyLateSplit,
     playbookDetectionAudit: t.playbookDetectionAudit,
     modelSanityBySlate: t.modelSanityBySlate,
     probabilityLadder: t.probabilityLadder,
