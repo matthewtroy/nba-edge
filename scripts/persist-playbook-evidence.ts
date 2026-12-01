@@ -25,7 +25,19 @@ export function persistPlaybookEvidence(md: string, json: object): { pushed: boo
     return { pushed: false, message: "fetch origin data failed" };
   }
 
-  const wt = fs.mkdtempSync(path.join("/tmp", "data-wt-"));
+  const wt = path.join("/tmp", "nba-edge-data-wt");
+  try {
+    if (fs.existsSync(path.join(wt, ".git"))) {
+      git(["worktree", "remove", "--force", wt], root);
+    }
+  } catch {
+    /* stale */
+  }
+  try {
+    git(["worktree", "prune"], root);
+  } catch {
+    /* ok */
+  }
   try {
     git(["worktree", "add", "-B", "data", wt, "origin/data"]);
   } catch {
