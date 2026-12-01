@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T17:18:36.067Z",
+  "lastUpdated": "2026-12-01T17:34:46.101Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -82,10 +82,10 @@
     "Norchad Omier out → Jarrett Allen +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_15PM.pdf",
-    "reportTime": "2026-12-01T17:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_30PM.pdf",
+    "reportTime": "2026-12-01T17:30:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 68
   },
@@ -102,13 +102,13 @@
       "total": 297,
       "priced": 199
     },
-    "q1reb": {
-      "total": 95,
-      "priced": 0
-    },
     "3pm": {
       "total": 433,
       "priced": 357
+    },
+    "q1reb": {
+      "total": 95,
+      "priced": 0
     }
   },
   "gateViolations": [
@@ -118,9 +118,9 @@
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T17:18:36.169Z",
-    "passCount": 2,
-    "failCount": 6,
+    "ranAt": "2026-12-01T17:34:46.269Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -131,8 +131,8 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=2.7"
+        "pass": true,
+        "why": "LAC rotation (Derrick Jones Jr.) Beal out baked-in: |Δ|=1.1 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
