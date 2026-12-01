@@ -1,7 +1,6 @@
 import type { PickLeg } from "./types.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { playbookPlayPriority } from "./playbook/play-priority.js";
-import { playbookPriceOk } from "./playbook/guardrails.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { bookiePriceMeetsMinEdge } from "./pricing-config.js";
@@ -33,12 +32,12 @@ function legBookieDecimal(leg: PickLeg, bookie?: string): number | null {
   return price != null && price > 1 ? price : null;
 }
 
-/** 8% edge vs model fair or hit-rate-adjusted fair; playbook guardrail alignment. */
+/** Playbook-tagged: break-even vs fair at bookie; untagged (non-official pool): 8% edge. */
 export function playbookOfficialLegMeetsEdge(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null) return false;
   const fair = edgeFairPrice(leg);
-  if (playbookPriceOk(leg)) return true;
+  if (playbookPlayFromLeg(leg)) return price + 1e-9 >= fair;
   return bookiePriceMeetsMinEdge(price, fair);
 }
 

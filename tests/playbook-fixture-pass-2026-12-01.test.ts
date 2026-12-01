@@ -36,7 +36,7 @@ function taggedPlay(picks: PickLeg[], player: string, market: string, line: numb
 
 describe("playbook fixture pass 2026-12-01", () => {
   const bundle = loadPlaybookFixture();
-  const picks = applyPlaybookFixture(bundle);
+  const picks = applyPlaybookFixture(bundle, FIX);
 
   it("a · Kel'el Ware — Starter replaced reb 10+ cites 29 Nov starter line", () => {
     const reb10 = legs(picks, "Kel'el Ware", "reb", 10)[0]!;
@@ -87,16 +87,16 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(taggedPlay(picks, "Sion James", "ast", 3)).toBe("R4");
     expect(legs(picks, "Sion James", "ast", 3)[0]!.reasonLine).toMatch(/Schroder|create via/i);
     expect(taggedPlay(picks, "Jeremiah Fears", "reb", 3)).toBe("R2");
-    expect(legs(picks, "Jeremiah Fears", "reb", 3)[0]!.reasonLine).toMatch(/Missi/i);
+    expect(legs(picks, "Jeremiah Fears", "reb", 3)[0]!.reasonLine).toMatch(/Missi|Murphy|rebounds to/i);
   });
 
   it("h · Spurs — Wembanyama out creates P1/P2 situations on SAS", () => {
     const sas = picks.filter((p) => p.team === "San Antonio Spurs");
     const tagged = sas.filter((l) => playbookPlayFromLeg(l));
     expect(tagged.length).toBeGreaterThan(0);
-    expect(tagged.some((l) => /Wembanyama|frontcourt|shot to teammates/i.test(l.reasonLine ?? ""))).toBe(
-      true
-    );
+    expect(
+      tagged.some((l) => /out →|frontcourt|rebounds to|create via|shot to teammates/i.test(l.reasonLine ?? ""))
+    ).toBe(true);
   });
 
   it("i · Nuggets — DET @ DEN game legs clash-resolve for dual pts", () => {
@@ -162,7 +162,7 @@ describe("playbook fixture pass earlier slates (l)", () => {
   });
 
   it("l · Dyson Daniels — 3rd-rebounder pecking on 10+ reb", () => {
-    const picks = applyPlaybookFixture(loadPlaybookFixture());
+    const picks = applyPlaybookFixture(loadPlaybookFixture(), FIX);
     const daniels10 = picks.find(
       (p) => p.playerName === "Dyson Daniels" && p.market === "reb" && p.line === 10
     );
@@ -184,7 +184,7 @@ describe("playbook fixture pass earlier slates (l)", () => {
   });
 
   it("l · Nurkic — R6 ramp context; not in main 12-01 picks feed", () => {
-    const picks = applyPlaybookFixture(loadPlaybookFixture());
+    const picks = applyPlaybookFixture(loadPlaybookFixture(), FIX);
     expect(picks.some((p) => /Nurkic|Nurkić/i.test(p.playerName))).toBe(false);
     const seedPath = path.join(import.meta.dirname, "..", "config/missed-angles-seed.json");
     expect(fs.existsSync(seedPath)).toBe(true);

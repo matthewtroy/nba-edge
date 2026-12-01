@@ -9,6 +9,8 @@ import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { minutesRampEvidence } from "../returning-minutes-ramp.js";
 import { qualifiesStarter } from "../starter-eligibility.js";
 import { bestPlayForPick } from "./play-priority.js";
+import { isNewAbsenceForBeneficiary } from "../absence-baked.js";
+import { playbookAbsenceIsNewForBeneficiary } from "./new-absence.js";
 
 function shotShare(logs: PlayerGameLog[]): number {
   const played = logsForModelRates(logs);
@@ -79,6 +81,20 @@ export function detectPlaybookSituations(input: {
     picksByTeam.set(p.team, arr);
   }
 
+  function teamOutsForPick(team: string): InjuryEntry[] {
+    return outs.filter((inj) => teamForInjury(inj) === team);
+  }
+
+  function redistributionIsNewForPick(pick: PickLeg): boolean {
+    const benLogs = input.logsByPlayer.get(pick.playerId) ?? [];
+    return teamOutsForPick(pick.team).some((inj) =>
+      playbookAbsenceIsNewForBeneficiary(
+        input.logsByPlayer.get(inj.playerId) ?? [],
+        benLogs
+      )
+    );
+  }
+
   for (const pick of input.picks) {
     if (pick.market.startsWith("q1")) continue;
     const reasons = normalizeLegReasons(pick.reasons);
@@ -98,6 +114,7 @@ export function detectPlaybookSituations(input: {
             ? "R3"
             : null;
     if (!play) continue;
+    if (!redistributionIsNewForPick(pick)) continue;
     out.push({
       play,
       team: pick.team,
@@ -136,18 +153,26 @@ export function detectPlaybookSituations(input: {
     const rank = ranked.findIndex((r) => r.id === inj.playerId);
     if (rank >= 0 && rank <= 1 && share >= 0.22) {
       const beneficiaries = ranked
-        .filter((r) => r.id !== inj.playerId && r.share >= 0.08)
+        .filter((r) => {
+          if (r.id === inj.playerId || r.share < 0.08) return false;
+          return isNewAbsenceForBeneficiary(
+            logs,
+            input.logsByPlayer.get(r.id) ?? []
+          );
+        })
         .slice(0, 4)
         .map((r) => r.id);
-      out.push({
-        play: "R3",
-        team: teamName,
-        gameId: inj.gameId,
-        headline: `${inj.playerName} out → shot to teammates`,
-        causePlayerIds: [inj.playerId],
-        beneficiaryPlayerIds: beneficiaries,
-        evidence: [`top-${rank + 1} shot share (${share.toFixed(2)}/min)`],
-      });
+      if (beneficiaries.length) {
+        out.push({
+          play: "R3",
+          team: teamName,
+          gameId: inj.gameId,
+          headline: `${inj.playerName} out → shot to teammates`,
+          causePlayerIds: [inj.playerId],
+          beneficiaryPlayerIds: beneficiaries,
+          evidence: [`top-${rank + 1} shot share (${share.toFixed(2)}/min)`],
+        });
+      }
     }
     const reb36 = rebPerMin(logs) * mins;
     const isBig = mins >= 15 && rebPerMin(logs) >= 0.12;
@@ -155,10 +180,16 @@ export function detectPlaybookSituations(input: {
       const beneficiaries = ranked
         .filter((r) => {
           if (r.id === inj.playerId) return false;
-          return isBig ? r.reb >= 0.125 : r.reb >= 0.1;
+          const rebOk = isBig ? r.reb >= 0.125 : r.reb >= 0.1;
+          if (!rebOk) return false;
+          return isNewAbsenceForBeneficiary(
+            logs,
+            input.logsByPlayer.get(r.id) ?? []
+          );
         })
         .slice(0, 3)
         .map((r) => r.id);
+      if (!beneficiaries.length) continue;
       out.push({
         play: "R2",
         team: teamName,
@@ -171,7 +202,13 @@ export function detectPlaybookSituations(input: {
     }
     const astMin = astPerMin(logs);
     const astBeneficiaries = ranked
-      .filter((r) => r.id !== inj.playerId && r.ast >= 0.08)
+      .filter((r) => {
+        if (r.id === inj.playerId || r.ast < 0.08) return false;
+        return isNewAbsenceForBeneficiary(
+          logs,
+          input.logsByPlayer.get(r.id) ?? []
+        );
+      })
       .sort((a, b) => b.ast - a.ast)
       .slice(0, 4)
       .map((r) => r.id);

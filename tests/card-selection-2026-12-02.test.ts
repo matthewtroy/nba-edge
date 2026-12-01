@@ -13,7 +13,7 @@ const FIX = path.join(import.meta.dirname, "..", "tests/fixtures/playbook-2026-1
 
 describe("official card selection — 2026-12-02 fixtures", () => {
   const bundle = loadPlaybookFixture(FIX, "2026-12-02");
-  const picks = applyPlaybookFixture(bundle);
+  const picks = applyPlaybookFixture(bundle, FIX);
   const pool = filterPlaybookPool(picks.filter(passesFormGuard));
   const ctx = buildAngleFirstContext({
     picks: pool,
@@ -37,6 +37,28 @@ describe("official card selection — 2026-12-02 fixtures", () => {
     );
     expect(emb).toBeTruthy();
     expect(playFrom(emb!)).not.toBe("R1");
+  });
+
+  it("no long-term absence R3 (Powell→Giddey, Kawhi→Barnes)", () => {
+    for (const p of picks) {
+      if (playFrom(p) !== "R3") continue;
+      const line = p.reasonLine ?? "";
+      if (p.playerName === "Josh Giddey") expect(line).not.toMatch(/Powell/i);
+      if (p.playerName === "Scottie Barnes") expect(line).not.toMatch(/Kawhi/i);
+    }
+  });
+
+  it("Joel Embiid reb 10+ — eligible or documented gate", () => {
+    const emb = picks.find(
+      (p) => p.playerName === "Joel Embiid" && p.market === "reb" && p.line === 10
+    );
+    expect(emb).toBeTruthy();
+    const play = playFrom(emb!);
+    if (play) {
+      expect(play).not.toBe("R1");
+    } else {
+      expect(emb!.reasonLine ?? "").toMatch(/return|Edey|reb/i);
+    }
   });
 
   it("Main Play uses playbook-tagged legs only", () => {

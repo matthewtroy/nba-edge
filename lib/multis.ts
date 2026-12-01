@@ -108,6 +108,7 @@ import {
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import {
   PLAYBOOK_MAIN_LEGS_MAX,
+  playbookOfficialLegMeetsEdge,
   playbookOfficialPoolActive,
   qualifiesPlaybookMainLeg,
   qualifiesPlaybookOfficialLeg,
@@ -558,7 +559,11 @@ function mainPlayPoolAtBookie(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): PickLeg[] {
-  const edge = eligible.filter((l) => legMeetsBookieEdge(l, bookie, minEdgeFraction));
+  const edge = eligible.filter((l) =>
+    multiPlaybookOfficial
+      ? playbookOfficialLegMeetsEdge(l, bookie)
+      : legMeetsBookieEdge(l, bookie, minEdgeFraction)
+  );
   const priced = edge
     .map((l) => asBookieLeg(l, bookie, catalog, index))
     .filter((l): l is PickLeg => l != null);
@@ -909,14 +914,31 @@ function buildMainPlay(
 
   if (multiPlaybookOfficial) {
     const structural = picks.filter((l) => qualifiesPlaybookMainLeg(l));
-    const primarySearch = {
-      minTotal: MAIN_PLAY_COMBINED_MIN,
-      maxTotal: MAIN_PLAY_COMBINED_MAX,
-      requireEdge: true,
+    const playbookSearch = {
       maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
       playbookOfficial: true as const,
+      requireEdge: false as const,
     };
-    return { ...attempt(structural, primarySearch), confluenceRelaxed: false };
+  const tryPlaybookMain = (minTotal: number, maxTotal: number, maxLegs?: number) =>
+    attempt(structural, {
+      ...playbookSearch,
+      minTotal,
+      maxTotal,
+      ...(maxLegs != null ? { maxLegs } : {}),
+    });
+
+  let out = tryPlaybookMain(MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX);
+  if (!out.bet) {
+    out = tryPlaybookMain(MAIN_PLAY_FALLBACK_MIN, MAIN_PLAY_COMBINED_MAX);
+  }
+  if (!out.bet && structural.length >= 2) {
+    out = tryPlaybookMain(
+      LONGSHOT_LEG_PRICE_MIN * 2,
+      MAIN_PLAY_COMBINED_MAX,
+      2
+    );
+  }
+  return { ...out, confluenceRelaxed: false };
   }
 
   const structural = picks.filter((l) => mainPlayQualifiersOk(l) && officialAngleOk(l));

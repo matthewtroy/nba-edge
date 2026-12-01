@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { detectPlaybookSituations } from "../lib/playbook/detect";
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../lib/types";
 
-function log(min: number, fga: number): PlayerGameLog {
+function log(min: number, fga: number, gameId: string): PlayerGameLog {
   return {
-    gameId: "g1",
+    gameId,
     date: "2026-11-10",
     minutes: min,
     pts: 20,
@@ -59,8 +59,8 @@ describe("playbook detect — out player in shot rank", () => {
       },
     ];
     const logs = new Map<string, PlayerGameLog[]>([
-      ["star", Array.from({ length: 8 }, () => log(34, 18))],
-      ["ben", Array.from({ length: 8 }, () => log(28, 8))],
+      ["star", Array.from({ length: 8 }, (_, i) => log(34, 18, `g${i}`))],
+      ["ben", Array.from({ length: 8 }, (_, i) => log(28, 8, `g${i + 10}`))],
     ]);
     const situations = detectPlaybookSituations({
       injuries,

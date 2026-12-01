@@ -49,9 +49,12 @@ export function loadPlaybookFixtureCache(
   ) as GameLogCacheFile;
 }
 
-export function applyPlaybookFixture(bundle: PlaybookFixtureBundle): PickLeg[] {
+export function applyPlaybookFixture(
+  bundle: PlaybookFixtureBundle,
+  fixtureSubdir = FIXTURE_ROOT
+): PickLeg[] {
   const picks = structuredClone(bundle.picks);
-  const cache = loadPlaybookFixtureCache();
+  const cache = loadPlaybookFixtureCache(fixtureSubdir);
   applyLegRules({
     picks,
     injuries: bundle.injuries,

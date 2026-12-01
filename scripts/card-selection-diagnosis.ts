@@ -35,7 +35,7 @@ function tierCounts(picks: import("../lib/types.js").PickLeg[]) {
 
 function main() {
   const bundle = loadPlaybookFixture(FIX, SLATE);
-  const tagged = applyPlaybookFixture(bundle);
+  const tagged = applyPlaybookFixture(bundle, FIX);
   const pool = filterPlaybookPool(tagged.filter(passesFormGuard));
   const ctx = buildAngleFirstContext({
     picks: pool,
@@ -84,7 +84,7 @@ function main() {
     `| Bronze+ tier legs | ${tiers.bronzePlus} |`,
     `| Legacy Main Play pool (Diamond+ qualifiers) | ${legacyDiamond.length} |`,
     `| Legacy Main structural (no tier) | ${legacyStructural.length} |`,
-    `| Playbook official leg pool ($1.50–$3, 8% edge) | ${playbookOfficial.length} |`,
+    `| Playbook official leg pool ($1.50–$3, break-even @ fair) | ${playbookOfficial.length} |`,
     `| Playbook Main Play structural pool | ${playbookMain.length} |`,
     `| R1-tagged legs (audit) | ${r1Legs.length} |`,
     "",
