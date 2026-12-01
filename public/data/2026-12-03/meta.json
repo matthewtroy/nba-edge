@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T18:19:11.748Z",
+  "lastUpdated": "2026-12-01T18:34:05.412Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -93,24 +93,24 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_15PM.pdf",
-    "reportTime": "2026-12-01T18:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_30PM.pdf",
+    "reportTime": "2026-12-01T18:30:00.000Z",
     "rowsParsed": 76,
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
-    "ast": {
-      "total": 362,
-      "priced": 0
-    },
     "pts": {
       "total": 572,
       "priced": 0
     },
     "reb": {
       "total": 524,
+      "priced": 0
+    },
+    "ast": {
+      "total": 362,
       "priced": 0
     },
     "3pm": {
@@ -123,9 +123,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T18:19:11.874Z",
-    "passCount": 7,
-    "failCount": 1,
+    "ranAt": "2026-12-01T18:34:05.538Z",
+    "passCount": 6,
+    "failCount": 2,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -136,12 +136,12 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=5.4"
       },
       "nyk_hart": {
         "pass": true,
-        "why": "NYK guard (Jose Alvarado) Hart out: Δ+7.6"
+        "why": "NYK guard (Mikal Bridges) Hart out: Δ+9.1"
       },
       "grimes_reaves": {
         "pass": true,
