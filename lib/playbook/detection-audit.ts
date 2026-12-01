@@ -65,6 +65,7 @@ export function auditPlaybookDetectionForSlate(input: {
   picks: PickLeg[];
   logsByPlayer: Map<string, PlayerGameLog[]>;
   slate: SlateGame[];
+  rosterIdsByTeam?: Map<string, string[]>;
 }): PlaybookDetectionAuditRow[] {
   const situations = detectPlaybookSituations(input);
   const pecking: PeckingBuildContext = {

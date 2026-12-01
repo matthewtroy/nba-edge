@@ -58,6 +58,7 @@ import {
   type PlaybookInjuryCoverageRow,
 } from "./backtest-pit-injuries.js";
 import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
+import { applyPlaybookTagsOffline, playbookPickPoolForSlate } from "./playbook-offline-pool.js";
 
 function loadGameLogCacheOrBranch(dataRoot: string): GameLogCacheFile {
   const p = gameLogCachePath(dataRoot);
@@ -113,15 +114,12 @@ export function runArmForRange(
           pitInjuries = pit.injuries;
         }
 
-        const { picks, multis, slate } = runOfflineSlate(date, cache, {
+        const { picks: modelPicks, multis, slate: modelSlate } = runOfflineSlate(date, cache, {
           dataRoot,
           injuries: pitInjuries,
         });
-
-        if (label === "PLAYBOOK" && pitInjuries) {
-          const row = playbookCoverage[playbookCoverage.length - 1];
-          if (row && !row.skipped) row.taggedByPlay = taggedLegCountsByPlay(picks);
-        }
+        let picks = modelPicks;
+        let slate = modelSlate;
 
         const injuries =
           pitInjuries ??
@@ -137,6 +135,27 @@ export function runArmForRange(
         }
         const slateGameIds = new Set(slate.map((g) => g.id));
         const pitLogs = buildPitLogsMap(logsFromCache, date, slateGameIds);
+
+        if (label === "PLAYBOOK" && pitInjuries) {
+          const pool = playbookPickPoolForSlate({
+            slateDate: date,
+            cache,
+            dataRoot,
+            rootDir: BACKTEST_REPO_ROOT,
+            injuries: pitInjuries,
+          });
+          slate = pool.slate;
+          picks = applyPlaybookTagsOffline({
+            picks: pool.picks,
+            injuries: pitInjuries,
+            logsByPlayer: pitLogs,
+            slate: pool.slate,
+            rootDir: BACKTEST_REPO_ROOT,
+          });
+          const row = playbookCoverage[playbookCoverage.length - 1];
+          if (row && !row.skipped) row.taggedByPlay = taggedLegCountsByPlay(picks);
+        }
+
         const pitCheck = assertPointInTimeInputs({
           slateDate: date,
           slate,

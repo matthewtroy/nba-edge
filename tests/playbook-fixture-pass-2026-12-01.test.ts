@@ -83,8 +83,9 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(trae.tags.some((t) => t.startsWith("playbook:"))).toBe(false);
   });
 
-  it("g · Sion James + Jeremiah Fears — no Sion playbook; Fears P2 Missi", () => {
-    expect(legs(picks, "Sion James").some((l) => playbookPlayFromLeg(l))).toBe(false);
+  it("g · Sion James R4 (Schroder out) + Jeremiah Fears R2 Missi", () => {
+    expect(taggedPlay(picks, "Sion James", "ast", 3)).toBe("R4");
+    expect(legs(picks, "Sion James", "ast", 3)[0]!.reasonLine).toMatch(/Schroder|create via/i);
     expect(taggedPlay(picks, "Jeremiah Fears", "reb", 3)).toBe("R2");
     expect(legs(picks, "Jeremiah Fears", "reb", 3)[0]!.reasonLine).toMatch(/Missi/i);
   });

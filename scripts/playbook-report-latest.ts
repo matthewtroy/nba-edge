@@ -9,6 +9,7 @@ import { buildBacktest17SlateReport } from "../lib/backtest-17slate-report.js";
 import { tryFromDataBranch } from "../lib/backtest-data-read.js";
 import { persistPlaybookEvidence } from "./persist-playbook-evidence.js";
 import { PLAYBOOK_PLAY_LABELS, REPORT_PLAYBOOK_IDS } from "../lib/playbook/play-ids.js";
+import { loadInjuryReportsForSlate } from "../lib/historical-injury-report-store.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
@@ -16,7 +17,7 @@ const dataRoot = path.join(root, "public/data");
 const STORE_REPORT =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/full-season-playbook-backtest-2026-12-01.md";
 
-const SUBAGENT = "bc-551fb930-7ef4-5b76-9f47-739966be045a";
+const SUBAGENT = "bc-e74faa30-318b-5863-8c9a-b4eeb62f60cf";
 
 function mdTable(headers: string[], rows: string[][]): string {
   if (!rows.length) return "_No rows._";
@@ -120,6 +121,23 @@ function main(): void {
     `**Written:** ${new Date().toISOString()}`,
     "",
     `**Slates:** ${t.slates.join(", ")}`,
+    "",
+    "## Per-slate PIT injury coverage (PLAYBOOK tagged by rule)",
+    "",
+    mdTable(
+      ["Slate", "Source", "Snapshot time", "Out", ...REPORT_PLAYBOOK_IDS.map((r) => r), "Reports"],
+      t.playbookInjuryCoverage.map((c) => {
+        const tags = c.taggedByPlay ?? {};
+        return [
+          c.slateDate,
+          c.skipped ? "—" : (c.injurySnapshotSource ?? ""),
+          c.skipped ? "" : (c.officialReportTime ?? c.injurySnapshotAt ?? ""),
+          c.skipped ? "skip" : String(c.outCount ?? 0),
+          ...REPORT_PLAYBOOK_IDS.map((r) => String(tags[r] ?? 0)),
+          String(loadInjuryReportsForSlate(dataRoot, c.slateDate).length),
+        ];
+      })
+    ),
     "",
     "## Settlement (LIVE rebuilt official multis)",
     "",
@@ -250,9 +268,9 @@ function main(): void {
         (s.examples.length ? ` (e.g. ${s.examples[0]})` : "")
     ),
     "",
-    "## (e) Case g — Sion James (no erroneous R4 ball-handler tag)",
+    "## Case g — Sion James R4 · Jeremiah Fears R2 (fixture 2026-12-01)",
     "",
-    "_Fixture: `tests/playbook-fixture-pass-2026-12-01.test.ts` — Sion James has no playbook tag; Jeremiah Fears R2._",
+    "_Fixture `tests/playbook-fixture-pass-2026-12-01.test.ts`: Dennis Schroder out → Sion James `ast` legs tagged **R4**; Yves Missi out → Jeremiah Fears `reb` **R2**._",
     "",
     "## Ladder violations only (per slate)",
     "",
@@ -280,6 +298,7 @@ function main(): void {
     "| Evidence (data branch) | `public/data/evidence/playbook-report-latest.md`, `playbook-report-latest.json` |",
     "| Results UI | Results → Admin → Backtest view |",
     `| Play id map (legacy P→R) | \`lib/playbook/play-ids.ts\` (${REPORT_PLAYBOOK_IDS.join(", ")}, R13 leg rule) |`,
+    "| History odds pick pool | `lib/playbook-offline-pool.ts`, `lib/offline-slate-bootstrap.ts` (`picksFromHistoryOddsMap`) |",
     "| Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries`, `npm run history:injuries` |",
   ];
 

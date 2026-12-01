@@ -41,6 +41,11 @@ import { buildMinutesValidateReport } from "./minutes-validate-report.js";
 import { logsForModelRates, perMinuteRates, projectedMinutes } from "./baseline.js";
 import { readHistoryOddsMap } from "./history-odds-map.js";
 import type { OfficialSettlementSlateRow } from "./backtest-official-settlement.js";
+import {
+  applyPlaybookTagsOffline,
+  playbookPickPoolForSlate,
+  rosterIdsByTeamOnSlate,
+} from "./playbook-offline-pool.js";
 
 export type Backtest17SlateTables = {
   writtenAt: string;
@@ -304,21 +309,33 @@ function collectPlaybookDetectionAudit(
     for (const date of slates) {
       const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
       if (!pit.ok) continue;
-      const { picks, slate } = runOfflineSlate(date, cache, {
+      const pool = playbookPickPoolForSlate({
+        slateDate: date,
+        cache,
         dataRoot,
+        rootDir: BACKTEST_REPO_ROOT,
         injuries: pit.injuries,
       });
       const logs = new Map<string, import("./types.js").PlayerGameLog[]>();
       for (const [id, row] of Object.entries(cache)) {
         if (row?.logs?.length) logs.set(id, row.logs);
       }
+      const picks = applyPlaybookTagsOffline({
+        picks: pool.picks,
+        injuries: pit.injuries,
+        logsByPlayer: logs,
+        slate: pool.slate,
+        rootDir: BACKTEST_REPO_ROOT,
+      });
+      const rosterIdsByTeam = rosterIdsByTeamOnSlate(pool.slate, BACKTEST_REPO_ROOT);
       rows.push(
         ...auditPlaybookDetectionForSlate({
           slateDate: date,
           injuries: pit.injuries,
           picks,
           logsByPlayer: logs,
-          slate,
+          slate: pool.slate,
+          rosterIdsByTeam,
         })
       );
     }
@@ -428,20 +445,31 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
     for (const date of input.slates) {
       const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
       if (!pit.ok) continue;
-      const { picks } = runOfflineSlate(date, input.cache, {
+      const pool = playbookPickPoolForSlate({
+        slateDate: date,
+        cache: input.cache,
         dataRoot: input.dataRoot,
+        rootDir: BACKTEST_REPO_ROOT,
         injuries: pit.injuries,
+      });
+      const logsByPlayer = new Map(
+        Object.entries(input.cache)
+          .filter(([, v]) => v?.logs?.length)
+          .map(([k, v]) => [k, v!.logs])
+      );
+      const picks = applyPlaybookTagsOffline({
+        picks: pool.picks,
+        injuries: pit.injuries,
+        logsByPlayer,
+        slate: pool.slate,
+        rootDir: BACKTEST_REPO_ROOT,
       });
       const rows = settledRowsForSlatePicks({
         date,
         historyLegs: input.historyLegs,
         picks,
         injuries: pit.injuries,
-        logsByPlayer: new Map(
-          Object.entries(input.cache)
-            .filter(([, v]) => v?.logs?.length)
-            .map(([k, v]) => [k, v!.logs])
-        ),
+        logsByPlayer,
       });
       const historyOdds = readHistoryOddsMap(input.dataRoot, date);
       const slateRows = accumulatePlaybookLegMetrics({

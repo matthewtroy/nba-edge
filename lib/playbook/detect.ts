@@ -29,7 +29,16 @@ function rebPerMin(logs: PlayerGameLog[]): number {
 
 function astPerMin(logs: PlayerGameLog[]): number {
   const r = perMinuteRates(logs);
-  return r?.ast ?? 0;
+  if (r?.ast != null) return r.ast;
+  const played = logsForModelRates(logs);
+  if (!played.length) return 0;
+  let ast = 0;
+  let mins = 0;
+  for (const g of played) {
+    mins += Math.max(g.minutes, 0.5);
+    ast += g.ast ?? 0;
+  }
+  return mins ? ast / mins : 0;
 }
 
 function teamIdsOnSlate(slate: SlateGame[]): Map<string, string> {
@@ -46,6 +55,8 @@ export function detectPlaybookSituations(input: {
   picks: PickLeg[];
   logsByPlayer: Map<string, PlayerGameLog[]>;
   slate: SlateGame[];
+  /** Slate roster ids by team — fills beneficiary ranks when LIVE picks.json is absent. */
+  rosterIdsByTeam?: Map<string, string[]>;
 }): PlaybookSituation[] {
   const out: PlaybookSituation[] = [];
   const teamNameToId = teamIdsOnSlate(input.slate);
@@ -102,6 +113,7 @@ export function detectPlaybookSituations(input: {
     const teamPlayers = [
       ...new Set([
         ...(picksByTeam.get(teamName) ?? []).map((p) => p.playerId),
+        ...(input.rosterIdsByTeam?.get(teamName) ?? []),
         inj.playerId,
       ]),
     ];
@@ -152,10 +164,11 @@ export function detectPlaybookSituations(input: {
         evidence: [`reb pool ${reb36.toFixed(1)} at ${mins.toFixed(0)} min`],
       });
     }
-    if (astPerMin(logs) >= 0.14 && mins >= 20) {
+    if (astPerMin(logs) >= 0.11 && mins >= 18) {
       const beneficiaries = ranked
         .filter((r) => r.id !== inj.playerId && r.ast >= 0.08)
-        .slice(0, 2)
+        .sort((a, b) => b.ast - a.ast)
+        .slice(0, 4)
         .map((r) => r.id);
       out.push({
         play: "R4",
