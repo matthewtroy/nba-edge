@@ -6,7 +6,7 @@ export default defineConfig({
   base: "/nba-edge/",
   plugins: [react()],
   server: {
-    port: 5180,
+    port: 5173,
     host: true,
   },
   preview: {
