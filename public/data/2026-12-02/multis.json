@@ -1,158 +1,63 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "legs": [
-        "4278053-pts-15",
-        "4433134-pts-25",
-        "4397189-pts-15"
-      ],
-      "combinedProbability": 0.24223212,
-      "combinedFairPrice": 4.13,
-      "combinedTakeAt": 4.46,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 9.11,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 9.11,
-      "bookieTotals": {
-        "Sportsbet": 9.11,
-        "TAB": 6.33,
-        "Ladbrokes": 8.01,
-        "Neds": 8.01,
-        "PointsBet": 8.12,
-        "Betr": 8.53,
-        "Picklebet": 8.79,
-        "Bet Right": 8.79
-      },
-      "summary": "3 starter main lines",
-      "cardTier": "diamond"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "4432822-pts-10"
+        "2990984-pts-15"
       ],
-      "combinedProbability": 0.715,
-      "combinedFairPrice": 1.4,
-      "combinedTakeAt": 1.51,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 2.05,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 2.05,
+      "combinedProbability": 0.588,
+      "combinedFairPrice": 1.7,
+      "combinedTakeAt": 1.84,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.2,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.2,
       "bookieTotals": {
-        "Sportsbet": 2.05,
-        "TAB": 1.8,
-        "TABtouch": 2,
-        "Ladbrokes": 1.94,
-        "Neds": 1.94,
-        "PointsBet": 1.95,
-        "Unibet": 1.96,
-        "Betr": 1.95,
-        "Picklebet": 1.96,
-        "Bet Right": 1.96
+        "Sportsbet": 2.18,
+        "TAB": 1.95,
+        "Ladbrokes": 2.1,
+        "Neds": 2.1,
+        "PointsBet": 2.2,
+        "Unibet": 1.92,
+        "Betr": 2.2,
+        "Picklebet": 2.2,
+        "Bet Right": 2.2
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "radiant"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "legs": [
-        "4278053-pts-20",
-        "4433134-pts-30",
-        "4397189-pts-15"
-      ],
-      "combinedProbability": 0.06608744999999999,
-      "combinedFairPrice": 15.13,
-      "combinedTakeAt": 16.34,
-      "buildBookie": "Picklebet",
-      "buildBookieTotal": 34.65,
-      "bestBookie": "Picklebet",
-      "bestBookieTotal": 34.65,
-      "bookieTotals": {
-        "Sportsbet": 33.54,
-        "TAB": 20.01,
-        "Ladbrokes": 25.73,
-        "Neds": 25.73,
-        "PointsBet": 27.79,
-        "Betr": 34.02,
-        "Picklebet": 34.65,
-        "Bet Right": 34.65
-      },
-      "stakeUnits": 0.1,
-      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Sportsbet)",
       "cardTier": "bronze"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "legs": [
-        "4397020-pts-10",
-        "4278053-pts-15"
-      ],
-      "combinedProbability": 0.35899200000000003,
-      "combinedFairPrice": 2.79,
-      "combinedTakeAt": 3.01,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 3.86,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 3.86,
-      "bookieTotals": {
-        "Sportsbet": 3.86,
-        "TAB": 2.72,
-        "Ladbrokes": 3.55,
-        "Neds": 3.55,
-        "PointsBet": 3.61
-      },
-      "cardTier": "radiant",
-      "summary": "Hawks @ Heat · Value · bookie total $1.5–4"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
-        "4433134-pts-30",
-        "4396993-pts-30"
-      ],
-      "combinedProbability": 0.03989500000000001,
-      "combinedFairPrice": 25.07,
-      "combinedTakeAt": 27.08,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 65.94,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 65.94,
-      "bookieTotals": {
-        "Sportsbet": 65.94
-      },
-      "summary": "2 legs · EV-ranked @ Sportsbet",
-      "cardTier": "bronze"
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "3136195-q1reb-3",
-        "4601023-q1reb-2",
-        "3059318-q1reb-2",
-        "4396993-q1reb-2",
-        "4431680-q1reb-2",
-        "5175737-q1reb-2"
-      ],
-      "combinedProbability": 0.07583765789343742,
-      "combinedFairPrice": 13.19,
-      "combinedTakeAt": 14.25,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "diamond"
     }
   ],
   "notBuilt": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Only 0 legs meet Diamond+ main rules (need 2–4)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool Ladbrokes=19; missing @ Ladbrokes: UTA @ GSW)"
+      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool Ladbrokes=3; missing @ Ladbrokes: IND @ CLE, MEM @ PHI, ATL @ MIA, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 8 games, 1 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-01T11:27:01.529Z",
-  "oddsLastPulled": "2026-12-01T11:24:59.225Z",
+  "lastUpdated": "2026-12-01T14:20:06.838Z",
+  "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -50,7 +50,6 @@
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Zack Austin (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Justin Edwards (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Rafael Castro (Atlanta Hawks): no redistribution reasons on slate legs",
@@ -66,60 +65,69 @@
     "Harrison Ingram (Utah Jazz): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 158,
-  "modelSanityFailures": 61,
-  "formGuardExcludedCount": 436,
+  "modelSanityFailures": 62,
+  "formGuardExcludedCount": 452,
+  "gameOddsLabels": {
+    "401910076": "No bookie prices pulled for this game (no strong angle)",
+    "401910077": "No bookie prices pulled for this game (no strong angle)",
+    "401910078": "No bookie prices pulled for this game (no strong angle)",
+    "401910079": "No bookie prices pulled for this game (no strong angle)",
+    "401910080": "No bookie prices pulled for this game (no strong angle)",
+    "401910081": "No bookie prices pulled for this game (no strong angle)",
+    "401910082": "No bookie prices pulled for this game (no strong angle)",
+    "401910083": "No bookie prices pulled for this game (no strong angle)",
+    "401910084": "No bookie prices pulled for this game (no strong angle)",
+    "401910085": "No bookie prices pulled for this game (no strong angle)",
+    "401910088": "No bookie prices pulled for this game (no strong angle)"
+  },
   "gameOddsPriceAge": {
-    "401910068": "Prices from 10:24 pm",
-    "401910069": "Prices from 10:24 pm",
-    "401910070": "Prices from 10:24 pm",
-    "401910071": "Prices from 10:24 pm",
-    "401910072": "Prices from 10:24 pm",
-    "401910073": "Prices from 10:24 pm",
-    "401910074": "Prices from 10:24 pm",
-    "401910075": "Prices from 10:24 pm"
+    "401910068": "Prices from 1:17 am",
+    "401910069": "Prices from 1:17 am",
+    "401910070": "Prices from 1:17 am",
+    "401910071": "Prices from 1:17 am",
+    "401910072": "Prices from 1:17 am",
+    "401910073": "Prices from 1:17 am",
+    "401910074": "Prices from 1:17 am",
+    "401910075": "Prices from 1:17 am"
   },
   "slateTipDate": "2026-12-02",
   "whatChanged": [
+    "Norchad Omier out → Jarrett Allen +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_06_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_06_15AM.pdf",
-    "reportTime": "2026-12-01T11:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_15AM.pdf",
+    "reportTime": "2026-12-01T14:15:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 68
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 498,
-      "priced": 352
+      "total": 496,
+      "priced": 367
     },
     "reb": {
-      "total": 384,
-      "priced": 236
+      "total": 411,
+      "priced": 276
     },
     "ast": {
-      "total": 287,
-      "priced": 173
+      "total": 297,
+      "priced": 199
     },
     "3pm": {
-      "total": 434,
-      "priced": 338
+      "total": 433,
+      "priced": 357
     },
     "q1reb": {
-      "total": 73,
+      "total": 95,
       "priced": 0
     }
   },
-  "q1MarketsEnabled": true,
-  "q1MarketsBookies": [
-    "SportsBet"
-  ],
-  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-01T11:27:01.641Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-01T14:20:06.973Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -130,12 +138,12 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=2.7"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.9"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=2.8"
       },
       "grimes_reaves": {
         "pass": false,
@@ -143,7 +151,7 @@
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=5.3 p=0.82 reb line 5"
+        "why": "pool=true Δ=5.3 p=0.78 reb line 5"
       },
       "daniels_no_spurious": {
         "pass": true,
@@ -155,11 +163,10 @@
       }
     }
   },
-  "officialCard": {
-    "lockedAt": "2026-12-01T11:24:59.225Z",
-    "publishedAt": "2026-12-01T11:24:59.225Z",
+  "draftCard": {
     "slateDate": "2026-12-02",
-    "bookie": "Sportsbet"
+    "scoutedAt": "2026-12-01T14:17:54.951Z",
+    "draft": true
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 10:24pm",
