@@ -1,28 +1,6 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "legs": [
-        "4017837-reb-13",
-        "4903027-pts-20",
-        "2990984-3pm-4"
-      ],
-      "combinedProbability": 0.07746262500000001,
-      "combinedFairPrice": 12.91,
-      "combinedTakeAt": 13.94,
-      "buildBookie": "TABtouch",
-      "buildBookieTotal": 16.58,
-      "bestBookie": "TABtouch",
-      "bestBookieTotal": 16.58,
-      "bookieTotals": {
-        "TABtouch": 16.58,
-        "Unibet": 16.12
-      },
-      "summary": "3 starter main lines",
-      "cardTier": "bronze"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -48,43 +26,28 @@
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "bronze"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "legs": [
-        "2990984-pts-15",
-        "4871145-ast-7"
-      ],
-      "combinedProbability": 0.41336399999999995,
-      "combinedFairPrice": 2.42,
-      "combinedTakeAt": 2.61,
-      "buildBookie": "Betr",
-      "buildBookieTotal": 2.95,
-      "bestBookie": "Betr",
-      "bestBookieTotal": 2.95,
-      "bookieTotals": {
-        "Ladbrokes": 3.05,
-        "Neds": 3.05,
-        "Unibet": 2.71,
-        "Betr": 2.95,
-        "Picklebet": 2.93,
-        "Bet Right": 2.93
-      },
-      "cardTier": "bronze",
-      "summary": "Knicks @ Bulls · Value · bookie total $1.5–4"
     }
   ],
   "notBuilt": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=3, range-cands 0)"
+    },
+    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown TABtouch); Ivica Zubac Over 12.5 reb @ TABtouch: next rung offered (1); Cedric Coward Over 19.5 pts @ TABtouch: no higher rung; Buddy Hield Over 3.5 3PM @ TABtouch: next rung offered (1))"
+      "reason": "Needs a Main Play first"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool =0; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool Sportsbet=1; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 8 games, 1 built)"
     },
     {
       "type": "longshot",
