@@ -5,7 +5,11 @@ import { applyPlaybookToPicks, playbookPlayFromLeg, PLAYBOOK_TAG_PREFIX } from "
 import { playbookGuardrailOk, playbookPriceOk } from "../lib/playbook/guardrails";
 import type { PickLeg, InjuryEntry, SlateGame } from "../lib/types";
 import { emptyBacktestBucketViews } from "../lib/backtest-scoring";
-import { clearBacktestArmOverrides, applyBacktestPlaybookArm } from "../lib/backtest-arm-overrides";
+import {
+  clearBacktestArmOverrides,
+  applyBacktestPlaybookArm,
+  applyBacktestLiveArm,
+} from "../lib/backtest-arm-overrides";
 import { playbookEngineEnabled } from "../lib/playbook/config";
 
 function leg(over: Partial<PickLeg>): PickLeg {
@@ -79,11 +83,13 @@ describe("playbook engine", () => {
   });
 
   it("backtest playbook arm override toggles engine", () => {
+    expect(playbookEngineEnabled()).toBe(true);
+    applyBacktestLiveArm();
     expect(playbookEngineEnabled()).toBe(false);
     applyBacktestPlaybookArm();
     expect(playbookEngineEnabled()).toBe(true);
     clearBacktestArmOverrides();
-    expect(playbookEngineEnabled()).toBe(false);
+    expect(playbookEngineEnabled()).toBe(true);
   });
 
   it("tags playbook legs and price guardrail", () => {

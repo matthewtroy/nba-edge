@@ -70,8 +70,8 @@ export const RUNGS: Record<string, number[]> = {
   ast: [3, 5, 7, 10, 13],
   "3pm": [1, 2, 3, 4, 5],
   q1pts: [3, 5, 7, 10],
-  q1reb: [2, 3, 5],
-  q1ast: [2, 3, 5],
+  q1reb: [1, 3, 5],
+  q1ast: [1, 3, 5],
 };
 
 export function fairAndTakeAt(p: number, minEdge = 1.08): { fair: number; takeAt: number; oneInX: number } {

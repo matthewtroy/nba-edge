@@ -19,6 +19,7 @@ export function applyBacktestLiveArm(): void {
   setExperimentalCardRuntimeOverride(false);
   setAngleFirstOfficialOverride(false);
   setMinutesForecastLiveOverride(false);
+  setPlaybookBacktestOverride(false);
 }
 
 export function applyBacktestExperimentalArm(): void {
@@ -27,6 +28,7 @@ export function applyBacktestExperimentalArm(): void {
   setAngleFirstOfficialOverride(true);
   setMinutesForecastLiveOverride(true);
   setMinutesForecastBacktestForce(true);
+  setPlaybookBacktestOverride(false);
 }
 
 export function applyBacktestPlaybookArm(): void {

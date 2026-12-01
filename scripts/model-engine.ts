@@ -65,6 +65,7 @@ import {
 import { playbookEngineEnabled } from "../lib/playbook/config.js";
 import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
+import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -529,6 +530,7 @@ export function runModel(input: ModelRunInput): {
       slate: input.slate,
     });
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
+    refreshLegReasonLinesAfterRules(eligiblePicks);
   }
   let multisPicks = playbookEngineEnabled()
     ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))

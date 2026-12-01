@@ -12,7 +12,8 @@ export function setPlaybookAdminPublishOverride(v: boolean | null): void {
 }
 
 export function playbookEngineEnabled(): boolean {
-  return playbookOverride === true;
+  if (playbookOverride != null) return playbookOverride;
+  return true;
 }
 
 export function playbookAdminCardEnabled(): boolean {

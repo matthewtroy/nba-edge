@@ -165,20 +165,31 @@ export function detectPlaybookSituations(input: {
         evidence: [`reb pool ${reb36.toFixed(1)} at ${mins.toFixed(0)} min`],
       });
     }
-    if (astPerMin(logs) >= 0.11 && mins >= 18) {
-      const beneficiaries = ranked
-        .filter((r) => r.id !== inj.playerId && r.ast >= 0.08)
-        .sort((a, b) => b.ast - a.ast)
-        .slice(0, 4)
-        .map((r) => r.id);
+    const astMin = astPerMin(logs);
+    const astBeneficiaries = ranked
+      .filter((r) => r.id !== inj.playerId && r.ast >= 0.08)
+      .sort((a, b) => b.ast - a.ast)
+      .slice(0, 4)
+      .map((r) => r.id);
+    if (astMin >= 0.11 && mins >= 18 && astBeneficiaries.length) {
       out.push({
         play: "R4",
         team: teamName,
         gameId: inj.gameId,
-        headline: `${inj.playerName} out → create via ${beneficiaries.length} guard(s)`,
+        headline: `${inj.playerName} out → create via ${astBeneficiaries.length} guard(s)`,
         causePlayerIds: [inj.playerId],
-        beneficiaryPlayerIds: beneficiaries,
-        evidence: [`primary creator ast/min ${astPerMin(logs).toFixed(2)}`],
+        beneficiaryPlayerIds: astBeneficiaries,
+        evidence: [`primary creator ast/min ${astMin.toFixed(2)}`],
+      });
+    } else if (isOutOrDoubtful(inj.status) && !isBig && mins < 22 && astBeneficiaries.length) {
+      out.push({
+        play: "R4",
+        team: teamName,
+        gameId: inj.gameId,
+        headline: `${inj.playerName} out → create via ${astBeneficiaries.length} guard(s)`,
+        causePlayerIds: [inj.playerId],
+        beneficiaryPlayerIds: astBeneficiaries,
+        evidence: ["rotation creator out (sparse logs)"],
       });
     }
   }

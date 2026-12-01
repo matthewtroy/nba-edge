@@ -535,6 +535,30 @@ function MissedAnglesPanel() {
   );
 }
 
+function LiveRecordRecheckNote() {
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/evidence/live-record-recheck.json?v=${Date.now()}`, {
+      cache: "no-store",
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { profitDiffTotal?: number; adminNote?: string } | null) => {
+        if (j?.adminNote && Math.abs(j.profitDiffTotal ?? 0) > 5) {
+          setNote(j.adminNote);
+        } else {
+          setNote(null);
+        }
+      })
+      .catch(() => setNote(null));
+  }, []);
+  if (!note) return null;
+  return (
+    <p className="text-xs text-amber-400/85 mb-3 leading-snug" data-testid="live-record-recheck-note">
+      {note}
+    </p>
+  );
+}
+
 function AdminSection({
   valueLegs,
   closing,
@@ -548,6 +572,7 @@ function AdminSection({
   return (
     <section className="bg-card rounded-xl p-4" data-results="admin">
       <h2 className="text-sm font-semibold mb-2">Admin</h2>
+      <LiveRecordRecheckNote />
       <MissedAnglesPanel />
       <p className="text-[10px] uppercase tracking-wide text-white/45 mb-1">Singles by market</p>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-white/65 tabular-nums">
