@@ -6,7 +6,7 @@ import { rungStepIndex, siblingRungs } from "@lib/leg-rungs";
 import { marketLabel } from "../utils/format";
 import { bookieMarketLabel } from "@lib/market-label";
 import { legReasonLineUi } from "../lib/leg-reason-ui";
-import { sortLegRowBadgeTags, visibleLegReasons } from "@lib/leg-display";
+import { legRuleChipFromLeg, sortLegRowBadgeTags, visibleLegReasons } from "@lib/leg-display";
 import { displayLegRowTags, hasValueAtBookie } from "@lib/value-at-bookie";
 import { ui } from "../lib/card-type-scale";
 import { legBookieQuoteView } from "@lib/leg-bookie-quote";
@@ -321,6 +321,7 @@ export function LegSheet({
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
   const allWhyLines = visibleLegReasons(modelLeg.reasons);
+  const ruleChip = legRuleChipFromLeg(modelLeg);
   const whyVisible = whyExpanded ? allWhyLines : allWhyLines.slice(0, 3);
   const tierBookie = selectedBookie || modelLeg.bestBookie || undefined;
   const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
@@ -550,6 +551,14 @@ export function LegSheet({
           </div>
         </section>
 
+        {ruleChip ? (
+          <p
+            className="mb-3 text-xs text-white/50 theme-adaptive-muted"
+            data-testid="leg-sheet-rule-chip"
+          >
+            {ruleChip}
+          </p>
+        ) : null}
         {allWhyLines.length > 0 ? (
           <section className={`${SECTION_CARD} mb-4`} data-testid="leg-sheet-why">
             <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">Why</p>

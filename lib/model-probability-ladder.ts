@@ -9,7 +9,7 @@ export type LadderViolation = {
   higherP: number;
 };
 
-/** Model probability should not fall as the line rises (same player + market). */
+/** Over lines: model P must not rise as the line rises (same player + market). */
 export function probabilityLadderViolations(picks: PickLeg[]): LadderViolation[] {
   const groups = new Map<string, PickLeg[]>();
   for (const p of picks) {
@@ -24,7 +24,7 @@ export function probabilityLadderViolations(picks: PickLeg[]): LadderViolation[]
     for (let i = 1; i < sorted.length; i++) {
       const lo = sorted[i - 1]!;
       const hi = sorted[i]!;
-      if (hi.probability + 1e-6 < lo.probability) {
+      if (hi.probability > lo.probability + 1e-6) {
         out.push({
           playerName: hi.playerName,
           market: hi.market,

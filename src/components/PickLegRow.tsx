@@ -8,6 +8,7 @@ import { injuryStatusForPlayer } from "./InjuryStatusBadge";
 import { LegRowMeta } from "./LegRowMeta";
 import { bookieMarketLabel } from "@lib/market-label";
 import { legRowBadgeLabels } from "@lib/value-at-bookie";
+import { legRuleChipFromLeg } from "@lib/leg-display";
 import { legPriceAtBookie } from "@lib/single-bookie";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { legReasonLineUi } from "../lib/leg-reason-ui";
@@ -82,6 +83,7 @@ export function PickLegRow({
   clvStore = null,
 }: Props) {
   const badgeLabels = legRowBadgeLabels(leg, myBookie);
+  const ruleChip = legRuleChipFromLeg(leg);
   const reasonLines = legRowReasonLines(leg, reasonsAtTipByLegId(reasonsAtTip));
   const price = legPriceAtBookie(leg, myBookie);
   const subtitle = slate ? legGameTipSubtitle(leg, slate) : null;
@@ -143,6 +145,14 @@ export function PickLegRow({
             {subtitle}
           </p>
         )}
+        {ruleChip ? (
+          <p
+            className="mt-1 text-[11px] text-white/45 theme-adaptive-muted"
+            data-testid="leg-rule-chip"
+          >
+            {ruleChip}
+          </p>
+        ) : null}
         {reasonLines.length > 0 && (
           <div className="mt-1 space-y-px">
             {reasonLines.map((r) => {

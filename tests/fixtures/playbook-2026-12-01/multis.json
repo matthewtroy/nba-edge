@@ -1,0 +1,150 @@
+{
+  "bets": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4433136-reb-10",
+        "3064514-pts-25",
+        "4396971-pts-20"
+      ],
+      "combinedProbability": 0.187455024,
+      "combinedFairPrice": 5.33,
+      "combinedTakeAt": 5.76,
+      "buildBookie": "Picklebet",
+      "buildBookieTotal": 12.2,
+      "bestBookie": "Picklebet",
+      "bestBookieTotal": 12.2,
+      "bookieTotals": {
+        "Sportsbet": 11.92,
+        "Ladbrokes": 11.03,
+        "Neds": 11.03,
+        "Betr": 12.13,
+        "Picklebet": 12.2,
+        "Bet Right": 12.2
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "3064514-pts-20"
+      ],
+      "combinedProbability": 0.729,
+      "combinedFairPrice": 1.37,
+      "combinedTakeAt": 1.48,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.83,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.83,
+      "bookieTotals": {
+        "Sportsbet": 1.83,
+        "TAB": 1.48,
+        "TABtouch": 1.79,
+        "Ladbrokes": 1.7,
+        "Neds": 1.7,
+        "PointsBet": 1.74,
+        "Unibet": 1.77,
+        "Betr": 1.77,
+        "Picklebet": 1.78,
+        "Bet Right": 1.78
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "3133626-3pm-2",
+        "3064514-pts-20"
+      ],
+      "combinedProbability": 0.34190099999999995,
+      "combinedFairPrice": 2.92,
+      "combinedTakeAt": 3.15,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.39,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.39,
+      "bookieTotals": {
+        "Sportsbet": 4.39,
+        "TAB": 2.89,
+        "TABtouch": 4.21,
+        "Ladbrokes": 4,
+        "Neds": 4,
+        "PointsBet": 4.09,
+        "Unibet": 4.11
+      },
+      "cardTier": "diamond",
+      "summary": "Thunder @ Nets · Value · bookie total $1.5–4"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5041939-pts-30",
+        "4395725-pts-35"
+      ],
+      "combinedProbability": 0.043060999999999995,
+      "combinedFairPrice": 23.22,
+      "combinedTakeAt": 25.08,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 124.8,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 124.8,
+      "bookieTotals": {
+        "Sportsbet": 57.6,
+        "Ladbrokes": 124.8,
+        "Neds": 124.8
+      },
+      "summary": "2 legs · EV-ranked @ Neds"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "3155942-q1reb-2",
+        "4432194-q1reb-2",
+        "4065648-q1reb-3",
+        "4433136-q1reb-2",
+        "4433249-q1reb-3",
+        "4845367-q1reb-2"
+      ],
+      "combinedProbability": 0.08386180656528242,
+      "combinedFairPrice": 11.92,
+      "combinedTakeAt": 12.87,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Picklebet); Walker Kessler Over 9.5 reb @ Picklebet: next rung offered (1); Julius Randle Over 24.5 pts @ Picklebet: no higher rung; Naz Reid Over 19.5 pts @ Picklebet: next rung offered (1))"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Gate: 7 games covered (need 8+) (legs: Kyshawn George Over 9.5 pts, Naz Reid Over 14.5 pts, Nikola Jokic Over 19.5 pts, Cameron Johnson Over 9.5 pts, Julius Randle Over 14.5 pts, Kenrich Williams Over 0.5 3PM, Luka Doncic Over 24.5 pts, Amen Thompson Over 9.5 pts, Cooper Flagg Over 14.5 pts, Stephon Castle Over 9.5 pts, Brayden Burries Over 9.5 pts, Zion Williamson Over 19.5 pts, Keegan Murray Over 9.5 pts)",
+      "players": [
+        "Kyshawn George",
+        "Naz Reid",
+        "Nikola Jokic",
+        "Cameron Johnson",
+        "Julius Randle",
+        "Kenrich Williams",
+        "Luka Doncic",
+        "Amen Thompson",
+        "Cooper Flagg",
+        "Stephon Castle",
+        "Brayden Burries",
+        "Zion Williamson",
+        "Keegan Murray"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 import type { Market, PickLeg, PlayerGameLog } from "./types.js";
+import type { AngleLegClassification } from "./angle-first-official.js";
+import { strongestAngleText } from "./leg-angle.js";
+import { PRICE_ONLY_TAG, PRICE_ONLY_ADMIN_NOTE } from "./angle-first-official.js";
+import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import { combineTeammateInjuryReasonForMarket } from "./injury-reason.js";
 import { injuryReasonForMarket } from "./injury-reason.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import {
@@ -30,7 +35,7 @@ export const LEG_ROW_BADGE_WHITELIST = new Set([
   "Roughie",
   "Blowout risk",
   "Edited",
-  "Price only",
+  PRICE_ONLY_TAG,
 ]);
 
 const LEG_ROW_BADGE_ORDER = [
@@ -49,6 +54,30 @@ export function sortLegRowBadgeTags(labels: string[]): string[] {
     return i >= 0 ? i : LEG_ROW_BADGE_ORDER.length;
   };
   return [...labels].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
+/** Angle / price chip for leg rows, multis, and leg sheet headers. */
+export function legAngleRuleChip(
+  cls: Pick<AngleLegClassification, "angles" | "priceOnly">
+): string {
+  const top = strongestAngleText(cls.angles);
+  if (top) return top;
+  if (cls.priceOnly) return "No angle · price only";
+  return "";
+}
+
+/** Rule chip from a published leg (playbook tag, injury angle, or price-only). */
+export function legRuleChipFromLeg(leg: PickLeg): string {
+  const pb = leg.tags.find((t) => t.startsWith(PLAYBOOK_TAG_PREFIX));
+  if (pb) return `Playbook ${pb.slice(PLAYBOOK_TAG_PREFIX.length)}`;
+  const injury = combineTeammateInjuryReasonForMarket(leg.reasons ?? [], leg.market);
+  if (injury) return injury;
+  const priceOnly =
+    leg.tags.includes(PRICE_ONLY_TAG) ||
+    leg.adminNotes?.includes(PRICE_ONLY_ADMIN_NOTE) ||
+    leg.adminNotes?.some((n) => /angle-first:\s*price only/i.test(n));
+  if (priceOnly) return "No angle · price only";
+  return "";
 }
 
 export function visibleLegReasons(reasons: PickLeg["reasons"]): string[] {

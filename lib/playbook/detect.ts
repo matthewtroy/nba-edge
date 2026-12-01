@@ -285,7 +285,8 @@ export function playForPick(
   situations: PlaybookSituation[]
 ): PlaybookPlayId | null {
   for (const s of situations) {
-    if (pick.team !== s.team && s.gameId && pick.gameId !== s.gameId) continue;
+    if (s.gameId && pick.gameId !== s.gameId) continue;
+    if (pick.team !== s.team) continue;
     if (s.play === "P5") {
       if (s.beneficiaryPlayerIds.includes(pick.playerId)) return "P5";
       continue;
