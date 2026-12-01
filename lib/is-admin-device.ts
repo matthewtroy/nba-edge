@@ -11,7 +11,7 @@ export function readAdminDeviceFlag(search: string, storage: Storage): boolean {
   return storage.getItem(ADMIN_STORAGE_KEY) === "1";
 }
 
-/** Read admin device flag from URL + localStorage (browser). */
+/** Read admin device flag from URL + localStorage (browser). Prefer {@link resolveIsAdmin} from `@lib/is-admin`. */
 export function isAdminDevice(storage?: Storage): boolean {
   if (typeof window === "undefined") return false;
   try {

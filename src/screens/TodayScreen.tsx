@@ -16,7 +16,7 @@ import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
 import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
 import { useAdminMode } from "../hooks/useAdminMode";
-import { StaleInjuryBanner } from "../components/StaleInjuryBanner";
+import { AdminOpsStrip } from "../components/AdminOpsStrip";
 
 const ORDER = [
   "mainPlay",
@@ -46,6 +46,7 @@ interface Props {
   showLongshots: boolean;
   myBookie?: string;
   liveTracking: LiveTrackingState;
+  viewerEmail?: string | null;
 }
 
 export function TodayScreen({
@@ -66,6 +67,7 @@ export function TodayScreen({
   showLongshots,
   myBookie,
   liveTracking,
+  viewerEmail,
 }: Props) {
   const official = data.officialCard;
   const useOfficial = viewerUsesOfficialCard({
@@ -121,7 +123,7 @@ export function TodayScreen({
     noGamesToday,
     previewSlate: data.previewSlate,
   });
-  const isAdmin = useAdminMode();
+  const isAdmin = useAdminMode(viewerEmail);
   const adminDraftPreview = adminDraftPreviewActive({
     isAdmin,
     officialInUse: useOfficial,
@@ -151,7 +153,7 @@ export function TodayScreen({
         />
       ) : null}
 
-      {isAdmin ? <StaleInjuryBanner data={data} /> : null}
+      {isAdmin ? <AdminOpsStrip data={data} /> : null}
 
       {building && !adminDraftPreview ? (
         <TomorrowSlateTease

@@ -21,6 +21,7 @@ import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
 import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
 import { useAdminMode } from "../hooks/useAdminMode";
+import { AdminOpsStrip } from "../components/AdminOpsStrip";
 import { MultiCard } from "../components/MultiCard";
 import { PickLegRow } from "../components/PickLegRow";
 import { ui } from "../lib/card-type-scale";
@@ -57,6 +58,7 @@ interface Props {
   onCopy: (text: string) => void;
   onShareError: (message: string) => void;
   liveTracking: LiveTrackingState;
+  viewerEmail?: string | null;
 }
 
 export function GamesScreen({
@@ -74,6 +76,7 @@ export function GamesScreen({
   onShareError,
   myBookie,
   liveTracking,
+  viewerEmail,
 }: Props) {
   const badgeInjuries = injuriesForBadges(data.injuries, {
     slate: data.slate,
@@ -159,7 +162,7 @@ export function GamesScreen({
     officialInUse: useOfficial,
     previewSlate: data.previewSlate,
   });
-  const isAdmin = useAdminMode();
+  const isAdmin = useAdminMode(viewerEmail);
   const adminDraftPreview = adminDraftPreviewActive({
     isAdmin,
     officialInUse: useOfficial,
@@ -208,6 +211,7 @@ export function GamesScreen({
           onIndexRefreshed={onIndexRefreshed}
         />
       )}
+      {isAdmin ? <AdminOpsStrip data={data} /> : null}
       <header className="mb-4">
         <h1 className="text-xl font-bold text-white theme-adaptive-title">SGMs</h1>
       </header>

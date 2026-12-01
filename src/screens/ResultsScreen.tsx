@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { EvidenceSummaryFile } from "@lib/evidence-file";
 import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
-import { isAdminDevice } from "@lib/is-admin-device";
 import { TierStylesSheet } from "../components/TierStylesSheet";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { AccountMenu } from "../components/AccountMenu";
@@ -621,8 +620,8 @@ function AdminSection({
 
 export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }: Props) {
   const results = data.results;
-  const admin = useAdminMode();
-  const tierStylesAdmin = isAdminDevice();
+  const admin = useAdminMode(accountEmail);
+  const tierStylesAdmin = admin;
   const [tierStylesOpen, setTierStylesOpen] = useState(false);
 
   const accountFooter =

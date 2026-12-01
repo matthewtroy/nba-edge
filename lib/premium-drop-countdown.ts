@@ -82,6 +82,49 @@ export function formatCountdownClock(
   return `${pad(parts.hours)}:${pad(parts.minutes)}:${pad(parts.seconds)}`;
 }
 
+/** Human countdown for viewers (hours + minutes once; no raw HH:MM:SS). */
+export function formatCountdownHuman(
+  parts: Pick<DropCountdownParts, "hours" | "minutes" | "done">
+): string {
+  if (parts.done) return "now";
+  if (parts.hours > 0) return `in ${parts.hours}h ${parts.minutes}m`;
+  if (parts.minutes > 0) return `in ${parts.minutes}m`;
+  return "in under a minute";
+}
+
+export function formatPublishClockShort(iso: string, timeZone: string): string {
+  const d = new Date(iso);
+  return d
+    .toLocaleTimeString("en-AU", {
+      timeZone,
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\s/g, "")
+    .toLowerCase();
+}
+
+export function formatTipsPublishLine(
+  nextPublishAt: string,
+  parts: Pick<DropCountdownParts, "hours" | "minutes" | "done">,
+  timeZone: string
+): string {
+  const clock = formatPublishClockShort(nextPublishAt, timeZone);
+  const human = formatCountdownHuman(parts);
+  return `Tips publish at ${clock} (${human})`;
+}
+
+export function formatPublishCountdownLine(
+  nextPublishAt: string,
+  parts: Pick<DropCountdownParts, "hours" | "minutes" | "done">,
+  timeZone: string
+): string {
+  const clock = formatPublishClockShort(nextPublishAt, timeZone);
+  const human = formatCountdownHuman(parts);
+  return `publishes at ${clock} (${human})`;
+}
+
 export function countdownSlateDateChip(publishIso: string, viewerTz: string): string {
   const ymd = new Date(publishIso).toLocaleDateString("en-CA", { timeZone: viewerTz });
   return slateTabDateChip(ymd, viewerTz);

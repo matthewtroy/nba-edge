@@ -28,7 +28,7 @@ function draftTomorrowBundle(admin: boolean): DataBundle {
       ...index,
       todayDate: "2026-11-27",
       nextSlateDate: "2026-11-28",
-      nextPublishAt: "2026-11-27T10:00:00.000Z",
+      nextPublishAt: "2026-12-04T10:50:00.000Z",
       dates: [
         {
           date: "2026-11-28",
@@ -134,7 +134,18 @@ describe("Home draft preview", () => {
     expect(host.querySelector("[data-testid='multi-card-share-btn']")).toBeNull();
   });
 
-  it("non-admin + draft → building screen", async () => {
+  function assertNonAdminSlateHtml(host: ParentNode) {
+    const text = host.textContent ?? "";
+    expect(text).not.toMatch(/Odds API/i);
+    expect(text).not.toMatch(/Scout \d+\//);
+    expect(text).not.toMatch(/Preview, not published/i);
+    expect(text).not.toMatch(/\d{2}:\d{2}:\d{2}/);
+    expect(host.querySelector("[data-testid='draft-preview-banner']")).toBeNull();
+    expect(host.querySelector("[data-testid='admin-ops-strip']")).toBeNull();
+    expect(host.querySelector("[data-testid='scout-budget-banner']")).toBeNull();
+  }
+
+  it("logged-out non-admin + draft → building screen, no admin copy", async () => {
     const data = draftTomorrowBundle(false);
     expect(
       shouldShowSlateBuildingScreen({
@@ -166,7 +177,81 @@ describe("Home draft preview", () => {
       );
     });
     expect(host.querySelector("[data-testid='slate-building-screen']")).not.toBeNull();
-    expect(host.querySelector("[data-testid='draft-preview-banner']")).toBeNull();
+    const publishLine = host.querySelector("[data-testid='slate-building-publish-line']")?.textContent ?? "";
+    expect(publishLine).toMatch(/Tips publish(ing)?/);
+    expect(publishLine).toMatch(/\(in \d+h \d+m\)|publishing now/i);
+    assertNonAdminSlateHtml(host);
+  });
+
+  it("logged-in non-admin email + draft → still no admin copy", async () => {
+    const data = {
+      ...draftTomorrowBundle(false),
+      scoutMeta: {
+        version: 1 as const,
+        creditsUsed: 80,
+        creditsRemaining: 5920,
+        apiCreditsRemaining: 13368,
+      },
+      oddsCacheCreditsRemaining: 13368,
+    } as DataBundle;
+    await act(async () => {
+      root.render(
+        createElement(TodayScreen, {
+          data,
+          slateDate: "2026-11-28",
+          todayDate: "2026-11-27",
+          tomorrowDate: "2026-11-28",
+          viewerTodayYmd: "2026-11-27",
+          viewerTimeZone: "Australia/Sydney",
+          onSlateDateChange: () => {},
+          onLegTap: () => {},
+          onCopy: () => {},
+          showQ1: true,
+          showLongshots: true,
+          liveTracking,
+          viewerEmail: "subscriber@example.com",
+        })
+      );
+    });
+    assertNonAdminSlateHtml(host);
+  });
+
+  it("admin + draft → preview banner and ops strip when scout meta present", async () => {
+    localStorage.setItem(ADMIN_STORAGE_KEY, "1");
+    const data = {
+      ...draftTomorrowBundle(true),
+      scoutMeta: {
+        version: 1 as const,
+        creditsUsed: 80,
+        creditsRemaining: 5920,
+        apiCreditsRemaining: 13368,
+      },
+      oddsCacheCreditsRemaining: 13368,
+    } as DataBundle;
+    await act(async () => {
+      root.render(
+        createElement(TodayScreen, {
+          data,
+          slateDate: "2026-11-28",
+          todayDate: "2026-11-27",
+          tomorrowDate: "2026-11-28",
+          viewerTodayYmd: "2026-11-27",
+          viewerTimeZone: "Australia/Sydney",
+          onSlateDateChange: () => {},
+          onLegTap: () => {},
+          onCopy: () => {},
+          showQ1: true,
+          showLongshots: true,
+          liveTracking,
+          viewerEmail: "subscriber@example.com",
+        })
+      );
+    });
+    expect(host.querySelector("[data-testid='draft-preview-banner']")).not.toBeNull();
+    expect(host.querySelector("[data-testid='admin-ops-strip']")).not.toBeNull();
+    expect(host.textContent).toMatch(/Scout 80\//);
+    expect(host.textContent).toMatch(/Odds API 13368/);
+    expect(host.textContent).not.toMatch(/\d{2}:\d{2}:\d{2}/);
   });
 
   it("official slate → normal for admin and non-admin", async () => {

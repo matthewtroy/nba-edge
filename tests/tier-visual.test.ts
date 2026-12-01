@@ -517,9 +517,10 @@ describe("tier styles admin sheet", () => {
     sheet?.remove();
   });
 
-  it("Results screen exports tier styles link only for admin device", () => {
+  it("Results screen exports tier styles link only for admin viewers", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/screens/ResultsScreen.tsx"), "utf8");
-    expect(src).toMatch(/isAdminDevice\(\)/);
+    expect(src).toMatch(/useAdminMode\(accountEmail\)/);
+    expect(src).not.toMatch(/isAdminDevice/);
     expect(src).toMatch(/tier-styles-link/);
     expect(src).toMatch(/TierStylesSheet/);
   });

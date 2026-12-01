@@ -16,6 +16,7 @@ interface Props {
   data: DataBundle;
   todayDate: string;
   tomorrowDate: string | null;
+  viewerEmail?: string | null;
 }
 
 function teamAbbr(name: string): string {
@@ -54,6 +55,7 @@ export function InjuriesScreen({
   data,
   todayDate,
   tomorrowDate,
+  viewerEmail,
 }: Props) {
   useEffect(() => {
     clearQuestionableAsOutStorage();
@@ -62,7 +64,7 @@ export function InjuriesScreen({
   const nextBundle = useData(tomorrowDate ?? todayDate);
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
-  const isAdmin = useAdminMode();
+  const isAdmin = useAdminMode(viewerEmail);
 
   const blocks = useMemo(
     () =>

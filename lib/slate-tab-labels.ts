@@ -76,6 +76,9 @@ export function noNbaOnCalendarTomorrow(
   });
 }
 
+/** Viewer-safe building headline (non-admin unpublished slate). */
+export const SLATE_BUILDING_VIEWER_HEADLINE = "We're building this slate";
+
 export function buildingCardHeadline(slateFolderYmd: string, timeZone: string): string {
   const anchor = new Date(`${slateFolderYmd}T12:00:00.000Z`);
   const locale = intlLocaleForTimeZone(timeZone);

@@ -1,0 +1,56 @@
+import { injuryStaleAlert } from "@lib/injury-stale-alert";
+import { sweepWatchdogAlert } from "@lib/sweep-watchdog";
+import { slateUnpublishedForSlate } from "@lib/publish-watchdog";
+import { scoutBudgetAdminLine } from "@lib/scout-admin-banner";
+import type { DataBundle } from "../hooks/useData";
+
+/** Collapsible pipeline / credit notes — admin only. */
+export function AdminOpsStrip({ data }: { data: DataBundle }) {
+  const now = new Date();
+  const alert = injuryStaleAlert(data.injuries, data.slate, now, data.meta.lastUpdated);
+  const sweepAlert = sweepWatchdogAlert(data.sweepMeta?.lastSweepAt, data.slate, now);
+  const publishAlert = slateUnpublishedForSlate(
+    data.selectedDate,
+    data.index?.nextSlateDate,
+    Boolean(data.officialCard?.publishedAt),
+    now
+  );
+  const unapplied = data.meta.officialReportUnapplied;
+  const scoutLine = scoutBudgetAdminLine(data.scoutMeta, data.oddsCacheCreditsRemaining);
+
+  if (
+    (!alert.stale || !alert.message) &&
+    (!sweepAlert.stale || !sweepAlert.message) &&
+    !publishAlert.show &&
+    !unapplied &&
+    !scoutLine
+  ) {
+    return null;
+  }
+
+  return (
+    <details
+      className="mb-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-amber-100/85"
+      data-testid="admin-ops-strip"
+    >
+      <summary className="cursor-pointer select-none text-white/50 text-xs list-none [&::-webkit-details-marker]:hidden">
+        Admin · pipeline
+      </summary>
+      <div className="mt-2 space-y-1 leading-snug">
+        {scoutLine ? (
+          <p data-testid="scout-budget-banner">{scoutLine}</p>
+        ) : null}
+        {sweepAlert.message ? (
+          <p data-testid="sweep-stale-banner">{sweepAlert.message}</p>
+        ) : null}
+        {publishAlert.message ? (
+          <p data-testid="slate-unpublished-banner">{publishAlert.message}</p>
+        ) : null}
+        {alert.message ? <p>{alert.message}</p> : null}
+        {unapplied ? (
+          <p data-testid="official-report-unapplied">{unapplied}</p>
+        ) : null}
+      </div>
+    </details>
+  );
+}

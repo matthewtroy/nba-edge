@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { bookieWithMostCoverage } from "@lib/card-bookie";
 import { loadDataIndex, useData } from "./hooks/useData";
+import { useAdminMode } from "./hooks/useAdminMode";
 import { useSlateDate } from "./hooks/useSlateDate";
 import { useAuth } from "./hooks/useAuth";
 import type { DataIndexFile } from "@lib/data-index";
@@ -49,7 +50,9 @@ export default function App() {
     settledTabLabel,
     timeZone,
   } = useSlateDate(index);
-  const data = useData(slateDate);
+  const accountEmail = auth.user?.email ?? auth.profile?.email ?? "";
+  const isAdmin = useAdminMode(accountEmail || null);
+  const data = useData(slateDate, isAdmin);
   const multisForLive =
     data.officialCard &&
     data.officialCard.slateDate === (data.meta.slateTipDate ?? data.officialCard.slateDate)
@@ -158,8 +161,6 @@ export default function App() {
     return <LoadingSkeleton />;
   }
 
-  const accountEmail = auth.user?.email ?? auth.profile?.email ?? "";
-
   return (
     <PhoneShell className="px-4 pt-4">
       {data.errorKind &&
@@ -192,6 +193,7 @@ export default function App() {
             showLongshots
             myBookie={myBookie}
             liveTracking={liveTracking}
+            viewerEmail={accountEmail || null}
           />
         </ErrorBoundary>
       )}
@@ -210,6 +212,7 @@ export default function App() {
             myBookie={myBookie}
             onLegTap={openLeg}
             liveTracking={liveTracking}
+            viewerEmail={accountEmail || null}
           />
         </ErrorBoundary>
       )}
@@ -230,6 +233,7 @@ export default function App() {
             onCopy={copy}
             onShareError={shareError}
             liveTracking={liveTracking}
+            viewerEmail={accountEmail || null}
           />
         </ErrorBoundary>
       )}
@@ -239,6 +243,7 @@ export default function App() {
             data={data}
             todayDate={segment.today}
             tomorrowDate={segment.tomorrow}
+            viewerEmail={accountEmail || null}
           />
         </ErrorBoundary>
       )}

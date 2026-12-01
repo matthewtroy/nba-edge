@@ -3,7 +3,7 @@ import type { DataIndexFile } from "@lib/data-index";
 import { viewerTimeZone } from "@lib/viewer-slate";
 import {
   dropCountdownParts,
-  formatCountdownClock,
+  formatPublishCountdownLine,
 } from "@lib/premium-drop-countdown";
 import { formatDraftAsOfLabel } from "@lib/draft-card-file";
 
@@ -24,17 +24,28 @@ export function DraftPreviewBanner({
 }: Props) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
+    const id = window.setInterval(() => setNow(new Date()), 30_000);
     return () => window.clearInterval(id);
   }, []);
 
+  const tz = viewerTimeZone();
   const parts = index?.nextPublishAt
-    ? dropCountdownParts(index.nextPublishAt, now, viewerTimeZone())
+    ? dropCountdownParts(index.nextPublishAt, now, tz)
     : null;
-  const reduced =
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const primary =
+    draftScoutedAt != null
+      ? formatDraftAsOfLabel(draftScoutedAt, tz)
+      : "Preview, not published";
+
+  let suffix = "";
+  if (parts && index?.nextPublishAt) {
+    suffix = parts.done
+      ? "· dropping now"
+      : `· ${formatPublishCountdownLine(index.nextPublishAt, parts, tz)}`;
+  } else if (!index?.nextPublishAt) {
+    suffix = "· time TBC";
+  }
 
   return (
     <section
@@ -43,26 +54,9 @@ export function DraftPreviewBanner({
       aria-label="Draft preview, not published"
     >
       <p className="text-[12px] text-amber-100/90 leading-snug">
-        {draftScoutedAt
-          ? formatDraftAsOfLabel(draftScoutedAt)
-          : "Preview, not published · publishes at 9:50 pm"}
-        {parts && !parts.done ? (
-          <span className="tabular-nums text-amber-50 font-semibold ml-1.5">
-            · {formatCountdownClock(parts)}
-          </span>
-        ) : null}
-        {parts?.done ? (
-          <span className="text-amber-100/70 ml-1">· dropping now</span>
-        ) : null}
-        {!index?.nextPublishAt ? (
-          <span className="text-amber-100/60 ml-1">· time TBC</span>
-        ) : null}
+        {primary}
+        {suffix ? <span className="text-amber-50/90 font-medium">{` ${suffix}`}</span> : null}
       </p>
-      {parts && !parts.done && reduced ? (
-        <p className="text-[11px] text-amber-100/70 mt-0.5 tabular-nums">
-          {formatCountdownClock(parts)}
-        </p>
-      ) : null}
       {publishSkipReason ? (
         <p
           className="text-[11px] text-amber-100/75 mt-1 leading-snug"

@@ -74,7 +74,7 @@ async function fetchDataJson<T>(file: string, version: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export function useData(selectedDate: string): DataBundle {
+export function useData(selectedDate: string, includeAdminExtras = false): DataBundle {
   const lastBundleRef = useRef<{
     date: string;
     slate: SlateGame[];
@@ -145,23 +145,25 @@ export function useData(selectedDate: string): DataBundle {
           clvStore = null;
         }
         let sweepMeta: SweepMetaFile | null = null;
-        try {
-          sweepMeta = await fetchDataJson<SweepMetaFile>(SWEEP_META_FILE, v);
-        } catch {
-          sweepMeta = null;
-        }
         let scoutMeta: ScoutMetaFile | null = null;
-        try {
-          scoutMeta = await fetchDataJson<ScoutMetaFile>(SCOUT_META_FILE, v);
-        } catch {
-          scoutMeta = null;
-        }
         let oddsCacheCreditsRemaining: number | undefined;
-        try {
-          const oddsCache = await fetchDataJson<OddsCacheFile>("odds-cache.json", v);
-          oddsCacheCreditsRemaining = oddsCache.creditsRemaining;
-        } catch {
-          oddsCacheCreditsRemaining = undefined;
+        if (includeAdminExtras) {
+          try {
+            sweepMeta = await fetchDataJson<SweepMetaFile>(SWEEP_META_FILE, v);
+          } catch {
+            sweepMeta = null;
+          }
+          try {
+            scoutMeta = await fetchDataJson<ScoutMetaFile>(SCOUT_META_FILE, v);
+          } catch {
+            scoutMeta = null;
+          }
+          try {
+            const oddsCache = await fetchDataJson<OddsCacheFile>("odds-cache.json", v);
+            oddsCacheCreditsRemaining = oddsCache.creditsRemaining;
+          } catch {
+            oddsCacheCreditsRemaining = undefined;
+          }
         }
         const { bets, notBuilt } = parseMultisJson(multisRaw);
         let officialCard: OfficialCardFile | null = null;
@@ -291,7 +293,7 @@ export function useData(selectedDate: string): DataBundle {
     return () => {
       cancelled = true;
     };
-  }, [selectedDate]);
+  }, [selectedDate, includeAdminExtras]);
 
   return state;
 }

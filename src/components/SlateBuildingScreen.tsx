@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DataIndexFile } from "@lib/data-index";
 import type { SlateGame } from "@lib/types";
-import { buildingCardHeadline } from "@lib/slate-tab-labels";
+import { SLATE_BUILDING_VIEWER_HEADLINE } from "@lib/slate-tab-labels";
 import {
   NO_NBA_TODAY_BUILDING_TEASE,
   viewerLocalDayHasNoSlate,
@@ -9,7 +9,7 @@ import {
 } from "@lib/viewer-slate";
 import {
   dropCountdownParts,
-  formatCountdownClock,
+  formatTipsPublishLine,
 } from "@lib/premium-drop-countdown";
 import { slateGamesFromIndexPreviews } from "@lib/slate-preview";
 import { loadDataIndex } from "../hooks/useData";
@@ -68,7 +68,7 @@ export function SlateBuildingScreen({
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const headline = buildingCardHeadline(slateDate, tz);
+  const headline = SLATE_BUILDING_VIEWER_HEADLINE;
   const noNbaToday = index ? viewerLocalDayHasNoSlate(index, now, tz) : false;
 
   const games =
@@ -129,22 +129,15 @@ export function SlateBuildingScreen({
       {!index?.nextPublishAt ? (
         <p className="text-sm text-white/65 text-center mt-3">Card time TBC</p>
       ) : parts ? (
-        <div className="mt-3 text-center">
-          <p
-            className={`text-sm ${parts.droppingNow ? "text-sky-300 font-medium" : "text-white/70"}`}
-            aria-live="polite"
-          >
-            {parts.droppingNow ? parts.tease : parts.dropLine}
-          </p>
-          {!parts.done && (
-            <p className="text-3xl font-semibold tabular-nums tracking-tight mt-2 text-white">
-              {formatCountdownClock(parts)}
-            </p>
-          )}
-          {parts.done && (
-            <p className="text-sm text-sky-300 mt-2">Dropping now…</p>
-          )}
-        </div>
+        <p
+          className={`text-sm text-center mt-3 ${parts.done ? "text-sky-300 font-medium" : "text-white/70"}`}
+          aria-live="polite"
+          data-testid="slate-building-publish-line"
+        >
+          {parts.done
+            ? "Tips publishing now…"
+            : formatTipsPublishLine(index.nextPublishAt, parts, tz)}
+        </p>
       ) : null}
 
       {games.length > 0 && (
