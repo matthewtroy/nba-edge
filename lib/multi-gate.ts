@@ -28,6 +28,15 @@ import {
   resolveShownBookieQuote,
   type ShownBookieLegQualifies,
 } from "./multi-shown-bookie.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+import {
+  LONGSHOT_LEG_PRICE_MAX,
+  LONGSHOT_LEG_PRICE_MIN,
+  PLAYBOOK_MAIN_LEGS_MAX,
+  qualifiesPlaybookMainLeg,
+  qualifiesPlaybookOfficialLeg,
+  playbookOfficialLegMeetsEdge,
+} from "./playbook-official-eligibility.js";
 
 function bandGateIssue(
   label: string,
@@ -48,11 +57,19 @@ function bandGateIssue(
   return null;
 }
 
+function playbookGateActive(legs: PickLeg[]): boolean {
+  return legs.length > 0 && legs.every((l) => playbookPlayFromLeg(l) != null);
+}
+
 function gateLegQualifies(
   type: MultiType,
-  catalog: PickLeg[]
+  catalog: PickLeg[],
+  legs?: PickLeg[]
 ): ShownBookieLegQualifies | undefined {
   if (type === "mainPlay") {
+    if (legs && playbookGateActive(legs)) {
+      return (leg, bookie) => qualifiesPlaybookMainLeg(leg, bookie);
+    }
     return (leg, bookie) => qualifiesMainPlayPoolLeg(leg, bookie);
   }
   if (type === "boostSgm") {
@@ -194,7 +211,11 @@ function checkTypeRules(
   }
 
   if (type === "mainPlay") {
-    if (legs.length < 2 || legs.length > 4) issues.push(`Main Play: ${legs.length} legs (need 2–4)`);
+    const playbook = playbookGateActive(legs);
+    const maxLegs = playbook ? PLAYBOOK_MAIN_LEGS_MAX : 4;
+    if (legs.length < 2 || legs.length > maxLegs) {
+      issues.push(`Main Play: ${legs.length} legs (need 2–${maxLegs})`);
+    }
     const band = bandGateIssue(
       "Main Play",
       shownTotal,
@@ -203,11 +224,21 @@ function checkTypeRules(
       MAIN_PLAY_COMBINED_MAX
     );
     if (band) issues.push(band);
-    if (shownBookie && !legs.every((l) => qualifiesMainPlayPoolLeg(l, shownBookie))) {
-      issues.push("Main Play: leg fails starter/main-line/eligibility");
+    if (shownBookie) {
+      const ok = playbook
+        ? legs.every((l) => qualifiesPlaybookMainLeg(l, shownBookie))
+        : legs.every((l) => qualifiesMainPlayPoolLeg(l, shownBookie));
+      if (!ok) {
+        issues.push(
+          playbook
+            ? "Main Play: leg fails playbook Main Play gate (tagged, $1.50–$3.00, 8% edge, starter main line)"
+            : "Main Play: leg fails starter/main-line/eligibility"
+        );
+      }
     }
   }
   if (type === "doubleUp") {
+    const playbook = playbookGateActive(legs);
     if (legs.length < 1 || legs.length > 2) {
       issues.push(`Best Double Up: ${legs.length} legs (need 1–2)`);
     }
@@ -219,21 +250,27 @@ function checkTypeRules(
       DOUBLE_UP_MAX
     );
     if (band) issues.push(band);
-    if (
-      !legs.every(
-        (l) =>
-          l.starterEligible === true &&
-          isMainPlayStatLine(l.market, l.line) &&
-          !l.market.startsWith("q1")
-      )
-    ) {
-      issues.push("Best Double Up: leg fails starter/main-line eligibility");
-    }
-    if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
-      issues.push("Best Double Up: leg below Bronze tier at shown bookie");
-    }
-    if (!legs.every((l) => legHasSupportiveReason(l))) {
-      issues.push("Best Double Up: leg missing supportive reason");
+    if (playbook) {
+      if (shownBookie && !legs.every((l) => qualifiesPlaybookOfficialLeg(l, shownBookie))) {
+        issues.push("Best Double Up: leg fails playbook gate (tagged, $1.50–$3.00, 8% edge)");
+      }
+    } else {
+      if (
+        !legs.every(
+          (l) =>
+            l.starterEligible === true &&
+            isMainPlayStatLine(l.market, l.line) &&
+            !l.market.startsWith("q1")
+        )
+      ) {
+        issues.push("Best Double Up: leg fails starter/main-line eligibility");
+      }
+      if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
+        issues.push("Best Double Up: leg below Bronze tier at shown bookie");
+      }
+      if (!legs.every((l) => legHasSupportiveReason(l))) {
+        issues.push("Best Double Up: leg missing supportive reason");
+      }
     }
   }
   if (type === "booster" && fair < 1) {
@@ -265,8 +302,20 @@ function checkTypeRules(
     }
   }
   if (type === "longshot") {
-    const band = bandGateIssue("Longshot", shownTotal, buildTotal, 30, 150);
-    if (band) issues.push(band.replace("bookie total", "bookie total"));
+  const playbook = playbookGateActive(legs);
+    const longMin = playbook ? LONGSHOT_LEG_PRICE_MIN * 2 : 30;
+    const longMax = playbook ? LONGSHOT_LEG_PRICE_MAX ** 2 : 150;
+    const band = bandGateIssue("Longshot", shownTotal, buildTotal, longMin, longMax);
+    if (band) {
+      issues.push(
+        playbook
+          ? band.replace(
+              `$${longMin}–$${longMax}`,
+              `$${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg (combo band)`
+            )
+          : band
+      );
+    }
     if (legs.some((l) => l.market === "3pm")) {
       issues.push("Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)");
     }
@@ -348,7 +397,7 @@ export function gateMulti(
   }
 
   const catalog = picksById ? [...picksById.values()] : legs;
-  const legQualifies = gateLegQualifies(multi.type, catalog);
+  const legQualifies = gateLegQualifies(multi.type, catalog, legs);
   const shown = resolveShownBookieQuote(multi, legs, catalog, legQualifies);
   const shownBookie = shown?.bookie ?? multi.bestBookie ?? multi.buildBookie ?? "";
   const shownTotal = shown?.total ?? multi.bestBookieTotal ?? null;
@@ -382,7 +431,10 @@ export function gateMulti(
         multi.type === "boostSgm" ||
         multi.type === "longshot")
     ) {
-      if (!legMeetsBookieEdge(leg, bookieForLegs)) {
+      const edgeOk = playbookGateActive(legs)
+        ? playbookOfficialLegMeetsEdge(leg, bookieForLegs)
+        : legMeetsBookieEdge(leg, bookieForLegs);
+      if (!edgeOk) {
         violations.push(`${label}: ${leg.playerName} edge miss at ${bookieForLegs}`);
       }
     }

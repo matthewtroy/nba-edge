@@ -1,5 +1,6 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../types.js";
-import { detectPlaybookSituations, playForPick } from "./detect.js";
+import { detectPlaybookSituations } from "./detect.js";
+import { bestPlayForPick } from "./play-priority.js";
 import { playbookGuardrailOk } from "./guardrails.js";
 import type { PeckingBuildContext } from "../pecking-order.js";
 import { normalizePlaybookPlayId } from "./play-ids.js";
@@ -22,11 +23,10 @@ export function applyPlaybookToPicks(input: {
   };
   const playbookPickIds = new Set<string>();
   for (const leg of input.picks) {
-    const play = playForPick(leg, situations);
-    if (!play) continue;
-    const situation = situations.find(
-      (s) => s.play === play && s.beneficiaryPlayerIds.includes(leg.playerId)
-    );
+    const match = bestPlayForPick(leg, situations);
+    if (!match) continue;
+    const play = match.play;
+    const situation = match.situation;
     const guard = playbookGuardrailOk({
       leg,
       injuries: input.injuries,

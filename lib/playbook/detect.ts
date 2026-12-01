@@ -7,6 +7,8 @@ import { detectReturningFromNotes } from "../player-eligibility.js";
 import { teammateReturnProbability } from "../role-risk.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { minutesRampEvidence } from "../returning-minutes-ramp.js";
+import { qualifiesStarter } from "../starter-eligibility.js";
+import { bestPlayForPick } from "./play-priority.js";
 
 function shotShare(logs: PlayerGameLog[]): number {
   const played = logsForModelRates(logs);
@@ -78,6 +80,7 @@ export function detectPlaybookSituations(input: {
   }
 
   for (const pick of input.picks) {
+    if (pick.market.startsWith("q1")) continue;
     const reasons = normalizeLegReasons(pick.reasons);
     if (
       !reasons.some((r) =>
@@ -93,7 +96,8 @@ export function detectPlaybookSituations(input: {
           ? "R4"
           : pick.market === "3pm" || pick.market === "pts"
             ? "R3"
-            : "R1";
+            : null;
+    if (!play) continue;
     out.push({
       play,
       team: pick.team,
@@ -225,6 +229,9 @@ export function detectPlaybookSituations(input: {
   for (const inj of input.injuries) {
     const injTeam = teamForInjury(inj);
     if (inj.status === "Probable" || inj.status === "Questionable") {
+      const logs = input.logsByPlayer.get(inj.playerId) ?? [];
+      const mins = projectedMinutes(logsForModelRates(logs));
+      if (qualifiesStarter(logs, mins)) continue;
       const starter = input.picks.find(
         (p) => p.playerId === inj.playerId && p.starterEligible
       );
@@ -301,40 +308,5 @@ export function playForPick(
   pick: PickLeg,
   situations: PlaybookSituation[]
 ): PlaybookPlayId | null {
-  for (const s of situations) {
-    if (s.gameId && pick.gameId !== s.gameId) continue;
-    if (pick.team !== s.team) continue;
-    if (!s.beneficiaryPlayerIds.includes(pick.playerId)) continue;
-    const marketOk = marketMatchesPlay(pick.market, s.play);
-    if (!marketOk) continue;
-    if (
-      s.play === "R7" &&
-      !situations.some(
-        (x) => x.play !== "R7" && x.beneficiaryPlayerIds.includes(pick.playerId)
-      )
-    ) {
-      continue;
-    }
-    return s.play;
-  }
-  return null;
-}
-
-function marketMatchesPlay(market: PickLeg["market"], play: PlaybookPlayId): boolean {
-  switch (play) {
-    case "R3":
-      return market === "pts" || market === "3pm";
-    case "R2":
-      return market === "reb";
-    case "R4":
-      return market === "ast";
-    case "R6":
-      return market === "dd" || market === "td" || market === "pts" || market === "reb" || market === "ast";
-    case "R1":
-      return market !== "q1reb";
-    case "R7":
-      return market === "reb" || market === "pts";
-    default:
-      return false;
-  }
+  return bestPlayForPick(pick, situations)?.play ?? null;
 }

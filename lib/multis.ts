@@ -106,6 +106,16 @@ import {
   sortLegsAngleFirst,
 } from "./angle-first-official.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
+import {
+  PLAYBOOK_MAIN_LEGS_MAX,
+  playbookOfficialPoolActive,
+  qualifiesPlaybookMainLeg,
+  qualifiesPlaybookOfficialLeg,
+  sortPlaybookOfficialLegs,
+  LONGSHOT_LEG_PRICE_MAX,
+  LONGSHOT_LEG_PRICE_MIN,
+} from "./playbook-official-eligibility.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -117,6 +127,7 @@ export interface MultiBuildResult {
 export const MIN_LEG_FAIR = 1.3;
 
 let multiMinEdge = DEFAULT_MIN_EDGE;
+let multiPlaybookOfficial = false;
 
 function combinedPrice(legs: PickLeg[]): {
   p: number;
@@ -216,6 +227,10 @@ function threesCount(legs: PickLeg[]): number {
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
+  if (multiPlaybookOfficial) {
+    const pb = sortPlaybookOfficialLegs(a, b);
+    if (pb !== 0) return pb;
+  }
   const ctx = getAngleFirstContext();
   if (angleFirstOfficialEnabled() && ctx) {
     const angleCmp = sortLegsAngleFirst(a, b, ctx);
@@ -277,6 +292,7 @@ export function buildMultis(
   angleFirst?: AngleFirstContext
 ): MultiBuildResult {
   multiMinEdge = minEdgeFraction;
+  multiPlaybookOfficial = playbookOfficialPoolActive(picks);
   resetMultiBuildTraces();
   setAngleFirstContext(angleFirst);
   const supportivePicks = picks.filter(
@@ -288,7 +304,10 @@ export function buildMultis(
   logHeap("multis catalog index");
   const byP = [...pool].sort(sortLegs);
   const crossPool = supportivePicks.filter(
-    (p) => !p.market.startsWith("q1") && passesFormGuard(p) && officialAngleOk(p)
+    (p) =>
+      !p.market.startsWith("q1") &&
+      passesFormGuard(p) &&
+      (multiPlaybookOfficial ? qualifiesPlaybookOfficialLeg(p) : officialAngleOk(p))
   );
   const notBuilt: MultiNotBuilt[] = [];
   const multis: MultiBet[] = [];
@@ -547,6 +566,13 @@ function mainPlayPoolAtBookie(
 }
 
 function qualifiesDoubleUpStructural(leg: PickLeg): boolean {
+  if (multiPlaybookOfficial) {
+    return (
+      qualifiesPlaybookOfficialLeg(leg) &&
+      isMainPlayStatLine(leg.market, leg.line) &&
+      !leg.market.startsWith("q1")
+    );
+  }
   return (
     leg.starterEligible === true &&
     isMainPlayStatLine(leg.market, leg.line) &&
@@ -614,10 +640,11 @@ function buildDoubleUp(
 
   for (const bookie of bookiesByCoverage(structural)) {
     const pool = structural
-      .filter(
-        (l) =>
-          legMeetsBookieEdge(l, bookie, minEdgeFraction) &&
-          mainPlayLegTierAtBookie(l, bookie, "bronze")
+      .filter((l) =>
+        multiPlaybookOfficial
+          ? qualifiesPlaybookOfficialLeg(l, bookie)
+          : legMeetsBookieEdge(l, bookie, minEdgeFraction) &&
+            mainPlayLegTierAtBookie(l, bookie, "bronze")
       )
       .map((l) => asBookieLeg(l, bookie, catalog, index))
       .filter((l): l is PickLeg => l != null)
@@ -757,7 +784,9 @@ function buildMainPlay(
     }
   ): { bet: MultiBet | null; reason: string } => {
   if (eligible.length < 2) {
-    const reason = `Only ${eligible.length} legs meet Diamond+ main rules (need 2–4)`;
+    const reason = multiPlaybookOfficial
+      ? `Only ${eligible.length} legs meet playbook Main Play rules (need 2–${PLAYBOOK_MAIN_LEGS_MAX}; playbook-tagged, $1.50–$3.00, 8% edge)`
+      : `Only ${eligible.length} legs meet Diamond+ main rules (need 2–4)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -784,7 +813,11 @@ function buildMainPlay(
   let bestShortfall: string | null = null;
 
   for (const bookie of bookiesByCoverage(eligible)) {
-    const banded = eligible.filter((l) => mainPlayQualifiersOk(l, bookie));
+    const banded = eligible.filter((l) =>
+      multiPlaybookOfficial
+        ? qualifiesPlaybookMainLeg(l, bookie)
+        : mainPlayQualifiersOk(l, bookie)
+    );
     const pool = mainPlayPoolAtBookie(banded, bookie, minEdgeFraction, catalog, index);
     if (pool.length > maxEdgePool) {
       maxEdgePool = pool.length;
@@ -874,6 +907,18 @@ function buildMainPlay(
   };
   };
 
+  if (multiPlaybookOfficial) {
+    const structural = picks.filter((l) => qualifiesPlaybookMainLeg(l));
+    const primarySearch = {
+      minTotal: MAIN_PLAY_COMBINED_MIN,
+      maxTotal: MAIN_PLAY_COMBINED_MAX,
+      requireEdge: true,
+      maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
+      playbookOfficial: true as const,
+    };
+    return { ...attempt(structural, primarySearch), confluenceRelaxed: false };
+  }
+
   const structural = picks.filter((l) => mainPlayQualifiersOk(l) && officialAngleOk(l));
   const diamondPlusStructural = structural.filter((l) =>
     qualifiesMainPlayPoolLeg(l, l.bestBookie ?? undefined)
@@ -908,6 +953,8 @@ function findMainPlaySubset(
     requireEdge?: boolean;
     minCardTier?: CardTier;
     minLegTier?: CardTier;
+    maxLegs?: number;
+    playbookOfficial?: boolean;
   }
 ): {
   legs: PickLeg[] | null;
@@ -940,9 +987,11 @@ function findMainPlaySubset(
     worstShort: null,
   };
 
+  const maxLegs = search?.maxLegs ?? 4;
+
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
-    if (depth < 2 || depth > 4) return;
+    if (depth < 2 || depth > maxLegs) return;
     const combo = comboProduct(chosen, bookie);
     const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
     const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
@@ -966,8 +1015,10 @@ function findMainPlaySubset(
       if (price != null && price + 1e-9 >= 2 && hasValueAtBookie(leg, b)) valueAt2 += 1;
       if (price != null && price + 1e-9 < 1.5) under150 += 1;
     }
-    if (valueAt2 < 1) return;
-    if (under150 > 1) return;
+    if (!search?.playbookOfficial) {
+      if (valueAt2 < 1) return;
+      if (under150 > 1) return;
+    }
     rangeCandidates += 1;
     const total = combo;
     const p = combinedProb(chosen);
@@ -1008,8 +1059,8 @@ function findMainPlaySubset(
   };
 
   function dfs(depth: number, chosen: PickLeg[]) {
-    if (depth >= 2 && depth <= 4) consider(chosen);
-    if (depth >= 4) return;
+    if (depth >= 2 && depth <= maxLegs) consider(chosen);
+    if (depth >= maxLegs) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
         if (!canAddToGame(chosen, leg, slateSize)) continue;
@@ -1773,6 +1824,15 @@ function qualifiesLongshotBuildLegAt(
   bookie: string,
   minEdgeFraction: number
 ): boolean {
+  if (multiPlaybookOfficial) {
+    if (!playbookPlayFromLeg(l)) return false;
+    if (!qualifiesLongshotLeg(l)) return false;
+    if (!qualifiesPlaybookOfficialLeg(l, bookie)) return false;
+    const price = legPriceAtBookie(l, bookie);
+    if (price == null || price < LONGSHOT_LEG_PRICE_MIN || price > LONGSHOT_LEG_PRICE_MAX)
+      return false;
+    return true;
+  }
   if (!qualifiesLongshotLeg(l)) return false;
   if (!legHasSupportiveReason(l)) return false;
   if (!officialAngleOk(l)) return false;
@@ -1798,9 +1858,11 @@ function buildLongshot(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
-  const pool = picks.filter(
-    (l) => !hasCheckNews(l) && legHasSupportiveReason(l) && officialAngleOk(l)
-  );
+  const pool = picks.filter((l) => {
+    if (hasCheckNews(l)) return false;
+    if (multiPlaybookOfficial) return playbookPlayFromLeg(l) != null;
+    return legHasSupportiveReason(l) && officialAngleOk(l);
+  });
   const candidates: {
     legs: PickLeg[];
     bookie: string;
@@ -1825,7 +1887,11 @@ function buildLongshot(
     const dfs = (gi: number, chosen: PickLeg[], perGame: Map<string, number>) => {
       if (chosen.length >= 2 && chosen.length <= 4) {
         const combo = comboProduct(chosen, bookie);
-        if (combo >= 30 && combo <= 150 && !multiHasClash(chosen)) {
+        const comboOk = multiPlaybookOfficial
+          ? combo >= LONGSHOT_LEG_PRICE_MIN * 2 - 1e-9 &&
+            combo <= LONGSHOT_LEG_PRICE_MAX ** 2 + 1e-9
+          : combo >= 30 && combo <= 150;
+        if (comboOk && !multiHasClash(chosen)) {
           candidates.push({
             legs: [...chosen],
             bookie,
@@ -1865,8 +1931,9 @@ function buildLongshot(
   }
 
   if (!unique.length) {
-    const reason =
-      "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)";
+    const reason = multiPlaybookOfficial
+      ? `No longshot @ one bookie ($${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg, playbook-tagged, DD/TD/30+ pts, 8% edge)`
+      : "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)";
     pushMultiBuildTrace({
       type: "longshot",
       eligible: pool.length,
