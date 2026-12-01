@@ -27,7 +27,10 @@ export function DateSwitcher({
   className = "",
 }: Props) {
   if (!todayDate) return null;
-  if (!nextSlateDate || nextSlateDate === todayDate) return null;
+
+  const nextTab =
+    nextSlateDate && nextSlateDate !== todayDate ? nextSlateDate : null;
+  if (!nextTab) return null;
 
   const opts = [
     {
@@ -35,8 +38,8 @@ export function DateSwitcher({
       label: firstTabLabel ?? todayTabLabel(viewerTodayYmd, tz),
     },
     {
-      date: nextSlateDate,
-      label: nextSlateTabLabel(nextSlateDate, tz),
+      date: nextTab,
+      label: nextSlateTabLabel(nextTab, tz),
     },
   ];
 

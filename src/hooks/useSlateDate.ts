@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DataIndexFile } from "@lib/data-index";
-import { resolveSlateTabDates } from "@lib/slate-tab-dates";
+import { resolveSlateTabDates, slateTabDateAllowed } from "@lib/slate-tab-dates";
 import {
   localDateFromIso,
   viewerTimeZone,
@@ -16,9 +16,12 @@ export function weekdayShort(ymd: string, timeZone = viewerTimeZone()): string {
   return noon.toLocaleDateString("en-AU", { timeZone, weekday: "short" });
 }
 
-function storageAllowedDate(index: DataIndexFile, date: string): boolean {
-  if (index.dates.some((d) => d.date === date)) return true;
-  return date === index.nextSlateDate;
+function storageAllowedDate(
+  index: DataIndexFile,
+  date: string,
+  tabs: { today: string; tomorrow: string | null }
+): boolean {
+  return slateTabDateAllowed(index, date, tabs);
 }
 
 export function useSlateDate(index: DataIndexFile | null) {
@@ -59,14 +62,27 @@ export function useSlateDate(index: DataIndexFile | null) {
   const [date, setDateState] = useState(defaultPick);
 
   useEffect(() => {
-    if (!index?.dates.length && !index?.nextSlateDate) return;
+    if (!index?.todayDate) return;
+    const tabs = {
+      today: viewerSegment.today,
+      tomorrow: viewerSegment.tomorrow,
+    };
     const stored = sessionStorage.getItem(STORAGE_KEY);
-    if (stored && storageAllowedDate(index, stored)) {
+    if (stored && storageAllowedDate(index, stored, tabs)) {
       setDateState(stored);
       return;
     }
     setDateState(defaultPick);
-  }, [index?.updatedAt, index?.defaultDate, index?.dates, index?.nextSlateDate, defaultPick]);
+  }, [
+    index?.updatedAt,
+    index?.defaultDate,
+    index?.todayDate,
+    index?.dates,
+    index?.nextSlateDate,
+    defaultPick,
+    viewerSegment.today,
+    viewerSegment.tomorrow,
+  ]);
 
   const setDate = useCallback((d: string) => {
     setDateState(d);

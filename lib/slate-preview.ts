@@ -1,5 +1,7 @@
 import type { DataIndexFile, DataIndexGamePreview } from "./data-index.js";
+import { resolveSlateTabDates } from "./slate-tab-dates.js";
 import type { SlateGame } from "./types.js";
+import { viewerTimeZone } from "./viewer-slate.js";
 
 export function slateGamesFromIndexPreviews(
   games: DataIndexGamePreview[] | undefined
@@ -26,9 +28,13 @@ export function indexHasSlateFolder(index: DataIndexFile, date: string): boolean
 export function isForwardPreviewSlate(
   index: DataIndexFile | null | undefined,
   selectedDate: string,
-  slateEmpty: boolean
+  slateEmpty: boolean,
+  now = new Date(),
+  timeZone = viewerTimeZone()
 ): boolean {
   if (!index || !selectedDate || !slateEmpty) return false;
   if (indexHasSlateFolder(index, selectedDate)) return false;
-  return selectedDate === index.nextSlateDate;
+  if (selectedDate === index.nextSlateDate) return true;
+  const tabs = resolveSlateTabDates(index, now, timeZone);
+  return selectedDate === tabs.tomorrow || selectedDate === tabs.today;
 }
