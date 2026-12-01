@@ -203,6 +203,12 @@ export const EVENING_BACKUP_CRONS = [
 
 export const EVENING_MISSED_GUARD_CRONS = ["59 12 * * *", "59 13 * * *"] as const;
 
+/**
+ * Sydney-morning UTC band: 15-min injury/CLV sweeps only (no full pipeline / no build).
+ * Covers ~2h before typical :00/:30 ET tips through last tip (22–04 UTC).
+ */
+export const TIP_WINDOW_SWEEP_CRON = "2,17,32,47 22,23,0,1,2,3,4 * * *";
+
 /** @deprecated removed from workflow — kept for tests ensuring absence. */
 export const REMOVED_EVENING_PUBLISH_CRONS = [
   "0 10 * * *",
@@ -240,6 +246,11 @@ function resolveSchedule(cron: string): CiRunModeOutput {
     base.evening_missed_guard = TRUE;
     base.skip_odds = FALSE;
     base.scheduled_950 = TRUE;
+    return base;
+  }
+  if (cron === TIP_WINDOW_SWEEP_CRON) {
+    base.run_pipeline = FALSE;
+    base.skip_odds = TRUE;
     return base;
   }
   return base;

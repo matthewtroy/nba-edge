@@ -1,7 +1,7 @@
 name: NBA Edge Injury Sweep
 
-# Scheduled workflows only fire from default branch.
-# Public repos: GitHub may run high-frequency crons sparsely — use workflow_dispatch backup (docs/injury-sweep-scheduler.md).
+# Backup only — primary path is pipeline piggyback (pipeline.yml Injury sweep step).
+# Scheduled + workflow_dispatch when pipeline is not running; shares concurrency + sweep-meta lock.
 
 on:
   schedule:

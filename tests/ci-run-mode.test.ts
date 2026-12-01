@@ -5,6 +5,7 @@ import {
   EVENING_BACKUP_CRONS,
   EVENING_PRIMARY_WAKE_CRONS,
   REMOVED_EVENING_PUBLISH_CRONS,
+  TIP_WINDOW_SWEEP_CRON,
   resolveBuildSite,
   resolveCiRunMode,
 } from "../lib/ci-run-mode";
@@ -98,6 +99,15 @@ describe("ci run mode", () => {
     expect(m.republish_card).toBe("1");
     expect(m.force_odds).toBe("1");
     expect(m.skip_odds).toBe("0");
+  });
+
+  it("tip-window cron is sweep-idle (run_pipeline off)", () => {
+    const m = resolveCiRunMode({
+      event_name: "schedule",
+      schedule: TIP_WINDOW_SWEEP_CRON,
+    });
+    expect(m.run_pipeline).toBe("0");
+    expect(resolveBuildSite(m, "")).toBe("0");
   });
 
   it("workflow yaml drops legacy 21:00 UTC publish slots", () => {

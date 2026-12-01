@@ -1,6 +1,10 @@
 # Injury sweep scheduler (GitHub + backup)
 
-The **NBA Edge Injury Sweep** workflow (`.github/workflows/injury-sweep.yml`) polls injuries every 15 minutes (`2,17,32,47 * * * *` UTC) when games tip within 48 hours, runs CLV pre-tip closes, and persists `public/data/sweep-meta.json` (`lastSweepAt`) on the **data** branch.
+**Primary:** every **NBA Edge Pipeline** run executes **Injury sweep (piggyback)** before the main job (`pipeline.yml`), including idle and settle-only schedules. The UTC **22:00–04:00** tip band (`2,17,32,47 22,23,0,1,2,3,4 * * *`) wakes the pipeline for sweep-only runs (no full model/odds).
+
+**Backup:** `.github/workflows/injury-sweep.yml` (schedule + `workflow_dispatch`). Both workflows share concurrency group `nba-edge-injury-sweep` and `public/data/sweep-meta.json` locks.
+
+Sweeps refresh injuries, run CLV pre-tip closes (odds only in 45–75m early / 5–20m final windows), and persist `lastSweepAt` on the **data** branch.
 
 ## GitHub Actions limits
 

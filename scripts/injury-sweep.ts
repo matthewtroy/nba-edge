@@ -36,7 +36,12 @@ import { mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
 import { dedupeInjurySlateRows } from "../lib/injury-slate-merge.js";
 import { readRostersFile, rosterIndexFromFile } from "../lib/rosters-file.js";
-import { touchLastSweepAt } from "../lib/sweep-meta.js";
+import {
+  abortSweepLock,
+  finishSweepRun,
+  tryAcquireSweepLock,
+  type SweepMetaSource,
+} from "../lib/sweep-meta.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -188,17 +193,30 @@ function teamPlayerIdsFromCache(
   return byTeam;
 }
 
-async function main(): Promise<void> {
+function sweepSourceFromEnv(): SweepMetaSource {
+  return process.env.INJURY_SWEEP_SOURCE === "pipeline" ? "pipeline" : "injury-sweep";
+}
+
+/** Injury refresh, void notify, CLV early/final, lastSweepAt — shared by workflow + pipeline piggyback. */
+export async function runInjurySweep(): Promise<void> {
+  const source = sweepSourceFromEnv();
   const now = new Date();
   restorePersistedDataFromBranch(rootDir, { requireWhenDataBranch: true });
   refreshInjuryStatusHistoryFile(rootDir, now);
 
-  const slate = await fetchSlateGames(now);
-  if (!slate.length) {
-    touchLastSweepAt(outDir, "injury-sweep", now);
-    console.log("injury-sweep: no games in 48h window — exit");
+  const lock = tryAcquireSweepLock(outDir, source, now);
+  if (!lock.acquired) {
+    console.log(`injury-sweep: concurrent sweep skipped — ${lock.reason}`);
     return;
   }
+
+  try {
+    const slate = await fetchSlateGames(now);
+    if (!slate.length) {
+      finishSweepRun(outDir, source, now);
+      console.log("injury-sweep: no games in 48h window — exit");
+      return;
+    }
 
   const injuriesAll = await fetchInjuriesForSlate(slate, now);
   const byTip = new Map<string, SlateGame[]>();
@@ -256,14 +274,22 @@ async function main(): Promise<void> {
   } catch (e) {
     console.error("injury-sweep: clv pretip failed", e);
   }
-  if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
-    const { runNotify } = await import("./notify.js");
-    await runNotify({ source: "injury-sweep", injuryOnly: true });
+    if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
+      const { runNotify } = await import("./notify.js");
+      await runNotify({ source: "injury-sweep", injuryOnly: true });
+    }
+    finishSweepRun(outDir, source, now);
+    if (changed) {
+      process.env.INJURY_JSON_CHANGED = "1";
+    }
+  } catch (e) {
+    abortSweepLock(outDir, source);
+    throw e;
   }
-  touchLastSweepAt(outDir, "injury-sweep", now);
-  if (changed) {
-    process.env.INJURY_JSON_CHANGED = "1";
-  }
+}
+
+async function main(): Promise<void> {
+  await runInjurySweep();
 }
 
 main().catch((e) => {

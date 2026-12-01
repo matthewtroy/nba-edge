@@ -13,8 +13,6 @@ import { computeCalibration } from "../lib/grading.js";
 import { runFreezeTippedReasons } from "./freeze-tipped-reasons.js";
 import { refreshInjuryStatusHistoryFile } from "../lib/injury-status-history.js";
 import { correctRuntimeFromLatestBacktest } from "../lib/correct-runtime-experimental.js";
-import { touchLastSweepAt } from "../lib/sweep-meta.js";
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const outDir = path.join(rootDir, "public/data");
@@ -75,10 +73,6 @@ function runSettleStep(): void {
   });
 }
 
-function recordPipelineSweepHeartbeat(): void {
-  touchLastSweepAt(outDir, "pipeline", new Date());
-}
-
 async function main() {
   if (fixtureMode) {
     runFixturePipeline();
@@ -95,7 +89,6 @@ async function main() {
   if (process.env.SETTLE_ONLY === "1") {
     restore();
     runSettleStep();
-    recordPipelineSweepHeartbeat();
     return;
   }
   if (fillMissing) {
@@ -103,7 +96,6 @@ async function main() {
     const { runFillMissingCard } = await import("./fill-missing-card.js");
     runFillMissingCard();
     runFreezeTippedReasons(rootDir);
-    recordPipelineSweepHeartbeat();
     return;
   }
   if (process.env.SETTLE_FIRST === "1") {
@@ -160,7 +152,6 @@ async function main() {
   } else {
     runFreezeTippedReasons(rootDir);
   }
-  recordPipelineSweepHeartbeat();
 }
 
 main().catch((e) => {
