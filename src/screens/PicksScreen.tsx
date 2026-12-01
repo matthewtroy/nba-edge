@@ -31,6 +31,7 @@ interface Props {
   myBookie?: string;
   onLegTap: LegTapHandler;
   liveTracking: LiveTrackingState;
+  viewerEmail?: string | null;
 }
 
 const MARKET_LABEL: Record<string, string> = {
