@@ -316,7 +316,9 @@ export function buildMultis(
     (p) =>
       !p.market.startsWith("q1") &&
       passesFormGuard(p) &&
-      (multiPlaybookOfficial ? qualifiesPlaybookOfficialLeg(p) : officialAngleOk(p))
+      (multiPlaybookOfficial
+        ? playbookPlayFromLeg(p) != null && !p.tags.includes("Price only")
+        : officialAngleOk(p))
   );
   const notBuilt: MultiNotBuilt[] = [];
   const multis: MultiBet[] = [];
@@ -794,6 +796,9 @@ function buildMainPlay(
       requireEdge: boolean;
       minCardTier?: CardTier;
       minLegTier?: CardTier;
+      minLegs?: number;
+      maxLegs?: number;
+      playbookOfficial?: boolean;
     }
   ): { bet: MultiBet | null; reason: string } => {
   if (eligible.length < 2) {
@@ -927,24 +932,34 @@ function buildMainPlay(
       playbookOfficial: true as const,
       requireEdge: false as const,
     };
-  const tryPlaybookMain = (minTotal: number, maxTotal: number, maxLegs?: number) =>
+  const tryPlaybookMain = (
+    minTotal: number,
+    maxTotal: number,
+    opts?: { maxLegs?: number; minLegs?: number }
+  ) =>
     attempt(structural, {
       ...playbookSearch,
       minTotal,
       maxTotal,
-      ...(maxLegs != null ? { maxLegs } : {}),
+      ...(opts?.maxLegs != null ? { maxLegs: opts.maxLegs } : {}),
+      ...(opts?.minLegs != null ? { minLegs: opts.minLegs } : {}),
     });
 
   let out = tryPlaybookMain(MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX);
+  if (!out.bet && structural.length >= 3) {
+    const threeLeg = tryPlaybookMain(MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX, {
+      minLegs: 3,
+      maxLegs: 3,
+    });
+    if (threeLeg.bet) out = threeLeg;
+  }
   if (!out.bet) {
     out = tryPlaybookMain(MAIN_PLAY_FALLBACK_MIN, MAIN_PLAY_COMBINED_MAX);
   }
   if (!out.bet && structural.length >= 2) {
-    out = tryPlaybookMain(
-      LONGSHOT_LEG_PRICE_MIN * 2,
-      MAIN_PLAY_COMBINED_MAX,
-      2
-    );
+    out = tryPlaybookMain(LONGSHOT_LEG_PRICE_MIN * 2, MAIN_PLAY_COMBINED_MAX, {
+      maxLegs: 2,
+    });
   }
   return { ...out, confluenceRelaxed: false };
   }
@@ -983,6 +998,7 @@ function findMainPlaySubset(
     requireEdge?: boolean;
     minCardTier?: CardTier;
     minLegTier?: CardTier;
+    minLegs?: number;
     maxLegs?: number;
     playbookOfficial?: boolean;
   }
@@ -1019,9 +1035,11 @@ function findMainPlaySubset(
 
   const maxLegs = search?.maxLegs ?? 4;
 
+  const minLegs = search?.minLegs ?? 2;
+
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
-    if (depth < 2 || depth > maxLegs) return;
+    if (depth < minLegs || depth > maxLegs) return;
     const combo = comboProduct(chosen, bookie);
     const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
     const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
@@ -1089,7 +1107,7 @@ function findMainPlaySubset(
   };
 
   function dfs(depth: number, chosen: PickLeg[]) {
-    if (depth >= 2 && depth <= maxLegs) consider(chosen);
+    if (depth >= minLegs && depth <= maxLegs) consider(chosen);
     if (depth >= maxLegs) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
@@ -1856,7 +1874,6 @@ function qualifiesLongshotBuildLegAt(
 ): boolean {
   if (multiPlaybookOfficial) {
     if (!playbookPlayFromLeg(l)) return false;
-    if (!qualifiesLongshotLeg(l)) return false;
     if (!qualifiesPlaybookOfficialLeg(l, bookie)) return false;
     const price = legPriceAtBookie(l, bookie);
     if (price == null || price < LONGSHOT_LEG_PRICE_MIN || price > LONGSHOT_LEG_PRICE_MAX)
@@ -1890,7 +1907,13 @@ function buildLongshot(
 ): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
   const pool = picks.filter((l) => {
     if (hasCheckNews(l)) return false;
-    if (multiPlaybookOfficial) return playbookPlayFromLeg(l) != null;
+    if (multiPlaybookOfficial) {
+      return (
+        playbookPlayFromLeg(l) != null &&
+        l.starterEligible === true &&
+        !l.market.startsWith("q1")
+      );
+    }
     return legHasSupportiveReason(l) && officialAngleOk(l);
   });
   const candidates: {
@@ -1962,7 +1985,7 @@ function buildLongshot(
 
   if (!unique.length) {
     const reason = multiPlaybookOfficial
-      ? `No longshot @ one bookie ($${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg, playbook-tagged, DD/TD/30+ pts, 8% edge)`
+      ? `No longshot @ one bookie ($${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg, playbook-tagged angle legs)`
       : "No longshot @ one bookie ($30–150, 2–4 legs, DD/TD/30+ pts, 8% edge, supportive)";
     pushMultiBuildTrace({
       type: "longshot",

@@ -1,7 +1,7 @@
 import { injuryStaleAlert } from "@lib/injury-stale-alert";
 import { sweepWatchdogAlert } from "@lib/sweep-watchdog";
 import { slateUnpublishedForSlate } from "@lib/publish-watchdog";
-import { scoutBudgetAdminLine } from "@lib/scout-admin-banner";
+import { adminPipelinePanelLines } from "@lib/admin-pipeline-panel";
 import type { DataBundle } from "../hooks/useData";
 
 /** Collapsible pipeline / credit notes — admin only. */
@@ -16,17 +16,16 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
     now
   );
   const unapplied = data.meta.officialReportUnapplied;
-  const scoutLine = scoutBudgetAdminLine(data.scoutMeta, data.oddsCacheCreditsRemaining);
 
-  if (
-    (!alert.stale || !alert.message) &&
-    (!sweepAlert.stale || !sweepAlert.message) &&
-    !publishAlert.show &&
-    !unapplied &&
-    !scoutLine
-  ) {
-    return null;
-  }
+  const pipelineLines = adminPipelinePanelLines({
+    selectedDate: data.selectedDate,
+    index: data.index,
+    scoutMeta: data.scoutMeta ?? undefined,
+    sweepMeta: data.sweepMeta ?? undefined,
+    oddsCacheCreditsRemaining: data.oddsCacheCreditsRemaining,
+    officialPublishedAt: data.officialCard?.publishedAt ?? null,
+    now,
+  });
 
   return (
     <details
@@ -36,10 +35,10 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
       <summary className="cursor-pointer select-none text-white/50 text-xs list-none [&::-webkit-details-marker]:hidden">
         Admin · pipeline
       </summary>
-      <div className="mt-2 space-y-1 leading-snug">
-        {scoutLine ? (
-          <p data-testid="scout-budget-banner">{scoutLine}</p>
-        ) : null}
+      <div className="mt-2 space-y-1 leading-snug" data-testid="admin-pipeline-panel">
+        {pipelineLines.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
         {sweepAlert.message ? (
           <p data-testid="sweep-stale-banner">{sweepAlert.message}</p>
         ) : null}

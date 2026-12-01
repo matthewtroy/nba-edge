@@ -64,6 +64,8 @@ export type CiRunModeInput = {
   };
   /** UTC hour:minute for schedule events when github.event.schedule is empty */
   utc_hm?: string;
+  /** Deterministic clock for workflow_dispatch wall-clock routing (tests). */
+  wallClock?: Date;
 };
 
 const TRUE = "1";
@@ -270,7 +272,10 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
   const i = input.inputs ?? {};
   if (input.event_name === "workflow_dispatch") {
     if (!workflowDispatchHasExplicitInputs(i)) {
-      return resolveCiRunModeFromWallClock(new Date(), input.externalTick ?? {});
+      return resolveCiRunModeFromWallClock(
+        input.wallClock ?? new Date(),
+        input.externalTick ?? {}
+      );
     }
     const base = empty();
     const probeDate =

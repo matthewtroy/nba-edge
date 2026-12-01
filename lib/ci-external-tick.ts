@@ -193,5 +193,7 @@ export function resolveCiRunModeFromWallClock(
     return empty();
   }
 
-  return empty();
+  const idle = empty();
+  idle.run_pipeline = TRUE;
+  return idle;
 }

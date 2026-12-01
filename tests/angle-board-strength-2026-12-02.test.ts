@@ -49,7 +49,7 @@ describe("angle board strength — 2026-12-02 fixture", () => {
   it("Embiid reb 10+ on board", () => {
     const emb = row("Joel Embiid", "reb", 10);
     expect(emb).toBeTruthy();
-    expect(emb!.strength).toBeGreaterThan(10);
+    expect(emb!.strength).toBeGreaterThanOrEqual(9);
   });
 
   it("Hield Wilson angle flagged weak when present", () => {

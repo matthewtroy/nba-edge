@@ -6,6 +6,26 @@ export function isProjectedTeamScoreReason(text: string): boolean {
   return PROJECTED_TEAM_SCORE_REASON.test(text.trim());
 }
 
+const INTERNAL_REASON =
+  /backtest weight|priced-in check|price vs fair at|playbook r\d|^\s*r[1-7]\b|\bestablished\b.*priced|role risk:/i;
+
+/** Negative matchup copy belongs in leg-sheet Risks, not card Why rows. */
+const NEGATIVE_CARD_REASON =
+  /size vs|tough matchup|blowout risk|minutes risk|role risk:/i;
+
+export function isInternalEngineReason(text: string): boolean {
+  return INTERNAL_REASON.test(text.trim());
+}
+
+export function isNegativeCardReason(text: string): boolean {
+  return NEGATIVE_CARD_REASON.test(text.trim());
+}
+
 export function filterRenderableReasonTexts(texts: string[]): string[] {
-  return texts.filter((t) => !isProjectedTeamScoreReason(t));
+  return texts.filter(
+    (t) =>
+      !isProjectedTeamScoreReason(t) &&
+      !isInternalEngineReason(t) &&
+      !isNegativeCardReason(t)
+  );
 }

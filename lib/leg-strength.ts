@@ -64,23 +64,21 @@ export function computeLegStrength(input: {
   const play = playbookPlayFromLeg(leg);
   if (play) {
     score += RULE_BACKTEST_WEIGHT[play] ?? 8;
-    reasons.push(`Playbook ${play} backtest weight`);
   }
 
   const freshness = absenceFreshnessFromLeg(leg.tags);
   if (freshness === "NEW") {
     score += 12;
-    reasons.push("Fresh absence (1st–2nd game out)");
+    reasons.push("Teammate newly out — usage still shifting");
   } else if (freshness === "ESTABLISHED") {
     score += 4;
-    reasons.push("Established absence — check line vs priced-in");
+    reasons.push("Absence is established — line may already reflect it");
   }
 
   const quote = legBestMyBookieQuote(leg.bookiePrices);
   const edgePts = priceEdgeScore(leg, quote?.price);
   if (edgePts >= 5) {
     score += edgePts;
-    reasons.push(`Price vs fair at ${quote?.bookie ?? "my bookie"}`);
   }
 
   if (input.ctx) {
@@ -92,12 +90,26 @@ export function computeLegStrength(input: {
     });
     const aScore = angleScore(angles);
     score += Math.min(12, aScore * 3);
-    if (aScore >= 2) reasons.push("Multiple angle signals");
   }
 
-  if (leg.recentTenVsLine?.filter((x) => x === "hit").length ?? 0 >= 6) {
+  const l10Hits = leg.recentTenVsLine?.filter((x) => x === "hit").length ?? 0;
+  if (l10Hits >= 6) {
     score += 6;
-    reasons.push("L10 line support");
+    reasons.push(`Hit this line ${l10Hits} of last 10`);
+  }
+
+  const tip = leg.reasonLine?.trim();
+  if (tip && !/price only/i.test(tip)) {
+    reasons.push(tip);
+  } else if (leg.reasons?.length) {
+    for (const r of leg.reasons) {
+      const text =
+        typeof r === "string" ? r : r && typeof r === "object" && "text" in r ? String(r.text) : "";
+      if (text && !/price only|role risk:/i.test(text)) {
+        reasons.push(text);
+        break;
+      }
+    }
   }
 
   score += narrativeBoost(leg, input.slateDate);

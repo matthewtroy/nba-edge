@@ -6,7 +6,12 @@ import { rungStepIndex, siblingRungs } from "@lib/leg-rungs";
 import { marketLabel } from "../utils/format";
 import { bookieMarketLabel } from "@lib/market-label";
 import { legReasonLineUi } from "../lib/leg-reason-ui";
-import { legRuleChipFromLeg, sortLegRowBadgeTags, visibleLegReasons } from "@lib/leg-display";
+import {
+  legRuleChipFromLeg,
+  legSheetRiskLines,
+  sortLegRowBadgeTags,
+  visibleLegReasons,
+} from "@lib/leg-display";
 import { displayLegRowTags, hasValueAtBookie } from "@lib/value-at-bookie";
 import { ui } from "../lib/card-type-scale";
 import { legBookieQuoteView } from "@lib/leg-bookie-quote";
@@ -321,6 +326,7 @@ export function LegSheet({
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
   const allWhyLines = visibleLegReasons(modelLeg.reasons);
+  const riskLines = legSheetRiskLines(modelLeg.reasons);
   const ruleChip = legRuleChipFromLeg(modelLeg);
   const whyVisible = whyExpanded ? allWhyLines : allWhyLines.slice(0, 3);
   const tierBookie = selectedBookie || modelLeg.bestBookie || undefined;
@@ -587,6 +593,19 @@ export function LegSheet({
                 Show more
               </button>
             ) : null}
+          </section>
+        ) : null}
+
+        {riskLines.length > 0 ? (
+          <section className={`${SECTION_CARD} mb-4`} data-testid="leg-sheet-risks">
+            <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-2">
+              Risks
+            </p>
+            <ul className="space-y-1.5 text-[11px] text-white/45">
+              {riskLines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

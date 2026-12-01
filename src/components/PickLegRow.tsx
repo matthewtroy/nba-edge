@@ -27,7 +27,7 @@ import {
   tierLegTitleLineClass,
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
-import { bestLineBookieChip } from "@lib/best-line-bookie";
+import { formatBestVsYourBookieLine } from "@lib/best-line-bookie";
 import { BestLineBookieChip } from "./BestLineBookieChip";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
 import type { OfficialLegSnapshot } from "@lib/official-card-time";
@@ -49,6 +49,7 @@ interface Props {
   pricesPending?: boolean;
   legSnapshot?: OfficialLegSnapshot;
   clvStore?: ClvStoreFile | null;
+  hideRuleChip?: boolean;
 }
 
 function LegBadge({
@@ -81,6 +82,7 @@ export function PickLegRow({
   pricesPending = false,
   legSnapshot,
   clvStore = null,
+  hideRuleChip = false,
 }: Props) {
   const badgeLabels = legRowBadgeLabels(leg, myBookie);
   const ruleChip = legRuleChipFromLeg(leg);
@@ -101,8 +103,8 @@ export function PickLegRow({
   const marketLabel = leg.feedLineNote
     ? leg.feedLineNote
     : bookieMarketLabel(leg.market, leg.line);
-  const bestBookie =
-    !pricesPending ? bestLineBookieChip(leg) : null;
+  const bestPriceLine =
+    !pricesPending ? formatBestVsYourBookieLine(leg, myBookie) : null;
   const slateGame = slate?.find((g) => g.id === leg.gameId);
   const movement = legLineMovement(legSnapshot, leg, clvStore, {
     shownBookie: myBookie || undefined,
@@ -145,7 +147,7 @@ export function PickLegRow({
             {subtitle}
           </p>
         )}
-        {ruleChip ? (
+        {ruleChip && !hideRuleChip && !/^Playbook R\d/i.test(ruleChip) ? (
           <p
             className="mt-1 text-[11px] text-white/45 theme-adaptive-muted"
             data-testid="leg-rule-chip"
@@ -203,7 +205,7 @@ export function PickLegRow({
             <LineMovementBadge badge={movement} />
           </div>
         ) : null}
-        {bestBookie ? <BestLineBookieChip label={bestBookie.label} /> : null}
+        {bestPriceLine ? <BestLineBookieChip label={bestPriceLine} /> : null}
         {pricesPending && (
           <p className={ui.legFair} data-testid="leg-model-prob">
             {Math.round(leg.probability * 100)}%

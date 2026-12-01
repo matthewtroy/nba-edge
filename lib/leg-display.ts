@@ -15,7 +15,10 @@ import {
 } from "./leg-reason-builder.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
 import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
-import { filterRenderableReasonTexts } from "./reason-render-filter.js";
+import {
+  filterRenderableReasonTexts,
+  isNegativeCardReason,
+} from "./reason-render-filter.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 
 const INTERNAL_LEG_TAGS = new Set([
@@ -94,6 +97,13 @@ export function visibleLegReasons(reasons: PickLeg["reasons"]): string[] {
     reasonTexts(normalizeLegReasons(reasons)).filter(
       (r) => r.toLowerCase() !== "boards shared" && !/voids if out/i.test(r)
     )
+  );
+}
+
+/** Optional leg-sheet-only downside copy (excluded from card Why rows). */
+export function legSheetRiskLines(reasons: PickLeg["reasons"]): string[] {
+  return reasonTexts(normalizeLegReasons(reasons)).filter(
+    (r) => isNegativeCardReason(r) || /^role risk:/i.test(r.trim())
   );
 }
 

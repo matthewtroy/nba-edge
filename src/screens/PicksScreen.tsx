@@ -170,7 +170,14 @@ export function PicksScreen({
         <h1 className="text-xl font-bold text-white theme-adaptive-title">Picks</h1>
       </header>
 
-      <AngleBoard data={boardData} slateDate={slateDate} onLegTap={onLegTap} />
+      <AngleBoard
+        data={boardData}
+        slateDate={slateDate}
+        myBookie={myBookie}
+        onLegTap={onLegTap}
+        reasonsAtTip={reasonsAtTip}
+        pricesPending={awaitingPrices}
+      />
 
       <div
         data-testid="picks-filters"

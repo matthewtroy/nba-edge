@@ -12,6 +12,7 @@ describe("external tick mode", () => {
     const mode = resolveCiRunMode({
       event_name: "workflow_dispatch",
       inputs: {},
+      wallClock: now,
     });
     expect(mode.run_pipeline).toBe("1");
     expect(workflowDispatchHasExplicitInputs({})).toBe(false);

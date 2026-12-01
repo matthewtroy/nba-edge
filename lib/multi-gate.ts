@@ -12,7 +12,11 @@ import {
 } from "./main-play-eligibility.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
-import { CROSS_SGM_MIN_GAMES, CROSS_LEGS_PER_GAME } from "./same-game-sgm-search.js";
+import {
+  CROSS_SGM_MIN_GAMES,
+  CROSS_LEGS_PER_GAME,
+  CROSS_LEGS_PER_GAME_MAX,
+} from "./same-game-sgm-search.js";
 import {
   MAIN_PLAY_COMBINED_MIN,
   MAIN_PLAY_COMBINED_MAX,
@@ -319,16 +323,16 @@ function checkTypeRules(
     if (legs.some((l) => l.market === "3pm")) {
       issues.push("Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)");
     }
-    const hasSpecial = legs.some((l) =>
-      ["dd", "td"].includes(l.market)
-    );
-  if (!hasSpecial && !legs.every((l) => l.market === "pts" && l.line >= 30)) {
-      issues.push("Longshot: need priced DD/TD or 30+ pts starters");
+    if (!playbook) {
+      const hasSpecial = legs.some((l) => ["dd", "td"].includes(l.market));
+      if (!hasSpecial && !legs.every((l) => l.market === "pts" && l.line >= 30)) {
+        issues.push("Longshot: need priced DD/TD or 30+ pts starters");
+      }
     }
     if (!legs.every((l) => l.starterEligible === true)) {
       issues.push("Longshot: leg fails starter eligibility");
     }
-    if (!legs.every((l) => legHasSupportiveReason(l))) {
+    if (!playbook && !legs.every((l) => legHasSupportiveReason(l))) {
       issues.push("Longshot: leg missing supportive reason");
     }
     const byGame = new Map<string, number>();
@@ -356,9 +360,9 @@ function checkTypeRules(
       issues.push(`Cross-Game: ${covered} games covered (need ${CROSS_SGM_MIN_GAMES}+)`);
     }
     for (const [gid, n] of byGame) {
-      if (n < 1 || n > CROSS_LEGS_PER_GAME) {
+      if (n < 1 || n > CROSS_LEGS_PER_GAME_MAX) {
         issues.push(
-          `Cross-Game: game ${gid} has ${n} legs (need 1–${CROSS_LEGS_PER_GAME})`
+          `Cross-Game: game ${gid} has ${n} legs (need 1–${CROSS_LEGS_PER_GAME_MAX})`
         );
       }
     }

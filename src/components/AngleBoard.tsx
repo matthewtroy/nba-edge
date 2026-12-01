@@ -1,39 +1,74 @@
 import { useMemo, useState } from "react";
-import type { PickLeg } from "@lib/types";
+import type { PickLeg, InjuryEntry, SlateGame } from "@lib/types";
 import type { DataBundle } from "../hooks/useData";
 import { buildAngleBoard } from "@lib/angle-board";
 import { buildAngleFirstContext } from "@lib/angle-first-official";
 import type { LegTapHandler } from "@lib/leg-sheet-open";
+import { PickLegRow } from "./PickLegRow";
+import { injuriesForBadges } from "@lib/injury-display";
+import { ui } from "../lib/card-type-scale";
+import type { ReasonAtTipSnapshot } from "@lib/types";
+import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
 
 type Props = {
   data: DataBundle;
   slateDate: string;
+  myBookie: string;
   onLegTap: LegTapHandler;
+  reasonsAtTip?: ReasonAtTipSnapshot[];
+  pricesPending?: boolean;
 };
 
-export function AngleBoard({ data, slateDate, onLegTap }: Props) {
+export function AngleBoard({
+  data,
+  slateDate,
+  myBookie,
+  onLegTap,
+  reasonsAtTip,
+  pricesPending = false,
+}: Props) {
   const [stat, setStat] = useState("");
   const [rule, setRule] = useState("");
-  const ctx = useMemo(
-    () =>
-      buildAngleFirstContext({
-        picks: data.picks,
-        injuries: data.injuries,
-      }),
-    [data.picks, data.injuries]
-  );
+
+  const boardData = useMemo(() => {
+    const picks = structuredClone(data.picks);
+    const ctx = buildAngleFirstContext({
+      picks,
+      injuries: data.injuries,
+    });
+    enrichLegStrengthOnPicks({
+      picks,
+      injuries: data.injuries,
+      ctx,
+      slateDate,
+    });
+    return { picks, ctx };
+  }, [data.picks, data.injuries, slateDate]);
+
   const rows = useMemo(
     () =>
       buildAngleBoard({
-        picks: data.picks,
+        picks: boardData.picks,
         injuries: data.injuries,
-        ctx,
+        ctx: boardData.ctx,
         slateDate,
         filterStat: stat || undefined,
         filterRule: rule || undefined,
       }),
-    [data, ctx, slateDate, stat, rule]
+    [boardData, data.injuries, slateDate, stat, rule]
   );
+
+  const badgeInjuries = injuriesForBadges(data.injuries, {
+    slate: data.slate,
+    now: new Date(),
+    previous: data.meta.injuriesAtTip,
+  });
+
+  const legsById = useMemo(() => {
+    const m = new Map<string, PickLeg>();
+    for (const p of boardData.picks) m.set(p.id, p);
+    return m;
+  }, [boardData.picks]);
 
   return (
     <section className="mb-5" data-testid="angle-board">
@@ -75,47 +110,38 @@ export function AngleBoard({ data, slateDate, onLegTap }: Props) {
           </select>
         </label>
       </div>
-      <ul className="space-y-2">
-        {rows.slice(0, 80).map((row) => (
-          <li key={row.legId}>
-            <button
-              type="button"
-              className="w-full text-left rounded-lg bg-white/[0.05] border border-white/[0.06] px-3 py-2"
-              onClick={() => {
-                const leg = data.picks.find((p) => p.id === row.legId);
-                if (leg) onLegTap(leg as PickLeg);
-              }}
-            >
-              <div className="flex justify-between gap-2 items-start">
-                <span className="text-xs font-medium">
-                  {row.playerName} {row.market} {row.line}+
-                </span>
-                <span
-                  className="text-[10px] tabular-nums text-amber-300/90"
-                  data-testid={`angle-strength-${row.legId}`}
-                >
-                  {row.strength}
-                </span>
-              </div>
-              <p className="text-[10px] text-white/45 mt-0.5">
-                {row.rule}
-                {row.freshness ? ` · ${row.freshness}` : ""}
-                {row.bestBookie && row.bestPrice
-                  ? ` · ${row.bestBookie} $${row.bestPrice.toFixed(2)}`
-                  : ""}
-                {row.fair ? ` · fair $${row.fair.toFixed(2)}` : ""}
-                {row.edgePct ? ` · ${row.edgePct}% edge` : ""}
-              </p>
-              {row.reasons.length ? (
-                <p className="text-[10px] text-emerald-400/80 mt-1">{row.reasons.join(" · ")}</p>
-              ) : null}
-              {row.weak ? (
-                <p className="text-[10px] text-red-400/70 mt-0.5">Weak angle — recheck narrative</p>
-              ) : null}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <section
+        className={`${ui.card} overflow-hidden ${ui.legRowsStack} !p-0 !pt-0`}
+        data-testid="angle-board-leg-list"
+      >
+        {rows.slice(0, 80).map((row) => {
+          const leg = legsById.get(row.legId);
+          if (!leg) return null;
+          return (
+            <div key={row.legId} className="relative">
+              <span
+                className="absolute top-2.5 right-3 z-[1] text-[10px] tabular-nums font-medium text-amber-300/90 px-1.5 py-px rounded bg-black/40"
+                data-testid={`angle-strength-${row.legId}`}
+                aria-label={`Angle strength ${row.strength}`}
+              >
+                {row.strength}
+              </span>
+              <PickLegRow
+                leg={leg}
+                injuries={badgeInjuries}
+                slate={data.slate as SlateGame[]}
+                myBookie={myBookie}
+                onTap={onLegTap}
+                reasonsAtTip={reasonsAtTip}
+                pricesPending={pricesPending}
+                legSnapshot={data.officialCard?.legSnapshots?.[leg.id]}
+                clvStore={data.clvStore}
+                hideRuleChip
+              />
+            </div>
+          );
+        })}
+      </section>
     </section>
   );
 }

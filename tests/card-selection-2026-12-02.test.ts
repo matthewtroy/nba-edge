@@ -69,23 +69,19 @@ describe("official card selection — 2026-12-02 fixtures", () => {
     }
   });
 
-  it("Longshot builder omits $5+ leg prices (playbook band)", () => {
+  it("Longshot uses $2–$5 playbook angle legs (not DD/TD-only)", () => {
+    const builtLong = built.bets.find((m) => m.type === "longshot");
     const longshotReason =
       built.notBuilt.find((n) => n.type === "longshot")?.reason ?? "";
-    expect(longshotReason).toMatch(/\$2–\$5/);
-    const legsOver5 = pool.filter(
-      (p) =>
-        (p.bestPrice ?? 0) > 5 &&
-        (p.market === "dd" || p.market === "td" || (p.market === "pts" && p.line >= 30))
-    );
-    const builtLong = built.bets.find((m) => m.type === "longshot");
     if (builtLong) {
+      expect(builtLong.legs.length).toBeGreaterThanOrEqual(2);
       for (const id of builtLong.legs) {
         const leg = picks.find((p) => p.id === id);
-        expect((leg?.bestPrice ?? 0) <= 5.01).toBe(true);
+        expect(playFrom(leg!)).not.toBeNull();
       }
+    } else {
+      expect(longshotReason).toMatch(/\$2–\$5|angle legs/i);
     }
-    expect(legsOver5.length).toBeGreaterThan(0);
   });
 
   it("no untagged leg on official multis", () => {

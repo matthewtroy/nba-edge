@@ -5,6 +5,8 @@ import { MAIN_PLAY_HIGH_PROB_P } from "./pricing-config.js";
 import { asBookieLeg } from "./bookie-edge-pool.js";
 import { isSgmMainLine } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { playbookOfficialLegMeetsEdge } from "./playbook-official-eligibility.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
 import {
   getAngleFirstContext,
@@ -40,8 +42,11 @@ export function crossGameHasBookieCoverage(
   if (!crossGameStructuralLeg(leg)) return false;
   const priced = asBookieLeg(leg, bookie, catalog, index);
   if (!priced) return false;
-  const price = priced.bestPrice ?? 0;
   const fairRef = priced.id !== leg.id ? priced : leg;
+  if (playbookPlayFromLeg(leg)) {
+    return playbookOfficialLegMeetsEdge(priced, bookie);
+  }
+  const price = priced.bestPrice ?? 0;
   return price >= edgeFairPrice(fairRef) - 1e-9;
 }
 

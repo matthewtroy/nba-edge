@@ -14,8 +14,9 @@ import {
 export const SGM_BAND_MIN = 7;
 export const SGM_BAND_MAX = 15;
 /** Minimum games with at least one cross leg @ one bookie, or not built. */
-export const CROSS_SGM_MIN_GAMES = 8;
+export const CROSS_SGM_MIN_GAMES = 4;
 export const CROSS_LEGS_PER_GAME = 2;
+export const CROSS_LEGS_PER_GAME_MAX = 3;
 export const SGM_MIN_LEGS = 2;
 export const SGM_MAX_LEGS = 5;
 export const SGM_MIN_LEG_PRICE = 1.3;
@@ -142,8 +143,35 @@ export function pickBestCrossGameLegPair(pool: PickLeg[]): PickLeg[] | null {
   return best?.legs ?? null;
 }
 
-/** Prefer a 2-leg pair; otherwise highest-probability single leg. */
+function pickBestCrossGameTriple(pool: PickLeg[]): PickLeg[] | null {
+  if (pool.length < 3) return null;
+  let best: { legs: PickLeg[]; p: number } | null = null;
+  const cap = Math.min(pool.length, 12);
+  for (let i = 0; i < cap; i++) {
+    for (let j = i + 1; j < cap; j++) {
+      for (let k = j + 1; k < cap; k++) {
+        const trio = [pool[i]!, pool[j]!, pool[k]!];
+        if (multiHasClash(trio)) continue;
+        const p = trio[0]!.probability * trio[1]!.probability * trio[2]!.probability;
+        if (
+          !best ||
+          p > best.p + 1e-12 ||
+          (Math.abs(p - best.p) < 1e-12 &&
+            trio.reduce((s, l) => s + legEdgeDecimal(l), 0) >
+              best.legs.reduce((s, l) => s + legEdgeDecimal(l), 0))
+        ) {
+          best = { legs: trio, p };
+        }
+      }
+    }
+  }
+  return best?.legs ?? null;
+}
+
+/** Prefer a 3-leg trio, then 2-leg pair; otherwise highest-probability single leg. */
 export function pickCrossGameLegsForGame(pool: PickLeg[]): PickLeg[] | null {
+  const triple = pickBestCrossGameTriple(pool);
+  if (triple?.length === CROSS_LEGS_PER_GAME_MAX) return triple;
   const pair = pickBestCrossGameLegPair(pool);
   if (pair?.length === CROSS_LEGS_PER_GAME) return pair;
   if (!pool.length) return null;

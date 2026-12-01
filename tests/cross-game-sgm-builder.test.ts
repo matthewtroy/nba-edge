@@ -8,6 +8,7 @@ import {
   pickBestCrossGameLegPair,
   pickCrossGameLegsForGame,
   CROSS_SGM_MIN_GAMES,
+  CROSS_LEGS_PER_GAME_MAX,
   CROSS_LEGS_PER_GAME,
 } from "../lib/same-game-sgm-search";
 import { buildMultis } from "../lib/multis";
@@ -308,7 +309,7 @@ describe("crossGameSgm builder", () => {
     ).toBe(true);
   });
 
-  it("built cross allows 1–2 legs per game and omits Not included summary", () => {
+  it("built cross allows 1–3 legs per game and omits Not included summary", () => {
     const picks = JSON.parse(
       fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
     ) as PickLeg[];
@@ -334,7 +335,7 @@ describe("crossGameSgm builder", () => {
     }
     for (const n of byGame.values()) {
       expect(n).toBeGreaterThanOrEqual(1);
-      expect(n).toBeLessThanOrEqual(CROSS_LEGS_PER_GAME);
+      expect(n).toBeLessThanOrEqual(CROSS_LEGS_PER_GAME_MAX);
     }
     expect(cross.summary?.includes("Not included")).toBe(false);
     const resolved = cross.legs

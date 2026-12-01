@@ -8,7 +8,7 @@ describe("best line bookie chip UI", () => {
       path.join(process.cwd(), "src/components/PickLegRow.tsx"),
       "utf8"
     );
-    expect(src).toContain("bestLineBookieChip");
+    expect(src).toContain("formatBestVsYourBookieLine");
     expect(src).toContain("BestLineBookieChip");
     expect(
       fs.readFileSync(
