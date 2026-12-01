@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T20:03:47.905Z",
+  "lastUpdated": "2026-12-01T20:19:07.743Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -27,13 +27,13 @@
   "slateTipDate": "2026-12-02",
   "whatChanged": [
     "Josh Hart out → Jalen Brunson +3.2 pts",
-    "Norchad Omier out → Jarrett Allen +2.1 pts",
+    "Norchad Omier out → Tyrese Proctor +2.1 pts",
     "Fred VanVleet out → Jabari Smith Jr. +2.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_00PM.pdf",
-    "reportTime": "2026-12-01T20:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_15PM.pdf",
+    "reportTime": "2026-12-01T20:15:00.000Z",
     "rowsParsed": 80,
     "rowsMatchedToSlate": 71
   },
@@ -63,13 +63,12 @@
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best SGM: Darius Garland edge miss at Betr",
-    "Best SGM: leg fails starter/main-line/Bronze eligibility"
+    "Best SGM: Matas Buzelis edge miss at Sportsbet"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T20:03:48.035Z",
-    "passCount": 4,
-    "failCount": 4,
+    "ranAt": "2026-12-01T20:19:07.895Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -80,8 +79,8 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=3.9"
       },
       "nyk_hart": {
         "pass": true,
