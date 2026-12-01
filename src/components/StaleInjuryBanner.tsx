@@ -1,6 +1,7 @@
 import { injuryStaleAlert } from "@lib/injury-stale-alert";
 import { sweepWatchdogAlert } from "@lib/sweep-watchdog";
 import { slateUnpublishedForSlate } from "@lib/publish-watchdog";
+import { scoutBudgetAdminLine } from "@lib/scout-admin-banner";
 import type { DataBundle } from "../hooks/useData";
 
 export function StaleInjuryBanner({ data }: { data: DataBundle }) {
@@ -14,11 +15,13 @@ export function StaleInjuryBanner({ data }: { data: DataBundle }) {
     now
   );
   const unapplied = data.meta.officialReportUnapplied;
+  const scoutLine = scoutBudgetAdminLine(data.scoutMeta, data.oddsCacheCreditsRemaining);
   if (
     (!alert.stale || !alert.message) &&
     (!sweepAlert.stale || !sweepAlert.message) &&
     !publishAlert.show &&
-    !unapplied
+    !unapplied &&
+    !scoutLine
   ) {
     return null;
   }
@@ -27,6 +30,9 @@ export function StaleInjuryBanner({ data }: { data: DataBundle }) {
       className="mb-3 rounded-lg border border-amber-400/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-100/90"
       data-testid="stale-injury-banner"
     >
+      {scoutLine ? (
+        <p data-testid="scout-budget-banner">{scoutLine}</p>
+      ) : null}
       {sweepAlert.message ? (
         <p data-testid="sweep-stale-banner">{sweepAlert.message}</p>
       ) : null}

@@ -18,6 +18,7 @@ export const DATA_BRANCH_ROOT_FILES = [
   "clv-legs.json",
   "sweep-state.json",
   "sweep-meta.json",
+  "scout-meta.json",
 ] as const;
 
 /** Nested config persisted on the data branch. */

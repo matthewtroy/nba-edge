@@ -1,9 +1,11 @@
-import fs from "fs";
-import path from "path";
 import { loadDataIndexFile } from "./index-guard.js";
 import { loadOfficialCard } from "./official-card.js";
-import { loadScoutMeta, shouldRunScoutThisTick } from "./scout-budget.js";
-import { scoutWindowMinutesLeft, scoutWindowOpenAtSydney, isScoutWindowSydney } from "./scout-window.js";
+import {
+  loadScoutMeta,
+  readOddsCacheCreditsRemaining,
+  shouldRunScoutThisTick,
+} from "./scout-budget.js";
+import { scoutWindowOpenAtSydney, isScoutWindowSydney } from "./scout-window.js";
 import type { ExternalTickContext } from "./ci-external-tick.js";
 
 /** Read data branch checkout for external tick mode (no network). */
@@ -17,8 +19,9 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
   }
   const scoutMeta = loadScoutMeta(dataRoot);
   const openAt = scoutWindowOpenAtSydney(now);
+  const apiRemaining = readOddsCacheCreditsRemaining(dataRoot);
   const scoutBudgetOk =
     isScoutWindowSydney(now, openAt) &&
-    shouldRunScoutThisTick(scoutMeta, now, scoutWindowMinutesLeft(now));
+    shouldRunScoutThisTick(scoutMeta, now, apiRemaining);
   return { nextSlateMissingOfficial, scoutBudgetOk };
 }

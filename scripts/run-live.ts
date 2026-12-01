@@ -1274,7 +1274,9 @@ export async function runLivePipeline(
     const { loadScoutMeta, writeScoutMeta, recordScoutPull, scoutCreditsLogLine } =
       await import("../lib/scout-budget.js");
     const prior = loadScoutMeta(outDir);
-    const next = recordScoutPull(prior, now, lastCreditsUsed);
+    const next = recordScoutPull(prior, now, lastCreditsUsed, {
+      apiCreditsRemaining: cache.creditsRemaining,
+    });
     writeScoutMeta(outDir, next);
     console.log(scoutCreditsLogLine(next, cache));
   }

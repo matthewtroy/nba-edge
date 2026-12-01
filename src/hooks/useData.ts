@@ -23,6 +23,9 @@ import type { ClvStoreFile } from "@lib/clv-store";
 import { CLV_STORE_FILE } from "@lib/clv-store";
 import type { SweepMetaFile } from "@lib/sweep-meta";
 import { SWEEP_META_FILE } from "@lib/sweep-meta";
+import type { ScoutMetaFile } from "@lib/scout-budget";
+import { SCOUT_META_FILE } from "@lib/scout-budget";
+import type { OddsCacheFile } from "@lib/odds-cache-file";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -39,6 +42,8 @@ export interface DataBundle {
   results: ResultsJson | null;
   clvStore: ClvStoreFile | null;
   sweepMeta: SweepMetaFile | null;
+  scoutMeta: ScoutMetaFile | null;
+  oddsCacheCreditsRemaining?: number;
   loading: boolean;
   error?: string;
   errorKind?: DataLoadKind;
@@ -92,6 +97,7 @@ export function useData(selectedDate: string): DataBundle {
     results: null,
     clvStore: null,
     sweepMeta: null,
+    scoutMeta: null,
     loading: true,
   });
 
@@ -143,6 +149,19 @@ export function useData(selectedDate: string): DataBundle {
           sweepMeta = await fetchDataJson<SweepMetaFile>(SWEEP_META_FILE, v);
         } catch {
           sweepMeta = null;
+        }
+        let scoutMeta: ScoutMetaFile | null = null;
+        try {
+          scoutMeta = await fetchDataJson<ScoutMetaFile>(SCOUT_META_FILE, v);
+        } catch {
+          scoutMeta = null;
+        }
+        let oddsCacheCreditsRemaining: number | undefined;
+        try {
+          const oddsCache = await fetchDataJson<OddsCacheFile>("odds-cache.json", v);
+          oddsCacheCreditsRemaining = oddsCache.creditsRemaining;
+        } catch {
+          oddsCacheCreditsRemaining = undefined;
         }
         const { bets, notBuilt } = parseMultisJson(multisRaw);
         let officialCard: OfficialCardFile | null = null;
@@ -214,6 +233,8 @@ export function useData(selectedDate: string): DataBundle {
             results,
             clvStore,
             sweepMeta,
+            scoutMeta,
+            oddsCacheCreditsRemaining,
             loading: false,
           });
         }
@@ -251,6 +272,7 @@ export function useData(selectedDate: string): DataBundle {
               results: null,
               clvStore: null,
               sweepMeta: null,
+              scoutMeta: null,
               loading: false,
               previewSlate: true,
             });
