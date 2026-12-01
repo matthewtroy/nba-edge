@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T15:05:36.840Z",
+  "lastUpdated": "2026-12-01T15:19:28.832Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -82,10 +82,10 @@
     "Norchad Omier out → Tyrese Proctor +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_10_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_10_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_10_00AM.pdf",
-    "reportTime": "2026-12-01T15:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_10_15AM.pdf",
+    "reportTime": "2026-12-01T15:15:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 68
   },
@@ -117,9 +117,9 @@
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T15:05:36.977Z",
-    "passCount": 2,
-    "failCount": 6,
+    "ranAt": "2026-12-01T15:19:28.993Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -130,12 +130,12 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=2.7"
+        "pass": true,
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=2.8"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.9"
       },
       "grimes_reaves": {
         "pass": false,
