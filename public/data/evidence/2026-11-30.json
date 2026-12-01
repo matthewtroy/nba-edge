@@ -1,9 +1,9 @@
 {
   "slateDate": "2026-11-30",
-  "writtenAt": "2026-11-30T23:03:23.081Z",
+  "writtenAt": "2026-12-01T08:59:15.895Z",
   "pitOk": true,
   "pitViolations": [],
-  "legCount": 2465,
+  "legCount": 2486,
   "note": "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.",
   "valueOnly": {
     "ABSENCE": {
@@ -64,11 +64,11 @@
       "clvAvg": 0
     },
     "PRICE_ONLY": {
-      "legs": 2375,
-      "hits": 861,
-      "hitRate": 0.3625263157894737,
-      "avgModelP": 0.3719061052631581,
-      "roi": -534.51,
+      "legs": 2396,
+      "hits": 879,
+      "hitRate": 0.3668614357262103,
+      "avgModelP": 0.37167320534223725,
+      "roi": -513.03,
       "clvSamples": 0,
       "clvAvg": 0
     }
@@ -77,22 +77,22 @@
     {
       "bucket": "PRICE_ONLY",
       "market": "pts",
-      "legs": 717,
-      "hits": 253,
-      "hitRate": 0.3528591352859135,
-      "avgModelP": 0.3994672245467232,
-      "roi": -142.99,
+      "legs": 724,
+      "hits": 258,
+      "hitRate": 0.356353591160221,
+      "avgModelP": 0.3991284530386747,
+      "roi": -138.44,
       "clvSamples": 0,
       "clvAvg": 0
     },
     {
       "bucket": "PRICE_ONLY",
       "market": "reb",
-      "legs": 546,
-      "hits": 216,
-      "hitRate": 0.3956043956043956,
-      "avgModelP": 0.3945018315018313,
-      "roi": -133.33000000000004,
+      "legs": 556,
+      "hits": 225,
+      "hitRate": 0.40467625899280574,
+      "avgModelP": 0.3945773381294963,
+      "roi": -120.40000000000003,
       "clvSamples": 0,
       "clvAvg": 0
     },
@@ -110,22 +110,22 @@
     {
       "bucket": "PRICE_ONLY",
       "market": "3pm",
-      "legs": 603,
-      "hits": 227,
-      "hitRate": 0.37645107794361526,
-      "avgModelP": 0.3590961857379767,
-      "roi": -122.57000000000001,
+      "legs": 606,
+      "hits": 230,
+      "hitRate": 0.3795379537953795,
+      "avgModelP": 0.35817821782178205,
+      "roi": -119.57000000000001,
       "clvSamples": 0,
       "clvAvg": 0
     },
     {
       "bucket": "PRICE_ONLY",
       "market": "q1reb",
-      "legs": 103,
-      "hits": 43,
-      "hitRate": 0.4174757281553398,
-      "avgModelP": 0.319252427184466,
-      "roi": -17,
+      "legs": 104,
+      "hits": 44,
+      "hitRate": 0.4230769230769231,
+      "avgModelP": 0.3180384615384615,
+      "roi": -16,
       "clvSamples": 0,
       "clvAvg": 0
     },

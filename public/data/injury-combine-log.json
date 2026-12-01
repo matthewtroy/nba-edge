@@ -382,6 +382,48 @@
       "appliedBoost": 0.8,
       "loggedAt": "2026-11-30T23:02:41.253Z",
       "actualStat": 11
+    },
+    {
+      "slateDate": "2026-12-02",
+      "playerId": "5023693",
+      "playerName": "Tyrese Proctor",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 2.1
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-01T08:58:43.106Z",
+      "actualStat": 10
+    },
+    {
+      "slateDate": "2026-12-02",
+      "playerId": "5041951",
+      "playerName": "Meleek Thomas",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-01T08:58:43.106Z",
+      "actualStat": 18
     }
   ]
 }
