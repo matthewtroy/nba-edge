@@ -401,7 +401,7 @@
       "jointN": 3,
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-01T20:48:52.704Z",
+      "loggedAt": "2026-12-01T21:18:41.110Z",
       "actualStat": 10
     },
     {
@@ -422,7 +422,7 @@
       "jointN": 3,
       "combinedBoost": 1,
       "appliedBoost": 1,
-      "loggedAt": "2026-12-01T20:48:52.704Z",
+      "loggedAt": "2026-12-01T21:18:41.110Z",
       "actualStat": 18
     },
     {
@@ -442,7 +442,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-01T20:48:53.860Z",
+      "loggedAt": "2026-12-01T21:18:42.257Z",
       "actualStat": 16
     },
     {
@@ -462,7 +462,7 @@
       "method": "sum",
       "combinedBoost": 2.1,
       "appliedBoost": 2.1,
-      "loggedAt": "2026-12-01T20:48:52.705Z",
+      "loggedAt": "2026-12-01T21:18:41.110Z",
       "actualStat": 21
     },
     {
@@ -482,7 +482,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-12-01T20:48:52.704Z",
+      "loggedAt": "2026-12-01T21:18:41.109Z",
       "actualStat": 3
     },
     {
@@ -502,7 +502,7 @@
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-12-01T20:48:52.705Z"
+      "loggedAt": "2026-12-01T21:18:41.110Z"
     },
     {
       "slateDate": "2026-12-03",
@@ -521,7 +521,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-01T20:49:07.706Z",
+      "loggedAt": "2026-12-01T21:18:55.701Z",
       "actualStat": 16
     },
     {
@@ -535,13 +535,13 @@
           "playerName": "Josh Hart",
           "stat": "pts",
           "n": 3,
-          "individualEffect": 5.4
+          "individualEffect": 3.2
         }
       ],
       "method": "sum",
-      "combinedBoost": 5.4,
-      "appliedBoost": 5.4,
-      "loggedAt": "2026-12-01T21:04:14.474Z",
+      "combinedBoost": 3.2,
+      "appliedBoost": 3.2,
+      "loggedAt": "2026-12-01T21:18:43.579Z",
       "actualStat": 27
     },
     {
@@ -555,13 +555,13 @@
           "playerName": "Josh Hart",
           "stat": "pts",
           "n": 2,
-          "individualEffect": 4.4
+          "individualEffect": 1.6
         }
       ],
       "method": "sum",
-      "combinedBoost": 4.4,
-      "appliedBoost": 4.4,
-      "loggedAt": "2026-12-01T21:04:14.474Z",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-01T21:18:43.579Z",
       "actualStat": 19
     },
     {
@@ -575,13 +575,13 @@
           "playerName": "Josh Hart",
           "stat": "pts",
           "n": 3,
-          "individualEffect": 5.4
+          "individualEffect": 3.2
         }
       ],
       "method": "sum",
-      "combinedBoost": 5.4,
-      "appliedBoost": 5.4,
-      "loggedAt": "2026-12-01T21:04:30.227Z",
+      "combinedBoost": 3.2,
+      "appliedBoost": 3.2,
+      "loggedAt": "2026-12-01T21:18:56.040Z",
       "actualStat": 27
     },
     {
@@ -595,14 +595,34 @@
           "playerName": "Josh Hart",
           "stat": "pts",
           "n": 2,
-          "individualEffect": 4.4
+          "individualEffect": 1.6
         }
       ],
       "method": "sum",
-      "combinedBoost": 4.4,
-      "appliedBoost": 4.4,
-      "loggedAt": "2026-12-01T21:04:30.227Z",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-01T21:18:56.040Z",
       "actualStat": 19
+    },
+    {
+      "slateDate": "2026-12-02",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4066211",
+          "playerName": "Robert Williams III",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-01T21:18:45.664Z",
+      "actualStat": 18
     }
   ]
 }

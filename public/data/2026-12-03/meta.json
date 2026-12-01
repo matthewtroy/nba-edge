@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:04:47.810Z",
+  "lastUpdated": "2026-12-01T21:19:10.269Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -27,9 +27,9 @@
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): top modeled delta +1.3 pts on Darius Garland (below display threshold)",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
-    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -74,8 +74,8 @@
     "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 224,
-  "modelSanityFailures": 56,
-  "formGuardExcludedCount": 489,
+  "modelSanityFailures": 43,
+  "formGuardExcludedCount": 516,
   "gameOddsPriceAge": {
     "401910076": "Prices from 1:17 am",
     "401910077": "Prices from 1:17 am",
@@ -91,40 +91,40 @@
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
-    "Josh Hart out → Jalen Brunson +5.4 pts",
-    "Yanic Konan Niederhauser out → Rui Hachimura +1.6 pts"
+    "Josh Hart out → Jalen Brunson +3.2 pts",
+    "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_00PM.pdf",
-    "reportTime": "2026-12-01T21:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_15PM.pdf",
+    "reportTime": "2026-12-01T21:15:00.000Z",
     "rowsParsed": 80,
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 556,
+      "total": 580,
       "priced": 0
     },
     "reb": {
-      "total": 491,
+      "total": 523,
       "priced": 0
     },
     "3pm": {
-      "total": 636,
+      "total": 641,
       "priced": 0
     },
     "ast": {
-      "total": 340,
+      "total": 362,
       "priced": 0
     },
     "q1reb": {
-      "total": 128,
+      "total": 140,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T21:04:47.966Z",
+    "ranAt": "2026-12-01T21:19:10.389Z",
     "passCount": 7,
     "failCount": 1,
     "checks": {
@@ -154,7 +154,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=4.1 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
