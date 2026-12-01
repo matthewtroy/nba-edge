@@ -203,7 +203,7 @@ function frozenOfficialSlatePicks(dataDir: string): PickLeg[] | null {
 }
 
 describe("2026-11-28 cross gate (public data)", () => {
-  const DATA = path.join(process.cwd(), "public/data/2026-11-28");
+  const DATA = fixtureSlateDir("2026-11-28");
 
   it("Hayes reb5 and Braun pts10 qualify at Ladbrokes", () => {
     const picks = frozenOfficialSlatePicks(DATA);

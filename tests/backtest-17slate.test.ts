@@ -13,7 +13,7 @@ import path from "path";
 import fs from "fs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const dataRoot = path.join(root, "public/data");
+const dataRoot = process.env.BACKTEST_DATA_ROOT ?? path.join(root, "public/data");
 
 describe("backtest 17-slate analysis", () => {
   afterEach(async () => {
@@ -21,6 +21,7 @@ describe("backtest 17-slate analysis", () => {
     clearBacktestArmOverrides();
   });
   it("lists full-window slates with history odds Oct 21–Nov 29", () => {
+    if (!fs.existsSync(dataRoot)) return;
     const range = resolveBackfillRange({ from: BACKTEST_17_FROM, to: BACKTEST_17_TO });
     if ("error" in range) throw new Error(range.error);
     const dates = backtest17SlateDates(dataRoot);

@@ -60,7 +60,7 @@ describe("builder matches gate — booster and longshot", () => {
   });
 
   it("2026-11-28 fixture: booster builds or notBuilt reports legs tried", () => {
-    const dir = path.join(process.cwd(), "public/data/2026-11-28");
+    const dir = path.join(process.cwd(), "tests/fixtures/2026-11-28");
     const picksPath = path.join(dir, "picks.json");
     const metaPath = path.join(dir, "meta.json");
     if (!fs.existsSync(picksPath) || !fs.existsSync(metaPath)) {

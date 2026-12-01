@@ -23,9 +23,10 @@ import {
   summarizeEventMarketProbe,
 } from "../lib/odds-market-probe";
 import { probDoubleDouble } from "../lib/distributions";
-import { runOfflineSlate, fromDataBranch } from "../lib/model-calibration-offline";
+import { runOfflineSlate } from "../lib/model-calibration-offline";
 import type { GameLogCacheFile } from "../lib/game-log-cache";
 import { ensureSupportivePicks } from "./helpers/supportive-picks";
+import { offlineSlateFixtureRoot } from "./public-data-fixture";
 
 const DATE = "2026-11-30";
 
@@ -244,13 +245,11 @@ describe("DD model method", () => {
 
 describe("30 Nov offline replay", () => {
   it("rebuilds multis without odds pull", () => {
-    let cache: GameLogCacheFile;
-    try {
-      cache = JSON.parse(fromDataBranch("public/data/game-log-cache.json")) as GameLogCacheFile;
-    } catch {
-      return;
-    }
-    const { picks, slate } = runOfflineSlate(DATE, cache);
+    const dataRoot = offlineSlateFixtureRoot(DATE);
+    const cachePath = path.join(dataRoot, "game-log-cache.json");
+    if (!fs.existsSync(cachePath)) return;
+    const cache = JSON.parse(fs.readFileSync(cachePath, "utf8")) as GameLogCacheFile;
+    const { picks, slate } = runOfflineSlate(DATE, cache, { dataRoot });
     const { bets, notBuilt } = buildMultis(
       ensureSupportivePicks(picks),
       slate.length,

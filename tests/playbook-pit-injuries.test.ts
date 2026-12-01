@@ -13,7 +13,9 @@ import {
 } from "../lib/historical-injury-report-pit";
 import { publishCutoffForSlate } from "../lib/historical-injury-backfill";
 import { BACKTEST_REPO_ROOT } from "../lib/backtest-data-read";
-import { fromDataBranch } from "../lib/model-calibration-offline";
+import fs from "fs";
+import path from "path";
+import { fixtureSlateDir } from "./public-data-fixture";
 
 describe("playbook PIT injuries", () => {
   it("ignores injury reports published after Sydney cutoff (leakage)", () => {
@@ -66,7 +68,9 @@ describe("playbook PIT injuries", () => {
       return;
     }
 
-    const final = JSON.parse(fromDataBranch(`public/data/${slateDate}/injuries.json`)) as InjuryEntry[];
+    const injPath = path.join(fixtureSlateDir(slateDate), "injuries.json");
+    if (!fs.existsSync(injPath)) return;
+    const final = JSON.parse(fs.readFileSync(injPath, "utf8")) as InjuryEntry[];
     const snapshotOutNames = new Set(
       pit.injuries.filter((i) => isOutOrDoubtful(i.status)).map((i) => i.playerName)
     );

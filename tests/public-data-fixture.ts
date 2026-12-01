@@ -9,6 +9,11 @@ export function fixtureSlateDir(date: string): string {
   return path.join(fixtureRoot, date);
 }
 
+/** Offline `runOfflineSlate` bundle: `<dir>/<date>/{slate,picks,injuries}.json` + `game-log-cache.json`. */
+export function offlineSlateFixtureRoot(date: string): string {
+  return path.join(fixtureRoot, `offline-${date}`);
+}
+
 export function defaultPublishedDate(): string {
   const index = JSON.parse(fs.readFileSync(dataIndexPath, "utf8")) as { defaultDate: string };
   return index.defaultDate;

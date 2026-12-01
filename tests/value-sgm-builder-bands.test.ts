@@ -9,10 +9,12 @@ import {
 import { buildGameSgmCard, isGameSgmCard } from "../lib/game-sgm-builder";
 import type { SlateGame } from "../lib/types";
 import { gameSgmRulesForFilter } from "../lib/games-sgm";
+import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { freezeGamesSgms } from "../lib/games-sgm-freeze";
 import type { SlateGame as Slate } from "../lib/types";
 import { filterPicksWithSupportiveReasons } from "../lib/picks-supportive-filter";
+import { fixtureSlateDir } from "./public-data-fixture";
 
 const game: SlateGame = {
   id: "g1",
@@ -124,8 +126,8 @@ describe("Value SGM builder bands", () => {
 
   const slateDataRoot =
     process.env.PIPELINE_DATA_ROOT ??
-    (existsSync("public/data/2026-11-28/slate.json")
-      ? "public/data/2026-11-28"
+    (existsSync(path.join(fixtureSlateDir("2026-11-28"), "slate.json"))
+      ? fixtureSlateDir("2026-11-28")
       : "");
 
   it.skipIf(!slateDataRoot)(

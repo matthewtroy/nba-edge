@@ -9,6 +9,7 @@ import { buildMultis } from "../lib/multis";
 import { fillMissingMultisFromCache } from "../lib/fill-missing-multis";
 import { DOUBLE_UP_MAX, DOUBLE_UP_MIN } from "../lib/pricing-config";
 import type { MultiBet, PickLeg, SlateGame } from "../lib/types";
+import { fixtureSlateDir } from "./public-data-fixture";
 
 function leg(
   id: string,
@@ -188,15 +189,9 @@ describe("multi gate fallback + fill_missing", () => {
     expect(src).not.toMatch(/fetchOdds|pullBudgetedOdds|ODDS_API/);
   });
 
-  it("2026-11-30 data branch rebuild drops zero gate violations", () => {
-    const picksPath = path.join(process.cwd(), "fixtures/2026-11-30/picks.json");
-    if (!fs.existsSync(picksPath)) {
-      const raw = path.join(process.cwd(), "public/data/2026-11-30/picks.json");
-      if (!fs.existsSync(raw)) return;
-    }
-    const file = fs.existsSync(picksPath)
-      ? picksPath
-      : path.join(process.cwd(), "public/data/2026-11-30/picks.json");
+  it("2026-11-30 fixture rebuild drops zero gate violations", () => {
+    const file = path.join(fixtureSlateDir("2026-11-30"), "picks.json");
+    if (!fs.existsSync(file)) return;
     const picks = JSON.parse(fs.readFileSync(file, "utf8")) as PickLeg[];
     const slateSize = new Set(picks.map((p) => p.gameId)).size;
     const { gateViolations, bets } = buildMultis(picks, slateSize);
