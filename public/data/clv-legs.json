@@ -3827,16 +3827,14 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.555,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4684806-reb-5": {
@@ -3849,16 +3847,14 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.271,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4684806-reb-7": {
@@ -3871,16 +3867,14 @@
       "tags": [
         "boards shared",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.079,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4684806-3pm-1": {
@@ -3947,11 +3941,13 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ],
       "tags": [
         "High probability",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R7"
       ]
     },
     "4065733-reb-3": {
@@ -15037,8 +15033,7 @@
       "publishedBookie": "SportsBet",
       "openPrice": 1.12,
       "tags": [
-        "High probability",
-        "playbook:R7"
+        "High probability"
       ],
       "tier": "none",
       "market": "pts",
@@ -15046,8 +15041,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "3934672-pts-25": {
@@ -15062,11 +15056,7 @@
       "probability": 0.634,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
-      ],
-      "tags": [
-        "playbook:R7"
+        "picks"
       ]
     },
     "3934672-pts-30": {
@@ -15081,12 +15071,10 @@
       "probability": 0.366,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ],
       "tags": [
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ]
     },
     "3934672-pts-35": {
@@ -15101,12 +15089,10 @@
       "probability": 0.152,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ],
       "tags": [
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ]
     },
     "3934672-pts-40": {
@@ -45536,8 +45522,7 @@
       "openPrice": 1.03,
       "tags": [
         "High probability",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Check news"
       ],
       "tier": "none",
       "market": "pts",
@@ -45545,8 +45530,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4871145-pts-10": {
@@ -45558,9 +45542,8 @@
       "openPrice": 1.35,
       "tags": [
         "High probability",
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
@@ -45568,8 +45551,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4871145-pts-15": {
@@ -45582,9 +45564,8 @@
       "tags": [
         "Model capped",
         "Value",
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ],
       "tier": "bronze",
       "market": "pts",
@@ -45593,8 +45574,7 @@
       "groups": [
         "picks",
         "value",
-        "gamesSgm",
-        "playbook"
+        "gamesSgm"
       ]
     },
     "4871145-pts-20": {
@@ -45607,9 +45587,8 @@
       "tags": [
         "Model capped",
         "Value",
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
@@ -45617,8 +45596,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "playbook"
+        "value"
       ]
     },
     "4871145-pts-25": {
@@ -45631,17 +45609,14 @@
       "tags": [
         "Check prices",
         "Check news",
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
       "probability": 0.258,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4871145-reb-3": {
@@ -45654,10 +45629,9 @@
       "tags": [
         "High probability",
         "boards shared",
+        "Check news",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R2",
-        "absence-freshness:ESTABLISHED"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
@@ -45665,8 +45639,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4871145-reb-5": {
@@ -45678,18 +45651,16 @@
       "openPrice": 1.32,
       "tags": [
         "boards shared",
+        "Check news",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R2",
-        "absence-freshness:ESTABLISHED"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.558,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4871145-reb-7": {
@@ -45701,18 +45672,16 @@
       "openPrice": 2.15,
       "tags": [
         "boards shared",
+        "Check news",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R2",
-        "absence-freshness:ESTABLISHED"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
       "probability": 0.348,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4871145-reb-10": {
@@ -45725,9 +45694,8 @@
       "tags": [
         "boards shared",
         "Value",
-        "Opponent size",
-        "playbook:R2",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Opponent size"
       ],
       "tier": "none",
       "market": "reb",
@@ -45735,8 +45703,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "playbook"
+        "value"
       ]
     },
     "4871145-ast-7": {
@@ -45748,9 +45715,8 @@
       "openPrice": 1.2,
       "tags": [
         "High probability",
-        "Bookie disagreement",
-        "playbook:R4",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "ast",
@@ -45759,8 +45725,7 @@
       "groups": [
         "picks",
         "officialCard",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4871145-ast-10": {
@@ -45776,12 +45741,10 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "gamesSgm",
-        "playbook"
+        "gamesSgm"
       ],
       "tags": [
-        "playbook:R4",
-        "absence-freshness:ESTABLISHED"
+        "Check news"
       ]
     },
     "4871145-3pm-1": {
@@ -45796,13 +45759,11 @@
       "probability": 0.512,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ],
       "tags": [
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ]
     },
     "2990984-pts-5": {
@@ -48373,8 +48334,7 @@
       "openPrice": 1.11,
       "tags": [
         "High probability",
-        "playbook:R4",
-        "absence-freshness:ESTABLISHED"
+        "Check news"
       ],
       "tier": "none",
       "market": "ast",
@@ -48382,8 +48342,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4871145-ast-13": {
@@ -48396,9 +48355,8 @@
       "tags": [
         "Check prices",
         "Value",
-        "Bookie disagreement",
-        "playbook:R4",
-        "absence-freshness:ESTABLISHED"
+        "Check news",
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "ast",
@@ -48406,8 +48364,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "playbook"
+        "value"
       ]
     },
     "3147657-ast-7": {
@@ -48998,5 +48955,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T17:03:53.160Z"
+  "updatedAt": "2026-12-01T17:18:36.227Z"
 }
