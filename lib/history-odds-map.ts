@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { atomicWriteJsonSync } from "./atomic-json.js";
-import { tryFromDataBranch } from "./backtest-data-read.js";
+import { BACKTEST_REPO_ROOT, tryFromDataBranch } from "./backtest-data-read.js";
 import type { HistoryOddsQuote } from "./history-odds-quote.js";
 import { normalizeHistoryOddsMap } from "./history-odds-quote.js";
 
@@ -29,6 +29,8 @@ export function historyOddsAbsPath(dataRoot: string, dateYmd: string): string {
 
 export function historyOddsExists(dataRoot: string, dateYmd: string): boolean {
   if (fs.existsSync(historyOddsAbsPath(dataRoot, dateYmd))) return true;
+  const repoData = path.join(BACKTEST_REPO_ROOT, "public/data");
+  if (path.resolve(dataRoot) !== path.resolve(repoData)) return false;
   return tryFromDataBranch(`public/data/history/${dateYmd}/odds.json`) != null;
 }
 

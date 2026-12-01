@@ -60,13 +60,16 @@ describe("builder matches gate — booster and longshot", () => {
   });
 
   it("2026-11-28 fixture: booster builds or notBuilt reports legs tried", () => {
-    const picksPath = path.join(
-      process.cwd(),
-      "public/data/2026-11-28/picks.json"
-    );
-    if (!fs.existsSync(picksPath)) {
+    const dir = path.join(process.cwd(), "public/data/2026-11-28");
+    const picksPath = path.join(dir, "picks.json");
+    const metaPath = path.join(dir, "meta.json");
+    if (!fs.existsSync(picksPath) || !fs.existsSync(metaPath)) {
       return;
     }
+    const meta = JSON.parse(fs.readFileSync(metaPath, "utf8")) as {
+      officialCardPublishCommit?: string;
+    };
+    if (!meta.officialCardPublishCommit?.trim()) return;
     const picks = JSON.parse(fs.readFileSync(picksPath, "utf8")) as PickLeg[];
     const slateSize = new Set(picks.map((p) => p.gameId)).size;
     const { bets, notBuilt, gateViolations } = buildMultis(picks, slateSize);

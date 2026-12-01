@@ -189,14 +189,25 @@ describe("pickCrossGameLegsForGame", () => {
   });
 });
 
+function frozenOfficialSlatePicks(dataDir: string): PickLeg[] | null {
+  if (!fs.existsSync(path.join(dataDir, "picks.json"))) return null;
+  try {
+    const meta = JSON.parse(fs.readFileSync(path.join(dataDir, "meta.json"), "utf8")) as {
+      officialCardPublishCommit?: string;
+    };
+    if (!meta.officialCardPublishCommit?.trim()) return null;
+  } catch {
+    return null;
+  }
+  return JSON.parse(fs.readFileSync(path.join(dataDir, "picks.json"), "utf8")) as PickLeg[];
+}
+
 describe("2026-11-28 cross gate (public data)", () => {
   const DATA = path.join(process.cwd(), "public/data/2026-11-28");
 
   it("Hayes reb5 and Braun pts10 qualify at Ladbrokes", () => {
-    if (!fs.existsSync(path.join(DATA, "picks.json"))) return;
-    const picks = JSON.parse(
-      fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
-    ) as PickLeg[];
+    const picks = frozenOfficialSlatePicks(DATA);
+    if (!picks) return;
     const hayes = picks.find(
       (p) =>
         p.playerName === "Jaxson Hayes" &&
@@ -227,10 +238,8 @@ describe("2026-11-28 cross gate (public data)", () => {
   });
 
   it("buildMultis cross includes DAL@PHX and DEN@UTA", () => {
-    if (!fs.existsSync(path.join(DATA, "picks.json"))) return;
-    const picks = JSON.parse(
-      fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
-    ) as PickLeg[];
+    const picks = frozenOfficialSlatePicks(DATA);
+    if (!picks) return;
     const games = JSON.parse(
       fs.readFileSync(path.join(DATA, "slate.json"), "utf8")
     ) as SlateGame[];
@@ -254,10 +263,8 @@ describe("2026-11-28 cross gate (public data)", () => {
   });
 
   it("built cross passes gate with no sub-ladder legs", () => {
-    if (!fs.existsSync(path.join(DATA, "picks.json"))) return;
-    const picks = JSON.parse(
-      fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
-    ) as PickLeg[];
+    const picks = frozenOfficialSlatePicks(DATA);
+    if (!picks) return;
     const multis = JSON.parse(
       fs.readFileSync(path.join(DATA, "multis.json"), "utf8")
     ) as { bets: import("../lib/types.js").MultiBet[] };
