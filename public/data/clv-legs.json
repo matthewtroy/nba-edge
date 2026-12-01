@@ -2193,10 +2193,9 @@
       "tier": "radiant",
       "market": "pts",
       "probability": 0.648,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value",
         "gamesSgm"
       ]
@@ -2214,10 +2213,9 @@
       "tier": "none",
       "market": "pts",
       "probability": 0.286,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value"
       ]
     },
@@ -4277,14 +4275,12 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ],
       "tags": [
         "High probability",
         "Check news",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ]
     },
     "4903027-pts-20": {
@@ -4300,14 +4296,12 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "playbook"
+        "value"
       ],
       "tags": [
         "Model capped",
         "Value",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ]
     },
     "4903027-reb-5": {
@@ -4320,8 +4314,7 @@
       "tags": [
         "High probability",
         "Opponent size",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "reb",
@@ -4329,8 +4322,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "playbook"
+        "highProbability"
       ]
     },
     "4903027-reb-7": {
@@ -4345,12 +4337,10 @@
       "probability": 0.545,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ],
       "tags": [
-        "Opponent size",
-        "playbook:R7"
+        "Opponent size"
       ]
     },
     "4903027-reb-10": {
@@ -4366,13 +4356,11 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "playbook"
+        "value"
       ],
       "tags": [
         "Value",
-        "Opponent size",
-        "playbook:R7"
+        "Opponent size"
       ]
     },
     "4903027-ast-3": {
@@ -9297,7 +9285,6 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "gamesSgm",
         "playbook"
       ],
       "tags": [
@@ -9358,7 +9345,6 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "gamesSgm",
         "playbook"
       ],
       "tags": [
@@ -10310,7 +10296,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "3155526-3pm-1": {
@@ -10928,8 +10915,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "gamesSgm"
+        "highProbability"
       ]
     },
     "4066383-reb-3": {
@@ -11028,8 +11014,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "gamesSgm"
+        "value"
       ]
     },
     "4066383-3pm-1": {
@@ -11085,7 +11070,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ],
       "tags": [
         "Value"
@@ -11107,8 +11093,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value",
-        "gamesSgm"
+        "value"
       ]
     },
     "4278585-pts-20": {
@@ -16188,10 +16173,9 @@
       "tier": "radiant",
       "market": "pts",
       "probability": 0.554,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value",
         "gamesSgm"
       ]
@@ -16620,10 +16604,9 @@
       "tier": "diamond",
       "market": "pts",
       "probability": 0.639,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value",
         "gamesSgm"
       ]
@@ -16642,11 +16625,11 @@
       "tier": "diamond",
       "market": "pts",
       "probability": 0.395,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "4433134-pts-35": {
@@ -17761,7 +17744,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "4395724-3pm-1": {
@@ -19678,7 +19662,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "5081727-pts-20": {
@@ -25830,7 +25815,8 @@
       "probability": 0.62,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "gamesSgm"
       ]
     },
     "4397002-3pm-3": {
@@ -26646,7 +26632,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "4431671-ast-3": {
@@ -26686,7 +26673,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "4431671-3pm-1": {
@@ -26721,7 +26709,8 @@
       "probability": 0.272,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "gamesSgm"
       ]
     },
     "4431671-3pm-4": {
@@ -30402,7 +30391,8 @@
       "probability": 0.346,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "gamesSgm"
       ]
     },
     "4684272-pts-20": {
@@ -30661,13 +30651,11 @@
       "probability": 0.264,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ],
       "tags": [
         "Model capped",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ]
     },
     "4781746-pts-10": {
@@ -41986,8 +41974,7 @@
       "probability": 0.066,
       "officialBet": false,
       "groups": [
-        "picks",
-        "gamesSgm"
+        "picks"
       ]
     },
     "3945274-pts-20": {
@@ -42548,7 +42535,8 @@
       "probability": 0.634,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "gamesSgm"
       ]
     },
     "3149673-pts-25": {
@@ -42660,7 +42648,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "3149673-3pm-1": {
@@ -44722,16 +44711,14 @@
       "tags": [
         "Model capped",
         "Check prices",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
       "probability": 0.209,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4903027-pts-35": {
@@ -44743,16 +44730,14 @@
       "openPrice": 10,
       "tags": [
         "Check prices",
-        "Bookie disagreement",
-        "playbook:R7"
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
       "probability": 0.207,
       "officialBet": false,
       "groups": [
-        "picks",
-        "playbook"
+        "picks"
       ]
     },
     "4903027-3pm-3": {
@@ -45700,9 +45685,10 @@
       "tier": "bronze",
       "market": "pts",
       "probability": 0.588,
-      "officialBet": false,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "value",
         "gamesSgm",
         "playbook"
@@ -46015,10 +46001,9 @@
       "tier": "none",
       "market": "pts",
       "probability": 0.715,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value",
         "gamesSgm"
       ]
@@ -46215,10 +46200,9 @@
       "tier": "diamond",
       "market": "pts",
       "probability": 0.585,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value",
         "gamesSgm"
       ]
@@ -47069,8 +47053,7 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability",
-        "gamesSgm"
+        "highProbability"
       ]
     },
     "4396993-pts-20": {
@@ -47090,8 +47073,7 @@
       "probability": 0.49,
       "officialBet": false,
       "groups": [
-        "picks",
-        "gamesSgm"
+        "picks"
       ]
     },
     "4396993-pts-25": {
@@ -47127,10 +47109,9 @@
       "tier": "none",
       "market": "pts",
       "probability": 0.079,
-      "officialBet": true,
+      "officialBet": false,
       "groups": [
         "picks",
-        "officialCard",
         "value"
       ]
     },
@@ -47176,7 +47157,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "value"
+        "value",
+        "gamesSgm"
       ]
     },
     "4396993-ast-5": {
@@ -47217,8 +47199,7 @@
       "probability": 0.707,
       "officialBet": false,
       "groups": [
-        "picks",
-        "gamesSgm"
+        "picks"
       ]
     },
     "4396993-ast-10": {
@@ -47238,8 +47219,7 @@
       "probability": 0.357,
       "officialBet": false,
       "groups": [
-        "picks",
-        "gamesSgm"
+        "picks"
       ]
     },
     "4396993-3pm-1": {
@@ -48634,5 +48614,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T14:20:09.393Z"
+  "updatedAt": "2026-12-01T14:44:29.801Z"
 }

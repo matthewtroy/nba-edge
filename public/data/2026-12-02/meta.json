@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T14:20:06.838Z",
+  "lastUpdated": "2026-12-01T14:44:15.590Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -67,19 +67,6 @@
   "modelSanityChecked": 158,
   "modelSanityFailures": 62,
   "formGuardExcludedCount": 452,
-  "gameOddsLabels": {
-    "401910076": "No bookie prices pulled for this game (no strong angle)",
-    "401910077": "No bookie prices pulled for this game (no strong angle)",
-    "401910078": "No bookie prices pulled for this game (no strong angle)",
-    "401910079": "No bookie prices pulled for this game (no strong angle)",
-    "401910080": "No bookie prices pulled for this game (no strong angle)",
-    "401910081": "No bookie prices pulled for this game (no strong angle)",
-    "401910082": "No bookie prices pulled for this game (no strong angle)",
-    "401910083": "No bookie prices pulled for this game (no strong angle)",
-    "401910084": "No bookie prices pulled for this game (no strong angle)",
-    "401910085": "No bookie prices pulled for this game (no strong angle)",
-    "401910088": "No bookie prices pulled for this game (no strong angle)"
-  },
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -95,10 +82,10 @@
     "Norchad Omier out → Jarrett Allen +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_15AM.pdf",
-    "reportTime": "2026-12-01T14:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_30AM.pdf",
+    "reportTime": "2026-12-01T14:30:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 68
   },
@@ -115,17 +102,17 @@
       "total": 297,
       "priced": 199
     },
-    "3pm": {
-      "total": 433,
-      "priced": 357
-    },
     "q1reb": {
       "total": 95,
       "priced": 0
+    },
+    "3pm": {
+      "total": 433,
+      "priced": 357
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T14:20:06.973Z",
+    "ranAt": "2026-12-01T14:44:15.687Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
@@ -163,10 +150,12 @@
       }
     }
   },
-  "draftCard": {
+  "officialCard": {
+    "lockedAt": "2026-12-01T14:43:17.966Z",
+    "publishedAt": "2026-12-01T11:24:59.225Z",
+    "republishedAt": "2026-12-01T14:43:17.966Z",
     "slateDate": "2026-12-02",
-    "scoutedAt": "2026-12-01T14:17:54.951Z",
-    "draft": true
+    "bookie": "PointsBet"
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 10:24pm",
