@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T14:44:27.272Z",
+  "lastUpdated": "2026-12-01T14:49:26.321Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -92,18 +92,14 @@
     "Spencer Jones out → Jamal Murray +4.6 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_45AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_30AM.pdf",
-    "reportTime": "2026-12-01T14:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_45AM.pdf",
+    "reportTime": "2026-12-01T14:45:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
-    "ast": {
-      "total": 364,
-      "priced": 0
-    },
     "pts": {
       "total": 574,
       "priced": 0
@@ -119,10 +115,14 @@
     "q1reb": {
       "total": 141,
       "priced": 0
+    },
+    "ast": {
+      "total": 364,
+      "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T14:44:27.384Z",
+    "ranAt": "2026-12-01T14:49:26.465Z",
     "passCount": 6,
     "failCount": 2,
     "checks": {
@@ -132,11 +132,11 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
