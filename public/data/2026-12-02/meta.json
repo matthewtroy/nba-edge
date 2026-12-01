@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:33:53.525Z",
+  "lastUpdated": "2026-12-01T21:49:29.828Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -13,7 +13,7 @@
   ],
   "modelSanityChecked": 154,
   "modelSanityFailures": 62,
-  "formGuardExcludedCount": 460,
+  "formGuardExcludedCount": 462,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -27,20 +27,20 @@
   "slateTipDate": "2026-12-02",
   "whatChanged": [
     "Josh Hart out → Jalen Brunson +3.2 pts",
-    "Norchad Omier out → Tyrese Proctor +2.1 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
+    "Norchad Omier out → Jarrett Allen +2.1 pts",
+    "Fred VanVleet out → Jabari Smith Jr. +2.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
-    "reportTime": "2026-12-01T21:30:00.000Z",
-    "rowsParsed": 85,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
+    "reportTime": "2026-12-01T21:45:00.000Z",
+    "rowsParsed": 95,
     "rowsMatchedToSlate": 71
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 503,
-      "priced": 372
+      "total": 508,
+      "priced": 377
     },
     "reb": {
       "total": 405,
@@ -60,7 +60,6 @@
     }
   },
   "gateViolations": [
-    "Best Double Up: Ace Bailey has Check news",
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)",
@@ -68,9 +67,9 @@
     "Best SGM: leg fails starter/main-line/Bronze eligibility"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T21:33:53.660Z",
-    "passCount": 4,
-    "failCount": 4,
+    "ranAt": "2026-12-01T21:49:29.997Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -81,8 +80,8 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=3.9"
       },
       "nyk_hart": {
         "pass": true,

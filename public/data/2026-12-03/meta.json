@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:34:09.542Z",
+  "lastUpdated": "2026-12-01T21:49:52.210Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -72,9 +72,13 @@
     "Jalen Wilson (Atlanta Hawks): no redistribution reasons on slate legs",
     "Cam Christie (LA Clippers): no redistribution reasons on slate legs",
     "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs",
+    "Michael Ajayi (Charlotte Hornets): no redistribution reasons on slate legs",
+    "Kylan Boswell (Charlotte Hornets): no redistribution reasons on slate legs",
+    "PJ Hall (Charlotte Hornets): no redistribution reasons on slate legs",
     "Joshua Jefferson (Brooklyn Nets): no redistribution reasons on slate legs",
     "Drake Powell (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Ben Saraf (Brooklyn Nets): no redistribution reasons on slate legs"
+    "Ben Saraf (Brooklyn Nets): no redistribution reasons on slate legs",
+    "Colin Castleton (Orlando Magic): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 224,
   "modelSanityFailures": 43,
@@ -97,18 +101,14 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_30PM.pdf",
-    "reportTime": "2026-12-01T21:30:00.000Z",
-    "rowsParsed": 85,
-    "rowsMatchedToSlate": 41
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
+    "reportTime": "2026-12-01T21:45:00.000Z",
+    "rowsParsed": 95,
+    "rowsMatchedToSlate": 51
   },
   "pricedLegCounts": {
-    "ast": {
-      "total": 362,
-      "priced": 0
-    },
     "pts": {
       "total": 580,
       "priced": 0
@@ -124,10 +124,14 @@
     "q1reb": {
       "total": 140,
       "priced": 0
+    },
+    "ast": {
+      "total": 362,
+      "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T21:34:09.669Z",
+    "ranAt": "2026-12-01T21:49:52.374Z",
     "passCount": 7,
     "failCount": 1,
     "checks": {
@@ -137,11 +141,11 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "why": "LAC rotation (Kobe Sanders) Beal out baked-in: |Δ|=0.5 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
