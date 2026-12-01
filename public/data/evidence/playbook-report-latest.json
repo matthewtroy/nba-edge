@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-01T08:23:09.156Z",
+  "writtenAt": "2026-12-01T11:33:13.443Z",
   "slates": [
     "2026-10-21",
     "2026-10-22",
@@ -378,28 +378,24 @@
     {
       "slateDate": "2026-11-29",
       "built": 4,
-      "settled": 1,
-      "unsettled": 3,
-      "units": -1,
-      "unsettledReasons": [
-        "doubleUp: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score",
-        "boostSgm: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score",
-        "q1Multi: leg 4433249-q1reb-2 (Moussa Diabate q1reb 2+): no settled history row or box score; leg 6583-q1reb-3 (Anthony Davis q1reb 3+): no settled history row or box score; leg 3059318-q1reb-2 (Joel Embiid q1reb 2+): no settled history row or box score"
-      ]
+      "settled": 4,
+      "unsettled": 0,
+      "units": -4,
+      "unsettledReasons": []
     }
   ],
   "arms": {
     "live": {
       "label": "LIVE",
-      "valueLegRoi": -0.16448784082535017,
-      "valueLegHitRate": 0.2494473102431835,
-      "valueLegSample": 2714,
-      "unpricedExcluded": 1389,
-      "officialPnlUnits": -32.15,
-      "officialBets": 86,
+      "valueLegRoi": -0.16611539875045953,
+      "valueLegHitRate": 0.24917309812568908,
+      "valueLegSample": 2721,
+      "unpricedExcluded": 1431,
+      "officialPnlUnits": -35.15,
+      "officialBets": 89,
       "officialBetsBuilt": 110,
-      "officialBetsSettled": 86,
-      "officialBetsUnsettled": 24,
+      "officialBetsSettled": 89,
+      "officialBetsUnsettled": 21,
       "officialSettlementBySlate": [
         {
           "slateDate": "2026-10-21",
@@ -738,14 +734,10 @@
         {
           "slateDate": "2026-11-29",
           "built": 4,
-          "settled": 1,
-          "unsettled": 3,
-          "units": -1,
-          "unsettledReasons": [
-            "doubleUp: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score",
-            "boostSgm: leg 6583-pts-25 (Anthony Davis pts 25+): no settled history row or box score",
-            "q1Multi: leg 4433249-q1reb-2 (Moussa Diabate q1reb 2+): no settled history row or box score; leg 6583-q1reb-3 (Anthony Davis q1reb 3+): no settled history row or box score; leg 3059318-q1reb-2 (Joel Embiid q1reb 2+): no settled history row or box score"
-          ]
+          "settled": 4,
+          "unsettled": 0,
+          "units": -4,
+          "unsettledReasons": []
         }
       ],
       "maeOverall": 5.425595402236553,
@@ -793,84 +785,84 @@
       },
       "buckets": {
         "officialCard": {
-          "legs": 219,
+          "legs": 220,
           "hits": 111,
-          "hitRate": 0.5068493150684932,
-          "avgModelP": 0.6279269406392693,
-          "roi": -50.550000000000004,
+          "hitRate": 0.5045454545454545,
+          "avgModelP": 0.6276,
+          "roi": -51.550000000000004,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "allPicks": {
-          "legs": 15123,
-          "hits": 7342,
-          "hitRate": 0.485485684057396,
-          "avgModelP": 0.44801071216028515,
-          "roi": -1457.0900000000013,
+          "legs": 15151,
+          "hits": 7352,
+          "hitRate": 0.48524849844894724,
+          "avgModelP": 0.4481494950828322,
+          "roi": -1471.490000000001,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "allPriced": {
-          "legs": 15123,
-          "hits": 7342,
-          "hitRate": 0.485485684057396,
-          "avgModelP": 0.44801071216028515,
-          "roi": -1457.0900000000013,
+          "legs": 15151,
+          "hits": 7352,
+          "hitRate": 0.48524849844894724,
+          "avgModelP": 0.4481494950828322,
+          "roi": -1471.490000000001,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "valueEv8": {
-          "legs": 2714,
-          "hits": 677,
-          "hitRate": 0.2494473102431835,
-          "avgModelP": 0.3475884303610909,
-          "roi": -446.42000000000036,
+          "legs": 2721,
+          "hits": 678,
+          "hitRate": 0.24917309812568908,
+          "avgModelP": 0.347837192208747,
+          "roi": -452.00000000000034,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "highProb": {
-          "legs": 4824,
-          "hits": 1812,
-          "hitRate": 0.3756218905472637,
-          "avgModelP": 0.45273383084577024,
-          "roi": -614.1000000000001,
+          "legs": 4834,
+          "hits": 1814,
+          "hitRate": 0.3752585850227555,
+          "avgModelP": 0.45275630947455453,
+          "roi": -621.5900000000001,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "byTier": {
           "radiant": {
-            "legs": 259,
+            "legs": 261,
             "hits": 132,
-            "hitRate": 0.5096525096525096,
-            "avgModelP": 0.6296911196911198,
-            "roi": -15.290000000000003,
+            "hitRate": 0.5057471264367817,
+            "avgModelP": 0.6294329501915711,
+            "roi": -17.290000000000003,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "diamond": {
-            "legs": 357,
-            "hits": 139,
-            "hitRate": 0.38935574229691877,
-            "avgModelP": 0.5255882352941178,
-            "roi": -55.620000000000005,
+            "legs": 358,
+            "hits": 140,
+            "hitRate": 0.39106145251396646,
+            "avgModelP": 0.5263100558659219,
+            "roi": -55.2,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "bronze": {
-            "legs": 780,
+            "legs": 782,
             "hits": 263,
-            "hitRate": 0.3371794871794872,
-            "avgModelP": 0.4373012820512819,
-            "roi": -91.80000000000001,
+            "hitRate": 0.33631713554987214,
+            "avgModelP": 0.4371253196930944,
+            "roi": -93.80000000000001,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "none": {
-            "legs": 13727,
-            "hits": 6808,
-            "hitRate": 0.49595687331536387,
-            "avgModelP": 0.4431737451737445,
-            "roi": -1294.3800000000026,
+            "legs": 13750,
+            "hits": 6817,
+            "hitRate": 0.49578181818181816,
+            "avgModelP": 0.4433003636363628,
+            "roi": -1305.2000000000023,
             "clvSamples": 0,
             "clvAvg": 0
           }
@@ -895,109 +887,109 @@
             "clvAvg": 0
           },
           "PRICE_ONLY": {
-            "legs": 15123,
-            "hits": 7342,
-            "hitRate": 0.485485684057396,
-            "avgModelP": 0.44801071216028515,
-            "roi": -1457.0900000000013,
+            "legs": 15151,
+            "hits": 7352,
+            "hitRate": 0.48524849844894724,
+            "avgModelP": 0.4481494950828322,
+            "roi": -1471.490000000001,
             "clvSamples": 0,
             "clvAvg": 0
           }
         },
         "bestSgm": {
-          "legs": 32,
+          "legs": 33,
           "hits": 13,
-          "hitRate": 0.40625,
-          "avgModelP": 0.63840625,
-          "roi": -9.25,
+          "hitRate": 0.3939393939393939,
+          "avgModelP": 0.6359090909090909,
+          "roi": -10.25,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "sgmsTab": {
-          "legs": 143,
+          "legs": 145,
           "hits": 97,
-          "hitRate": 0.6783216783216783,
-          "avgModelP": 0.7620489510489511,
-          "roi": -9.320000000000006,
+          "hitRate": 0.6689655172413793,
+          "avgModelP": 0.7592068965517241,
+          "roi": -11.320000000000006,
           "clvSamples": 0,
           "clvAvg": 0
         },
-        "unpricedExcluded": 1389,
+        "unpricedExcluded": 1431,
         "priceMixByTier": {
           "radiant": {
-            "1.50–1.99": 153,
-            "2.00–2.99": 80,
+            "1.50–1.99": 154,
+            "2.00–2.99": 81,
             "3.00–4.99": 5,
             "<1.50": 21
           },
           "diamond": {
             "1.50–1.99": 65,
             "2.00–2.99": 228,
-            "<1.50": 25,
+            "<1.50": 26,
             "3.00–4.99": 37,
             "5.00–9.99": 2
           },
           "bronze": {
-            "2.00–2.99": 206,
+            "2.00–2.99": 207,
             "5.00–9.99": 55,
             "1.50–1.99": 92,
-            "3.00–4.99": 359,
+            "3.00–4.99": 360,
             "<1.50": 67,
             "10.00+": 1
           },
           "none": {
-            "<1.50": 5485,
-            "1.50–1.99": 2036,
-            "3.00–4.99": 1614,
-            "2.00–2.99": 1698,
-            "5.00–9.99": 2083,
-            "10.00+": 811
+            "<1.50": 5494,
+            "1.50–1.99": 2041,
+            "3.00–4.99": 1615,
+            "2.00–2.99": 1701,
+            "5.00–9.99": 2087,
+            "10.00+": 812
           }
         },
         "priceMixByAngle": {
           "ABSENCE": {},
           "ROLE": {},
           "PRICE_ONLY": {
-            "<1.50": 5598,
-            "1.50–1.99": 2346,
-            "3.00–4.99": 2015,
-            "2.00–2.99": 2212,
-            "5.00–9.99": 2140,
-            "10.00+": 812
+            "<1.50": 5608,
+            "1.50–1.99": 2352,
+            "3.00–4.99": 2017,
+            "2.00–2.99": 2217,
+            "5.00–9.99": 2144,
+            "10.00+": 813
           }
         },
         "priceMixValueEv8": {
-          "<1.50": 162,
-          "3.00–4.99": 563,
+          "<1.50": 163,
+          "3.00–4.99": 565,
           "5.00–9.99": 760,
-          "2.00–2.99": 446,
-          "1.50–1.99": 290,
-          "10.00+": 493
+          "2.00–2.99": 448,
+          "1.50–1.99": 291,
+          "10.00+": 494
         },
         "priceMixOfficial": {
           "1.50–1.99": 37,
           "5.00–9.99": 17,
-          "2.00–2.99": 41,
+          "2.00–2.99": 42,
           "3.00–4.99": 17,
           "<1.50": 94,
           "10.00+": 13
         },
         "priceMixAllPriced": {
-          "<1.50": 5598,
-          "1.50–1.99": 2346,
-          "3.00–4.99": 2015,
-          "2.00–2.99": 2212,
-          "5.00–9.99": 2140,
-          "10.00+": 812
+          "<1.50": 5608,
+          "1.50–1.99": 2352,
+          "3.00–4.99": 2017,
+          "2.00–2.99": 2217,
+          "5.00–9.99": 2144,
+          "10.00+": 813
         }
       }
     },
     "experimental": {
       "label": "EXPERIMENTAL",
-      "valueLegRoi": -0.15957360601967968,
-      "valueLegHitRate": 0.27821724869766545,
-      "valueLegSample": 5183,
-      "unpricedExcluded": 1335,
+      "valueLegRoi": -0.16010986892829604,
+      "valueLegHitRate": 0.278141865844256,
+      "valueLegSample": 5188,
+      "unpricedExcluded": 1374,
       "officialPnlUnits": -4.29,
       "officialBets": 15,
       "officialBetsBuilt": 17,
@@ -1057,75 +1049,75 @@
           "clvAvg": 0
         },
         "allPicks": {
-          "legs": 15403,
-          "hits": 7092,
-          "hitRate": 0.46042978640524573,
-          "avgModelP": 0.4699798740505105,
-          "roi": -1630.3700000000094,
+          "legs": 15430,
+          "hits": 7102,
+          "hitRate": 0.46027219701879457,
+          "avgModelP": 0.4700826312378491,
+          "roi": -1643.770000000009,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "allPriced": {
-          "legs": 15403,
-          "hits": 7092,
-          "hitRate": 0.46042978640524573,
-          "avgModelP": 0.4699798740505105,
-          "roi": -1630.3700000000094,
+          "legs": 15430,
+          "hits": 7102,
+          "hitRate": 0.46027219701879457,
+          "avgModelP": 0.4700826312378491,
+          "roi": -1643.770000000009,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "valueEv8": {
-          "legs": 5183,
-          "hits": 1442,
-          "hitRate": 0.27821724869766545,
-          "avgModelP": 0.3971134478101491,
-          "roi": -827.0699999999998,
+          "legs": 5188,
+          "hits": 1443,
+          "hitRate": 0.278141865844256,
+          "avgModelP": 0.3971258673862767,
+          "roi": -830.6499999999999,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "highProb": {
-          "legs": 7719,
-          "hits": 2914,
-          "hitRate": 0.37751004016064255,
-          "avgModelP": 0.47357896100531177,
-          "roi": -979.2199999999972,
+          "legs": 7728,
+          "hits": 2916,
+          "hitRate": 0.37732919254658387,
+          "avgModelP": 0.4735663819875779,
+          "roi": -985.7099999999972,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "byTier": {
           "radiant": {
-            "legs": 496,
+            "legs": 497,
             "hits": 256,
-            "hitRate": 0.5161290322580645,
-            "avgModelP": 0.6434979838709681,
-            "roi": -21.18,
+            "hitRate": 0.5150905432595574,
+            "avgModelP": 0.6433219315895375,
+            "roi": -22.18,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "diamond": {
-            "legs": 519,
-            "hits": 208,
-            "hitRate": 0.4007707129094412,
-            "avgModelP": 0.5460423892100194,
-            "roi": -51.71,
+            "legs": 521,
+            "hits": 209,
+            "hitRate": 0.40115163147792704,
+            "avgModelP": 0.5465815738963533,
+            "roi": -52.29,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "bronze": {
-            "legs": 1177,
+            "legs": 1178,
             "hits": 378,
-            "hitRate": 0.3211554800339847,
-            "avgModelP": 0.4438292268479185,
-            "roi": -139.2300000000001,
+            "hitRate": 0.32088285229202035,
+            "avgModelP": 0.4437181663837012,
+            "roi": -140.2300000000001,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "none": {
-            "legs": 13211,
-            "hits": 6250,
-            "hitRate": 0.47309060631292105,
-            "avgModelP": 0.462806903338126,
-            "roi": -1418.2500000000023,
+            "legs": 13234,
+            "hits": 6259,
+            "hitRate": 0.47294846607223817,
+            "avgModelP": 0.46291181804442966,
+            "roi": -1429.070000000002,
             "clvSamples": 0,
             "clvAvg": 0
           }
@@ -1150,11 +1142,11 @@
             "clvAvg": 0
           },
           "PRICE_ONLY": {
-            "legs": 15403,
-            "hits": 7092,
-            "hitRate": 0.46042978640524573,
-            "avgModelP": 0.4699798740505105,
-            "roi": -1630.3700000000094,
+            "legs": 15430,
+            "hits": 7102,
+            "hitRate": 0.46027219701879457,
+            "avgModelP": 0.4700826312378491,
+            "roi": -1643.770000000009,
             "clvSamples": 0,
             "clvAvg": 0
           }
@@ -1177,18 +1169,18 @@
           "clvSamples": 0,
           "clvAvg": 0
         },
-        "unpricedExcluded": 1335,
+        "unpricedExcluded": 1374,
         "priceMixByTier": {
           "radiant": {
-            "2.00–2.99": 179,
+            "2.00–2.99": 180,
             "1.50–1.99": 262,
             "3.00–4.99": 14,
             "<1.50": 41
           },
           "diamond": {
-            "1.50–1.99": 107,
+            "1.50–1.99": 108,
             "2.00–2.99": 322,
-            "<1.50": 24,
+            "<1.50": 25,
             "3.00–4.99": 65,
             "5.00–9.99": 1
           },
@@ -1196,38 +1188,38 @@
             "<1.50": 83,
             "5.00–9.99": 133,
             "1.50–1.99": 112,
-            "3.00–4.99": 560,
+            "3.00–4.99": 561,
             "2.00–2.99": 280,
             "10.00+": 9
           },
           "none": {
-            "<1.50": 5090,
-            "1.50–1.99": 1867,
-            "3.00–4.99": 1429,
-            "2.00–2.99": 1446,
-            "5.00–9.99": 2236,
-            "10.00+": 1143
+            "<1.50": 5099,
+            "1.50–1.99": 1872,
+            "3.00–4.99": 1430,
+            "2.00–2.99": 1450,
+            "5.00–9.99": 2239,
+            "10.00+": 1144
           }
         },
         "priceMixByAngle": {
           "ABSENCE": {},
           "ROLE": {},
           "PRICE_ONLY": {
-            "<1.50": 5238,
-            "1.50–1.99": 2348,
-            "3.00–4.99": 2068,
-            "2.00–2.99": 2227,
-            "5.00–9.99": 2370,
-            "10.00+": 1152
+            "<1.50": 5248,
+            "1.50–1.99": 2354,
+            "3.00–4.99": 2070,
+            "2.00–2.99": 2232,
+            "5.00–9.99": 2373,
+            "10.00+": 1153
           }
         },
         "priceMixValueEv8": {
-          "<1.50": 383,
+          "<1.50": 384,
           "1.50–1.99": 744,
-          "2.00–2.99": 911,
+          "2.00–2.99": 912,
           "5.00–9.99": 1302,
-          "3.00–4.99": 1028,
-          "10.00+": 815
+          "3.00–4.99": 1030,
+          "10.00+": 816
         },
         "priceMixOfficial": {
           "2.00–2.99": 13,
@@ -1235,28 +1227,28 @@
           "<1.50": 1
         },
         "priceMixAllPriced": {
-          "<1.50": 5238,
-          "1.50–1.99": 2348,
-          "3.00–4.99": 2068,
-          "2.00–2.99": 2227,
-          "5.00–9.99": 2370,
-          "10.00+": 1152
+          "<1.50": 5248,
+          "1.50–1.99": 2354,
+          "3.00–4.99": 2070,
+          "2.00–2.99": 2232,
+          "5.00–9.99": 2373,
+          "10.00+": 1153
         }
       }
     },
     "playbook": {
       "label": "PLAYBOOK",
-      "valueLegRoi": -0.05523460410557179,
-      "valueLegHitRate": 0.8695014662756598,
-      "valueLegSample": 682,
+      "valueLegRoi": -0.18249883504193976,
+      "valueLegHitRate": 0.4058713886300093,
+      "valueLegSample": 8584,
       "unpricedExcluded": 0,
       "officialPnlUnits": -1,
       "officialBets": 1,
       "officialBetsBuilt": 1,
       "officialBetsSettled": 1,
       "officialBetsUnsettled": 0,
-      "maeOverall": 5.670582343721043,
-      "maeBeneficiaries": 6.200671172454364,
+      "maeOverall": 5.664109101309395,
+      "maeBeneficiaries": 6.231949968992207,
       "maxOfficialBetsOnSlate": 1,
       "selectionByDate": {
         "2026-10-21": "mainPlay:;doubleUp:;booster:;boostSgm:;crossGameSgm:;longshot:;q1Multi:",
@@ -1300,47 +1292,47 @@
       },
       "buckets": {
         "officialCard": {
-          "legs": 0,
+          "legs": 1,
           "hits": 0,
           "hitRate": 0,
-          "avgModelP": 0,
-          "roi": 0,
+          "avgModelP": 0.5,
+          "roi": -1,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "allPicks": {
-          "legs": 682,
-          "hits": 593,
-          "hitRate": 0.8695014662756598,
+          "legs": 8584,
+          "hits": 3484,
+          "hitRate": 0.4058713886300093,
           "avgModelP": 0.5,
-          "roi": -37.66999999999996,
+          "roi": -1566.5700000000109,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "allPriced": {
-          "legs": 682,
-          "hits": 593,
-          "hitRate": 0.8695014662756598,
+          "legs": 8584,
+          "hits": 3484,
+          "hitRate": 0.4058713886300093,
           "avgModelP": 0.5,
-          "roi": -37.66999999999996,
+          "roi": -1566.5700000000109,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "valueEv8": {
-          "legs": 0,
-          "hits": 0,
-          "hitRate": 0,
-          "avgModelP": 0,
-          "roi": 0,
+          "legs": 4727,
+          "hits": 760,
+          "hitRate": 0.16077850645229533,
+          "avgModelP": 0.5,
+          "roi": -1303.7699999999977,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "highProb": {
-          "legs": 2,
-          "hits": 1,
-          "hitRate": 0.5,
+          "legs": 4997,
+          "hits": 882,
+          "hitRate": 0.17650590354212528,
           "avgModelP": 0.5,
-          "roi": 0.08000000000000007,
+          "roi": -1320.4899999999973,
           "clvSamples": 0,
           "clvAvg": 0
         },
@@ -1355,29 +1347,29 @@
             "clvAvg": 0
           },
           "diamond": {
-            "legs": 14,
-            "hits": 12,
-            "hitRate": 0.8571428571428571,
+            "legs": 4834,
+            "hits": 815,
+            "hitRate": 0.16859743483657427,
             "avgModelP": 0.5,
-            "roi": 1.3799999999999997,
+            "roi": -1311.5099999999977,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "bronze": {
-            "legs": 0,
-            "hits": 0,
-            "hitRate": 0,
-            "avgModelP": 0,
-            "roi": 0,
+            "legs": 94,
+            "hits": 40,
+            "hitRate": 0.425531914893617,
+            "avgModelP": 0.5,
+            "roi": -10.280000000000001,
             "clvSamples": 0,
             "clvAvg": 0
           },
           "none": {
-            "legs": 668,
-            "hits": 581,
-            "hitRate": 0.8697604790419161,
+            "legs": 3656,
+            "hits": 2629,
+            "hitRate": 0.7190919037199125,
             "avgModelP": 0.5,
-            "roi": -39.049999999999976,
+            "roi": -244.7799999999995,
             "clvSamples": 0,
             "clvAvg": 0
           }
@@ -1402,30 +1394,30 @@
             "clvAvg": 0
           },
           "PRICE_ONLY": {
-            "legs": 682,
-            "hits": 593,
-            "hitRate": 0.8695014662756598,
+            "legs": 8584,
+            "hits": 3484,
+            "hitRate": 0.4058713886300093,
             "avgModelP": 0.5,
-            "roi": -37.66999999999996,
+            "roi": -1566.5700000000109,
             "clvSamples": 0,
             "clvAvg": 0
           }
         },
         "bestSgm": {
-          "legs": 0,
+          "legs": 1,
           "hits": 0,
           "hitRate": 0,
-          "avgModelP": 0,
-          "roi": 0,
+          "avgModelP": 0.5,
+          "roi": -1,
           "clvSamples": 0,
           "clvAvg": 0
         },
         "sgmsTab": {
-          "legs": 0,
+          "legs": 1,
           "hits": 0,
           "hitRate": 0,
-          "avgModelP": 0,
-          "roi": 0,
+          "avgModelP": 0.5,
+          "roi": -1,
           "clvSamples": 0,
           "clvAvg": 0
         },
@@ -1433,32 +1425,50 @@
         "priceMixByTier": {
           "radiant": {},
           "diamond": {
-            "<1.50": 12,
-            "2.00–2.99": 1,
-            "1.50–1.99": 1
+            "3.00–4.99": 1060,
+            "10.00+": 1342,
+            "5.00–9.99": 1514,
+            "2.00–2.99": 876,
+            "<1.50": 20,
+            "1.50–1.99": 22
           },
-          "bronze": {},
+          "bronze": {
+            "2.00–2.99": 94
+          },
           "none": {
-            "<1.50": 657,
-            "1.50–1.99": 10,
-            "2.00–2.99": 1
+            "<1.50": 2578,
+            "1.50–1.99": 967,
+            "2.00–2.99": 111
           }
         },
         "priceMixByAngle": {
           "ABSENCE": {},
           "ROLE": {},
           "PRICE_ONLY": {
-            "<1.50": 669,
-            "1.50–1.99": 11,
-            "2.00–2.99": 2
+            "<1.50": 2598,
+            "3.00–4.99": 1060,
+            "1.50–1.99": 989,
+            "10.00+": 1342,
+            "5.00–9.99": 1514,
+            "2.00–2.99": 1081
           }
         },
-        "priceMixValueEv8": {},
-        "priceMixOfficial": {},
+        "priceMixValueEv8": {
+          "3.00–4.99": 1060,
+          "10.00+": 1342,
+          "5.00–9.99": 1514,
+          "2.00–2.99": 811
+        },
+        "priceMixOfficial": {
+          "1.50–1.99": 1
+        },
         "priceMixAllPriced": {
-          "<1.50": 669,
-          "1.50–1.99": 11,
-          "2.00–2.99": 2
+          "<1.50": 2598,
+          "3.00–4.99": 1060,
+          "1.50–1.99": 989,
+          "10.00+": 1342,
+          "5.00–9.99": 1514,
+          "2.00–2.99": 1081
         }
       },
       "playbookInjuryCoverage": [
@@ -1521,7 +1531,7 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-10-25_06_45AM.pdf",
           "outCount": 30,
           "taggedByPlay": {
-            "R3": 2
+            "R3": 34
           }
         },
         {
@@ -1615,8 +1625,8 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-04_05_45AM.pdf",
           "outCount": 73,
           "taggedByPlay": {
-            "R4": 3,
-            "R3": 19
+            "R4": 25,
+            "R3": 280
           }
         },
         {
@@ -1638,7 +1648,7 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-06_05_45AM.pdf",
           "outCount": 64,
           "taggedByPlay": {
-            "R3": 16
+            "R3": 229
           }
         },
         {
@@ -1650,8 +1660,8 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-07_05_45AM.pdf",
           "outCount": 25,
           "taggedByPlay": {
-            "R4": 4,
-            "R3": 6
+            "R4": 34,
+            "R3": 88
           }
         },
         {
@@ -1663,8 +1673,8 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-08_05_45AM.pdf",
           "outCount": 37,
           "taggedByPlay": {
-            "R3": 8,
-            "R2": 2
+            "R3": 122,
+            "R2": 17
           }
         },
         {
@@ -1676,10 +1686,9 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-09_05_45AM.pdf",
           "outCount": 42,
           "taggedByPlay": {
-            "R4": 4,
-            "R3": 10,
-            "R7": 1,
-            "R2": 2
+            "R4": 32,
+            "R3": 148,
+            "R2": 21
           }
         },
         {
@@ -1691,9 +1700,9 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-10_05_45AM.pdf",
           "outCount": 33,
           "taggedByPlay": {
-            "R4": 3,
-            "R3": 4,
-            "R2": 3
+            "R4": 23,
+            "R3": 63,
+            "R2": 22
           }
         },
         {
@@ -1705,10 +1714,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-11_05_45AM.pdf",
           "outCount": 38,
           "taggedByPlay": {
-            "R4": 8,
-            "R3": 12,
-            "R2": 9,
-            "R7": 2
+            "R4": 69,
+            "R3": 177,
+            "R2": 81,
+            "R7": 24
           }
         },
         {
@@ -1720,8 +1729,8 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-12_05_45AM.pdf",
           "outCount": 20,
           "taggedByPlay": {
-            "R3": 16,
-            "R4": 2
+            "R3": 232,
+            "R4": 18
           }
         },
         {
@@ -1733,11 +1742,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-13_05_45AM.pdf",
           "outCount": 66,
           "taggedByPlay": {
-            "R4": 7,
-            "R3": 24,
-            "R2": 12,
-            "R6": 1,
-            "R7": 1
+            "R4": 59,
+            "R3": 377,
+            "R2": 118,
+            "R6": 9
           }
         },
         {
@@ -1749,7 +1757,7 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-14_05_45AM.pdf",
           "outCount": 18,
           "taggedByPlay": {
-            "R3": 8
+            "R3": 106
           }
         },
         {
@@ -1761,10 +1769,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-15_05_45AM.pdf",
           "outCount": 61,
           "taggedByPlay": {
-            "R4": 7,
-            "R3": 21,
-            "R2": 12,
-            "R7": 1
+            "R4": 59,
+            "R3": 323,
+            "R2": 118,
+            "R7": 27
           }
         },
         {
@@ -1776,10 +1784,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-16_05_45AM.pdf",
           "outCount": 42,
           "taggedByPlay": {
-            "R4": 7,
-            "R3": 30,
-            "R7": 2,
-            "R2": 6
+            "R4": 58,
+            "R3": 440,
+            "R7": 38,
+            "R2": 55
           }
         },
         {
@@ -1791,11 +1799,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-17_05_45AM.pdf",
           "outCount": 30,
           "taggedByPlay": {
-            "R3": 14,
-            "R6": 1,
-            "R4": 5,
-            "R7": 1,
-            "R2": 3
+            "R3": 217,
+            "R6": 10,
+            "R4": 41,
+            "R2": 31
           }
         },
         {
@@ -1807,10 +1814,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-18_05_45AM.pdf",
           "outCount": 76,
           "taggedByPlay": {
-            "R2": 17,
-            "R3": 36,
-            "R4": 10,
-            "R7": 2
+            "R2": 164,
+            "R3": 521,
+            "R4": 88,
+            "R7": 28
           }
         },
         {
@@ -1822,7 +1829,7 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-19_05_45AM.pdf",
           "outCount": 17,
           "taggedByPlay": {
-            "R3": 8
+            "R3": 116
           }
         },
         {
@@ -1834,11 +1841,11 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-20_05_45AM.pdf",
           "outCount": 74,
           "taggedByPlay": {
-            "R4": 7,
-            "R3": 35,
-            "R7": 5,
-            "R2": 19,
-            "R6": 1
+            "R4": 66,
+            "R3": 550,
+            "R7": 109,
+            "R2": 189,
+            "R6": 4
           }
         },
         {
@@ -1850,9 +1857,9 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-21_05_45AM.pdf",
           "outCount": 37,
           "taggedByPlay": {
-            "R4": 5,
-            "R3": 28,
-            "R2": 8
+            "R4": 46,
+            "R3": 436,
+            "R2": 84
           }
         },
         {
@@ -1864,10 +1871,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-22_05_45AM.pdf",
           "outCount": 49,
           "taggedByPlay": {
-            "R4": 5,
-            "R3": 26,
-            "R2": 13,
-            "R6": 1
+            "R4": 41,
+            "R3": 390,
+            "R2": 134,
+            "R6": 8
           }
         },
         {
@@ -1879,11 +1886,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-23_05_45AM.pdf",
           "outCount": 52,
           "taggedByPlay": {
-            "R4": 15,
-            "R3": 33,
-            "R2": 11,
-            "R6": 2,
-            "R7": 3
+            "R4": 128,
+            "R3": 529,
+            "R2": 111,
+            "R6": 13
           }
         },
         {
@@ -1895,8 +1901,8 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_05_45AM.pdf",
           "outCount": 21,
           "taggedByPlay": {
-            "R7": 4,
-            "R2": 6
+            "R7": 24,
+            "R2": 69
           }
         },
         {
@@ -1909,10 +1915,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-25_05_45AM.pdf",
           "outCount": 61,
           "taggedByPlay": {
-            "R3": 26,
-            "R2": 18,
-            "R4": 13,
-            "R7": 3
+            "R3": 403,
+            "R2": 178,
+            "R4": 116,
+            "R7": 52
           }
         },
         {
@@ -1925,10 +1931,10 @@
           "officialReportUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_05_45AM.pdf",
           "outCount": 74,
           "taggedByPlay": {
-            "R4": 13,
-            "R3": 50,
-            "R2": 18,
-            "R7": 4
+            "R4": 115,
+            "R3": 731,
+            "R2": 186,
+            "R7": 9
           }
         },
         {
@@ -1939,9 +1945,9 @@
           "injurySnapshotSource": "injuries.json",
           "outCount": 39,
           "taggedByPlay": {
-            "R4": 9,
-            "R3": 18,
-            "R2": 11
+            "R4": 74,
+            "R3": 268,
+            "R2": 118
           }
         }
       ]
@@ -1964,257 +1970,497 @@
     },
     {
       "play": "R2",
-      "legs": 0,
-      "tagged": 413,
-      "priced": 413,
+      "legs": 326,
+      "tagged": 4043,
+      "priced": 4043,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 199,
+      "hitRate": 0.6104294478527608,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5925530182315614,
+      "roi": 0.030337423312883444,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 3.0337423312883445
     },
     {
       "play": "R3",
-      "legs": 14,
-      "tagged": 623,
-      "priced": 623,
+      "legs": 493,
+      "tagged": 9333,
+      "priced": 9333,
       "unpriced": 0,
-      "hits": 8,
-      "hitRate": 0.5714285714285714,
+      "hits": 281,
+      "hitRate": 0.5699797160243407,
       "avgP": 0.5,
-      "impliedFromPrice": 0.6311929349717935,
-      "roi": -0.12285714285714285,
+      "impliedFromPrice": 0.5828408772660093,
+      "roi": -0.014320486815415834,
       "baselineRoi": 0,
-      "roiDeltaPp": -12.285714285714285
+      "roiDeltaPp": -1.4320486815415834
     },
     {
       "play": "R4",
-      "legs": 1,
-      "tagged": 260,
-      "priced": 260,
+      "legs": 196,
+      "tagged": 2282,
+      "priced": 2282,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
+      "hits": 109,
+      "hitRate": 0.5561224489795918,
       "avgP": 0.5,
-      "impliedFromPrice": 0.625,
-      "roi": -1,
+      "impliedFromPrice": 0.5802555088638077,
+      "roi": -0.028979591836734684,
       "baselineRoi": 0,
-      "roiDeltaPp": -100
+      "roiDeltaPp": -2.8979591836734686
     },
     {
       "play": "R6",
-      "legs": 0,
-      "tagged": 20,
-      "priced": 20,
+      "legs": 21,
+      "tagged": 691,
+      "priced": 691,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 11,
+      "hitRate": 0.5238095238095238,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6184421037813651,
+      "roi": -0.15476190476190477,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": -15.476190476190476
     },
     {
       "play": "R7",
-      "legs": 0,
-      "tagged": 63,
-      "priced": 63,
+      "legs": 36,
+      "tagged": 1007,
+      "priced": 1007,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 30,
+      "hitRate": 0.8333333333333334,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6400402447436364,
+      "roi": 0.31027777777777776,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 31.027777777777775
     }
   ],
   "playbookByRuleMarket": [
     {
       "play": "R2",
-      "legs": 0,
-      "tagged": 413,
-      "priced": 413,
+      "legs": 326,
+      "tagged": 4043,
+      "priced": 4043,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 199,
+      "hitRate": 0.6104294478527608,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5925530182315614,
+      "roi": 0.030337423312883444,
       "baselineRoi": 0,
-      "roiDeltaPp": 0,
+      "roiDeltaPp": 3.0337423312883445,
       "slice": "reb"
     },
     {
       "play": "R3",
-      "legs": 2,
-      "tagged": 313,
-      "priced": 313,
+      "legs": 246,
+      "tagged": 7496,
+      "priced": 7496,
       "unpriced": 0,
-      "hits": 1,
-      "hitRate": 0.5,
+      "hits": 151,
+      "hitRate": 0.6138211382113821,
       "avgP": 0.5,
-      "impliedFromPrice": 0.6454030646235842,
-      "roi": -0.24,
+      "impliedFromPrice": 0.6378415199889922,
+      "roi": -0.036585365853658514,
       "baselineRoi": 0,
-      "roiDeltaPp": -24,
+      "roiDeltaPp": -3.6585365853658516,
       "slice": "pts"
     },
     {
       "play": "R3",
-      "legs": 12,
-      "tagged": 310,
-      "priced": 310,
+      "legs": 247,
+      "tagged": 1837,
+      "priced": 1837,
       "unpriced": 0,
-      "hits": 7,
-      "hitRate": 0.5833333333333334,
+      "hits": 130,
+      "hitRate": 0.5263157894736842,
       "avgP": 0.5,
-      "impliedFromPrice": 0.6288245800298284,
-      "roi": -0.10333333333333332,
+      "impliedFromPrice": 0.5280629092099213,
+      "roi": 0.007854251012145758,
       "baselineRoi": 0,
-      "roiDeltaPp": -10.333333333333332,
+      "roiDeltaPp": 0.7854251012145758,
       "slice": "3pm"
     },
     {
       "play": "R4",
-      "legs": 1,
-      "tagged": 260,
-      "priced": 260,
+      "legs": 196,
+      "tagged": 2282,
+      "priced": 2282,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
+      "hits": 109,
+      "hitRate": 0.5561224489795918,
       "avgP": 0.5,
-      "impliedFromPrice": 0.625,
-      "roi": -1,
+      "impliedFromPrice": 0.5802555088638077,
+      "roi": -0.028979591836734684,
       "baselineRoi": 0,
-      "roiDeltaPp": -100,
+      "roiDeltaPp": -2.8979591836734686,
       "slice": "ast"
     },
     {
       "play": "R6",
-      "legs": 0,
-      "tagged": 13,
-      "priced": 13,
+      "legs": 13,
+      "tagged": 536,
+      "priced": 536,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 8,
+      "hitRate": 0.6153846153846154,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.636453280218212,
+      "roi": -0.029999999999999992,
       "baselineRoi": 0,
-      "roiDeltaPp": 0,
+      "roiDeltaPp": -2.999999999999999,
       "slice": "pts"
     },
     {
       "play": "R6",
-      "legs": 0,
-      "tagged": 2,
-      "priced": 2,
+      "legs": 8,
+      "tagged": 155,
+      "priced": 155,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 3,
+      "hitRate": 0.375,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5891739420714885,
+      "roi": -0.35750000000000004,
       "baselineRoi": 0,
-      "roiDeltaPp": 0,
+      "roiDeltaPp": -35.75000000000001,
       "slice": "reb"
     },
     {
-      "play": "R6",
-      "legs": 0,
-      "tagged": 5,
-      "priced": 5,
-      "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
-      "baselineRoi": 0,
-      "roiDeltaPp": 0,
-      "slice": "ast"
-    },
-    {
       "play": "R7",
-      "legs": 0,
-      "tagged": 52,
-      "priced": 52,
+      "legs": 30,
+      "tagged": 923,
+      "priced": 923,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 24,
+      "hitRate": 0.8,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6460202281471289,
+      "roi": 0.24233333333333332,
       "baselineRoi": 0,
-      "roiDeltaPp": 0,
+      "roiDeltaPp": 24.23333333333333,
       "slice": "pts"
     },
     {
       "play": "R7",
-      "legs": 0,
-      "tagged": 11,
-      "priced": 11,
+      "legs": 6,
+      "tagged": 84,
+      "priced": 84,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 6,
+      "hitRate": 1,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6101403277261749,
+      "roi": 0.65,
       "baselineRoi": 0,
-      "roiDeltaPp": 0,
+      "roiDeltaPp": 65,
       "slice": "reb"
     }
   ],
   "playbookByRulePriceBand": [
     {
-      "play": "R3",
-      "legs": 13,
-      "tagged": 13,
-      "priced": 13,
+      "play": "R2",
+      "legs": 365,
+      "tagged": 365,
+      "priced": 365,
       "unpriced": 0,
-      "hits": 8,
-      "hitRate": 0.6153846153846154,
+      "hits": 217,
+      "hitRate": 0.5945205479452055,
       "avgP": 0.5,
-      "impliedFromPrice": 0.652273710189404,
-      "roi": -0.055384615384615365,
+      "impliedFromPrice": 0.5886368432107331,
+      "roi": 0.008904109589041084,
       "baselineRoi": 0,
-      "roiDeltaPp": -5.5384615384615365,
+      "roiDeltaPp": 0.8904109589041084,
+      "slice": "$1.50–2.00"
+    },
+    {
+      "play": "R2",
+      "legs": 412,
+      "tagged": 412,
+      "priced": 412,
+      "unpriced": 0,
+      "hits": 168,
+      "hitRate": 0.4077669902912621,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.41770447672716254,
+      "roi": -0.018932038834951447,
+      "baselineRoi": 0,
+      "roiDeltaPp": -1.8932038834951446,
+      "slice": "$2.00–3.00"
+    },
+    {
+      "play": "R2",
+      "legs": 400,
+      "tagged": 400,
+      "priced": 400,
+      "unpriced": 0,
+      "hits": 112,
+      "hitRate": 0.28,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.2658343824788706,
+      "roi": 0.07314999999999999,
+      "baselineRoi": 0,
+      "roiDeltaPp": 7.3149999999999995,
+      "slice": "$3.00–5.00"
+    },
+    {
+      "play": "R2",
+      "legs": 1107,
+      "tagged": 1107,
+      "priced": 1107,
+      "unpriced": 0,
+      "hits": 94,
+      "hitRate": 0.08491418247515808,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.11584737007545111,
+      "roi": -0.34322493224932243,
+      "baselineRoi": 0,
+      "roiDeltaPp": -34.322493224932245,
+      "slice": "$5.00+"
+    },
+    {
+      "play": "R3",
+      "legs": 838,
+      "tagged": 838,
+      "priced": 838,
+      "unpriced": 0,
+      "hits": 476,
+      "hitRate": 0.568019093078759,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5866778614479663,
+      "roi": -0.030405727923627696,
+      "baselineRoi": 0,
+      "roiDeltaPp": -3.0405727923627697,
       "slice": "$1.50–2.00"
     },
     {
       "play": "R3",
-      "legs": 1,
-      "tagged": 1,
-      "priced": 1,
+      "legs": 922,
+      "tagged": 922,
+      "priced": 922,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
+      "hits": 374,
+      "hitRate": 0.40563991323210413,
       "avgP": 0.5,
-      "impliedFromPrice": 0.35714285714285715,
-      "roi": -1,
+      "impliedFromPrice": 0.41722949335861614,
+      "roi": -0.027223427331887196,
       "baselineRoi": 0,
-      "roiDeltaPp": -100,
+      "roiDeltaPp": -2.7223427331887198,
+      "slice": "$2.00–3.00"
+    },
+    {
+      "play": "R3",
+      "legs": 902,
+      "tagged": 902,
+      "priced": 902,
+      "unpriced": 0,
+      "hits": 223,
+      "hitRate": 0.24722838137472283,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.26696084803082,
+      "roi": -0.07590909090909091,
+      "baselineRoi": 0,
+      "roiDeltaPp": -7.590909090909091,
+      "slice": "$3.00–5.00"
+    },
+    {
+      "play": "R3",
+      "legs": 2437,
+      "tagged": 2437,
+      "priced": 2437,
+      "unpriced": 0,
+      "hits": 173,
+      "hitRate": 0.07098892080426754,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.1075389981173448,
+      "roi": -0.3932704144439885,
+      "baselineRoi": 0,
+      "roiDeltaPp": -39.32704144439885,
+      "slice": "$5.00+"
+    },
+    {
+      "play": "R4",
+      "legs": 190,
+      "tagged": 190,
+      "priced": 190,
+      "unpriced": 0,
+      "hits": 106,
+      "hitRate": 0.5578947368421052,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5860521039301481,
+      "roi": -0.03973684210526316,
+      "baselineRoi": 0,
+      "roiDeltaPp": -3.973684210526316,
+      "slice": "$1.50–2.00"
+    },
+    {
+      "play": "R4",
+      "legs": 217,
+      "tagged": 217,
+      "priced": 217,
+      "unpriced": 0,
+      "hits": 88,
+      "hitRate": 0.4055299539170507,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.41258030951909314,
+      "roi": -0.002211981566820258,
+      "baselineRoi": 0,
+      "roiDeltaPp": -0.22119815668202578,
       "slice": "$2.00–3.00"
     },
     {
       "play": "R4",
-      "legs": 1,
-      "tagged": 1,
-      "priced": 1,
+      "legs": 207,
+      "tagged": 207,
+      "priced": 207,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
+      "hits": 57,
+      "hitRate": 0.2753623188405797,
       "avgP": 0.5,
-      "impliedFromPrice": 0.625,
-      "roi": -1,
+      "impliedFromPrice": 0.2625159012321704,
+      "roi": 0.0572463768115942,
       "baselineRoi": 0,
-      "roiDeltaPp": -100,
+      "roiDeltaPp": 5.72463768115942,
+      "slice": "$3.00–5.00"
+    },
+    {
+      "play": "R4",
+      "legs": 683,
+      "tagged": 683,
+      "priced": 683,
+      "unpriced": 0,
+      "hits": 51,
+      "hitRate": 0.0746705710102489,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.10797746937398701,
+      "roi": -0.36566617862371886,
+      "baselineRoi": 0,
+      "roiDeltaPp": -36.566617862371885,
+      "slice": "$5.00+"
+    },
+    {
+      "play": "R6",
+      "legs": 43,
+      "tagged": 43,
+      "priced": 43,
+      "unpriced": 0,
+      "hits": 24,
+      "hitRate": 0.5581395348837209,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.58954751268269,
+      "roi": -0.053488372093023255,
+      "baselineRoi": 0,
+      "roiDeltaPp": -5.348837209302325,
       "slice": "$1.50–2.00"
+    },
+    {
+      "play": "R6",
+      "legs": 49,
+      "tagged": 49,
+      "priced": 49,
+      "unpriced": 0,
+      "hits": 21,
+      "hitRate": 0.42857142857142855,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.4193362798413102,
+      "roi": 0.04367346938775511,
+      "baselineRoi": 0,
+      "roiDeltaPp": 4.367346938775511,
+      "slice": "$2.00–3.00"
+    },
+    {
+      "play": "R6",
+      "legs": 46,
+      "tagged": 46,
+      "priced": 46,
+      "unpriced": 0,
+      "hits": 17,
+      "hitRate": 0.3695652173913043,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.26953678291361277,
+      "roi": 0.4041304347826088,
+      "baselineRoi": 0,
+      "roiDeltaPp": 40.41304347826088,
+      "slice": "$3.00–5.00"
+    },
+    {
+      "play": "R6",
+      "legs": 119,
+      "tagged": 119,
+      "priced": 119,
+      "unpriced": 0,
+      "hits": 23,
+      "hitRate": 0.19327731092436976,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.11464064419849528,
+      "roi": 0.5323529411764706,
+      "baselineRoi": 0,
+      "roiDeltaPp": 53.23529411764706,
+      "slice": "$5.00+"
+    },
+    {
+      "play": "R7",
+      "legs": 105,
+      "tagged": 105,
+      "priced": 105,
+      "unpriced": 0,
+      "hits": 79,
+      "hitRate": 0.7523809523809524,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5868250439538053,
+      "roi": 0.2852380952380952,
+      "baselineRoi": 0,
+      "roiDeltaPp": 28.52380952380952,
+      "slice": "$1.50–2.00"
+    },
+    {
+      "play": "R7",
+      "legs": 102,
+      "tagged": 102,
+      "priced": 102,
+      "unpriced": 0,
+      "hits": 63,
+      "hitRate": 0.6176470588235294,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.41438992434234073,
+      "roi": 0.5033333333333333,
+      "baselineRoi": 0,
+      "roiDeltaPp": 50.33333333333333,
+      "slice": "$2.00–3.00"
+    },
+    {
+      "play": "R7",
+      "legs": 103,
+      "tagged": 103,
+      "priced": 103,
+      "unpriced": 0,
+      "hits": 43,
+      "hitRate": 0.4174757281553398,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.2657964649076109,
+      "roi": 0.558252427184466,
+      "baselineRoi": 0,
+      "roiDeltaPp": 55.8252427184466,
+      "slice": "$3.00–5.00"
+    },
+    {
+      "play": "R7",
+      "legs": 230,
+      "tagged": 230,
+      "priced": 230,
+      "unpriced": 0,
+      "hits": 44,
+      "hitRate": 0.19130434782608696,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.11728470223533734,
+      "roi": 0.6563043478260869,
+      "baselineRoi": 0,
+      "roiDeltaPp": 65.63043478260869,
+      "slice": "$5.00+"
     }
   ],
   "playbookPlaysEarly": [
@@ -2234,73 +2480,73 @@
     },
     {
       "play": "R2",
-      "legs": 0,
-      "tagged": 197,
-      "priced": 197,
+      "legs": 137,
+      "tagged": 1961,
+      "priced": 1961,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 83,
+      "hitRate": 0.6058394160583942,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5913591003593868,
+      "roi": 0.026058394160583948,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 2.605839416058395
     },
     {
       "play": "R3",
-      "legs": 4,
-      "tagged": 224,
-      "priced": 224,
+      "legs": 154,
+      "tagged": 3371,
+      "priced": 3371,
       "unpriced": 0,
-      "hits": 2,
-      "hitRate": 0.5,
+      "hits": 100,
+      "hitRate": 0.6493506493506493,
       "avgP": 0.5,
-      "impliedFromPrice": 0.5818547164088564,
-      "roi": -0.23249999999999998,
+      "impliedFromPrice": 0.5807490236990309,
+      "roi": 0.1201948051948052,
       "baselineRoi": 0,
-      "roiDeltaPp": -23.25
+      "roiDeltaPp": 12.01948051948052
     },
     {
       "play": "R4",
-      "legs": 1,
-      "tagged": 120,
-      "priced": 120,
+      "legs": 78,
+      "tagged": 1038,
+      "priced": 1038,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
+      "hits": 42,
+      "hitRate": 0.5384615384615384,
       "avgP": 0.5,
-      "impliedFromPrice": 0.625,
-      "roi": -1,
+      "impliedFromPrice": 0.579279687040455,
+      "roi": -0.06102564102564101,
       "baselineRoi": 0,
-      "roiDeltaPp": -100
+      "roiDeltaPp": -6.1025641025641
     },
     {
       "play": "R6",
-      "legs": 0,
-      "tagged": 12,
-      "priced": 12,
+      "legs": 10,
+      "tagged": 444,
+      "priced": 444,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 6,
+      "hitRate": 0.6,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6186565836394845,
+      "roi": -0.025,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": -2.5
     },
     {
       "play": "R7",
-      "legs": 0,
-      "tagged": 21,
-      "priced": 21,
+      "legs": 10,
+      "tagged": 422,
+      "priced": 422,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 9,
+      "hitRate": 0.9,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6498500947247288,
+      "roi": 0.385,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 38.5
     }
   ],
   "playbookPlaysLate": [
@@ -2320,379 +2566,379 @@
     },
     {
       "play": "R2",
-      "legs": 0,
-      "tagged": 216,
-      "priced": 216,
+      "legs": 189,
+      "tagged": 2082,
+      "priced": 2082,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 116,
+      "hitRate": 0.6137566137566137,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5934184507632435,
+      "roi": 0.03343915343915343,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 3.343915343915343
     },
     {
       "play": "R3",
-      "legs": 10,
-      "tagged": 399,
-      "priced": 399,
+      "legs": 339,
+      "tagged": 5962,
+      "priced": 5962,
       "unpriced": 0,
-      "hits": 6,
-      "hitRate": 0.6,
+      "hits": 181,
+      "hitRate": 0.5339233038348082,
       "avgP": 0.5,
-      "impliedFromPrice": 0.6509282223969685,
-      "roi": -0.07899999999999999,
+      "impliedFromPrice": 0.5837911588274094,
+      "roi": -0.07542772861356932,
       "baselineRoi": 0,
-      "roiDeltaPp": -7.899999999999999
+      "roiDeltaPp": -7.542772861356932
     },
     {
       "play": "R4",
-      "legs": 0,
-      "tagged": 140,
-      "priced": 140,
+      "legs": 118,
+      "tagged": 1244,
+      "priced": 1244,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 67,
+      "hitRate": 0.5677966101694916,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.5809005436283968,
+      "roi": -0.007796610169491525,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": -0.7796610169491525
     },
     {
       "play": "R6",
-      "legs": 0,
-      "tagged": 8,
-      "priced": 8,
+      "legs": 11,
+      "tagged": 247,
+      "priced": 247,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 5,
+      "hitRate": 0.45454545454545453,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6182471220921655,
+      "roi": -0.2727272727272727,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": -27.27272727272727
     },
     {
       "play": "R7",
-      "legs": 0,
-      "tagged": 42,
-      "priced": 42,
+      "legs": 26,
+      "tagged": 585,
+      "priced": 585,
       "unpriced": 0,
-      "hits": 0,
-      "hitRate": 0,
-      "avgP": 0,
-      "impliedFromPrice": 0,
-      "roi": 0,
+      "hits": 21,
+      "hitRate": 0.8076923076923077,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6362672255201395,
+      "roi": 0.28153846153846157,
       "baselineRoi": 0,
-      "roiDeltaPp": 0
+      "roiDeltaPp": 28.153846153846157
     }
   ],
   "playbookSlateCoverage": [
     {
       "slateDate": "2026-10-21",
-      "situationsFound": 4,
-      "legsTagged": 4,
-      "legsPriced": 4,
+      "situationsFound": 6,
+      "legsTagged": 72,
+      "legsPriced": 72,
       "legsScored": 0,
-      "noQualifyingRungGroups": 4
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-22",
-      "situationsFound": 18,
-      "legsTagged": 41,
-      "legsPriced": 41,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 40
+      "situationsFound": 17,
+      "legsTagged": 505,
+      "legsPriced": 505,
+      "legsScored": 25,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-23",
       "situationsFound": 2,
-      "legsTagged": 4,
-      "legsPriced": 4,
+      "legsTagged": 63,
+      "legsPriced": 63,
       "legsScored": 0,
-      "noQualifyingRungGroups": 4
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-24",
       "situationsFound": 23,
-      "legsTagged": 49,
-      "legsPriced": 49,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 47
+      "legsTagged": 637,
+      "legsPriced": 637,
+      "legsScored": 27,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-25",
-      "situationsFound": 5,
-      "legsTagged": 9,
-      "legsPriced": 9,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 9
+      "situationsFound": 4,
+      "legsTagged": 92,
+      "legsPriced": 92,
+      "legsScored": 5,
+      "noQualifyingRungGroups": 1
     },
     {
       "slateDate": "2026-10-26",
-      "situationsFound": 11,
-      "legsTagged": 20,
-      "legsPriced": 20,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 20
+      "situationsFound": 12,
+      "legsTagged": 243,
+      "legsPriced": 243,
+      "legsScored": 2,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-27",
-      "situationsFound": 13,
-      "legsTagged": 26,
-      "legsPriced": 26,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 25
+      "situationsFound": 12,
+      "legsTagged": 322,
+      "legsPriced": 322,
+      "legsScored": 9,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-28",
-      "situationsFound": 3,
-      "legsTagged": 3,
-      "legsPriced": 3,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 3
+      "situationsFound": 5,
+      "legsTagged": 69,
+      "legsPriced": 69,
+      "legsScored": 4,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-29",
       "situationsFound": 35,
-      "legsTagged": 65,
-      "legsPriced": 65,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 64
+      "legsTagged": 908,
+      "legsPriced": 908,
+      "legsScored": 43,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-30",
-      "situationsFound": 1,
-      "legsTagged": 3,
-      "legsPriced": 3,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 3
+      "situationsFound": 2,
+      "legsTagged": 46,
+      "legsPriced": 46,
+      "legsScored": 3,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-10-31",
-      "situationsFound": 32,
-      "legsTagged": 63,
-      "legsPriced": 63,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 63
+      "situationsFound": 31,
+      "legsTagged": 801,
+      "legsPriced": 801,
+      "legsScored": 40,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-01",
-      "situationsFound": 9,
-      "legsTagged": 17,
-      "legsPriced": 17,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 17
+      "situationsFound": 8,
+      "legsTagged": 182,
+      "legsPriced": 182,
+      "legsScored": 5,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-02",
-      "situationsFound": 24,
-      "legsTagged": 49,
-      "legsPriced": 49,
-      "legsScored": 2,
-      "noQualifyingRungGroups": 46
+      "situationsFound": 25,
+      "legsTagged": 604,
+      "legsPriced": 604,
+      "legsScored": 32,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-03",
       "situationsFound": 20,
-      "legsTagged": 40,
-      "legsPriced": 40,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 40
+      "legsTagged": 458,
+      "legsPriced": 458,
+      "legsScored": 38,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-05",
-      "situationsFound": 29,
-      "legsTagged": 75,
-      "legsPriced": 75,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 74
+      "situationsFound": 31,
+      "legsTagged": 943,
+      "legsPriced": 943,
+      "legsScored": 71,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-06",
       "situationsFound": 6,
-      "legsTagged": 3,
-      "legsPriced": 3,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 3
+      "legsTagged": 24,
+      "legsPriced": 24,
+      "legsScored": 3,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-07",
       "situationsFound": 15,
-      "legsTagged": 39,
-      "legsPriced": 39,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 38
+      "legsTagged": 497,
+      "legsPriced": 497,
+      "legsScored": 35,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-08",
       "situationsFound": 18,
-      "legsTagged": 31,
-      "legsPriced": 31,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 31
+      "legsTagged": 354,
+      "legsPriced": 354,
+      "legsScored": 18,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-09",
-      "situationsFound": 12,
-      "legsTagged": 33,
-      "legsPriced": 33,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 33
+      "situationsFound": 13,
+      "legsTagged": 416,
+      "legsPriced": 416,
+      "legsScored": 29,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-10",
-      "situationsFound": 10,
-      "legsTagged": 34,
-      "legsPriced": 34,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 32
+      "situationsFound": 9,
+      "legsTagged": 458,
+      "legsPriced": 458,
+      "legsScored": 31,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-11",
-      "situationsFound": 18,
-      "legsTagged": 24,
-      "legsPriced": 24,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 23
+      "situationsFound": 17,
+      "legsTagged": 274,
+      "legsPriced": 274,
+      "legsScored": 24,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-12",
-      "situationsFound": 17,
-      "legsTagged": 35,
-      "legsPriced": 35,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 34
+      "situationsFound": 16,
+      "legsTagged": 403,
+      "legsPriced": 403,
+      "legsScored": 33,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-13",
       "situationsFound": 6,
-      "legsTagged": 19,
-      "legsPriced": 19,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 19
+      "legsTagged": 277,
+      "legsPriced": 277,
+      "legsScored": 19,
+      "noQualifyingRungGroups": 1
     },
     {
       "slateDate": "2026-11-14",
-      "situationsFound": 31,
-      "legsTagged": 57,
-      "legsPriced": 57,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 57
+      "situationsFound": 29,
+      "legsTagged": 685,
+      "legsPriced": 685,
+      "legsScored": 55,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-15",
-      "situationsFound": 2,
-      "legsTagged": 8,
-      "legsPriced": 8,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 8
+      "situationsFound": 4,
+      "legsTagged": 154,
+      "legsPriced": 154,
+      "legsScored": 9,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-16",
-      "situationsFound": 29,
-      "legsTagged": 66,
-      "legsPriced": 66,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 65
+      "situationsFound": 31,
+      "legsTagged": 859,
+      "legsPriced": 859,
+      "legsScored": 14,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-17",
       "situationsFound": 19,
-      "legsTagged": 51,
-      "legsPriced": 51,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 50
+      "legsTagged": 675,
+      "legsPriced": 675,
+      "legsScored": 51,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-18",
-      "situationsFound": 16,
-      "legsTagged": 19,
-      "legsPriced": 19,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 18
+      "situationsFound": 13,
+      "legsTagged": 264,
+      "legsPriced": 264,
+      "legsScored": 18,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-19",
-      "situationsFound": 28,
-      "legsTagged": 76,
-      "legsPriced": 76,
-      "legsScored": 2,
-      "noQualifyingRungGroups": 74
+      "situationsFound": 30,
+      "legsTagged": 905,
+      "legsPriced": 905,
+      "legsScored": 69,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-20",
       "situationsFound": 9,
-      "legsTagged": 10,
-      "legsPriced": 10,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 10
+      "legsTagged": 136,
+      "legsPriced": 136,
+      "legsScored": 9,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-21",
-      "situationsFound": 32,
-      "legsTagged": 74,
-      "legsPriced": 74,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 73
+      "situationsFound": 30,
+      "legsTagged": 948,
+      "legsPriced": 948,
+      "legsScored": 71,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-22",
-      "situationsFound": 18,
-      "legsTagged": 34,
-      "legsPriced": 34,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 34
+      "situationsFound": 21,
+      "legsTagged": 497,
+      "legsPriced": 497,
+      "legsScored": 23,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-23",
-      "situationsFound": 16,
-      "legsTagged": 45,
-      "legsPriced": 45,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 45
+      "situationsFound": 15,
+      "legsTagged": 558,
+      "legsPriced": 558,
+      "legsScored": 40,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-24",
-      "situationsFound": 21,
-      "legsTagged": 58,
-      "legsPriced": 58,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 57
+      "situationsFound": 18,
+      "legsTagged": 633,
+      "legsPriced": 633,
+      "legsScored": 47,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-25",
-      "situationsFound": 6,
-      "legsTagged": 10,
-      "legsPriced": 10,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 10
+      "situationsFound": 5,
+      "legsTagged": 91,
+      "legsPriced": 91,
+      "legsScored": 7,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-26",
-      "situationsFound": 30,
-      "legsTagged": 63,
-      "legsPriced": 63,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 63
+      "situationsFound": 29,
+      "legsTagged": 788,
+      "legsPriced": 788,
+      "legsScored": 54,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-28",
-      "situationsFound": 28,
-      "legsTagged": 84,
-      "legsPriced": 84,
-      "legsScored": 1,
-      "noQualifyingRungGroups": 83
+      "situationsFound": 27,
+      "legsTagged": 1066,
+      "legsPriced": 1066,
+      "legsScored": 81,
+      "noQualifyingRungGroups": 0
     },
     {
       "slateDate": "2026-11-29",
-      "situationsFound": 24,
-      "legsTagged": 38,
-      "legsPriced": 38,
-      "legsScored": 0,
-      "noQualifyingRungGroups": 38
+      "situationsFound": 22,
+      "legsTagged": 449,
+      "legsPriced": 449,
+      "legsScored": 28,
+      "noQualifyingRungGroups": 0
     }
   ],
   "playbookWindowHalves": {
@@ -2764,7 +3010,7 @@
         "2026-11-09"
       ],
       "liveRoi": 0,
-      "playbookRoi": -0.386
+      "playbookRoi": 0.0537789203084833
     },
     "late": {
       "slates": [
@@ -2789,7 +3035,7 @@
         "2026-11-29"
       ],
       "liveRoi": 0,
-      "playbookRoi": -0.07899999999999999
+      "playbookRoi": -0.02320644216691069
     }
   },
   "playbookDetectionAudit": [
@@ -2828,19 +3074,19 @@
       "playerId": "5142718",
       "playerName": "AJ Dybantsa",
       "status": "Out",
-      "seasonMin": 35.3,
+      "seasonMin": 35.1,
       "situations": [
         {
           "play": "R3",
           "headline": "AJ Dybantsa out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 133
         },
         {
           "play": "R2",
           "headline": "AJ Dybantsa out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 35
         }
       ]
     },
@@ -2849,13 +3095,13 @@
       "playerId": "4395651",
       "playerName": "Coby White",
       "status": "Out",
-      "seasonMin": 22.4,
+      "seasonMin": 23.1,
       "situations": [
         {
           "play": "R4",
           "headline": "Coby White out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -2864,7 +3110,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -2886,7 +3132,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         }
       ]
     },
@@ -2917,7 +3163,7 @@
           "play": "R4",
           "headline": "Braden Smith out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 27
         }
       ]
     },
@@ -2932,7 +3178,7 @@
           "play": "R4",
           "headline": "Caleb Martin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 28
         }
       ]
     },
@@ -2947,7 +3193,7 @@
           "play": "R2",
           "headline": "Brandin Podziemski out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -2962,19 +3208,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 128
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -2989,7 +3235,23 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-10-23",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -3004,7 +3266,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         }
       ]
     },
@@ -3013,13 +3275,13 @@
       "playerId": "4395651",
       "playerName": "Coby White",
       "status": "Out",
-      "seasonMin": 22.4,
+      "seasonMin": 23.1,
       "situations": [
         {
           "play": "R4",
           "headline": "Coby White out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -3028,7 +3290,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -3050,7 +3312,7 @@
           "play": "R4",
           "headline": "Caleb Martin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 30
         }
       ]
     },
@@ -3065,7 +3327,7 @@
           "play": "R4",
           "headline": "Braden Smith out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -3104,19 +3366,19 @@
       "playerId": "5142718",
       "playerName": "AJ Dybantsa",
       "status": "Out",
-      "seasonMin": 35.3,
+      "seasonMin": 35.1,
       "situations": [
         {
           "play": "R3",
           "headline": "AJ Dybantsa out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 130
         },
         {
           "play": "R2",
           "headline": "AJ Dybantsa out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 35
         }
       ]
     },
@@ -3131,19 +3393,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 126
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -3158,7 +3420,7 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -3173,19 +3435,19 @@
           "play": "R3",
           "headline": "Cedric Coward out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 88
         },
         {
           "play": "R2",
           "headline": "Cedric Coward out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 12
         },
         {
           "play": "R4",
           "headline": "Cedric Coward out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 30
         }
       ]
     },
@@ -3194,7 +3456,23 @@
       "playerId": "3138196",
       "playerName": "Cameron Johnson",
       "status": "Out",
-      "seasonMin": 30.2,
+      "seasonMin": 30.6,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-10-25",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
       "situations": [
         {
           "play": "R3",
@@ -3216,13 +3494,13 @@
           "play": "R2",
           "headline": "Oso Ighodaro out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Oso Ighodaro out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -3237,7 +3515,7 @@
           "play": "R4",
           "headline": "Braden Smith out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 22
         }
       ]
     },
@@ -3252,19 +3530,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 120
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3279,7 +3557,7 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3311,19 +3589,19 @@
       "playerId": "5142718",
       "playerName": "AJ Dybantsa",
       "status": "Out",
-      "seasonMin": 35.3,
+      "seasonMin": 35.1,
       "situations": [
         {
           "play": "R3",
           "headline": "AJ Dybantsa out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 126
         },
         {
           "play": "R2",
           "headline": "AJ Dybantsa out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 34
         }
       ]
     },
@@ -3332,13 +3610,13 @@
       "playerId": "4395651",
       "playerName": "Coby White",
       "status": "Out",
-      "seasonMin": 22.4,
+      "seasonMin": 23.1,
       "situations": [
         {
           "play": "R4",
           "headline": "Coby White out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3347,7 +3625,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -3369,7 +3647,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         }
       ]
     },
@@ -3378,13 +3656,13 @@
       "playerId": "4278594",
       "playerName": "Naji Marshall",
       "status": "Out",
-      "seasonMin": 23.8,
+      "seasonMin": 23.6,
       "situations": [
         {
           "play": "R4",
           "headline": "Naji Marshall out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3399,7 +3677,7 @@
           "play": "R4",
           "headline": "Caleb Martin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3414,13 +3692,13 @@
           "play": "R2",
           "headline": "Oso Ighodaro out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         },
         {
           "play": "R4",
           "headline": "Oso Ighodaro out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -3429,7 +3707,23 @@
       "playerId": "3138196",
       "playerName": "Cameron Johnson",
       "status": "Doubtful",
-      "seasonMin": 30.2,
+      "seasonMin": 30.6,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-10-27",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
       "situations": [
         {
           "play": "R3",
@@ -3445,13 +3739,13 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 34
         }
       ]
     },
@@ -3460,13 +3754,13 @@
       "playerId": "4395651",
       "playerName": "Coby White",
       "status": "Out",
-      "seasonMin": 22.4,
+      "seasonMin": 23.1,
       "situations": [
         {
           "play": "R4",
           "headline": "Coby White out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -3475,7 +3769,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -3497,7 +3791,7 @@
           "play": "R2",
           "headline": "Ivica Zubac out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -3565,7 +3859,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 128
         }
       ]
     },
@@ -3574,7 +3868,23 @@
       "playerId": "3138196",
       "playerName": "Cameron Johnson",
       "status": "Doubtful",
-      "seasonMin": 30.2,
+      "seasonMin": 30.6,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-10-29",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
       "situations": [
         {
           "play": "R3",
@@ -3596,7 +3906,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 28
         }
       ]
     },
@@ -3611,7 +3921,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 137
         }
       ]
     },
@@ -3620,25 +3930,25 @@
       "playerId": "4871144",
       "playerName": "Alperen Sengun",
       "status": "Out",
-      "seasonMin": 32.3,
+      "seasonMin": 32.6,
       "situations": [
         {
           "play": "R3",
           "headline": "Alperen Sengun out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 125
         },
         {
           "play": "R2",
           "headline": "Alperen Sengun out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
           "headline": "Alperen Sengun out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 13
         }
       ]
     },
@@ -3653,7 +3963,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         }
       ]
     },
@@ -3662,13 +3972,14 @@
       "playerId": "2991350",
       "playerName": "Alex Caruso",
       "status": "Out",
-      "seasonMin": 20.5,
+      "seasonMin": 20.9,
       "situations": [
         {
-          "play": "R4",
-          "headline": "Alex Caruso out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 2
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -3683,7 +3994,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3698,7 +4009,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3713,7 +4024,7 @@
           "play": "R2",
           "headline": "Rui Hachimura out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -3728,19 +4039,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 100
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -3755,7 +4066,7 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -3764,13 +4075,13 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 35
         }
       ]
     },
@@ -3779,13 +4090,13 @@
       "playerId": "4395651",
       "playerName": "Coby White",
       "status": "Out",
-      "seasonMin": 22.4,
+      "seasonMin": 23.1,
       "situations": [
         {
           "play": "R4",
           "headline": "Coby White out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -3794,7 +4105,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -3816,7 +4127,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         }
       ]
     },
@@ -3825,13 +4136,13 @@
       "playerId": "5175643",
       "playerName": "Egor Demin",
       "status": "Out",
-      "seasonMin": 24.1,
+      "seasonMin": 23.7,
       "situations": [
         {
           "play": "R4",
           "headline": "Egor Demin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 23
         }
       ]
     },
@@ -3899,7 +4210,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 116
         }
       ]
     },
@@ -3914,19 +4225,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 114
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 28
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
         }
       ]
     },
@@ -3941,7 +4252,7 @@
           "play": "R2",
           "headline": "Ivica Zubac out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -3956,19 +4267,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 93
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 16
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -3983,7 +4294,7 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -3998,7 +4309,23 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 120
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-10-31",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4013,7 +4340,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -4028,7 +4355,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -4037,14 +4364,13 @@
       "playerId": "4277956",
       "playerName": "Jordan Poole",
       "status": "Out",
-      "seasonMin": 25.4,
+      "seasonMin": 24.8,
       "situations": [
         {
-          "play": "R3",
-          "headline": "—",
-          "beneficiaries": 0,
-          "tagged": 0,
-          "reason": "no situation detected (thresholds not met)"
+          "play": "R4",
+          "headline": "Jordan Poole out → create via 4 guard(s)",
+          "beneficiaries": 4,
+          "tagged": 17
         }
       ]
     },
@@ -4069,13 +4395,13 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         }
       ]
     },
@@ -4084,13 +4410,14 @@
       "playerId": "2991350",
       "playerName": "Alex Caruso",
       "status": "Out",
-      "seasonMin": 20.5,
+      "seasonMin": 20.9,
       "situations": [
         {
-          "play": "R4",
-          "headline": "Alex Caruso out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 2
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4105,7 +4432,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -4120,7 +4447,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -4182,13 +4509,13 @@
       "playerId": "5175643",
       "playerName": "Egor Demin",
       "status": "Out",
-      "seasonMin": 24.1,
+      "seasonMin": 23.7,
       "situations": [
         {
           "play": "R4",
           "headline": "Egor Demin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 15
         }
       ]
     },
@@ -4203,19 +4530,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 104
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4230,7 +4557,7 @@
           "play": "R2",
           "headline": "Ivica Zubac out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4245,19 +4572,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 115
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -4272,7 +4599,7 @@
           "play": "R4",
           "headline": "Max Strus out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -4287,13 +4614,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 86
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 20
         }
       ]
     },
@@ -4308,13 +4635,13 @@
           "play": "R2",
           "headline": "Draymond Green out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         },
         {
           "play": "R4",
           "headline": "Draymond Green out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 20
         }
       ]
     },
@@ -4329,7 +4656,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 115
         }
       ]
     },
@@ -4338,13 +4665,14 @@
       "playerId": "2991350",
       "playerName": "Alex Caruso",
       "status": "Out",
-      "seasonMin": 20.5,
+      "seasonMin": 20.9,
       "situations": [
         {
-          "play": "R4",
-          "headline": "Alex Caruso out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 2
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4359,7 +4687,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4374,7 +4702,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4405,7 +4733,7 @@
           "play": "R4",
           "headline": "Kingston Flemings out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4420,7 +4748,7 @@
           "play": "R2",
           "headline": "Nic Claxton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         }
       ]
     },
@@ -4429,7 +4757,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -4451,7 +4779,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 126
         }
       ]
     },
@@ -4466,7 +4794,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 27
         }
       ]
     },
@@ -4475,14 +4803,13 @@
       "playerId": "4277956",
       "playerName": "Jordan Poole",
       "status": "Out",
-      "seasonMin": 25.4,
+      "seasonMin": 24.8,
       "situations": [
         {
-          "play": "R3",
-          "headline": "—",
-          "beneficiaries": 0,
-          "tagged": 0,
-          "reason": "no situation detected (thresholds not met)"
+          "play": "R4",
+          "headline": "Jordan Poole out → create via 4 guard(s)",
+          "beneficiaries": 4,
+          "tagged": 10
         }
       ]
     },
@@ -4491,13 +4818,13 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         }
       ]
     },
@@ -4512,7 +4839,23 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-03",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4521,7 +4864,7 @@
       "playerId": "4395702",
       "playerName": "Isaiah Joe",
       "status": "Out",
-      "seasonMin": 25,
+      "seasonMin": 25.9,
       "situations": [
         {
           "play": "R3",
@@ -4537,7 +4880,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -4553,13 +4896,13 @@
       "playerId": "5175643",
       "playerName": "Egor Demin",
       "status": "Out",
-      "seasonMin": 24.1,
+      "seasonMin": 23.7,
       "situations": [
         {
           "play": "R4",
           "headline": "Egor Demin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 24
         }
       ]
     },
@@ -4590,7 +4933,7 @@
           "play": "R2",
           "headline": "Peyton Watson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         }
       ]
     },
@@ -4605,7 +4948,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4620,7 +4963,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4635,19 +4978,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 111
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 12
         }
       ]
     },
@@ -4662,7 +5005,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -4677,7 +5020,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 122
         }
       ]
     },
@@ -4692,7 +5035,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -4707,7 +5050,23 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 116
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-05",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4716,13 +5075,13 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         }
       ]
     },
@@ -4737,19 +5096,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 108
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4811,7 +5170,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -4849,7 +5208,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 123
         }
       ]
     },
@@ -4864,7 +5223,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         }
       ]
     },
@@ -4879,7 +5238,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4894,7 +5253,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4909,22 +5268,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
-        }
-      ]
-    },
-    {
-      "slateDate": "2026-11-07",
-      "playerId": "4397233",
-      "playerName": "Pete Nance",
-      "status": "Out",
-      "seasonMin": 20,
-      "situations": [
-        {
-          "play": "R4",
-          "headline": "Pete Nance out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 119
         }
       ]
     },
@@ -4939,7 +5283,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -4948,13 +5292,29 @@
       "playerId": "4594327",
       "playerName": "Keegan Murray",
       "status": "Out",
-      "seasonMin": 31.8,
+      "seasonMin": 32,
       "situations": [
         {
           "play": "R2",
           "headline": "Keegan Murray out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 30
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-08",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -4969,19 +5329,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 108
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 23
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -4990,13 +5350,13 @@
       "playerId": "5175643",
       "playerName": "Egor Demin",
       "status": "Out",
-      "seasonMin": 24.1,
+      "seasonMin": 23.7,
       "situations": [
         {
           "play": "R4",
           "headline": "Egor Demin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 25
         }
       ]
     },
@@ -5011,13 +5371,13 @@
           "play": "R2",
           "headline": "Josh Hart out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 30
         },
         {
           "play": "R4",
           "headline": "Josh Hart out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -5085,13 +5445,13 @@
           "play": "R2",
           "headline": "Jordan Goodwin out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 24
         },
         {
           "play": "R4",
           "headline": "Jordan Goodwin out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -5100,7 +5460,7 @@
       "playerId": "4395702",
       "playerName": "Isaiah Joe",
       "status": "Out",
-      "seasonMin": 25,
+      "seasonMin": 25.9,
       "situations": [
         {
           "play": "R3",
@@ -5122,22 +5482,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
-        }
-      ]
-    },
-    {
-      "slateDate": "2026-11-09",
-      "playerId": "4397233",
-      "playerName": "Pete Nance",
-      "status": "Out",
-      "seasonMin": 20,
-      "situations": [
-        {
-          "play": "R4",
-          "headline": "Pete Nance out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 122
         }
       ]
     },
@@ -5152,7 +5497,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -5167,19 +5512,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 112
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5220,13 +5565,13 @@
       "playerId": "4433287",
       "playerName": "Brandon Miller",
       "status": "Out",
-      "seasonMin": 29.1,
+      "seasonMin": 29.4,
       "situations": [
         {
           "play": "R3",
           "headline": "Brandon Miller out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 97
         }
       ]
     },
@@ -5241,7 +5586,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -5250,7 +5595,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -5272,7 +5617,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 119
         }
       ]
     },
@@ -5287,19 +5632,35 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 105
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 23
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-10",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -5330,19 +5691,19 @@
           "play": "R3",
           "headline": "Brandon Ingram out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 108
         },
         {
           "play": "R2",
           "headline": "Brandon Ingram out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 24
         },
         {
           "play": "R4",
           "headline": "Brandon Ingram out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5357,7 +5718,7 @@
           "play": "R4",
           "headline": "Keyonte George out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5425,7 +5786,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -5440,7 +5801,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -5455,7 +5816,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5470,13 +5831,13 @@
           "play": "R3",
           "headline": "Scottie Barnes out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 95
         },
         {
           "play": "R2",
           "headline": "Scottie Barnes out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
@@ -5498,7 +5859,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 95
         }
       ]
     },
@@ -5529,19 +5890,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 110
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 23
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 23
         }
       ]
     },
@@ -5556,7 +5917,23 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 18
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-12",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -5565,7 +5942,7 @@
       "playerId": "4395702",
       "playerName": "Isaiah Joe",
       "status": "Out",
-      "seasonMin": 25,
+      "seasonMin": 25.9,
       "situations": [
         {
           "play": "R3",
@@ -5587,7 +5964,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 117
         }
       ]
     },
@@ -5596,13 +5973,13 @@
       "playerId": "4433287",
       "playerName": "Brandon Miller",
       "status": "Out",
-      "seasonMin": 29.1,
+      "seasonMin": 29.4,
       "situations": [
         {
           "play": "R3",
           "headline": "Brandon Miller out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 96
         }
       ]
     },
@@ -5617,7 +5994,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -5655,19 +6032,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 112
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 11
         }
       ]
     },
@@ -5682,13 +6059,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 95
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -5719,13 +6096,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5740,7 +6117,7 @@
           "play": "R2",
           "headline": "Yves Missi out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 18
         }
       ]
     },
@@ -5755,13 +6132,28 @@
           "play": "R3",
           "headline": "Lauri Markkanen out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 99
         },
         {
           "play": "R2",
           "headline": "Lauri Markkanen out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-14",
+      "playerId": "2990992",
+      "playerName": "Marcus Smart",
+      "status": "Out",
+      "seasonMin": 20.2,
+      "situations": [
+        {
+          "play": "R4",
+          "headline": "Marcus Smart out → create via 4 guard(s)",
+          "beneficiaries": 4,
+          "tagged": 20
         }
       ]
     },
@@ -5776,13 +6168,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 64
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
         }
       ]
     },
@@ -5797,7 +6189,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -5865,6 +6257,22 @@
     },
     {
       "slateDate": "2026-11-15",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-15",
       "playerId": "4594268",
       "playerName": "Anthony Edwards",
       "status": "Out",
@@ -5874,7 +6282,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 123
         }
       ]
     },
@@ -5883,7 +6291,7 @@
       "playerId": "4395702",
       "playerName": "Isaiah Joe",
       "status": "Out",
-      "seasonMin": 25,
+      "seasonMin": 25.9,
       "situations": [
         {
           "play": "R3",
@@ -5905,19 +6313,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 108
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -5932,19 +6340,19 @@
           "play": "R3",
           "headline": "Joel Embiid out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 122
         },
         {
           "play": "R2",
           "headline": "Joel Embiid out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Joel Embiid out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -5953,19 +6361,13 @@
       "playerId": "4066457",
       "playerName": "Austin Reaves",
       "status": "Out",
-      "seasonMin": 35.4,
+      "seasonMin": 35.9,
       "situations": [
         {
           "play": "R3",
           "headline": "Austin Reaves out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 7
-        },
-        {
-          "play": "R2",
-          "headline": "Austin Reaves out → rebounds to frontcourt",
-          "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 117
         }
       ]
     },
@@ -6026,7 +6428,7 @@
           "play": "R2",
           "headline": "Jaxson Hayes out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 9
         }
       ]
     },
@@ -6041,13 +6443,13 @@
           "play": "R3",
           "headline": "Lauri Markkanen out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 99
         },
         {
           "play": "R2",
           "headline": "Lauri Markkanen out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6062,7 +6464,22 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 117
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-16",
+      "playerId": "2990992",
+      "playerName": "Marcus Smart",
+      "status": "Out",
+      "seasonMin": 20.2,
+      "situations": [
+        {
+          "play": "R4",
+          "headline": "Marcus Smart out → create via 4 guard(s)",
+          "beneficiaries": 4,
+          "tagged": 10
         }
       ]
     },
@@ -6077,7 +6494,7 @@
           "play": "R4",
           "headline": "Kingston Flemings out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6086,29 +6503,19 @@
       "playerId": "4997526",
       "playerName": "Ousmane Dieng",
       "status": "Out",
-      "seasonMin": 21.3,
+      "seasonMin": 23.2,
       "situations": [
         {
-          "play": "R3",
-          "headline": "—",
-          "beneficiaries": 0,
-          "tagged": 0,
-          "reason": "no situation detected (thresholds not met)"
-        }
-      ]
-    },
-    {
-      "slateDate": "2026-11-16",
-      "playerId": "4397233",
-      "playerName": "Pete Nance",
-      "status": "Out",
-      "seasonMin": 20,
-      "situations": [
+          "play": "R2",
+          "headline": "Ousmane Dieng out → rebounds to frontcourt",
+          "beneficiaries": 3,
+          "tagged": 29
+        },
         {
           "play": "R4",
-          "headline": "Pete Nance out → create via 4 guard(s)",
+          "headline": "Ousmane Dieng out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6123,7 +6530,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -6138,7 +6545,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -6153,13 +6560,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 93
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6190,13 +6597,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 22
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6211,13 +6618,13 @@
           "play": "R3",
           "headline": "Ty Jerome out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 98
         },
         {
           "play": "R4",
           "headline": "Ty Jerome out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 34
         }
       ]
     },
@@ -6255,13 +6662,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 85
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
         }
       ]
     },
@@ -6292,7 +6699,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -6323,7 +6730,23 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 119
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-17",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -6338,7 +6761,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 118
         }
       ]
     },
@@ -6347,7 +6770,7 @@
       "playerId": "4395702",
       "playerName": "Isaiah Joe",
       "status": "Doubtful",
-      "seasonMin": 25,
+      "seasonMin": 25.9,
       "situations": [
         {
           "play": "R3",
@@ -6363,7 +6786,7 @@
       "playerId": "3157465",
       "playerName": "Duncan Robinson",
       "status": "Out",
-      "seasonMin": 31.3,
+      "seasonMin": 29.9,
       "situations": [
         {
           "play": "R3",
@@ -6454,7 +6877,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
         }
       ]
     },
@@ -6469,7 +6892,7 @@
           "play": "R2",
           "headline": "Walker Kessler out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 31
         }
       ]
     },
@@ -6478,19 +6901,13 @@
       "playerId": "4066457",
       "playerName": "Austin Reaves",
       "status": "Out",
-      "seasonMin": 35.4,
+      "seasonMin": 35.9,
       "situations": [
         {
           "play": "R3",
           "headline": "Austin Reaves out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
-        },
-        {
-          "play": "R2",
-          "headline": "Austin Reaves out → rebounds to frontcourt",
-          "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 99
         }
       ]
     },
@@ -6505,19 +6922,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 117
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 23
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6532,13 +6949,13 @@
           "play": "R3",
           "headline": "Ty Jerome out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 96
         },
         {
           "play": "R4",
           "headline": "Ty Jerome out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 34
         }
       ]
     },
@@ -6553,13 +6970,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 27
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -6584,29 +7001,19 @@
       "playerId": "4997526",
       "playerName": "Ousmane Dieng",
       "status": "Out",
-      "seasonMin": 21.3,
+      "seasonMin": 23.2,
       "situations": [
         {
-          "play": "R3",
-          "headline": "—",
-          "beneficiaries": 0,
-          "tagged": 0,
-          "reason": "no situation detected (thresholds not met)"
-        }
-      ]
-    },
-    {
-      "slateDate": "2026-11-19",
-      "playerId": "4397233",
-      "playerName": "Pete Nance",
-      "status": "Out",
-      "seasonMin": 20,
-      "situations": [
+          "play": "R2",
+          "headline": "Ousmane Dieng out → rebounds to frontcourt",
+          "beneficiaries": 3,
+          "tagged": 29
+        },
         {
           "play": "R4",
-          "headline": "Pete Nance out → create via 4 guard(s)",
+          "headline": "Ousmane Dieng out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 14
         }
       ]
     },
@@ -6621,13 +7028,13 @@
           "play": "R3",
           "headline": "Jaylen Brown out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 123
         },
         {
           "play": "R2",
           "headline": "Jaylen Brown out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         }
       ]
     },
@@ -6665,13 +7072,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 101
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 24
         }
       ]
     },
@@ -6686,7 +7093,7 @@
           "play": "R4",
           "headline": "Kingston Flemings out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6701,7 +7108,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -6716,7 +7123,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -6747,13 +7154,29 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 64
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-19",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -6837,7 +7260,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 117
         }
       ]
     },
@@ -6852,7 +7275,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -6861,13 +7284,13 @@
       "playerId": "3135045",
       "playerName": "Grayson Allen",
       "status": "Out",
-      "seasonMin": 26.7,
+      "seasonMin": 26.6,
       "situations": [
         {
           "play": "R4",
           "headline": "Grayson Allen out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 9
         }
       ]
     },
@@ -6882,7 +7305,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 9
         }
       ]
     },
@@ -6891,7 +7314,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -6913,19 +7336,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 116
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -6940,13 +7363,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 22
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -7000,13 +7423,13 @@
           "play": "R2",
           "headline": "RJ Barrett out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 22
         },
         {
           "play": "R4",
           "headline": "RJ Barrett out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -7021,7 +7444,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 92
         }
       ]
     },
@@ -7030,7 +7453,7 @@
       "playerId": "3157465",
       "playerName": "Duncan Robinson",
       "status": "Out",
-      "seasonMin": 31.3,
+      "seasonMin": 29.9,
       "situations": [
         {
           "play": "R3",
@@ -7068,7 +7491,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -7083,7 +7506,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -7098,13 +7521,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 105
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 23
         }
       ]
     },
@@ -7119,13 +7542,29 @@
           "play": "R3",
           "headline": "Lauri Markkanen out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 94
         },
         {
           "play": "R2",
           "headline": "Lauri Markkanen out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-21",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -7134,13 +7573,13 @@
       "playerId": "4431679",
       "playerName": "Precious Achiuwa",
       "status": "Doubtful",
-      "seasonMin": 20.6,
+      "seasonMin": 22,
       "situations": [
         {
           "play": "R2",
           "headline": "Precious Achiuwa out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 30
         }
       ]
     },
@@ -7149,19 +7588,13 @@
       "playerId": "4066457",
       "playerName": "Austin Reaves",
       "status": "Out",
-      "seasonMin": 35.4,
+      "seasonMin": 35.9,
       "situations": [
         {
           "play": "R3",
           "headline": "Austin Reaves out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 7
-        },
-        {
-          "play": "R2",
-          "headline": "Austin Reaves out → rebounds to frontcourt",
-          "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 122
         }
       ]
     },
@@ -7170,14 +7603,19 @@
       "playerId": "4997526",
       "playerName": "Ousmane Dieng",
       "status": "Out",
-      "seasonMin": 21.3,
+      "seasonMin": 23.2,
       "situations": [
         {
-          "play": "R3",
-          "headline": "—",
-          "beneficiaries": 0,
-          "tagged": 0,
-          "reason": "no situation detected (thresholds not met)"
+          "play": "R2",
+          "headline": "Ousmane Dieng out → rebounds to frontcourt",
+          "beneficiaries": 3,
+          "tagged": 28
+        },
+        {
+          "play": "R4",
+          "headline": "Ousmane Dieng out → create via 4 guard(s)",
+          "beneficiaries": 4,
+          "tagged": 24
         }
       ]
     },
@@ -7192,13 +7630,13 @@
           "play": "R3",
           "headline": "Jaylen Brown out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 126
         },
         {
           "play": "R2",
           "headline": "Jaylen Brown out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         }
       ]
     },
@@ -7213,7 +7651,7 @@
           "play": "R2",
           "headline": "Dean Wade out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 22
         }
       ]
     },
@@ -7228,7 +7666,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -7273,13 +7711,13 @@
           "play": "R2",
           "headline": "Cameron Boozer out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 28
         },
         {
           "play": "R4",
           "headline": "Cameron Boozer out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 28
         }
       ]
     },
@@ -7310,7 +7748,7 @@
           "play": "R4",
           "headline": "Javon Small out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 28
         }
       ]
     },
@@ -7341,7 +7779,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 123
         }
       ]
     },
@@ -7356,13 +7794,13 @@
           "play": "R2",
           "headline": "Dylan Harper out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 31
         },
         {
           "play": "R4",
           "headline": "Dylan Harper out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -7371,7 +7809,7 @@
       "playerId": "3157465",
       "playerName": "Duncan Robinson",
       "status": "Out",
-      "seasonMin": 31.3,
+      "seasonMin": 29.9,
       "situations": [
         {
           "play": "R3",
@@ -7387,13 +7825,14 @@
       "playerId": "2991350",
       "playerName": "Alex Caruso",
       "status": "Out",
-      "seasonMin": 20.5,
+      "seasonMin": 20.9,
       "situations": [
         {
-          "play": "R4",
-          "headline": "Alex Caruso out → create via 4 guard(s)",
-          "beneficiaries": 4,
-          "tagged": 2
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -7408,7 +7847,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 21
         }
       ]
     },
@@ -7423,7 +7862,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 21
         }
       ]
     },
@@ -7438,13 +7877,29 @@
           "play": "R3",
           "headline": "Lauri Markkanen out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 96
         },
         {
           "play": "R2",
           "headline": "Lauri Markkanen out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 19
+        }
+      ]
+    },
+    {
+      "slateDate": "2026-11-23",
+      "playerId": "4432181",
+      "playerName": "Julian Strawther",
+      "status": "Out",
+      "seasonMin": 20,
+      "situations": [
+        {
+          "play": "R3",
+          "headline": "—",
+          "beneficiaries": 0,
+          "tagged": 0,
+          "reason": "no situation detected (thresholds not met)"
         }
       ]
     },
@@ -7459,13 +7914,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 114
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -7503,19 +7958,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 113
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -7530,13 +7985,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 64
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 16
         }
       ]
     },
@@ -7551,13 +8006,13 @@
           "play": "R2",
           "headline": "Cameron Boozer out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 27
         },
         {
           "play": "R4",
           "headline": "Cameron Boozer out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 27
         }
       ]
     },
@@ -7582,13 +8037,13 @@
       "playerId": "3135045",
       "playerName": "Grayson Allen",
       "status": "Out",
-      "seasonMin": 26.7,
+      "seasonMin": 26.6,
       "situations": [
         {
           "play": "R4",
           "headline": "Grayson Allen out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 9
         }
       ]
     },
@@ -7603,7 +8058,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 9
         }
       ]
     },
@@ -7612,7 +8067,7 @@
       "playerId": "4066218",
       "playerName": "Grant Williams",
       "status": "Out",
-      "seasonMin": 20.6,
+      "seasonMin": 21,
       "situations": [
         {
           "play": "R3",
@@ -7634,7 +8089,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -7649,7 +8104,7 @@
           "play": "R4",
           "headline": "Nolan Traore out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 24
         }
       ]
     },
@@ -7680,7 +8135,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 122
         }
       ]
     },
@@ -7695,13 +8150,13 @@
           "play": "R2",
           "headline": "RJ Barrett out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 33
         },
         {
           "play": "R4",
           "headline": "RJ Barrett out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 6
         }
       ]
     },
@@ -7716,7 +8171,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 91
         }
       ]
     },
@@ -7731,13 +8186,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 22
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -7768,13 +8223,13 @@
           "play": "R2",
           "headline": "Dylan Harper out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
           "headline": "Dylan Harper out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 20
         }
       ]
     },
@@ -7783,19 +8238,13 @@
       "playerId": "4066457",
       "playerName": "Austin Reaves",
       "status": "Out",
-      "seasonMin": 35.4,
+      "seasonMin": 35.9,
       "situations": [
         {
           "play": "R3",
           "headline": "Austin Reaves out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 7
-        },
-        {
-          "play": "R2",
-          "headline": "Austin Reaves out → rebounds to frontcourt",
-          "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 117
         }
       ]
     },
@@ -7804,7 +8253,7 @@
       "playerId": "3157465",
       "playerName": "Duncan Robinson",
       "status": "Out",
-      "seasonMin": 31.3,
+      "seasonMin": 29.9,
       "situations": [
         {
           "play": "R3",
@@ -7849,19 +8298,19 @@
           "play": "R3",
           "headline": "Joel Embiid out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 128
         },
         {
           "play": "R2",
           "headline": "Joel Embiid out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 29
         },
         {
           "play": "R4",
           "headline": "Joel Embiid out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 28
         }
       ]
     },
@@ -7876,7 +8325,7 @@
           "play": "R3",
           "headline": "Norman Powell out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 89
         }
       ]
     },
@@ -7891,13 +8340,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 89
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 21
         }
       ]
     },
@@ -7912,7 +8361,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 15
         }
       ]
     },
@@ -7927,13 +8376,13 @@
           "play": "R2",
           "headline": "Evan Mobley out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 21
         },
         {
           "play": "R4",
           "headline": "Evan Mobley out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -7948,7 +8397,7 @@
           "play": "R2",
           "headline": "OG Anunoby out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         }
       ]
     },
@@ -7979,7 +8428,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 120
         }
       ]
     },
@@ -7994,7 +8443,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 7
         }
       ]
     },
@@ -8009,7 +8458,7 @@
           "play": "R2",
           "headline": "Aday Mara out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 7
         }
       ]
     },
@@ -8024,7 +8473,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 7
         }
       ]
     },
@@ -8039,7 +8488,7 @@
           "play": "R4",
           "headline": "Nolan Traore out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 25
         }
       ]
     },
@@ -8093,13 +8542,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 66
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -8114,13 +8563,13 @@
           "play": "R2",
           "headline": "Dylan Harper out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
           "headline": "Dylan Harper out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -8135,7 +8584,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -8150,7 +8599,7 @@
           "play": "R2",
           "headline": "OG Anunoby out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 34
         }
       ]
     },
@@ -8165,7 +8614,7 @@
           "play": "R4",
           "headline": "Nolan Traore out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 25
         }
       ]
     },
@@ -8180,13 +8629,13 @@
           "play": "R2",
           "headline": "RJ Barrett out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 32
         },
         {
           "play": "R4",
           "headline": "RJ Barrett out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 10
         }
       ]
     },
@@ -8201,7 +8650,7 @@
           "play": "R3",
           "headline": "Kawhi Leonard out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 91
         }
       ]
     },
@@ -8216,19 +8665,19 @@
           "play": "R3",
           "headline": "Cade Cunningham out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 92
         },
         {
           "play": "R2",
           "headline": "Cade Cunningham out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 34
         },
         {
           "play": "R4",
           "headline": "Cade Cunningham out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 9
         }
       ]
     },
@@ -8237,7 +8686,7 @@
       "playerId": "3157465",
       "playerName": "Duncan Robinson",
       "status": "Out",
-      "seasonMin": 31.3,
+      "seasonMin": 29.9,
       "situations": [
         {
           "play": "R3",
@@ -8259,13 +8708,13 @@
           "play": "R3",
           "headline": "Jaylen Brown out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 123
         },
         {
           "play": "R2",
           "headline": "Jaylen Brown out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 34
         }
       ]
     },
@@ -8280,19 +8729,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 105
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 24
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 11
         }
       ]
     },
@@ -8307,13 +8756,13 @@
           "play": "R2",
           "headline": "Cameron Boozer out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 20
         },
         {
           "play": "R4",
           "headline": "Cameron Boozer out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 30
         }
       ]
     },
@@ -8360,7 +8809,7 @@
           "play": "R3",
           "headline": "Anthony Edwards out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 92
         }
       ]
     },
@@ -8375,13 +8824,13 @@
           "play": "R3",
           "headline": "Lauri Markkanen out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 96
         },
         {
           "play": "R2",
           "headline": "Lauri Markkanen out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 2
+          "tagged": 18
         }
       ]
     },
@@ -8396,13 +8845,13 @@
           "play": "R3",
           "headline": "Stephen Curry out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 60
         },
         {
           "play": "R4",
           "headline": "Stephen Curry out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 17
         }
       ]
     },
@@ -8417,7 +8866,7 @@
           "play": "R4",
           "headline": "Ja Morant out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 21
         }
       ]
     },
@@ -8448,7 +8897,7 @@
           "play": "R4",
           "headline": "Nolan Traore out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 24
         }
       ]
     },
@@ -8463,7 +8912,7 @@
           "play": "R4",
           "headline": "Dennis Schroder out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 3
+          "tagged": 18
         }
       ]
     },
@@ -8478,7 +8927,7 @@
           "play": "R3",
           "headline": "Norman Powell out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 91
         }
       ]
     },
@@ -8493,13 +8942,13 @@
           "play": "R3",
           "headline": "Caleb Wilson out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 6
+          "tagged": 91
         },
         {
           "play": "R2",
           "headline": "Caleb Wilson out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 26
         }
       ]
     },
@@ -8514,19 +8963,19 @@
           "play": "R3",
           "headline": "Tyrese Haliburton out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 8
+          "tagged": 113
         },
         {
           "play": "R2",
           "headline": "Tyrese Haliburton out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 3
+          "tagged": 25
         },
         {
           "play": "R4",
           "headline": "Tyrese Haliburton out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 1
+          "tagged": 11
         }
       ]
     },
@@ -8541,7 +8990,7 @@
           "play": "R2",
           "headline": "Aday Mara out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 8
         }
       ]
     },
@@ -8556,7 +9005,7 @@
           "play": "R2",
           "headline": "Jalen Williams out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 8
         }
       ]
     },
@@ -8571,7 +9020,7 @@
           "play": "R2",
           "headline": "Chet Holmgren out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 8
         }
       ]
     },
@@ -8586,19 +9035,19 @@
           "play": "R3",
           "headline": "Joel Embiid out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 68
         },
         {
           "play": "R2",
           "headline": "Joel Embiid out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 12
         },
         {
           "play": "R4",
           "headline": "Joel Embiid out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -8613,13 +9062,13 @@
           "play": "R2",
           "headline": "LeBron James out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 12
         },
         {
           "play": "R4",
           "headline": "LeBron James out → create via 4 guard(s)",
           "beneficiaries": 4,
-          "tagged": 2
+          "tagged": 19
         }
       ]
     },
@@ -8650,15 +9099,35 @@
           "play": "R3",
           "headline": "Jaylen Brown out → shot to teammates",
           "beneficiaries": 4,
-          "tagged": 4
+          "tagged": 68
         },
         {
           "play": "R2",
           "headline": "Jaylen Brown out → rebounds to frontcourt",
           "beneficiaries": 3,
-          "tagged": 1
+          "tagged": 12
         }
       ]
+    }
+  ],
+  "noQualifyingRungExamples": [
+    {
+      "slateDate": "2026-10-25",
+      "playerName": "lebron james",
+      "playerId": "1966",
+      "market": "reb",
+      "play": "R2",
+      "reason": "truly_no_rung",
+      "detail": "1 odds rungs; best pre-tip $1.03"
+    },
+    {
+      "slateDate": "2026-11-13",
+      "playerName": "lebron james",
+      "playerId": "1966",
+      "market": "reb",
+      "play": "R2",
+      "reason": "truly_no_rung",
+      "detail": "1 odds rungs; best pre-tip $1.03"
     }
   ],
   "modelSanityBySlate": [
@@ -8909,7 +9378,7 @@
   "probabilityLadder": [],
   "playbookGate": {
     "playbookCardAdmin": false,
-    "reason": "PLAYBOOK all-picks vs baseline Δ 3.2pp below LIVE 3.6pp (gate held off)"
+    "reason": "PLAYBOOK all-picks vs baseline Δ -3.8pp below LIVE 3.9pp (gate held off)"
   },
-  "conclusion": "Across 38 PIT slates (history odds, offline rebuild), LIVE arms showed official 86 bets -32.15u · value 2714 legs ROI -16.4% · hit 24.9% · unpriced excl 1389 · all picks 15123; EXPERIMENTAL (angle-first + forced shadow minutes forecast) showed official 15 bets -4.29u · value 5183 legs ROI -16.0% · hit 27.8% · unpriced excl 1335 · all picks 15403 with 16454 legs differing in p vs LIVE. PLAYBOOK (situation-first card) showed official 1 bets -1.00u · value 682 legs ROI -5.5% · hit 87.0% · unpriced excl 0 · all picks 682. playbookCardAdmin=false (PLAYBOOK all-picks vs baseline Δ 3.2pp below LIVE 3.6pp (gate held off)). Walk-forward market-anchored value legs on the holdout half: ANCHORED ROI -39.5% (99 legs). experimentalCard=false (Odds coverage 0% below 70% threshold). 2 bucket(s) beat price baseline by ≥5pp with n≥100; placebos passed."
+  "conclusion": "Across 38 PIT slates (history odds, offline rebuild), LIVE arms showed official 89 bets -35.15u · value 2721 legs ROI -16.6% · hit 24.9% · unpriced excl 1431 · all picks 15151; EXPERIMENTAL (angle-first + forced shadow minutes forecast) showed official 15 bets -4.29u · value 5188 legs ROI -16.0% · hit 27.8% · unpriced excl 1374 · all picks 15430 with 16454 legs differing in p vs LIVE. PLAYBOOK (situation-first card) showed official 1 bets -1.00u · value 8584 legs ROI -18.2% · hit 40.6% · unpriced excl 0 · all picks 8584. playbookCardAdmin=false (PLAYBOOK all-picks vs baseline Δ -3.8pp below LIVE 3.9pp (gate held off)). Walk-forward market-anchored value legs on the holdout half: ANCHORED ROI -40.1% (100 legs). experimentalCard=false (Odds coverage 0% below 70% threshold). 2 bucket(s) beat price baseline by ≥5pp with n≥100; placebos passed."
 }
