@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T19:49:54.434Z",
+  "lastUpdated": "2026-12-01T20:04:03.124Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -94,14 +94,18 @@
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_02_45PM.pdf",
-    "reportTime": "2026-12-01T19:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_00PM.pdf",
+    "reportTime": "2026-12-01T20:00:00.000Z",
     "rowsParsed": 80,
     "rowsMatchedToSlate": 36
   },
   "pricedLegCounts": {
+    "ast": {
+      "total": 362,
+      "priced": 0
+    },
     "pts": {
       "total": 580,
       "priced": 0
@@ -114,17 +118,13 @@
       "total": 641,
       "priced": 0
     },
-    "ast": {
-      "total": 362,
-      "priced": 0
-    },
     "q1reb": {
       "total": 140,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T19:49:54.590Z",
+    "ranAt": "2026-12-01T20:04:03.248Z",
     "passCount": 7,
     "failCount": 1,
     "checks": {
@@ -138,7 +138,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
