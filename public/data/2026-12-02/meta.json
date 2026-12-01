@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T17:49:26.822Z",
+  "lastUpdated": "2026-12-01T18:04:19.494Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -54,8 +54,6 @@
     "Justin Edwards (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Rafael Castro (Atlanta Hawks): no redistribution reasons on slate legs",
     "Jalen Wilson (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Tre Donaldson (Miami Heat): no redistribution reasons on slate legs",
-    "Vladislav Goldin (Miami Heat): no redistribution reasons on slate legs",
     "Tobe Awaka (Chicago Bulls): no redistribution reasons on slate legs",
     "Jaylin Sellers (Chicago Bulls): no redistribution reasons on slate legs",
     "Cam Christie (LA Clippers): no redistribution reasons on slate legs",
@@ -66,7 +64,7 @@
   ],
   "modelSanityChecked": 158,
   "modelSanityFailures": 62,
-  "formGuardExcludedCount": 452,
+  "formGuardExcludedCount": 451,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -82,42 +80,43 @@
     "Norchad Omier out → Tyrese Proctor +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_12_45PM.pdf",
-    "reportTime": "2026-12-01T17:45:00.000Z",
-    "rowsParsed": 75,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_00PM.pdf",
+    "reportTime": "2026-12-01T18:00:00.000Z",
+    "rowsParsed": 76,
     "rowsMatchedToSlate": 68
   },
   "pricedLegCounts": {
     "pts": {
       "total": 496,
-      "priced": 367
+      "priced": 366
     },
     "reb": {
       "total": 411,
       "priced": 276
     },
     "ast": {
-      "total": 297,
-      "priced": 199
+      "total": 296,
+      "priced": 198
     },
     "3pm": {
-      "total": 433,
-      "priced": 357
+      "total": 432,
+      "priced": 356
     },
     "q1reb": {
-      "total": 95,
+      "total": 94,
       "priced": 0
     }
   },
   "gateViolations": [
+    "Best Double Up: Ace Bailey has Check news",
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T17:49:26.992Z",
+    "ranAt": "2026-12-01T18:04:19.655Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -131,11 +130,11 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Derrick Jones Jr.) Beal out baked-in: |Δ|=1.1 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=2.8"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.9"
       },
       "grimes_reaves": {
         "pass": false,

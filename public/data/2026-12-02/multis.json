@@ -1,6 +1,34 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4903027-pts-20",
+        "2990984-pts-15"
+      ],
+      "combinedProbability": 0.289884,
+      "combinedFairPrice": 3.45,
+      "combinedTakeAt": 3.73,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 5.62,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 5.62,
+      "bookieTotals": {
+        "Sportsbet": 5.62,
+        "TAB": 3.9,
+        "Ladbrokes": 4.83,
+        "Neds": 4.83,
+        "PointsBet": 5.5,
+        "Unibet": 4.99,
+        "Betr": 5.5,
+        "Picklebet": 5.5,
+        "Bet Right": 5.5
+      },
+      "summary": "2 starter main lines",
+      "cardTier": "bronze"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -30,14 +58,9 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=3, range-cands 0)"
-    },
-    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Cedric Coward Over 19.5 pts @ Sportsbet: no higher rung; Buddy Hield Over 14.5 pts @ Sportsbet: next rung offered (1))"
     },
     {
       "type": "crossGameSgm",
