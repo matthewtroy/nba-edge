@@ -5,67 +5,70 @@
       "label": "Main Play",
       "legs": [
         "3936099-pts-10",
-        "2990984-pts-15"
+        "4903027-pts-20",
+        "2990984-3pm-4"
       ],
-      "combinedProbability": 0.292236,
-      "combinedFairPrice": 3.42,
-      "combinedTakeAt": 3.69,
+      "combinedProbability": 0.10266379899999999,
+      "combinedFairPrice": 9.74,
+      "combinedTakeAt": 10.52,
       "buildBookie": "Betr",
-      "buildBookieTotal": 5.39,
+      "buildBookieTotal": 15.01,
       "bestBookie": "Betr",
-      "bestBookieTotal": 5.39,
+      "bestBookieTotal": 15.01,
       "bookieTotals": {
-        "Sportsbet": 4.97,
-        "TAB": 3.8,
-        "Ladbrokes": 4.51,
-        "Neds": 4.51,
-        "PointsBet": 4.84,
-        "Unibet": 4.07,
-        "Betr": 5.39,
-        "Picklebet": 5.28,
-        "Bet Right": 5.28
+        "Sportsbet": 14.12,
+        "TAB": 8.78,
+        "TABtouch": 14.25,
+        "Ladbrokes": 12.61,
+        "Neds": 12.61,
+        "PointsBet": 14.02,
+        "Unibet": 13.78,
+        "Betr": 15.01,
+        "Picklebet": 14.4,
+        "Bet Right": 14.4
       },
-      "summary": "2 starter main lines",
+      "summary": "3 starter main lines",
       "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "2990984-pts-15"
+        "3936099-pts-10"
       ],
-      "combinedProbability": 0.588,
-      "combinedFairPrice": 1.7,
-      "combinedTakeAt": 1.84,
+      "combinedProbability": 0.497,
+      "combinedFairPrice": 2.01,
+      "combinedTakeAt": 2.17,
       "buildBookie": "PointsBet",
       "buildBookieTotal": 2.2,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2.2,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 2.45,
       "bookieTotals": {
-        "Sportsbet": 2.18,
+        "Sportsbet": 2.28,
         "TAB": 1.95,
-        "Ladbrokes": 2.1,
-        "Neds": 2.1,
+        "TABtouch": 2.15,
+        "Ladbrokes": 2.15,
+        "Neds": 2.15,
         "PointsBet": 2.2,
-        "Unibet": 1.92,
-        "Betr": 2.2,
-        "Picklebet": 2.2,
-        "Bet Right": 2.2
+        "Unibet": 2.12,
+        "Betr": 2.45,
+        "Picklebet": 2.4,
+        "Bet Right": 2.4
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "bronze"
+      "cardTier": "diamond"
     }
   ],
   "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Derrick Jones Jr. Over 9.5 pts @ Betr: 1 higher rung(s), none priced; Buddy Hield Over 14.5 pts @ Betr: 2 higher rung(s), none priced)"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Derrick Jones Jr. Over 9.5 pts @ Betr: 1 higher rung(s), none priced; Cedric Coward Over 19.5 pts @ Betr: no higher rung; Buddy Hield Over 3.5 3PM @ Betr: 1 higher rung(s), none priced)"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool =0; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
+      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool Sportsbet=1; missing @ Sportsbet: IND @ CLE, MEM @ PHI, ATL @ MIA, TOR @ HOU, LAC @ PHX, UTA @ GSW, MIN @ POR)"
     },
     {
       "type": "longshot",
@@ -75,10 +78,10 @@
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Gate: Matas Buzelis edge miss at Sportsbet (legs: Buddy Hield Over 14.5 pts, Matas Buzelis Over 1.5 3PM)",
+      "reason": "Gate: Darius Garland edge miss at Betr; leg fails starter/main-line/Bronze eligibility (legs: Derrick Jones Jr. Over 9.5 pts, Darius Garland Over 1.5 3PM)",
       "players": [
-        "Buddy Hield",
-        "Matas Buzelis"
+        "Derrick Jones Jr.",
+        "Darius Garland"
       ]
     },
     {
