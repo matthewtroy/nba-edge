@@ -102,18 +102,10 @@ function empty(): CiRunModeOutput {
   };
 }
 
-const SYDNEY = "Australia/Sydney";
+import { sydneyWallClock } from "./odds-budget.js";
+export { sydneyWallClock } from "./odds-budget.js";
 
-export function sydneyWallClock(now: Date): { hour: number; minute: number } {
-  const parts = new Intl.DateTimeFormat("en-AU", {
-    timeZone: SYDNEY,
-    hour: "numeric",
-    minute: "numeric",
-    hour12: false,
-  }).formatToParts(now);
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
-  return { hour: get("hour"), minute: get("minute") };
-}
+const SYDNEY = "Australia/Sydney";
 
 /** Evening publish slots only: 21:20 through 23:59 Australia/Sydney. */
 export function isEveningPublishSlotSydney(now: Date): boolean {

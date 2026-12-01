@@ -1,4 +1,4 @@
-import { selfHostedHeadshotRelPath } from "./headshot-store.js";
+import { selfHostedHeadshotRelPath } from "./headshot-paths.js";
 
 function normalizeBase(baseUrl: string): string {
   return baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;

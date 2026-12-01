@@ -1,5 +1,5 @@
 import type { Market, MultiBet, PickLeg } from "./types.js";
-import { selfHostedHeadshotRelPath } from "./headshot-store.js";
+import { selfHostedHeadshotRelPath } from "./headshot-paths.js";
 import type { OfficialLegSnapshot } from "./official-card-time.js";
 import { legPriceAtBookieWithCatalog } from "./single-bookie.js";
 import { freezeLegTier, normalizeLegTier } from "./leg-tier.js";

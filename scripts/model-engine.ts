@@ -22,12 +22,14 @@ import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
 import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
 import { buildLegsForPlayer } from "../lib/pricing.js";
+import { ensureOfferedBookieCacheLoaded } from "../lib/offered-bookie-lines-node.js";
 import { buildMultis, type MultiBuildResult } from "../lib/multis.js";
 import { logHeap } from "../lib/process-heap.js";
 import { filterPicksWithSupportiveReasons } from "../lib/picks-supportive-filter.js";
 import { logSupportiveExclusionsByMarket } from "../lib/leg-reason-supportive.js";
 import { logMarketBlendSample } from "../lib/market-blend.js";
-import { loadAliasMap, normalizePlayerName } from "../lib/player-names.js";
+import { normalizePlayerName } from "../lib/player-names.js";
+import { loadAliasMap } from "../lib/player-names-node.js";
 import { legOddsLookupKey } from "../lib/odds.js";
 import type { PlayerGameLog } from "../lib/types.js";
 import {
@@ -559,6 +561,7 @@ export function runModel(input: ModelRunInput): {
     defense: input.defense,
     playerMeta,
   });
+  ensureOfferedBookieCacheLoaded(input.rootDir);
   const multiResult = buildMultis(
     multisPicks,
     input.slate.length,

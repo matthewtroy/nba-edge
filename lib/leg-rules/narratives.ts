@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import narrativesJson from "../../config/narratives.json";
 import type { PickLeg } from "../types.js";
 import type { Market } from "../types.js";
 
@@ -13,16 +12,13 @@ export type NarrativeEntry = {
 
 export type NarrativesFile = { entries: NarrativeEntry[] };
 
-const CONFIG = path.join(import.meta.dirname, "..", "..", "config/narratives.json");
+const RESOLVED: NarrativesFile =
+  narrativesJson && typeof narrativesJson === "object" && "entries" in narrativesJson
+    ? (narrativesJson as NarrativesFile)
+    : { entries: [] };
 
-export function loadNarratives(rootDir?: string): NarrativesFile {
-  const p = rootDir ? path.join(rootDir, "config/narratives.json") : CONFIG;
-  if (!fs.existsSync(p)) return { entries: [] };
-  try {
-    return JSON.parse(fs.readFileSync(p, "utf8")) as NarrativesFile;
-  } catch {
-    return { entries: [] };
-  }
+export function loadNarratives(): NarrativesFile {
+  return RESOLVED;
 }
 
 function marketKey(market: Market): keyof NonNullable<NarrativeEntry["adjustment"]> | null {
@@ -40,12 +36,8 @@ function narrativeActive(entry: NarrativeEntry, slateDate: string): boolean {
 }
 
 /** Reason-only narrative adjustment — never adds tags on its own. */
-export function applyNarrativeRules(
-  picks: PickLeg[],
-  slateDate: string,
-  rootDir?: string
-): void {
-  const file = loadNarratives(rootDir);
+export function applyNarrativeRules(picks: PickLeg[], slateDate: string): void {
+  const file = loadNarratives();
   for (const entry of file.entries) {
     if (!narrativeActive(entry, slateDate)) continue;
     for (const leg of picks) {

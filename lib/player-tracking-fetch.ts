@@ -9,6 +9,12 @@ import {
 } from "./player-tracking-cache.js";
 import { probeNbaStats, logTrackingProbe } from "./nba-tracking-probe.js";
 
+export {
+  potentialAstReason,
+  shotVolumeReason,
+  threesVolumeFromLogs,
+} from "./player-tracking-reasons.js";
+
 const PASSING_URL =
   "https://stats.nba.com/stats/leaguedashptstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&Height=&ISTRound=&ISTTeam=&LastNGames=10&LeagueID=00&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PerMode=PerGame&PlayerExperience=&PlayerOrTeam=Player&PlayerPosition=&PtMeasureType=Passing&Season=2025-26&SeasonSegment=&SeasonType=Regular+Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=";
 
@@ -75,30 +81,6 @@ function espnStandInFromLogs(playerId: string, name: string, logs: PlayerGameLog
     cachedAt: new Date().toISOString(),
     ...(priorRate > 0 && rate > priorRate * 1.05 ? {} : {}),
   };
-}
-
-export function shotVolumeReason(tr: PlayerTrackingDay): string | undefined {
-  const { fgaLast5PerGame: l5, fgaSeasonPerGame: season } = tr;
-  if (l5 == null || season == null || season <= 0) return undefined;
-  if (l5 < season * 1.15) return undefined;
-  return `More shots: ${l5.toFixed(1)} FGA last 5 (${season.toFixed(1)} season)`;
-}
-
-export function threesVolumeFromLogs(logs: PlayerGameLog[]): string | undefined {
-  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
-  const withFg3a = sorted.filter((g) => g.fg3a != null);
-  if (withFg3a.length < 5) return undefined;
-  const l5Games = withFg3a.slice(0, 5);
-  if (l5Games.length < 5) return undefined;
-  const l5 = l5Games.reduce((s, g) => s + (g.fg3a ?? 0), 0) / 5;
-  const season = withFg3a.reduce((s, g) => s + (g.fg3a ?? 0), 0) / withFg3a.length;
-  if (season <= 0 || l5 < season * 1.15) return undefined;
-  return `More 3s: ${l5.toFixed(1)} 3PA last 5 (${season.toFixed(1)} season)`;
-}
-
-export function potentialAstReason(tr: PlayerTrackingDay): string | undefined {
-  if (tr.potentialAst == null) return undefined;
-  return `${tr.potentialAst.toFixed(1)} potential ast (L10)`;
 }
 
 export async function ensurePlayerTracking(

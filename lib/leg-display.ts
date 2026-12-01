@@ -13,7 +13,7 @@ import {
   buildLegReasonLine,
   buildLegReasons,
 } from "./leg-reason-builder.js";
-import type { PlayerTrackingDay } from "./player-tracking-cache.js";
+import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
 import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
 import { filterRenderableReasonTexts } from "./reason-render-filter.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";

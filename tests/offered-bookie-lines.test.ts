@@ -6,8 +6,11 @@ import {
   bookiePriceFromOfferedMap,
   offeredBookiePrices,
   resetOfferedBookieCacheForTests,
-  setOfferedBookieCachePathForTests,
 } from "../lib/offered-bookie-lines";
+import {
+  loadOfferedBookieCacheFromDisk,
+  setOfferedBookieCachePathForTests,
+} from "../lib/offered-bookie-lines-node";
 import { synthesizeOfferedRung } from "../lib/offered-bookie-lines";
 import type { PickLeg } from "../lib/types";
 
@@ -65,6 +68,7 @@ describe("offered-bookie-lines allOddsMap", () => {
     );
     process.env.PIPELINE_SLATE_DATE = "2026-11-28";
     setOfferedBookieCachePathForTests(cachePath);
+    loadOfferedBookieCacheFromDisk();
 
     const p6 = offeredBookiePrices("Cam Spencer", "ast", 6);
     expect(bookiePriceFromOfferedMap(p6, "Sportsbet")).toBe(2.79);

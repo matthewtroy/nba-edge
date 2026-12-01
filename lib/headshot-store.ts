@@ -1,8 +1,12 @@
 import fs from "fs";
 import path from "path";
+import {
+  HEADSHOT_MAX_AGE_MS,
+  HEADSHOTS_SUBDIR,
+  selfHostedHeadshotRelPath,
+} from "./headshot-paths.js";
 
-export const HEADSHOTS_SUBDIR = "headshots";
-export const HEADSHOT_MAX_AGE_MS = 60 * 24 * 60 * 60 * 1000;
+export { HEADSHOT_MAX_AGE_MS, HEADSHOTS_SUBDIR, selfHostedHeadshotRelPath } from "./headshot-paths.js";
 
 export function headshotsDir(dataRoot: string): string {
   return path.join(dataRoot, HEADSHOTS_SUBDIR);
@@ -10,11 +14,6 @@ export function headshotsDir(dataRoot: string): string {
 
 export function headshotFilePath(dataRoot: string, playerId: string): string {
   return path.join(headshotsDir(dataRoot), `${playerId}.png`);
-}
-
-/** Relative to site `data/` root (no leading slash). */
-export function selfHostedHeadshotRelPath(playerId: string): string {
-  return `${HEADSHOTS_SUBDIR}/${playerId}.png`;
 }
 
 export function selfHostedHeadshotFileExists(dataRoot: string, playerId: string): boolean {

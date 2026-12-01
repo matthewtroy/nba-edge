@@ -114,7 +114,7 @@ import {
 import { oddsCreditsLogLine } from "../lib/odds-cache-file.js";
 import type { InjuryEntry, SlateGame } from "../lib/types.js";
 import { normalizePlayerName } from "../lib/player-names.js";
-import { loadAliasMap } from "../lib/player-names.js";
+import { loadAliasMap } from "../lib/player-names-node.js";
 import {
   filterOpenGamesOnSydneyDate,
   filterSlateToNextSydney,

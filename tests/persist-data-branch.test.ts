@@ -31,6 +31,7 @@ describe("persist-data-branch.sh", () => {
         "persist-data-branch.sh",
         "persist-guard-check.ts",
         "persist-secret-guard.ts",
+        "persist-merge-headshots.ts",
       ]) {
         fs.copyFileSync(
           path.join(repoRoot, "scripts", rel),
@@ -44,6 +45,7 @@ describe("persist-data-branch.sh", () => {
         );
       }
       fs.cpSync(path.join(repoRoot, "lib"), path.join(work, "lib"), { recursive: true });
+      fs.cpSync(path.join(repoRoot, "config"), path.join(work, "config"), { recursive: true });
       fs.chmodSync(path.join(work, "scripts", scriptName), 0o755);
       fs.chmodSync(path.join(work, "scripts", "persist-guard-check.ts"), 0o644);
       git(work, "add", "scripts", "public/data/history.json");

@@ -8,16 +8,11 @@ import {
   saveH2hSeasonCache,
   type H2hSeasonLogCacheFile,
 } from "./h2h-cache.js";
-import { filterH2hLogs } from "./h2h-reason.js";
+import { espnSeasonYearsForH2h, filterH2hLogs } from "./h2h-reason.js";
+
+export { espnSeasonYearsForH2h } from "./h2h-reason.js";
 
 const SEASON_CACHE_MS = 7 * 24 * 60 * 60 * 1000;
-
-/** ESPN `season` query param (end year): Oct–Dec uses Y+1, else Y. */
-export function espnSeasonYearsForH2h(asOf: Date): [number, number, number] {
-  const y = asOf.getUTCFullYear();
-  const current = asOf.getUTCMonth() >= 9 ? y + 1 : y;
-  return [current, current - 1, current - 2];
-}
 
 function mergeLogsByGameId(chunks: PlayerGameLog[][]): PlayerGameLog[] {
   const byId = new Map<string, PlayerGameLog>();

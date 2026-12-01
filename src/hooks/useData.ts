@@ -19,12 +19,12 @@ import { isForwardPreviewSlate, slateGamesFromIndexPreviews } from "@lib/slate-p
 import { DataLoadError, type DataLoadKind } from "@lib/data-load-error";
 import type { InjuryStatusHistoryFile } from "@lib/injury-status-history-ui";
 import { INJURY_STATUS_HISTORY_FILE } from "@lib/injury-status-history-ui";
-import type { ClvStoreFile } from "@lib/clv-store";
-import { CLV_STORE_FILE } from "@lib/clv-store";
-import type { SweepMetaFile } from "@lib/sweep-meta";
-import { SWEEP_META_FILE } from "@lib/sweep-meta";
-import type { ScoutMetaFile } from "@lib/scout-budget";
-import { SCOUT_META_FILE } from "@lib/scout-budget";
+import type { ClvStoreFile } from "@lib/clv-store-ui";
+import { CLV_STORE_FILE } from "@lib/clv-store-ui";
+import type { SweepMetaFile } from "@lib/sweep-meta-ui";
+import { SWEEP_META_FILE } from "@lib/sweep-meta-ui";
+import type { ScoutMetaFile } from "@lib/scout-budget-ui";
+import { SCOUT_META_FILE } from "@lib/scout-budget-ui";
 import type { OddsCacheFile } from "@lib/odds-cache-file";
 
 export interface DataBundle {

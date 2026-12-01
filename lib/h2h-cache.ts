@@ -1,20 +1,18 @@
 import path from "path";
 import { atomicWriteJsonSync, readJsonFile } from "./atomic-json.js";
+import type {
+  H2hCacheFile,
+  H2hMeetingSummary,
+  H2hSeasonLogCacheFile,
+  H2hSeasonLogRow,
+} from "./h2h-cache-types.js";
 
-export interface H2hMeetingSummary {
-  playerId: string;
-  opponentTeamId: string;
-  meetings: number;
-  /** ISO dates, newest first */
-  dates: string[];
-  ptsAvg: number;
-  rebAvg: number;
-  astAvg: number;
-  threesAvg: number;
-  cachedAt: string;
-}
-
-export type H2hCacheFile = Record<string, H2hMeetingSummary>;
+export type {
+  H2hCacheFile,
+  H2hMeetingSummary,
+  H2hSeasonLogCacheFile,
+  H2hSeasonLogRow,
+} from "./h2h-cache-types.js";
 
 function cacheKey(playerId: string, opponentTeamId: string): string {
   return `${playerId}:${opponentTeamId}`;
@@ -40,21 +38,9 @@ export function getH2hCached(
   return cache[cacheKey(playerId, opponentTeamId)];
 }
 
-export function putH2hCached(
-  cache: H2hCacheFile,
-  summary: H2hMeetingSummary
-): void {
+export function putH2hCached(cache: H2hCacheFile, summary: H2hMeetingSummary): void {
   cache[cacheKey(summary.playerId, summary.opponentTeamId)] = summary;
 }
-
-export interface H2hSeasonLogRow {
-  playerId: string;
-  season: number;
-  fetchedAt: string;
-  logs: import("./types.js").PlayerGameLog[];
-}
-
-export type H2hSeasonLogCacheFile = Record<string, H2hSeasonLogRow>;
 
 function seasonCacheKey(playerId: string, season: number): string {
   return `${playerId}:${season}`;

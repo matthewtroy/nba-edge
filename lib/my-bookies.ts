@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import bookiesJson from "../config/my-bookies.json";
 
 export type MyBookieConfig = {
   displayBookies: string[];
@@ -8,9 +7,7 @@ export type MyBookieConfig = {
   manualQ1Bookie: string;
 };
 
-const CONFIG = path.join(import.meta.dirname, "..", "config/my-bookies.json");
-
-const DEFAULT_CONFIG: MyBookieConfig = {
+export const DEFAULT_CONFIG: MyBookieConfig = {
   displayBookies: [
     "Sportsbet",
     "Ladbrokes/Neds",
@@ -27,43 +24,40 @@ const DEFAULT_CONFIG: MyBookieConfig = {
   manualQ1Bookie: "bet365",
 };
 
-export function loadMyBookieConfig(rootDir?: string): MyBookieConfig {
-  const file = rootDir ? path.join(rootDir, "config/my-bookies.json") : CONFIG;
-  if (!fs.existsSync(file)) return DEFAULT_CONFIG;
-  try {
-    return { ...DEFAULT_CONFIG, ...JSON.parse(fs.readFileSync(file, "utf8")) };
-  } catch {
-    return DEFAULT_CONFIG;
-  }
+const RESOLVED_CONFIG: MyBookieConfig = {
+  ...DEFAULT_CONFIG,
+  ...(bookiesJson as Partial<MyBookieConfig>),
+};
+
+/** Embedded config for the Vite app and lib code (no filesystem). */
+export function loadMyBookieConfig(): MyBookieConfig {
+  return RESOLVED_CONFIG;
 }
 
 /** Bookies used for cards, chips, value singles, Angle board, and alerts. */
-export function myFeedBookies(rootDir?: string): readonly string[] {
-  return loadMyBookieConfig(rootDir).displayBookies;
+export function myFeedBookies(): readonly string[] {
+  return RESOLVED_CONFIG.displayBookies;
 }
 
-export function isExcludedFromMyBookies(bookie: string, rootDir?: string): boolean {
-  const cfg = loadMyBookieConfig(rootDir);
-  return cfg.excludeFromMyBookies.some(
+export function isExcludedFromMyBookies(bookie: string): boolean {
+  return RESOLVED_CONFIG.excludeFromMyBookies.some(
     (x) => x.toLowerCase() === bookie.toLowerCase()
   );
 }
 
 /** Resolve virtual bookie to concrete feed keys (e.g. Ladbrokes/Neds). */
-export function myBookieFeedKeys(bookie: string, rootDir?: string): string[] {
-  const cfg = loadMyBookieConfig(rootDir);
-  const aliases = cfg.feedAliases[bookie];
+export function myBookieFeedKeys(bookie: string): string[] {
+  const aliases = RESOLVED_CONFIG.feedAliases[bookie];
   if (aliases?.length) return aliases;
   return [bookie];
 }
 
 export function bestPriceAtMyBookie(
   bookiePrices: Record<string, number> | undefined,
-  bookie: string,
-  rootDir?: string
+  bookie: string
 ): number | undefined {
   if (!bookiePrices) return undefined;
-  const keys = new Set(myBookieFeedKeys(bookie, rootDir).map((k) => k.toLowerCase()));
+  const keys = new Set(myBookieFeedKeys(bookie).map((k) => k.toLowerCase()));
   let best: number | undefined;
   for (const [raw, p] of Object.entries(bookiePrices)) {
     if (p <= 1) continue;
@@ -72,16 +66,15 @@ export function bestPriceAtMyBookie(
   return best;
 }
 
-/** Best my-bookie price for a leg (for Angle board / cards). */
 /** Expand Ladbrokes/Neds virtual entry for builders that store a concrete bookie id. */
-export function cardBookieCandidates(rootDir?: string): string[] {
+export function cardBookieCandidates(): string[] {
   const out: string[] = [];
-  for (const b of myFeedBookies(rootDir)) {
+  for (const b of myFeedBookies()) {
     if (b === "Ladbrokes/Neds") {
       out.push("Ladbrokes", "Neds");
     } else if (b === "Dabble") {
       out.push("Dabble");
-    } else if (!isExcludedFromMyBookies(b, rootDir)) {
+    } else if (!isExcludedFromMyBookies(b)) {
       out.push(b);
     }
   }
@@ -89,12 +82,11 @@ export function cardBookieCandidates(rootDir?: string): string[] {
 }
 
 export function legBestMyBookieQuote(
-  bookiePrices: Record<string, number> | undefined,
-  rootDir?: string
+  bookiePrices: Record<string, number> | undefined
 ): { bookie: string; price: number } | undefined {
   let best: { bookie: string; price: number } | undefined;
-  for (const bookie of myFeedBookies(rootDir)) {
-    const price = bestPriceAtMyBookie(bookiePrices, bookie, rootDir);
+  for (const bookie of myFeedBookies()) {
+    const price = bestPriceAtMyBookie(bookiePrices, bookie);
     if (price == null) continue;
     if (!best || price > best.price) best = { bookie, price };
   }

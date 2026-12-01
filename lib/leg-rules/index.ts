@@ -26,7 +26,7 @@ export type LegRulesInput = {
 export function applyLegRules(input: LegRulesInput): void {
   applyStarterReplacedRules(input);
   applyOpponentSizeRules(input);
-  applyNarrativeRules(input.picks, input.slateDate, input.rootDir);
+  applyNarrativeRules(input.picks, input.slateDate);
   applyPeckingDiscountRules(input);
   applyBookieDisagreementRules(input.picks);
   enforceMonotonicModelProbabilities(input.picks);

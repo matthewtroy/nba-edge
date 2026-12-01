@@ -2,7 +2,7 @@ import {
   SCOUT_API_CREDITS_FLOOR,
   SCOUT_MONTHLY_CAP_CREDITS,
   type ScoutMetaFile,
-} from "./scout-budget.js";
+} from "./scout-budget-ui.js";
 
 /** Admin Home banner line for scout budget + global API floor. */
 export function scoutBudgetAdminLine(

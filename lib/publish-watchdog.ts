@@ -1,6 +1,6 @@
 import type { SlateGame } from "./types.js";
 import { OFFICIAL_PUBLISH_SYDNEY } from "./app-publish-time.js";
-import { sydneyWallClock } from "./ci-run-mode.js";
+import { sydneyWallClock } from "./odds-budget.js";
 
 const SYDNEY = "Australia/Sydney";
 const UNPUBLISHED_BANNER_MINUTE = 25;

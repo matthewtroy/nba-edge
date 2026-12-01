@@ -46,7 +46,7 @@ export function buildAngleBoard(input: {
     const play = playbookPlayFromLeg(leg);
     if (input.filterRule && play !== input.filterRule) continue;
     const strength = computeLegStrength({ ...input, leg });
-    const quote = legBestMyBookieQuote(leg.bookiePrices, input.rootDir);
+    const quote = legBestMyBookieQuote(leg.bookiePrices);
     const fair = edgeFairPrice(leg);
     const price = quote?.price ?? leg.bestPrice ?? 0;
     const edgePct = price > 1 && fair > 1 ? ((price / fair - 1) * 100) : 0;

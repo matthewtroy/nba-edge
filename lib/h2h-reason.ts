@@ -1,10 +1,17 @@
 import type { Market, PlayerGameLog } from "./types.js";
 import { statValue } from "./leg-history.js";
 import { shortTeamName } from "./ordinal.js";
-import type { H2hMeetingSummary } from "./h2h-cache.js";
+import type { H2hMeetingSummary } from "./h2h-cache-types.js";
 
 /** Regular-season games vs this opponent (current + prior two seasons). */
 export const H2H_SEASON_FLOOR = "2023-10-01";
+
+/** ESPN `season` query param (end year): Oct–Dec uses Y+1, else Y. */
+export function espnSeasonYearsForH2h(asOf: Date): [number, number, number] {
+  const y = asOf.getUTCFullYear();
+  const current = asOf.getUTCMonth() >= 9 ? y + 1 : y;
+  return [current, current - 1, current - 2];
+}
 
 function normOpp(name: string): string {
   return name.toLowerCase().replace(/\s+/g, " ").trim();

@@ -10,7 +10,7 @@ import type {
 } from "../lib/types.js";
 import { toSydney } from "../lib/sydney.js";
 import { parseOddsKey } from "../lib/odds.js";
-import { loadAliasMap } from "../lib/player-names.js";
+import { loadAliasMap } from "../lib/player-names-node.js";
 import { attachTeammateEffectsToInjuries } from "../lib/injury-teammate-effects.js";
 import { runModel, type ModelPlayer } from "./model-engine.js";
 import type { MultiBuildResult } from "../lib/multis.js";

@@ -27,6 +27,17 @@ export function sydneyYmd(d: Date): string {
   return d.toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
 }
 
+export function sydneyWallClock(now: Date): { hour: number; minute: number } {
+  const parts = new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Sydney",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: false,
+  }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return { hour: get("hour"), minute: get("minute") };
+}
+
 function sydneyMonthYear(d: Date): { y: number; m: number } {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Australia/Sydney",

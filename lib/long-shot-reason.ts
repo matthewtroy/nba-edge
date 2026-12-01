@@ -1,7 +1,6 @@
 import type { Market, PlayerGameLog } from "./types.js";
 import { statValue } from "./leg-history.js";
-import { filterH2hLogs } from "./h2h-reason.js";
-import { espnSeasonYearsForH2h } from "./h2h-season-logs.js";
+import { espnSeasonYearsForH2h, filterH2hLogs } from "./h2h-reason.js";
 import { shortTeamName } from "./ordinal.js";
 
 export function nbaSeasonFloorForDate(isoDate: string): string {

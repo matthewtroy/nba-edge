@@ -36,9 +36,9 @@ function priceEdgeScore(leg: PickLeg, myPrice?: number): number {
   return Math.max(0, Math.min(15, edge * 40));
 }
 
-function narrativeBoost(leg: PickLeg, slateDate?: string, rootDir?: string): number {
+function narrativeBoost(leg: PickLeg, slateDate?: string): number {
   if (!slateDate) return 0;
-  const file = loadNarratives(rootDir);
+  const file = loadNarratives();
   const hit = file.entries.find(
     (e) =>
       e.playerName === leg.playerName &&
@@ -76,7 +76,7 @@ export function computeLegStrength(input: {
     reasons.push("Established absence — check line vs priced-in");
   }
 
-  const quote = legBestMyBookieQuote(leg.bookiePrices, input.rootDir);
+  const quote = legBestMyBookieQuote(leg.bookiePrices);
   const edgePts = priceEdgeScore(leg, quote?.price);
   if (edgePts >= 5) {
     score += edgePts;
@@ -100,7 +100,7 @@ export function computeLegStrength(input: {
     reasons.push("L10 line support");
   }
 
-  score += narrativeBoost(leg, input.slateDate, input.rootDir);
+  score += narrativeBoost(leg, input.slateDate);
 
   if (input.injuries && input.logsByPlayer) {
     const weak = weakAbsenceReasonForLeg(leg, input.injuries, input.logsByPlayer);

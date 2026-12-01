@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import type { Market, PickLeg } from "./types.js";
 import {
   type CatalogMarketIndex,
@@ -11,7 +9,6 @@ import { canonBookiePrices, resolveCanonBookie } from "./bookie-totals.js";
 import type { OddsCacheFile } from "./odds-cache-file.js";
 
 let booksByKey: Map<string, Record<string, number>> | null = null;
-let cachePathOverride: string | null = null;
 
 function mergeOddsKey(
   out: Map<string, Record<string, number>>,
@@ -38,7 +35,7 @@ function preferSlateDate(raw: OddsCacheFile): string | undefined {
   return keys.at(-1);
 }
 
-function parseOddsCachePayload(raw: OddsCacheFile): Map<string, Record<string, number>> {
+export function parseOfferedBookieCachePayload(raw: OddsCacheFile): Map<string, Record<string, number>> {
   const out = new Map<string, Record<string, number>>();
   const slateDate = preferSlateDate(raw);
 
@@ -70,14 +67,8 @@ function parseOddsCachePayload(raw: OddsCacheFile): Map<string, Record<string, n
   return out;
 }
 
-function parseOddsCacheFile(cachePath: string): Map<string, Record<string, number>> {
-  if (!fs.existsSync(cachePath)) return new Map();
-  try {
-    const raw = JSON.parse(fs.readFileSync(cachePath, "utf8")) as OddsCacheFile;
-    return parseOddsCachePayload(raw);
-  } catch {
-    return new Map();
-  }
+export function setOfferedBookieBooksByKey(map: Map<string, Record<string, number>> | null): void {
+  booksByKey = map;
 }
 
 export function bookiePriceFromOfferedMap(
@@ -95,12 +86,6 @@ export function bookiePriceFromOfferedMap(
 /** Test / pipeline hook to rebuild cache after odds-cache.json changes. */
 export function resetOfferedBookieCacheForTests(): void {
   booksByKey = null;
-  cachePathOverride = null;
-}
-
-export function setOfferedBookieCachePathForTests(cachePath: string | null): void {
-  cachePathOverride = cachePath;
-  booksByKey = null;
 }
 
 export function offeredBookiePrices(
@@ -108,11 +93,7 @@ export function offeredBookiePrices(
   market: Market,
   line: number
 ): Record<string, number> | undefined {
-  if (!booksByKey) {
-    booksByKey = parseOddsCacheFile(
-      cachePathOverride ?? path.join(process.cwd(), "public/data/odds-cache.json")
-    );
-  }
+  if (!booksByKey) return undefined;
   const keys = [
     legOddsLookupKey(playerName, market, line),
     `${playerName}|${market}|${line}`,
