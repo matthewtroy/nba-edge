@@ -1,4 +1,4 @@
-export type PlaybookPlayId = "P1" | "P2" | "P3" | "P4" | "P5" | "P6" | "P7";
+export type PlaybookPlayId = "R1" | "R2" | "R3" | "R4" | "R6" | "R7";
 
 export type PlaybookSituation = {
   play: PlaybookPlayId;

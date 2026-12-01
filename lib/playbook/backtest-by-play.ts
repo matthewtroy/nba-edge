@@ -7,6 +7,7 @@ import type { PriceBucketRow } from "../backtest-placebo.js";
 import { weightedPriceBaselineRoi, priceBaselineRoiMap } from "../backtest-slice-baseline.js";
 import { exactLinePreTipPrice } from "./exact-line-price.js";
 import type { HistoryOddsQuote } from "../history-odds-quote.js";
+import { REPORT_PLAYBOOK_IDS } from "./play-ids.js";
 
 export type PlaybookPlayRow = {
   play: PlaybookPlayId;
@@ -23,7 +24,7 @@ export type PlaybookPlayRow = {
   roiDeltaPp: number;
 };
 
-const PLAYS: PlaybookPlayId[] = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"];
+const PLAYS: PlaybookPlayId[] = [...REPORT_PLAYBOOK_IDS];
 
 export function emptyPlaybookPlayRows(): PlaybookPlayRow[] {
   return PLAYS.map((play) => ({

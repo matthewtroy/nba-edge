@@ -20,19 +20,17 @@ describe("backtest 17-slate analysis", () => {
     const { clearBacktestArmOverrides } = await import("../lib/backtest-arm-overrides");
     clearBacktestArmOverrides();
   });
-  it("lists 17 slates with history odds Nov 12–29", () => {
+  it("lists full-window slates with history odds Oct 21–Nov 29", () => {
     const range = resolveBackfillRange({ from: BACKTEST_17_FROM, to: BACKTEST_17_TO });
     if ("error" in range) throw new Error(range.error);
-    const window = range.dates.filter((d) => d !== "2026-11-27");
-    expect(window.length).toBe(17);
     const dates = backtest17SlateDates(dataRoot);
     for (const d of dates) {
-      expect(window).toContain(d);
+      expect(range.dates).toContain(d);
       expect(historyOddsExists(dataRoot, d)).toBe(true);
     }
-    if (fs.existsSync(path.join(dataRoot, "history/2026-11-25/odds.json"))) {
-      expect(dates).toContain("2026-11-25");
-      expect(dates.length).toBe(17);
+    if (fs.existsSync(path.join(dataRoot, "history/2026-10-21/odds.json"))) {
+      expect(dates).toContain("2026-10-21");
+      expect(dates.length).toBeGreaterThanOrEqual(17);
     }
   });
 

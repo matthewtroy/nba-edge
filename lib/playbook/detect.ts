@@ -75,7 +75,13 @@ export function detectPlaybookSituations(input: {
       continue;
     }
     const play =
-      pick.market === "reb" ? "P2" : pick.market === "ast" ? "P3" : pick.market === "3pm" || pick.market === "pts" ? "P1" : "P6";
+      pick.market === "reb"
+        ? "R2"
+        : pick.market === "ast"
+          ? "R4"
+          : pick.market === "3pm" || pick.market === "pts"
+            ? "R3"
+            : "R1";
     out.push({
       play,
       team: pick.team,
@@ -117,7 +123,7 @@ export function detectPlaybookSituations(input: {
         .slice(0, 4)
         .map((r) => r.id);
       out.push({
-        play: "P1",
+        play: "R3",
         team: teamName,
         gameId: inj.gameId,
         headline: `${inj.playerName} out → shot to teammates`,
@@ -137,7 +143,7 @@ export function detectPlaybookSituations(input: {
         .slice(0, 3)
         .map((r) => r.id);
       out.push({
-        play: "P2",
+        play: "R2",
         team: teamName,
         gameId: inj.gameId,
         headline: `${inj.playerName} out → rebounds to ${beneficiaries.length ? "frontcourt" : "rotation"}`,
@@ -152,7 +158,7 @@ export function detectPlaybookSituations(input: {
         .slice(0, 2)
         .map((r) => r.id);
       out.push({
-        play: "P3",
+        play: "R4",
         team: teamName,
         gameId: inj.gameId,
         headline: `${inj.playerName} out → create via ${beneficiaries.length} guard(s)`,
@@ -180,7 +186,7 @@ export function detectPlaybookSituations(input: {
     if (gap < 5) continue;
     const name = input.picks.find((p) => p.playerId === playerId)?.playerName ?? playerId;
     out.push({
-      play: "P4",
+      play: "R6",
       team: input.picks.find((p) => p.playerId === playerId)?.team ?? "",
       headline: `${name} return (${gap}+ days between games)`,
       causePlayerIds: [playerId],
@@ -191,32 +197,13 @@ export function detectPlaybookSituations(input: {
 
   for (const inj of input.injuries) {
     const injTeam = teamForInjury(inj);
-    const pBack = teammateReturnProbability(inj.status);
-    if (pBack != null && pBack >= 0.65 && inj.status !== "Out") {
-      const fillIns = (picksByTeam.get(injTeam) ?? []).filter(
-        (p) =>
-          p.tags.some((t) => /fill|bench|without/i.test(t)) ||
-          (p.reasons ?? []).some((r) => /without|resting/i.test(String(r)))
-      );
-      if (fillIns.length) {
-        out.push({
-          play: "P5",
-          team: injTeam,
-          gameId: inj.gameId,
-          headline: `${inj.playerName} back → fade fill-ins`,
-          causePlayerIds: [inj.playerId],
-          beneficiaryPlayerIds: fillIns.map((p) => p.playerId),
-          evidence: [`pPlay ${(1 - pBack).toFixed(2)} for ${inj.status}`],
-        });
-      }
-    }
     if (inj.status === "Probable" || inj.status === "Questionable") {
       const starter = input.picks.find(
         (p) => p.playerId === inj.playerId && p.starterEligible
       );
       if (starter) {
         out.push({
-          play: "P6",
+          play: "R1",
           team: injTeam,
           gameId: inj.gameId,
           headline: `${inj.playerName} promoted starter`,
@@ -243,14 +230,14 @@ export function detectPlaybookSituations(input: {
         .filter((p) => p.market === "reb" || p.market === "pts")
         .slice(0, 4)
         .map((p) => p.playerId);
-      const hasP1P6 = out.some(
+      const hasPrimary = out.some(
         (s) =>
-          (s.play === "P1" || s.play === "P2" || s.play === "P3" || s.play === "P6") &&
+          (s.play === "R3" || s.play === "R2" || s.play === "R4" || s.play === "R1") &&
           s.beneficiaryPlayerIds.some((id) => beneficiaries.includes(id))
       );
-      if (!hasP1P6 || !beneficiaries.length) continue;
+      if (!hasPrimary || !beneficiaries.length) continue;
       out.push({
-        play: "P7",
+        play: "R7",
         team: defTeam,
         gameId: g.id,
         headline: `${offTeam} thin up front → ${defTeam} bigs`,
@@ -290,17 +277,13 @@ export function playForPick(
   for (const s of situations) {
     if (s.gameId && pick.gameId !== s.gameId) continue;
     if (pick.team !== s.team) continue;
-    if (s.play === "P5") {
-      if (s.beneficiaryPlayerIds.includes(pick.playerId)) return "P5";
-      continue;
-    }
     if (!s.beneficiaryPlayerIds.includes(pick.playerId)) continue;
     const marketOk = marketMatchesPlay(pick.market, s.play);
     if (!marketOk) continue;
     if (
-      s.play === "P7" &&
+      s.play === "R7" &&
       !situations.some(
-        (x) => x.play !== "P7" && x.beneficiaryPlayerIds.includes(pick.playerId)
+        (x) => x.play !== "R7" && x.beneficiaryPlayerIds.includes(pick.playerId)
       )
     ) {
       continue;
@@ -312,19 +295,17 @@ export function playForPick(
 
 function marketMatchesPlay(market: PickLeg["market"], play: PlaybookPlayId): boolean {
   switch (play) {
-    case "P1":
+    case "R3":
       return market === "pts" || market === "3pm";
-    case "P2":
+    case "R2":
       return market === "reb";
-    case "P3":
+    case "R4":
       return market === "ast";
-    case "P4":
+    case "R6":
       return market === "dd" || market === "td" || market === "pts" || market === "reb" || market === "ast";
-    case "P5":
-      return true;
-    case "P6":
+    case "R1":
       return market !== "q1reb";
-    case "P7":
+    case "R7":
       return market === "reb" || market === "pts";
     default:
       return false;

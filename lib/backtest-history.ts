@@ -71,7 +71,7 @@ const clearArmOverrides = clearBacktestArmOverrides;
 const applyLiveArm = applyBacktestLiveArm;
 const applyExperimentalArm = applyBacktestExperimentalArm;
 
-function runArmForRange(
+export function runArmForRange(
   label: "LIVE" | "EXPERIMENTAL" | "PLAYBOOK",
   dates: string[],
   dataRoot: string,

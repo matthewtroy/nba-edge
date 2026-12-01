@@ -41,10 +41,10 @@ describe("leg rule chips", () => {
       probability: 0.5,
       fairPrice: 2,
       takeAt: 2.1,
-      tags: ["playbook:P2"],
+      tags: ["playbook:R2"],
       reasons: [],
     };
-    expect(legRuleChipFromLeg(leg)).toBe("Playbook P2");
+    expect(legRuleChipFromLeg(leg)).toBe("Playbook R2");
   });
 
   it("price-only admin note yields chip text", () => {

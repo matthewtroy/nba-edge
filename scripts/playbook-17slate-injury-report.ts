@@ -8,6 +8,7 @@ import { loadInjuryReportsForSlate } from "../lib/historical-injury-report-store
 import type { EvidenceBucketTotals } from "../lib/evidence-file.js";
 import type { BacktestBucketViews } from "../lib/backtest-scoring.js";
 import type { Backtest17SlateTables } from "../lib/backtest-17slate-report.js";
+import { REPORT_PLAYBOOK_IDS, PLAYBOOK_PLAY_LABELS } from "../lib/playbook/play-ids.js";
 
 const STORE_REPORT =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/playbook-17slate-injury-backfill-report.md";
@@ -186,7 +187,7 @@ async function main(): Promise<void> {
   const resultsBy = resultsBySlate(t.slates);
   const sanity = parseModelSanityFromLog("/tmp/backtest-17slate.log");
 
-  const playCols = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"] as const;
+  const playCols = REPORT_PLAYBOOK_IDS;
 
   const lines: string[] = [
     "---",
@@ -208,7 +209,7 @@ async function main(): Promise<void> {
         "Source",
         "Snapshot time",
         "Out",
-        ...playCols.map((p) => p),
+        ...playCols.map((p) => `${p}`),
         "Reports",
       ],
       t.playbookInjuryCoverage.map((c) => {
@@ -272,12 +273,12 @@ async function main(): Promise<void> {
       ]
     ),
     "",
-    "## (d) PLAYBOOK by play (P1–P7)",
+    "## (d) PLAYBOOK by rule (R1–R7)",
     "",
     mdTable(
       ["Play", "Legs", "Hit%", "Avg p", "ROI", "Δ vs baseline pp", "Note"],
       t.playbookPlays.map((p) => [
-        p.play,
+        `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
         String(p.legs),
         fmtPct(p.hitRate),
         fmtPct(p.avgP),
