@@ -6,6 +6,8 @@ import { applyPlaybookToPicks } from "./playbook/apply.js";
 import { buildPitLogsMap } from "./point-in-time-audit.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "./leg-rules/index.js";
 import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
+import { buildAngleFirstContext } from "./angle-first-official.js";
+import { enrichLegStrengthOnPicks } from "./leg-strength.js";
 
 const FIXTURE_ROOT = path.join(import.meta.dirname, "..", "tests/fixtures/playbook-2026-12-01");
 
@@ -70,6 +72,17 @@ export function applyPlaybookFixture(
     slate: bundle.slate,
   });
   sanitizePlaybookTagsAfterRules(picks, bundle.logsByPlayer);
+  enrichLegStrengthOnPicks({
+    picks,
+    injuries: bundle.injuries,
+    logsByPlayer: bundle.logsByPlayer,
+    ctx: buildAngleFirstContext({
+      picks,
+      injuries: bundle.injuries,
+      logsByPlayer: bundle.logsByPlayer,
+    }),
+    slateDate: bundle.slateDate,
+  });
   enforceMonotonicModelProbabilities(picks);
   return picks;
 }

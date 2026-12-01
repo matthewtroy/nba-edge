@@ -9,9 +9,6 @@ import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { minutesRampEvidence } from "../returning-minutes-ramp.js";
 import { qualifiesStarter } from "../starter-eligibility.js";
 import { bestPlayForPick } from "./play-priority.js";
-import { isNewAbsenceForBeneficiary } from "../absence-baked.js";
-import { playbookAbsenceIsNewForBeneficiary } from "./new-absence.js";
-
 function shotShare(logs: PlayerGameLog[]): number {
   const played = logsForModelRates(logs);
   if (!played.length) return 0;
@@ -85,16 +82,6 @@ export function detectPlaybookSituations(input: {
     return outs.filter((inj) => teamForInjury(inj) === team);
   }
 
-  function redistributionIsNewForPick(pick: PickLeg): boolean {
-    const benLogs = input.logsByPlayer.get(pick.playerId) ?? [];
-    return teamOutsForPick(pick.team).some((inj) =>
-      playbookAbsenceIsNewForBeneficiary(
-        input.logsByPlayer.get(inj.playerId) ?? [],
-        benLogs
-      )
-    );
-  }
-
   for (const pick of input.picks) {
     if (pick.market.startsWith("q1")) continue;
     const reasons = normalizeLegReasons(pick.reasons);
@@ -114,7 +101,6 @@ export function detectPlaybookSituations(input: {
             ? "R3"
             : null;
     if (!play) continue;
-    if (!redistributionIsNewForPick(pick)) continue;
     out.push({
       play,
       team: pick.team,
@@ -155,10 +141,7 @@ export function detectPlaybookSituations(input: {
       const beneficiaries = ranked
         .filter((r) => {
           if (r.id === inj.playerId || r.share < 0.08) return false;
-          return isNewAbsenceForBeneficiary(
-            logs,
-            input.logsByPlayer.get(r.id) ?? []
-          );
+          return true;
         })
         .slice(0, 4)
         .map((r) => r.id);
@@ -181,11 +164,7 @@ export function detectPlaybookSituations(input: {
         .filter((r) => {
           if (r.id === inj.playerId) return false;
           const rebOk = isBig ? r.reb >= 0.125 : r.reb >= 0.1;
-          if (!rebOk) return false;
-          return isNewAbsenceForBeneficiary(
-            logs,
-            input.logsByPlayer.get(r.id) ?? []
-          );
+          return rebOk;
         })
         .slice(0, 3)
         .map((r) => r.id);
@@ -204,10 +183,7 @@ export function detectPlaybookSituations(input: {
     const astBeneficiaries = ranked
       .filter((r) => {
         if (r.id === inj.playerId || r.ast < 0.08) return false;
-        return isNewAbsenceForBeneficiary(
-          logs,
-          input.logsByPlayer.get(r.id) ?? []
-        );
+        return true;
       })
       .sort((a, b) => b.ast - a.ast)
       .slice(0, 4)

@@ -1,5 +1,5 @@
 import type { PickLeg } from "./types.js";
-import { FEED_BOOKIES } from "./card-bookie.js";
+import { CARD_FEED_BOOKIES } from "./card-bookie.js";
 import {
   combinedExactLineAtBookie,
   legExactLinePriceAtBookie,
@@ -45,7 +45,7 @@ export function bestEdgeMultiQuote(
 ): { bookie: string; total: number } | undefined {
   if (!legs.length) return undefined;
   const pool = opts?.catalog ?? legs;
-  const bookies = opts?.bookies ?? FEED_BOOKIES;
+  const bookies = opts?.bookies ?? CARD_FEED_BOOKIES;
   const exactLine = opts?.exactLine ?? false;
   const defaultQualifies = exactLine
     ? (leg: PickLeg, bookie: string) => legMeetsExactLineBookieEdge(leg, bookie)

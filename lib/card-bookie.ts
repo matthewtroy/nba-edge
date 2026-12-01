@@ -1,5 +1,6 @@
 import type { PickLeg } from "./types.js";
 import { AU_BOOKMAKERS } from "./types.js";
+import { cardBookieCandidates } from "./my-bookies.js";
 import {
   combinedPriceForBookie,
   combinedPriceForBookieWithCatalog,
@@ -8,6 +9,9 @@ import {
 
 /** Bookies with API odds in the feed (not manual-entry). */
 export const FEED_BOOKIES = AU_BOOKMAKERS.filter((b) => b !== "bet365");
+
+/** My bookies for official cards / multis / alerts (concrete feed keys, no TABtouch etc.). */
+export const CARD_FEED_BOOKIES = cardBookieCandidates();
 
 export function isFeedBookie(bookie?: string): boolean {
   return bookie != null && bookie !== "bet365";

@@ -17,6 +17,9 @@ import { injuriesForBadges } from "@lib/injury-display";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { PRICES_PENDING_LABEL, slateAwaitingPrices } from "@lib/slate-odds-ui";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
+import { AngleBoard } from "../components/AngleBoard";
+import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
+import { buildAngleFirstContext } from "@lib/angle-first-official";
 
 interface Props {
   data: DataBundle;
@@ -111,17 +114,29 @@ export function PicksScreen({
     officialSlateDate: data.officialCard?.slateDate,
   });
 
+  const boardData = useMemo(() => {
+    const picks = structuredClone(data.picks);
+    const ctx = buildAngleFirstContext({ picks, injuries: data.injuries });
+    enrichLegStrengthOnPicks({
+      picks,
+      injuries: data.injuries,
+      ctx,
+      slateDate,
+    });
+    return { ...data, picks };
+  }, [data, slateDate]);
+
   const legs = useMemo(
     () =>
       filterAndSortPicks({
-        picks: data.picks,
+        picks: boardData.picks,
         slate: data.slate,
         multis: data.multis,
         myBookie,
         filters,
         pricesPending: awaitingPrices,
       }),
-    [data.picks, data.slate, data.multis, myBookie, filters, awaitingPrices]
+    [boardData.picks, data.slate, data.multis, myBookie, filters, awaitingPrices]
   );
 
   const { show, sort } = picksFilterSummaryLabels(filters);
@@ -154,6 +169,8 @@ export function PicksScreen({
       <header className="mb-3">
         <h1 className="text-xl font-bold text-white theme-adaptive-title">Picks</h1>
       </header>
+
+      <AngleBoard data={boardData} slateDate={slateDate} onLegTap={onLegTap} />
 
       <div
         data-testid="picks-filters"

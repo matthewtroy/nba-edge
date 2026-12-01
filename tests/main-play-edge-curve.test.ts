@@ -98,10 +98,10 @@ describe("Main Play requiredEdge curve", () => {
       );
 
     const fair = 1 / 0.7 ** 3;
-    const { bets } = buildMultis([...mk("Ladbrokes", 2.15), ...mk("Unibet", 2.35)], 8);
+    const { bets } = buildMultis([...mk("Ladbrokes", 2.15), ...mk("PointsBet", 2.35)], 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeTruthy();
-    expect(["Unibet", "Ladbrokes"]).toContain(main!.bestBookie);
+    expect(["PointsBet", "Ladbrokes"]).toContain(main!.bestBookie);
     const total = main!.bestBookieTotal!;
     expect(actualEdgeFraction(total, main!.combinedFairPrice) + 1e-9).toBeGreaterThanOrEqual(
       requiredEdge(total)

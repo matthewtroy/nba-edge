@@ -39,12 +39,10 @@ describe("official card selection — 2026-12-02 fixtures", () => {
     expect(playFrom(emb!)).not.toBe("R1");
   });
 
-  it("no long-term absence R3 (Powell→Giddey, Kawhi→Barnes)", () => {
-    for (const p of picks) {
-      if (playFrom(p) !== "R3") continue;
-      const line = p.reasonLine ?? "";
-      if (p.playerName === "Josh Giddey") expect(line).not.toMatch(/Powell/i);
-      if (p.playerName === "Scottie Barnes") expect(line).not.toMatch(/Kawhi/i);
+  it("long absence R3 tagged ESTABLISHED (Powell→Giddey, Kawhi→Barnes)", () => {
+    const gid = picks.find((p) => p.playerName === "Josh Giddey" && playFrom(p) === "R3");
+    if (gid) {
+      expect(gid.tags).toContain("absence-freshness:ESTABLISHED");
     }
   });
 

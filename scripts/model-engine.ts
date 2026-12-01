@@ -66,6 +66,7 @@ import { playbookEngineEnabled } from "../lib/playbook/config.js";
 import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
+import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -531,6 +532,13 @@ export function runModel(input: ModelRunInput): {
     });
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
     refreshLegReasonLinesAfterRules(eligiblePicks);
+    enrichLegStrengthOnPicks({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+      ctx: buildAngleFirstContext({ picks: eligiblePicks, injuries: input.injuries, logsByPlayer }),
+      slateDate: input.slateTipDate ?? "",
+    });
   }
   let multisPicks = playbookEngineEnabled()
     ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))

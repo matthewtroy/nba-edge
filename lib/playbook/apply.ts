@@ -6,42 +6,66 @@ import { isOutOrDoubtful } from "../injury-match.js";
 import type { PeckingBuildContext } from "../pecking-order.js";
 import { normalizePlaybookPlayId } from "./play-ids.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
-import { playbookAbsenceIsNewForBeneficiary } from "./new-absence.js";
+import { freshnessTag, playbookAbsenceFreshnessForCauses } from "./new-absence.js";
+import { establishedAbsenceReasonSuffix } from "./established-absence-copy.js";
 
 export const PLAYBOOK_TAG_PREFIX = "playbook:";
 
-function usageAbsenceTagOk(
+function teamPlayerIdsForTeam(
+  team: string,
+  picks: PickLeg[],
+  rosterIdsByTeam?: Map<string, string[]>
+): string[] {
+  return [
+    ...new Set([
+      ...(picks.filter((p) => p.team === team).map((p) => p.playerId)),
+      ...(rosterIdsByTeam?.get(team) ?? []),
+    ]),
+  ];
+}
+
+function attachAbsenceFreshness(
   leg: PickLeg,
   play: PlaybookPlayId,
   situation: PlaybookSituation | undefined,
   logsByPlayer: Map<string, PlayerGameLog[]>,
-  injuries: InjuryEntry[]
-): boolean {
-  if (play !== "R3") return true;
-  const benLogs = logsByPlayer.get(leg.playerId) ?? [];
+  injuries: InjuryEntry[],
+  picks: PickLeg[],
+  rosterIdsByTeam?: Map<string, string[]>
+): void {
+  if (play !== "R2" && play !== "R3" && play !== "R4") return;
   const causes = situation?.causePlayerIds ?? [];
-  for (const id of causes) {
-    if (
-      !playbookAbsenceIsNewForBeneficiary(logsByPlayer.get(id) ?? [], benLogs)
-    ) {
-      return false;
+  if (!causes.length) {
+    const headline = situation?.headline ?? leg.reasonLine ?? "";
+    const absent = injuries.find(
+      (i) => isOutOrDoubtful(i.status) && headline.includes(i.playerName)
+    );
+    if (absent) causes.push(absent.playerId);
+  }
+  if (!causes.length) return;
+  const teamIds = teamPlayerIdsForTeam(leg.team, picks, rosterIdsByTeam);
+  const freshness = playbookAbsenceFreshnessForCauses(causes, logsByPlayer, teamIds);
+  leg.tags = leg.tags.filter((t) => !t.startsWith("absence-freshness:"));
+  leg.tags.push(freshnessTag(freshness));
+  if (freshness === "ESTABLISHED") {
+    const inj = injuries.find((i) => causes.includes(i.playerId));
+    const absentLogs = logsByPlayer.get(causes[0]!) ?? [];
+    const benLogs = logsByPlayer.get(leg.playerId) ?? [];
+    const suffix = establishedAbsenceReasonSuffix(
+      leg,
+      injuries,
+      inj?.playerName ?? "Absent",
+      absentLogs,
+      benLogs
+    );
+  if (situation?.headline) {
+      leg.reasonLine = `${situation.headline} · ${suffix}`;
+    } else if (leg.reasonLine) {
+      leg.reasonLine = `${leg.reasonLine} · ${suffix}`;
+    } else {
+      leg.reasonLine = suffix;
     }
   }
-  if (causes.length) return true;
-  const headline = situation?.headline ?? leg.reasonLine ?? "";
-  const absent = injuries.find(
-    (i) => isOutOrDoubtful(i.status) && headline.includes(i.playerName)
-  );
-  if (
-    absent &&
-    !playbookAbsenceIsNewForBeneficiary(
-      logsByPlayer.get(absent.playerId) ?? [],
-      benLogs
-    )
-  ) {
-    return false;
-  }
-  return true;
 }
 
 export function applyPlaybookToPicks(input: {
@@ -72,13 +96,19 @@ export function applyPlaybookToPicks(input: {
       playRelievesPecking: play === "R3" || play === "R2" || play === "R4",
     });
     if (!guard.ok) continue;
-    if (
-      !usageAbsenceTagOk(leg, play, situation, input.logsByPlayer, input.injuries)
-    ) {
-      continue;
-    }
     leg.tags.push(`${PLAYBOOK_TAG_PREFIX}${play}`);
-    if (situation) {
+    attachAbsenceFreshness(
+      leg,
+      play,
+      situation,
+      input.logsByPlayer,
+      input.injuries,
+      input.picks,
+      input.rosterIdsByTeam
+    );
+    if (situation && leg.reasonLine == null) {
+      leg.reasonLine = situation.headline;
+    } else if (situation && !leg.reasonLine?.includes(situation.headline)) {
       leg.reasonLine = situation.headline;
     }
     playbookPickIds.add(leg.id);

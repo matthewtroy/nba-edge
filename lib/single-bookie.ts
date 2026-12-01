@@ -1,6 +1,7 @@
 import type { PickLeg } from "./types.js";
 import { AU_BOOKMAKERS } from "./types.js";
 import { canonBookiePrices, resolveCanonBookie } from "./bookie-totals.js";
+import { bestPriceAtMyBookie } from "./my-bookies.js";
 import {
   combinedPriceForBookieNearest,
   legPriceAtBookieNearest,
@@ -17,6 +18,8 @@ function legsWithCanonPrices(legs: PickLeg[]): PickLeg[] {
 }
 
 export function legPriceAtBookie(leg: PickLeg, bookie: string): number | undefined {
+  const virtual = bestPriceAtMyBookie(leg.bookiePrices, bookie);
+  if (virtual != null) return virtual;
   const canon = canonBookiePrices(leg.bookiePrices);
   const key = resolveCanonBookie(bookie) ?? bookie;
   const p = canon[key as keyof typeof canon];

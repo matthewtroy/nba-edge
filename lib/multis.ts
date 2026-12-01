@@ -39,7 +39,7 @@ import {
   enforceExposureCapWithDrops,
   playerNamesOnMulti,
 } from "./exposure.js";
-import { bestFeedMultiQuote } from "./card-bookie.js";
+import { bestFeedMultiQuote, CARD_FEED_BOOKIES } from "./card-bookie.js";
 import {
   asBookieLeg,
   asBookieLegOnDemand,
@@ -227,7 +227,15 @@ function threesCount(legs: PickLeg[]): number {
   return legs.filter((l) => l.market === "3pm").length;
 }
 
+function legStrengthFromSignals(leg: PickLeg): number {
+  const raw = leg.signals?.context?.angleStrength;
+  const n = raw != null ? Number(raw) : NaN;
+  return Number.isFinite(n) ? n : 0;
+}
+
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
+  const str = legStrengthFromSignals(b) - legStrengthFromSignals(a);
+  if (str !== 0) return str;
   if (multiPlaybookOfficial) {
     const pb = sortPlaybookOfficialLegs(a, b);
     if (pb !== 0) return pb;
@@ -643,7 +651,7 @@ function buildDoubleUp(
   let maxRange = 0;
   let clashSkipped = 0;
 
-  for (const bookie of bookiesByCoverage(structural)) {
+  for (const bookie of bookiesByCoverage(structural, CARD_FEED_BOOKIES)) {
     const pool = structural
       .filter((l) =>
         multiPlaybookOfficial
@@ -817,7 +825,7 @@ function buildMainPlay(
   let maxClash = 0;
   let bestShortfall: string | null = null;
 
-  for (const bookie of bookiesByCoverage(eligible)) {
+  for (const bookie of bookiesByCoverage(eligible, CARD_FEED_BOOKIES)) {
     const banded = eligible.filter((l) =>
       multiPlaybookOfficial
         ? qualifiesPlaybookMainLeg(l, bookie)
@@ -1278,7 +1286,7 @@ function buildBooster(
 
   const bookieOrder = [
     shownBookie,
-    ...bookiesByCoverage(mainLegs).filter((b) => b !== shownBookie),
+    ...bookiesByCoverage(mainLegs, CARD_FEED_BOOKIES).filter((b) => b !== shownBookie),
   ];
 
   let best:
@@ -1614,7 +1622,7 @@ function buildCrossGameSgm(
   let maxPool = 0;
   let maxPoolBookie = "";
 
-  for (const bookie of bookiesByCoverage(structural)) {
+  for (const bookie of bookiesByCoverage(structural, CARD_FEED_BOOKIES)) {
     const byGame = new Map<string, PickLeg[]>();
     for (const l of structural) {
       const priced = priceCrossGameLegAtBookie(l, bookie, catalog, index);
@@ -1690,7 +1698,7 @@ function buildCrossGameSgm(
 
   if (!bestAcross) {
     let missDetail = "";
-    const tryBookie = maxPoolBookie || bookiesByCoverage(structural)[0] || "";
+    const tryBookie = maxPoolBookie || bookiesByCoverage(structural, CARD_FEED_BOOKIES)[0] || "";
     if (tryBookie) {
       const missing: string[] = [];
       for (const game of slate) {
@@ -1891,7 +1899,7 @@ function buildLongshot(
     total: number;
     ev: number;
   }[] = [];
-  const bookies = bookiesByCoverage(pool);
+  const bookies = bookiesByCoverage(pool, CARD_FEED_BOOKIES);
 
   for (const bookie of bookies) {
     const byGame = new Map<string, PickLeg[]>();
