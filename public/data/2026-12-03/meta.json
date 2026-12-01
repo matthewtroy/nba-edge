@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T14:49:26.321Z",
+  "lastUpdated": "2026-12-01T15:00:23.984Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -21,6 +21,7 @@
     "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
     "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
@@ -29,6 +30,7 @@
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
+    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -72,8 +74,8 @@
     "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 225,
-  "modelSanityFailures": 43,
-  "formGuardExcludedCount": 510,
+  "modelSanityFailures": 56,
+  "formGuardExcludedCount": 474,
   "gameOddsPriceAge": {
     "401910076": "Prices from 1:17 am",
     "401910077": "Prices from 1:17 am",
@@ -88,10 +90,7 @@
     "401910088": "Prices from 1:17 am"
   },
   "slateTipDate": "2026-12-03",
-  "whatChanged": [
-    "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
-  ],
+  "whatChanged": [],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_45AM.pdf",
   "officialReport": {
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_45AM.pdf",
@@ -101,28 +100,28 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 574,
-      "priced": 0
-    },
-    "reb": {
-      "total": 530,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 643,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 141,
+      "total": 539,
       "priced": 0
     },
     "ast": {
-      "total": 364,
+      "total": 343,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 638,
+      "priced": 0
+    },
+    "reb": {
+      "total": 498,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 130,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T14:49:26.465Z",
+    "ranAt": "2026-12-01T15:00:24.137Z",
     "passCount": 6,
     "failCount": 2,
     "checks": {
@@ -132,15 +131,15 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.4"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.9"
       },
       "grimes_reaves": {
         "pass": true,
@@ -152,7 +151,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=4.1 min, guard absence backing=true"
+        "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
         "pass": false,

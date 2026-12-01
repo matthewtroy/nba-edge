@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T14:49:09.702Z",
+  "lastUpdated": "2026-12-01T15:00:05.433Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -26,6 +26,7 @@
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
+    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -65,8 +66,8 @@
     "Harrison Ingram (Utah Jazz): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 158,
-  "modelSanityFailures": 62,
-  "formGuardExcludedCount": 452,
+  "modelSanityFailures": 77,
+  "formGuardExcludedCount": 434,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -79,8 +80,7 @@
   },
   "slateTipDate": "2026-12-02",
   "whatChanged": [
-    "Norchad Omier out → Jarrett Allen +2.1 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
+    "Norchad Omier out → Tyrese Proctor +2.1 pts"
   ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_45AM.pdf",
   "officialReport": {
@@ -91,30 +91,36 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 496,
-      "priced": 367
+      "total": 492,
+      "priced": 361
     },
     "reb": {
-      "total": 411,
-      "priced": 276
+      "total": 386,
+      "priced": 265
     },
     "ast": {
-      "total": 297,
-      "priced": 199
-    },
-    "3pm": {
-      "total": 433,
-      "priced": 357
+      "total": 276,
+      "priced": 183
     },
     "q1reb": {
-      "total": 95,
+      "total": 86,
       "priced": 0
+    },
+    "3pm": {
+      "total": 417,
+      "priced": 345
     }
   },
+  "gateViolations": [
+    "Best Double Up: Ace Bailey has Check news",
+    "Best Double Up: Meleek Thomas has Check news",
+    "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
+    "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-01T14:49:09.846Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-01T15:00:05.579Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -125,8 +131,8 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=2.7"
       },
       "nyk_hart": {
         "pass": false,
@@ -151,8 +157,9 @@
     }
   },
   "officialCard": {
-    "lockedAt": "2026-12-01T14:43:17.966Z",
+    "lockedAt": "2026-12-01T14:58:52.998Z",
     "publishedAt": "2026-12-01T11:24:59.225Z",
+    "republishedAt": "2026-12-01T14:58:52.998Z",
     "slateDate": "2026-12-02",
     "bookie": "PointsBet"
   },
