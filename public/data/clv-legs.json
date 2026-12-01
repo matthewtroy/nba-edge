@@ -8930,7 +8930,8 @@
       "openPrice": 1.22,
       "tags": [
         "High probability",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R3"
       ],
       "tier": "none",
       "market": "pts",
@@ -8938,7 +8939,8 @@
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "4873138-pts-15": {
@@ -8953,11 +8955,13 @@
       "probability": 0.708,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ],
       "tags": [
         "Check news",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "playbook:R3"
       ]
     },
     "4873138-reb-3": {
@@ -48709,5 +48713,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T16:04:34.257Z"
+  "updatedAt": "2026-12-01T16:18:58.946Z"
 }

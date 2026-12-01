@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T16:04:54.075Z",
+  "lastUpdated": "2026-12-01T16:19:12.788Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -91,10 +91,10 @@
   "whatChanged": [
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_00AM.pdf",
-    "reportTime": "2026-12-01T16:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_15AM.pdf",
+    "reportTime": "2026-12-01T16:15:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 36
   },
@@ -121,9 +121,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-01T16:04:54.230Z",
-    "passCount": 6,
-    "failCount": 2,
+    "ranAt": "2026-12-01T16:19:12.907Z",
+    "passCount": 5,
+    "failCount": 3,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -134,8 +134,8 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=5.4"
       },
       "nyk_hart": {
         "pass": false,

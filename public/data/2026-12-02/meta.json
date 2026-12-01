@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T16:04:34.024Z",
+  "lastUpdated": "2026-12-01T16:18:58.771Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -79,13 +79,13 @@
   },
   "slateTipDate": "2026-12-02",
   "whatChanged": [
-    "Norchad Omier out → Tyrese Proctor +2.1 pts",
+    "Norchad Omier out → Jarrett Allen +2.1 pts",
     "Zach Edey out → Cam Spencer +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_00AM.pdf",
-    "reportTime": "2026-12-01T16:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_11_15AM.pdf",
+    "reportTime": "2026-12-01T16:15:00.000Z",
     "rowsParsed": 75,
     "rowsMatchedToSlate": 68
   },
@@ -112,14 +112,15 @@
     }
   },
   "gateViolations": [
+    "Best Double Up: Ace Bailey has Check news",
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T16:04:34.180Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-01T16:18:58.883Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -130,8 +131,8 @@
         "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=5.4"
       },
       "nyk_hart": {
         "pass": false,
