@@ -4,26 +4,26 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
-        "3936099-pts-10",
+        "4066648-3pm-3",
         "2990984-pts-15"
       ],
-      "combinedProbability": 0.292236,
-      "combinedFairPrice": 3.42,
-      "combinedTakeAt": 3.69,
+      "combinedProbability": 0.24402,
+      "combinedFairPrice": 4.1,
+      "combinedTakeAt": 4.43,
       "buildBookie": "Betr",
-      "buildBookieTotal": 5.39,
+      "buildBookieTotal": 5.83,
       "bestBookie": "Betr",
-      "bestBookieTotal": 5.39,
+      "bestBookieTotal": 5.83,
       "bookieTotals": {
-        "Sportsbet": 4.97,
-        "TAB": 3.8,
-        "Ladbrokes": 4.51,
-        "Neds": 4.51,
-        "PointsBet": 4.84,
-        "Unibet": 4.07,
-        "Betr": 5.39,
-        "Picklebet": 5.28,
-        "Bet Right": 5.28
+        "Sportsbet": 5.67,
+        "TAB": 4.68,
+        "Ladbrokes": 5.46,
+        "Neds": 5.46,
+        "PointsBet": 5.61,
+        "Unibet": 5.38,
+        "Betr": 5.83,
+        "Picklebet": 5.79,
+        "Bet Right": 5.79
       },
       "summary": "2 starter main lines",
       "cardTier": "bronze"
@@ -32,36 +32,58 @@
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "2990984-pts-15"
+        "4066648-pts-15"
       ],
-      "combinedProbability": 0.588,
-      "combinedFairPrice": 1.7,
-      "combinedTakeAt": 1.84,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 2.2,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2.2,
+      "combinedProbability": 0.632,
+      "combinedFairPrice": 1.58,
+      "combinedTakeAt": 1.71,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 2.15,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 2.15,
       "bookieTotals": {
-        "Sportsbet": 2.18,
-        "TAB": 1.95,
-        "Ladbrokes": 2.1,
-        "Neds": 2.1,
-        "PointsBet": 2.2,
-        "Unibet": 1.92,
-        "Betr": 2.2,
-        "Picklebet": 2.2,
-        "Bet Right": 2.2
+        "Sportsbet": 2.12,
+        "TAB": 1.8,
+        "Ladbrokes": 1.98,
+        "Neds": 1.98,
+        "PointsBet": 2.05,
+        "Betr": 2.15,
+        "Picklebet": 2.15,
+        "Bet Right": 2.15
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "bronze"
+      "cardTier": "diamond"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "2990984-pts-15",
+        "3136195-pts-20"
+      ],
+      "combinedProbability": 0.434532,
+      "combinedFairPrice": 2.3,
+      "combinedTakeAt": 2.48,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 3.43,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 3.43,
+      "bookieTotals": {
+        "Sportsbet": 3.31,
+        "TAB": 2.96,
+        "Ladbrokes": 3.26,
+        "Neds": 3.26,
+        "PointsBet": 3.43,
+        "Unibet": 3.01,
+        "Betr": 3.19,
+        "Picklebet": 3.19,
+        "Bet Right": 3.19
+      },
+      "cardTier": "bronze",
+      "summary": "Knicks @ Bulls · Value · bookie total $1.5–4"
     }
   ],
   "notBuilt": [
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Derrick Jones Jr. Over 9.5 pts @ Betr: 1 higher rung(s), none priced; Buddy Hield Over 14.5 pts @ Betr: 2 higher rung(s), none priced)"
-    },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
@@ -73,12 +95,12 @@
       "reason": "No longshot @ one bookie ($2–$5 per leg, playbook-tagged, DD/TD/30+ pts, 8% edge)"
     },
     {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "Gate: Darius Garland edge miss at Betr; leg fails starter/main-line/Bronze eligibility (legs: Derrick Jones Jr. Over 9.5 pts, Darius Garland Over 1.5 3PM)",
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Gate: Buddy Hield has Check news (legs: Rui Hachimura Over 3.5 3PM, Buddy Hield Over 24.5 pts)",
       "players": [
-        "Derrick Jones Jr.",
-        "Darius Garland"
+        "Rui Hachimura",
+        "Buddy Hield"
       ]
     },
     {

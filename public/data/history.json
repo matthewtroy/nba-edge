@@ -225162,6 +225162,51 @@
       "gameId": "401910073",
       "market": "pts",
       "line": 15
+    },
+    {
+      "id": "3934672-pts-45",
+      "date": "2026-12-02",
+      "probability": 0.073,
+      "playerId": "3934672",
+      "gameId": "401910071",
+      "market": "pts",
+      "line": 45
+    },
+    {
+      "id": "2991139-pts-10",
+      "date": "2026-12-02",
+      "probability": 0.273,
+      "playerId": "2991139",
+      "gameId": "401910073",
+      "market": "pts",
+      "line": 10
+    },
+    {
+      "id": "2991139-pts-15",
+      "date": "2026-12-02",
+      "probability": 0.065,
+      "playerId": "2991139",
+      "gameId": "401910073",
+      "market": "pts",
+      "line": 15
+    },
+    {
+      "id": "4066648-pts-20",
+      "date": "2026-12-02",
+      "probability": 0.341,
+      "playerId": "4066648",
+      "gameId": "401910073",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4066648-pts-25",
+      "date": "2026-12-02",
+      "probability": 0.122,
+      "playerId": "4066648",
+      "gameId": "401910073",
+      "market": "pts",
+      "line": 25
     }
   ],
   "multis": [
@@ -228856,6 +228901,32 @@
       "date": "2026-12-02",
       "legIds": [
         "3936099-pts-10"
+      ]
+    },
+    {
+      "id": "mainPlay-2026-12-02",
+      "type": "mainPlay",
+      "date": "2026-12-02",
+      "legIds": [
+        "4066648-3pm-3",
+        "2990984-pts-15"
+      ]
+    },
+    {
+      "id": "doubleUp-2026-12-02",
+      "type": "doubleUp",
+      "date": "2026-12-02",
+      "legIds": [
+        "4066648-pts-15"
+      ]
+    },
+    {
+      "id": "boostSgm-2026-12-02",
+      "type": "boostSgm",
+      "date": "2026-12-02",
+      "legIds": [
+        "2990984-pts-15",
+        "3136195-pts-20"
       ]
     }
   ],
