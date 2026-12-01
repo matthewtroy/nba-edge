@@ -8,25 +8,27 @@ import { exactLinePreTipPrice } from "./exact-line-price.js";
 import type { HistoryOddsQuote } from "../history-odds-quote.js";
 import type { PlaybookPlayRow } from "./backtest-by-play.js";
 import { REPORT_PLAYBOOK_IDS } from "./play-ids.js";
+import { qualifiesPlaybookRungPrice, selectPlaybookRungs } from "./rung-selection.js";
 
 export const PLAYBOOK_STAT_MARKETS = ["pts", "reb", "ast", "3pm"] as const;
 export type PlaybookStatMarket = (typeof PLAYBOOK_STAT_MARKETS)[number];
 
 export const PLAYBOOK_REPORT_PRICE_BANDS = [
-  "<$1.50",
-  "$1.50–2.50",
-  "$2.50–5",
-  "$5+",
+  "$1.50–2.00",
+  "$2.00–3.00",
+  "$3.00–5.00",
+  "$5.00+",
 ] as const;
 
 export type PlaybookReportPriceBand = (typeof PLAYBOOK_REPORT_PRICE_BANDS)[number];
 
-/** Report price bands (not placebo buckets). Scoring uses exact-line pre-tip decimal. */
-export function playbookReportPriceBand(price: number): PlaybookReportPriceBand {
-  if (price < 1.5) return "<$1.50";
-  if (price < 2.5) return "$1.50–2.50";
-  if (price < 5) return "$2.50–5";
-  return "$5+";
+/** Report price bands for $1.50+ rungs only (exact-line pre-tip decimal). */
+export function playbookReportPriceBand(price: number): PlaybookReportPriceBand | null {
+  if (price < 1.5) return null;
+  if (price < 2) return "$1.50–2.00";
+  if (price < 3) return "$2.00–3.00";
+  if (price < 5) return "$3.00–5.00";
+  return "$5.00+";
 }
 
 export type PlaybookSliceRow = {
@@ -51,6 +53,8 @@ export type PlaybookSlateCoverageRow = {
   legsTagged: number;
   legsPriced: number;
   legsScored: number;
+  /** Tagged player-stat-situation groups with no pre-tip rung ≥ $1.50. */
+  noQualifyingRungGroups: number;
 };
 
 export type PlaybookMetricAcc = {
@@ -127,12 +131,10 @@ function accToSliceRow(
   return { ...row, slice };
 }
 
-function processTaggedLeg(
+function bumpTaggedCounts(
   pick: PickLeg,
   play: PlaybookPlayId,
-  row: SettledAngleRow | undefined,
   quote: { price: number } | null,
-  priceBase: Map<string, number>,
   targets: {
     byRule: Map<PlaybookPlayId, PlaybookMetricAcc>;
     byMarket: Map<string, PlaybookMetricAcc>;
@@ -144,46 +146,74 @@ function processTaggedLeg(
   rule.tagged += 1;
   if (!quote) {
     rule.unpriced += 1;
-    return;
+  } else {
+    rule.priced += 1;
   }
-  rule.priced += 1;
-  if (!row || row.result === "other") return;
-  const profit = row.result === "hit" ? quote.price - 1 : -1;
-  rule.legs += 1;
-  rule.pSum += row.modelP;
-  rule.impliedSum += 1 / quote.price;
-  rule.roi += profit;
-  if (row.result === "hit") rule.hits += 1;
-  rule.mix[playbookReportPriceBand(quote.price)] =
-    (rule.mix[playbookReportPriceBand(quote.price)] ?? 0) + 1;
 
   if (PLAYBOOK_STAT_MARKETS.includes(pick.market as PlaybookStatMarket)) {
     const mk = `${play}|${pick.market}`;
     const m = targets.byMarket.get(mk) ?? emptyAcc();
     targets.byMarket.set(mk, m);
     m.tagged += 1;
-    m.priced += 1;
+    if (!quote) m.unpriced += 1;
+    else m.priced += 1;
+  }
+}
+
+function scoreTaggedLeg(
+  pick: PickLeg,
+  play: PlaybookPlayId,
+  row: SettledAngleRow,
+  quote: { price: number },
+  targets: {
+    byRule?: Map<PlaybookPlayId, PlaybookMetricAcc>;
+    byMarket?: Map<string, PlaybookMetricAcc>;
+    byBand?: Map<string, PlaybookMetricAcc>;
+  }
+): void {
+  const profit = row.result === "hit" ? quote.price - 1 : -1;
+  const band = playbookReportPriceBand(quote.price);
+  if (!band) return;
+
+  if (targets.byRule) {
+    const rule = targets.byRule.get(play) ?? emptyAcc();
+    targets.byRule.set(play, rule);
+    rule.legs += 1;
+    rule.pSum += row.modelP;
+    rule.impliedSum += 1 / quote.price;
+    rule.roi += profit;
+    if (row.result === "hit") rule.hits += 1;
+    rule.mix[band] = (rule.mix[band] ?? 0) + 1;
+  }
+
+  if (
+    targets.byMarket &&
+    PLAYBOOK_STAT_MARKETS.includes(pick.market as PlaybookStatMarket)
+  ) {
+    const mk = `${play}|${pick.market}`;
+    const m = targets.byMarket.get(mk) ?? emptyAcc();
+    targets.byMarket.set(mk, m);
     m.legs += 1;
     m.pSum += row.modelP;
     m.impliedSum += 1 / quote.price;
     m.roi += profit;
     if (row.result === "hit") m.hits += 1;
-    m.mix[playbookReportPriceBand(quote.price)] =
-      (m.mix[playbookReportPriceBand(quote.price)] ?? 0) + 1;
+    m.mix[band] = (m.mix[band] ?? 0) + 1;
   }
 
-  const band = playbookReportPriceBand(quote.price);
-  const bk = `${play}|${band}`;
-  const b = targets.byBand.get(bk) ?? emptyAcc();
-  targets.byBand.set(bk, b);
-  b.tagged += 1;
-  b.priced += 1;
-  b.legs += 1;
-  b.pSum += row.modelP;
-  b.impliedSum += 1 / quote.price;
-  b.roi += profit;
-  if (row.result === "hit") b.hits += 1;
-  b.mix[band] = (b.mix[band] ?? 0) + 1;
+  if (targets.byBand) {
+    const bk = `${play}|${band}`;
+    const b = targets.byBand.get(bk) ?? emptyAcc();
+    targets.byBand.set(bk, b);
+    b.tagged += 1;
+    b.priced += 1;
+    b.legs += 1;
+    b.pSum += row.modelP;
+    b.impliedSum += 1 / quote.price;
+    b.roi += profit;
+    if (row.result === "hit") b.hits += 1;
+    b.mix[band] = (b.mix[band] ?? 0) + 1;
+  }
 }
 
 export function accumulatePlaybookSlateMetrics(input: {
@@ -198,6 +228,7 @@ export function accumulatePlaybookSlateMetrics(input: {
   legsTagged: number;
   legsPriced: number;
   legsScored: number;
+  noQualifyingRungGroups: number;
 } {
   const byRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
   const byMarket = new Map<string, PlaybookMetricAcc>();
@@ -207,22 +238,41 @@ export function accumulatePlaybookSlateMetrics(input: {
   let legsPriced = 0;
   let legsScored = 0;
 
+  const rungs = selectPlaybookRungs({
+    picks: input.picks,
+    historyOdds: input.historyOdds,
+  });
+
   for (const pick of input.picks) {
     const play = playbookPlayFromLeg(pick);
     if (!play || !REPORT_PLAYBOOK_IDS.includes(play)) continue;
     legsTagged += 1;
     const quote = exactLinePreTipPrice(pick, input.historyOdds);
     if (quote) legsPriced += 1;
+    bumpTaggedCounts(pick, play, quote, { byRule, byMarket, byBand });
+
+    if (!quote || !qualifiesPlaybookRungPrice(quote.price)) continue;
     const row = rowById.get(pick.id);
-    if (quote && row && row.result !== "other") legsScored += 1;
-    processTaggedLeg(pick, play, row, quote, priceBaselineRoiMap(input.baselineBuckets), {
-      byRule,
-      byMarket,
-      byBand,
-    });
+    if (!row || row.result === "other") continue;
+
+    if (rungs.firstRungLegIds.has(pick.id)) {
+      scoreTaggedLeg(pick, play, row, quote, { byRule, byMarket });
+      legsScored += 1;
+    }
+    if (rungs.allQualifyingLegIds.has(pick.id)) {
+      scoreTaggedLeg(pick, play, row, quote, { byBand });
+    }
   }
 
-  return { byRule, byMarket, byBand, legsTagged, legsPriced, legsScored };
+  return {
+    byRule,
+    byMarket,
+    byBand,
+    legsTagged,
+    legsPriced,
+    legsScored,
+    noQualifyingRungGroups: rungs.noQualifyingRungGroups,
+  };
 }
 
 export function mergeAccMaps(

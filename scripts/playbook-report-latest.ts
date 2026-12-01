@@ -22,7 +22,7 @@ const dataRoot = path.join(root, "public/data");
 const STORE_REPORT =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d/internal/full-season-playbook-backtest-2026-12-01.md";
 
-const SUBAGENT = "bc-e74faa30-318b-5863-8c9a-b4eeb62f60cf";
+const SUBAGENT = "bc-a8a68ca2-4964-53ce-91b4-8e43e5aa4066";
 
 function mdTable(headers: string[], rows: string[][]): string {
   if (!rows.length) return "_No rows._";
@@ -157,16 +157,19 @@ function main(): void {
     "",
     "## Per-slate PLAYBOOK coverage (offline history-odds pool)",
     "",
-    "Situations = `detectPlaybookSituations` on PIT injuries + history pick pool (`playbook-offline-pool`). **Scored** = tagged legs with box/history settle at **exact model line** pre-tip (`lib/playbook/exact-line-price.ts` — no nearest rung).",
+    "Situations = `detectPlaybookSituations` on PIT injuries + history pick pool (`playbook-offline-pool`). **Scored** = first-rung legs only (shortest line per player-stat-situation with pre-tip AU exact-line **≥$1.50**).",
+    "",
+    `**No $1.50+ rung (groups):** ${t.playbookSlateCoverage.reduce((s, c) => s + c.noQualifyingRungGroups, 0)} across window.`,
     "",
     mdTable(
-      ["Slate", "Situations", "Tagged", "Priced", "Scored"],
+      ["Slate", "Situations", "Tagged", "Priced", "Scored (1st rung)", "No $1.50+ grp"],
       t.playbookSlateCoverage.map((c) => [
         c.slateDate,
         String(c.situationsFound),
         String(c.legsTagged),
         String(c.legsPriced),
         String(c.legsScored),
+        String(c.noQualifyingRungGroups),
       ])
     ),
     "",
@@ -223,25 +226,25 @@ function main(): void {
     "",
     "## PLAYBOOK scoring — rung rule",
     "",
-    "Priced/scored legs use **exact-line pre-tip** AU book prices from `public/data/history/<slate>/odds.json` (`exactLinePreTipPrice`). No nearest rung and not EV≥8% value pool.",
+    "Pre-tip AU **exact-line** prices from `public/data/history/<slate>/odds.json` (`exactLinePreTipPrice`). Only rungs **≥$1.50**. **First-rung** = shortest qualifying line per player-stat-situation (headline views). **All-rungs** = every qualifying rung (price-band table; overlapping legs).",
     "",
-    "## (a) Rule × stat (pts, reb, ast, 3pm)",
+    "## (a) Rule × stat (pts, reb, ast, 3pm) — first rung",
     "",
     mdTable(
       ["Rule", "Stat", "Tagged", "Priced", "Scored", "Hit%", "Implied", "ROI", "Δ pp"],
       sliceRowsTable(t.playbookByRuleMarket, "Stat")
     ),
     "",
-    "## (b) Rule × price band",
+    "## (b) Rule × price band — all $1.50+ rungs (overlapping legs)",
     "",
-    "Bands: `<$1.50`, `$1.50–2.50`, `$2.50–5`, `$5+` (decimal pre-tip).",
+    "Bands: `$1.50–2.00`, `$2.00–3.00`, `$3.00–5.00`, `$5.00+` (decimal pre-tip).",
     "",
     mdTable(
       ["Rule", "Band", "Tagged", "Priced", "Scored", "Hit%", "Implied", "ROI", "Δ pp"],
       sliceRowsTable(t.playbookByRulePriceBand, "Band")
     ),
     "",
-    "## (c) Early vs late (by slate date)",
+    "## (c) Early vs late (by slate date) — first rung",
     "",
     `- **Early** through ${PLAYBOOK_EARLY_LAST} (${t.playbookWindowHalves.early.length} slates) · blended PLAYBOOK scored-leg ROI **${fmtRoi(t.earlyLateSplit.early.playbookRoi)}**`,
     "",
@@ -257,7 +260,7 @@ function main(): void {
       playRowsTable(t.playbookPlaysLate)
     ),
     "",
-    "## (d) Full window by rule",
+    "## (d) Full window by rule — first rung",
     "",
     mdTable(
       ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ pp", "Note"],
@@ -329,6 +332,7 @@ function main(): void {
     "| Evidence (data branch) | `public/data/evidence/playbook-report-latest.md`, `playbook-report-latest.json` |",
     "| Results UI | Results → Admin → Backtest view |",
     `| Play id map (legacy P→R) | \`lib/playbook/play-ids.ts\` (${REPORT_PLAYBOOK_IDS.join(", ")}, R13 leg rule) |`,
+    "| Rung selection ($1.50+) | `lib/playbook/rung-selection.ts` |",
     "| History odds pick pool | `lib/playbook-offline-pool.ts`, `lib/offline-slate-bootstrap.ts` (`picksFromHistoryOddsMap`) |",
     "| Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries`, `npm run history:injuries` |",
   ];

@@ -524,6 +524,7 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
         legsTagged: slateMetrics.legsTagged,
         legsPriced: slateMetrics.legsPriced,
         legsScored: slateMetrics.legsScored,
+        noQualifyingRungGroups: slateMetrics.noQualifyingRungGroups,
       });
       mergeAccMaps(allRule, slateMetrics.byRule);
       mergeStringAccMaps(allMarket, slateMetrics.byMarket);

@@ -6,11 +6,12 @@ import {
 } from "../lib/playbook/backtest-report-metrics";
 
 describe("playbook report metrics", () => {
-  it("maps decimal prices to report bands", () => {
-    expect(playbookReportPriceBand(1.2)).toBe("<$1.50");
-    expect(playbookReportPriceBand(2.0)).toBe("$1.50–2.50");
-    expect(playbookReportPriceBand(4.0)).toBe("$2.50–5");
-    expect(playbookReportPriceBand(8.0)).toBe("$5+");
+  it("maps decimal prices to $1.50+ report bands", () => {
+    expect(playbookReportPriceBand(1.2)).toBeNull();
+    expect(playbookReportPriceBand(1.75)).toBe("$1.50–2.00");
+    expect(playbookReportPriceBand(2.5)).toBe("$2.00–3.00");
+    expect(playbookReportPriceBand(4.0)).toBe("$3.00–5.00");
+    expect(playbookReportPriceBand(8.0)).toBe("$5.00+");
     expect(PLAYBOOK_REPORT_PRICE_BANDS).toHaveLength(4);
   });
 
