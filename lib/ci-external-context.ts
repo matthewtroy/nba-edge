@@ -1,3 +1,4 @@
+import path from "node:path";
 import { loadDataIndexFile } from "./index-guard.js";
 import { loadOfficialCard } from "./official-card.js";
 import {

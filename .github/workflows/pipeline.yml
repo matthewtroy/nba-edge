@@ -164,6 +164,9 @@ jobs:
       - name: Typecheck app
         run: npm run typecheck:app
 
+      - name: Typecheck tests
+        run: npm run typecheck:tests
+
       - name: NBA.com tracking probe
         continue-on-error: true
         run: npx tsx scripts/nba-tracking-probe.ts

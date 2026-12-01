@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DataIndexFile } from "@lib/data-index";
-import {
-  nextSlateFolderDate,
-  settledSlateTabLabel,
-} from "@lib/slate-tab-labels";
+import { resolveSlateTabDates } from "@lib/slate-tab-dates";
 import {
   localDateFromIso,
-  localDateString,
-  resolveViewerSlateSegment,
   viewerTimeZone,
 } from "@lib/viewer-slate";
 
@@ -56,26 +51,7 @@ export function useSlateDate(index: DataIndexFile | null) {
         settledTabLabel: null as string | null,
       };
     }
-    const v = resolveViewerSlateSegment(index, new Date(), timeZone);
-    const tomorrowFromSegment = v.tomorrowFolder ?? index.tomorrowDate;
-    const noGamesToday = v.todayFolder == null && index.dates.length > 0;
-    const previousFolder = noGamesToday ? v.previousFolder : null;
-    const todayResolved = v.todayFolder ?? previousFolder ?? index.todayDate;
-    const tomorrowResolved =
-      (noGamesToday ? v.nextAfterViewerToday : null) ??
-      tomorrowFromSegment ??
-      nextSlateFolderDate(index, todayResolved) ??
-      null;
-    return {
-      today: todayResolved,
-      tomorrow: tomorrowResolved,
-      viewerTodayYmd: v.viewerTodayYmd,
-      noGamesToday,
-      settledTabLabel:
-        noGamesToday && previousFolder
-          ? settledSlateTabLabel(previousFolder, timeZone)
-          : null,
-    };
+    return resolveSlateTabDates(index, new Date(), timeZone);
   }, [index, timeZone, clock]);
 
   const defaultPick = viewerSegment.today || index?.defaultDate || "";
