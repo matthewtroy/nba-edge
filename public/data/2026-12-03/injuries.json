@@ -575,21 +575,7 @@
     "updatedAt": "2026-12-01T21:45:00.000Z",
     "reportTime": "2026-12-01T21:45:00.000Z",
     "statusChangedAt": "2026-12-01T14:15:00.000Z",
-    "firstObservedAt": "2026-12-01T14:15:00.000Z",
-    "teammateEffects": [
-      {
-        "playerId": "2991070",
-        "playerName": "Jerami Grant",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
-        "playerId": "4431785",
-        "playerName": "Scotty Pippen Jr.",
-        "stat": "pts",
-        "delta": 0.7
-      }
-    ]
+    "firstObservedAt": "2026-12-01T14:15:00.000Z"
   },
   {
     "playerId": "2991070",
@@ -671,6 +657,26 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "4395725",
+        "playerName": "Tyler Herro",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4432848",
+        "playerName": "Jaime Jaquez Jr.",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "3134907",
+        "playerName": "Kyle Kuzma",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ],
     "firstObservedAt": "2026-11-30T19:36:00.000Z",
     "statusChangedAt": "2026-11-30T19:36:00.000Z"
   },
@@ -685,6 +691,56 @@
     "updatedAt": "2026-11-30T19:18Z",
     "adminFlags": [
       "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4395725",
+        "playerName": "Tyler Herro",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5105623",
+        "playerName": "Kel'el Ware",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "3134907",
+        "playerName": "Kyle Kuzma",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "5082206",
+        "playerName": "Brayden Burries",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "4432848",
+        "playerName": "Jaime Jaquez Jr.",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4591725",
+        "playerName": "Ryan Rollins",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "4997526",
+        "playerName": "Ousmane Dieng",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "5105623",
+        "playerName": "Kel'el Ware",
+        "stat": "pts",
+        "delta": 0.5
+      }
     ],
     "firstObservedAt": "2026-11-30T19:18:00.000Z",
     "statusChangedAt": "2026-11-30T19:18:00.000Z"

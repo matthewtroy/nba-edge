@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:49:29.828Z",
+  "lastUpdated": "2026-12-01T21:56:22.572Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -13,7 +13,7 @@
   ],
   "modelSanityChecked": 154,
   "modelSanityFailures": 62,
-  "formGuardExcludedCount": 462,
+  "formGuardExcludedCount": 460,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -28,7 +28,7 @@
   "whatChanged": [
     "Josh Hart out → Jalen Brunson +3.2 pts",
     "Norchad Omier out → Jarrett Allen +2.1 pts",
-    "Fred VanVleet out → Jabari Smith Jr. +2.0 pts"
+    "Zach Edey out → Cam Spencer +1.6 pts"
   ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
   "officialReport": {
@@ -39,8 +39,8 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 508,
-      "priced": 377
+      "total": 503,
+      "priced": 372
     },
     "reb": {
       "total": 405,
@@ -50,16 +50,17 @@
       "total": 289,
       "priced": 192
     },
-    "3pm": {
-      "total": 426,
-      "priced": 350
-    },
     "q1reb": {
       "total": 91,
       "priced": 0
+    },
+    "3pm": {
+      "total": 426,
+      "priced": 350
     }
   },
   "gateViolations": [
+    "Best Double Up: Ace Bailey has Check news",
     "Best Double Up: Meleek Thomas has Check news",
     "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
     "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)",
@@ -67,7 +68,7 @@
     "Best SGM: leg fails starter/main-line/Bronze eligibility"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T21:49:29.997Z",
+    "ranAt": "2026-12-01T21:56:22.711Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -85,7 +86,7 @@
       },
       "nyk_hart": {
         "pass": true,
-        "why": "NYK guard (Mikal Bridges) Hart out: Δ+9.1"
+        "why": "NYK guard (Jalen Brunson) Hart out: Δ+4.5"
       },
       "grimes_reaves": {
         "pass": false,
