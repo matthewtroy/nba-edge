@@ -5,6 +5,7 @@
  */
 import {
   applyEveningSydneyWallClockGuard,
+  resolveBuildSite,
   resolveCiRunMode,
   type CiRunModeOutput,
 } from "../lib/ci-run-mode.js";
@@ -52,6 +53,8 @@ mode = guarded;
 if (rejected) {
   console.error("ci-run-mode: not an evening slot — cleared evening-primary/backup (Sydney 21:20–23:59 only)");
 }
+const restoreCardFrom = process.env.INPUT_RESTORE_CARD_FROM ?? "";
+mode = { ...mode, build_site: resolveBuildSite(mode, restoreCardFrom) };
 writeOutputs(mode);
 if (mode.run_pipeline === "0") {
   process.exit(0);

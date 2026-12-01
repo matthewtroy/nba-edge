@@ -97,6 +97,8 @@ jobs:
     runs-on: ubuntu-latest
     # Backfill ranges can exceed the normal 45m pipeline window.
     timeout-minutes: 180
+    outputs:
+      build_site: ${{ steps.mode.outputs.build_site }}
     steps:
       - uses: actions/checkout@v4
 
@@ -214,7 +216,7 @@ jobs:
           npm run pipeline
 
       - name: Build site
-        if: (steps.mode.outputs.run_pipeline != '0' || (github.event_name == 'workflow_dispatch' && inputs.restore_card_from != '')) && steps.mode.outputs.backfill_history != '1' && steps.mode.outputs.history_probe != '1'
+        if: steps.mode.outputs.build_site == '1'
         env:
           VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
@@ -245,17 +247,14 @@ jobs:
         run: npx tsx scripts/notify.ts
 
       - name: Upload Pages artifact
-        if: steps.mode.outputs.backfill_history != '1' && steps.mode.outputs.history_probe != '1'
+        if: steps.mode.outputs.build_site == '1'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: pipeline
-    if: |
-      needs.pipeline.result == 'success' &&
-      !(github.event_name == 'workflow_dispatch' && inputs.backfill_history_from != '') &&
-      !(github.event_name == 'workflow_dispatch' && inputs.history_probe_date != '')
+    if: needs.pipeline.result == 'success' && needs.pipeline.outputs.build_site == '1'
     runs-on: ubuntu-latest
     permissions:
       pages: write

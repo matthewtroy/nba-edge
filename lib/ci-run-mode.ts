@@ -29,6 +29,8 @@ export type CiRunModeOutput = {
   backfill_dry_run: string;
   history_probe: string;
   history_probe_date: string;
+  /** Build Vite site + upload/deploy Pages artifact (skip idle/backfill/probe-only runs). */
+  build_site: string;
 };
 
 export type CiRunModeInput = {
@@ -84,6 +86,7 @@ function empty(): CiRunModeOutput {
     backfill_dry_run: FALSE,
     history_probe: FALSE,
     history_probe_date: "",
+    build_site: TRUE,
   };
 }
 
@@ -332,4 +335,19 @@ export function pipelinePullTrigger(mode: CiRunModeOutput): string | undefined {
   if (mode.publish_now === TRUE) return "publish_now";
   if (mode.scheduled_950 === TRUE) return "scheduled_950";
   return undefined;
+}
+
+/** Mirrors pipeline.yml Build site / Upload Pages / deploy gating. */
+export function resolveBuildSite(
+  mode: CiRunModeOutput,
+  restoreCardFrom: string
+): string {
+  if (mode.backfill_history === TRUE || mode.history_probe === TRUE) {
+    return FALSE;
+  }
+  const restore = restoreCardFrom.trim();
+  if (restore.length >= 7) {
+    return TRUE;
+  }
+  return mode.run_pipeline;
 }

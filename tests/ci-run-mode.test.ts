@@ -5,6 +5,7 @@ import {
   EVENING_BACKUP_CRONS,
   EVENING_PRIMARY_WAKE_CRONS,
   REMOVED_EVENING_PUBLISH_CRONS,
+  resolveBuildSite,
   resolveCiRunMode,
 } from "../lib/ci-run-mode";
 
@@ -45,6 +46,7 @@ describe("ci run mode", () => {
     expect(m.history_probe).toBe("1");
     expect(m.run_pipeline).toBe("0");
     expect(m.history_probe_date).toBe("2026-11-26");
+    expect(resolveBuildSite(m, "")).toBe("0");
   });
 
   it("workflow_dispatch backfill_history skips pipeline", () => {
