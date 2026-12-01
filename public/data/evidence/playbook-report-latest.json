@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-01T07:14:39.769Z",
+  "writtenAt": "2026-12-01T08:23:09.156Z",
   "slates": [
     "2026-10-21",
     "2026-10-22",
@@ -1964,243 +1964,213 @@
     },
     {
       "play": "R2",
-      "legs": 331,
+      "legs": 0,
       "tagged": 413,
       "priced": 413,
       "unpriced": 0,
-      "hits": 305,
-      "hitRate": 0.9214501510574018,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9302722870021863,
-      "roi": -0.008187311178247699,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -0.8187311178247699
+      "roiDeltaPp": 0
     },
     {
       "play": "R3",
-      "legs": 494,
+      "legs": 14,
       "tagged": 623,
       "priced": 623,
       "unpriced": 0,
-      "hits": 431,
-      "hitRate": 0.8724696356275303,
+      "hits": 8,
+      "hitRate": 0.5714285714285714,
       "avgP": 0.5,
-      "impliedFromPrice": 0.915570534773721,
-      "roi": -0.046902834008097145,
+      "impliedFromPrice": 0.6311929349717935,
+      "roi": -0.12285714285714285,
       "baselineRoi": 0,
-      "roiDeltaPp": -4.690283400809714
+      "roiDeltaPp": -12.285714285714285
     },
     {
       "play": "R4",
-      "legs": 203,
+      "legs": 1,
       "tagged": 260,
       "priced": 260,
       "unpriced": 0,
-      "hits": 186,
-      "hitRate": 0.916256157635468,
+      "hits": 0,
+      "hitRate": 0,
       "avgP": 0.5,
-      "impliedFromPrice": 0.9165807655259935,
-      "roi": 0.0009852216748768778,
+      "impliedFromPrice": 0.625,
+      "roi": -1,
       "baselineRoi": 0,
-      "roiDeltaPp": 0.09852216748768777
+      "roiDeltaPp": -100
     },
     {
       "play": "R6",
-      "legs": 10,
+      "legs": 0,
       "tagged": 20,
       "priced": 20,
       "unpriced": 0,
-      "hits": 7,
-      "hitRate": 0.7,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.917580714431212,
-      "roi": -0.262,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -26.200000000000003
+      "roiDeltaPp": 0
     },
     {
       "play": "R7",
-      "legs": 54,
+      "legs": 0,
       "tagged": 63,
       "priced": 63,
       "unpriced": 0,
-      "hits": 53,
-      "hitRate": 0.9814814814814815,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.969984057245689,
-      "roi": 0.011296296296296323,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": 1.1296296296296324
+      "roiDeltaPp": 0
     }
   ],
   "playbookByRuleMarket": [
     {
       "play": "R2",
-      "legs": 331,
-      "tagged": 331,
-      "priced": 331,
+      "legs": 0,
+      "tagged": 413,
+      "priced": 413,
       "unpriced": 0,
-      "hits": 305,
-      "hitRate": 0.9214501510574018,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9302722870021863,
-      "roi": -0.008187311178247699,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -0.8187311178247699,
+      "roiDeltaPp": 0,
       "slice": "reb"
     },
     {
       "play": "R3",
-      "legs": 247,
-      "tagged": 247,
-      "priced": 247,
-      "unpriced": 0,
-      "hits": 231,
-      "hitRate": 0.9352226720647774,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9671603373717085,
-      "roi": -0.03283400809716596,
-      "baselineRoi": 0,
-      "roiDeltaPp": -3.283400809716596,
-      "slice": "pts"
-    },
-    {
-      "play": "R3",
-      "legs": 247,
-      "tagged": 247,
-      "priced": 247,
-      "unpriced": 0,
-      "hits": 200,
-      "hitRate": 0.8097165991902834,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.8639807321757337,
-      "roi": -0.06097165991902833,
-      "baselineRoi": 0,
-      "roiDeltaPp": -6.097165991902833,
-      "slice": "3pm"
-    },
-    {
-      "play": "R4",
-      "legs": 203,
-      "tagged": 203,
-      "priced": 203,
-      "unpriced": 0,
-      "hits": 186,
-      "hitRate": 0.916256157635468,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9165807655259935,
-      "roi": 0.0009852216748768778,
-      "baselineRoi": 0,
-      "roiDeltaPp": 0.09852216748768777,
-      "slice": "ast"
-    },
-    {
-      "play": "R6",
-      "legs": 7,
-      "tagged": 7,
-      "priced": 7,
-      "unpriced": 0,
-      "hits": 5,
-      "hitRate": 0.7142857142857143,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9349622639812877,
-      "roi": -0.24714285714285714,
-      "baselineRoi": 0,
-      "roiDeltaPp": -24.714285714285715,
-      "slice": "pts"
-    },
-    {
-      "play": "R6",
-      "legs": 1,
-      "tagged": 1,
-      "priced": 1,
-      "unpriced": 0,
-      "hits": 1,
-      "hitRate": 1,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9523809523809523,
-      "roi": 0.050000000000000044,
-      "baselineRoi": 0,
-      "roiDeltaPp": 5.000000000000004,
-      "slice": "reb"
-    },
-    {
-      "play": "R6",
       "legs": 2,
-      "tagged": 2,
-      "priced": 2,
+      "tagged": 313,
+      "priced": 313,
       "unpriced": 0,
       "hits": 1,
       "hitRate": 0.5,
       "avgP": 0.5,
-      "impliedFromPrice": 0.8393451720310765,
-      "roi": -0.47,
+      "impliedFromPrice": 0.6454030646235842,
+      "roi": -0.24,
       "baselineRoi": 0,
-      "roiDeltaPp": -47,
+      "roiDeltaPp": -24,
+      "slice": "pts"
+    },
+    {
+      "play": "R3",
+      "legs": 12,
+      "tagged": 310,
+      "priced": 310,
+      "unpriced": 0,
+      "hits": 7,
+      "hitRate": 0.5833333333333334,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.6288245800298284,
+      "roi": -0.10333333333333332,
+      "baselineRoi": 0,
+      "roiDeltaPp": -10.333333333333332,
+      "slice": "3pm"
+    },
+    {
+      "play": "R4",
+      "legs": 1,
+      "tagged": 260,
+      "priced": 260,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.625,
+      "roi": -1,
+      "baselineRoi": 0,
+      "roiDeltaPp": -100,
+      "slice": "ast"
+    },
+    {
+      "play": "R6",
+      "legs": 0,
+      "tagged": 13,
+      "priced": 13,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
+      "baselineRoi": 0,
+      "roiDeltaPp": 0,
+      "slice": "pts"
+    },
+    {
+      "play": "R6",
+      "legs": 0,
+      "tagged": 2,
+      "priced": 2,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
+      "baselineRoi": 0,
+      "roiDeltaPp": 0,
+      "slice": "reb"
+    },
+    {
+      "play": "R6",
+      "legs": 0,
+      "tagged": 5,
+      "priced": 5,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
+      "baselineRoi": 0,
+      "roiDeltaPp": 0,
       "slice": "ast"
     },
     {
       "play": "R7",
-      "legs": 45,
-      "tagged": 45,
-      "priced": 45,
+      "legs": 0,
+      "tagged": 52,
+      "priced": 52,
       "unpriced": 0,
-      "hits": 45,
-      "hitRate": 1,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9744044931082366,
-      "roi": 0.02644444444444447,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": 2.644444444444447,
+      "roiDeltaPp": 0,
       "slice": "pts"
     },
     {
       "play": "R7",
-      "legs": 9,
-      "tagged": 9,
-      "priced": 9,
+      "legs": 0,
+      "tagged": 11,
+      "priced": 11,
       "unpriced": 0,
-      "hits": 8,
-      "hitRate": 0.8888888888888888,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9478818779329524,
-      "roi": -0.0644444444444444,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -6.44444444444444,
+      "roiDeltaPp": 0,
       "slice": "reb"
     }
   ],
   "playbookByRulePriceBand": [
-    {
-      "play": "R2",
-      "legs": 331,
-      "tagged": 331,
-      "priced": 331,
-      "unpriced": 0,
-      "hits": 305,
-      "hitRate": 0.9214501510574018,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9302722870021863,
-      "roi": -0.008187311178247699,
-      "baselineRoi": 0,
-      "roiDeltaPp": -0.8187311178247699,
-      "slice": "<$1.50"
-    },
-    {
-      "play": "R3",
-      "legs": 480,
-      "tagged": 480,
-      "priced": 480,
-      "unpriced": 0,
-      "hits": 423,
-      "hitRate": 0.88125,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9238648814346107,
-      "roi": -0.044687499999999984,
-      "baselineRoi": 0,
-      "roiDeltaPp": -4.468749999999998,
-      "slice": "<$1.50"
-    },
     {
       "play": "R3",
       "legs": 13,
@@ -2214,7 +2184,7 @@
       "roi": -0.055384615384615365,
       "baselineRoi": 0,
       "roiDeltaPp": -5.5384615384615365,
-      "slice": "$1.50–2.50"
+      "slice": "$1.50–2.00"
     },
     {
       "play": "R3",
@@ -2229,22 +2199,7 @@
       "roi": -1,
       "baselineRoi": 0,
       "roiDeltaPp": -100,
-      "slice": "$2.50–5"
-    },
-    {
-      "play": "R4",
-      "legs": 202,
-      "tagged": 202,
-      "priced": 202,
-      "unpriced": 0,
-      "hits": 186,
-      "hitRate": 0.9207920792079208,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9180242346622608,
-      "roi": 0.005940594059405976,
-      "baselineRoi": 0,
-      "roiDeltaPp": 0.5940594059405976,
-      "slice": "<$1.50"
+      "slice": "$2.00–3.00"
     },
     {
       "play": "R4",
@@ -2259,37 +2214,7 @@
       "roi": -1,
       "baselineRoi": 0,
       "roiDeltaPp": -100,
-      "slice": "$1.50–2.50"
-    },
-    {
-      "play": "R6",
-      "legs": 10,
-      "tagged": 10,
-      "priced": 10,
-      "unpriced": 0,
-      "hits": 7,
-      "hitRate": 0.7,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.917580714431212,
-      "roi": -0.262,
-      "baselineRoi": 0,
-      "roiDeltaPp": -26.200000000000003,
-      "slice": "<$1.50"
-    },
-    {
-      "play": "R7",
-      "legs": 54,
-      "tagged": 54,
-      "priced": 54,
-      "unpriced": 0,
-      "hits": 53,
-      "hitRate": 0.9814814814814815,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.969984057245689,
-      "roi": 0.011296296296296323,
-      "baselineRoi": 0,
-      "roiDeltaPp": 1.1296296296296324,
-      "slice": "<$1.50"
+      "slice": "$1.50–2.00"
     }
   ],
   "playbookPlaysEarly": [
@@ -2309,73 +2234,73 @@
     },
     {
       "play": "R2",
-      "legs": 138,
+      "legs": 0,
       "tagged": 197,
       "priced": 197,
       "unpriced": 0,
-      "hits": 126,
-      "hitRate": 0.9130434782608695,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9271106145072294,
-      "roi": -0.012971014492753598,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -1.2971014492753599
+      "roiDeltaPp": 0
     },
     {
       "play": "R3",
-      "legs": 154,
+      "legs": 4,
       "tagged": 224,
       "priced": 224,
-      "unpriced": 0,
-      "hits": 142,
-      "hitRate": 0.922077922077922,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9148388512608534,
-      "roi": 0.0072077922077922255,
-      "baselineRoi": 0,
-      "roiDeltaPp": 0.7207792207792225
-    },
-    {
-      "play": "R4",
-      "legs": 85,
-      "tagged": 120,
-      "priced": 120,
-      "unpriced": 0,
-      "hits": 74,
-      "hitRate": 0.8705882352941177,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9056719224374553,
-      "roi": -0.03776470588235291,
-      "baselineRoi": 0,
-      "roiDeltaPp": -3.776470588235291
-    },
-    {
-      "play": "R6",
-      "legs": 4,
-      "tagged": 12,
-      "priced": 12,
       "unpriced": 0,
       "hits": 2,
       "hitRate": 0.5,
       "avgP": 0.5,
-      "impliedFromPrice": 0.9147220909660333,
-      "roi": -0.4825,
+      "impliedFromPrice": 0.5818547164088564,
+      "roi": -0.23249999999999998,
       "baselineRoi": 0,
-      "roiDeltaPp": -48.25
+      "roiDeltaPp": -23.25
+    },
+    {
+      "play": "R4",
+      "legs": 1,
+      "tagged": 120,
+      "priced": 120,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0.5,
+      "impliedFromPrice": 0.625,
+      "roi": -1,
+      "baselineRoi": 0,
+      "roiDeltaPp": -100
+    },
+    {
+      "play": "R6",
+      "legs": 0,
+      "tagged": 12,
+      "priced": 12,
+      "unpriced": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
+      "baselineRoi": 0,
+      "roiDeltaPp": 0
     },
     {
       "play": "R7",
-      "legs": 12,
+      "legs": 0,
       "tagged": 21,
       "priced": 21,
       "unpriced": 0,
-      "hits": 12,
-      "hitRate": 1,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9706125671670084,
-      "roi": 0.030833333333333362,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": 3.083333333333336
+      "roiDeltaPp": 0
     }
   ],
   "playbookPlaysLate": [
@@ -2395,73 +2320,73 @@
     },
     {
       "play": "R2",
-      "legs": 193,
+      "legs": 0,
       "tagged": 216,
       "priced": 216,
       "unpriced": 0,
-      "hits": 179,
-      "hitRate": 0.927461139896373,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9325329647446948,
-      "roi": -0.004766839378238303,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -0.4766839378238303
+      "roiDeltaPp": 0
     },
     {
       "play": "R3",
-      "legs": 340,
+      "legs": 10,
       "tagged": 399,
       "priced": 399,
       "unpriced": 0,
-      "hits": 289,
-      "hitRate": 0.85,
+      "hits": 6,
+      "hitRate": 0.6,
       "avgP": 0.5,
-      "impliedFromPrice": 0.9159019443648436,
-      "roi": -0.07141176470588234,
+      "impliedFromPrice": 0.6509282223969685,
+      "roi": -0.07899999999999999,
       "baselineRoi": 0,
-      "roiDeltaPp": -7.141176470588234
+      "roiDeltaPp": -7.899999999999999
     },
     {
       "play": "R4",
-      "legs": 118,
+      "legs": 0,
       "tagged": 140,
       "priced": 140,
       "unpriced": 0,
-      "hits": 112,
-      "hitRate": 0.9491525423728814,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9244388304626527,
-      "roi": 0.028898305084745793,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": 2.8898305084745792
+      "roiDeltaPp": 0
     },
     {
       "play": "R6",
-      "legs": 6,
+      "legs": 0,
       "tagged": 8,
       "priced": 8,
       "unpriced": 0,
-      "hits": 5,
-      "hitRate": 0.8333333333333334,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9194864634079977,
-      "roi": -0.11499999999999999,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": -11.5
+      "roiDeltaPp": 0
     },
     {
       "play": "R7",
-      "legs": 42,
+      "legs": 0,
       "tagged": 42,
       "priced": 42,
       "unpriced": 0,
-      "hits": 41,
-      "hitRate": 0.9761904761904762,
-      "avgP": 0.5,
-      "impliedFromPrice": 0.9698044829824549,
-      "roi": 0.00571428571428574,
+      "hits": 0,
+      "hitRate": 0,
+      "avgP": 0,
+      "impliedFromPrice": 0,
+      "roi": 0,
       "baselineRoi": 0,
-      "roiDeltaPp": 0.5714285714285741
+      "roiDeltaPp": 0
     }
   ],
   "playbookSlateCoverage": [
@@ -2470,266 +2395,304 @@
       "situationsFound": 4,
       "legsTagged": 4,
       "legsPriced": 4,
-      "legsScored": 0
+      "legsScored": 0,
+      "noQualifyingRungGroups": 4
     },
     {
       "slateDate": "2026-10-22",
       "situationsFound": 18,
       "legsTagged": 41,
       "legsPriced": 41,
-      "legsScored": 25
+      "legsScored": 0,
+      "noQualifyingRungGroups": 40
     },
     {
       "slateDate": "2026-10-23",
       "situationsFound": 2,
       "legsTagged": 4,
       "legsPriced": 4,
-      "legsScored": 0
+      "legsScored": 0,
+      "noQualifyingRungGroups": 4
     },
     {
       "slateDate": "2026-10-24",
       "situationsFound": 23,
       "legsTagged": 49,
       "legsPriced": 49,
-      "legsScored": 27
+      "legsScored": 1,
+      "noQualifyingRungGroups": 47
     },
     {
       "slateDate": "2026-10-25",
       "situationsFound": 5,
       "legsTagged": 9,
       "legsPriced": 9,
-      "legsScored": 6
+      "legsScored": 0,
+      "noQualifyingRungGroups": 9
     },
     {
       "slateDate": "2026-10-26",
       "situationsFound": 11,
       "legsTagged": 20,
       "legsPriced": 20,
-      "legsScored": 2
+      "legsScored": 0,
+      "noQualifyingRungGroups": 20
     },
     {
       "slateDate": "2026-10-27",
       "situationsFound": 13,
       "legsTagged": 26,
       "legsPriced": 26,
-      "legsScored": 8
+      "legsScored": 0,
+      "noQualifyingRungGroups": 25
     },
     {
       "slateDate": "2026-10-28",
       "situationsFound": 3,
       "legsTagged": 3,
       "legsPriced": 3,
-      "legsScored": 3
+      "legsScored": 0,
+      "noQualifyingRungGroups": 3
     },
     {
       "slateDate": "2026-10-29",
       "situationsFound": 35,
       "legsTagged": 65,
       "legsPriced": 65,
-      "legsScored": 44
+      "legsScored": 1,
+      "noQualifyingRungGroups": 64
     },
     {
       "slateDate": "2026-10-30",
       "situationsFound": 1,
       "legsTagged": 3,
       "legsPriced": 3,
-      "legsScored": 3
+      "legsScored": 0,
+      "noQualifyingRungGroups": 3
     },
     {
       "slateDate": "2026-10-31",
       "situationsFound": 32,
       "legsTagged": 63,
       "legsPriced": 63,
-      "legsScored": 40
+      "legsScored": 0,
+      "noQualifyingRungGroups": 63
     },
     {
       "slateDate": "2026-11-01",
       "situationsFound": 9,
       "legsTagged": 17,
       "legsPriced": 17,
-      "legsScored": 7
+      "legsScored": 0,
+      "noQualifyingRungGroups": 17
     },
     {
       "slateDate": "2026-11-02",
       "situationsFound": 24,
       "legsTagged": 49,
       "legsPriced": 49,
-      "legsScored": 32
+      "legsScored": 2,
+      "noQualifyingRungGroups": 46
     },
     {
       "slateDate": "2026-11-03",
       "situationsFound": 20,
       "legsTagged": 40,
       "legsPriced": 40,
-      "legsScored": 39
+      "legsScored": 0,
+      "noQualifyingRungGroups": 40
     },
     {
       "slateDate": "2026-11-05",
       "situationsFound": 29,
       "legsTagged": 75,
       "legsPriced": 75,
-      "legsScored": 72
+      "legsScored": 1,
+      "noQualifyingRungGroups": 74
     },
     {
       "slateDate": "2026-11-06",
       "situationsFound": 6,
       "legsTagged": 3,
       "legsPriced": 3,
-      "legsScored": 3
+      "legsScored": 0,
+      "noQualifyingRungGroups": 3
     },
     {
       "slateDate": "2026-11-07",
       "situationsFound": 15,
       "legsTagged": 39,
       "legsPriced": 39,
-      "legsScored": 34
+      "legsScored": 0,
+      "noQualifyingRungGroups": 38
     },
     {
       "slateDate": "2026-11-08",
       "situationsFound": 18,
       "legsTagged": 31,
       "legsPriced": 31,
-      "legsScored": 19
+      "legsScored": 0,
+      "noQualifyingRungGroups": 31
     },
     {
       "slateDate": "2026-11-09",
       "situationsFound": 12,
       "legsTagged": 33,
       "legsPriced": 33,
-      "legsScored": 29
+      "legsScored": 0,
+      "noQualifyingRungGroups": 33
     },
     {
       "slateDate": "2026-11-10",
       "situationsFound": 10,
       "legsTagged": 34,
       "legsPriced": 34,
-      "legsScored": 30
+      "legsScored": 1,
+      "noQualifyingRungGroups": 32
     },
     {
       "slateDate": "2026-11-11",
       "situationsFound": 18,
       "legsTagged": 24,
       "legsPriced": 24,
-      "legsScored": 24
+      "legsScored": 1,
+      "noQualifyingRungGroups": 23
     },
     {
       "slateDate": "2026-11-12",
       "situationsFound": 17,
       "legsTagged": 35,
       "legsPriced": 35,
-      "legsScored": 35
+      "legsScored": 1,
+      "noQualifyingRungGroups": 34
     },
     {
       "slateDate": "2026-11-13",
       "situationsFound": 6,
       "legsTagged": 19,
       "legsPriced": 19,
-      "legsScored": 18
+      "legsScored": 0,
+      "noQualifyingRungGroups": 19
     },
     {
       "slateDate": "2026-11-14",
       "situationsFound": 31,
       "legsTagged": 57,
       "legsPriced": 57,
-      "legsScored": 57
+      "legsScored": 0,
+      "noQualifyingRungGroups": 57
     },
     {
       "slateDate": "2026-11-15",
       "situationsFound": 2,
       "legsTagged": 8,
       "legsPriced": 8,
-      "legsScored": 8
+      "legsScored": 0,
+      "noQualifyingRungGroups": 8
     },
     {
       "slateDate": "2026-11-16",
       "situationsFound": 29,
       "legsTagged": 66,
       "legsPriced": 66,
-      "legsScored": 11
+      "legsScored": 0,
+      "noQualifyingRungGroups": 65
     },
     {
       "slateDate": "2026-11-17",
       "situationsFound": 19,
       "legsTagged": 51,
       "legsPriced": 51,
-      "legsScored": 51
+      "legsScored": 1,
+      "noQualifyingRungGroups": 50
     },
     {
       "slateDate": "2026-11-18",
       "situationsFound": 16,
       "legsTagged": 19,
       "legsPriced": 19,
-      "legsScored": 18
+      "legsScored": 1,
+      "noQualifyingRungGroups": 18
     },
     {
       "slateDate": "2026-11-19",
       "situationsFound": 28,
       "legsTagged": 76,
       "legsPriced": 76,
-      "legsScored": 69
+      "legsScored": 2,
+      "noQualifyingRungGroups": 74
     },
     {
       "slateDate": "2026-11-20",
       "situationsFound": 9,
       "legsTagged": 10,
       "legsPriced": 10,
-      "legsScored": 9
+      "legsScored": 0,
+      "noQualifyingRungGroups": 10
     },
     {
       "slateDate": "2026-11-21",
       "situationsFound": 32,
       "legsTagged": 74,
       "legsPriced": 74,
-      "legsScored": 74
+      "legsScored": 1,
+      "noQualifyingRungGroups": 73
     },
     {
       "slateDate": "2026-11-22",
       "situationsFound": 18,
       "legsTagged": 34,
       "legsPriced": 34,
-      "legsScored": 23
+      "legsScored": 0,
+      "noQualifyingRungGroups": 34
     },
     {
       "slateDate": "2026-11-23",
       "situationsFound": 16,
       "legsTagged": 45,
       "legsPriced": 45,
-      "legsScored": 40
+      "legsScored": 0,
+      "noQualifyingRungGroups": 45
     },
     {
       "slateDate": "2026-11-24",
       "situationsFound": 21,
       "legsTagged": 58,
       "legsPriced": 58,
-      "legsScored": 54
+      "legsScored": 1,
+      "noQualifyingRungGroups": 57
     },
     {
       "slateDate": "2026-11-25",
       "situationsFound": 6,
       "legsTagged": 10,
       "legsPriced": 10,
-      "legsScored": 10
+      "legsScored": 0,
+      "noQualifyingRungGroups": 10
     },
     {
       "slateDate": "2026-11-26",
       "situationsFound": 30,
       "legsTagged": 63,
       "legsPriced": 63,
-      "legsScored": 58
+      "legsScored": 0,
+      "noQualifyingRungGroups": 63
     },
     {
       "slateDate": "2026-11-28",
       "situationsFound": 28,
       "legsTagged": 84,
       "legsPriced": 84,
-      "legsScored": 84
+      "legsScored": 1,
+      "noQualifyingRungGroups": 83
     },
     {
       "slateDate": "2026-11-29",
       "situationsFound": 24,
       "legsTagged": 38,
       "legsPriced": 38,
-      "legsScored": 26
+      "legsScored": 0,
+      "noQualifyingRungGroups": 38
     }
   ],
   "playbookWindowHalves": {
@@ -2801,7 +2764,7 @@
         "2026-11-09"
       ],
       "liveRoi": 0,
-      "playbookRoi": -0.013867684478371476
+      "playbookRoi": -0.386
     },
     "late": {
       "slates": [
@@ -2826,7 +2789,7 @@
         "2026-11-29"
       ],
       "liveRoi": 0,
-      "playbookRoi": -0.031816881258941325
+      "playbookRoi": -0.07899999999999999
     }
   },
   "playbookDetectionAudit": [

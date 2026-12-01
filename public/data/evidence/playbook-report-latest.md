@@ -1,58 +1,60 @@
 ---
 cursor:
-  subagentId: "bc-e74faa30-318b-5863-8c9a-b4eeb62f60cf"
+  subagentId: "bc-a8a68ca2-4964-53ce-91b4-8e43e5aa4066"
 ---
 
 # Full-season playbook backtest (Oct 21 – Nov 29, PIT)
 
-**Written:** 2026-12-01T07:14:39.768Z
+**Written:** 2026-12-01T08:23:09.156Z
 
 **Slates:** 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-24, 2026-10-25, 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-03, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-14, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-28, 2026-11-29
 
 ## Per-slate PLAYBOOK coverage (offline history-odds pool)
 
-Situations = `detectPlaybookSituations` on PIT injuries + history pick pool (`playbook-offline-pool`). **Scored** = tagged legs with box/history settle at **exact model line** pre-tip (`lib/playbook/exact-line-price.ts` — no nearest rung).
+Situations = `detectPlaybookSituations` on PIT injuries + history pick pool (`playbook-offline-pool`). **Scored** = first-rung legs only (shortest line per player-stat-situation with pre-tip AU exact-line **≥$1.50**).
 
-| Slate | Situations | Tagged | Priced | Scored |
-| --- | --- | --- | --- | --- |
-| 2026-10-21 | 4 | 4 | 4 | 0 |
-| 2026-10-22 | 18 | 41 | 41 | 25 |
-| 2026-10-23 | 2 | 4 | 4 | 0 |
-| 2026-10-24 | 23 | 49 | 49 | 27 |
-| 2026-10-25 | 5 | 9 | 9 | 6 |
-| 2026-10-26 | 11 | 20 | 20 | 2 |
-| 2026-10-27 | 13 | 26 | 26 | 8 |
-| 2026-10-28 | 3 | 3 | 3 | 3 |
-| 2026-10-29 | 35 | 65 | 65 | 44 |
-| 2026-10-30 | 1 | 3 | 3 | 3 |
-| 2026-10-31 | 32 | 63 | 63 | 40 |
-| 2026-11-01 | 9 | 17 | 17 | 7 |
-| 2026-11-02 | 24 | 49 | 49 | 32 |
-| 2026-11-03 | 20 | 40 | 40 | 39 |
-| 2026-11-05 | 29 | 75 | 75 | 72 |
-| 2026-11-06 | 6 | 3 | 3 | 3 |
-| 2026-11-07 | 15 | 39 | 39 | 34 |
-| 2026-11-08 | 18 | 31 | 31 | 19 |
-| 2026-11-09 | 12 | 33 | 33 | 29 |
-| 2026-11-10 | 10 | 34 | 34 | 30 |
-| 2026-11-11 | 18 | 24 | 24 | 24 |
-| 2026-11-12 | 17 | 35 | 35 | 35 |
-| 2026-11-13 | 6 | 19 | 19 | 18 |
-| 2026-11-14 | 31 | 57 | 57 | 57 |
-| 2026-11-15 | 2 | 8 | 8 | 8 |
-| 2026-11-16 | 29 | 66 | 66 | 11 |
-| 2026-11-17 | 19 | 51 | 51 | 51 |
-| 2026-11-18 | 16 | 19 | 19 | 18 |
-| 2026-11-19 | 28 | 76 | 76 | 69 |
-| 2026-11-20 | 9 | 10 | 10 | 9 |
-| 2026-11-21 | 32 | 74 | 74 | 74 |
-| 2026-11-22 | 18 | 34 | 34 | 23 |
-| 2026-11-23 | 16 | 45 | 45 | 40 |
-| 2026-11-24 | 21 | 58 | 58 | 54 |
-| 2026-11-25 | 6 | 10 | 10 | 10 |
-| 2026-11-26 | 30 | 63 | 63 | 58 |
-| 2026-11-28 | 28 | 84 | 84 | 84 |
-| 2026-11-29 | 24 | 38 | 38 | 26 |
+**No $1.50+ rung (groups):** 1357 across window.
+
+| Slate | Situations | Tagged | Priced | Scored (1st rung) | No $1.50+ grp |
+| --- | --- | --- | --- | --- | --- |
+| 2026-10-21 | 4 | 4 | 4 | 0 | 4 |
+| 2026-10-22 | 18 | 41 | 41 | 0 | 40 |
+| 2026-10-23 | 2 | 4 | 4 | 0 | 4 |
+| 2026-10-24 | 23 | 49 | 49 | 1 | 47 |
+| 2026-10-25 | 5 | 9 | 9 | 0 | 9 |
+| 2026-10-26 | 11 | 20 | 20 | 0 | 20 |
+| 2026-10-27 | 13 | 26 | 26 | 0 | 25 |
+| 2026-10-28 | 3 | 3 | 3 | 0 | 3 |
+| 2026-10-29 | 35 | 65 | 65 | 1 | 64 |
+| 2026-10-30 | 1 | 3 | 3 | 0 | 3 |
+| 2026-10-31 | 32 | 63 | 63 | 0 | 63 |
+| 2026-11-01 | 9 | 17 | 17 | 0 | 17 |
+| 2026-11-02 | 24 | 49 | 49 | 2 | 46 |
+| 2026-11-03 | 20 | 40 | 40 | 0 | 40 |
+| 2026-11-05 | 29 | 75 | 75 | 1 | 74 |
+| 2026-11-06 | 6 | 3 | 3 | 0 | 3 |
+| 2026-11-07 | 15 | 39 | 39 | 0 | 38 |
+| 2026-11-08 | 18 | 31 | 31 | 0 | 31 |
+| 2026-11-09 | 12 | 33 | 33 | 0 | 33 |
+| 2026-11-10 | 10 | 34 | 34 | 1 | 32 |
+| 2026-11-11 | 18 | 24 | 24 | 1 | 23 |
+| 2026-11-12 | 17 | 35 | 35 | 1 | 34 |
+| 2026-11-13 | 6 | 19 | 19 | 0 | 19 |
+| 2026-11-14 | 31 | 57 | 57 | 0 | 57 |
+| 2026-11-15 | 2 | 8 | 8 | 0 | 8 |
+| 2026-11-16 | 29 | 66 | 66 | 0 | 65 |
+| 2026-11-17 | 19 | 51 | 51 | 1 | 50 |
+| 2026-11-18 | 16 | 19 | 19 | 1 | 18 |
+| 2026-11-19 | 28 | 76 | 76 | 2 | 74 |
+| 2026-11-20 | 9 | 10 | 10 | 0 | 10 |
+| 2026-11-21 | 32 | 74 | 74 | 1 | 73 |
+| 2026-11-22 | 18 | 34 | 34 | 0 | 34 |
+| 2026-11-23 | 16 | 45 | 45 | 0 | 45 |
+| 2026-11-24 | 21 | 58 | 58 | 1 | 57 |
+| 2026-11-25 | 6 | 10 | 10 | 0 | 10 |
+| 2026-11-26 | 30 | 63 | 63 | 0 | 63 |
+| 2026-11-28 | 28 | 84 | 84 | 1 | 83 |
+| 2026-11-29 | 24 | 38 | 38 | 0 | 38 |
 
 ## Settlement (LIVE rebuilt official multis)
 
@@ -113,71 +115,66 @@ Unsettled multis are **not** counted as 0.00u profit; they are **UNSETTLED** (re
 
 ## PLAYBOOK scoring — rung rule
 
-Priced/scored legs use **exact-line pre-tip** AU book prices from `public/data/history/<slate>/odds.json` (`exactLinePreTipPrice`). No nearest rung and not EV≥8% value pool.
+Pre-tip AU **exact-line** prices from `public/data/history/<slate>/odds.json` (`exactLinePreTipPrice`). Only rungs **≥$1.50**. **First-rung** = shortest qualifying line per player-stat-situation (headline views). **All-rungs** = every qualifying rung (price-band table; overlapping legs).
 
-## (a) Rule × stat (pts, reb, ast, 3pm)
+## (a) Rule × stat (pts, reb, ast, 3pm) — first rung
 
 | Rule | Stat | Tagged | Priced | Scored | Hit% | Implied | ROI | Δ pp |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R2 Rebound pool | reb | 331 | 331 | 331 | 92.1% | 93.0% | -0.8% | -0.8 |
-| R3 Usage | pts | 247 | 247 | 247 | 93.5% | 96.7% | -3.3% | -3.3 |
-| R3 Usage | 3pm | 247 | 247 | 247 | 81.0% | 86.4% | -6.1% | -6.1 |
-| R4 Ball-handler | ast | 203 | 203 | 203 | 91.6% | 91.7% | 0.1% | 0.1 |
-| R6 Returning | pts | 7 | 7 | 7 | 71.4% | 93.5% | -24.7% | -24.7 |
-| R6 Returning | reb | 1 | 1 | 1 | 100.0% | 95.2% | 5.0% | 5.0 |
-| R6 Returning | ast | 2 | 2 | 2 | 50.0% | 83.9% | -47.0% | -47.0 |
-| R7 Opponent | pts | 45 | 45 | 45 | 100.0% | 97.4% | 2.6% | 2.6 |
-| R7 Opponent | reb | 9 | 9 | 9 | 88.9% | 94.8% | -6.4% | -6.4 |
+| R2 Rebound pool | reb | 413 | 413 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
+| R3 Usage | pts | 313 | 313 | 2 | 50.0% | 64.5% | -24.0% | -24.0 |
+| R3 Usage | 3pm | 310 | 310 | 12 | 58.3% | 62.9% | -10.3% | -10.3 |
+| R4 Ball-handler | ast | 260 | 260 | 1 | 0.0% | 62.5% | -100.0% | -100.0 |
+| R6 Returning | pts | 13 | 13 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
+| R6 Returning | reb | 2 | 2 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
+| R6 Returning | ast | 5 | 5 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
+| R7 Opponent | pts | 52 | 52 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
+| R7 Opponent | reb | 11 | 11 | 0 | 0.0% | 0.0% | 0.0% | 0.0 |
 
-## (b) Rule × price band
+## (b) Rule × price band — all $1.50+ rungs (overlapping legs)
 
-Bands: `<$1.50`, `$1.50–2.50`, `$2.50–5`, `$5+` (decimal pre-tip).
+Bands: `$1.50–2.00`, `$2.00–3.00`, `$3.00–5.00`, `$5.00+` (decimal pre-tip).
 
 | Rule | Band | Tagged | Priced | Scored | Hit% | Implied | ROI | Δ pp |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R2 Rebound pool | <$1.50 | 331 | 331 | 331 | 92.1% | 93.0% | -0.8% | -0.8 |
-| R3 Usage | <$1.50 | 480 | 480 | 480 | 88.1% | 92.4% | -4.5% | -4.5 |
-| R3 Usage | $1.50–2.50 | 13 | 13 | 13 | 61.5% | 65.2% | -5.5% | -5.5 |
-| R3 Usage | $2.50–5 | 1 | 1 | 1 | 0.0% | 35.7% | -100.0% | -100.0 |
-| R4 Ball-handler | <$1.50 | 202 | 202 | 202 | 92.1% | 91.8% | 0.6% | 0.6 |
-| R4 Ball-handler | $1.50–2.50 | 1 | 1 | 1 | 0.0% | 62.5% | -100.0% | -100.0 |
-| R6 Returning | <$1.50 | 10 | 10 | 10 | 70.0% | 91.8% | -26.2% | -26.2 |
-| R7 Opponent | <$1.50 | 54 | 54 | 54 | 98.1% | 97.0% | 1.1% | 1.1 |
+| R3 Usage | $1.50–2.00 | 13 | 13 | 13 | 61.5% | 65.2% | -5.5% | -5.5 |
+| R3 Usage | $2.00–3.00 | 1 | 1 | 1 | 0.0% | 35.7% | -100.0% | -100.0 |
+| R4 Ball-handler | $1.50–2.00 | 1 | 1 | 1 | 0.0% | 62.5% | -100.0% | -100.0 |
 
-## (c) Early vs late (by slate date)
+## (c) Early vs late (by slate date) — first rung
 
-- **Early** through 2026-11-09 (19 slates) · blended PLAYBOOK scored-leg ROI **-1.4%**
+- **Early** through 2026-11-09 (19 slates) · blended PLAYBOOK scored-leg ROI **-38.6%**
 
 | Rule | Tagged | Priced | Scored | Hit% | Avg p | Implied | ROI | Δ pp |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 Starter replaced | 0 | 0 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
-| R2 Rebound pool | 197 | 197 | 138 | 91.3% | 50.0% | 92.7% | -1.3% | -1.3 |
-| R3 Usage | 224 | 224 | 154 | 92.2% | 50.0% | 91.5% | 0.7% | 0.7 |
-| R4 Ball-handler | 120 | 120 | 85 | 87.1% | 50.0% | 90.6% | -3.8% | -3.8 |
-| R6 Returning | 12 | 12 | 4 | 50.0% | 50.0% | 91.5% | -48.3% | -48.3 |
-| R7 Opponent | 21 | 21 | 12 | 100.0% | 50.0% | 97.1% | 3.1% | 3.1 |
+| R2 Rebound pool | 197 | 197 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
+| R3 Usage | 224 | 224 | 4 | 50.0% | 50.0% | 58.2% | -23.3% | -23.3 |
+| R4 Ball-handler | 120 | 120 | 1 | 0.0% | 50.0% | 62.5% | -100.0% | -100.0 |
+| R6 Returning | 12 | 12 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
+| R7 Opponent | 21 | 21 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
 
-- **Late** from 2026-11-10 (19 slates) · blended PLAYBOOK scored-leg ROI **-3.2%**
+- **Late** from 2026-11-10 (19 slates) · blended PLAYBOOK scored-leg ROI **-7.9%**
 
 | Rule | Tagged | Priced | Scored | Hit% | Avg p | Implied | ROI | Δ pp |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 Starter replaced | 0 | 0 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
-| R2 Rebound pool | 216 | 216 | 193 | 92.7% | 50.0% | 93.3% | -0.5% | -0.5 |
-| R3 Usage | 399 | 399 | 340 | 85.0% | 50.0% | 91.6% | -7.1% | -7.1 |
-| R4 Ball-handler | 140 | 140 | 118 | 94.9% | 50.0% | 92.4% | 2.9% | 2.9 |
-| R6 Returning | 8 | 8 | 6 | 83.3% | 50.0% | 91.9% | -11.5% | -11.5 |
-| R7 Opponent | 42 | 42 | 42 | 97.6% | 50.0% | 97.0% | 0.6% | 0.6 |
+| R2 Rebound pool | 216 | 216 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
+| R3 Usage | 399 | 399 | 10 | 60.0% | 50.0% | 65.1% | -7.9% | -7.9 |
+| R4 Ball-handler | 140 | 140 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
+| R6 Returning | 8 | 8 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
+| R7 Opponent | 42 | 42 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 |
 
-## (d) Full window by rule
+## (d) Full window by rule — first rung
 
 | Rule | Tagged | Priced | Scored | Hit% | Avg p | Implied | ROI | Δ pp | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 Starter replaced | 0 | 0 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
-| R2 Rebound pool | 413 | 413 | 331 | 92.1% | 50.0% | 93.0% | -0.8% | -0.8 |  |
-| R3 Usage | 623 | 623 | 494 | 87.2% | 50.0% | 91.6% | -4.7% | -4.7 |  |
-| R4 Ball-handler | 260 | 260 | 203 | 91.6% | 50.0% | 91.7% | 0.1% | 0.1 |  |
-| R6 Returning | 20 | 20 | 10 | 70.0% | 50.0% | 91.8% | -26.2% | -26.2 | too small to judge |
-| R7 Opponent | 63 | 63 | 54 | 98.1% | 50.0% | 97.0% | 1.1% | 1.1 |  |
+| R2 Rebound pool | 413 | 413 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
+| R3 Usage | 623 | 623 | 14 | 57.1% | 50.0% | 63.1% | -12.3% | -12.3 | too small to judge |
+| R4 Ball-handler | 260 | 260 | 1 | 0.0% | 50.0% | 62.5% | -100.0% | -100.0 | too small to judge |
+| R6 Returning | 20 | 20 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
+| R7 Opponent | 63 | 63 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0 | too small to judge |
 
 ## Playbook detection audit (Out/Doubtful, season min≥20)
 
@@ -346,5 +343,6 @@ _No ladder violations in window._
 | Evidence (data branch) | `public/data/evidence/playbook-report-latest.md`, `playbook-report-latest.json` |
 | Results UI | Results → Admin → Backtest view |
 | Play id map (legacy P→R) | `lib/playbook/play-ids.ts` (R1, R2, R3, R4, R6, R7, R13 leg rule) |
+| Rung selection ($1.50+) | `lib/playbook/rung-selection.ts` |
 | History odds pick pool | `lib/playbook-offline-pool.ts`, `lib/offline-slate-bootstrap.ts` (`picksFromHistoryOddsMap`) |
 | Commands | `npm run backtest:17slate`, `npm run report:playbook-injuries`, `npm run history:injuries` |
