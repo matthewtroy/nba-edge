@@ -20,10 +20,21 @@ import {
 import type { LegTier } from "./leg-tier.js";
 import type { PlaceboSuite, PriceBucketRow } from "./backtest-placebo.js";
 import { decidePlaybookCardAdmin } from "./playbook/gate.js";
+import type { PlaybookPlayRow } from "./playbook/backtest-by-play.js";
+import { detectPlaybookSituations } from "./playbook/detect.js";
 import {
-  accumulatePlaybookLegMetrics,
-  type PlaybookPlayRow,
-} from "./playbook/backtest-by-play.js";
+  accumulatePlaybookSlateMetrics,
+  finalizeByRule,
+  finalizeByMarket,
+  finalizeByPriceBand,
+  mergeAccMaps,
+  mergeStringAccMaps,
+  playbookWindowHalves,
+  type PlaybookSliceRow,
+  type PlaybookSlateCoverageRow,
+  type PlaybookMetricAcc,
+} from "./playbook/backtest-report-metrics.js";
+import type { PlaybookPlayId } from "./playbook/types.js";
 import {
   applyBacktestPlaybookArm,
   applyBacktestLiveArm,
@@ -61,6 +72,11 @@ export type Backtest17SlateTables = {
     PLAYBOOK: BucketCompareRow[];
   };
   playbookPlays: PlaybookPlayRow[];
+  playbookByRuleMarket: PlaybookSliceRow[];
+  playbookByRulePriceBand: PlaybookSliceRow[];
+  playbookPlaysEarly: PlaybookPlayRow[];
+  playbookPlaysLate: PlaybookPlayRow[];
+  playbookSlateCoverage: PlaybookSlateCoverageRow[];
   playbookGate: { playbookCardAdmin: boolean; reason?: string };
   playbookInjuryCoverage: import("./backtest-pit-injuries.js").PlaybookInjuryCoverageRow[];
   officialSettlement: OfficialSettlementSlateRow[];
@@ -72,6 +88,7 @@ export type Backtest17SlateTables = {
     early: { slates: string[]; liveRoi: number; playbookRoi: number };
     late: { slates: string[]; liveRoi: number; playbookRoi: number };
   };
+  playbookWindowHalves: { early: string[]; late: string[] };
   highlights: BucketCompareRow[];
   anchor: {
     weights: AnchorWeightMap;
@@ -152,7 +169,7 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
     ...highlightBeatsBaseline(mergedPlaybook),
   ];
 
-  const playbookPlays = buildPlaybookPlayMetricsAcrossSlates({
+  const playbookRollup = buildPlaybookPlayMetricsAcrossSlates({
     slates,
     dataRoot,
     historyLegs,
@@ -163,7 +180,8 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
   const modelSanityBySlate = collectModelSanity(slates, dataRoot, cache);
   const ladderViolationsBySlate = collectLadderViolationsBySlate(slates, dataRoot, cache);
   const probabilityLadder = ladderViolationsBySlate.flatMap((s) => s.violations);
-  const earlyLateSplit = earlyLateArmSplit(slates, report);
+  const windowHalves = playbookWindowHalves(slates);
+  const earlyLateSplit = earlyLatePlaybookSplit(windowHalves, playbookRollup);
   const officialSettlement = report.live.officialSettlementBySlate ?? [];
   const gateEval =
     report.playbook != null
@@ -195,7 +213,13 @@ export function buildBacktest17SlateReport(dataRoot: string): Backtest17SlateTab
       EXPERIMENTAL: mergedExp,
       PLAYBOOK: mergedPlaybook,
     },
-    playbookPlays,
+    playbookPlays: playbookRollup.byRule,
+    playbookByRuleMarket: playbookRollup.byRuleMarket,
+    playbookByRulePriceBand: playbookRollup.byRulePriceBand,
+    playbookPlaysEarly: playbookRollup.byRuleEarly,
+    playbookPlaysLate: playbookRollup.byRuleLate,
+    playbookSlateCoverage: playbookRollup.perSlate,
+    playbookWindowHalves: windowHalves,
     playbookGate,
     playbookInjuryCoverage: report.playbookInjuryCoverage ?? [],
     officialSettlement,
@@ -414,21 +438,22 @@ function collectLadderViolationsBySlate(
   return out;
 }
 
-function earlyLateArmSplit(
-  slates: string[],
-  report: BacktestHistoryFile
+function earlyLatePlaybookSplit(
+  halves: { early: string[]; late: string[] },
+  rollup: ReturnType<typeof buildPlaybookPlayMetricsAcrossSlates>
 ): Backtest17SlateTables["earlyLateSplit"] {
-  const mid = Math.floor(slates.length / 2);
-  const earlySlates = slates.slice(0, mid);
-  const lateSlates = slates.slice(mid);
-  // Full-window ROI shown on both halves until per-slate value accumulation is wired.
-  const roi = {
-    liveRoi: report.live.valueLegRoi,
-    playbookRoi: report.playbook?.valueLegRoi ?? 0,
-  };
+  const earlyRoi =
+    rollup.byRuleEarly.reduce((s, r) => s + r.roi * r.legs, 0) /
+    Math.max(
+      1,
+      rollup.byRuleEarly.reduce((s, r) => s + r.legs, 0)
+    );
+  const lateRoi =
+    rollup.byRuleLate.reduce((s, r) => s + r.roi * r.legs, 0) /
+    Math.max(1, rollup.byRuleLate.reduce((s, r) => s + r.legs, 0));
   return {
-    early: { slates: earlySlates, ...roi },
-    late: { slates: lateSlates, ...roi },
+    early: { slates: halves.early, liveRoi: 0, playbookRoi: earlyRoi },
+    late: { slates: halves.late, liveRoi: 0, playbookRoi: lateRoi },
   };
 }
 
@@ -438,8 +463,15 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
   historyLegs: import("./types.js").HistoryLeg[];
   cache: import("./game-log-cache.js").GameLogCacheFile;
   baselineBuckets: PriceBucketRow[];
-}): PlaybookPlayRow[] {
-  const acc = new Map<string, PlaybookPlayRow>();
+}) {
+  const halves = playbookWindowHalves(input.slates);
+  const allRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
+  const earlyRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
+  const lateRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
+  const allMarket = new Map<string, PlaybookMetricAcc>();
+  const allBand = new Map<string, PlaybookMetricAcc>();
+  const perSlate: PlaybookSlateCoverageRow[] = [];
+
   applyBacktestPlaybookArm();
   try {
     for (const date of input.slates) {
@@ -457,6 +489,7 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
           .filter(([, v]) => v?.logs?.length)
           .map(([k, v]) => [k, v!.logs])
       );
+      const rosterIdsByTeam = rosterIdsByTeamOnSlate(pool.slate, BACKTEST_REPO_ROOT);
       const picks = applyPlaybookTagsOffline({
         picks: pool.picks,
         injuries: pit.injuries,
@@ -464,6 +497,13 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
         slate: pool.slate,
         rootDir: BACKTEST_REPO_ROOT,
       });
+      const situationsFound = detectPlaybookSituations({
+        injuries: pit.injuries,
+        picks,
+        logsByPlayer,
+        slate: pool.slate,
+        rosterIdsByTeam,
+      }).length;
       const rows = settledRowsForSlatePicks({
         date,
         historyLegs: input.historyLegs,
@@ -472,51 +512,37 @@ function buildPlaybookPlayMetricsAcrossSlates(input: {
         logsByPlayer,
       });
       const historyOdds = readHistoryOddsMap(input.dataRoot, date);
-      const slateRows = accumulatePlaybookLegMetrics({
+      const slateMetrics = accumulatePlaybookSlateMetrics({
         picks,
         rows,
         baselineBuckets: input.baselineBuckets,
         historyOdds,
       });
-      for (const r of slateRows) {
-        const cur =
-          acc.get(r.play) ??
-          ({
-            ...r,
-            legs: 0,
-            tagged: 0,
-            priced: 0,
-            unpriced: 0,
-            hits: 0,
-            roi: 0,
-            avgP: 0,
-            impliedFromPrice: 0,
-          } as PlaybookPlayRow);
-        const legs = cur.legs + r.legs;
-        const hits = cur.hits + r.hits;
-        const roiSum = cur.roi * cur.legs + r.roi * r.legs;
-        const pSum = cur.avgP * cur.legs + r.avgP * r.legs;
-        const impSum = cur.impliedFromPrice * cur.legs + r.impliedFromPrice * r.legs;
-        acc.set(r.play, {
-          ...r,
-          legs,
-          tagged: cur.tagged + r.tagged,
-          priced: cur.priced + r.priced,
-          unpriced: cur.unpriced + r.unpriced,
-          hits,
-          hitRate: legs ? hits / legs : 0,
-          avgP: legs ? pSum / legs : 0,
-          impliedFromPrice: legs ? impSum / legs : 0,
-          roi: legs ? roiSum / legs : 0,
-          baselineRoi: r.baselineRoi,
-          roiDeltaPp: legs ? ((roiSum / legs - r.baselineRoi) * 100) : 0,
-        });
-      }
+      perSlate.push({
+        slateDate: date,
+        situationsFound,
+        legsTagged: slateMetrics.legsTagged,
+        legsPriced: slateMetrics.legsPriced,
+        legsScored: slateMetrics.legsScored,
+      });
+      mergeAccMaps(allRule, slateMetrics.byRule);
+      mergeStringAccMaps(allMarket, slateMetrics.byMarket);
+      mergeStringAccMaps(allBand, slateMetrics.byBand);
+      if (halves.early.includes(date)) mergeAccMaps(earlyRule, slateMetrics.byRule);
+      if (halves.late.includes(date)) mergeAccMaps(lateRule, slateMetrics.byRule);
     }
   } finally {
     clearBacktestArmOverrides();
   }
-  return [...acc.values()].sort((a, b) => a.play.localeCompare(b.play));
+
+  return {
+    byRule: finalizeByRule(allRule, input.baselineBuckets),
+    byRuleMarket: finalizeByMarket(allMarket, input.baselineBuckets),
+    byRulePriceBand: finalizeByPriceBand(allBand, input.baselineBuckets),
+    byRuleEarly: finalizeByRule(earlyRule, input.baselineBuckets),
+    byRuleLate: finalizeByRule(lateRule, input.baselineBuckets),
+    perSlate,
+  };
 }
 
 function buildConclusion(

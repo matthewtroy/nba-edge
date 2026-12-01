@@ -9,7 +9,12 @@ import { buildBacktest17SlateReport } from "../lib/backtest-17slate-report.js";
 import { tryFromDataBranch } from "../lib/backtest-data-read.js";
 import { persistPlaybookEvidence } from "./persist-playbook-evidence.js";
 import { PLAYBOOK_PLAY_LABELS, REPORT_PLAYBOOK_IDS } from "../lib/playbook/play-ids.js";
-import { loadInjuryReportsForSlate } from "../lib/historical-injury-report-store.js";
+import type { PlaybookPlayRow } from "../lib/playbook/backtest-by-play.js";
+import type { PlaybookSliceRow } from "../lib/playbook/backtest-report-metrics.js";
+import {
+  PLAYBOOK_EARLY_LAST,
+  PLAYBOOK_LATE_FIRST,
+} from "../lib/playbook/backtest-report-metrics.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(root, "public/data");
@@ -34,6 +39,34 @@ function fmtPct(n: number): string {
 
 function fmtRoi(n: number): string {
   return `${(n * 100).toFixed(1)}%`;
+}
+
+function playRowsTable(rows: PlaybookPlayRow[]): string[][] {
+  return rows.map((p) => [
+    `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
+    String(p.tagged),
+    String(p.priced),
+    String(p.legs),
+    fmtPct(p.hitRate),
+    fmtPct(p.avgP),
+    fmtPct(p.impliedFromPrice),
+    fmtRoi(p.roi),
+    p.roiDeltaPp.toFixed(1),
+  ]);
+}
+
+function sliceRowsTable(rows: PlaybookSliceRow[], sliceHeader: string): string[][] {
+  return rows.map((r) => [
+    `${r.play} ${PLAYBOOK_PLAY_LABELS[r.play]}`,
+    sliceHeader === "Stat" ? r.slice : r.slice,
+    String(r.tagged),
+    String(r.priced),
+    String(r.legs),
+    fmtPct(r.hitRate),
+    fmtPct(r.impliedFromPrice),
+    fmtRoi(r.roi),
+    r.roiDeltaPp.toFixed(1),
+  ]);
 }
 
 type ResultsFile = {
@@ -122,21 +155,19 @@ function main(): void {
     "",
     `**Slates:** ${t.slates.join(", ")}`,
     "",
-    "## Per-slate PIT injury coverage (PLAYBOOK tagged by rule)",
+    "## Per-slate PLAYBOOK coverage (offline history-odds pool)",
+    "",
+    "Situations = `detectPlaybookSituations` on PIT injuries + history pick pool (`playbook-offline-pool`). **Scored** = tagged legs with box/history settle at **exact model line** pre-tip (`lib/playbook/exact-line-price.ts` — no nearest rung).",
     "",
     mdTable(
-      ["Slate", "Source", "Snapshot time", "Out", ...REPORT_PLAYBOOK_IDS.map((r) => r), "Reports"],
-      t.playbookInjuryCoverage.map((c) => {
-        const tags = c.taggedByPlay ?? {};
-        return [
-          c.slateDate,
-          c.skipped ? "—" : (c.injurySnapshotSource ?? ""),
-          c.skipped ? "" : (c.officialReportTime ?? c.injurySnapshotAt ?? ""),
-          c.skipped ? "skip" : String(c.outCount ?? 0),
-          ...REPORT_PLAYBOOK_IDS.map((r) => String(tags[r] ?? 0)),
-          String(loadInjuryReportsForSlate(dataRoot, c.slateDate).length),
-        ];
-      })
+      ["Slate", "Situations", "Tagged", "Priced", "Scored"],
+      t.playbookSlateCoverage.map((c) => [
+        c.slateDate,
+        String(c.situationsFound),
+        String(c.legsTagged),
+        String(c.legsPriced),
+        String(c.legsScored),
+      ])
     ),
     "",
     "## Settlement (LIVE rebuilt official multis)",
@@ -190,46 +221,46 @@ function main(): void {
     "",
     `**playbookCardAdmin:** false — ${t.playbookGate.reason ?? "gate held off"}`,
     "",
-    "## (a) PLAYBOOK rule × stat (tagged legs by play)",
+    "## PLAYBOOK scoring — rung rule",
+    "",
+    "Priced/scored legs use **exact-line pre-tip** AU book prices from `public/data/history/<slate>/odds.json` (`exactLinePreTipPrice`). No nearest rung and not EV≥8% value pool.",
+    "",
+    "## (a) Rule × stat (pts, reb, ast, 3pm)",
     "",
     mdTable(
-      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "ROI"],
-      t.playbookPlays.map((p) => [
-        `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
-        String(p.tagged),
-        String(p.priced),
-        String(p.legs),
-        fmtPct(p.hitRate),
-        fmtRoi(p.roi),
-      ])
+      ["Rule", "Stat", "Tagged", "Priced", "Scored", "Hit%", "Implied", "ROI", "Δ pp"],
+      sliceRowsTable(t.playbookByRuleMarket, "Stat")
     ),
     "",
-    "## (b) PLAYBOOK rule × price band (from bucket compare)",
+    "## (b) Rule × price band",
+    "",
+    "Bands: `<$1.50`, `$1.50–2.50`, `$2.50–5`, `$5+` (decimal pre-tip).",
     "",
     mdTable(
-      ["Bucket", "Legs", "Hit%", "Model ROI", "Baseline ROI", "Δ pp"],
-      (t.bucketCompare.PLAYBOOK ?? [])
-        .filter((r) => r.dimension === "price")
-        .map((r) => [
-          r.bucket,
-          String(r.legs),
-          fmtPct(r.hitRate),
-          fmtRoi(r.modelRoi),
-          fmtRoi(r.baselineRoi),
-          r.roiDeltaPp.toFixed(1),
-        ])
+      ["Rule", "Band", "Tagged", "Priced", "Scored", "Hit%", "Implied", "ROI", "Δ pp"],
+      sliceRowsTable(t.playbookByRulePriceBand, "Band")
     ),
     "",
-    "## (c) Early vs late window split",
+    "## (c) Early vs late (by slate date)",
     "",
-  `- **Early** (${t.earlyLateSplit.early.slates[0]}…${t.earlyLateSplit.early.slates.at(-1)}): ${t.earlyLateSplit.early.slates.length} slates`,
-    `- **Late** (${t.earlyLateSplit.late.slates[0]}…${t.earlyLateSplit.late.slates.at(-1)}): ${t.earlyLateSplit.late.slates.length} slates`,
-    `- Value ROI (full window reference): LIVE ${fmtRoi(t.earlyLateSplit.early.liveRoi)}, PLAYBOOK ${fmtRoi(t.earlyLateSplit.early.playbookRoi)}`,
-    "",
-    "## (d) PLAYBOOK by rule — exact-line pre-tip (not EV≥8%)",
+    `- **Early** through ${PLAYBOOK_EARLY_LAST} (${t.playbookWindowHalves.early.length} slates) · blended PLAYBOOK scored-leg ROI **${fmtRoi(t.earlyLateSplit.early.playbookRoi)}**`,
     "",
     mdTable(
-      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ baseline pp", "Note"],
+      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ pp"],
+      playRowsTable(t.playbookPlaysEarly)
+    ),
+    "",
+    `- **Late** from ${PLAYBOOK_LATE_FIRST} (${t.playbookWindowHalves.late.length} slates) · blended PLAYBOOK scored-leg ROI **${fmtRoi(t.earlyLateSplit.late.playbookRoi)}**`,
+    "",
+    mdTable(
+      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ pp"],
+      playRowsTable(t.playbookPlaysLate)
+    ),
+    "",
+    "## (d) Full window by rule",
+    "",
+    mdTable(
+      ["Rule", "Tagged", "Priced", "Scored", "Hit%", "Avg p", "Implied", "ROI", "Δ pp", "Note"],
       t.playbookPlays.map((p) => [
         `${p.play} ${PLAYBOOK_PLAY_LABELS[p.play]}`,
         String(p.tagged),
@@ -313,6 +344,12 @@ function main(): void {
       playbook: r.playbook,
     },
     playbookPlays: t.playbookPlays,
+    playbookByRuleMarket: t.playbookByRuleMarket,
+    playbookByRulePriceBand: t.playbookByRulePriceBand,
+    playbookPlaysEarly: t.playbookPlaysEarly,
+    playbookPlaysLate: t.playbookPlaysLate,
+    playbookSlateCoverage: t.playbookSlateCoverage,
+    playbookWindowHalves: t.playbookWindowHalves,
     ladderViolationsBySlate: t.ladderViolationsBySlate,
     earlyLateSplit: t.earlyLateSplit,
     playbookDetectionAudit: t.playbookDetectionAudit,
