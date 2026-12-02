@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T08:04:02.207Z",
+  "lastUpdated": "2026-12-02T08:18:37.684Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -27,7 +27,6 @@
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
     "Isaiah Crawford (Houston Rockets): no redistribution reasons on slate legs",
     "Fred VanVleet (Houston Rockets): no redistribution reasons on slate legs",
-    "Tyrese Haliburton (Indiana Pacers): no redistribution reasons on slate legs",
     "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
     "Yanic Konan Niederhauser (LA Clippers): top modeled delta +1.1 pts on Kobe Sanders (below display threshold)",
@@ -39,7 +38,6 @@
     "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
     "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
@@ -64,8 +62,8 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 45,
-  "modelSanityFailures": 32,
-  "formGuardExcludedCount": 129,
+  "modelSanityFailures": 10,
+  "formGuardExcludedCount": 111,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -77,30 +75,33 @@
     "401910075": "Prices from 1:17 am"
   },
   "slateTipDate": "2026-12-02",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_03_00AM.pdf",
+  "whatChanged": [
+    "Tyrese Haliburton out → Jay Huff boards",
+    "LaMelo Ball out → Rudy Gobert boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_03_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_03_00AM.pdf",
-    "reportTime": "2026-12-02T08:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_03_15AM.pdf",
+    "reportTime": "2026-12-02T08:15:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "reb": {
-      "total": 109,
+      "total": 112,
       "priced": 66
     },
     "pts": {
-      "total": 141,
-      "priced": 87
-    },
-    "3pm": {
-      "total": 111,
-      "priced": 80
+      "total": 125,
+      "priced": 84
     },
     "ast": {
       "total": 64,
-      "priced": 39
+      "priced": 40
+    },
+    "3pm": {
+      "total": 113,
+      "priced": 80
     },
     "q1reb": {
       "total": 27,
@@ -112,7 +113,7 @@
     "Best SGM: leg fails starter/main-line eligibility"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T08:04:02.297Z",
+    "ranAt": "2026-12-02T08:18:37.751Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {

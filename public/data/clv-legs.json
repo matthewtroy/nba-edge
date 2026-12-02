@@ -29679,21 +29679,23 @@
     },
     "4592492-ast-10": {
       "legId": "4592492-ast-10",
-      "gameId": "401910060",
-      "slateDate": "2026-11-30",
+      "gameId": "401910074",
+      "slateDate": "2026-12-02",
       "publishedPrice": 16,
       "publishedBookie": "Ladbrokes",
       "openPrice": 16,
       "tags": [
-        "Model capped",
-        "Check prices"
+        "playbook:R4",
+        "absence-freshness:ESTABLISHED",
+        "strength:weak"
       ],
       "tier": "none",
       "market": "ast",
-      "probability": 0.201,
+      "probability": 0.057,
       "officialBet": false,
       "groups": [
-        "picks"
+        "picks",
+        "playbook"
       ]
     },
     "4432847-3pm-5": {
@@ -32152,8 +32154,8 @@
     },
     "4397886-pts-5": {
       "legId": "4397886-pts-5",
-      "gameId": "401910059",
-      "slateDate": "2026-11-30",
+      "gameId": "401910075",
+      "slateDate": "2026-12-02",
       "publishedPrice": 1.14,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.14,
@@ -32171,21 +32173,24 @@
     },
     "4709138-pts-10": {
       "legId": "4709138-pts-10",
-      "gameId": "401910059",
-      "slateDate": "2026-11-30",
+      "gameId": "401910075",
+      "slateDate": "2026-12-02",
       "publishedPrice": 1.14,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.14,
       "tags": [
-        "High probability"
+        "High probability",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.883,
+      "probability": 0.9,
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "3448-pts-25": {
@@ -32467,17 +32472,17 @@
     },
     "4592492-pts-5": {
       "legId": "4592492-pts-5",
-      "gameId": "401910060",
-      "slateDate": "2026-11-30",
+      "gameId": "401910074",
+      "slateDate": "2026-12-02",
       "publishedPrice": 1.14,
       "publishedBookie": "TAB",
       "openPrice": 1.14,
       "tags": [
         "High probability"
       ],
-      "tier": "bronze",
+      "tier": "none",
       "market": "pts",
-      "probability": 0.881,
+      "probability": 0.911,
       "officialBet": false,
       "groups": [
         "picks",
@@ -32486,19 +32491,19 @@
     },
     "3136196-pts-5": {
       "legId": "3136196-pts-5",
-      "gameId": "401910060",
-      "slateDate": "2026-11-30",
+      "gameId": "401910074",
+      "slateDate": "2026-12-02",
       "publishedPrice": 1.56,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.56,
       "tags": [
         "High probability",
-        "former_team",
-        "Value"
+        "Value",
+        "Bookie disagreement"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.758,
+      "probability": 0.763,
       "officialBet": false,
       "groups": [
         "picks",
@@ -32508,21 +32513,25 @@
     },
     "4431671-pts-10": {
       "legId": "4431671-pts-10",
-      "gameId": "401910060",
-      "slateDate": "2026-11-30",
+      "gameId": "401910074",
+      "slateDate": "2026-12-02",
       "publishedPrice": 1.08,
       "publishedBookie": "Neds",
       "openPrice": 1.08,
       "tags": [
-        "High probability"
+        "High probability",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.933,
+      "probability": 0.846,
       "officialBet": false,
       "groups": [
         "picks",
-        "highProbability"
+        "highProbability",
+        "playbook"
       ]
     },
     "5037871-reb-10": {
@@ -49423,5 +49432,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-02T08:04:02.550Z"
+  "updatedAt": "2026-12-02T08:18:38.023Z"
 }
