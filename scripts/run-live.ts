@@ -808,6 +808,7 @@ export async function runLivePipeline(
   if (scheduled950 && !publishNowProbeOnly && !fromLive && !skipOddsEnv) {
     pullTrigger = "scheduled_950";
   }
+  const scoutPriorSlate = planScoreboardSlates(unionSlate, now).today;
   if (
     scoutMode &&
     !publishNowProbeOnly &&
@@ -816,7 +817,47 @@ export async function runLivePipeline(
     !scheduled950 &&
     !publishNow
   ) {
-    pullTrigger = "scout";
+  const {
+    loadScoutMeta,
+    writeScoutMeta,
+    shouldRunScoutThisTick,
+    scoutPropsProbeDue,
+    recordScoutPropsProbe,
+  } = await import("../lib/scout-budget.js");
+  const { isScoutWindowOpen } = await import("../lib/scout-window.js");
+  const scoutTarget = nextSlateTip;
+  const windowOpen = isScoutWindowOpen(now, scoutPriorSlate);
+  let scoutMeta = loadScoutMeta(outDir);
+  pullTrigger = null;
+  if (windowOpen && scoutTarget) {
+    const propsKnown = scoutMeta.propsPostedForTarget === true;
+    if (
+      apiKey &&
+      scoutPropsProbeDue(scoutMeta, now, scoutTarget, windowOpen, propsKnown)
+    ) {
+      const probe = await runPublishNowProbe(apiKey, nextSlateGames);
+      scoutMeta = recordScoutPropsProbe(scoutMeta, now, probe.creditsUsed, {
+        targetSlateDate: scoutTarget,
+        propsPosted: probe.anyProbedHasProps,
+        apiCreditsRemaining: probe.remaining,
+      });
+      writeScoutMeta(outDir, scoutMeta);
+      if (!probe.anyProbedHasProps) {
+        console.log("scout: props not posted yet");
+      }
+    }
+    if (
+      shouldRunScoutThisTick(scoutMeta, now, {
+        targetSlateDate: scoutTarget,
+        priorSlate: scoutPriorSlate,
+        windowOpen,
+        apiCreditsRemaining: cache.creditsRemaining,
+        propsPosted: scoutMeta.propsPostedForTarget,
+      })
+    ) {
+      pullTrigger = "scout";
+    }
+  }
   }
   if ((publishNow || missedPublishSafety) && !publishNowProbeOnly && !fromLive) {
     pullTrigger = "scheduled_9pm";
@@ -890,7 +931,10 @@ export async function runLivePipeline(
     sources.odds = "paused (credit limit)";
   } else if (pullTrigger) {
     const targetSlate =
-      pullTrigger === "scheduled_9pm" || pullTrigger === "scheduled_950" || forceOdds
+      pullTrigger === "scheduled_9pm" ||
+      pullTrigger === "scheduled_950" ||
+      pullTrigger === "scout" ||
+      forceOdds
         ? filterSlateToNextSydney(unionSlate).length
           ? filterSlateToNextSydney(unionSlate)
           : unionSlate
@@ -1273,9 +1317,13 @@ export async function runLivePipeline(
   if (scoutMode && lastCreditsUsed > 0) {
     const { loadScoutMeta, writeScoutMeta, recordScoutPull, scoutCreditsLogLine } =
       await import("../lib/scout-budget.js");
+    const { scoutWindowOpenReason } = await import("../lib/scout-window.js");
     const prior = loadScoutMeta(outDir);
     const next = recordScoutPull(prior, now, lastCreditsUsed, {
       apiCreditsRemaining: cache.creditsRemaining,
+      targetSlateDate: nextSlateTip,
+      priorSlate: scoutPriorSlate,
+      openReason: scoutWindowOpenReason(scoutPriorSlate) ?? undefined,
     });
     writeScoutMeta(outDir, next);
     console.log(scoutCreditsLogLine(next, cache));

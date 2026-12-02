@@ -2,7 +2,8 @@ import type { DataIndexFile } from "./data-index.js";
 import type { ScoutMetaFile } from "./scout-budget-ui.js";
 import type { SweepMetaFile } from "./sweep-meta.js";
 import { SCOUT_MONTHLY_CAP_CREDITS } from "./scout-budget-ui.js";
-import { scoutBudgetAdminLine } from "./scout-admin-banner.js";
+import { scoutBudgetAdminLine, scoutPipelineStatusLine } from "./scout-admin-banner.js";
+import type { SlateGame } from "./types.js";
 
 export type AdminPipelinePanelInput = {
   selectedDate: string;
@@ -14,6 +15,8 @@ export type AdminPipelinePanelInput = {
   officialPublishedAt?: string | null;
   pipelineRuns?: { at: string; status: string }[];
   now?: Date;
+  dataRoot?: string;
+  priorSlate?: SlateGame[];
 };
 
 export function adminPipelinePanelLines(input: AdminPipelinePanelInput): string[] {
@@ -28,6 +31,19 @@ export function adminPipelinePanelLines(input: AdminPipelinePanelInput): string[
       `API credits · remaining ${rem ?? "—"} · used this month ${used ?? "—"} (${month})`
     );
   }
+
+  const targetSlate = input.index?.nextSlateDate;
+  const priorSlate = input.priorSlate ?? [];
+  if (targetSlate && input.scoutMeta && priorSlate.length) {
+    const statusLine = scoutPipelineStatusLine({
+      targetSlateDate: targetSlate,
+      meta: input.scoutMeta,
+      priorSlate,
+      now,
+    });
+    if (statusLine) lines.push(statusLine);
+  }
+
   const scoutLine = scoutBudgetAdminLine(
     input.scoutMeta ?? undefined,
     input.oddsCacheCreditsRemaining
@@ -60,6 +76,5 @@ export function adminPipelinePanelLines(input: AdminPipelinePanelInput): string[
   } else {
     lines.push("Last pipeline runs: (not synced to static bundle)");
   }
-  void now;
   return lines;
 }

@@ -3,6 +3,7 @@ import path from "path";
 import type { OddsCacheFile } from "./odds-cache-file.js";
 import {
   emptyScoutMeta,
+  migrateScoutMetaFields,
   SCOUT_META_FILE,
   type ScoutMetaFile,
 } from "./scout-budget-ui.js";
@@ -10,18 +11,22 @@ import {
 export type { ScoutMetaFile } from "./scout-budget-ui.js";
 export {
   emptyScoutMeta,
+  migrateScoutMetaFields,
   pullSlotsForSydneyDay,
+  pullSlotsForTargetSlate,
   recordScoutPull,
+  recordScoutPropsProbe,
   scoutBudgetAllowsPull,
   SCOUT_API_CREDITS_FLOOR,
   SCOUT_EST_CREDITS_PER_PULL,
+  SCOUT_EST_CREDITS_PER_PROBE,
   SCOUT_FIRST_PULL_SLOT,
   SCOUT_MAX_PULLS_PER_SYDNEY_DAY,
   SCOUT_META_FILE,
   SCOUT_MONTHLY_CAP_CREDITS,
-  SCOUT_PM_SLOTS_SYDNEY,
   scoutCreditsLogLine,
   scoutGuardsBlock,
+  scoutPropsProbeDue,
   scoutPullSlotForTick,
   shouldRunScoutThisTick,
 } from "./scout-budget-ui.js";
@@ -31,7 +36,7 @@ export function loadScoutMeta(dataRoot: string): ScoutMetaFile {
   if (!fs.existsSync(p)) return emptyScoutMeta(new Date());
   try {
     const raw = JSON.parse(fs.readFileSync(p, "utf8")) as ScoutMetaFile;
-    if (raw?.version === 1) return raw;
+    if (raw?.version === 1) return migrateScoutMetaFields(raw);
   } catch {
     /* corrupt */
   }

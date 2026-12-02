@@ -1,10 +1,15 @@
 import type { SlateGame } from "./types.js";
 import { OFFICIAL_PUBLISH_SYDNEY } from "./app-publish-time.js";
+import {
+  isFinalSlateGame,
+  slateAllFinal,
+  slateLastTipMs,
+} from "./scout-slate-status.js";
 
 const SYDNEY = "Australia/Sydney";
+const FALLBACK_HOURS_AFTER_LAST_TIP = 3;
 
-/** Scout opens 4:00pm Sydney unless the current slate's last game is final earlier. */
-export const SCOUT_OPEN_SYDNEY = { hour: 16, minute: 0 } as const;
+export type ScoutOpenReason = "last game final" | "last tip+3h";
 
 export function sydneyWallParts(now: Date): { hour: number; minute: number } {
   const parts = new Intl.DateTimeFormat("en-AU", {
@@ -19,41 +24,52 @@ export function sydneyWallParts(now: Date): { hour: number; minute: number } {
   };
 }
 
-export function scoutWindowOpenAtSydney(now: Date, currentSlate?: SlateGame[]): Date {
-  const fallback = scoutOpenInstantOnCalendarDay(now, SCOUT_OPEN_SYDNEY);
-  if (!currentSlate?.length) return fallback;
-  const finals = currentSlate.filter((g) => g.status === "final" || g.status === "post");
-  if (!finals.length) return fallback;
-  const lastFinalMs = Math.max(
-    ...finals.map((g) => Date.parse(g.startTime)).filter(Number.isFinite)
-  );
-  if (!Number.isFinite(lastFinalMs)) return fallback;
-  return new Date(Math.min(fallback.getTime(), lastFinalMs));
+export function scoutWindowOpenReason(priorSlate: SlateGame[]): ScoutOpenReason | null {
+  if (!priorSlate.length) return null;
+  if (slateAllFinal(priorSlate)) return "last game final";
+  return "last tip+3h";
 }
 
-function scoutOpenInstantOnCalendarDay(
-  now: Date,
-  target: { hour: number; minute: number }
-): Date {
-  const stepMs = 30_000;
-  const start = now.getTime() - 12 * 3_600_000;
-  for (let t = start; t < start + 36 * 3_600_000; t += stepMs) {
-    const d = new Date(t);
-    const p = sydneyWallParts(d);
-    if (p.hour === target.hour && p.minute === target.minute) {
-      return d;
-    }
+/**
+ * Scout opens after slate N is done: all finals on the live board, or last tip + 3h fallback.
+ */
+export function scoutWindowOpenAt(priorSlate: SlateGame[], _now = new Date()): Date {
+  if (!priorSlate.length) return new Date(Number.MAX_SAFE_INTEGER);
+  if (slateAllFinal(priorSlate)) {
+    const lastTip = slateLastTipMs(priorSlate);
+    if (lastTip != null) return new Date(lastTip);
   }
-  return now;
+  const lastTip = slateLastTipMs(priorSlate);
+  if (lastTip == null) return new Date(Number.MAX_SAFE_INTEGER);
+  return new Date(lastTip + FALLBACK_HOURS_AFTER_LAST_TIP * 3_600_000);
 }
 
-export function isScoutWindowSydney(now: Date, openAt: Date): boolean {
+export function isScoutPastPublishCutoff(now: Date): boolean {
   const { hour, minute } = sydneyWallParts(now);
-  const publishCutoff =
+  return (
     hour > OFFICIAL_PUBLISH_SYDNEY.hour ||
-    (hour === OFFICIAL_PUBLISH_SYDNEY.hour && minute >= OFFICIAL_PUBLISH_SYDNEY.minute);
-  if (publishCutoff) return false;
+    (hour === OFFICIAL_PUBLISH_SYDNEY.hour && minute >= OFFICIAL_PUBLISH_SYDNEY.minute)
+  );
+}
+
+export function isScoutWindowOpen(now: Date, priorSlate: SlateGame[]): boolean {
+  if (!priorSlate.length || isScoutPastPublishCutoff(now)) return false;
+  const openAt = scoutWindowOpenAt(priorSlate, now);
+  if (slateAllFinal(priorSlate)) {
+    return now.getTime() >= openAt.getTime();
+  }
   return now.getTime() >= openAt.getTime();
+}
+
+/** @deprecated use isScoutWindowOpen with prior slate games */
+export function isScoutWindowSydney(now: Date, openAt: Date): boolean {
+  if (isScoutPastPublishCutoff(now)) return false;
+  return now.getTime() >= openAt.getTime();
+}
+
+/** @deprecated use scoutWindowOpenAt */
+export function scoutWindowOpenAtSydney(now: Date, priorSlate?: SlateGame[]): Date {
+  return scoutWindowOpenAt(priorSlate ?? [], now);
 }
 
 export function scoutWindowMinutesLeft(now: Date): number {
@@ -62,3 +78,5 @@ export function scoutWindowMinutesLeft(now: Date): number {
   const nowMins = hour * 60 + minute;
   return Math.max(0, publishMins - nowMins);
 }
+
+export { isFinalSlateGame };

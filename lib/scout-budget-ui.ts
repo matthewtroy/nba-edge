@@ -1,10 +1,22 @@
 import type { OddsCacheFile } from "./odds-cache-file.js";
-import { sydneyWallClock, sydneyYmd } from "./odds-budget.js";
+import { sydneyYmd } from "./odds-budget.js";
+import {
+  SCOUT_PROPS_PROBE_MIN_INTERVAL_MS,
+  SCOUT_SLOT_FIRST,
+  SCOUT_SLOT_MID,
+  SCOUT_SLOT_PREPUBLISH,
+  pipelineTickMatchesInstant,
+  scoutFollowUpPullSchedule,
+  scoutPublishAtForTargetSlate,
+} from "./scout-schedule.js";
+import type { ScoutOpenReason } from "./scout-window.js";
+import { scoutWindowOpenAt } from "./scout-window.js";
+import type { SlateGame } from "./types.js";
 
 /** Calendar-month scout allowance (Odds API credits). Adjust here only. */
-export const SCOUT_MONTHLY_CAP_CREDITS = 6_000;
+export const SCOUT_MONTHLY_CAP_CREDITS = 7_200;
 
-/** Stop scouting for the Sydney day when API header remaining drops below this. */
+/** Stop scouting for the target slate when API header remaining drops below this. */
 export const SCOUT_API_CREDITS_FLOOR = 3_000;
 
 export const SCOUT_MAX_PULLS_PER_SYDNEY_DAY = 3;
@@ -12,13 +24,10 @@ export const SCOUT_MAX_PULLS_PER_SYDNEY_DAY = 3;
 /** Measured in workflow logs: ~8 games × 10 credits/event on scout pull. */
 export const SCOUT_EST_CREDITS_PER_PULL = 80;
 
-/** Late-afternoon scout slots (Sydney wall clock). */
-export const SCOUT_PM_SLOTS_SYDNEY = [
-  { id: "1830", hour: 18, minute: 30 },
-  { id: "2030", hour: 20, minute: 30 },
-] as const;
+/** Cheap prop probe (events list + one player_points). */
+export const SCOUT_EST_CREDITS_PER_PROBE = 1;
 
-export const SCOUT_FIRST_PULL_SLOT = "first";
+export const SCOUT_FIRST_PULL_SLOT = SCOUT_SLOT_FIRST;
 
 export interface ScoutMetaFile {
   version: 1;
@@ -29,11 +38,17 @@ export interface ScoutMetaFile {
   lastCreditsPerPull?: number;
   stoppedAt?: string;
   stopReason?: string;
-  /** Sydney YMD for `pullSlotsToday`. */
+  /** Target slate folder date for `pullSlotsToday`. */
+  pullSlotsTargetSlateDate?: string;
+  /** @deprecated Sydney calendar day — read for migration only. */
   pullSlotsSydneyYmd?: string;
   pullSlotsToday?: string[];
   /** Last Odds API `x-requests-remaining` seen on scout write. */
   apiCreditsRemaining?: number;
+  lastPropsProbeAt?: string;
+  propsPostedForTarget?: boolean;
+  scoutOpenedAt?: string;
+  scoutOpenReason?: ScoutOpenReason;
 }
 
 export const SCOUT_META_FILE = "scout-meta.json";
@@ -47,25 +62,32 @@ export function emptyScoutMeta(now: Date): ScoutMetaFile {
   };
 }
 
-export function pullSlotsForSydneyDay(meta: ScoutMetaFile, now: Date): string[] {
-  const ymd = sydneyYmd(now);
-  if (meta.pullSlotsSydneyYmd !== ymd) return [];
+export function migrateScoutMetaFields(meta: ScoutMetaFile): ScoutMetaFile {
+  if (meta.pullSlotsTargetSlateDate) return meta;
+  if (meta.pullSlotsSydneyYmd) {
+    const { pullSlotsSydneyYmd: _legacy, pullSlotsToday: _slots, ...rest } = meta;
+    return {
+      ...rest,
+      pullSlotsToday: [],
+    };
+  }
+  return meta;
+}
+
+export function pullSlotsForTargetSlate(meta: ScoutMetaFile, targetSlateDate: string): string[] {
+  if (meta.pullSlotsTargetSlateDate !== targetSlateDate) return [];
   return meta.pullSlotsToday ?? [];
 }
 
-function sydneySlotMatches(
-  now: Date,
-  target: { hour: number; minute: number },
-  toleranceMin = 7
-): boolean {
-  const { hour, minute } = sydneyWallClock(now);
-  if (hour !== target.hour) return false;
-  return Math.abs(minute - target.minute) <= toleranceMin;
+/** @deprecated use pullSlotsForTargetSlate */
+export function pullSlotsForSydneyDay(meta: ScoutMetaFile, _now: Date): string[] {
+  return meta.pullSlotsToday ?? [];
 }
 
 export function scoutGuardsBlock(
   meta: ScoutMetaFile,
   now: Date,
+  targetSlateDate: string,
   apiCreditsRemaining?: number
 ): string | null {
   const month = sydneyYmd(now).slice(0, 7);
@@ -77,7 +99,7 @@ export function scoutGuardsBlock(
   if (api != null && api < SCOUT_API_CREDITS_FLOOR) {
     return "odds api credits floor";
   }
-  const slotsToday = pullSlotsForSydneyDay(meta, now);
+  const slotsToday = pullSlotsForTargetSlate(meta, targetSlateDate);
   if (slotsToday.length >= SCOUT_MAX_PULLS_PER_SYDNEY_DAY) {
     return "daily scout pull limit";
   }
@@ -87,46 +109,117 @@ export function scoutGuardsBlock(
 export function scoutBudgetAllowsPull(
   meta: ScoutMetaFile,
   now: Date,
+  targetSlateDate: string,
   apiCreditsRemaining?: number
 ): boolean {
-  return scoutGuardsBlock(meta, now, apiCreditsRemaining) == null;
+  return scoutGuardsBlock(meta, now, targetSlateDate, apiCreditsRemaining) == null;
 }
 
-export function scoutPullSlotForTick(meta: ScoutMetaFile, now: Date): string | null {
-  const slotsToday = pullSlotsForSydneyDay(meta, now);
-  if (slotsToday.length === 0) return SCOUT_FIRST_PULL_SLOT;
-  for (const slot of SCOUT_PM_SLOTS_SYDNEY) {
-    if (!slotsToday.includes(slot.id) && sydneySlotMatches(now, slot)) {
-      return slot.id;
-    }
+export function scoutPropsProbeDue(
+  meta: ScoutMetaFile,
+  now: Date,
+  targetSlateDate: string,
+  windowOpen: boolean,
+  propsPosted: boolean
+): boolean {
+  if (!windowOpen || propsPosted) return false;
+  const slots = pullSlotsForTargetSlate(meta, targetSlateDate);
+  if (slots.includes(SCOUT_SLOT_FIRST)) return false;
+  const last = meta.lastPropsProbeAt ? Date.parse(meta.lastPropsProbeAt) : 0;
+  if (Number.isFinite(last) && now.getTime() - last < SCOUT_PROPS_PROBE_MIN_INTERVAL_MS) {
+    return false;
+  }
+  return true;
+}
+
+export function scoutPullSlotForTick(
+  meta: ScoutMetaFile,
+  now: Date,
+  targetSlateDate: string,
+  priorSlate: SlateGame[]
+): string | null {
+  const slotsToday = pullSlotsForTargetSlate(meta, targetSlateDate);
+  if (!slotsToday.includes(SCOUT_SLOT_FIRST)) {
+    return meta.propsPostedForTarget ? SCOUT_SLOT_FIRST : null;
+  }
+  const openAt = scoutWindowOpenAt(priorSlate, now);
+  const publishAt = scoutPublishAtForTargetSlate(targetSlateDate, now);
+  for (const row of scoutFollowUpPullSchedule(openAt, publishAt)) {
+    if (slotsToday.includes(row.slotId)) continue;
+    if (pipelineTickMatchesInstant(now, row.at)) return row.slotId;
   }
   return null;
 }
 
-/**
- * 2–3 pulls per Sydney afternoon: first when props appear, then ~6:30pm and ~8:30pm.
- * Never more than {@link SCOUT_MAX_PULLS_PER_SYDNEY_DAY} scout pulls per calendar day.
- */
 export function shouldRunScoutThisTick(
   meta: ScoutMetaFile,
   now: Date,
-  apiCreditsRemaining?: number
+  opts: {
+    targetSlateDate: string;
+    priorSlate: SlateGame[];
+    windowOpen: boolean;
+    apiCreditsRemaining?: number;
+    propsPosted?: boolean;
+  }
 ): boolean {
-  if (scoutGuardsBlock(meta, now, apiCreditsRemaining)) return false;
-  return scoutPullSlotForTick(meta, now) != null;
+  if (!opts.windowOpen) return false;
+  if (scoutGuardsBlock(meta, now, opts.targetSlateDate, opts.apiCreditsRemaining)) return false;
+
+  const slots = pullSlotsForTargetSlate(meta, opts.targetSlateDate);
+  if (!slots.includes(SCOUT_SLOT_FIRST)) {
+    return opts.propsPosted === true || meta.propsPostedForTarget === true;
+  }
+  return scoutPullSlotForTick(meta, now, opts.targetSlateDate, opts.priorSlate) != null;
+}
+
+export function recordScoutPropsProbe(
+  meta: ScoutMetaFile,
+  now: Date,
+  creditsUsed: number,
+  opts: { apiCreditsRemaining?: number; targetSlateDate: string; propsPosted: boolean }
+): ScoutMetaFile {
+  const month = sydneyYmd(now).slice(0, 7);
+  const base = meta.month === month ? meta : emptyScoutMeta(now);
+  return {
+    ...base,
+    month,
+    creditsUsed: base.creditsUsed + creditsUsed,
+    lastPropsProbeAt: now.toISOString(),
+    propsPostedForTarget: opts.propsPosted,
+    apiCreditsRemaining: opts?.apiCreditsRemaining ?? base.apiCreditsRemaining,
+    pullSlotsTargetSlateDate: opts.targetSlateDate,
+  };
 }
 
 export function recordScoutPull(
   meta: ScoutMetaFile,
   now: Date,
   creditsUsed: number,
-  opts?: { apiCreditsRemaining?: number; slotId?: string }
+  opts?: {
+    apiCreditsRemaining?: number;
+    slotId?: string;
+    targetSlateDate?: string;
+    priorSlate?: SlateGame[];
+    openReason?: ScoutOpenReason;
+  }
 ): ScoutMetaFile {
   const month = sydneyYmd(now).slice(0, 7);
-  const base = meta.month === month ? meta : emptyScoutMeta(now);
-  const ymd = sydneyYmd(now);
-  const priorSlots = base.pullSlotsSydneyYmd === ymd ? (base.pullSlotsToday ?? []) : [];
-  const slotId = opts?.slotId ?? scoutPullSlotForTick(base, now) ?? SCOUT_FIRST_PULL_SLOT;
+  const base = meta.month === month ? migrateScoutMetaFields(meta) : emptyScoutMeta(now);
+  const target =
+    opts?.targetSlateDate ?? base.pullSlotsTargetSlateDate ?? sydneyYmd(now);
+  const priorSlots =
+    base.pullSlotsTargetSlateDate === target ? (base.pullSlotsToday ?? []) : [];
+  const slotId =
+    opts?.slotId ??
+    (opts?.priorSlate
+      ? scoutPullSlotForTick(base, now, target, opts.priorSlate)
+      : null) ??
+    SCOUT_SLOT_FIRST;
+
+  const openAt =
+    opts?.priorSlate?.length && !base.scoutOpenedAt
+      ? scoutWindowOpenAt(opts.priorSlate, now).toISOString()
+      : base.scoutOpenedAt;
 
   const next: ScoutMetaFile = {
     ...base,
@@ -135,9 +228,12 @@ export function recordScoutPull(
     pullCount: base.pullCount + 1,
     lastPullAt: now.toISOString(),
     lastCreditsPerPull: creditsUsed,
-    pullSlotsSydneyYmd: ymd,
+    pullSlotsTargetSlateDate: target,
     pullSlotsToday: priorSlots.includes(slotId) ? priorSlots : [...priorSlots, slotId],
     apiCreditsRemaining: opts?.apiCreditsRemaining ?? base.apiCreditsRemaining,
+    propsPostedForTarget: true,
+    scoutOpenedAt: openAt,
+    scoutOpenReason: opts?.openReason ?? base.scoutOpenReason,
   };
 
   if (next.creditsUsed >= SCOUT_MONTHLY_CAP_CREDITS) {

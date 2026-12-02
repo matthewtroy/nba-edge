@@ -1,28 +1,63 @@
 import { describe, expect, it } from "vitest";
-import { isScoutWindowSydney, scoutWindowOpenAtSydney } from "../lib/scout-window";
+import {
+  isScoutWindowOpen,
+  isScoutWindowSydney,
+  scoutWindowOpenAt,
+  scoutWindowOpenAtSydney,
+} from "../lib/scout-window";
 import type { SlateGame } from "../lib/types";
 
-describe("scout window", () => {
-  const game: SlateGame = {
-    id: "g1",
-    startTime: "2026-11-30T06:00:00.000Z",
-    startTimeSydney: "5:00 pm",
-    homeTeam: "A",
-    awayTeam: "B",
-    homeTeamId: "1",
-    awayTeamId: "2",
-    consensusTotal: 220,
-    consensusSpread: 0,
-    homeB2B: false,
-    awayB2B: false,
-    status: "final",
-  };
+const baseGame = (id: string, startTime: string, status: string): SlateGame => ({
+  id,
+  startTime,
+  startTimeSydney: "—",
+  homeTeam: "H",
+  awayTeam: "A",
+  homeTeamId: "1",
+  awayTeamId: "2",
+  homeB2B: false,
+  awayB2B: false,
+  status,
+  consensusTotal: 220,
+  consensusSpread: 0,
+});
 
-  it("opens by 4pm Sydney until 9:50pm", () => {
-    const openAt = scoutWindowOpenAtSydney(new Date("2026-11-30T05:00:00.000Z"), [game]);
-    const fivePm = new Date("2026-11-30T06:05:00.000Z");
-    expect(isScoutWindowSydney(fivePm, openAt)).toBe(true);
-    const tenPm = new Date("2026-11-30T11:05:00.000Z");
-    expect(isScoutWindowSydney(tenPm, openAt)).toBe(false);
+describe("scout window", () => {
+  it("does not open before the prior slate last game is final", () => {
+    const prior = [
+      baseGame("g1", "2026-12-02T06:00:00.000Z", "final"),
+      baseGame("g2", "2026-12-02T10:30:00.000Z", "in_progress"),
+    ];
+    const openAt = scoutWindowOpenAt(prior);
+    const beforeFallback = new Date("2026-12-02T11:00:00.000Z");
+    expect(isScoutWindowOpen(beforeFallback, prior)).toBe(false);
+    expect(openAt.getTime()).toBeGreaterThan(beforeFallback.getTime());
+  });
+
+  it("opens after last final on the prior slate until 9:50pm Sydney", () => {
+    const prior = [
+      baseGame("g1", "2026-12-02T06:00:00.000Z", "final"),
+      baseGame("g2", "2026-12-02T10:30:00.000Z", "final"),
+    ];
+    const openAt = scoutWindowOpenAt(prior);
+    const afterFinal = new Date("2026-12-02T10:35:00.000Z");
+    expect(isScoutWindowOpen(afterFinal, prior)).toBe(true);
+    expect(isScoutWindowSydney(afterFinal, openAt)).toBe(true);
+    const tenPm = new Date("2026-12-02T11:05:00.000Z");
+    expect(isScoutWindowOpen(tenPm, prior)).toBe(false);
+  });
+
+  it("opens at last tip+3h when finals unknown", () => {
+    const prior = [baseGame("g1", "2026-12-02T06:00:00.000Z", "scheduled")];
+    const openAt = scoutWindowOpenAt(prior);
+    expect(openAt.toISOString()).toBe(new Date("2026-12-02T09:00:00.000Z").toISOString());
+    expect(isScoutWindowOpen(new Date("2026-12-02T08:59:00.000Z"), prior)).toBe(false);
+    expect(isScoutWindowOpen(new Date("2026-12-02T09:01:00.000Z"), prior)).toBe(true);
+  });
+
+  it("legacy scoutWindowOpenAtSydney alias accepts prior slate", () => {
+    const prior = [baseGame("g1", "2026-11-30T06:00:00.000Z", "final")];
+    const openAt = scoutWindowOpenAtSydney(new Date(), prior);
+    expect(openAt.getTime()).toBeLessThan(Number.MAX_SAFE_INTEGER);
   });
 });

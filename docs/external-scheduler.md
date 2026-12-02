@@ -86,10 +86,10 @@ After **9:50pm Sydney**, any tick where the **next slate** folder has no `offici
 
 ## 8. Early odds scout (summary)
 
-- Window: **4:00pm Sydney** (or earlier when current slate last game is final) until **9:50pm** publish; AU bookies only (**bet365 is not in the Odds API** — scout Sportsbet / TAB / PointsBet / etc.).
+- Window: first pipeline tick after **all games on the prior slate are final** (ESPN live board; fallback **last tip + 3h**) until **9:50pm** Sydney publish; AU bookies only (**bet365 is not in the Odds API** — scout Sportsbet / TAB / PointsBet / etc.).
 - Draft output: `public/data/<slate>/draft-card.json` + `draft-playbook.json` on the **data** branch; visible only with `?admin=1` (**Draft · not published · as of HH:MM**).
-- Spacing: ~**80 credits/pull**; **first pull when props appear**, then ~**6:30pm** and ~**8:30pm** Sydney; **never more than 3** scout pulls per Sydney calendar day.
-- Budget: **6,000** scout credits per calendar month (`SCOUT_MONTHLY_CAP_CREDITS` in `lib/scout-budget.ts`); stop for the day if Odds API **`x-requests-remaining`** (last `odds-cache.json`) is **&lt; 3,000** regardless of scout cap.
+- Spacing: ~**80 credits/pull**; cheap **props probe** (events + one `player_points`) before each full pull; **first pull when props are posted**, then **mid-window** and **~90min before publish** (even spread, not fixed wall times); **never more than 3** full pulls per **target slate date**.
+- Budget: **7,200** scout credits per calendar month (`SCOUT_MONTHLY_CAP_CREDITS` in `lib/scout-budget.ts`); stop for the day if Odds API **`x-requests-remaining`** (last `odds-cache.json`) is **&lt; 3,000** regardless of scout cap.
 - Admin banner + `scout-meta.json`: scout used/cap and API credits remaining.
 
 See also `docs/injury-sweep-scheduler.md` for sweep piggyback behaviour.

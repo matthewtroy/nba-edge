@@ -9,7 +9,8 @@ import {
   EVENING_BACKUP_PUBLISH_SYDNEY,
 } from "./app-publish-time.js";
 import { inMissedPublishGuard } from "./evening-wait.js";
-import { isScoutWindowSydney, scoutWindowOpenAtSydney } from "./scout-window.js";
+import { isScoutWindowOpen } from "./scout-window.js";
+import type { SlateGame } from "./types.js";
 import {
   sydneyWallClock,
   isEveningPublishSlotSydney,
@@ -107,6 +108,11 @@ export type ExternalTickContext = {
   nextSlateMissingOfficial?: boolean;
   /** Scout budget allows another pull this month */
   scoutBudgetOk?: boolean;
+  /** Prior slate games (today Sydney) when known from data branch */
+  priorSlate?: SlateGame[];
+  priorSlateTipDate?: string;
+  targetSlateDate?: string;
+  scoutWindowOpenAt?: string;
 };
 
 /** After 9:50pm Sydney until publish window ends, force publish when card still missing. */
@@ -179,10 +185,7 @@ export function resolveCiRunModeFromWallClock(
     return o;
   }
 
-  if (
-    isScoutWindowSydney(now, scoutWindowOpenAtSydney(now)) &&
-    ctx.scoutBudgetOk !== false
-  ) {
+  if (isScoutWindowOpen(now, ctx.priorSlate ?? []) && ctx.scoutBudgetOk === true) {
     const o = empty();
     o.scout_mode = TRUE;
     o.skip_odds = FALSE;

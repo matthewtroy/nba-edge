@@ -1,12 +1,14 @@
 import path from "node:path";
 import { loadDataIndexFile } from "./index-guard.js";
 import { loadOfficialCard } from "./official-card.js";
+import { loadPersistedSlate, pipelineSydneyDates } from "./slate-retention.js";
 import {
   loadScoutMeta,
   readOddsCacheCreditsRemaining,
   shouldRunScoutThisTick,
+  scoutPropsProbeDue,
 } from "./scout-budget.js";
-import { scoutWindowOpenAtSydney, isScoutWindowSydney } from "./scout-window.js";
+import { isScoutWindowOpen, scoutWindowOpenAt } from "./scout-window.js";
 import type { ExternalTickContext } from "./ci-external-tick.js";
 
 /** Read data branch checkout for external tick mode (no network). */
@@ -18,11 +20,35 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
     const official = loadOfficialCard(path.join(dataRoot, next));
     nextSlateMissingOfficial = !official?.publishedAt;
   }
+
+  const { todayYmd } = pipelineSydneyDates(now);
+  const priorSlate = loadPersistedSlate(dataRoot, todayYmd);
+  const targetSlateDate = next;
+
   const scoutMeta = loadScoutMeta(dataRoot);
-  const openAt = scoutWindowOpenAtSydney(now);
   const apiRemaining = readOddsCacheCreditsRemaining(dataRoot);
-  const scoutBudgetOk =
-    isScoutWindowSydney(now, openAt) &&
-    shouldRunScoutThisTick(scoutMeta, now, apiRemaining);
-  return { nextSlateMissingOfficial, scoutBudgetOk };
+  const windowOpen = isScoutWindowOpen(now, priorSlate);
+  const openAt = scoutWindowOpenAt(priorSlate, now);
+  const propsPosted = scoutMeta.propsPostedForTarget === true;
+
+  const scoutTickOk =
+    windowOpen &&
+    targetSlateDate != null &&
+    (shouldRunScoutThisTick(scoutMeta, now, {
+      targetSlateDate,
+      priorSlate,
+      windowOpen,
+      apiCreditsRemaining: apiRemaining,
+      propsPosted,
+    }) ||
+      scoutPropsProbeDue(scoutMeta, now, targetSlateDate, windowOpen, propsPosted));
+
+  return {
+    nextSlateMissingOfficial,
+    scoutBudgetOk: windowOpen && scoutTickOk,
+    priorSlate,
+    priorSlateTipDate: todayYmd,
+    targetSlateDate,
+    scoutWindowOpenAt: windowOpen ? openAt.toISOString() : undefined,
+  };
 }

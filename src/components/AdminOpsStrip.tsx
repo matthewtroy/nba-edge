@@ -17,6 +17,11 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
   );
   const unapplied = data.meta.officialReportUnapplied;
 
+  const priorSlateForScout =
+    data.index?.nextSlateDate && data.selectedDate < data.index.nextSlateDate
+      ? data.slate
+      : [];
+
   const pipelineLines = adminPipelinePanelLines({
     selectedDate: data.selectedDate,
     index: data.index,
@@ -24,6 +29,7 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
     sweepMeta: data.sweepMeta ?? undefined,
     oddsCacheCreditsRemaining: data.oddsCacheCreditsRemaining,
     officialPublishedAt: data.officialCard?.publishedAt ?? null,
+    priorSlate: priorSlateForScout,
     now,
   });
 
