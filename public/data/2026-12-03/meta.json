@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T21:04:40.962Z",
+  "lastUpdated": "2026-12-02T21:19:52.460Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -30,6 +30,7 @@
     "T.J. McConnell (Indiana Pacers): no redistribution reasons on slate legs",
     "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
+    "Brandon Ingram (LA Clippers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
@@ -62,12 +63,12 @@
     "Sergio de Larrea out → Cooper Flagg boards",
     "Myles Turner out → Nate Ament boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_00PM.pdf",
-    "reportTime": "2026-12-02T21:00:00.000Z",
-    "rowsParsed": 109,
-    "rowsMatchedToSlate": 90
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_15PM.pdf",
+    "reportTime": "2026-12-02T21:15:00.000Z",
+    "rowsParsed": 114,
+    "rowsMatchedToSlate": 94
   },
   "pricedLegCounts": {
     "pts": {
@@ -78,10 +79,6 @@
       "total": 384,
       "priced": 255
     },
-    "ast": {
-      "total": 229,
-      "priced": 157
-    },
     "3pm": {
       "total": 440,
       "priced": 336
@@ -89,13 +86,17 @@
     "q1reb": {
       "total": 87,
       "priced": 0
+    },
+    "ast": {
+      "total": 229,
+      "priced": 157
     }
   },
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T21:04:41.104Z",
+    "ranAt": "2026-12-02T21:19:52.600Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -105,7 +106,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
         "pass": false,
