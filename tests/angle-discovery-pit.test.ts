@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
+import path from "path";
 import { discoveryHoldoutSplit } from "../lib/angle-discovery-split";
 import { filterLogsPointInTime } from "../lib/point-in-time-audit";
 import type { PlayerGameLog } from "../lib/types";
 import { DISCOVERY_AU_BOOKMAKERS } from "../lib/angle-discovery-price";
+import { REQUESTED_BASE_FAMILIES } from "../lib/angle-discovery-requested";
+import { familiesEmittedOnFixtureSlate } from "../lib/angle-discovery-fixture";
+import { runAngleDiscoveryAnalysis } from "../lib/angle-discovery-analysis";
 
 describe("angle discovery PIT + split", () => {
   it("discovery/holdout is earliest 2/3 vs latest 1/3", () => {
@@ -55,4 +59,23 @@ describe("angle discovery PIT + split", () => {
       expect.arrayContaining(["Sportsbet", "Ladbrokes", "Neds", "TAB", "PointsBet", "Betr"])
     );
   });
+
+  it("emits every requested base family on synthetic fixture slate", () => {
+    const seen = familiesEmittedOnFixtureSlate();
+    for (const f of REQUESTED_BASE_FAMILIES) {
+      expect(seen.has(f), `missing ${f} on fixture slate`).toBe(true);
+    }
+  });
+
+  it("history fixture slate scores PIT discovery without empty base families", () => {
+    const dataRoot = path.join(
+      __dirname,
+      "fixtures/history/2026-11-05/data-root"
+    );
+    const report = runAngleDiscoveryAnalysis(dataRoot, ["2026-11-05"], {
+      requireBaseFamilies: false,
+    });
+    expect(report.slateCount).toBe(1);
+    expect(report.totalLegRows).toBeGreaterThan(50);
+  }, 120_000);
 });

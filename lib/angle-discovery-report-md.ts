@@ -1,5 +1,6 @@
 import type { AngleDiscoveryReport } from "./angle-discovery-analysis.js";
 import type { FamilySplitStats, MultiCardStats } from "./angle-discovery-stats.js";
+import { REQUESTED_BASE_FAMILIES } from "./angle-discovery-requested.js";
 
 function pct(x: number): string {
   return `${(x * 100).toFixed(1)}%`;
@@ -25,6 +26,10 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
   ];
 
   const pitBlock = report.pitCitations.map((l) => `- ${l}`).join("\n");
+  const causeBlock = report.missingFamilyCauses
+    .map((c) => `- **${c.family}:** ${c.cause}`)
+    .join("\n");
+
   const nearMiss = [...report.families]
     .filter(
       (f) =>
@@ -58,6 +63,38 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
           )
           .join("\n");
 
+  const perSlateBlock = report.nearMissPerSlate.length
+    ? [
+        `### Per-slate ROI: \`${report.nearMissFamily}\``,
+        "",
+        "| Slate | Split | Legs | ROI |",
+        "|-------|-------|------|-----|",
+        ...report.nearMissPerSlate.map(
+          (r) => `| ${r.date} | ${r.split} | ${r.legs} | ${pct(r.roi)} |`
+        ),
+      ].join("\n")
+    : "";
+
+  const rowCountBlock = [
+    "| Family | Discovery legs | Holdout legs |",
+    "|--------|----------------|--------------|",
+    ...REQUESTED_BASE_FAMILIES.map((f) => {
+      const c = report.baseFamilyCounts.find((x) => x.family === f);
+      return `| ${f} | ${c?.discovery ?? 0} | ${c?.holdout ?? 0} |`;
+    }),
+  ].join("\n");
+
+  const priceBandBlock = report.priceBandView.length
+    ? [
+        "| Base family | Band | First rung only | Disc legs | Hold legs |",
+        "|-------------|------|-----------------|-----------|-----------|",
+        ...report.priceBandView.map(
+          (p) =>
+            `| ${p.baseFamily} | ${p.band.replace("price_band_", "")} | ${p.firstRungOnly ? "yes" : "all rungs"} | ${p.discoveryLegs} | ${p.holdoutLegs} |`
+        ),
+      ].join("\n")
+    : "_No price-band slices._";
+
   const multiBlock =
     report.multiCards.length === 0
       ? "_No 2/3-leg same-bookie multi samples for candidates._"
@@ -69,6 +106,8 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
           )
           .join("\n");
 
+  const appendix = [...report.families].sort((a, b) => b.holdoutRoi - a.holdoutRoi);
+
   return [
     "# Angle discovery (PIT offline)",
     "",
@@ -78,6 +117,10 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
     "",
     pitBlock,
     "",
+    "## Prior missing families (root causes)",
+    "",
+    causeBlock,
+    "",
     "## Time split",
     "",
     `- **Discovery** (${report.discoverySlates.length}): ${report.discoverySlates[0]} … ${report.discoverySlates[report.discoverySlates.length - 1]}`,
@@ -86,6 +129,14 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
     report.pitViolations.length
       ? `PIT audit warnings on **${report.pitViolations.length}** slates (non-fatal; see \`assertPointInTimeInputs\`).`
       : "All scored slates passed `assertPointInTimeInputs`.",
+    "",
+    "## Requested base family row counts",
+    "",
+    rowCountBlock,
+    "",
+    "## Price-band view (selected bases)",
+    "",
+    priceBandBlock,
     "",
     "## Families (holdout ROI sort, top 40)",
     "",
@@ -97,6 +148,8 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
     "",
     candBlock,
     "",
+    perSlateBlock,
+    "",
     "## Card check (same bookie, different games)",
     "",
     report.multiCards.length
@@ -104,9 +157,15 @@ export function formatAngleDiscoveryMarkdown(report: AngleDiscoveryReport): stri
         multiBlock
       : multiBlock,
     "",
+    "## Appendix — all families (holdout ROI sort)",
+    "",
+    "| Family | Disc legs | Disc HR | Disc impl | Disc ROI | Hold legs | Hold HR | Hold impl | Hold ROI | Hold ROI 90% CI |",
+    "|--------|-----------|---------|-----------|----------|-----------|---------|-----------|----------|-----------------|",
+    ...appendix.map(fmtRow),
+    "",
     "## Angle families exercised",
     "",
-    "Absence engine R1–R4 (`abs_engine_*`) and legacy R2–R4 (`abs_legacy_*`), `opp_absence`, `returning_fade`, volume (`volume_*`), `line_gap_model`, `price_*`, `context_*`, `form_hit_rate`, `stat_*`, and `combo_*` pairs/triples.",
+    "Absence engine R1–R4 (`abs_engine_*`) and legacy R1–R4 (`abs_legacy_*`), `opp_absence`, `returning_fade`, volume (`volume_*`), `line_gap_model`, `price_*`, `context_*`, `form_hit_rate`, `stat_*`, and `combo_*` pairs/triples.",
     "",
   ].join("\n");
 }

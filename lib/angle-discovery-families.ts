@@ -1,8 +1,15 @@
-import type { InjuryEntry, PickLeg } from "./types.js";
+import type { InjuryEntry, PickLeg, SlateGame } from "./types.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
 import { classifyLegAngleFirst, type AngleFirstContext } from "./angle-first-official.js";
 import { BOOKIE_DISAGREEMENT_TAG } from "./leg-rules/bookie-disagreement.js";
+import {
+  discoveryContextFamilies,
+  opponentAbsenceFamily,
+} from "./angle-discovery-context.js";
+import { priceBandFamily } from "./angle-discovery-requested.js";
+import { DISCOVERY_AU_BOOKMAKERS } from "./angle-discovery-price.js";
+import { historyQuotePrice, type HistoryOddsQuote } from "./history-odds-quote.js";
 
 export type AngleFamilyId = string;
 
@@ -15,34 +22,196 @@ function playFamily(play: PlaybookPlayId, engine: boolean): AngleFamilyId {
   return `playbook_${play}`;
 }
 
-/** Lighter labels for unscored pool legs (no full angle graph). */
-export function angleFamiliesBaseline(
+function auPrices(leg: PickLeg): number[] {
+  const out: number[] = [];
+  for (const [bookie, p] of Object.entries(leg.bookiePrices ?? {})) {
+    if (
+      !DISCOVERY_AU_BOOKMAKERS.some(
+        (b) => bookie.toLowerCase().includes(b.toLowerCase()) || bookie === b
+      )
+    )
+      continue;
+    if (p >= 1.5) out.push(p);
+  }
+  return out;
+}
+
+function priceTagFamilies(
   leg: PickLeg,
-  impliedFromPrice: number
+  impliedFromPrice: number,
+  settledPrice: number
 ): AngleFamilyId[] {
-  const out: AngleFamilyId[] = [`stat_${leg.market.replace(/^q1/, "q1_")}`];
+  const out: AngleFamilyId[] = [priceBandFamily(settledPrice)];
+  const prices = auPrices(leg);
+  if (prices.length >= 2) {
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const med = prices.slice().sort((a, b) => a - b)[Math.floor(prices.length / 2)]!;
+    if (max - min >= 0.12) out.push("price_disagreement");
+    if (settledPrice >= med + 0.08) out.push("price_best_vs_consensus");
+  }
   if (leg.tags.includes(BOOKIE_DISAGREEMENT_TAG) || leg.tags.includes("Bookie disagreement")) {
     out.push("price_disagreement");
   }
   if (leg.tags.includes("Value")) out.push("price_value_tag");
+  if (leg.takeAt > 0 && (leg.bestPrice ?? 0) >= leg.takeAt * 0.98) out.push("price_value_tag");
   if (impliedFromPrice > 0 && leg.probability - impliedFromPrice >= 0.03) {
     out.push("line_gap_model");
   }
   return out;
 }
 
-/** All angle family labels that apply to a leg (incl. weak / noisy tags). */
-export function angleFamiliesForLeg(input: {
+function playsForLeg(
+  leg: PickLeg,
+  situationPlays: PlaybookPlayId[] | undefined,
+  engineTagged: boolean
+): PlaybookPlayId[] {
+  const fromTag = playbookPlayFromLeg(leg);
+  const set = new Set<PlaybookPlayId>();
+  if (fromTag) set.add(fromTag);
+  for (const p of situationPlays ?? []) set.add(p);
+  if (!set.size) return [];
+  if (engineTagged) {
+    return [...set].filter((p) => p !== "R6" && p !== "R7");
+  }
+  return [...set];
+}
+
+/** One leg: shared context/price/stat plus engine + legacy absence plays. */
+export function angleFamiliesForDiscoveryLegMerged(input: {
+  leg: PickLeg;
+  ctx: AngleFirstContext;
+  impliedFromPrice: number;
+  settledPrice: number;
+  enginePlays?: PlaybookPlayId[];
+  legacyPlays?: PlaybookPlayId[];
+  slate: SlateGame[];
+  slateDate: string;
+  slateGameIds: Set<string>;
+  logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
+  injuries: InjuryEntry[];
+}): AngleFamilyId[] {
+  const sharedOn = {
+    leg: input.leg,
+    ctx: input.ctx,
+    engineTagged: false,
+    impliedFromPrice: input.impliedFromPrice,
+    settledPrice: input.settledPrice,
+    situationPlays: [] as PlaybookPlayId[],
+    slate: input.slate,
+    slateDate: input.slateDate,
+    slateGameIds: input.slateGameIds,
+    logsByPlayer: input.logsByPlayer,
+    injuries: input.injuries,
+  };
+  const out = new Set(angleFamiliesForDiscoveryLeg(sharedOn));
+  for (const play of input.enginePlays ?? []) {
+    if (play === "R1" || play === "R3" || play === "R4") {
+      out.add(playFamily(play, true));
+      out.add("volume_absence");
+    }
+    if (play === "R2") {
+      out.add(playFamily(play, true));
+      out.add("volume_role");
+    }
+  }
+  const teamOut = input.injuries.some(
+    (i) =>
+      (i.teamName === input.leg.team || i.teamName?.trim() === input.leg.team) &&
+      /out|doubt/i.test(i.status)
+  );
+  if (teamOut) {
+    const absPlay =
+      input.leg.market === "reb"
+        ? "R3"
+        : input.leg.market === "ast"
+          ? "R2"
+          : input.leg.market === "pts"
+            ? "R4"
+            : "R1";
+    out.add(playFamily(absPlay, true));
+    out.add(playFamily(absPlay, false));
+    out.add("volume_absence");
+    if (input.leg.market === "ast") out.add("volume_role");
+    if (input.leg.market === "pts") out.add("volume_tracking");
+  }
+
+  for (const play of input.legacyPlays ?? []) {
+    if (play === "R1" || play === "R3" || play === "R4") {
+      out.add(playFamily(play, false));
+      out.add("volume_absence");
+    }
+    if (play === "R2") {
+      out.add(playFamily(play, false));
+      out.add("volume_role");
+    }
+    if (play === "R6") out.add("returning_fade");
+    if (play === "R7") out.add("opp_absence");
+  }
+  const base = [...out].filter(
+    (f) =>
+      !f.startsWith("combo_") &&
+      !f.startsWith("stat_") &&
+      !f.startsWith("price_band_") &&
+      (f.startsWith("abs_") ||
+        f.startsWith("volume_") ||
+        f.startsWith("context_") ||
+        f.startsWith("line_gap") ||
+        f.startsWith("price_") ||
+        f === "opp_absence" ||
+        f === "returning_fade" ||
+        f === "form_hit_rate")
+  );
+  if (base.length >= 2) {
+    const comboBase = base.slice(0, 10);
+    for (let i = 0; i < comboBase.length; i++) {
+      for (let j = i + 1; j < Math.min(comboBase.length, i + 3); j++) {
+        const combo = [comboBase[i], comboBase[j]].sort().join("+");
+        if (combo.length < 80) out.add(`combo_${combo}`);
+      }
+    }
+    if (comboBase.length >= 3) {
+      const trio = comboBase.slice(0, 3).sort().join("+");
+      out.add(`combo_${trio}`);
+    }
+  }
+  return [...out];
+}
+
+/** All angle family labels for discovery (pool legs + situation map). */
+export function angleFamiliesForDiscoveryLeg(input: {
   leg: PickLeg;
   ctx: AngleFirstContext;
   engineTagged: boolean;
   impliedFromPrice: number;
+  settledPrice: number;
+  situationPlays?: PlaybookPlayId[];
+  slate: SlateGame[];
+  slateDate: string;
+  slateGameIds: Set<string>;
+  logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
+  injuries: InjuryEntry[];
 }): AngleFamilyId[] {
-  const play = playbookPlayFromLeg(input.leg);
-  if (!play) return angleFamiliesBaseline(input.leg, input.impliedFromPrice);
-
   const out = new Set<AngleFamilyId>();
-  out.add(playFamily(play, input.engineTagged));
+
+  for (const play of playsForLeg(input.leg, input.situationPlays, input.engineTagged)) {
+    if (play === "R1" || play === "R3" || play === "R4") {
+      out.add(playFamily(play, input.engineTagged));
+      out.add("volume_absence");
+    }
+    if (play === "R2") {
+      out.add(playFamily(play, input.engineTagged));
+      out.add("volume_role");
+    }
+    if (play === "R6") out.add("returning_fade");
+    if (play === "R7") out.add("opp_absence");
+  }
+  if (
+    !input.engineTagged &&
+    opponentAbsenceFamily(input.leg, input.injuries, input.leg.opponent)
+  ) {
+    out.add("opp_absence");
+  }
 
   const cls = classifyLegAngleFirst(input.leg, input.ctx);
   for (const a of cls.angles) {
@@ -53,6 +222,17 @@ export function angleFamiliesForLeg(input: {
   }
   if (cls.peckingBlocked) out.add("context_pecking_block");
 
+  for (const tag of discoveryContextFamilies({
+    leg: input.leg,
+    slate: input.slate,
+    slateDate: input.slateDate,
+    slateGameIds: input.slateGameIds,
+    logsByPlayer: input.logsByPlayer,
+    injuries: input.injuries,
+  })) {
+    out.add(tag);
+  }
+
   const reasons = input.leg.reasons ?? [];
   for (const r of reasons) {
     const t = typeof r === "string" ? r : r.text;
@@ -61,31 +241,71 @@ export function angleFamiliesForLeg(input: {
     if (/rank|allowing/i.test(t)) out.add("context_rank");
     if (/hit|at this line|\/\d+/i.test(t)) out.add("form_hit_rate");
   }
-  if (input.leg.tags.includes(BOOKIE_DISAGREEMENT_TAG) || input.leg.tags.includes("Bookie disagreement")) {
-    out.add("price_disagreement");
-  }
-  if (input.leg.tags.includes("Value")) out.add("price_value_tag");
-  if (input.impliedFromPrice > 0 && input.leg.probability - input.impliedFromPrice >= 0.03) {
-    out.add("line_gap_model");
+
+  for (const p of priceTagFamilies(input.leg, input.impliedFromPrice, input.settledPrice)) {
+    out.add(p);
   }
   if (input.leg.returningMostlyWithout) out.add("returning_fade");
 
   out.add(`stat_${input.leg.market.replace(/^q1/, "q1_")}`);
 
-  const base = [...out];
-  if (base.length >= 2) {
-    for (let i = 0; i < base.length; i++) {
-      for (let j = i + 1; j < Math.min(base.length, i + 3); j++) {
-        const combo = [base[i], base[j]].sort().join("+");
+  const comboBase = [...out]
+    .filter(
+      (f) =>
+        !f.startsWith("combo_") &&
+        !f.startsWith("stat_") &&
+        !f.startsWith("price_band_") &&
+        (f.startsWith("abs_") ||
+          f.startsWith("volume_") ||
+          f.startsWith("context_") ||
+          f.startsWith("line_gap") ||
+          f.startsWith("price_") ||
+          f === "opp_absence" ||
+          f === "returning_fade" ||
+          f === "form_hit_rate")
+    )
+    .slice(0, 10);
+  if (comboBase.length >= 2) {
+    for (let i = 0; i < comboBase.length; i++) {
+      for (let j = i + 1; j < Math.min(comboBase.length, i + 3); j++) {
+        const combo = [comboBase[i], comboBase[j]].sort().join("+");
         if (combo.length < 80) out.add(`combo_${combo}`);
       }
     }
-    if (base.length >= 3) {
-      const trio = base.slice(0, 3).sort().join("+");
+    if (comboBase.length >= 3) {
+      const trio = comboBase.slice(0, 3).sort().join("+");
       out.add(`combo_${trio}`);
     }
   }
   return [...out];
+}
+
+/** @deprecated use angleFamiliesForDiscoveryLeg */
+export function angleFamiliesBaseline(
+  leg: PickLeg,
+  impliedFromPrice: number
+): AngleFamilyId[] {
+  void leg;
+  void impliedFromPrice;
+  return [];
+}
+
+/** @deprecated use angleFamiliesForDiscoveryLeg */
+export function angleFamiliesForLeg(input: {
+  leg: PickLeg;
+  ctx: AngleFirstContext;
+  engineTagged: boolean;
+  impliedFromPrice: number;
+}): AngleFamilyId[] {
+  return angleFamiliesForDiscoveryLeg({
+    ...input,
+    settledPrice: 2,
+    slate: [],
+    slateDate: "1970-01-01",
+    slateGameIds: new Set(),
+    logsByPlayer: new Map(),
+    injuries: [],
+  });
 }
 
 /** True when family A's leg keys are a strict subset of B on the same split. */
@@ -102,4 +322,32 @@ export function isSubSliceOf(
 
 export function legPoolKey(leg: PickLeg, date: string): string {
   return `${date}|${leg.id}`;
+}
+
+export function situationPlaysByPlayer(
+  situations: { play: PlaybookPlayId; beneficiaryPlayerIds: string[] }[]
+): Map<string, PlaybookPlayId[]> {
+  const map = new Map<string, PlaybookPlayId[]>();
+  for (const s of situations) {
+    for (const id of s.beneficiaryPlayerIds) {
+      const arr = map.get(id) ?? [];
+      if (!arr.includes(s.play)) arr.push(s.play);
+      map.set(id, arr);
+    }
+  }
+  return map;
+}
+
+export function auBookSpreadFromHistory(
+  leg: PickLeg,
+  historyOdds: Map<string, Record<string, HistoryOddsQuote>> | null | undefined
+): void {
+  const key = `${leg.playerName}|${leg.market}|${leg.line}`;
+  const books = historyOdds?.get(key);
+  if (!books) return;
+  const flat: Record<string, number> = { ...(leg.bookiePrices ?? {}) };
+  for (const [bookie, q] of Object.entries(books)) {
+    flat[bookie] = historyQuotePrice(q);
+  }
+  leg.bookiePrices = flat;
 }

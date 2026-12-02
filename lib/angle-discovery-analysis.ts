@@ -2,7 +2,11 @@ import fs from "fs";
 import { backtest17SlateDates } from "./backtest-slate-range.js";
 import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
 import { pitInjurySnapshotForSlate } from "./backtest-pit-injuries.js";
-import { applyPlaybookTagsOffline } from "./playbook-offline-pool.js";
+import {
+  applyPlaybookTagsOffline,
+  rosterIdsByTeamOnSlate,
+} from "./playbook-offline-pool.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
 import {
   bootstrapStemPicksFromHistoryOdds,
   picksFromHistoryOddsMap,
@@ -30,31 +34,47 @@ import { setAbsenceAngleEngineOverride } from "./absence-angle-config.js";
 import { discoveryHoldoutSplit } from "./angle-discovery-split.js";
 import { discoveryBestAuPrice } from "./angle-discovery-price.js";
 import {
-  angleFamiliesBaseline,
-  angleFamiliesForLeg,
+  angleFamiliesForDiscoveryLegMerged,
+  auBookSpreadFromHistory,
   isSubSliceOf,
   legPoolKey,
+  situationPlaysByPlayer,
 } from "./angle-discovery-families.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { detectPlaybookSituations } from "./playbook/detect.js";
 import {
   summarizeFamilies,
   multiCardRoiForFamily,
+  familyRowCountMap,
+  summarizePriceBandView,
+  perSlateRoiForFamily,
   type LegRow,
   type FamilySplitStats,
   type MultiCardStats,
+  type PriceBandSlice,
+  type PerSlateRoiRow,
 } from "./angle-discovery-stats.js";
+import {
+  ANGLE_DISCOVERY_MISSING_CAUSES,
+  assertRequestedBaseFamiliesPresent,
+} from "./angle-discovery-requested.js";
+
 export type AngleDiscoveryReport = {
   generatedAt: string;
   slateCount: number;
   discoverySlates: string[];
   holdoutSlates: string[];
   pitCitations: string[];
+  missingFamilyCauses: typeof ANGLE_DISCOVERY_MISSING_CAUSES;
   totalFamilies: number;
   totalLegRows: number;
   families: FamilySplitStats[];
   candidates: FamilySplitStats[];
   multiCards: MultiCardStats[];
   pitViolations: { date: string; n: number }[];
+  baseFamilyCounts: { family: string; discovery: number; holdout: number }[];
+  priceBandView: PriceBandSlice[];
+  nearMissPerSlate: PerSlateRoiRow[];
+  nearMissFamily: string;
 };
 
 function pitInjuriesFast(dataRoot: string, date: string): InjuryEntry[] | null {
@@ -97,8 +117,34 @@ function loadCache(dataRoot: string): GameLogCacheFile {
   return JSON.parse(fromDataBranch("public/data/game-log-cache.json")) as GameLogCacheFile;
 }
 
-export function runAngleDiscoveryAnalysis(dataRoot: string): AngleDiscoveryReport {
-  const slateDates = backtest17SlateDates(dataRoot).sort();
+function firstRungIds(picks: import("./types.js").PickLeg[]): Set<string> {
+  const minLine = new Map<string, number>();
+  for (const p of picks) {
+    const k = `${p.playerId}|${p.market}`;
+    const prev = minLine.get(k);
+    if (prev == null || p.line < prev) minLine.set(k, p.line);
+  }
+  const first = new Set<string>();
+  for (const p of picks) {
+    const k = `${p.playerId}|${p.market}`;
+    if (minLine.get(k) === p.line) first.add(p.id);
+  }
+  return first;
+}
+
+const NEAR_MISS_FAMILY = "combo_abs_legacy_R4+stat_pts";
+
+export type AngleDiscoveryOptions = {
+  /** When false, skips the “all requested base families must have legs” guard (single-slate smoke). */
+  requireBaseFamilies?: boolean;
+};
+
+export function runAngleDiscoveryAnalysis(
+  dataRoot: string,
+  slateDatesOverride?: string[],
+  options?: AngleDiscoveryOptions
+): AngleDiscoveryReport {
+  const slateDates = (slateDatesOverride ?? backtest17SlateDates(dataRoot)).sort();
   const { discovery, holdout } = discoveryHoldoutSplit(slateDates);
   const discoverySet = new Set(discovery);
   const holdoutSet = new Set(holdout);
@@ -116,90 +162,111 @@ export function runAngleDiscoveryAnalysis(dataRoot: string): AngleDiscoveryRepor
     "Odds: `lib/history-odds-map.ts` `readHistoryOddsMap` → `public/data/history/<date>/odds.json`; price `lib/angle-discovery-price.ts` AU book subset ≥$1.50.",
     "Audit: `assertPointInTimeInputs` (L28–65) per slate before scoring.",
     "Game logs on slate: `pitScopedGameLogCache` in offline model path (`lib/model-calibration-offline.ts` ~257–258).",
+    "Playbook situations: `lib/playbook/detect.ts` `detectPlaybookSituations` + `situationPlaysByPlayer` in `lib/angle-discovery-families.ts` for `abs_engine_*` / `opp_absence` on offline pool.",
   ];
 
   const legRows: LegRow[] = [];
   const pitViolations: { date: string; n: number }[] = [];
   const familyKeys = new Map<string, Set<string>>();
 
-  for (const engineOn of [true, false] as const) {
-    applyBacktestPlaybookArm();
-    setAbsenceAngleEngineOverride(engineOn);
-    try {
-      for (const date of slateDates) {
-        const injuries = pitInjuriesFast(dataRoot, date);
-        if (!injuries) continue;
-        const historyOdds = readHistoryOddsMap(dataRoot, date);
-        if (!historyOdds?.size) continue;
-        const slate = readHistorySlate(dataRoot, date);
-        if (!slate?.length) continue;
+  applyBacktestPlaybookArm();
+  try {
+    for (const date of slateDates) {
+      const injuries = pitInjuriesFast(dataRoot, date);
+      if (!injuries) continue;
+      const historyOdds = readHistoryOddsMap(dataRoot, date);
+      if (!historyOdds?.size) continue;
+      const slate = readHistorySlate(dataRoot, date);
+      if (!slate?.length) continue;
 
-        const poolInput = {
-          slate,
-          historyOdds,
-          cache,
-          rootDir: BACKTEST_REPO_ROOT,
-          slateDate: date,
-        };
-        const picksStem = picksFromHistoryOddsMap(poolInput);
-        if (!picksStem.length) continue;
+      const poolInput = {
+        slate,
+        historyOdds,
+        cache,
+        rootDir: BACKTEST_REPO_ROOT,
+        slateDate: date,
+      };
+      const picksStem = picksFromHistoryOddsMap(poolInput);
+      if (!picksStem.length) continue;
 
-        const slateGameIds = new Set(slate.map((g) => g.id));
-        const pitLogs = buildPitLogsMap(logsByPlayer, date, slateGameIds);
-        const stems = bootstrapStemPicksFromHistoryOdds(poolInput);
-        const taggedStems = applyPlaybookTagsOffline({
-          picks: stems,
-          injuries,
-          logsByPlayer: pitLogs,
-          slate,
-          rootDir: BACKTEST_REPO_ROOT,
-          slateDate: date,
-        });
-        const playByPlayer = new Map<string, string>();
-        for (const s of taggedStems) {
-          const play = playbookPlayFromLeg(s);
-          if (play) playByPlayer.set(s.playerId, `playbook:${play}`);
-        }
-        const picks = picksStem.map((p) => {
-          const tag = playByPlayer.get(p.playerId);
-          if (!tag) return p;
-          const clone = structuredClone(p);
-          if (!clone.tags.includes(tag)) clone.tags.push(tag);
-          return clone;
-        });
-        const ctx = buildAngleFirstContext({
-          picks,
-          injuries,
-          logsByPlayer: pitLogs,
-        });
-        const pitCheck = assertPointInTimeInputs({
-          slateDate: date,
-          slate,
-          logsByPlayer: pitLogs,
-          injuries,
-          picks,
-        });
-        if (!pitCheck.ok) {
-          pitViolations.push({ date, n: pitCheck.violations.length });
-        }
+      const slateGameIds = new Set(slate.map((g) => g.id));
+      const pitLogs = buildPitLogsMap(logsByPlayer, date, slateGameIds);
+      const stems = bootstrapStemPicksFromHistoryOdds(poolInput);
+      const rosterIdsByTeam = rosterIdsByTeamOnSlate(slate, BACKTEST_REPO_ROOT);
+      const detectInput = {
+        injuries,
+        picks: stems,
+        logsByPlayer: pitLogs,
+        slate,
+        rosterIdsByTeam,
+        rootDir: BACKTEST_REPO_ROOT,
+        slateDate: date,
+      };
 
-        for (const leg of picks) {
-          const priced = discoveryBestAuPrice(leg, historyOdds);
-          if (!priced) continue;
-          const result = settleLegResult(date, leg, historyLegs, logsByPlayer);
-          if (!result) continue;
-          const implied = 1 / priced.price;
-          const families = playbookPlayFromLeg(leg)
-            ? angleFamiliesForLeg({
-                leg,
-                ctx,
-                engineTagged: engineOn,
-                impliedFromPrice: implied,
-              })
-            : angleFamiliesBaseline(leg, implied);
-          const hit = result === "hit";
-          const profit = hit ? priced.price - 1 : -1;
-          for (const family of families) {
+      setAbsenceAngleEngineOverride(true);
+      const playsEngine = situationPlaysByPlayer(detectPlaybookSituations(detectInput));
+      setAbsenceAngleEngineOverride(false);
+      const playsLegacy = situationPlaysByPlayer(detectPlaybookSituations(detectInput));
+      const stemTagged = applyPlaybookTagsOffline({
+        picks: stems,
+        injuries,
+        logsByPlayer: pitLogs,
+        slate,
+        rootDir: BACKTEST_REPO_ROOT,
+        slateDate: date,
+      });
+      for (const s of stemTagged) {
+        const play = playbookPlayFromLeg(s);
+        if (!play) continue;
+        const arr = playsLegacy.get(s.playerId) ?? [];
+        if (!arr.includes(play)) arr.push(play);
+        playsLegacy.set(s.playerId, arr);
+      }
+      setAbsenceAngleEngineOverride(null);
+
+      const picks = picksStem.map((p) => structuredClone(p));
+      for (const leg of picks) auBookSpreadFromHistory(leg, historyOdds);
+
+      const ctx = buildAngleFirstContext({
+        picks,
+        injuries,
+        logsByPlayer: pitLogs,
+      });
+      const pitCheck = assertPointInTimeInputs({
+        slateDate: date,
+        slate,
+        logsByPlayer: pitLogs,
+        injuries,
+        picks,
+      });
+      if (!pitCheck.ok) {
+        pitViolations.push({ date, n: pitCheck.violations.length });
+      }
+
+      const firstIds = firstRungIds(picks);
+
+      for (const leg of picks) {
+        const priced = discoveryBestAuPrice(leg, historyOdds);
+        if (!priced) continue;
+        const result = settleLegResult(date, leg, historyLegs, logsByPlayer);
+        if (!result) continue;
+        const implied = 1 / priced.price;
+        const hit = result === "hit";
+        const profit = hit ? priced.price - 1 : -1;
+        const families = angleFamiliesForDiscoveryLegMerged({
+          leg,
+          ctx,
+          impliedFromPrice: implied,
+          settledPrice: priced.price,
+          enginePlays: playsEngine.get(leg.playerId),
+          legacyPlays: playsLegacy.get(leg.playerId),
+          slate,
+          slateDate: date,
+          slateGameIds,
+          logsByPlayer: pitLogs,
+          injuries,
+        });
+        for (const family of families) {
             const key = legPoolKey(leg, date);
             const split = discoverySet.has(date) ? "discovery" : "holdout";
             const fk = `${family}|${split}`;
@@ -217,17 +284,22 @@ export function runAngleDiscoveryAnalysis(dataRoot: string): AngleDiscoveryRepor
               gameId: leg.gameId,
               bookie: priced.bookie,
               playerId: leg.playerId,
+              firstRung: firstIds.has(leg.id),
             });
-          }
         }
       }
-    } finally {
-      setAbsenceAngleEngineOverride(null);
-      clearBacktestArmOverrides();
     }
+  } finally {
+    setAbsenceAngleEngineOverride(null);
+    clearBacktestArmOverrides();
   }
 
   const families = summarizeFamilies(legRows, discoverySet, holdoutSet);
+  const rowMap = familyRowCountMap(families);
+  if (options?.requireBaseFamilies !== false) {
+    assertRequestedBaseFamiliesPresent(rowMap);
+  }
+
   const candidates = families.filter((f) => {
     if (f.discoveryLegs < 150 || f.holdoutLegs < 60) return false;
     if (f.discoveryRoi <= 0 || f.holdoutRoi <= 0) return false;
@@ -253,17 +325,32 @@ export function runAngleDiscoveryAnalysis(dataRoot: string): AngleDiscoveryRepor
     }
   }
 
+  const baseFamilyCounts = [...rowMap.entries()]
+    .filter(([f]) => !f.startsWith("combo_") && !f.startsWith("stat_"))
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([family, c]) => ({ family, discovery: c.discovery, holdout: c.holdout }));
+
+  const nearMissPerSlate = perSlateRoiForFamily(
+    legRows.filter((r) => r.family === NEAR_MISS_FAMILY),
+    discoverySet
+  );
+
   return {
     generatedAt: new Date().toISOString(),
     slateCount: slateDates.length,
     discoverySlates: discovery,
     holdoutSlates: holdout,
     pitCitations,
+    missingFamilyCauses: ANGLE_DISCOVERY_MISSING_CAUSES,
     totalFamilies: families.length,
     totalLegRows: legRows.length,
     families,
     candidates,
     multiCards,
     pitViolations,
+    baseFamilyCounts,
+    priceBandView: summarizePriceBandView(legRows, discoverySet, holdoutSet),
+    nearMissPerSlate,
+    nearMissFamily: NEAR_MISS_FAMILY,
   };
 }

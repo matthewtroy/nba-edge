@@ -8,6 +8,22 @@ export type LegRow = {
   gameId: string;
   bookie: string;
   playerId: string;
+  firstRung: boolean;
+};
+
+export type PriceBandSlice = {
+  baseFamily: string;
+  band: string;
+  firstRungOnly: boolean;
+  discoveryLegs: number;
+  holdoutLegs: number;
+};
+
+export type PerSlateRoiRow = {
+  date: string;
+  split: "discovery" | "holdout";
+  legs: number;
+  roi: number;
 };
 
 export type FamilySplitStats = {
@@ -171,4 +187,84 @@ export function multiCardRoiForFamily(
     holdoutMultis: h.n,
     holdoutRoi: h.roi,
   };
+}
+
+export function perSlateRoiForFamily(
+  rows: LegRow[],
+  discoveryDates: Set<string>
+): PerSlateRoiRow[] {
+  const byDate = new Map<string, LegRow[]>();
+  for (const r of rows) {
+    const arr = byDate.get(r.date) ?? [];
+    arr.push(r);
+    byDate.set(r.date, arr);
+  }
+  const out: PerSlateRoiRow[] = [];
+  for (const [date, legs] of byDate) {
+    out.push({
+      date,
+      split: discoveryDates.has(date) ? "discovery" : "holdout",
+      legs: legs.length,
+      roi: roiFromRows(legs),
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const PRICE_VIEW_BASES = [
+  "abs_legacy_R4",
+  "abs_engine_R4",
+  "line_gap_model",
+  "stat_pts",
+  "opp_absence",
+  "volume_absence",
+] as const;
+
+export function summarizePriceBandView(
+  rows: LegRow[],
+  discoveryDates: Set<string>,
+  holdoutDates: Set<string>
+): PriceBandSlice[] {
+
+  const out: PriceBandSlice[] = [];
+  const bands = ["price_band_1p50_2", "price_band_2_3", "price_band_3_5", "price_band_5_plus"];
+  for (const base of PRICE_VIEW_BASES) {
+    const baseRows = rows.filter((r) => r.family === base);
+    if (!baseRows.length) continue;
+    for (const band of bands) {
+      for (const firstOnly of [true, false] as const) {
+        const slice = baseRows.filter((r) => {
+          const rowBand =
+            r.price < 2
+              ? "price_band_1p50_2"
+              : r.price < 3
+                ? "price_band_2_3"
+                : r.price < 5
+                  ? "price_band_3_5"
+                  : "price_band_5_plus";
+          if (rowBand !== band) return false;
+          return firstOnly ? r.firstRung : true;
+        });
+        if (!slice.length) continue;
+        out.push({
+          baseFamily: base,
+          band,
+          firstRungOnly: firstOnly,
+          discoveryLegs: slice.filter((r) => discoveryDates.has(r.date)).length,
+          holdoutLegs: slice.filter((r) => holdoutDates.has(r.date)).length,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+export function familyRowCountMap(
+  families: FamilySplitStats[]
+): Map<string, { discovery: number; holdout: number }> {
+  const m = new Map<string, { discovery: number; holdout: number }>();
+  for (const f of families) {
+    m.set(f.family, { discovery: f.discoveryLegs, holdout: f.holdoutLegs });
+  }
+  return m;
 }
