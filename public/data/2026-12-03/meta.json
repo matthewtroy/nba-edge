@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-02T12:25:17.598Z",
-  "oddsLastPulled": "2026-12-02T12:23:36.049Z",
+  "lastUpdated": "2026-12-02T12:35:26.616Z",
+  "oddsLastPulled": "2026-12-02T12:33:05.368Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -43,34 +43,38 @@
   ],
   "modelSanityChecked": 146,
   "modelSanityFailures": 19,
-  "formGuardExcludedCount": 370,
+  "formGuardExcludedCount": 371,
   "gameOddsPriceAge": {
-    "401910076": "Prices from 11:23 pm",
-    "401910077": "Prices from 11:23 pm",
-    "401910078": "Prices from 11:23 pm",
-    "401910079": "Prices from 11:23 pm",
-    "401910080": "Prices from 11:23 pm",
-    "401910081": "Prices from 11:23 pm",
-    "401910082": "Prices from 11:23 pm",
-    "401910083": "Prices from 11:23 pm",
-    "401910084": "Prices from 11:23 pm",
-    "401910085": "Prices from 11:23 pm",
-    "401910088": "Prices from 11:23 pm"
+    "401910076": "Prices from 11:33 pm",
+    "401910077": "Prices from 11:33 pm",
+    "401910078": "Prices from 11:33 pm",
+    "401910079": "Prices from 11:33 pm",
+    "401910080": "Prices from 11:33 pm",
+    "401910081": "Prices from 11:33 pm",
+    "401910082": "Prices from 11:33 pm",
+    "401910083": "Prices from 11:33 pm",
+    "401910084": "Prices from 11:33 pm",
+    "401910085": "Prices from 11:33 pm",
+    "401910088": "Prices from 11:33 pm"
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Sergio de Larrea out → Naji Marshall boards",
+    "Sergio de Larrea out → Cooper Flagg boards",
     "Myles Turner out → Nate Ament boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_15AM.pdf",
-    "reportTime": "2026-12-02T12:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_30AM.pdf",
+    "reportTime": "2026-12-02T12:30:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
+    "reb": {
+      "total": 376,
+      "priced": 251
+    },
     "pts": {
       "total": 416,
       "priced": 332
@@ -83,10 +87,6 @@
       "total": 447,
       "priced": 338
     },
-    "reb": {
-      "total": 375,
-      "priced": 251
-    },
     "q1reb": {
       "total": 89,
       "priced": 0
@@ -96,7 +96,7 @@
   "q1MarketsBookies": [],
   "q1MarketsNote": "Q1 markets: off: no AU bookie",
   "spotCheck": {
-    "ranAt": "2026-12-02T12:25:17.708Z",
+    "ranAt": "2026-12-02T12:35:26.718Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
