@@ -5,14 +5,12 @@
     "teamId": "4",
     "teamName": "Chicago Bulls",
     "gameId": "401910087",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-02T14:57Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-12-02T14:57:00.000Z",
-    "statusChangedAt": "2026-12-02T14:57:00.000Z"
+    "status": "Probable",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-02T20:15:00.000Z",
+    "reportTime": "2026-12-02T20:15:00.000Z",
+    "statusChangedAt": "2026-12-02T20:15:00.000Z",
+    "firstObservedAt": "2026-12-02T14:57:00.000Z"
   },
   {
     "playerId": "2595516",
@@ -21,13 +19,11 @@
     "teamName": "Chicago Bulls",
     "gameId": "401910087",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-30T20:39Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ],
-    "firstObservedAt": "2026-11-30T20:39:00.000Z",
-    "statusChangedAt": "2026-11-30T20:39:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-12-02T20:15:00.000Z",
+    "reportTime": "2026-12-02T20:15:00.000Z",
+    "statusChangedAt": "2026-11-30T20:39:00.000Z",
+    "firstObservedAt": "2026-11-30T20:39:00.000Z"
   },
   {
     "playerId": "5095151",
@@ -36,16 +32,13 @@
     "teamName": "Chicago Bulls",
     "gameId": "401910087",
     "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-11-12T21:35Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ],
-    "firstObservedAt": "2026-11-12T21:35:00.000Z",
-    "statusChangedAt": "2026-11-12T21:35:00.000Z"
+    "source": "NBA Official",
+    "updatedAt": "2026-12-02T20:15:00.000Z",
+    "reportTime": "2026-12-02T20:15:00.000Z",
+    "statusChangedAt": "2026-11-12T21:35:00.000Z",
+    "firstObservedAt": "2026-11-12T21:35:00.000Z"
   },
   {
-    "playerId": "3992",
     "playerName": "James Harden",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
@@ -60,7 +53,6 @@
     "statusChangedAt": "2026-12-02T14:55:00.000Z"
   },
   {
-    "playerId": "4702134",
     "playerName": "Norchad Omier",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
@@ -71,19 +63,10 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3992",
-        "playerName": "James Harden",
-        "stat": "ast",
-        "delta": 1.6
-      }
-    ],
     "firstObservedAt": "2026-12-01T19:07:00.000Z",
     "statusChangedAt": "2026-12-01T19:07:00.000Z"
   },
   {
-    "playerId": "5106268",
     "playerName": "Nae'Qwan Tomlin",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
@@ -98,7 +81,6 @@
     "statusChangedAt": "2026-11-30T18:16:00.000Z"
   },
   {
-    "playerId": "4432158",
     "playerName": "Evan Mobley",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
@@ -113,7 +95,6 @@
     "statusChangedAt": "2026-11-30T18:11:00.000Z"
   },
   {
-    "playerId": "4066211",
     "playerName": "Robert Williams III",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -128,7 +109,6 @@
     "statusChangedAt": "2026-12-02T14:58:00.000Z"
   },
   {
-    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -143,7 +123,6 @@
     "statusChangedAt": "2026-12-02T14:58:00.000Z"
   },
   {
-    "playerId": "4706557",
     "playerName": "Chris Youngblood",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -158,7 +137,6 @@
     "statusChangedAt": "2026-12-02T02:18:00.000Z"
   },
   {
-    "playerId": "6606",
     "playerName": "Damian Lillard",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -169,37 +147,10 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "4066211",
-        "playerName": "Robert Williams III",
-        "stat": "pts",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4066211",
-        "playerName": "Robert Williams III",
-        "stat": "reb",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4706557",
-        "playerName": "Chris Youngblood",
-        "stat": "pts",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4703889",
-        "playerName": "Jayson Kent",
-        "stat": "pts",
-        "delta": 1
-      }
-    ],
     "firstObservedAt": "2026-12-01T00:21:00.000Z",
     "statusChangedAt": "2026-12-01T00:21:00.000Z"
   },
   {
-    "playerId": "4578893",
     "playerName": "Vit Krejci",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -214,7 +165,6 @@
     "statusChangedAt": "2026-11-11T19:56:00.000Z"
   },
   {
-    "playerId": "4914336",
     "playerName": "Shaedon Sharpe",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -229,7 +179,6 @@
     "statusChangedAt": "2026-08-24T20:23:00.000Z"
   },
   {
-    "playerId": "3133602",
     "playerName": "Svi Mykhailiuk",
     "teamId": "26",
     "teamName": "Utah Jazz",
@@ -244,7 +193,6 @@
     "statusChangedAt": "2026-12-02T14:59:00.000Z"
   },
   {
-    "playerId": "4432811",
     "playerName": "Josh Green",
     "teamId": "26",
     "teamName": "Utah Jazz",
@@ -259,7 +207,6 @@
     "statusChangedAt": "2026-12-02T14:57:00.000Z"
   },
   {
-    "playerId": "4066336",
     "playerName": "Lauri Markkanen",
     "teamId": "26",
     "teamName": "Utah Jazz",
@@ -274,7 +221,6 @@
     "statusChangedAt": "2026-11-11T18:22:00.000Z"
   },
   {
-    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",
@@ -289,7 +235,6 @@
     "statusChangedAt": "2026-10-27T19:25:00.000Z"
   },
   {
-    "playerId": "5105841",
     "playerName": "Felix Okpara",
     "teamId": "27",
     "teamName": "Washington Wizards",
@@ -304,7 +249,6 @@
     "statusChangedAt": "2026-11-29T22:24:00.000Z"
   },
   {
-    "playerId": "4997537",
     "playerName": "Tristan Vukcevic",
     "teamId": "27",
     "teamName": "Washington Wizards",
@@ -319,7 +263,6 @@
     "statusChangedAt": "2026-11-23T22:10:00.000Z"
   },
   {
-    "playerId": "4432907",
     "playerName": "Justin Champagnie",
     "teamId": "27",
     "teamName": "Washington Wizards",
@@ -334,7 +277,6 @@
     "statusChangedAt": "2026-10-28T18:38:00.000Z"
   },
   {
-    "playerId": "4606840",
     "playerName": "Jamir Watkins",
     "teamId": "27",
     "teamName": "Washington Wizards",
@@ -347,5 +289,31 @@
     ],
     "firstObservedAt": "2026-07-30T20:11:00.000Z",
     "statusChangedAt": "2026-07-30T20:11:00.000Z"
+  },
+  {
+    "playerId": "5105555",
+    "playerName": "Tobe Awaka",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "gameId": "401910087",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-02T20:15:00.000Z",
+    "reportTime": "2026-12-02T20:15:00.000Z",
+    "firstObservedAt": "2026-12-02T20:15:00.000Z",
+    "statusChangedAt": "2026-12-02T20:15:00.000Z"
+  },
+  {
+    "playerId": "4898010",
+    "playerName": "Jaylin Sellers",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "gameId": "401910087",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-02T20:15:00.000Z",
+    "reportTime": "2026-12-02T20:15:00.000Z",
+    "firstObservedAt": "2026-12-02T20:15:00.000Z",
+    "statusChangedAt": "2026-12-02T20:15:00.000Z"
   }
 ]
