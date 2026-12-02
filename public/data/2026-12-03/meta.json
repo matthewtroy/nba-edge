@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T05:03:46.991Z",
+  "lastUpdated": "2026-12-02T05:19:47.451Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -88,8 +88,8 @@
     "Sean Pedulla (Sacramento Kings): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 154,
-  "modelSanityFailures": 25,
-  "formGuardExcludedCount": 376,
+  "modelSanityFailures": 26,
+  "formGuardExcludedCount": 400,
   "gameOddsPriceAge": {
     "401910076": "Prices from 1:17 am",
     "401910077": "Prices from 1:17 am",
@@ -105,26 +105,26 @@
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
-    "Spencer Jones out → Nikola Jokic +3.0 pts"
+    "Spencer Jones out → Jamal Murray +4.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
-    "reportTime": "2026-12-02T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15AM.pdf",
+    "reportTime": "2026-12-02T05:15:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 428,
+      "total": 451,
       "priced": 0
     },
     "reb": {
-      "total": 364,
+      "total": 365,
       "priced": 0
     },
     "ast": {
-      "total": 245,
+      "total": 251,
       "priced": 0
     },
     "3pm": {
@@ -132,12 +132,12 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 86,
+      "total": 93,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-02T05:03:47.100Z",
+    "ranAt": "2026-12-02T05:19:47.569Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -147,7 +147,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
       },
       "lac_beal": {
         "pass": true,

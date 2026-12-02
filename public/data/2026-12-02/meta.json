@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T05:03:35.643Z",
+  "lastUpdated": "2026-12-02T05:19:31.671Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -64,8 +64,8 @@
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 45,
-  "modelSanityFailures": 32,
-  "formGuardExcludedCount": 97,
+  "modelSanityFailures": 31,
+  "formGuardExcludedCount": 116,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -78,29 +78,29 @@
   },
   "slateTipDate": "2026-12-02",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
-    "reportTime": "2026-12-02T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15AM.pdf",
+    "reportTime": "2026-12-02T05:15:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
-    "pts": {
-      "total": 129,
-      "priced": 81
-    },
     "reb": {
-      "total": 90,
-      "priced": 55
+      "total": 103,
+      "priced": 62
+    },
+    "pts": {
+      "total": 137,
+      "priced": 84
     },
     "3pm": {
-      "total": 101,
-      "priced": 70
+      "total": 104,
+      "priced": 72
     },
     "ast": {
-      "total": 46,
-      "priced": 29
+      "total": 60,
+      "priced": 38
     },
     "q1reb": {
       "total": 20,
@@ -114,7 +114,7 @@
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T05:03:35.708Z",
+    "ranAt": "2026-12-02T05:19:31.755Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -128,7 +128,7 @@
       },
       "lac_beal": {
         "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Gradey Dick Δ=15.3"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Kobe Sanders Δ=24.3"
       },
       "nyk_hart": {
         "pass": false,
