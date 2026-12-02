@@ -44,7 +44,7 @@
         "TABtouch": 1.96,
         "Ladbrokes": 2.02,
         "Neds": 2.02,
-        "PointsBet": 2,
+        "PointsBet": 2.05,
         "Unibet": 1.94,
         "Betr": 2.1,
         "Picklebet": 2.1,
@@ -70,14 +70,14 @@
       "buildBookie": "TAB",
       "buildBookieTotal": 3.55,
       "bestBookie": "PointsBet",
-      "bestBookieTotal": 3.91,
+      "bestBookieTotal": 3.81,
       "bookieTotals": {
         "Sportsbet": 3.59,
         "TAB": 3.55,
         "Ladbrokes": 3.95,
         "Neds": 3.95,
-        "PointsBet": 3.91,
-        "Betr": 3.56,
+        "PointsBet": 3.81,
+        "Betr": 3.5,
         "Picklebet": 3.42,
         "Bet Right": 3.42
       },
@@ -153,7 +153,8 @@
           "gameId": "401910083",
           "status": "included",
           "legs": [
-            "4594327-pts-10"
+            "4594327-pts-10",
+            "3155942-reb-10"
           ]
         },
         {
@@ -163,7 +164,7 @@
           "excludedReason": "Not offered: MIN @ LAC"
         }
       ],
-      "summary": "8 games @ TAB (3 games @ 1 leg — no clash-free pair)",
+      "summary": "8 games @ TAB (2 games @ 1 leg — no clash-free pair)",
       "cardTier": "bronze"
     },
     {
@@ -177,16 +178,16 @@
       "combinedFairPrice": 2.05,
       "combinedTakeAt": 2.21,
       "buildBookie": "Betr",
-      "buildBookieTotal": 3.63,
+      "buildBookieTotal": 3.71,
       "bestBookie": "Betr",
-      "bestBookieTotal": 3.63,
+      "bestBookieTotal": 3.71,
       "bookieTotals": {
         "Sportsbet": 3.6,
         "TAB": 2.84,
         "Ladbrokes": 3.31,
         "Neds": 3.31,
         "PointsBet": 3.26,
-        "Betr": 3.63,
+        "Betr": 3.71,
         "Picklebet": 3.71,
         "Bet Right": 3.71
       },
@@ -198,25 +199,25 @@
       "label": "Longshot",
       "legs": [
         "4683778-pts-15",
-        "4066218-pts-10",
+        "4397424-pts-10",
         "4712849-pts-15"
       ],
-      "combinedProbability": 0.15382329300000003,
-      "combinedFairPrice": 6.5,
-      "combinedTakeAt": 7.02,
+      "combinedProbability": 0.20643823200000003,
+      "combinedFairPrice": 4.84,
+      "combinedTakeAt": 5.23,
       "buildBookie": "Betr",
-      "buildBookieTotal": 18.45,
+      "buildBookieTotal": 13.84,
       "bestBookie": "Betr",
-      "bestBookieTotal": 18.45,
+      "bestBookieTotal": 13.84,
       "bookieTotals": {
-        "Sportsbet": 18.19,
-        "TAB": 14.34,
-        "Ladbrokes": 15.52,
-        "Neds": 15.52,
-        "PointsBet": 15.96,
-        "Betr": 18.45,
-        "Picklebet": 18.45,
-        "Bet Right": 18.45
+        "Sportsbet": 12.47,
+        "TAB": 8.32,
+        "Ladbrokes": 10.81,
+        "Neds": 10.81,
+        "PointsBet": 11.61,
+        "Betr": 13.84,
+        "Picklebet": 13.84,
+        "Bet Right": 13.84
       },
       "summary": "3 legs · EV-ranked @ Betr",
       "cardTier": "bronze"

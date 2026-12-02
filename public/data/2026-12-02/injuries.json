@@ -86,6 +86,26 @@
     "adminFlags": [
       "Awaiting official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "2595516",
+        "playerName": "Norman Powell",
+        "stat": "pts",
+        "delta": 1.8
+      },
+      {
+        "playerId": "5095151",
+        "playerName": "Caleb Wilson",
+        "stat": "reb",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5095151",
+        "playerName": "Caleb Wilson",
+        "stat": "pts",
+        "delta": 1.2
+      }
+    ],
     "firstObservedAt": "2026-12-01T23:18:00.000Z",
     "statusChangedAt": "2026-12-01T23:18:00.000Z"
   },
@@ -462,6 +482,26 @@
     "updatedAt": "2026-11-23T23:07Z",
     "adminFlags": [
       "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "2991070",
+        "playerName": "Jerami Grant",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4431785",
+        "playerName": "Scotty Pippen Jr.",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "5105550",
+        "playerName": "GG Jackson",
+        "stat": "pts",
+        "delta": 0.8
+      }
     ],
     "firstObservedAt": "2026-11-23T23:07:00.000Z",
     "statusChangedAt": "2026-11-23T23:07:00.000Z"
@@ -956,19 +996,19 @@
         "playerId": "4277961",
         "playerName": "Jaren Jackson Jr.",
         "stat": "pts",
-        "delta": 3.1
+        "delta": 3
+      },
+      {
+        "playerId": "4277919",
+        "playerName": "Mo Bamba",
+        "stat": "pts",
+        "delta": 1.1
       },
       {
         "playerId": "4066336",
         "playerName": "Lauri Markkanen",
         "stat": "reb",
         "delta": 1.1
-      },
-      {
-        "playerId": "4277919",
-        "playerName": "Mo Bamba",
-        "stat": "pts",
-        "delta": 1
       },
       {
         "playerId": "4683766",
@@ -991,20 +1031,6 @@
     "updatedAt": "2026-11-11T18:22Z",
     "adminFlags": [
       "Awaiting official report"
-    ],
-    "teammateEffects": [
-      {
-        "playerId": "4277961",
-        "playerName": "Jaren Jackson Jr.",
-        "stat": "pts",
-        "delta": 4.3
-      },
-      {
-        "playerId": "4277961",
-        "playerName": "Jaren Jackson Jr.",
-        "stat": "reb",
-        "delta": 1.1
-      }
     ],
     "firstObservedAt": "2026-11-11T18:22:00.000Z",
     "statusChangedAt": "2026-11-11T18:22:00.000Z"
