@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-02T10:18:59.205Z",
-  "oddsLastPulled": "2026-12-02T09:18:03.584Z",
+  "lastUpdated": "2026-12-02T10:26:39.514Z",
+  "oddsLastPulled": "2026-12-02T10:24:54.236Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -90,19 +90,19 @@
   ],
   "modelSanityChecked": 154,
   "modelSanityFailures": 26,
-  "formGuardExcludedCount": 380,
+  "formGuardExcludedCount": 381,
   "gameOddsPriceAge": {
-    "401910076": "Prices from 8:18 pm",
-    "401910077": "Prices from 8:18 pm",
-    "401910078": "Prices from 8:18 pm",
-    "401910079": "Prices from 8:18 pm",
-    "401910080": "Prices from 8:18 pm",
-    "401910081": "Prices from 8:18 pm",
-    "401910082": "Prices from 8:18 pm",
-    "401910083": "Prices from 8:18 pm",
-    "401910084": "Prices from 8:18 pm",
-    "401910085": "Prices from 8:18 pm",
-    "401910088": "Prices from 8:18 pm"
+    "401910076": "Prices from 9:24 pm",
+    "401910077": "Prices from 9:24 pm",
+    "401910078": "Prices from 9:24 pm",
+    "401910079": "Prices from 9:24 pm",
+    "401910080": "Prices from 9:24 pm",
+    "401910081": "Prices from 9:24 pm",
+    "401910082": "Prices from 9:24 pm",
+    "401910083": "Prices from 9:24 pm",
+    "401910084": "Prices from 9:24 pm",
+    "401910085": "Prices from 9:24 pm",
+    "401910088": "Prices from 9:24 pm"
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
@@ -120,6 +120,10 @@
       "total": 450,
       "priced": 360
     },
+    "reb": {
+      "total": 372,
+      "priced": 255
+    },
     "ast": {
       "total": 266,
       "priced": 179
@@ -128,17 +132,16 @@
       "total": 456,
       "priced": 353
     },
-    "reb": {
-      "total": 371,
-      "priced": 251
-    },
     "q1reb": {
       "total": 94,
       "priced": 0
     }
   },
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 markets: off: no AU bookie",
   "spotCheck": {
-    "ranAt": "2026-12-02T10:18:59.307Z",
+    "ranAt": "2026-12-02T10:26:39.649Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
