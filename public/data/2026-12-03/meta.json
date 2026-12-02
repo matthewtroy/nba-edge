@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T18:34:14.777Z",
+  "lastUpdated": "2026-12-02T18:49:52.956Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -26,8 +26,9 @@
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
     "Tyrese Haliburton (Indiana Pacers): no redistribution reasons on slate legs",
+    "T.J. McConnell (Indiana Pacers): no redistribution reasons on slate legs",
+    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
@@ -42,12 +43,14 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Malik Dia (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Bennedict Mathurin (New Orleans Pelicans): no redistribution reasons on slate legs",
+    "Herbert Jones (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Julian Reese (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs"
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 148,
-  "modelSanityFailures": 23,
-  "formGuardExcludedCount": 379,
+  "modelSanityChecked": 146,
+  "modelSanityFailures": 26,
+  "formGuardExcludedCount": 385,
   "gameOddsPriceAge": {
     "401910076": "Prices from 11:49 pm",
     "401910077": "Prices from 11:49 pm",
@@ -64,43 +67,43 @@
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Sergio de Larrea out → Naji Marshall boards",
+    "Sergio de Larrea out → Daniel Gafford boards",
     "Dejounte Murray out → Jeremiah Fears boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_30PM.pdf",
-    "reportTime": "2026-12-02T18:30:00.000Z",
-    "rowsParsed": 89,
-    "rowsMatchedToSlate": 81
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_45PM.pdf",
+    "reportTime": "2026-12-02T18:45:00.000Z",
+    "rowsParsed": 92,
+    "rowsMatchedToSlate": 84
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 409,
-      "priced": 327
+      "total": 407,
+      "priced": 329
     },
     "reb": {
       "total": 384,
       "priced": 255
     },
+    "ast": {
+      "total": 229,
+      "priced": 157
+    },
     "3pm": {
-      "total": 445,
+      "total": 440,
       "priced": 336
     },
     "q1reb": {
-      "total": 88,
+      "total": 87,
       "priced": 0
-    },
-    "ast": {
-      "total": 231,
-      "priced": 157
     }
   },
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T18:34:14.892Z",
+    "ranAt": "2026-12-02T18:49:53.098Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
