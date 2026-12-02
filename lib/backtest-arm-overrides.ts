@@ -5,6 +5,7 @@ import {
   setMinutesForecastLiveOverride,
 } from "./minutes-forecast-config.js";
 import { setPlaybookBacktestOverride } from "./playbook/config.js";
+import { setAbsenceAngleEngineOverride } from "./absence-angle-config.js";
 
 export function clearBacktestArmOverrides(): void {
   setExperimentalCardRuntimeOverride(null);
@@ -12,6 +13,7 @@ export function clearBacktestArmOverrides(): void {
   setMinutesForecastLiveOverride(null);
   setMinutesForecastBacktestForce(false);
   setPlaybookBacktestOverride(null);
+  setAbsenceAngleEngineOverride(null);
 }
 
 export function applyBacktestLiveArm(): void {

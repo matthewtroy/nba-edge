@@ -106,6 +106,8 @@ import {
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import {
   PLAYBOOK_MAIN_LEGS_MAX,
+  PLAYBOOK_MAIN_COMBINED_MIN,
+  PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
   qualifiesPlaybookMainStructural,
   qualifiesPlaybookOfficialLeg,
@@ -907,18 +909,18 @@ function buildMainPlay(
       ...(opts?.minLegs != null ? { minLegs: opts.minLegs } : {}),
     });
 
-  let out = tryPlaybookMain(MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX, {
+  let out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
     minLegs: 3,
     maxLegs: 3,
   });
   if (!out.bet) {
-    out = tryPlaybookMain(MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX, {
+    out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
       minLegs: 2,
       maxLegs: 2,
     });
   }
   if (!out.bet) {
-    out = tryPlaybookMain(MAIN_PLAY_FALLBACK_MIN, MAIN_PLAY_COMBINED_MAX);
+    out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX);
   }
   return { ...out, confluenceRelaxed: false };
 }

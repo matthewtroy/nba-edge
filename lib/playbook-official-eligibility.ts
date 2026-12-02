@@ -2,7 +2,7 @@ import type { PickLeg } from "./types.js";
 import { playbookPlayPriority } from "./playbook/play-priority.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
-import { MAIN_PLAY_COMBINED_MIN } from "./pricing-config.js";
+import { MAIN_PLAY_COMBINED_MIN, MAIN_PLAY_COMBINED_MAX } from "./pricing-config.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
 import { STARTER_REPLACED_TAG } from "./leg-rules/starter-replaced.js";
@@ -28,6 +28,10 @@ export const PLAYBOOK_MAIN_LEGS_MAX = 3;
 export const LONGSHOT_LEG_PRICE_MIN = 2;
 export const LONGSHOT_LEG_PRICE_MAX = 5;
 export const LONGSHOT_COMBINED_MIN = MAIN_PLAY_COMBINED_MIN;
+
+/** Playbook Main Play: drop $8 floor; keep $20 cap (per-leg $1.50–$3 still applies). */
+export const PLAYBOOK_MAIN_COMBINED_MIN = PLAYBOOK_OFFICIAL_PRICE_MIN * PLAYBOOK_OFFICIAL_PRICE_MIN;
+export const PLAYBOOK_MAIN_COMBINED_MAX = MAIN_PLAY_COMBINED_MAX;
 
 const ABSENCE_PLAY_IDS = new Set<PlaybookPlayId>(["R1", "R2", "R3", "R4"]);
 const FORM_RANK_ONLY_REASON = new Set(["form", "rank", "avg"]);

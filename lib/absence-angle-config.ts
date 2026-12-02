@@ -37,9 +37,9 @@ export const ABSENCE_ANGLE_THRESHOLDS = {
 
 /**
  * Master switch: absence tags + final-step model projection.
- * Default false until golden + offline card gates pass (see tests/golden-angles.test.ts).
+ * Default false until step-11 backtest shows engine-tagged ROI ≥ legacy R2–R4 (first rung $1.50+).
  */
-/** Golden passes; broader suite still expects legacy off — enable via env/override when rolling out. */
+/** Step-11 (38 PIT slates): engine pooled −2.6% ROI vs legacy R2–R4 +0.5%. */
 export const ABSENCE_ANGLE_ENGINE_DEFAULT = false;
 
 let absenceAngleOverride: boolean | null = null;

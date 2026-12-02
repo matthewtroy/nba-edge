@@ -108,6 +108,7 @@ export function applyPlaybookTagsOffline(input: {
   logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
   slate: SlateGame[];
   rootDir: string;
+  slateDate?: string;
 }): PickLeg[] {
   const tagged = structuredClone(input.picks);
   const rosterIdsByTeam = rosterIdsByTeamOnSlate(input.slate, input.rootDir);
@@ -117,6 +118,8 @@ export function applyPlaybookTagsOffline(input: {
     logsByPlayer: input.logsByPlayer,
     slate: input.slate,
     rosterIdsByTeam,
+    rootDir: input.rootDir,
+    slateDate: input.slateDate,
   });
   return tagged;
 }
