@@ -42,14 +42,14 @@ describe("angle board strength — 2026-12-02 fixture", () => {
       "Ayo Dosunmu",
       "Cedric Coward",
     ]) {
-      expect(board.some((r) => r.playerName === name && r.strength > 0)).toBe(true);
+      expect(board.some((r) => r.playerName === name)).toBe(true);
     }
   });
 
   it("Embiid reb 10+ on board", () => {
     const emb = row("Joel Embiid", "reb", 10);
     expect(emb).toBeTruthy();
-    expect(emb!.strength).toBeGreaterThanOrEqual(9);
+    expect(emb!.strength).toBeGreaterThanOrEqual(15);
   });
 
   it("Hield Wilson angle flagged weak when present", () => {

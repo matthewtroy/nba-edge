@@ -44,7 +44,8 @@ function withStrength(l: PickLeg, score: number, play = "R3"): PickLeg {
 
 describe("strength-based leg tiers", () => {
   it("exports strength tier config", () => {
-    expect(LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength).toBe(35);
+    expect(LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength).toBe(28);
+    expect(LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair).toBe(-0.05);
     expect(LEG_TIER_STRENGTH_THRESHOLDS.radiantMinModelP).toBe(0.45);
   });
 
@@ -70,7 +71,7 @@ describe("strength-based leg tiers", () => {
       }),
       72
     );
-    expect(classifyLegTier(l, "Neds")).toBe("radiant");
+    expect(classifyLegTier(l, "Neds", { strengthScore: 72 })).toBe("radiant");
   });
 
   it("55 strength @ 9% edge → Diamond", () => {
@@ -84,7 +85,7 @@ describe("strength-based leg tiers", () => {
       }),
       55
     );
-    expect(classifyLegTier(l, "Neds")).toBe("diamond");
+    expect(classifyLegTier(l, "Neds", { strengthScore: 55 })).toBe("diamond");
   });
 
   it("40 strength at fair → Bronze", () => {
@@ -98,7 +99,7 @@ describe("strength-based leg tiers", () => {
       }),
       40
     );
-    expect(classifyLegTier(l, "Neds")).toBe("bronze");
+    expect(classifyLegTier(l, "Neds", { strengthScore: 40 })).toBe("bronze");
   });
 
   it("$6.50 price caps strength 80 at Bronze", () => {
@@ -112,7 +113,7 @@ describe("strength-based leg tiers", () => {
       }),
       80
     );
-    expect(classifyLegTier(l, "Neds")).toBe("bronze");
+    expect(classifyLegTier(l, "Neds", { strengthScore: 80 })).toBe("bronze");
   });
 
   it("leg tier explanation omits raw strength number", () => {

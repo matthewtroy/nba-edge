@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildMultis, qualifiesMainPlayLeg, combinedBetPrice } from "../lib/multis";
 import type { PickLeg } from "../lib/types";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function synthLeg(
   i: number,
@@ -23,7 +24,7 @@ function synthLeg(
     probability: p,
     fairPrice: fair,
     takeAt,
-    tags: ["Value"],
+    tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },

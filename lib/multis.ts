@@ -28,11 +28,13 @@ import { isMainPlayStatLine } from "./starter-eligibility.js";
 import {
   qualifiesCrossBoostLeg,
   qualifiesLongshotLeg,
-  qualifiesMainPlayLeg,
   qualifiesMainPlayPoolLeg,
-  mainPlayLegTierAtBookie,
   mainPlayQualifiersOk,
 } from "./main-play-eligibility.js";
+import {
+  compareCardBuilderLegs,
+  qualifiesCardBuilderLeg,
+} from "./builder-leg-eligibility.js";
 import { legBookiePriceInBand } from "./leg-bookie-band.js";
 import { passesFormGuard } from "./form-guard.js";
 import {
@@ -95,7 +97,6 @@ import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { cardTierForLegs, compareCardTiers, type CardTier } from "./card-tier.js";
-import { classifyLegTier, TIER_RANK } from "./leg-tier.js";
 import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
@@ -234,13 +235,15 @@ function legStrengthFromSignals(leg: PickLeg): number {
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
+  const ctx = getAngleFirstContext();
+  const strengthCmp = compareCardBuilderLegs(a, b, a.bestBookie ?? undefined, { ctx });
+  if (strengthCmp !== 0) return strengthCmp;
   const str = legStrengthFromSignals(b) - legStrengthFromSignals(a);
   if (str !== 0) return str;
   if (multiPlaybookOfficial) {
     const pb = sortPlaybookOfficialLegs(a, b);
     if (pb !== 0) return pb;
   }
-  const ctx = getAngleFirstContext();
   if (angleFirstOfficialEnabled() && ctx) {
     const angleCmp = sortLegsAngleFirst(a, b, ctx);
     if (angleCmp !== 0) return angleCmp;
@@ -658,8 +661,8 @@ function buildDoubleUp(
       .filter((l) =>
         multiPlaybookOfficial
           ? qualifiesPlaybookOfficialLeg(l, bookie)
-          : legMeetsBookieEdge(l, bookie, minEdgeFraction) &&
-            mainPlayLegTierAtBookie(l, bookie, "bronze")
+          : qualifiesCardBuilderLeg(l, bookie) &&
+            legMeetsBookieEdge(l, bookie, minEdgeFraction)
       )
       .map((l) => asBookieLeg(l, bookie, catalog, index))
       .filter((l): l is PickLeg => l != null)
@@ -709,7 +712,7 @@ function buildDoubleUp(
   if (!pool.length) {
     const reason =
       maxEdgePool < 1
-        ? `No Double Up legs at Bronze+ edge (best ${maxEdgeBookie}=${maxEdgePool})`
+        ? `No Double Up legs at builder strength+edge (best ${maxEdgeBookie}=${maxEdgePool})`
         : `No 1–2 leg Double Up @ $${DOUBLE_UP_MIN}–$${DOUBLE_UP_MAX} (edge best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
     pushMultiBuildTrace({
       type: "doubleUp",
@@ -804,7 +807,7 @@ function buildMainPlay(
   if (eligible.length < 2) {
     const reason = multiPlaybookOfficial
       ? `Only ${eligible.length} legs meet playbook Main Play rules (need 2–${PLAYBOOK_MAIN_LEGS_MAX}; playbook-tagged, $1.50–$3.00, 8% edge)`
-      : `Only ${eligible.length} legs meet Diamond+ main rules (need 2–4)`;
+      : `Only ${eligible.length} legs meet Main Play builder rules (need 2–4)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -964,25 +967,23 @@ function buildMainPlay(
   return { ...out, confluenceRelaxed: false };
   }
 
-  const structural = picks.filter((l) => mainPlayQualifiersOk(l) && officialAngleOk(l));
-  const diamondPlusStructural = structural.filter((l) =>
-    qualifiesMainPlayPoolLeg(l, l.bestBookie ?? undefined)
+  const structural = picks.filter(
+    (l) =>
+      mainPlayQualifiersOk(l) &&
+      officialAngleOk(l) &&
+      qualifiesCardBuilderLeg(l, l.bestBookie ?? undefined)
   );
-  const primaryEligible = diamondPlusStructural;
   const primarySearch = {
     minTotal: MAIN_PLAY_COMBINED_MIN,
     maxTotal: MAIN_PLAY_COMBINED_MAX,
     requireEdge: true,
-    minLegTier: "diamond" as CardTier,
   };
-  let out = attempt(primaryEligible, primarySearch);
+  let out = attempt(structural, primarySearch);
   if (!out.bet) {
-    out = attempt(diamondPlusStructural, {
+    out = attempt(structural, {
       minTotal: MAIN_PLAY_FALLBACK_MIN,
       maxTotal: MAIN_PLAY_COMBINED_MIN - 1e-9,
       requireEdge: true,
-      minCardTier: "diamond",
-      minLegTier: "diamond",
     });
   }
   return { ...out, confluenceRelaxed: false };
@@ -1051,11 +1052,6 @@ function findMainPlaySubset(
     }
     if (hasQuestionableAnchor(chosen)) return;
     const b = bookie ?? chosen[0]?.bestBookie ?? "";
-    if (search?.minLegTier) {
-      for (const leg of chosen) {
-        if (!mainPlayLegTierAtBookie(leg, b, search.minLegTier)) return;
-      }
-    }
     let valueAt2 = 0;
     let under150 = 0;
     for (const leg of chosen) {
@@ -1084,15 +1080,10 @@ function findMainPlaySubset(
       legCount: depth,
       cardTier: cardTierForLegs(chosen, b),
     };
-    const tierOk =
-      !search?.minCardTier ||
-      (row.cardTier != null &&
-        compareCardTiers(row.cardTier, search.minCardTier) >= 0);
     if (search?.requireEdge === false || actual + 1e-12 >= req) {
       if (
-        tierOk &&
-        (!ranked.bestPassing ||
-          compareMainPlayCandidates(row, ranked.bestPassing) < 0)
+        !ranked.bestPassing ||
+        compareMainPlayCandidates(row, ranked.bestPassing) < 0
       ) {
         ranked.bestPassing = row;
       }

@@ -8,7 +8,8 @@ import {
   DOUBLE_UP_MIN,
 } from "../lib/pricing-config";
 import type { PickLeg } from "../lib/types";
-import { ensureSupportivePicks } from "./helpers/supportive-picks";
+import { ensureSupportivePicks, ensurePlaybookBuilderPick } from "./helpers/supportive-picks";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 const FIXTURE = path.join(process.cwd(), "tests/fixtures/tonight-double-up.json");
 
@@ -35,7 +36,7 @@ describe("Best Double Up builder", () => {
       takeAt: 1.46,
       starter: true,
       starterEligible: true,
-      tags: ["High probability"],
+      tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
       reasons: [{ type: "form", text: "8/10 at this line" }],
       recentTenVsLine: Array(10).fill("hit"),
       bookiePrices: { Sportsbet: price },
@@ -46,10 +47,10 @@ describe("Best Double Up builder", () => {
 
   it("builds Best Double Up in $1.80–$2.20 band under edge-fair", () => {
     const picks = [
-      { ...duLeg("a", "g1", 1.56), fairPrice: 1.42, takeAt: 1.53 },
-      { ...duLeg("b", "g2", 1.41), fairPrice: 1.3, takeAt: 1.4 },
+      { ...duLeg("a", "g1", 1.95), fairPrice: 1.42, takeAt: 1.53 },
+      { ...duLeg("b", "g2", 1.92), fairPrice: 1.3, takeAt: 1.4 },
     ];
-    const { bets } = buildMultis(picks, 2);
+    const { bets } = buildMultis(picks.map(ensurePlaybookBuilderPick), 2);
     const du = bets.find((b) => b.type === "doubleUp");
     expect(du).toBeTruthy();
     expect(du!.bestBookieTotal).toBeGreaterThanOrEqual(DOUBLE_UP_MIN);

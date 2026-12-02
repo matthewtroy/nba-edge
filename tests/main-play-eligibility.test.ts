@@ -11,6 +11,7 @@ import {
   gateLineViolation,
 } from "../lib/main-play-eligibility";
 import { mainPlayReasonBeyondRankAvg } from "../lib/leg-display";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 import { fixtureSlateDir } from "./public-data-fixture";
 
@@ -29,7 +30,7 @@ function synth(overrides: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
     probability: 0.73,
     fairPrice: 1.45,
     takeAt: 1.57,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "form", text: "7/10 at this line" },
       { type: "matchup", text: "Heat rank #4 in allowing pts to guards (avg. 18.0)" },
@@ -90,7 +91,7 @@ describe("main play leg eligibility", () => {
       id: "value",
       probability: 0.68,
       fairPrice: 1.45,
-      tags: ["Value"],
+      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
       recentTenVsLine: [
         "hit",
         "hit",

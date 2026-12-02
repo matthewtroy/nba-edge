@@ -3,6 +3,7 @@ import type { PickLeg } from "../lib/types";
 import { buildMultis } from "../lib/multis";
 import { hasValueAtBookie } from "../lib/value-at-bookie";
 import { legPriceAtBookie } from "../lib/single-bookie";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function mkLeg(id: string, gameId: string, price: number, p = 0.68): PickLeg {
   const fair = 1.45;
@@ -21,7 +22,7 @@ function mkLeg(id: string, gameId: string, price: number, p = 0.68): PickLeg {
     takeAt: fair * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },
@@ -48,7 +49,7 @@ describe("Main Play 2–4 legs", () => {
     for (const p of picks) {
       if ((p.bookiePrices?.Ladbrokes ?? 0) >= 2) {
         p.fairPrice = 1.85;
-        p.tags = ["Value", "High probability"];
+        p.tags = ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R7`];
       }
     }
     const { bets } = buildMultis(picks, 8);

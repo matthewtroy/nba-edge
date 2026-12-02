@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildMultis } from "../lib/multis";
 import { gateAllMultis } from "../lib/multi-gate";
-import { freezeLegTier } from "../lib/leg-tier";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
+import { qualifiesCardBuilderLeg } from "../lib/builder-leg-eligibility";
 import type { PickLeg } from "../lib/types";
 
 function synth(
@@ -29,7 +30,7 @@ function synth(
     takeAt: fair * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [{ type: "form", text: "8/10 at this line" }],
     recentTenVsLine: Array(10).fill("hit"),
     bookiePrices: { Sportsbet: price },
@@ -55,9 +56,10 @@ describe("official builders vs gate", () => {
   it("Double Up: weak top leg skipped, second pair can build", () => {
     const weak = synth("weak", "g1", "w", "pts", 15, 1.45, 1.42, 0.74);
     weak.recentTenVsLine = Array(10).fill("miss");
+    weak.tags.push("strength:weak");
     const strong = [
-      { ...synth("s1", "g2", "s1", "pts", 15, 1.42, 1.56), fairPrice: 1.42 },
-      { ...synth("s2", "g3", "s2", "pts", 15, 1.3, 1.41), fairPrice: 1.3 },
+      { ...synth("s1", "g2", "s1", "pts", 15, 1.42, 1.95), fairPrice: 1.42 },
+      { ...synth("s2", "g3", "s2", "pts", 15, 1.3, 1.92), fairPrice: 1.3 },
     ];
     const picks = [weak, ...strong];
     const { bets } = buildMultis(picks, 2);
@@ -66,7 +68,7 @@ describe("official builders vs gate", () => {
     expect(du!.legs).not.toContain(weak.id);
   });
 
-  it("every built official multi has Bronze+ legs at shown bookie", () => {
+  it("every built official multi leg passes card builder eligibility", () => {
     const picks: PickLeg[] = [
       synth("a", "g1", "p1", "pts", 15, 1.45, 1.7),
       synth("b", "g2", "p2", "pts", 15, 1.45, 1.7),
@@ -82,7 +84,7 @@ describe("official builders vs gate", () => {
       const legs = multi.legs.map((id) => pmap.get(id)!).filter(Boolean);
       const bookie = multi.bestBookie ?? multi.buildBookie ?? legs[0]?.bestBookie ?? "";
       for (const leg of legs) {
-        expect(freezeLegTier(leg, bookie)).not.toBe("none");
+        expect(qualifiesCardBuilderLeg(leg, bookie)).toBe(true);
       }
     }
   });

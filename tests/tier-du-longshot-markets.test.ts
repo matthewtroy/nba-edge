@@ -65,37 +65,39 @@ function synth(over: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
   };
 }
 
-describe("tier gates", () => {
-  it("Main Play official gate is Diamond+ only", () => {
-    const diamond = synth({ id: "d1", probability: 0.78, fairPrice: 1.35, bestPrice: 2.05 });
-    const bronze = synth({
+describe("builder strength gates (no tier inclusion)", () => {
+  it("Main Play pool uses card builder eligibility not Diamond tier", () => {
+    const strong = synth({ id: "d1", probability: 0.78, fairPrice: 1.35, bestPrice: 2.05 });
+    const mid = synth({
       id: "b1",
       probability: 0.36,
       fairPrice: 2.75,
       takeAt: 2.97,
-      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R3`],
+      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
       signals: { context: { angleStrength: "40" } },
       bestPrice: 3.25,
       bookiePrices: { Sportsbet: 3.25 },
     });
-    expect(qualifiesMainPlayPoolLeg(diamond, "Sportsbet")).toBe(true);
-    expect(qualifiesMainPlayLeg(diamond, "Sportsbet")).toBe(true);
-    expect(qualifiesMainPlayLeg(bronze, "Sportsbet")).toBe(false);
+    expect(qualifiesMainPlayPoolLeg(strong, "Sportsbet")).toBe(true);
+    expect(qualifiesMainPlayLeg(strong, "Sportsbet")).toBe(true);
+    expect(qualifiesMainPlayLeg(mid, "Sportsbet")).toBe(
+      qualifiesMainPlayPoolLeg(mid, "Sportsbet")
+    );
   });
 
-  it("Double Up builder pool stays Bronze+", () => {
+  it("mainPlayLegTierAtBookie is alias for builder eligibility", () => {
     const bronzeOnly = synth({
       id: "b1",
       probability: 0.38,
       fairPrice: 2.5,
       bestPrice: 2.51,
       takeAt: 2.7,
-      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R3`],
+      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
       signals: { context: { angleStrength: "38" } },
       bookiePrices: { Sportsbet: 2.51 },
     });
     expect(mainPlayLegTierAtBookie(bronzeOnly, "Sportsbet", "bronze")).toBe(true);
-    expect(mainPlayLegTierAtBookie(bronzeOnly, "Sportsbet", "diamond")).toBe(false);
+    expect(mainPlayLegTierAtBookie(bronzeOnly, "Sportsbet", "diamond")).toBe(true);
   });
 
   it("Booster, Best SGM, Cross, Q1 builders do not require Bronze tier", () => {
@@ -119,7 +121,7 @@ describe("tier gates", () => {
 });
 
 describe("Best Double Up single and fallback", () => {
-  it("prefers one Bronze+ leg in band over two-leg combo", () => {
+  it("prefers one qualifying leg in band over two-leg combo", () => {
     const single = synth({
       id: "solo",
       gameId: "g1",

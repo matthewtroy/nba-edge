@@ -23,6 +23,7 @@ import {
 import { legPriceAtBookie } from "../lib/single-bookie";
 import { DEFAULT_MIN_EDGE } from "../lib/multi-combined";
 import { fixtureSlateDir } from "./public-data-fixture";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import fs from "fs";
 import path from "path";
 
@@ -39,7 +40,7 @@ function leg(partial: Partial<PickLeg> & Pick<PickLeg, "id" | "gameId" | "player
     starterEligible: true,
     reasons: [{ type: "form", text: "7/10 at this line" }],
     recentTenVsLine: Array(10).fill("hit") as PickLeg["recentTenVsLine"],
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     bookiePrices: { Sportsbet: 1.65 },
     bestPrice: 1.65,
     bestBookie: "Sportsbet",
@@ -62,14 +63,14 @@ describe("crossGameSgm leg gate", () => {
     expect(qualifiesCrossGameSgmLeg(l, "Sportsbet", catalog)).toBe(false);
   });
 
-  it("excludes below fair at bookie", () => {
+  it("excludes more than 5% below fair at bookie", () => {
     const l = leg({
       id: "b",
       gameId: "g1",
       playerId: "pb",
       fairPrice: 2,
-      bookiePrices: { Sportsbet: 1.9 },
-      bestPrice: 1.9,
+      bookiePrices: { Sportsbet: 1.85 },
+      bestPrice: 1.85,
     });
     expect(qualifiesCrossGameSgmLeg(l, "Sportsbet", [l])).toBe(false);
   });
@@ -123,7 +124,7 @@ describe("crossGameSgm leg gate", () => {
       id: "d",
       gameId: "g1",
       playerId: "pd",
-      tags: ["High probability", "Value"],
+      tags: ["High probability", "Value", `${PLAYBOOK_TAG_PREFIX}R7`],
       takeAt: 1.55,
       fairPrice: 1.5,
       bookiePrices: { Sportsbet: 1.66 },

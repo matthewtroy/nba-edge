@@ -4,12 +4,11 @@ import { bestEdgeMultiQuote } from "./best-multi-bookie.js";
 import { combinedPriceForBookieWithCatalog } from "./single-bookie.js";
 import {
   gateLineViolation,
-  qualifiesMainPlayLeg,
   qualifiesCrossBoostLeg,
   qualifiesOfficialBoostLeg,
-  mainPlayLegTierAtBookie,
   qualifiesMainPlayPoolLeg,
 } from "./main-play-eligibility.js";
+import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
 import {
@@ -255,8 +254,8 @@ function checkTypeRules(
     );
     if (band) issues.push(band);
     if (playbook) {
-      if (shownBookie && !legs.every((l) => qualifiesPlaybookOfficialLeg(l, shownBookie))) {
-        issues.push("Best Double Up: leg fails playbook gate (tagged, $1.50–$3.00, 8% edge)");
+      if (shownBookie && !legs.every((l) => qualifiesCardBuilderLeg(l, shownBookie))) {
+        issues.push("Best Double Up: leg fails card builder eligibility at shown bookie");
       }
     } else {
       if (
@@ -269,8 +268,8 @@ function checkTypeRules(
       ) {
         issues.push("Best Double Up: leg fails starter/main-line eligibility");
       }
-      if (shownBookie && !legs.every((l) => mainPlayLegTierAtBookie(l, shownBookie, "bronze"))) {
-        issues.push("Best Double Up: leg below Bronze tier at shown bookie");
+      if (shownBookie && !legs.every((l) => qualifiesCardBuilderLeg(l, shownBookie))) {
+        issues.push("Best Double Up: leg fails card builder eligibility at shown bookie");
       }
       if (!legs.every((l) => legHasSupportiveReason(l))) {
         issues.push("Best Double Up: leg missing supportive reason");
@@ -297,7 +296,7 @@ function checkTypeRules(
       );
     }
     if (shownBookie && !legs.every((l) => qualifiesOfficialBoostLeg(l, shownBookie))) {
-      issues.push("Best SGM: leg fails starter/main-line/Bronze eligibility");
+      issues.push("Best SGM: leg fails starter/main-line eligibility");
     }
     for (const leg of legs) {
       if ((leg.projectedMinutes ?? 0) < 24) {

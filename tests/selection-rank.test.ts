@@ -1,8 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { sortLegsForSelection } from "../lib/multis";
 import type { PickLeg } from "../lib/types";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
-function leg(id: string, p: number, inj: boolean, edge: number): PickLeg {
+function leg(id: string, p: number, inj: boolean, price: number): PickLeg {
   return {
     id,
     gameId: "g",
@@ -16,17 +17,19 @@ function leg(id: string, p: number, inj: boolean, edge: number): PickLeg {
     probability: p,
     fairPrice: 1.6,
     takeAt: 1.7,
-    bestPrice: 1.7 + edge,
-    tags: [],
+    bestPrice: price,
+    bookiePrices: { Sportsbet: price },
+    bestBookie: "Sportsbet",
+    tags: [`${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: inj ? [{ type: "injury" as const, text: "Star out: +2 pts" }] : [],
   };
 }
 
 describe("sortLegsForSelection", () => {
   it("ranks injury before probability before edge", () => {
-    const a = leg("a", 0.7, false, 0.2);
-    const b = leg("b", 0.65, true, 0.1);
-    const c = leg("c", 0.72, false, 0.05);
+    const a = leg("a", 0.7, false, 1.9);
+    const b = leg("b", 0.65, true, 1.9);
+    const c = leg("c", 0.72, false, 1.9);
     const sorted = [a, b, c].sort(sortLegsForSelection);
     expect(sorted[0].id).toBe("b");
     expect(sorted[1].id).toBe("c");

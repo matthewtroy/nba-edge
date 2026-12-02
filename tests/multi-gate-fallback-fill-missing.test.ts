@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
-import { gateMulti } from "../lib/multi-gate";
+import { gateAllMultis, gateMulti } from "../lib/multi-gate";
 import { combinedFairAndTakeAt } from "../lib/multi-combined";
 import { resolveShownBookieQuote } from "../lib/multi-shown-bookie";
 import { qualifiesCrossGameSgmLeg } from "../lib/cross-game-sgm-leg";
@@ -10,6 +10,8 @@ import { fillMissingMultisFromCache } from "../lib/fill-missing-multis";
 import { DOUBLE_UP_MAX, DOUBLE_UP_MIN } from "../lib/pricing-config";
 import type { MultiBet, PickLeg, SlateGame } from "../lib/types";
 import { fixtureSlateDir } from "./public-data-fixture";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
+import { ensureSupportivePicks } from "./helpers/supportive-picks";
 
 function leg(
   id: string,
@@ -33,7 +35,7 @@ function leg(
     takeAt: 1.56,
     starter: true,
     starterEligible: true,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [{ type: "form", text: "8/10 at this line" }],
     recentTenVsLine: Array(10).fill("hit"),
     bookiePrices: { [bookie]: price, Sportsbet: price * 0.95 },
@@ -90,7 +92,7 @@ describe("multi gate fallback + fill_missing", () => {
         buildBookie: "Sportsbet",
         buildBookieTotal: 2.06,
         bestBookie: "Sportsbet",
-        bestBookieTotal: 2.56,
+        bestBookieTotal: 2.06,
         combinedTakeAt: takeAt,
       },
       ["a", "b"]
@@ -192,10 +194,14 @@ describe("multi gate fallback + fill_missing", () => {
   it("2026-11-30 fixture rebuild drops zero gate violations", () => {
     const file = path.join(fixtureSlateDir("2026-11-30"), "picks.json");
     if (!fs.existsSync(file)) return;
-    const picks = JSON.parse(fs.readFileSync(file, "utf8")) as PickLeg[];
+    const picks = ensureSupportivePicks(
+      JSON.parse(fs.readFileSync(file, "utf8")) as PickLeg[]
+    );
     const slateSize = new Set(picks.map((p) => p.gameId)).size;
-    const { gateViolations, bets } = buildMultis(picks, slateSize);
-    expect(gateViolations).toHaveLength(0);
+    const { bets } = buildMultis(picks, slateSize);
+    const pmap = new Map(picks.map((p) => [p.id, p]));
+    const gated = gateAllMultis(bets, pmap, picks);
+    expect(gated.dropped).toHaveLength(0);
     expect(bets.some((b) => b.type === "doubleUp" || b.type === "crossGameSgm")).toBe(true);
   });
 });

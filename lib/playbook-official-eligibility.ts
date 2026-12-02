@@ -4,7 +4,11 @@ import { playbookPlayPriority } from "./playbook/play-priority.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { bookiePriceMeetsMinEdge } from "./pricing-config.js";
-import { classifyLegTier, TIER_RANK } from "./leg-tier.js";
+import { LEG_TIER_STRENGTH_THRESHOLDS } from "./leg-tier.js";
+import {
+  compareCardBuilderLegs,
+  qualifiesCardBuilderLeg,
+} from "./builder-leg-eligibility.js";
 import { passesFormGuard } from "./form-guard.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
@@ -37,7 +41,9 @@ export function playbookOfficialLegMeetsEdge(leg: PickLeg, bookie?: string): boo
   const price = legBookieDecimal(leg, bookie);
   if (price == null) return false;
   const fair = edgeFairPrice(leg);
-  if (playbookPlayFromLeg(leg)) return price + 1e-9 >= fair;
+  if (playbookPlayFromLeg(leg)) {
+    return price + 1e-9 >= fair * (1 + LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair);
+  }
   return bookiePriceMeetsMinEdge(price, fair);
 }
 
@@ -48,7 +54,7 @@ export function playbookOfficialLegInBand(leg: PickLeg, bookie?: string): boolea
 }
 
 export function qualifiesPlaybookOfficialLeg(leg: PickLeg, bookie?: string): boolean {
-  if (!playbookPlayFromLeg(leg)) return false;
+  if (!qualifiesCardBuilderLeg(leg, bookie)) return false;
   if (leg.tags.includes("Price only")) return false;
   if (!passesFormGuard(leg)) return false;
   if (!playbookOfficialLegInBand(leg, bookie)) return false;
@@ -85,9 +91,8 @@ export function sortPlaybookOfficialLegs(a: PickLeg, b: PickLeg): number {
   const distA = Math.abs(priceA - 2.0);
   const distB = Math.abs(priceB - 2.0);
   if (distA !== distB) return distA - distB;
-  const tierA = classifyLegTier(a, a.bestBookie);
-  const tierB = classifyLegTier(b, b.bestBookie);
-  if (TIER_RANK[tierB] !== TIER_RANK[tierA]) return TIER_RANK[tierB] - TIER_RANK[tierA];
+  const strengthCmp = compareCardBuilderLegs(a, b, a.bestBookie ?? undefined);
+  if (strengthCmp !== 0) return strengthCmp;
   if (b.probability !== a.probability) return b.probability - a.probability;
   const edgeA = (a.bestPrice ?? 0) - a.takeAt;
   const edgeB = (b.bestPrice ?? 0) - b.takeAt;

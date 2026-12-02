@@ -54,7 +54,7 @@ describe("leg-tier regression and min p", () => {
 
 describe("leg-tier EV helpers", () => {
   it("exports strength tier config", () => {
-    expect(LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength).toBe(35);
+    expect(LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength).toBe(28);
   });
 
   it("uses take-at for Q1 EV price", () => {

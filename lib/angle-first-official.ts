@@ -1,6 +1,6 @@
 import type { InjuryEntry, PickLeg } from "./types.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
-import { classifyLegTier, TIER_RANK } from "./leg-tier.js";
+import { compareCardBuilderLegs } from "./builder-leg-eligibility.js";
 import {
   applyAngleFirstReasonOrder,
   buildLegAngles,
@@ -148,9 +148,8 @@ export function sortLegsAngleFirst(
   const scoreA = angleScore(buildLegAngles({ leg: a, ...metaA }));
   const scoreB = angleScore(buildLegAngles({ leg: b, ...metaB }));
   if (scoreB !== scoreA) return scoreB - scoreA;
-  const tierA = classifyLegTier(a, a.bestBookie);
-  const tierB = classifyLegTier(b, b.bestBookie);
-  if (TIER_RANK[tierB] !== TIER_RANK[tierA]) return TIER_RANK[tierB] - TIER_RANK[tierA];
+  const strengthCmp = compareCardBuilderLegs(a, b, a.bestBookie ?? undefined, { ctx });
+  if (strengthCmp !== 0) return strengthCmp;
   if (b.probability !== a.probability) return b.probability - a.probability;
   const edgeA = (a.bestPrice ?? 0) - a.takeAt;
   const edgeB = (b.bestPrice ?? 0) - b.takeAt;

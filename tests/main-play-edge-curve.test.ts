@@ -11,6 +11,7 @@ import {
   requiredEdge,
 } from "../lib/pricing-config";
 import type { PickLeg } from "../lib/types";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function leg(
   id: string,
@@ -33,7 +34,7 @@ function leg(
     market: "pts",
     line: 20,
     takeAt: Math.round(fairPrice * 1.08 * 100) / 100,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },
@@ -93,7 +94,7 @@ describe("Main Play requiredEdge curve", () => {
           playerId: `p${bookie}${i}`,
           probability: 0.7,
           bookiePrices: { [bookie]: price },
-          tags: ["Value", "High probability"],
+          tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
         })
       );
 

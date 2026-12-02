@@ -6,6 +6,7 @@ import path from "path";
 import { runOfflineSlate } from "../lib/model-calibration-offline";
 import { CROSS_SGM_MIN_GAMES } from "../lib/same-game-sgm-search";
 import { offlineSlateFixtureRoot } from "./public-data-fixture";
+import { ensureSupportivePicks } from "./helpers/supportive-picks";
 
 const DATE = "2026-11-30";
 
@@ -17,7 +18,15 @@ describe("crossGameSgm 30 Nov offline replay", () => {
     const cache = JSON.parse(fs.readFileSync(cachePath, "utf8")) as GameLogCacheFile;
 
     const { picks, slate } = runOfflineSlate(DATE, cache, { dataRoot });
-    const { bets, notBuilt } = buildMultis(picks, slate.length, 300, 0.08, [], undefined, slate);
+    const { bets, notBuilt } = buildMultis(
+      ensureSupportivePicks(picks),
+      slate.length,
+      300,
+      0.08,
+      [],
+      undefined,
+      slate
+    );
     const cross = bets.find((b) => b.type === "crossGameSgm");
     expect(cross).toBeDefined();
     expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);

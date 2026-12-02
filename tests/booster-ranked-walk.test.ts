@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildMultis } from "../lib/multis";
 import type { PickLeg } from "../lib/types";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function synthMain(
   i: number,
@@ -27,7 +28,10 @@ function synthMain(
     takeAt: fair * 1.08,
     starter: true,
     starterEligible: true,
-    tags: probability >= 0.6 ? ["Value"] : [],
+    tags:
+      probability >= 0.6
+        ? ["Value", `${PLAYBOOK_TAG_PREFIX}R7`]
+        : [`${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },

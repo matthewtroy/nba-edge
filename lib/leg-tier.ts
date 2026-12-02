@@ -17,13 +17,15 @@ export function normalizeLegTier(tier: StoredLegTier | undefined | null): LegTie
 
 /** Strength + price gates shared by live classify and publish freeze. */
 export const LEG_TIER_STRENGTH_THRESHOLDS = {
-  bronzeMinStrength: 35,
-  diamondMinStrength: 50,
-  radiantMinStrength: 70,
-  diamondHighStrength: 70,
+  bronzeMinStrength: 28,
+  diamondMinStrength: 46,
+  radiantMinStrength: 58,
+  diamondHighStrength: 58,
   priceAboveFairFraction: 0.08,
   radiantMinModelP: 0.45,
   longshotPriceCap: 5,
+  /** Builder inclusion: price ≥ fair × (1 + this); −0.05 allows 5% under fair. */
+  cardMinPriceVsFair: -0.05,
 } as const;
 
 /** @deprecated EV thresholds removed from tiering; kept for compat readers only. */
@@ -114,7 +116,7 @@ export function legAngleStrengthScore(leg: PickLeg): number {
   return Number.isFinite(n) ? Math.round(n) : 0;
 }
 
-function legHasWeakAbsence(leg: PickLeg): boolean {
+export function legHasWeakAbsence(leg: PickLeg): boolean {
   if (leg.tags.includes("strength:weak")) return true;
   const wr = leg.signals?.context?.weakReason;
   return typeof wr === "string" && wr.trim().length > 0;
@@ -181,8 +183,6 @@ export function classifyLegTierLegacyEv(leg: PickLeg, bookie?: string): LegTier 
 
 function resolveLegStrengthScore(leg: PickLeg, opts?: ClassifyLegTierOpts): number {
   if (opts?.strengthScore != null) return opts.strengthScore;
-  const stamped = legAngleStrengthScore(leg);
-  if (stamped > 0) return stamped;
   return computeLegStrength({ leg }).score;
 }
 

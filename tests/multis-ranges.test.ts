@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildMultis, MIN_LEG_FAIR, qualifiesMainPlayLeg } from "../lib/multis";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg } from "../lib/types";
 
 function leg(
@@ -23,7 +24,7 @@ function leg(
     probability: p,
     fairPrice: fair,
     takeAt,
-    tags: ["Value"],
+    tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [{ type: "tracking", text: "Shot volume up: 12 FGA last 5" }],
     starter: true,
     starterEligible: true,
@@ -42,7 +43,7 @@ describe("multis price floors", () => {
     expect(MIN_LEG_FAIR).toBe(1.3);
   });
 
-  it("main play requires Bronze+ tier at shown bookie", () => {
+  it("main play pool accepts playbook legs at shown bookie", () => {
     const belowFair = leg("a", "g1", "p1", 1.39, 2.2, 0.75);
     expect(qualifiesMainPlayLeg(belowFair, "Sportsbet")).toBe(true);
     expect(qualifiesMainPlayLeg(leg("b", "g1", "p2", 1.45, 2.08, 0.72), "Sportsbet")).toBe(

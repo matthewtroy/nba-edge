@@ -30,7 +30,7 @@ describe("draft tier attach", () => {
   it("tiers draft legs without bookie price using take-at", () => {
     const unpriced = leg({
       id: "u1",
-      tags: [`${PLAYBOOK_TAG_PREFIX}R3`],
+      tags: [`${PLAYBOOK_TAG_PREFIX}R7`, "playbook:absence:NEW"],
       signals: { context: { angleStrength: "50" } },
       bookiePrices: {},
       bestPrice: undefined,

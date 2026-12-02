@@ -4,6 +4,7 @@ import { buildMultis } from "../lib/multis";
 import { assertOfficialLadderLegs } from "../lib/official-ladder";
 import { renderMultiCardText } from "../lib/multi-card-text";
 import type { PickLeg } from "../lib/types";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function lineLeg(
   opts: Partial<PickLeg> & Pick<PickLeg, "id" | "gameId" | "playerId" | "playerName" | "market" | "line" | "fairPrice">
@@ -17,7 +18,7 @@ function lineLeg(
     takeAt: opts.fairPrice * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability", "Value"],
+    tags: ["High probability", "Value", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },

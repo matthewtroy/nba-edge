@@ -7,7 +7,6 @@ import {
 } from "./playbook/new-absence.js";
 import { weakAbsenceReasonForLeg } from "./weak-absence-reason.js";
 import { buildLegAngles, angleScore } from "./leg-angle.js";
-import { loadNarratives } from "./leg-rules/narratives.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
 
 const RULE_BACKTEST_WEIGHT: Partial<Record<PlaybookPlayId, number>> = {
@@ -19,24 +18,17 @@ const RULE_BACKTEST_WEIGHT: Partial<Record<PlaybookPlayId, number>> = {
   R1: 6,
 };
 
+/** Max raw angle-only components before 0–100 scale (R7 + NEW absence + angle cap). */
+export const LEG_STRENGTH_RAW_MAX = 18 + 12 + 12;
+
+const WEAK_PENALTY_SCALED = 25;
+
 export type LegStrengthResult = {
   score: number;
   reasons: string[];
   freshness?: AbsenceFreshness;
   weakReason?: string;
 };
-
-function narrativeBoost(leg: PickLeg, slateDate?: string): number {
-  if (!slateDate) return 0;
-  const file = loadNarratives();
-  const hit = file.entries.find(
-    (e) =>
-      e.playerName === leg.playerName &&
-      e.slateDate === slateDate &&
-      (!e.expires || e.expires >= slateDate)
-  );
-  return hit ? 4 : 0;
-}
 
 export function computeLegStrength(input: {
   leg: PickLeg;
@@ -49,19 +41,19 @@ export function computeLegStrength(input: {
 }): LegStrengthResult {
   const { leg } = input;
   const reasons: string[] = [];
-  let score = 0;
+  let raw = 0;
 
   const play = playbookPlayFromLeg(leg);
   if (play) {
-    score += RULE_BACKTEST_WEIGHT[play] ?? 8;
+    raw += RULE_BACKTEST_WEIGHT[play] ?? 8;
   }
 
   const freshness = absenceFreshnessFromLeg(leg.tags);
   if (freshness === "NEW") {
-    score += 12;
+    raw += 12;
     reasons.push("Teammate newly out — usage still shifting");
   } else if (freshness === "ESTABLISHED") {
-    score += 4;
+    raw += 4;
     reasons.push("Absence is established — line may already reflect it");
   }
 
@@ -73,13 +65,7 @@ export function computeLegStrength(input: {
       playerPosition: input.ctx.positionByPlayer?.get(leg.playerId),
     });
     const aScore = angleScore(angles);
-    score += Math.min(12, aScore * 3);
-  }
-
-  const l10Hits = leg.recentTenVsLine?.filter((x) => x === "hit").length ?? 0;
-  if (l10Hits >= 6) {
-    score += 6;
-    reasons.push(`Hit this line ${l10Hits} of last 10`);
+    raw += Math.min(12, aScore * 3);
   }
 
   const tip = leg.reasonLine?.trim();
@@ -96,18 +82,22 @@ export function computeLegStrength(input: {
     }
   }
 
-  score += narrativeBoost(leg, input.slateDate);
-
+  let weakReason: string | undefined;
   if (input.injuries && input.logsByPlayer) {
     const weak = weakAbsenceReasonForLeg(leg, input.injuries, input.logsByPlayer);
     if (weak.weak) {
-      score = Math.max(0, score - 25);
-      return { score, reasons: reasons.slice(0, 2), freshness, weakReason: weak.reason };
+      weakReason = weak.reason;
     }
   }
 
+  let score = Math.round((raw / LEG_STRENGTH_RAW_MAX) * 100);
+  if (weakReason) {
+    score = Math.max(0, score - WEAK_PENALTY_SCALED);
+    return { score, reasons: reasons.slice(0, 2), freshness, weakReason };
+  }
+
   const trimmed = reasons.slice(0, 3);
-  return { score: Math.round(Math.min(100, Math.max(0, score))), reasons: trimmed, freshness };
+  return { score: Math.min(100, Math.max(0, score)), reasons: trimmed, freshness };
 }
 
 export function enrichLegStrengthOnPicks(input: {

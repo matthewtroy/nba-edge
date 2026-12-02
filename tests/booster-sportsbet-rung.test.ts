@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildMultis } from "../lib/multis";
 import type { PickLeg } from "../lib/types";
 import { legPriceAtBookie } from "../lib/single-bookie";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function lineLeg(
   opts: Partial<PickLeg> & Pick<PickLeg, "id" | "gameId" | "playerId" | "playerName" | "market" | "line" | "fairPrice" | "bookiePrices">
@@ -15,7 +16,7 @@ function lineLeg(
     takeAt: opts.fairPrice * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability"],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },
@@ -40,7 +41,7 @@ describe("Booster Sportsbet next rung", () => {
         line: 5,
         fairPrice: 1.31,
         bookiePrices: { Sportsbet: 2.05 },
-        tags: ["Value", "High probability"],
+        tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
       }),
       lineLeg({
         id: "spencer-ast-7",

@@ -7,6 +7,7 @@ import { isSgmMainLine } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { playbookOfficialLegMeetsEdge } from "./playbook-official-eligibility.js";
+import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
 import {
   getAngleFirstContext,
@@ -40,6 +41,7 @@ export function crossGameHasBookieCoverage(
   index?: CatalogMarketIndex
 ): boolean {
   if (!crossGameStructuralLeg(leg)) return false;
+  if (!qualifiesCardBuilderLeg(leg, bookie)) return false;
   const priced = asBookieLeg(leg, bookie, catalog, index);
   if (!priced) return false;
   const fairRef = priced.id !== leg.id ? priced : leg;
