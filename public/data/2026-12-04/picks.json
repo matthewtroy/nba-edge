@@ -4880,1348 +4880,6 @@
     ]
   },
   {
-    "id": "5104155-pts-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.726,
-    "modelProbability": 0.726,
-    "preBlendModelProbability": 0.726,
-    "probabilityMatchupShadow": 0.726,
-    "fairPrice": 1.38,
-    "takeAt": 1.49,
-    "tags": [
-      "High probability",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "matchup",
-        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
-      },
-      {
-        "type": "h2h",
-        "text": "2 of 3 pts 5+ vs Heat"
-      },
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      15,
-      10,
-      12,
-      2,
-      3,
-      11,
-      9,
-      4,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.684,
-    "signals": {
-      "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5104155-pts-10",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.343,
-    "modelProbability": 0.343,
-    "preBlendModelProbability": 0.343,
-    "probabilityMatchupShadow": 0.343,
-    "fairPrice": 2.91,
-    "takeAt": 3.14,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "matchup",
-        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
-      },
-      {
-        "type": "h2h",
-        "text": "2 of 3 pts 10+ vs Heat"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      15,
-      10,
-      12,
-      2,
-      3,
-      11,
-      9,
-      4,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.254,
-    "signals": {
-      "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-pts-15",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "pts",
-    "line": 15,
-    "probability": 0.08,
-    "modelProbability": 0.08,
-    "preBlendModelProbability": 0.08,
-    "probabilityMatchupShadow": 0.08,
-    "fairPrice": 12.56,
-    "takeAt": 13.56,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "matchup",
-        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
-      },
-      {
-        "type": "h2h",
-        "text": "Meeting avg 13.3 pts vs Heat (3 meetings)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      15,
-      10,
-      12,
-      2,
-      3,
-      11,
-      9,
-      4,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "signals": {
-      "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-reb-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.83,
-    "modelProbability": 0.83,
-    "preBlendModelProbability": 0.83,
-    "probabilityMatchupShadow": 0.83,
-    "fairPrice": 1.21,
-    "takeAt": 1.31,
-    "tags": [
-      "High probability",
-      "boards shared",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "h2h",
-        "text": "Hit 3+ in all 3 vs Heat (avg 3.7)"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 4.6 reb last 10 (season 4.2)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      3,
-      4,
-      3,
-      3,
-      5,
-      8,
-      5,
-      2,
-      7,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.684,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "diamond"
-  },
-  {
-    "id": "5104155-ast-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.117,
-    "modelProbability": 0.117,
-    "preBlendModelProbability": 0.117,
-    "probabilityMatchupShadow": 0.117,
-    "fairPrice": 8.58,
-    "takeAt": 9.27,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Heat rank #1 in allowing ast to guards (avg. 5.6)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      1,
-      1,
-      1,
-      0,
-      2,
-      0,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "Heat rank #1 in allowing ast to guards (avg. 5.6)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.119,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Heat rank #1 in allowing ast to guards (avg. 5.6)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th creator (Young, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5104155-3pm-1",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.428,
-    "modelProbability": 0.428,
-    "preBlendModelProbability": 0.428,
-    "probabilityMatchupShadow": 0.428,
-    "fairPrice": 2.33,
-    "takeAt": 2.52,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 1.2 3pm last 10 (season 0.9)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      4,
-      2,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.357,
-    "signals": {
-      "context": {
-        "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-3pm-2",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.236,
-    "modelProbability": 0.236,
-    "preBlendModelProbability": 0.236,
-    "probabilityMatchupShadow": 0.236,
-    "fairPrice": 4.23,
-    "takeAt": 4.57,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      4,
-      2,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.186,
-    "signals": {
-      "context": {
-        "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-3pm-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.139,
-    "modelProbability": 0.139,
-    "preBlendModelProbability": 0.139,
-    "probabilityMatchupShadow": 0.139,
-    "fairPrice": 7.19,
-    "takeAt": 7.77,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      4,
-      2,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.106,
-    "signals": {
-      "context": {
-        "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-3pm-4",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "3pm",
-    "line": 4,
-    "probability": 0.085,
-    "modelProbability": 0.085,
-    "preBlendModelProbability": 0.085,
-    "probabilityMatchupShadow": 0.085,
-    "fairPrice": 11.82,
-    "takeAt": 12.77,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      4,
-      2,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.063,
-    "signals": {
-      "context": {
-        "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-3pm-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "3pm",
-    "line": 5,
-    "probability": 0.052,
-    "modelProbability": 0.052,
-    "preBlendModelProbability": 0.052,
-    "probabilityMatchupShadow": 0.052,
-    "fairPrice": 19.06,
-    "takeAt": 20.58,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      4,
-      2,
-      4,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "5104155-q1reb-1",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5104155",
-    "playerName": "Bilal Coulibaly",
-    "headshotUrl": "headshots/5104155.png",
-    "market": "q1reb",
-    "line": 1,
-    "probability": 0.477,
-    "modelProbability": 0.477,
-    "preBlendModelProbability": 0.477,
-    "probabilityMatchupShadow": 0.477,
-    "fairPrice": 2.1,
-    "takeAt": 2.27,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "14/20 Q1 at line"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      2,
-      1,
-      1,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "q1Last10HitRate": 0.6,
-    "q1SeasonHitAtLine": {
-      "hits": 14,
-      "total": 20
-    },
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 6.642857142857143,
-      "reb": 4.214285714285714,
-      "ast": 0.8571428571428571,
-      "threes": 0.9285714285714286
-    },
-    "lastFiveAvg": {
-      "pts": 7.8,
-      "reb": 3.6,
-      "ast": 0.8,
-      "threes": 2
-    },
-    "reasonLine": "14/20 Q1 at line",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.347,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "14/20 Q1 at line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "5160992-pts-5",
     "gameId": "401910086",
     "team": "Washington Wizards",
@@ -9205,6 +7863,1976 @@
     "legTier": "bronze"
   },
   {
+    "id": "5104155-pts-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.726,
+    "modelProbability": 0.726,
+    "preBlendModelProbability": 0.726,
+    "probabilityMatchupShadow": 0.726,
+    "fairPrice": 1.38,
+    "takeAt": 1.49,
+    "tags": [
+      "High probability",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "matchup",
+        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
+      },
+      {
+        "type": "h2h",
+        "text": "2 of 3 pts 5+ vs Heat"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      15,
+      10,
+      12,
+      2,
+      3,
+      11,
+      9,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.684,
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5104155-pts-10",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.343,
+    "modelProbability": 0.343,
+    "preBlendModelProbability": 0.343,
+    "probabilityMatchupShadow": 0.343,
+    "fairPrice": 2.91,
+    "takeAt": 3.14,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "matchup",
+        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
+      },
+      {
+        "type": "h2h",
+        "text": "2 of 3 pts 10+ vs Heat"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      15,
+      10,
+      12,
+      2,
+      3,
+      11,
+      9,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.254,
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-pts-15",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "pts",
+    "line": 15,
+    "probability": 0.08,
+    "modelProbability": 0.08,
+    "preBlendModelProbability": 0.08,
+    "probabilityMatchupShadow": 0.08,
+    "fairPrice": 12.56,
+    "takeAt": 13.56,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "matchup",
+        "text": "Heat rank #2 in allowing pts to guards (avg. 19.7)"
+      },
+      {
+        "type": "h2h",
+        "text": "Meeting avg 13.3 pts vs Heat (3 meetings)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      15,
+      10,
+      12,
+      2,
+      3,
+      11,
+      9,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-reb-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.83,
+    "modelProbability": 0.83,
+    "preBlendModelProbability": 0.83,
+    "probabilityMatchupShadow": 0.83,
+    "fairPrice": 1.21,
+    "takeAt": 1.31,
+    "tags": [
+      "High probability",
+      "boards shared",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "h2h",
+        "text": "Hit 3+ in all 3 vs Heat (avg 3.7)"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 4.6 reb last 10 (season 4.2)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      3,
+      4,
+      3,
+      3,
+      5,
+      8,
+      5,
+      2,
+      7,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.684,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "diamond"
+  },
+  {
+    "id": "5104155-ast-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.117,
+    "modelProbability": 0.117,
+    "preBlendModelProbability": 0.117,
+    "probabilityMatchupShadow": 0.117,
+    "fairPrice": 8.58,
+    "takeAt": 9.27,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Heat rank #1 in allowing ast to guards (avg. 5.6)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "Heat rank #1 in allowing ast to guards (avg. 5.6)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.119,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Heat rank #1 in allowing ast to guards (avg. 5.6)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th creator (Young, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5104155-3pm-1",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.428,
+    "modelProbability": 0.428,
+    "preBlendModelProbability": 0.428,
+    "probabilityMatchupShadow": 0.428,
+    "fairPrice": 2.33,
+    "takeAt": 2.52,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 1.2 3pm last 10 (season 0.9)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      4,
+      2,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.357,
+    "signals": {
+      "context": {
+        "angleStrength": "57",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-3pm-2",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.236,
+    "modelProbability": 0.236,
+    "preBlendModelProbability": 0.236,
+    "probabilityMatchupShadow": 0.236,
+    "fairPrice": 4.23,
+    "takeAt": 4.57,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      4,
+      2,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.186,
+    "signals": {
+      "context": {
+        "angleStrength": "57",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-3pm-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.139,
+    "modelProbability": 0.139,
+    "preBlendModelProbability": 0.139,
+    "probabilityMatchupShadow": 0.139,
+    "fairPrice": 7.19,
+    "takeAt": 7.77,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      4,
+      2,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.106,
+    "signals": {
+      "context": {
+        "angleStrength": "57",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-3pm-4",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "3pm",
+    "line": 4,
+    "probability": 0.085,
+    "modelProbability": 0.085,
+    "preBlendModelProbability": 0.085,
+    "probabilityMatchupShadow": 0.085,
+    "fairPrice": 11.82,
+    "takeAt": 12.77,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      4,
+      2,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.063,
+    "signals": {
+      "context": {
+        "angleStrength": "57",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-3pm-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "3pm",
+    "line": 5,
+    "probability": 0.052,
+    "modelProbability": 0.052,
+    "preBlendModelProbability": 0.052,
+    "probabilityMatchupShadow": 0.052,
+    "fairPrice": 19.06,
+    "takeAt": 20.58,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.4 3PA last 5 (3.1 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      4,
+      2,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "57",
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "5104155-q1reb-1",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5104155",
+    "playerName": "Bilal Coulibaly",
+    "headshotUrl": "headshots/5104155.png",
+    "market": "q1reb",
+    "line": 1,
+    "probability": 0.477,
+    "modelProbability": 0.477,
+    "preBlendModelProbability": 0.477,
+    "probabilityMatchupShadow": 0.477,
+    "fairPrice": 2.1,
+    "takeAt": 2.27,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "14/20 Q1 at line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "q1Last10HitRate": 0.6,
+    "q1SeasonHitAtLine": {
+      "hits": 14,
+      "total": 20
+    },
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.642857142857143,
+      "reb": 4.214285714285714,
+      "ast": 0.8571428571428571,
+      "threes": 0.9285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 3.6,
+      "ast": 0.8,
+      "threes": 2
+    },
+    "reasonLine": "14/20 Q1 at line",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.347,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "14/20 Q1 at line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-pts-5",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.65,
+    "modelProbability": 0.65,
+    "preBlendModelProbability": 0.65,
+    "probabilityMatchupShadow": 0.842,
+    "fairPrice": 1.54,
+    "takeAt": 1.66,
+    "tags": [
+      "Model capped"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.9)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      11,
+      6,
+      10,
+      7,
+      0,
+      3,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.9)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Wizards rank #4 in allowing pts to forwards (avg. 18.9)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-reb-5",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.117,
+    "modelProbability": 0.117,
+    "preBlendModelProbability": 0.167,
+    "probabilityMatchupShadow": 0.167,
+    "fairPrice": 5.99,
+    "takeAt": 6.47,
+    "tags": [
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Davis)"
+      },
+      {
+        "type": "form",
+        "text": "3/8 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      5,
+      6,
+      5,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Opponent still has size (Davis) · 3/8 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Davis) · 3/8 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-ast-3",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.111,
+    "modelProbability": 0.111,
+    "preBlendModelProbability": 0.111,
+    "probabilityMatchupShadow": 0.111,
+    "fairPrice": 8.98,
+    "takeAt": 9.7,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Wizards rank #1 in allowing ast to forwards (avg. 4.2)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Wizards rank #1 in allowing ast to forwards (avg. 4.2)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Wizards rank #1 in allowing ast to forwards (avg. 4.2)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-3pm-1",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.6,
+    "modelProbability": 0.6,
+    "preBlendModelProbability": 0.6,
+    "probabilityMatchupShadow": 0.6,
+    "fairPrice": 1.67,
+    "takeAt": 1.8,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-3pm-2",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.278,
+    "modelProbability": 0.278,
+    "preBlendModelProbability": 0.278,
+    "probabilityMatchupShadow": 0.278,
+    "fairPrice": 3.6,
+    "takeAt": 3.89,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3899664-3pm-3",
+    "gameId": "401910086",
+    "team": "Miami Heat",
+    "opponent": "Washington Wizards",
+    "playerId": "3899664",
+    "playerName": "Simone Fontecchio",
+    "headshotUrl": "headshots/3899664.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.111,
+    "modelProbability": 0.111,
+    "preBlendModelProbability": 0.111,
+    "probabilityMatchupShadow": 0.111,
+    "fairPrice": 9.03,
+    "takeAt": 9.75,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHI",
+      "OKC",
+      "MIL",
+      "HOU",
+      "DET",
+      "CLE",
+      "@UTA",
+      "@LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-25T22:00:00.000+00:00",
+      "2026-11-22T23:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:30:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.185714285714287,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.285714285714286,
+      "reb": 2.4285714285714284,
+      "ast": 0.8571428571428571,
+      "threes": 0.8571428571428571
+    },
+    "lastFiveAvg": {
+      "pts": 6.8,
+      "reb": 3.4,
+      "ast": 0.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "4066650-pts-5",
     "gameId": "401910087",
     "team": "Chicago Bulls",
@@ -9214,12 +9842,12 @@
     "headshotUrl": "headshots/4066650.png",
     "market": "pts",
     "line": 5,
-    "probability": 0.579,
-    "modelProbability": 0.579,
-    "preBlendModelProbability": 0.579,
+    "probability": 0.65,
+    "modelProbability": 0.65,
+    "preBlendModelProbability": 0.65,
     "probabilityMatchupShadow": 0.862,
-    "fairPrice": 1.73,
-    "takeAt": 1.87,
+    "fairPrice": 1.54,
+    "takeAt": 1.66,
     "tags": [
       "Model capped"
     ],
@@ -9227,10 +9855,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9248,8 +9872,6 @@
       "hit",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9260,8 +9882,6 @@
       8,
       2,
       3,
-      2,
-      0,
       2
     ],
     "lastTenOpponentAbbrevs": [
@@ -9272,9 +9892,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9284,9 +9902,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9308,11 +9924,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9340,10 +9956,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9361,8 +9973,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9373,8 +9983,6 @@
       8,
       2,
       3,
-      2,
-      0,
       2
     ],
     "lastTenOpponentAbbrevs": [
@@ -9385,9 +9993,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9397,9 +10003,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9421,12 +10025,12 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9454,10 +10058,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9475,9 +10075,7 @@
       "hit",
       "miss",
       "miss",
-      "hit",
-      "miss",
-      "miss"
+      "hit"
     ],
     "lastTenStatValues": [
       3,
@@ -9487,9 +10085,7 @@
       6,
       2,
       1,
-      3,
-      0,
-      2
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9499,9 +10095,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9511,9 +10105,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9535,11 +10127,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9567,10 +10159,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9588,8 +10176,6 @@
       "hit",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9600,9 +10186,7 @@
       6,
       2,
       1,
-      3,
-      0,
-      2
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9612,9 +10196,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9624,9 +10206,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9648,11 +10228,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9680,10 +10260,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9701,8 +10277,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9713,9 +10287,7 @@
       6,
       2,
       1,
-      3,
-      0,
-      2
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9725,9 +10297,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9737,9 +10307,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9761,12 +10329,12 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9794,10 +10362,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9815,8 +10379,6 @@
       "hit",
       "miss",
       "hit",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9827,8 +10389,6 @@
       4,
       1,
       3,
-      0,
-      0,
       0
     ],
     "lastTenOpponentAbbrevs": [
@@ -9839,9 +10399,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9851,9 +10409,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9875,11 +10431,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -9907,10 +10463,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -9928,8 +10480,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -9940,8 +10490,6 @@
       4,
       1,
       3,
-      0,
-      0,
       0
     ],
     "lastTenOpponentAbbrevs": [
@@ -9952,9 +10500,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -9964,9 +10510,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -9988,12 +10532,12 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -10021,10 +10565,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -10042,8 +10582,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -10054,8 +10592,6 @@
       4,
       1,
       3,
-      0,
-      0,
       0
     ],
     "lastTenOpponentAbbrevs": [
@@ -10066,9 +10602,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -10078,9 +10612,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -10102,12 +10634,12 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -10139,10 +10671,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -10160,8 +10688,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -10169,8 +10695,6 @@
       1,
       0,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -10184,9 +10708,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -10196,9 +10718,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -10220,11 +10740,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -10256,10 +10776,6 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 18 min last 5 (12 season)"
       }
     ],
     "recentVsLine": [
@@ -10277,8 +10793,6 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -10286,8 +10800,6 @@
       1,
       0,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -10301,9 +10813,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "@BOS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-26T00:00:00.000+00:00",
@@ -10313,9 +10823,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-26"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -10337,11 +10845,11 @@
       "ast": 2,
       "threes": 0.8
     },
-    "reasonLine": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)",
+    "reasonLine": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace · Playing more: 18 min last 5 (12 season)"
+        "strengthReasons": "More 3s: 2.2 3PA last 5 (1.6 season) · Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -10358,20 +10866,16 @@
     "headshotUrl": "headshots/5044385.png",
     "market": "pts",
     "line": 5,
-    "probability": 0.167,
-    "modelProbability": 0.167,
-    "preBlendModelProbability": 0.167,
-    "probabilityMatchupShadow": 0.167,
-    "fairPrice": 5.98,
-    "takeAt": 6.46,
+    "probability": 0.284,
+    "modelProbability": 0.284,
+    "preBlendModelProbability": 0.284,
+    "probabilityMatchupShadow": 0.284,
+    "fairPrice": 3.52,
+    "takeAt": 3.8,
     "tags": [
       "Check news"
     ],
     "reasons": [
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
@@ -10390,11 +10894,7 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
+      "miss"
     ],
     "lastTenStatValues": [
       4,
@@ -10402,11 +10902,7 @@
       4,
       0,
       4,
-      2,
-      2,
-      10,
-      9,
-      7
+      2
     ],
     "lastTenOpponentAbbrevs": [
       "@BKN",
@@ -10414,11 +10910,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "NYK",
-      "@BOS",
-      "WAS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-19T00:30:00.000+00:00",
@@ -10426,11 +10918,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-29",
-      "2026-10-26",
-      "2026-10-25"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": true,
     "boardsShared": false,
@@ -10452,11 +10940,12 @@
       "ast": 1.75,
       "threes": 0
     },
-    "reasonLine": "3/10 at this line · Fast game: both teams top-10 pace",
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "3/10 at this line · Fast game: both teams top-10 pace"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -10501,10 +10990,6 @@
       "hit",
       "miss",
       "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
       "hit"
     ],
     "lastTenStatValues": [
@@ -10513,11 +10998,7 @@
       3,
       0,
       6,
-      3,
-      2,
-      0,
-      9,
-      4
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@BKN",
@@ -10525,11 +11006,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "NYK",
-      "@BOS",
-      "WAS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-19T00:30:00.000+00:00",
@@ -10537,11 +11014,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-29",
-      "2026-10-26",
-      "2026-10-25"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": true,
     "boardsShared": false,
@@ -10595,10 +11068,6 @@
     ],
     "reasons": [
       {
-        "type": "form",
-        "text": "2/10 at this line"
-      },
-      {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
       }
@@ -10612,10 +11081,6 @@
     ],
     "recentTenVsLine": [
       "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
       "miss",
       "miss",
       "miss",
@@ -10628,11 +11093,7 @@
       3,
       0,
       6,
-      3,
-      2,
-      0,
-      9,
-      4
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@BKN",
@@ -10640,11 +11101,7 @@
       "@MIN",
       "SAS",
       "@NYK",
-      "@PHI",
-      "@BOS",
-      "NYK",
-      "@BOS",
-      "WAS"
+      "@PHI"
     ],
     "lastTenGameDates": [
       "2026-11-19T00:30:00.000+00:00",
@@ -10652,122 +11109,7 @@
       "2026-11-15T01:00:00.000+00:00",
       "2026-11-12T01:00:00.000+00:00",
       "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-29",
-      "2026-10-26",
-      "2026-10-25"
-    ],
-    "questionable": true,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.5,
-      "reb": 3.5,
-      "ast": 1.75,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 3.5,
-      "reb": 3.5,
-      "ast": 1.75,
-      "threes": 0
-    },
-    "reasonLine": "2/10 at this line · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2/10 at this line · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5044385-ast-3",
-    "gameId": "401910087",
-    "team": "Chicago Bulls",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5044385",
-    "playerName": "Leonard Miller",
-    "headshotUrl": "headshots/5044385.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.219,
-    "modelProbability": 0.219,
-    "preBlendModelProbability": 0.219,
-    "probabilityMatchupShadow": 0.219,
-    "fairPrice": 4.56,
-    "takeAt": 4.92,
-    "tags": [
-      "Check news"
-    ],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      4,
-      0,
-      3,
-      0,
-      1,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@BKN",
-      "@CLE",
-      "@MIN",
-      "SAS",
-      "@NYK",
-      "@PHI",
-      "@BOS",
-      "NYK",
-      "@BOS",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-12T01:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-29",
-      "2026-10-26",
-      "2026-10-25"
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": true,
     "boardsShared": false,
@@ -10801,856 +11143,43 @@
     ]
   },
   {
-    "id": "3899664-pts-5",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.579,
-    "modelProbability": 0.579,
-    "preBlendModelProbability": 0.579,
-    "probabilityMatchupShadow": 0.842,
-    "fairPrice": 1.73,
-    "takeAt": 1.87,
-    "tags": [
-      "Model capped"
-    ],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Wizards rank #4 in allowing pts to forwards (avg. 18.9)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      11,
-      6,
-      10,
-      7,
-      0,
-      3,
-      0,
-      3,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Wizards rank #4 in allowing pts to forwards (avg. 18.9) · Playing more: 14 min last 5 (9 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Wizards rank #4 in allowing pts to forwards (avg. 18.9) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-reb-3",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.453,
-    "modelProbability": 0.453,
-    "preBlendModelProbability": 0.503,
-    "probabilityMatchupShadow": 0.503,
-    "fairPrice": 1.99,
-    "takeAt": 2.15,
-    "tags": [
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Davis)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      5,
-      6,
-      5,
-      0,
-      0,
-      0,
-      1,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Opponent still has size (Davis) · Playing more: 14 min last 5 (9 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Davis) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-reb-5",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.117,
-    "modelProbability": 0.117,
-    "preBlendModelProbability": 0.167,
-    "probabilityMatchupShadow": 0.167,
-    "fairPrice": 5.99,
-    "takeAt": 6.47,
-    "tags": [
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Davis)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      5,
-      6,
-      5,
-      0,
-      0,
-      0,
-      1,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Opponent still has size (Davis) · 3/10 at this line · Playing more: 14 min last 5 (9 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Davis) · 3/10 at this line · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-ast-3",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
+    "id": "5044385-ast-3",
+    "gameId": "401910087",
+    "team": "Chicago Bulls",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5044385",
+    "playerName": "Leonard Miller",
+    "headshotUrl": "headshots/5044385.png",
     "market": "ast",
     "line": 3,
-    "probability": 0.111,
-    "modelProbability": 0.111,
-    "preBlendModelProbability": 0.111,
-    "probabilityMatchupShadow": 0.111,
-    "fairPrice": 8.98,
-    "takeAt": 9.7,
-    "tags": [],
+    "probability": 0.219,
+    "modelProbability": 0.219,
+    "preBlendModelProbability": 0.219,
+    "probabilityMatchupShadow": 0.219,
+    "fairPrice": 4.56,
+    "takeAt": 4.92,
+    "tags": [
+      "Check news"
+    ],
     "reasons": [
       {
-        "type": "matchup",
-        "text": "Wizards rank #1 in allowing ast to forwards (avg. 4.2)"
+        "type": "form",
+        "text": "2/6 at this line"
       },
       {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      1,
-      2,
-      0,
-      2,
-      0,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Wizards rank #1 in allowing ast to forwards (avg. 4.2) · Playing more: 14 min last 5 (9 season)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Wizards rank #1 in allowing ast to forwards (avg. 4.2) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-3pm-1",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.6,
-    "modelProbability": 0.6,
-    "preBlendModelProbability": 0.6,
-    "probabilityMatchupShadow": 0.6,
-    "fairPrice": 1.67,
-    "takeAt": 1.8,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
       "hit",
-      "hit",
-      "hit",
+      "miss",
       "hit"
     ],
     "recentTenVsLine": [
       "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      2,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-3pm-2",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.278,
-    "modelProbability": 0.278,
-    "preBlendModelProbability": 0.278,
-    "probabilityMatchupShadow": 0.278,
-    "fairPrice": 3.6,
-    "takeAt": 3.89,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      2,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3899664-3pm-3",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "3899664",
-    "playerName": "Simone Fontecchio",
-    "headshotUrl": "headshots/3899664.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.111,
-    "modelProbability": 0.111,
-    "preBlendModelProbability": 0.111,
-    "probabilityMatchupShadow": 0.111,
-    "fairPrice": 9.03,
-    "takeAt": 9.75,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6)"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 3.4 3PA last 5 (2.6 season)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 14 min last 5 (9 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      2,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@PHI",
-      "OKC",
-      "MIL",
-      "HOU",
-      "DET",
-      "CLE",
-      "@UTA",
-      "@LAC",
-      "IND",
-      "DET"
-    ],
-    "lastTenGameDates": [
-      "2026-11-25T22:00:00.000+00:00",
-      "2026-11-22T23:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:30:00.000+00:00",
-      "2026-11-15T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-10-31",
-      "2026-10-24"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.185714285714287,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.285714285714286,
-      "reb": 2.4285714285714284,
-      "ast": 0.8571428571428571,
-      "threes": 0.8571428571428571
-    },
-    "lastFiveAvg": {
-      "pts": 6.8,
-      "reb": 3.4,
-      "ast": 0.8,
-      "threes": 1.2
-    },
-    "reasonLine": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Wizards rank #3 in allowing 3s to forwards (avg. 2.6) · More 3s: 3.4 3PA last 5 (2.6 season) · Playing more: 14 min last 5 (9 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "2528210-3pm-2",
-    "gameId": "401910086",
-    "team": "Miami Heat",
-    "opponent": "Washington Wizards",
-    "playerId": "2528210",
-    "playerName": "Tim Hardaway Jr.",
-    "headshotUrl": "headshots/2528210.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.117,
-    "modelProbability": 0.117,
-    "preBlendModelProbability": 0.117,
-    "probabilityMatchupShadow": 0.117,
-    "fairPrice": 8.57,
-    "takeAt": 9.26,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
       "miss",
       "hit",
       "miss",
@@ -11659,65 +11188,53 @@
     ],
     "lastTenStatValues": [
       0,
-      1,
       0,
-      0,
-      0,
+      4,
       0,
       3,
-      0,
-      2,
-      1
+      0
     ],
     "lastTenOpponentAbbrevs": [
+      "@BKN",
       "@CLE",
+      "@MIN",
+      "SAS",
       "@NYK",
-      "CLE",
-      "@SAC",
-      "@GSW",
-      "@LAC",
-      "@LAL",
-      "IND",
-      "@ATL",
-      "DAL"
+      "@PHI"
     ],
     "lastTenGameDates": [
-      "2026-11-29T20:30:00.000+00:00",
-      "2026-11-28T00:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-06T03:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00",
-      "2026-10-31",
-      "2026-10-28",
-      "2026-10-26"
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-15T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
     ],
-    "questionable": false,
+    "questionable": true,
     "boardsShared": false,
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 13.7,
+    "projectedMinutes": 13,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4,
-      "reb": 0.75,
-      "ast": 1,
-      "threes": 1
+      "pts": 3.5,
+      "reb": 3.5,
+      "ast": 1.75,
+      "threes": 0
     },
     "lastFiveAvg": {
-      "pts": 4,
-      "reb": 0.75,
-      "ast": 1,
-      "threes": 1
+      "pts": 3.5,
+      "reb": 3.5,
+      "ast": 1.75,
+      "threes": 0
     },
-    "reasonLine": "2/10 at this line",
+    "reasonLine": "2/6 at this line · Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "2/10 at this line"
+        "strengthReasons": "2/6 at this line · Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -11836,7 +11353,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · 10/10 at this line · Averages 21.3 pts, 11th of 127 guards",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.939,
+    "preAbsenceProbability": 0.938,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -11959,7 +11476,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · 8/10 at this line · Averages 21.3 pts, 11th of 127 guards",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.894,
+    "preAbsenceProbability": 0.893,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12082,7 +11599,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · 6/10 at this line · Averages 21.3 pts, 11th of 127 guards",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.829,
+    "preAbsenceProbability": 0.827,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12204,7 +11721,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · 6/10 at this line · Averages 21.3 pts, 11th of 127 guards",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.744,
+    "preAbsenceProbability": 0.739,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12322,7 +11839,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.64,
+    "preAbsenceProbability": 0.633,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12440,7 +11957,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.525,
+    "preAbsenceProbability": 0.516,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12558,7 +12075,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.408,
+    "preAbsenceProbability": 0.397,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -12676,7 +12193,7 @@
     "reasonLine": "Bulls rank #7 in allowing pts to guards (avg. 18.6) · Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.298,
+    "preAbsenceProbability": 0.288,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -14367,7 +13884,7 @@
     "reasons": [
       {
         "type": "form",
-        "text": "14/19 Q1 at line"
+        "text": "9/13 Q1 at line"
       }
     ],
     "recentVsLine": [
@@ -14427,8 +13944,8 @@
     ],
     "q1Last10HitRate": 0.6,
     "q1SeasonHitAtLine": {
-      "hits": 14,
-      "total": 19
+      "hits": 9,
+      "total": 13
     },
     "questionable": true,
     "boardsShared": false,
@@ -14450,134 +13967,14 @@
       "ast": 6.8,
       "threes": 3.2
     },
-    "reasonLine": "14/19 Q1 at line",
+    "reasonLine": "9/13 Q1 at line",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.494,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "14/19 Q1 at line"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3992-q1reb-3",
-    "gameId": "401910087",
-    "team": "Cleveland Cavaliers",
-    "opponent": "Chicago Bulls",
-    "playerId": "3992",
-    "playerName": "James Harden",
-    "headshotUrl": "headshots/3992.png",
-    "market": "q1reb",
-    "line": 3,
-    "probability": 0.091,
-    "modelProbability": 0.091,
-    "preBlendModelProbability": 0.091,
-    "probabilityMatchupShadow": 0.091,
-    "fairPrice": 11,
-    "takeAt": 11.88,
-    "tags": [
-      "Check news"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/19 Q1 at line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      1,
-      0,
-      1,
-      0,
-      2,
-      0,
-      2,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIA",
-      "@NYK",
-      "@CHI",
-      "IND",
-      "MEM",
-      "CHI",
-      "@MIA",
-      "@NYK",
-      "@CHA",
-      "NYK"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T20:30:00.000+00:00",
-      "2026-11-26T00:30:00.000+00:00",
-      "2026-11-24T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "q1Last10HitRate": 0,
-    "q1SeasonHitAtLine": {
-      "hits": 3,
-      "total": 19
-    },
-    "questionable": true,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.4,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 20.23076923076923,
-      "reb": 4.538461538461538,
-      "ast": 6.230769230769231,
-      "threes": 2.8461538461538463
-    },
-    "lastFiveAvg": {
-      "pts": 26.8,
-      "reb": 4.6,
-      "ast": 6.8,
-      "threes": 3.2
-    },
-    "reasonLine": "3/19 Q1 at line",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.122,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3/19 Q1 at line"
+        "strengthReasons": "9/13 Q1 at line"
       }
     },
     "adminNotes": [
@@ -14603,10 +14000,6 @@
     "tags": [],
     "reasons": [
       {
-        "type": "form",
-        "text": "2/4 at this line"
-      },
-      {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
       }
@@ -14614,32 +14007,27 @@
     "recentVsLine": [
       "miss",
       "miss",
-      "hit",
       "hit"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
-      "hit",
       "hit"
     ],
     "lastTenStatValues": [
       0,
       2,
-      3,
       3
     ],
     "lastTenOpponentAbbrevs": [
       "DAL",
       "@CHA",
-      "NYK",
-      "@MIL"
+      "NYK"
     ],
     "lastTenGameDates": [
       "2026-11-15T00:30:00.000+00:00",
       "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00",
-      "2026-11-01"
+      "2026-11-08T01:00:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -14661,11 +14049,11 @@
       "ast": 0,
       "threes": 0.6666666666666666
     },
-    "reasonLine": "2/4 at this line · Fast game: both teams top-10 pace",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "2/4 at this line · Fast game: both teams top-10 pace"
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
@@ -14711,7 +14099,6 @@
       "hit",
       "hit",
       "miss",
-      "miss",
       "miss"
     ],
     "lastTenStatValues": [
@@ -14723,8 +14110,7 @@
       8,
       8,
       3,
-      4,
-      0
+      4
     ],
     "lastTenOpponentAbbrevs": [
       "GSW",
@@ -14735,8 +14121,7 @@
       "@MIN",
       "@MIN",
       "@SAC",
-      "SAS",
-      "PHX"
+      "SAS"
     ],
     "lastTenGameDates": [
       "2026-11-28T02:30:00.000+00:00",
@@ -14747,8 +14132,7 @@
       "2026-11-18T01:00:00.000+00:00",
       "2026-11-17T01:00:00.000+00:00",
       "2026-11-14T03:00:00.000+00:00",
-      "2026-11-08T03:00:00.000+00:00",
-      "2026-10-22"
+      "2026-11-08T03:00:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -14782,7 +14166,7 @@
     ]
   },
   {
-    "id": "4703889-3pm-2",
+    "id": "4703889-3pm-1",
     "gameId": "401910089",
     "team": "Portland Trail Blazers",
     "opponent": "Utah Jazz",
@@ -14790,37 +14174,36 @@
     "playerName": "Jayson Kent",
     "headshotUrl": "headshots/4703889.png",
     "market": "3pm",
-    "line": 2,
-    "probability": 0.231,
-    "modelProbability": 0.231,
-    "preBlendModelProbability": 0.231,
-    "probabilityMatchupShadow": 0.231,
-    "fairPrice": 4.32,
-    "takeAt": 4.67,
+    "line": 1,
+    "probability": 0.489,
+    "modelProbability": 0.489,
+    "preBlendModelProbability": 0.489,
+    "probabilityMatchupShadow": 0.489,
+    "fairPrice": 2.04,
+    "takeAt": 2.2,
     "tags": [],
     "reasons": [
       {
-        "type": "form",
-        "text": "3/10 at this line"
+        "type": "avg",
+        "text": "Avg 1.0 3pm last 9"
       }
     ],
     "recentVsLine": [
-      "miss",
+      "hit",
       "miss",
       "hit",
       "miss",
       "miss"
     ],
     "recentTenVsLine": [
-      "miss",
+      "hit",
       "miss",
       "hit",
       "miss",
       "miss",
       "hit",
       "hit",
-      "miss",
-      "miss",
+      "hit",
       "miss"
     ],
     "lastTenStatValues": [
@@ -14832,7 +14215,6 @@
       2,
       2,
       1,
-      0,
       0
     ],
     "lastTenOpponentAbbrevs": [
@@ -14844,8 +14226,7 @@
       "@MIN",
       "@MIN",
       "@SAC",
-      "SAS",
-      "PHX"
+      "SAS"
     ],
     "lastTenGameDates": [
       "2026-11-28T02:30:00.000+00:00",
@@ -14856,8 +14237,7 @@
       "2026-11-18T01:00:00.000+00:00",
       "2026-11-17T01:00:00.000+00:00",
       "2026-11-14T03:00:00.000+00:00",
-      "2026-11-08T03:00:00.000+00:00",
-      "2026-10-22"
+      "2026-11-08T03:00:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": false,
@@ -14879,11 +14259,116 @@
       "ast": 0.6,
       "threes": 0.8
     },
-    "reasonLine": "3/10 at this line",
+    "reasonLine": "Avg 1.0 3pm last 9",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "3/10 at this line"
+        "strengthReasons": "Avg 1.0 3pm last 9"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4703889-3pm-2",
+    "gameId": "401910089",
+    "team": "Portland Trail Blazers",
+    "opponent": "Utah Jazz",
+    "playerId": "4703889",
+    "playerName": "Jayson Kent",
+    "headshotUrl": "headshots/4703889.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.231,
+    "modelProbability": 0.231,
+    "preBlendModelProbability": 0.231,
+    "probabilityMatchupShadow": 0.231,
+    "fairPrice": 4.32,
+    "takeAt": 4.67,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/9 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      3,
+      0,
+      0,
+      2,
+      2,
+      1,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "GSW",
+      "SAS",
+      "@PHI",
+      "@NYK",
+      "@MIL",
+      "@MIN",
+      "@MIN",
+      "@SAC",
+      "SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-22T00:30:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-08T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.666666666666666,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.111111111111111,
+      "reb": 1.5555555555555556,
+      "ast": 0.4444444444444444,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 2.8,
+      "reb": 1.8,
+      "ast": 0.6,
+      "threes": 0.8
+    },
+    "reasonLine": "3/9 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3/9 at this line"
       }
     },
     "adminNotes": [
@@ -15571,7 +15056,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -15692,7 +15177,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -15823,7 +15308,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -15951,7 +15436,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16076,7 +15561,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16201,7 +15686,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16322,7 +15807,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16441,7 +15926,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16562,7 +16047,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 20.33428250844633,
+    "projectedMinutes": 20.334282508446325,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
@@ -16625,7 +16110,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -16703,14 +16188,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "7/10 at this line · Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "7/10 at this line · Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.754,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "7/10 at this line · Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "7/10 at this line · Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -16744,7 +16229,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -16822,14 +16307,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.635,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Avg 11.1 pts last 10 (season 9.2) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -16859,7 +16344,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -16937,14 +16422,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.501,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -16974,7 +16459,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17052,14 +16537,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.367,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17089,7 +16574,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17167,14 +16652,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.248,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17204,7 +16689,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17282,14 +16767,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.153,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17323,7 +16808,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17401,14 +16886,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Avg 3.2 reb last 10 (season 2.8) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Avg 3.2 reb last 10 (season 2.8) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.488,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Avg 3.2 reb last 10 (season 2.8) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Avg 3.2 reb last 10 (season 2.8) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17438,7 +16923,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17516,14 +17001,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.233,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17557,7 +17042,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17635,14 +17120,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "2/10 at this line · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "2/10 at this line · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.101,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "2/10 at this line · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "2/10 at this line · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17672,7 +17157,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17750,14 +17235,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.356,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17791,7 +17276,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17869,14 +17354,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "2/10 at this line · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "2/10 at this line · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.145,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "2/10 at this line · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "2/10 at this line · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -17906,7 +17391,7 @@
     "reasons": [
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -17984,7 +17469,7 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.056,
@@ -17992,7 +17477,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -18270,7 +17755,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -18348,14 +17833,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.307,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -18388,7 +17873,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -18466,14 +17951,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.22,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
@@ -18506,7 +17991,7 @@
       },
       {
         "type": "min",
-        "text": "Playing more: 29 min last 5 (20 season)"
+        "text": "Playing more: 29 min last 5 (21 season)"
       }
     ],
     "recentVsLine": [
@@ -18584,14 +18069,14 @@
       "ast": 2.4,
       "threes": 4.2
     },
-    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)",
+    "reasonLine": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 13,
     "preAbsenceProbability": 0.159,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (20 season)"
+        "strengthReasons": "More 3s: 8.6 3PA last 5 (4.9 season) · Playing more: 29 min last 5 (21 season)"
       }
     },
     "adminNotes": [
