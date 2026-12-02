@@ -1,0 +1,114 @@
+{
+  "lastUpdated": "2026-12-02T13:03:59.688Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 3,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Leonard Miller (Chicago Bulls): no redistribution reasons on slate legs",
+    "Norman Powell (Chicago Bulls): no redistribution reasons on slate legs",
+    "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
+    "James Harden (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Chris Youngblood (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
+    "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
+    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
+    "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
+    "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
+    "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 14,
+  "modelSanityFailures": 4,
+  "formGuardExcludedCount": 22,
+  "gameOddsPriceAge": {
+    "401910086": "Prices from 11:49 pm",
+    "401910087": "Prices from 11:49 pm",
+    "401910089": "Prices from 11:49 pm"
+  },
+  "slateTipDate": "2026-12-04",
+  "whatChanged": [
+    "Jamir Watkins out → AJ Dybantsa boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
+    "reportTime": "2026-12-02T13:00:00.000Z",
+    "rowsParsed": 62,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 30,
+      "priced": 0
+    },
+    "reb": {
+      "total": 24,
+      "priced": 0
+    },
+    "ast": {
+      "total": 20,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 31,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 6,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-02T13:03:59.699Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "injuriesAtTip": []
+}

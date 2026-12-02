@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T12:50:39.047Z",
+  "lastUpdated": "2026-12-02T13:03:58.725Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -43,7 +43,7 @@
   ],
   "modelSanityChecked": 146,
   "modelSanityFailures": 19,
-  "formGuardExcludedCount": 364,
+  "formGuardExcludedCount": 370,
   "gameOddsPriceAge": {
     "401910076": "Prices from 11:49 pm",
     "401910077": "Prices from 11:49 pm",
@@ -60,28 +60,28 @@
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Sergio de Larrea out → Daniel Gafford boards",
+    "Sergio de Larrea out → Walter Clayton Jr. boards",
     "Myles Turner out → Nate Ament boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_45AM.pdf",
-    "reportTime": "2026-12-02T12:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
+    "reportTime": "2026-12-02T13:00:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 414,
-      "priced": 331
+      "total": 411,
+      "priced": 326
     },
     "reb": {
-      "total": 374,
-      "priced": 252
+      "total": 375,
+      "priced": 253
     },
     "ast": {
-      "total": 225,
-      "priced": 154
+      "total": 232,
+      "priced": 159
     },
     "3pm": {
       "total": 447,
@@ -95,13 +95,8 @@
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
-  "q1MarketsEnabled": true,
-  "q1MarketsBookies": [
-    "SportsBet"
-  ],
-  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-02T12:50:39.145Z",
+    "ranAt": "2026-12-02T13:03:58.832Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -111,7 +106,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
       },
       "lac_beal": {
         "pass": false,
