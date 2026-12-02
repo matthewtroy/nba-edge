@@ -44,7 +44,7 @@
         "TABtouch": 1.96,
         "Ladbrokes": 2.02,
         "Neds": 2.02,
-        "PointsBet": 2.05,
+        "PointsBet": 2,
         "Unibet": 1.94,
         "Betr": 2.1,
         "Picklebet": 2.1,
@@ -59,24 +59,27 @@
       "legs": [
         "3157465-3pm-2",
         "3112335-pts-20",
-        "4396971-pts-15",
+        "3138196-pts-10",
+        "4395651-pts-10",
         "4066218-3pm-1",
-        "4066320-3pm-2",
-        "4566434-pts-20"
+        "4065648-pts-20"
       ],
-      "combinedProbability": 0.2777201806469969,
-      "combinedFairPrice": 3.6,
-      "combinedTakeAt": 3.89,
-      "buildBookie": "Dabble",
-      "buildBookieTotal": 4.36,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 5.5,
+      "combinedProbability": 0.2546670702517863,
+      "combinedFairPrice": 3.93,
+      "combinedTakeAt": 4.24,
+      "buildBookie": "TAB",
+      "buildBookieTotal": 3.55,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 3.91,
       "bookieTotals": {
-        "Sportsbet": 5.01,
-        "TAB": 4.28,
-        "Ladbrokes": 5.42,
-        "Neds": 5.5,
-        "PointsBet": 5.17
+        "Sportsbet": 3.59,
+        "TAB": 3.55,
+        "Ladbrokes": 3.95,
+        "Neds": 3.95,
+        "PointsBet": 3.91,
+        "Betr": 3.56,
+        "Picklebet": 3.42,
+        "Bet Right": 3.42
       },
       "crossGameGroups": [
         {
@@ -90,15 +93,17 @@
           "gameId": "401910077",
           "status": "included",
           "legs": [
-            "3112335-pts-20"
+            "3112335-pts-20",
+            "3138196-pts-10"
           ]
         },
         {
           "gameId": "401910078",
           "status": "included",
           "legs": [
-            "4396971-pts-15",
-            "4066218-3pm-1"
+            "4395651-pts-10",
+            "4066218-3pm-1",
+            "4065648-pts-20"
           ]
         },
         {
@@ -127,8 +132,8 @@
           "gameId": "401910082",
           "status": "included",
           "legs": [
-            "4222252-reb-10",
-            "3064514-pts-15"
+            "3064514-pts-15",
+            "5241364-3pm-1"
           ]
         },
         {
@@ -158,7 +163,7 @@
           "excludedReason": "Not offered: MIN @ LAC"
         }
       ],
-      "summary": "8 games @ Dabble (4 games @ 1 leg — no clash-free pair)",
+      "summary": "8 games @ TAB (3 games @ 1 leg — no clash-free pair)",
       "cardTier": "bronze"
     },
     {
@@ -208,7 +213,7 @@
         "TAB": 14.34,
         "Ladbrokes": 15.52,
         "Neds": 15.52,
-        "PointsBet": 15.59,
+        "PointsBet": 15.96,
         "Betr": 18.45,
         "Picklebet": 18.45,
         "Bet Right": 18.45
