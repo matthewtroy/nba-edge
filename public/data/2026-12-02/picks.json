@@ -1877,2099 +1877,6 @@
     "legTier": "bronze"
   },
   {
-    "id": "4398207-pts-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.345,
-    "modelProbability": 0.345,
-    "preBlendModelProbability": 0.345,
-    "probabilityMatchupShadow": 0.345,
-    "fairPrice": 2.9,
-    "takeAt": 3.13,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3)"
-      },
-      {
-        "type": "tracking",
-        "text": "More shots: 4.4 FGA last 5 (3.1 season)"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 5.3 pts last 10 (season 5.4)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      4,
-      16,
-      7,
-      4,
-      5,
-      8,
-      1,
-      2,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3) · More shots: 4.4 FGA last 5 (3.1 season) · Avg 5.3 pts last 10 (season 5.4)",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 12th scorer (Siakam, Toppin playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "4398207-pts-10",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.062,
-    "modelProbability": 0.062,
-    "preBlendModelProbability": 0.062,
-    "probabilityMatchupShadow": 0.062,
-    "fairPrice": 16.08,
-    "takeAt": 17.37,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      4,
-      16,
-      7,
-      4,
-      5,
-      8,
-      1,
-      2,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.576923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th scorer (Huff, Walker playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-reb-3",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.476,
-    "modelProbability": 0.476,
-    "preBlendModelProbability": 0.526,
-    "probabilityMatchupShadow": 0.526,
-    "fairPrice": 1.9,
-    "takeAt": 2.05,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "form",
-        "text": "7/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 4.0 reb last 10 (season 4.2)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      10,
-      3,
-      2,
-      4,
-      5,
-      4,
-      3,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Opponent still has size (Allen) · 7/10 at this line · Avg 4.0 reb last 10 (season 4.2)",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-reb-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.19,
-    "modelProbability": 0.19,
-    "preBlendModelProbability": 0.24,
-    "probabilityMatchupShadow": 0.24,
-    "fairPrice": 4.17,
-    "takeAt": 4.5,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      10,
-      3,
-      2,
-      4,
-      5,
-      4,
-      3,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Opponent still has size (Allen) · 3/10 at this line · Fast game: both teams top-10 pace",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-reb-7",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.03,
-    "modelProbability": 0.03,
-    "preBlendModelProbability": 0.093,
-    "probabilityMatchupShadow": 0.093,
-    "fairPrice": 10.72,
-    "takeAt": 11.58,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      10,
-      3,
-      2,
-      4,
-      5,
-      4,
-      3,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-ast-3",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.143,
-    "modelProbability": 0.143,
-    "preBlendModelProbability": 0.143,
-    "probabilityMatchupShadow": 0.143,
-    "fairPrice": 7.01,
-    "takeAt": 7.57,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      4,
-      2,
-      0,
-      2,
-      2,
-      2,
-      0,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 8th creator (Haliburton, Nembhard playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-ast-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.052,
-    "modelProbability": 0.052,
-    "preBlendModelProbability": 0.052,
-    "probabilityMatchupShadow": 0.052,
-    "fairPrice": 19.09,
-    "takeAt": 20.62,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "playbook:R4",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      4,
-      2,
-      0,
-      2,
-      2,
-      2,
-      0,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.576923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Tyrese Haliburton out → create via 3 guard(s) · Established absence · ast up since Haliburton out",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "38",
-        "strengthReasons": "Absence is established — line may already reflect it | Tyrese Haliburton out → create via 3 guard(s) · Established absence · ast up since Haliburton out"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd creator (Smith, Walker playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "4398207-3pm-1",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.152,
-    "modelProbability": 0.152,
-    "preBlendModelProbability": 0.152,
-    "probabilityMatchupShadow": 0.152,
-    "fairPrice": 6.57,
-    "takeAt": 7.1,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      3,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "3/10 at this line · Fast game: both teams top-10 pace",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 11th shooter (Toppin, Huff playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4398207-3pm-2",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "4398207",
-    "playerName": "Jalen Slawson",
-    "headshotUrl": "headshots/4398207.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.061,
-    "modelProbability": 0.061,
-    "preBlendModelProbability": 0.061,
-    "probabilityMatchupShadow": 0.061,
-    "fairPrice": 16.26,
-    "takeAt": 17.56,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      3,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "NYK",
-      "WAS",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 12.281923076923077,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.384615384615385,
-      "reb": 4.153846153846154,
-      "ast": 1.5384615384615385,
-      "threes": 0.5384615384615384
-    },
-    "lastFiveAvg": {
-      "pts": 6.6,
-      "reb": 4.6,
-      "ast": 1.8,
-      "threes": 0.6
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "returningMostlyWithout": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 11th shooter (Toppin, Huff playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-pts-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.476,
-    "modelProbability": 0.476,
-    "preBlendModelProbability": 0.476,
-    "probabilityMatchupShadow": 0.476,
-    "fairPrice": 2.1,
-    "takeAt": 2.27,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3)"
-      },
-      {
-        "type": "h2h",
-        "text": "Hit 5+ in all 3 vs Cavaliers (avg 11.3)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      3,
-      6,
-      4,
-      0,
-      8,
-      1,
-      2,
-      1,
-      7,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3) · Hit 5+ in all 3 vs Cavaliers (avg 11.3) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Siakam, Toppin playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-pts-10",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.051,
-    "modelProbability": 0.051,
-    "preBlendModelProbability": 0.051,
-    "probabilityMatchupShadow": 0.051,
-    "fairPrice": 19.7,
-    "takeAt": 21.28,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "2 of 3 pts 10+ vs Cavaliers"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      6,
-      4,
-      0,
-      8,
-      1,
-      2,
-      1,
-      7,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.799999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "2 of 3 pts 10+ vs Cavaliers",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2 of 3 pts 10+ vs Cavaliers"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-reb-3",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.678,
-    "modelProbability": 0.678,
-    "preBlendModelProbability": 0.728,
-    "probabilityMatchupShadow": 0.728,
-    "fairPrice": 1.37,
-    "takeAt": 1.48,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "High probability",
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "h2h",
-        "text": "2 of 3 reb 3+ vs Cavaliers"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      5,
-      8,
-      0,
-      1,
-      3,
-      5,
-      1,
-      1,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Opponent still has size (Allen) · 2 of 3 reb 3+ vs Cavaliers · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-reb-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.354,
-    "modelProbability": 0.354,
-    "preBlendModelProbability": 0.404,
-    "probabilityMatchupShadow": 0.404,
-    "fairPrice": 2.47,
-    "takeAt": 2.67,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      5,
-      8,
-      0,
-      1,
-      3,
-      5,
-      1,
-      1,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-reb-7",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.106,
-    "modelProbability": 0.106,
-    "preBlendModelProbability": 0.176,
-    "probabilityMatchupShadow": 0.176,
-    "fairPrice": 5.69,
-    "takeAt": 6.15,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Allen)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      5,
-      8,
-      0,
-      1,
-      3,
-      5,
-      1,
-      1,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-ast-3",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.28,
-    "modelProbability": 0.28,
-    "preBlendModelProbability": 0.28,
-    "probabilityMatchupShadow": 0.28,
-    "fairPrice": 3.57,
-    "takeAt": 3.86,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "2 of 3 ast 3+ vs Cavaliers"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      3,
-      3,
-      0,
-      3,
-      1,
-      2,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "2 of 3 ast 3+ vs Cavaliers · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th creator (Haliburton, Nembhard playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-ast-5",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.073,
-    "modelProbability": 0.073,
-    "preBlendModelProbability": 0.073,
-    "probabilityMatchupShadow": 0.073,
-    "fairPrice": 13.66,
-    "takeAt": 14.75,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      3,
-      3,
-      0,
-      3,
-      1,
-      2,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": ""
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th creator (Haliburton, Nembhard playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-3pm-1",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.284,
-    "modelProbability": 0.284,
-    "preBlendModelProbability": 0.284,
-    "probabilityMatchupShadow": 0.284,
-    "fairPrice": 3.52,
-    "takeAt": 3.8,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Hit 1+ in all 3 vs Cavaliers (avg 1.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      2,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Hit 1+ in all 3 vs Cavaliers (avg 1.7) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd shooter (Toppin, Huff playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106060-3pm-2",
-    "gameId": "401910068",
-    "team": "Indiana Pacers",
-    "opponent": "Cleveland Cavaliers",
-    "playerId": "5106060",
-    "playerName": "Jarace Walker",
-    "headshotUrl": "headshots/5106060.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.102,
-    "modelProbability": 0.102,
-    "preBlendModelProbability": 0.102,
-    "probabilityMatchupShadow": 0.102,
-    "fairPrice": 9.82,
-    "takeAt": 10.61,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      2,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHI",
-      "PHI",
-      "OKC",
-      "@NYK",
-      "@CLE",
-      "HOU",
-      "@PHI",
-      "WAS",
-      "@DAL",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-23T01:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-15T18:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T01:00:00.000+00:00",
-      "2026-11-07T22:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 16.72,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.333333333333333,
-      "reb": 4.166666666666667,
-      "ast": 1.8333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 3.4,
-      "ast": 2.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd shooter (Toppin, Huff playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "4065731-pts-5",
     "gameId": "401910068",
     "team": "Indiana Pacers",
@@ -5608,6 +3515,2209 @@
     ]
   },
   {
+    "id": "5106060-pts-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.476,
+    "modelProbability": 0.476,
+    "preBlendModelProbability": 0.476,
+    "probabilityMatchupShadow": 0.476,
+    "fairPrice": 2.1,
+    "takeAt": 2.27,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3)"
+      },
+      {
+        "type": "h2h",
+        "text": "Hit 5+ in all 3 vs Cavaliers (avg 11.3)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      3,
+      6,
+      4,
+      0,
+      8,
+      1,
+      2,
+      1,
+      7,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3) · Hit 5+ in all 3 vs Cavaliers (avg 11.3) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Siakam, Toppin playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-pts-10",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.051,
+    "modelProbability": 0.051,
+    "preBlendModelProbability": 0.051,
+    "probabilityMatchupShadow": 0.051,
+    "fairPrice": 19.7,
+    "takeAt": 21.28,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "2 of 3 pts 10+ vs Cavaliers"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      6,
+      4,
+      0,
+      8,
+      1,
+      2,
+      1,
+      7,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.799999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "2 of 3 pts 10+ vs Cavaliers",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2 of 3 pts 10+ vs Cavaliers"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-reb-3",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.678,
+    "modelProbability": 0.678,
+    "preBlendModelProbability": 0.728,
+    "probabilityMatchupShadow": 0.728,
+    "fairPrice": 1.37,
+    "takeAt": 1.48,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "High probability",
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "h2h",
+        "text": "2 of 3 reb 3+ vs Cavaliers"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      5,
+      8,
+      0,
+      1,
+      3,
+      5,
+      1,
+      1,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Opponent still has size (Allen) · 2 of 3 reb 3+ vs Cavaliers · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-reb-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.354,
+    "modelProbability": 0.354,
+    "preBlendModelProbability": 0.404,
+    "probabilityMatchupShadow": 0.404,
+    "fairPrice": 2.47,
+    "takeAt": 2.67,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      5,
+      8,
+      0,
+      1,
+      3,
+      5,
+      1,
+      1,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-reb-7",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.106,
+    "modelProbability": 0.106,
+    "preBlendModelProbability": 0.176,
+    "probabilityMatchupShadow": 0.176,
+    "fairPrice": 5.69,
+    "takeAt": 6.15,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      5,
+      8,
+      0,
+      1,
+      3,
+      5,
+      1,
+      1,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd rebounder (Zubac, Slawson playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-ast-3",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.28,
+    "modelProbability": 0.28,
+    "preBlendModelProbability": 0.28,
+    "probabilityMatchupShadow": 0.28,
+    "fairPrice": 3.57,
+    "takeAt": 3.86,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "2 of 3 ast 3+ vs Cavaliers"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      3,
+      1,
+      2,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "2 of 3 ast 3+ vs Cavaliers · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th creator (Haliburton, Nembhard playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-ast-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.073,
+    "modelProbability": 0.073,
+    "preBlendModelProbability": 0.073,
+    "probabilityMatchupShadow": 0.073,
+    "fairPrice": 13.66,
+    "takeAt": 14.75,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      3,
+      1,
+      2,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": ""
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th creator (Haliburton, Nembhard playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-3pm-1",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.284,
+    "modelProbability": 0.284,
+    "preBlendModelProbability": 0.284,
+    "probabilityMatchupShadow": 0.284,
+    "fairPrice": 3.52,
+    "takeAt": 3.8,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Hit 1+ in all 3 vs Cavaliers (avg 1.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Hit 1+ in all 3 vs Cavaliers (avg 1.7) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Toppin, Huff playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106060-3pm-2",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "5106060",
+    "playerName": "Jarace Walker",
+    "headshotUrl": "headshots/5106060.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.102,
+    "modelProbability": 0.102,
+    "preBlendModelProbability": 0.102,
+    "probabilityMatchupShadow": 0.102,
+    "fairPrice": 9.82,
+    "takeAt": 10.61,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "WAS",
+      "@DAL",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 16.72,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.333333333333333,
+      "reb": 4.166666666666667,
+      "ast": 1.8333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 3.4,
+      "ast": 2.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Toppin, Huff playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-pts-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.345,
+    "modelProbability": 0.345,
+    "preBlendModelProbability": 0.345,
+    "probabilityMatchupShadow": 0.345,
+    "fairPrice": 2.9,
+    "takeAt": 3.13,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3)"
+      },
+      {
+        "type": "tracking",
+        "text": "More shots: 4.4 FGA last 5 (3.1 season)"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 5.3 pts last 10 (season 5.4)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      4,
+      16,
+      7,
+      4,
+      5,
+      8,
+      1,
+      2,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Cavaliers rank #10 in allowing pts to forwards (avg. 17.3) · More shots: 4.4 FGA last 5 (3.1 season) · Avg 5.3 pts last 10 (season 5.4)",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 12th scorer (Siakam, Toppin playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "4398207-pts-10",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.062,
+    "modelProbability": 0.062,
+    "preBlendModelProbability": 0.062,
+    "probabilityMatchupShadow": 0.062,
+    "fairPrice": 16.08,
+    "takeAt": 17.37,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      4,
+      16,
+      7,
+      4,
+      5,
+      8,
+      1,
+      2,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.576923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th scorer (Huff, Walker playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-reb-3",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.476,
+    "modelProbability": 0.476,
+    "preBlendModelProbability": 0.526,
+    "probabilityMatchupShadow": 0.526,
+    "fairPrice": 1.9,
+    "takeAt": 2.05,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 4.0 reb last 10 (season 4.2)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      10,
+      3,
+      2,
+      4,
+      5,
+      4,
+      3,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Opponent still has size (Allen) · 7/10 at this line · Avg 4.0 reb last 10 (season 4.2)",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-reb-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.19,
+    "modelProbability": 0.19,
+    "preBlendModelProbability": 0.24,
+    "probabilityMatchupShadow": 0.24,
+    "fairPrice": 4.17,
+    "takeAt": 4.5,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      10,
+      3,
+      2,
+      4,
+      5,
+      4,
+      3,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Opponent still has size (Allen) · 3/10 at this line · Fast game: both teams top-10 pace",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-reb-7",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.03,
+    "modelProbability": 0.03,
+    "preBlendModelProbability": 0.093,
+    "probabilityMatchupShadow": 0.093,
+    "fairPrice": 10.72,
+    "takeAt": 11.58,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Allen)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      10,
+      3,
+      2,
+      4,
+      5,
+      4,
+      3,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Opponent still has size (Allen) · Fast game: both teams top-10 pace",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-ast-3",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.143,
+    "modelProbability": 0.143,
+    "preBlendModelProbability": 0.143,
+    "probabilityMatchupShadow": 0.143,
+    "fairPrice": 7.01,
+    "takeAt": 7.57,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      4,
+      2,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 8th creator (Haliburton, Nembhard playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-ast-5",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.052,
+    "modelProbability": 0.052,
+    "preBlendModelProbability": 0.052,
+    "probabilityMatchupShadow": 0.052,
+    "fairPrice": 19.09,
+    "takeAt": 20.62,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [
+      "playbook:R4",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      4,
+      2,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.576923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Tyrese Haliburton out → create via 3 guard(s) · Established absence · ast up since Haliburton out",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "38",
+        "strengthReasons": "Absence is established — line may already reflect it | Tyrese Haliburton out → create via 3 guard(s) · Established absence · ast up since Haliburton out"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Smith, Walker playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "4398207-3pm-1",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.152,
+    "modelProbability": 0.152,
+    "preBlendModelProbability": 0.152,
+    "probabilityMatchupShadow": 0.152,
+    "fairPrice": 6.57,
+    "takeAt": 7.1,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "3/10 at this line · Fast game: both teams top-10 pace",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 11th shooter (Toppin, Huff playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4398207-3pm-2",
+    "gameId": "401910068",
+    "team": "Indiana Pacers",
+    "opponent": "Cleveland Cavaliers",
+    "playerId": "4398207",
+    "playerName": "Jalen Slawson",
+    "headshotUrl": "headshots/4398207.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.061,
+    "modelProbability": 0.061,
+    "preBlendModelProbability": 0.061,
+    "probabilityMatchupShadow": 0.061,
+    "fairPrice": 16.26,
+    "takeAt": 17.56,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHI",
+      "PHI",
+      "OKC",
+      "@NYK",
+      "@CLE",
+      "HOU",
+      "@PHI",
+      "NYK",
+      "WAS",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-23T01:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-15T18:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-07T22:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.281923076923077,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.384615384615385,
+      "reb": 4.153846153846154,
+      "ast": 1.5384615384615385,
+      "threes": 0.5384615384615384
+    },
+    "lastFiveAvg": {
+      "pts": 6.6,
+      "reb": 4.6,
+      "ast": 1.8,
+      "threes": 0.6
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "returningMostlyWithout": true,
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 11th shooter (Toppin, Huff playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "2528210-3pm-2",
+    "gameId": "401910070",
+    "team": "Miami Heat",
+    "opponent": "Atlanta Hawks",
+    "playerId": "2528210",
+    "playerName": "Tim Hardaway Jr.",
+    "headshotUrl": "headshots/2528210.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.117,
+    "modelProbability": 0.117,
+    "preBlendModelProbability": 0.117,
+    "probabilityMatchupShadow": 0.117,
+    "fairPrice": 8.57,
+    "takeAt": 9.26,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CLE",
+      "@NYK",
+      "CLE",
+      "@SAC",
+      "@GSW",
+      "@LAC",
+      "@LAL",
+      "IND",
+      "@ATL",
+      "DAL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T20:30:00.000+00:00",
+      "2026-11-28T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-06T03:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00",
+      "2026-10-31",
+      "2026-10-28",
+      "2026-10-26"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.7,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 0.75,
+      "ast": 1,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 4,
+      "reb": 0.75,
+      "ast": 1,
+      "threes": 1
+    },
+    "reasonLine": "2/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "3899664-pts-5",
     "gameId": "401910070",
     "team": "Miami Heat",
@@ -6446,116 +6556,6 @@
     },
     "adminNotes": [
       "Pecking order: 8th shooter (Thompson, Hardaway playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "2528210-3pm-2",
-    "gameId": "401910070",
-    "team": "Miami Heat",
-    "opponent": "Atlanta Hawks",
-    "playerId": "2528210",
-    "playerName": "Tim Hardaway Jr.",
-    "headshotUrl": "headshots/2528210.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.117,
-    "modelProbability": 0.117,
-    "preBlendModelProbability": 0.117,
-    "probabilityMatchupShadow": 0.117,
-    "fairPrice": 8.57,
-    "takeAt": 9.26,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      3,
-      0,
-      2,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CLE",
-      "@NYK",
-      "CLE",
-      "@SAC",
-      "@GSW",
-      "@LAC",
-      "@LAL",
-      "IND",
-      "@ATL",
-      "DAL"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T20:30:00.000+00:00",
-      "2026-11-28T00:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-06T03:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00",
-      "2026-10-31",
-      "2026-10-28",
-      "2026-10-26"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.7,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 0.75,
-      "ast": 1,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4,
-      "reb": 0.75,
-      "ast": 1,
-      "threes": 1
-    },
-    "reasonLine": "2/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -8077,6 +8077,688 @@
     ]
   },
   {
+    "id": "5106258-pts-5",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.71,
+    "modelProbability": 0.71,
+    "preBlendModelProbability": 0.71,
+    "probabilityMatchupShadow": 0.71,
+    "fairPrice": 1.41,
+    "takeAt": 1.52,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 7.6 pts last 10 (season 6.9)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      2,
+      0,
+      12,
+      13,
+      10,
+      15,
+      4,
+      12
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "6/10 at this line · Avg 7.6 pts last 10 (season 6.9)",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th scorer (Ingram, Garland playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106258-pts-10",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.233,
+    "modelProbability": 0.233,
+    "preBlendModelProbability": 0.233,
+    "probabilityMatchupShadow": 0.233,
+    "fairPrice": 4.29,
+    "takeAt": 4.63,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Best this season: 10 vs Suns"
+      },
+      {
+        "type": "form",
+        "text": "5/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      2,
+      0,
+      12,
+      13,
+      10,
+      15,
+      4,
+      12
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "Best this season: 10 vs Suns · 5/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th scorer (Ingram, Garland playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106258-ast-3",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.125,
+    "modelProbability": 0.125,
+    "preBlendModelProbability": 0.125,
+    "probabilityMatchupShadow": 0.125,
+    "fairPrice": 8.02,
+    "takeAt": 8.66,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106258-3pm-1",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.36,
+    "modelProbability": 0.36,
+    "preBlendModelProbability": 0.36,
+    "probabilityMatchupShadow": 0.36,
+    "fairPrice": 2.78,
+    "takeAt": 3,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Suns rank #8 in allowing 3s to guards (avg. 2.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5106258-3pm-2",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.153,
+    "modelProbability": 0.153,
+    "preBlendModelProbability": 0.153,
+    "probabilityMatchupShadow": 0.153,
+    "fairPrice": 6.53,
+    "takeAt": 7.05,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "3/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "6",
+        "strengthReasons": "L10 line support"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 10th shooter (Strus, Sanders playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5106258-3pm-3",
+    "gameId": "401910073",
+    "team": "LA Clippers",
+    "opponent": "Phoenix Suns",
+    "playerId": "5106258",
+    "playerName": "Gradey Dick",
+    "headshotUrl": "headshots/5106258.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.069,
+    "modelProbability": 0.069,
+    "preBlendModelProbability": 0.069,
+    "probabilityMatchupShadow": 0.069,
+    "fairPrice": 14.59,
+    "takeAt": 15.76,
+    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Suns rank #8 in allowing 3s to guards (avg. 2.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MEM",
+      "@DAL",
+      "@SAS",
+      "UTA",
+      "CHA",
+      "OKC",
+      "@PHX",
+      "NOP",
+      "MIA",
+      "TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-26T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T03:30:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-14T03:30:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-05T03:30:00.000+00:00",
+      "2026-11-03T03:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.672727272727272,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.909090909090909,
+      "reb": 2.5454545454545454,
+      "ast": 0.9090909090909091,
+      "threes": 0.6363636363636364
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.2,
+      "ast": 0.8,
+      "threes": 0.4
+    },
+    "reasonLine": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "4702352-pts-5",
     "gameId": "401910073",
     "team": "LA Clippers",
@@ -9225,688 +9907,6 @@
       "context": {
         "angleStrength": "24",
         "strengthReasons": "Niederhauser out → +1.1 pts · Fast game: both teams top-10 pace · Niederhauser out: 18 min, 6.8 pts in 10 games"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106258-pts-5",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.71,
-    "modelProbability": 0.71,
-    "preBlendModelProbability": 0.71,
-    "probabilityMatchupShadow": 0.71,
-    "fairPrice": 1.41,
-    "takeAt": 1.52,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 7.6 pts last 10 (season 6.9)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      2,
-      0,
-      12,
-      13,
-      10,
-      15,
-      4,
-      12
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "6/10 at this line · Avg 7.6 pts last 10 (season 6.9)",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th scorer (Ingram, Garland playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106258-pts-10",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.233,
-    "modelProbability": 0.233,
-    "preBlendModelProbability": 0.233,
-    "probabilityMatchupShadow": 0.233,
-    "fairPrice": 4.29,
-    "takeAt": 4.63,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Best this season: 10 vs Suns"
-      },
-      {
-        "type": "form",
-        "text": "5/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      2,
-      0,
-      12,
-      13,
-      10,
-      15,
-      4,
-      12
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "Best this season: 10 vs Suns · 5/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th scorer (Ingram, Garland playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106258-ast-3",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.125,
-    "modelProbability": 0.125,
-    "preBlendModelProbability": 0.125,
-    "probabilityMatchupShadow": 0.125,
-    "fairPrice": 8.02,
-    "takeAt": 8.66,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      2,
-      1,
-      1,
-      0,
-      0,
-      2,
-      0,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106258-3pm-1",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.36,
-    "modelProbability": 0.36,
-    "preBlendModelProbability": 0.36,
-    "probabilityMatchupShadow": 0.36,
-    "fairPrice": 2.78,
-    "takeAt": 3,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Suns rank #8 in allowing 3s to guards (avg. 2.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      2,
-      2,
-      1,
-      2,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5106258-3pm-2",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.153,
-    "modelProbability": 0.153,
-    "preBlendModelProbability": 0.153,
-    "probabilityMatchupShadow": 0.153,
-    "fairPrice": 6.53,
-    "takeAt": 7.05,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      2,
-      2,
-      1,
-      2,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "3/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "6",
-        "strengthReasons": "L10 line support"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 10th shooter (Strus, Sanders playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5106258-3pm-3",
-    "gameId": "401910073",
-    "team": "LA Clippers",
-    "opponent": "Phoenix Suns",
-    "playerId": "5106258",
-    "playerName": "Gradey Dick",
-    "headshotUrl": "headshots/5106258.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.069,
-    "modelProbability": 0.069,
-    "preBlendModelProbability": 0.069,
-    "probabilityMatchupShadow": 0.069,
-    "fairPrice": 14.59,
-    "takeAt": 15.76,
-    "oddsPulledAt": "2026-12-01T14:17:54.951Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Suns rank #8 in allowing 3s to guards (avg. 2.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      2,
-      2,
-      1,
-      2,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@MEM",
-      "@DAL",
-      "@SAS",
-      "UTA",
-      "CHA",
-      "OKC",
-      "@PHX",
-      "NOP",
-      "MIA",
-      "TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-26T01:00:00.000+00:00",
-      "2026-11-22T01:00:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T03:30:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-14T03:30:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-05T03:30:00.000+00:00",
-      "2026-11-03T03:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.672727272727272,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 6.909090909090909,
-      "reb": 2.5454545454545454,
-      "ast": 0.9090909090909091,
-      "threes": 0.6363636363636364
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.2,
-      "ast": 0.8,
-      "threes": 0.4
-    },
-    "reasonLine": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Suns rank #8 in allowing 3s to guards (avg. 2.7) · Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
