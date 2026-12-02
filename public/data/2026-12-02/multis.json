@@ -1,26 +1,6 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "legs": [
-        "5041955-reb-5",
-        "3995-ast-7"
-      ],
-      "combinedProbability": 0.121601,
-      "combinedFairPrice": 8.22,
-      "combinedTakeAt": 8.88,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 6.3,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 6.3,
-      "bookieTotals": {
-        "Ladbrokes": 6.3,
-        "Neds": 6.3
-      },
-      "summary": "2 starter main lines"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -43,6 +23,26 @@
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "bronze"
+    },
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "5041955-reb-5",
+        "3995-ast-7"
+      ],
+      "combinedProbability": 0.121601,
+      "combinedFairPrice": 8.22,
+      "combinedTakeAt": 8.88,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6.3,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.3,
+      "bookieTotals": {
+        "Ladbrokes": 6.3,
+        "Neds": 6.3
+      },
+      "summary": "2 starter main lines"
     },
     {
       "type": "doubleUp",
@@ -176,7 +176,7 @@
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Ladbrokes); Darryn Peterson Over 4.5 reb @ Ladbrokes: no higher rung; Jrue Holiday Over 6.5 ast @ Ladbrokes: no higher rung)"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown PointsBet); Darryn Peterson Over 4.5 reb @ PointsBet: no higher rung; Deni Avdija Over 24.5 pts @ PointsBet: next rung offered (1))"
     },
     {
       "type": "crossGameSgm",
@@ -187,6 +187,15 @@
       "type": "longshot",
       "label": "Longshot",
       "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Gate: bookie total 4.40 below $5 (legs: Darryn Peterson Over 4.5 reb, Deni Avdija Over 24.5 pts)",
+      "players": [
+        "Darryn Peterson",
+        "Deni Avdija"
+      ]
     },
     {
       "type": "boostSgm",
