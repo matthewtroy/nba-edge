@@ -1,6 +1,50 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "5041955-reb-5",
+        "3995-ast-7"
+      ],
+      "combinedProbability": 0.121601,
+      "combinedFairPrice": 8.22,
+      "combinedTakeAt": 8.88,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6.3,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.3,
+      "bookieTotals": {
+        "Ladbrokes": 6.3,
+        "Neds": 6.3
+      },
+      "summary": "2 starter main lines"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "5041955-reb-5"
+      ],
+      "combinedProbability": 0.391,
+      "combinedFairPrice": 2.56,
+      "combinedTakeAt": 2.76,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.2,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.2,
+      "bookieTotals": {
+        "Sportsbet": 2.2,
+        "TABtouch": 2.23,
+        "Ladbrokes": 2.1,
+        "Neds": 2.1,
+        "PointsBet": 2.2,
+        "Unibet": 2.2
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "bronze"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -130,19 +174,19 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Sportsbet=4, range-cands 0)"
-    },
-    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Ladbrokes); Darryn Peterson Over 4.5 reb @ Ladbrokes: no higher rung; Jrue Holiday Over 6.5 ast @ Ladbrokes: no higher rung)"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
       "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=6; missing @ Ladbrokes: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
     },
     {
       "type": "boostSgm",
