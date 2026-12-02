@@ -12,8 +12,8 @@ import { gameClvPassDone, markGameClvRechecked, emptySweepState } from "../lib/s
 import type { PickLeg, SlateGame } from "../lib/types";
 
 describe("CLV pre-tip re-check", () => {
-  it("selects games tipping in 45–75 minutes", () => {
-    const now = new Date("2026-11-30T09:00:00.000Z");
+  it("selects games tipping in 40–80 minutes", () => {
+    const now = new Date("2026-11-30T09:10:00.000Z");
     const tip = new Date("2026-11-30T10:00:00.000Z").toISOString();
     const games: SlateGame[] = [
       {
@@ -30,11 +30,13 @@ describe("CLV pre-tip re-check", () => {
       },
     ];
     expect(gamesInClvRecheckWindow(games, now)).toHaveLength(1);
-    const early = new Date("2026-11-30T08:00:00.000Z");
-    expect(gamesInClvRecheckWindow(games, early)).toHaveLength(0);
+    const tooEarly = new Date("2026-11-30T07:00:00.000Z");
+    expect(gamesInClvRecheckWindow(games, tooEarly)).toHaveLength(0);
+    const tooLate = new Date("2026-11-30T09:25:00.000Z");
+    expect(gamesInClvRecheckWindow(games, tooLate)).toHaveLength(0);
   });
 
-  it("selects games tipping in 5–20 minutes for final close", () => {
+  it("selects games tipping in 0–25 minutes for final close", () => {
     const tip = new Date("2026-11-30T10:00:00.000Z").toISOString();
     const games: SlateGame[] = [
       {
@@ -50,10 +52,14 @@ describe("CLV pre-tip re-check", () => {
         status: "scheduled",
       },
     ];
-    const inWindow = new Date(Date.parse(tip) - 12 * 60 * 1000);
-    expect(PRE_TIP_FINAL_MIN_MS).toBe(5 * 60 * 1000);
-    expect(PRE_TIP_FINAL_MAX_MS).toBe(20 * 60 * 1000);
-    expect(gamesInClvFinalWindow(games, inWindow)).toHaveLength(1);
+    const at3m = new Date(Date.parse(tip) - 3 * 60 * 1000);
+    const at24m = new Date(Date.parse(tip) - 24 * 60 * 1000);
+    expect(PRE_TIP_FINAL_MIN_MS).toBe(0);
+    expect(PRE_TIP_FINAL_MAX_MS).toBe(25 * 60 * 1000);
+    expect(gamesInClvFinalWindow(games, at3m)).toHaveLength(1);
+    expect(gamesInClvFinalWindow(games, at24m)).toHaveLength(1);
+    const at30m = new Date(Date.parse(tip) - 30 * 60 * 1000);
+    expect(gamesInClvFinalWindow(games, at30m)).toHaveLength(0);
   });
 
   it("tracks early and final passes separately", () => {

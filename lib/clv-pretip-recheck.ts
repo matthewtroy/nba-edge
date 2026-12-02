@@ -13,10 +13,37 @@ import {
   type SweepStateFile,
 } from "./sweep-state.js";
 
-export const PRE_TIP_RECHECK_MIN_MS = 45 * 60 * 1000;
-export const PRE_TIP_RECHECK_MAX_MS = 75 * 60 * 1000;
-export const PRE_TIP_FINAL_MIN_MS = 5 * 60 * 1000;
-export const PRE_TIP_FINAL_MAX_MS = 20 * 60 * 1000;
+export const PRE_TIP_RECHECK_MIN_MS = 40 * 60 * 1000;
+export const PRE_TIP_RECHECK_MAX_MS = 80 * 60 * 1000;
+export const PRE_TIP_FINAL_MIN_MS = 0;
+export const PRE_TIP_FINAL_MAX_MS = 25 * 60 * 1000;
+
+export const CLV_PRETIP_EARLY_WINDOW_LABEL = "40–80m";
+export const CLV_PRETIP_FINAL_WINDOW_LABEL = "0–25m";
+
+/** Structured exit log for CI — always includes slate size and next tip. */
+export function logClvPretipExit(
+  reason: string,
+  slate: SlateGame[],
+  now: Date,
+  counts?: { early: number; final: number }
+): void {
+  const early = counts?.early ?? gamesInClvRecheckWindow(slate, now).length;
+  const final = counts?.final ?? gamesInClvFinalWindow(slate, now).length;
+  const upcoming = slate
+    .map((g) => ({ g, t: Date.parse(g.startTime) }))
+    .filter((x) => Number.isFinite(x.t) && x.t > now.getTime())
+    .sort((a, b) => a.t - b.t);
+  const next = upcoming[0];
+  const nextTip = next ? next.g.startTime : "none";
+  const minutesUntil =
+    next && Number.isFinite(next.t)
+      ? String(Math.round((next.t - now.getTime()) / 60_000))
+      : "?";
+  console.log(
+    `clv pretip: ${reason} · slate ${slate.length} games · early ${early} final ${final} · next tip ${nextTip} (${minutesUntil}m)`
+  );
+}
 
 export interface OddsEventFetcher {
   (

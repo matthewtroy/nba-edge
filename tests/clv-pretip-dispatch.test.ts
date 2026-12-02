@@ -136,13 +136,13 @@ function mockOddsDeps(closePrice: number): Parameters<typeof runClvInjurySweepSt
 }
 
 describe("CLV pretip dispatch fixture", () => {
-  it("10 minutes pre-tip records final closes", async () => {
+  it("3 minutes pre-tip records final closes", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-final-"));
     dirs.push(root);
     process.env.ODDS_API_KEY = "fixture-key";
     const tip = "2026-12-01T12:00:00.000Z";
     seedData(root, tip);
-    const now = new Date(Date.parse(tip) - 10 * 60 * 1000);
+    const now = new Date(Date.parse(tip) - 3 * 60 * 1000);
     const logs: string[] = [];
     const logSpy = vi.spyOn(console, "log").mockImplementation((...args) => {
       logs.push(args.map(String).join(" "));
@@ -157,13 +157,27 @@ describe("CLV pretip dispatch fixture", () => {
     logSpy.mockRestore();
   });
 
-  it("60 minutes pre-tip runs early pass", async () => {
+  it("24 minutes pre-tip records final closes", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-final-24-"));
+    dirs.push(root);
+    process.env.ODDS_API_KEY = "fixture-key";
+    const tip = "2026-12-01T12:00:00.000Z";
+    seedData(root, tip);
+    const now = new Date(Date.parse(tip) - 24 * 60 * 1000);
+
+    await runClvInjurySweepStep(root, [baseGame(tip)], now, mockOddsDeps(1.91));
+
+    const store = JSON.parse(fs.readFileSync(path.join(root, "public/data/clv-legs.json"), "utf8"));
+    expect(store.legs["leg-1"].closeSource).toBe("final");
+  });
+
+  it("79 minutes pre-tip runs early pass", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-early-"));
     dirs.push(root);
     process.env.ODDS_API_KEY = "fixture-key";
     const tip = "2026-12-01T14:00:00.000Z";
     seedData(root, tip);
-    const now = new Date(Date.parse(tip) - 60 * 60 * 1000);
+    const now = new Date(Date.parse(tip) - 79 * 60 * 1000);
     const logs: string[] = [];
     const logSpy = vi.spyOn(console, "log").mockImplementation((...args) => {
       logs.push(args.map(String).join(" "));
@@ -178,7 +192,48 @@ describe("CLV pretip dispatch fixture", () => {
     logSpy.mockRestore();
   });
 
-  it("outside pretip windows logs idle line", async () => {
+  it("second run in same window does not pull odds again", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-dedupe-"));
+    dirs.push(root);
+    process.env.ODDS_API_KEY = "fixture-key";
+    const tip = "2026-12-01T12:00:00.000Z";
+    seedData(root, tip);
+    const now = new Date(Date.parse(tip) - 10 * 60 * 1000);
+    const deps = mockOddsDeps(1.88);
+    const fetchSpy = vi.fn(deps.fetchMarkets!);
+    deps.fetchMarkets = fetchSpy;
+
+    await runClvInjurySweepStep(root, [baseGame(tip)], now, deps);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    await runClvInjurySweepStep(root, [baseGame(tip)], now, deps);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("odds fetch error still persists store and emits warning", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-err-"));
+    dirs.push(root);
+    process.env.ODDS_API_KEY = "fixture-key";
+    const tip = "2026-12-01T12:00:00.000Z";
+    seedData(root, tip);
+    const now = new Date(Date.parse(tip) - 8 * 60 * 1000);
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((...args) => {
+      logs.push(args.map(String).join(" "));
+    });
+    const deps = mockOddsDeps(1.9);
+    deps.fetchMarkets = async () => {
+      throw new Error("odds quota");
+    };
+
+    await runClvInjurySweepStep(root, [baseGame(tip)], now, deps);
+
+    expect(fs.existsSync(path.join(root, "public/data/sweep-state.json"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "public/data/clv-legs.json"))).toBe(true);
+    expect(logs.some((l) => l.includes("::warning:: clv pretip final"))).toBe(true);
+  });
+
+  it("outside pretip windows logs idle line with slate summary", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "clv-idle-"));
     dirs.push(root);
     process.env.ODDS_API_KEY = "fixture-key";
@@ -192,7 +247,8 @@ describe("CLV pretip dispatch fixture", () => {
 
     await runClvInjurySweepStep(root, [baseGame(tip)], now, mockOddsDeps(1.9));
 
-    expect(logs).toContain("clv pretip: no games in early (45–75m) or final (5–20m) windows");
+    expect(logs.some((l) => l.includes("clv pretip: no games in early (40–80m)"))).toBe(true);
+    expect(logs.some((l) => l.includes("slate 1 games"))).toBe(true);
     logSpy.mockRestore();
   });
 });

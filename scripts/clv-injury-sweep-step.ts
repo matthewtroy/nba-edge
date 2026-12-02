@@ -10,6 +10,9 @@ import {
   legsForClvRecheckGame,
   runClvPretipRecheckForGame,
   trackedClvLegsForGame,
+  logClvPretipExit,
+  CLV_PRETIP_EARLY_WINDOW_LABEL,
+  CLV_PRETIP_FINAL_WINDOW_LABEL,
   type ClvRecheckContext,
 } from "../lib/clv-pretip-recheck.js";
 import { pretipPullAllowed } from "../lib/clv-pretip-budget.js";
@@ -40,18 +43,28 @@ export async function runClvInjurySweepStep(
   now: Date,
   deps: ClvInjurySweepDeps = {}
 ): Promise<void> {
-  if (process.env.CLV_PRETIP_SKIP === "1") return;
+  if (process.env.CLV_PRETIP_SKIP === "1") {
+    logClvPretipExit("skip — CLV_PRETIP_SKIP", slate, now);
+    return;
+  }
   const apiKey = loadOddsApiKey(rootDir);
   if (!apiKey) {
-    console.log("clv pretip: skip — no ODDS_API_KEY");
+    logClvPretipExit("skip — no ODDS_API_KEY", slate, now);
     return;
   }
 
   const outDir = path.join(rootDir, "public/data");
   const finalGames = gamesInClvFinalWindow(slate, now);
   const earlyGames = gamesInClvRecheckWindow(slate, now);
+  const windowCounts = { early: earlyGames.length, final: finalGames.length };
+
   if (!finalGames.length && !earlyGames.length) {
-    console.log("clv pretip: no games in early (45–75m) or final (5–20m) windows");
+    logClvPretipExit(
+      `no games in early (${CLV_PRETIP_EARLY_WINDOW_LABEL}) or final (${CLV_PRETIP_FINAL_WINDOW_LABEL}) windows`,
+      slate,
+      now,
+      windowCounts
+    );
     return;
   }
 
@@ -59,7 +72,7 @@ export async function runClvInjurySweepStep(
   const slateDate =
     index?.dates?.find((d) => d.status === "official")?.date ?? index?.defaultDate;
   if (!slateDate) {
-    console.log("clv pretip: skip — no official/default slate date in index.json");
+    logClvPretipExit("skip — no official/default slate date in index.json", slate, now, windowCounts);
     return;
   }
 
@@ -73,16 +86,28 @@ export async function runClvInjurySweepStep(
     : [];
   const picksById = new Map(picks.map((p) => [p.id, p]));
 
+  const sweep = loadSweepState(outDir);
+  const store = loadClvStore(outDir);
+  writeSweepState(outDir, sweep);
+  writeClvStore(outDir, store);
+
   const listEvents = deps.listEvents ?? listOddsEvents;
-  const { events } = await listEvents(apiKey);
+  let events: Awaited<ReturnType<typeof listOddsEvents>>["events"];
+  try {
+    ({ events } = await listEvents(apiKey));
+  } catch (e) {
+    const detail = e instanceof Error ? e.message : String(e);
+    console.log(`::warning:: clv pretip listEvents failed: ${detail}`);
+    logClvPretipExit(`listEvents failed (${detail})`, slate, now, windowCounts);
+    return;
+  }
+
   const oddsEventIdByGameId = new Map<string, string>();
   for (const g of slate) {
     const id = matchOddsEventId(g, events);
     if (id) oddsEventIdByGameId.set(g.id, id);
   }
 
-  const sweep = loadSweepState(outDir);
-  const store = loadClvStore(outDir);
   const trackedLegIds = new Set(Object.keys(store.legs ?? {}));
   let sessionCredits = 0;
   let apiRemaining = readOddsCacheCreditsRemaining(outDir);
@@ -106,55 +131,66 @@ export async function runClvInjurySweepStep(
 
   const sessionRecords: ClvLegRecord[] = [];
 
-  for (const pass of ["final", "early"] as const) {
-    const batch = pass === "final" ? finalGames : earlyGames;
-    let passGames = 0;
-    let passLegs = 0;
-    let passCredits = 0;
+  try {
+    for (const pass of ["final", "early"] as const) {
+      const batch = pass === "final" ? finalGames : earlyGames;
+      let passGames = 0;
+      let passLegs = 0;
+      let passCredits = 0;
 
-    for (const g of batch) {
-      const priced = legsForClvRecheckGame(ctx.officialLegs, ctx.picksById, g.id);
-      const legs = trackedClvLegsForGame(priced, trackedLegIds);
-      if (!legs.length) continue;
+      for (const g of batch) {
+        const priced = legsForClvRecheckGame(ctx.officialLegs, ctx.picksById, g.id);
+        const legs = trackedClvLegsForGame(priced, trackedLegIds);
+        if (!legs.length) continue;
 
-      const markets = uniqueOddsApiMarketsForLegs(legs);
-      const creditsNeeded = clvRecheckCreditsEstimate(markets.length);
-      if (!pretipPullAllowed(apiRemaining, creditsNeeded)) {
-        console.log(
-          `clv pretip: skip — API credits floor (remaining ${apiRemaining ?? "?"}, need ~${creditsNeeded})`
-        );
-        break;
+        const markets = uniqueOddsApiMarketsForLegs(legs);
+        const creditsNeeded = clvRecheckCreditsEstimate(markets.length);
+        if (!pretipPullAllowed(apiRemaining, creditsNeeded)) {
+          logClvPretipExit(
+            `skip — API credits floor (remaining ${apiRemaining ?? "?"}, need ~${creditsNeeded})`,
+            slate,
+            now,
+            windowCounts
+          );
+          break;
+        }
+
+        try {
+          const res = await runClvPretipRecheckForGame(ctx, g, slateDate, pass);
+          if (!res) continue;
+          passGames += 1;
+          passCredits += res.creditsUsed;
+          sessionCredits += res.creditsUsed;
+          if (apiRemaining != null) {
+            apiRemaining -= res.creditsUsed;
+          }
+          if (res.records.length) {
+            passLegs += res.records.length;
+            mergeClvClosing(store, res.records);
+            sessionRecords.push(...res.records);
+          }
+        } catch (e) {
+          const detail = e instanceof Error ? e.message : String(e);
+          console.log(`::warning:: clv pretip ${pass} ${g.awayTeam} @ ${g.homeTeam}: ${detail}`);
+        }
       }
 
-      const res = await runClvPretipRecheckForGame(ctx, g, slateDate, pass);
-      if (!res) continue;
-      passGames += 1;
-      passCredits += res.creditsUsed;
-      sessionCredits += res.creditsUsed;
-      if (apiRemaining != null) {
-        apiRemaining -= res.creditsUsed;
-      }
-      if (res.records.length) {
-        passLegs += res.records.length;
-        mergeClvClosing(store, res.records);
-        sessionRecords.push(...res.records);
+      if (passGames > 0 || passCredits > 0) {
+        console.log(`clv pretip ${pass}: ${passGames} games · ${passLegs} legs · credits ${passCredits}`);
       }
     }
 
-    if (passGames > 0 || passCredits > 0) {
-      console.log(`clv pretip ${pass}: ${passGames} games · ${passLegs} legs · credits ${passCredits}`);
+    if (sessionRecords.length && fs.existsSync(picksPath)) {
+      persistClosingSnapshots(picks, picksPath, official, officialPath, sessionRecords);
     }
-  }
 
-  if (sessionRecords.length && fs.existsSync(picksPath)) {
-    persistClosingSnapshots(picks, picksPath, official, officialPath, sessionRecords);
-  }
-
-  writeSweepState(outDir, sweep);
-  writeClvStore(outDir, store);
-  if (sessionCredits > 0) {
-    console.log(
-      `clv pretip: session credits ~${sessionCredits} (sweep total ${sweep.clvCreditsUsedSession})`
-    );
+    if (sessionCredits > 0) {
+      console.log(
+        `clv pretip: session credits ~${sessionCredits} (sweep total ${sweep.clvCreditsUsedSession})`
+      );
+    }
+  } finally {
+    writeSweepState(outDir, sweep);
+    writeClvStore(outDir, store);
   }
 }

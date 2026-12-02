@@ -205,26 +205,41 @@ export async function runInjurySweep(): Promise<void> {
   restorePersistedDataFromBranch(rootDir, { requireWhenDataBranch: true });
   refreshInjuryStatusHistoryFile(rootDir, now);
 
+  const runClvPretip = async (slate: SlateGame[]) => {
+    try {
+      const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
+      await runClvInjurySweepStep(rootDir, slate, now);
+    } catch (e) {
+      const detail = e instanceof Error ? e.stack ?? e.message : String(e);
+      console.error("injury-sweep: clv pretip failed", e);
+      const line = detail.split("\n")[0]?.slice(0, 800) ?? "unknown";
+      console.log(`::warning:: injury-sweep clv pretip failed: ${line}`);
+    }
+  };
+
   const lock = tryAcquireSweepLock(outDir, source, now);
   if (!lock.acquired) {
     console.log(`injury-sweep: concurrent sweep skipped — ${lock.reason}`);
-    try {
-      const slate = loadSlateGamesFromData(outDir, now);
-      if (slate.length) {
-        const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
-        await runClvInjurySweepStep(rootDir, slate, now);
-      }
-    } catch (e) {
-      console.error("injury-sweep: clv pretip failed", e);
-    }
+    const slate = loadSlateGamesFromData(outDir, now);
+    if (slate.length) await runClvPretip(slate);
     return;
   }
 
   try {
-    const slate = await fetchSlateGames(now);
+    let slate = await fetchSlateGames(now);
+    if (!slate.length) {
+      const fromData = loadSlateGamesFromData(outDir, now);
+      if (fromData.length) {
+        console.log(
+          `injury-sweep: scoreboard empty — using ${fromData.length} games from restored slate.json`
+        );
+        slate = fromData;
+      }
+    }
     if (!slate.length) {
       finishSweepRun(outDir, source, now);
       console.log("injury-sweep: no games in 48h window — exit");
+      await runClvPretip(loadSlateGamesFromData(outDir, now));
       return;
     }
 
@@ -278,12 +293,7 @@ export async function runInjurySweep(): Promise<void> {
   const fpAfter = injuryJsonFingerprint(outDir, dates);
   const changed = fpBefore !== fpAfter;
   console.log(`injury-sweep: injuries ${changed ? "changed" : "unchanged"}`);
-  try {
-    const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
-    await runClvInjurySweepStep(rootDir, slate, now);
-  } catch (e) {
-    console.error("injury-sweep: clv pretip failed", e);
-  }
+  await runClvPretip(slate);
     if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
       const { runNotify } = await import("./notify.js");
       await runNotify({ source: "injury-sweep", injuryOnly: true });

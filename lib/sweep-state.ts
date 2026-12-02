@@ -10,7 +10,7 @@ export interface SweepStateFile {
   version: 1;
   /** @deprecated use clvGamePasses — kept for older data-branch files */
   clvRecheckedGames: Record<string, string>;
-  /** Per-game early (45–75m) and final (5–20m) CLV pull timestamps */
+  /** Per-game early (40–80m) and final (0–25m) CLV pull timestamps */
   clvGamePasses?: Record<string, ClvGamePassState>;
   clvCreditsUsedSession: number;
   updatedAt: string;
