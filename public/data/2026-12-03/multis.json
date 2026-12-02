@@ -1,15 +1,52 @@
 {
-  "bets": [],
+  "bets": [
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "5082206-reb-5"
+      ],
+      "combinedProbability": 0.642,
+      "combinedFairPrice": 1.56,
+      "combinedTakeAt": 1.68,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.8,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.8,
+      "bookieTotals": {
+        "Sportsbet": 1.8
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5174983-reb-7",
+        "4712849-ast-5"
+      ],
+      "combinedProbability": 0.309087,
+      "combinedFairPrice": 3.24,
+      "combinedTakeAt": 3.5,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 5.2,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 5.2,
+      "bookieTotals": {
+        "Ladbrokes": 5.2,
+        "Neds": 5.2,
+        "Unibet": 6.31
+      },
+      "summary": "2 legs · EV-ranked @ Neds",
+      "cardTier": "bronze"
+    }
+  ],
   "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Only 0 legs meet playbook Main Play rules (need 2–3; playbook-tagged, $1.50–$3.00, 8% edge)"
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "Only 0 starter main lines for Double Up (need 1+)"
+      "reason": "No bookie with 2+ main legs at edge (best Ladbrokes=1)"
     },
     {
       "type": "booster",
@@ -19,17 +56,12 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool =0; missing @ Sportsbet: MEM @ DET, DEN @ PHI, CHA @ BOS, ORL @ DAL, NYK @ MIL, LAL @ NOP, BKN @ OKC, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Neds=5; missing @ Neds: MEM @ DET, DEN @ PHI, CHA @ BOS, NYK @ MIL, LAL @ NOP, IND @ ATL, TOR @ SAS, MIN @ LAC)"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 0 built)"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "reason": "No longshot @ one bookie ($2–$5 per leg, playbook-tagged angle legs)"
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 1 built)"
     },
     {
       "type": "q1Multi",

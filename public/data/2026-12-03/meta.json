@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-02T06:48:44.142Z",
+  "lastUpdated": "2026-12-02T07:19:25.896Z",
+  "oddsLastPulled": "2026-12-02T07:17:54.046Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -89,47 +90,47 @@
   ],
   "modelSanityChecked": 154,
   "modelSanityFailures": 26,
-  "formGuardExcludedCount": 400,
+  "formGuardExcludedCount": 387,
   "gameOddsPriceAge": {
-    "401910076": "Prices from 1:17 am",
-    "401910077": "Prices from 1:17 am",
-    "401910078": "Prices from 1:17 am",
-    "401910079": "Prices from 1:17 am",
-    "401910080": "Prices from 1:17 am",
-    "401910081": "Prices from 1:17 am",
-    "401910082": "Prices from 1:17 am",
-    "401910083": "Prices from 1:17 am",
-    "401910084": "Prices from 1:17 am",
-    "401910085": "Prices from 1:17 am",
-    "401910088": "Prices from 1:17 am"
+    "401910076": "Prices from 6:17 pm",
+    "401910077": "Prices from 6:17 pm",
+    "401910078": "Prices from 6:17 pm",
+    "401910079": "Prices from 6:17 pm",
+    "401910080": "Prices from 6:17 pm",
+    "401910081": "Prices from 6:17 pm",
+    "401910082": "Prices from 6:17 pm",
+    "401910083": "Prices from 6:17 pm",
+    "401910084": "Prices from 6:17 pm",
+    "401910085": "Prices from 6:17 pm",
+    "401910088": "Prices from 6:17 pm"
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_02_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_45AM.pdf",
-    "reportTime": "2026-12-02T06:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_02_15AM.pdf",
+    "reportTime": "2026-12-02T07:15:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 446,
-      "priced": 0
-    },
-    "ast": {
-      "total": 257,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 454,
-      "priced": 0
+      "total": 448,
+      "priced": 329
     },
     "reb": {
-      "total": 365,
-      "priced": 0
+      "total": 373,
+      "priced": 234
+    },
+    "ast": {
+      "total": 266,
+      "priced": 162
+    },
+    "3pm": {
+      "total": 455,
+      "priced": 307
     },
     "q1reb": {
       "total": 94,
@@ -137,7 +138,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-02T06:48:44.241Z",
+    "ranAt": "2026-12-02T07:19:25.993Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -174,6 +175,11 @@
         "why": "not in feed and no missed-angles entry"
       }
     }
+  },
+  "draftCard": {
+    "slateDate": "2026-12-03",
+    "scoutedAt": "2026-12-02T07:17:54.046Z",
+    "draft": true
   },
   "slatePublicationStatus": "draft",
   "slateStatusLabel": "Draft · updates until 9:50pm",
