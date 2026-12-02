@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { PickLeg, MultiBet } from "../lib/types";
 import { attachDraftTiersToMultis, attachDraftTiersToPicks, draftLegTier } from "../lib/draft-tier";
 import { classifyLegTier } from "../lib/leg-tier";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function leg(over: Partial<PickLeg> = {}): PickLeg {
   return {
@@ -29,6 +30,8 @@ describe("draft tier attach", () => {
   it("tiers draft legs without bookie price using take-at", () => {
     const unpriced = leg({
       id: "u1",
+      tags: [`${PLAYBOOK_TAG_PREFIX}R3`],
+      signals: { context: { angleStrength: "50" } },
       bookiePrices: {},
       bestPrice: undefined,
       bestBookie: undefined,
@@ -49,6 +52,8 @@ describe("draft tier attach", () => {
     const legs = [
       leg({
         id: "q1a",
+        tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
+        signals: { context: { angleStrength: "45" } },
         market: "q1reb",
         line: 2,
         takeAt: 2.12,
@@ -59,6 +64,8 @@ describe("draft tier attach", () => {
       leg({
         id: "q1b",
         gameId: "g2",
+        tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
+        signals: { context: { angleStrength: "45" } },
         market: "q1reb",
         line: 2,
         takeAt: 2.1,
@@ -69,6 +76,8 @@ describe("draft tier attach", () => {
       leg({
         id: "q1c",
         gameId: "g3",
+        tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
+        signals: { context: { angleStrength: "45" } },
         market: "q1reb",
         line: 2,
         takeAt: 2.08,

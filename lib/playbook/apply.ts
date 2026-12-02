@@ -117,11 +117,11 @@ export function applyPlaybookToPicks(input: {
 }
 
 export function filterPlaybookPool(picks: PickLeg[]): PickLeg[] {
-  return picks.filter((p) => p.tags.some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX)));
+  return picks.filter((p) => (p.tags ?? []).some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX)));
 }
 
 export function playbookPlayFromLeg(leg: PickLeg): PlaybookPlayId | null {
-  const t = leg.tags.find((x) => x.startsWith(PLAYBOOK_TAG_PREFIX));
+  const t = (leg.tags ?? []).find((x) => x.startsWith(PLAYBOOK_TAG_PREFIX));
   if (!t) return null;
   return normalizePlaybookPlayId(t.slice(PLAYBOOK_TAG_PREFIX.length));
 }

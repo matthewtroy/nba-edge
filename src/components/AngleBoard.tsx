@@ -128,13 +128,6 @@ export function AngleBoard({
             !liveView && board != null && board.phase !== "scheduled";
           return (
             <div key={row.legId} className="relative">
-              <span
-                className="absolute top-2.5 right-3 z-[1] text-[10px] tabular-nums font-medium text-amber-300/90 px-1.5 py-px rounded bg-black/40"
-                data-testid={`angle-strength-${row.legId}`}
-                aria-label={`Angle strength ${row.strength}`}
-              >
-                {row.strength}
-              </span>
               <PickLegRow
                 leg={leg}
                 injuries={badgeInjuries}

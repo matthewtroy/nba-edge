@@ -19,7 +19,7 @@ import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 import type { LiveLegView } from "@lib/live-leg";
 import { LegProgress } from "./LegProgress";
 import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
-import { classifyLegTier, normalizeLegTier } from "@lib/leg-tier";
+import { classifyLegTier, legTierExplanationLine, normalizeLegTier } from "@lib/leg-tier";
 import { tierLegTitleLineClass } from "@lib/tier-materials";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import type { LiveGameBoard } from "@lib/live-source";
@@ -332,6 +332,7 @@ export function LegSheet({
   const tierBookie = selectedBookie || modelLeg.bestBookie || undefined;
   const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
   const legNameClass = tierLegTitleLineClass(legTier);
+  const tierExplain = legTierExplanationLine(legTier, modelLeg, tierBookie);
 
   const movement = legLineMovement(legSnapshot, modelLeg, clvStore, {
     shownBookie: selectedBookie || undefined,
@@ -563,6 +564,11 @@ export function LegSheet({
             data-testid="leg-sheet-rule-chip"
           >
             {ruleChip}
+          </p>
+        ) : null}
+        {tierExplain ? (
+          <p className="mb-3 text-xs text-white/55" data-testid="leg-sheet-tier-line">
+            {tierExplain}
           </p>
         ) : null}
         {allWhyLines.length > 0 ? (

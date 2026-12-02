@@ -7,9 +7,7 @@ import {
 } from "./playbook/new-absence.js";
 import { weakAbsenceReasonForLeg } from "./weak-absence-reason.js";
 import { buildLegAngles, angleScore } from "./leg-angle.js";
-import { legBestMyBookieQuote } from "./my-bookies.js";
 import { loadNarratives } from "./leg-rules/narratives.js";
-import { edgeFairPrice } from "./leg-edge-fair.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
 
 const RULE_BACKTEST_WEIGHT: Partial<Record<PlaybookPlayId, number>> = {
@@ -27,14 +25,6 @@ export type LegStrengthResult = {
   freshness?: AbsenceFreshness;
   weakReason?: string;
 };
-
-function priceEdgeScore(leg: PickLeg, myPrice?: number): number {
-  const price = myPrice ?? leg.bestPrice ?? 0;
-  const fair = edgeFairPrice(leg);
-  if (price <= 1 || fair <= 1) return 0;
-  const edge = price / fair - 1;
-  return Math.max(0, Math.min(15, edge * 40));
-}
 
 function narrativeBoost(leg: PickLeg, slateDate?: string): number {
   if (!slateDate) return 0;
@@ -73,12 +63,6 @@ export function computeLegStrength(input: {
   } else if (freshness === "ESTABLISHED") {
     score += 4;
     reasons.push("Absence is established — line may already reflect it");
-  }
-
-  const quote = legBestMyBookieQuote(leg.bookiePrices);
-  const edgePts = priceEdgeScore(leg, quote?.price);
-  if (edgePts >= 5) {
-    score += edgePts;
   }
 
   if (input.ctx) {

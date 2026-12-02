@@ -5,7 +5,7 @@ import { legBookiePriceInBand } from "./leg-bookie-band.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { mainPlayReasonBeyondRankAvg } from "./leg-display.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
-import { classifyLegTier, type LegTier } from "./leg-tier.js";
+import { classifyLegTier, classifyLegTierForBuilder, type LegTier } from "./leg-tier.js";
 import {
   MAIN_PLAY_HIGH_PROB_P,
   MAIN_PLAY_L10_GAP_PP,
@@ -135,7 +135,7 @@ export function mainPlayLegTierAtBookie(
   bookie?: string,
   minTier: Exclude<LegTier, "none"> = "bronze"
 ): boolean {
-  const tier = classifyLegTier(leg, bookie);
+  const tier = classifyLegTierForBuilder(leg, bookie);
   if (tier === "none") return false;
   return TIER_RANK[tier] >= TIER_RANK[minTier];
 }

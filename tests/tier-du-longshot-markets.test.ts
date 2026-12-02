@@ -23,6 +23,7 @@ import {
   summarizeEventMarketProbe,
 } from "../lib/odds-market-probe";
 import { probDoubleDouble } from "../lib/distributions";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import { runOfflineSlate } from "../lib/model-calibration-offline";
 import type { GameLogCacheFile } from "../lib/game-log-cache";
 import { ensureSupportivePicks } from "./helpers/supportive-picks";
@@ -31,6 +32,13 @@ import { offlineSlateFixtureRoot } from "./public-data-fixture";
 const DATE = "2026-11-30";
 
 function synth(over: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
+  const tags = over.tags ?? [
+    "High probability",
+    `${PLAYBOOK_TAG_PREFIX}R7`,
+  ];
+  const signals = over.signals ?? {
+    context: { angleStrength: over.id.startsWith("b") ? "40" : "72" },
+  };
   return {
     gameId: "g1",
     team: "T",
@@ -45,7 +53,8 @@ function synth(over: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
     takeAt: 1.46,
     starter: true,
     starterEligible: true,
-    tags: ["High probability"],
+    tags,
+    signals,
     reasons: [{ type: "form", text: "8/10 at this line" }],
     recentTenVsLine: Array(10).fill("hit"),
     reasonLine: "8/10 at line",
@@ -64,7 +73,8 @@ describe("tier gates", () => {
       probability: 0.36,
       fairPrice: 2.75,
       takeAt: 2.97,
-      tags: ["Value"],
+      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R3`],
+      signals: { context: { angleStrength: "40" } },
       bestPrice: 3.25,
       bookiePrices: { Sportsbet: 3.25 },
     });
@@ -74,16 +84,18 @@ describe("tier gates", () => {
   });
 
   it("Double Up builder pool stays Bronze+", () => {
-    const leg = synth({
-      id: "du",
+    const bronzeOnly = synth({
+      id: "b1",
       probability: 0.38,
       fairPrice: 2.5,
-      bestPrice: 2.95,
+      bestPrice: 2.51,
       takeAt: 2.7,
-      bookiePrices: { Sportsbet: 2.95 },
+      tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R3`],
+      signals: { context: { angleStrength: "38" } },
+      bookiePrices: { Sportsbet: 2.51 },
     });
-    expect(mainPlayLegTierAtBookie(leg, "Sportsbet", "bronze")).toBe(true);
-    expect(mainPlayLegTierAtBookie(leg, "Sportsbet", "diamond")).toBe(false);
+    expect(mainPlayLegTierAtBookie(bronzeOnly, "Sportsbet", "bronze")).toBe(true);
+    expect(mainPlayLegTierAtBookie(bronzeOnly, "Sportsbet", "diamond")).toBe(false);
   });
 
   it("Booster, Best SGM, Cross, Q1 builders do not require Bronze tier", () => {
@@ -160,6 +172,8 @@ describe("Longshot EV pool", () => {
       bestPrice: 5.4,
       projectedMinutes: 32,
       bookiePrices: { Sportsbet: 5.4, Ladbrokes: 5.2 },
+      tags: ["High probability"],
+      signals: undefined,
     });
     const mate = synth({
       id: "sc2",
@@ -173,6 +187,8 @@ describe("Longshot EV pool", () => {
       bestPrice: 6.5,
       projectedMinutes: 30,
       bookiePrices: { Sportsbet: 6.5 },
+      tags: ["High probability"],
+      signals: undefined,
     });
     const { bets } = buildMultis([leg, mate], 2);
     const ls = bets.find((b) => b.type === "longshot");

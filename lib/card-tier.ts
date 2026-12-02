@@ -4,7 +4,7 @@ import {
   LEG_TIER_LABEL,
   LEG_TIER_POINTS,
   TIER_RANK,
-  freezeLegTier,
+  classifyLegTierForBuilder,
 } from "./leg-tier.js";
 
 export type CardTier = Exclude<LegTier, "none">;
@@ -52,7 +52,9 @@ export function cardTierForLegs(
   bookie: string,
   tierByLegId?: Map<string, LegTier>
 ): CardTier | null {
-  const tiers = legs.map((leg) => tierByLegId?.get(leg.id) ?? freezeLegTier(leg, bookie));
+  const tiers = legs.map(
+    (leg) => tierByLegId?.get(leg.id) ?? classifyLegTierForBuilder(leg, bookie)
+  );
   return cardTierFromLegTiers(tiers);
 }
 

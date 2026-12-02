@@ -1,5 +1,8 @@
 import type { PickLeg } from "./types.js";
 import { legPriceAtBookie } from "./single-bookie.js";
+import { edgeFairPrice } from "./leg-edge-fair.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { computeLegStrength } from "./leg-strength.js";
 
 export type LegTier = "radiant" | "diamond" | "bronze" | "none";
 
@@ -12,9 +15,20 @@ export function normalizeLegTier(tier: StoredLegTier | undefined | null): LegTie
   return tier;
 }
 
-/** Exported leg-tier EV / probability gates. */
+/** Strength + price gates shared by live classify and publish freeze. */
+export const LEG_TIER_STRENGTH_THRESHOLDS = {
+  bronzeMinStrength: 35,
+  diamondMinStrength: 50,
+  radiantMinStrength: 70,
+  diamondHighStrength: 70,
+  priceAboveFairFraction: 0.08,
+  radiantMinModelP: 0.45,
+  longshotPriceCap: 5,
+} as const;
+
+/** @deprecated EV thresholds removed from tiering; kept for compat readers only. */
 export const LEG_TIER_THRESHOLDS = {
-  radiant: { minP: 0.55, minEv: 0.1 },
+  radiant: { minP: LEG_TIER_STRENGTH_THRESHOLDS.radiantMinModelP, minEv: 0.1 },
   diamond: { minP: 0.45, minEv: 0.07 },
   bronze: { minP: 0.33, minEv: 0.04 },
 } as const;
@@ -94,7 +108,70 @@ export function legTierEv(leg: PickLeg, bookie?: string): number | null {
   return p * price - 1;
 }
 
-function meetsTierThresholds(p: number, ev: number): LegTier {
+export function legAngleStrengthScore(leg: PickLeg): number {
+  const raw = leg.signals?.context?.angleStrength;
+  const n = raw != null ? Number(raw) : NaN;
+  return Number.isFinite(n) ? Math.round(n) : 0;
+}
+
+function legHasWeakAbsence(leg: PickLeg): boolean {
+  if (leg.tags.includes("strength:weak")) return true;
+  const wr = leg.signals?.context?.weakReason;
+  return typeof wr === "string" && wr.trim().length > 0;
+}
+
+export type ClassifyLegTierOpts = {
+  minEdgeFraction?: number;
+  strengthScore?: number;
+};
+
+function priceEdgeFraction(price: number, fair: number): number {
+  if (price <= 1 || fair <= 1) return -1;
+  return price / fair - 1;
+}
+
+function rawTierFromStrengthPrice(input: {
+  strength: number;
+  priceEdge: number;
+  modelP: number;
+}): LegTier {
+  const t = LEG_TIER_STRENGTH_THRESHOLDS;
+  const atFair = input.priceEdge >= -1e-9;
+  const atFairPlus =
+    input.priceEdge + 1e-9 >= t.priceAboveFairFraction;
+
+  if (
+    input.strength >= t.radiantMinStrength &&
+    atFairPlus &&
+    input.modelP + 1e-9 >= t.radiantMinModelP
+  ) {
+    return "radiant";
+  }
+  if (
+    (input.strength >= t.diamondMinStrength && atFairPlus) ||
+    (input.strength >= t.diamondHighStrength && atFair)
+  ) {
+    return "diamond";
+  }
+  if (input.strength >= t.bronzeMinStrength && atFair) {
+    return "bronze";
+  }
+  return "none";
+}
+
+function capTierForLongshotPrice(tier: LegTier, price: number): LegTier {
+  if (tier === "none") return "none";
+  if (price > LEG_TIER_STRENGTH_THRESHOLDS.longshotPriceCap + 1e-9) {
+    return "bronze";
+  }
+  return tier;
+}
+
+export function classifyLegTierLegacyEv(leg: PickLeg, bookie?: string): LegTier {
+  const price = tierEvPrice(leg, bookie);
+  const p = tierEffectiveProbability(leg);
+  if (price == null || price <= 1) return "none";
+  const ev = p * price - 1;
   const { radiant, diamond, bronze } = LEG_TIER_THRESHOLDS;
   if (p >= radiant.minP && ev >= radiant.minEv) return "radiant";
   if (p >= diamond.minP && ev >= diamond.minEv) return "diamond";
@@ -102,25 +179,67 @@ function meetsTierThresholds(p: number, ev: number): LegTier {
   return "none";
 }
 
+function resolveLegStrengthScore(leg: PickLeg, opts?: ClassifyLegTierOpts): number {
+  if (opts?.strengthScore != null) return opts.strengthScore;
+  const stamped = legAngleStrengthScore(leg);
+  if (stamped > 0) return stamped;
+  return computeLegStrength({ leg }).score;
+}
+
 export function classifyLegTier(
   leg: PickLeg,
   bookie?: string,
-  _opts?: { minEdgeFraction?: number }
+  opts?: ClassifyLegTierOpts
 ): LegTier {
+  if (!playbookPlayFromLeg(leg)) return "none";
+  const strength = resolveLegStrengthScore(leg, opts);
+  if (legHasWeakAbsence(leg)) return "none";
+  if (strength < LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength) return "none";
+
   const price = tierEvPrice(leg, bookie);
-  const p = tierEffectiveProbability(leg);
-  const ev = price != null && price > 1 ? p * price - 1 : null;
-  if (ev != null) {
-    const fromThresholds = meetsTierThresholds(p, ev);
-    if (fromThresholds !== "none") return fromThresholds;
+  if (price == null || price <= 1) return "none";
+
+  const fair = edgeFairPrice(leg);
+  if (price + 1e-9 < fair) return "none";
+
+  const edge = priceEdgeFraction(price, fair);
+  const modelP = leg.modelProbability ?? leg.probability;
+  const raw = rawTierFromStrengthPrice({ strength, priceEdge: edge, modelP });
+  return capTierForLongshotPrice(raw, price);
+}
+
+export function legTierExplanationLine(
+  tier: LegTier,
+  leg: PickLeg,
+  bookie?: string
+): string | null {
+  if (tier === "none") return null;
+  const price = tierEvPrice(leg, bookie);
+  const fair = edgeFairPrice(leg);
+  const edgePct =
+    price != null && price > 1 && fair > 1
+      ? Math.round((price / fair - 1) * 1000) / 10
+      : null;
+  const label = LEG_TIER_LABEL[tier];
+  if (tier === "radiant") {
+    return `${label}: top-tier angle with ${edgePct != null ? `${edgePct}%` : "8%+"} vs fair and solid model probability.`;
   }
-  return "none";
+  if (tier === "diamond") {
+    return `${label}: strong playbook angle${edgePct != null ? ` · price ${edgePct}% vs fair` : " · price at or above fair"}.`;
+  }
+  return `${label}: qualifying playbook angle with price at or above fair.`;
+}
+
+/** Builder gates on legacy slates: EV tiers when no playbook tag. */
+export function classifyLegTierForBuilder(leg: PickLeg, bookie?: string): LegTier {
+  if (!playbookPlayFromLeg(leg)) return classifyLegTierLegacyEv(leg, bookie);
+  return classifyLegTier(leg, bookie);
 }
 
 export function freezeLegTier(
   leg: PickLeg,
   bookie: string,
-  opts?: { minEdgeFraction?: number }
+  opts?: ClassifyLegTierOpts
 ): LegTier {
   return classifyLegTier(leg, bookie, opts);
 }
