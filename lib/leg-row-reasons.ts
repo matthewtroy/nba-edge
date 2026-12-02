@@ -33,7 +33,10 @@ export function legRowReasonLines(
   const filtered = filterRenderableReasonTexts(out);
   return filtered.map((text) => ({
     text,
-    injury: /out →|only big|Teammate/i.test(text),
+    injury:
+      /out →|without .+ →|min without|usage \+|reb \+|ast \+|shot volume|Teammate/i.test(
+        text
+      ),
     roleRisk: /^role risk:/i.test(text),
   }));
 }

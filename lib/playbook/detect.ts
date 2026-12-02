@@ -83,7 +83,8 @@ export function detectPlaybookSituations(input: {
     return outs.filter((inj) => teamForInjury(inj) === team);
   }
 
-  if (absenceAngleEngineEnabled()) {
+  const engineOn = absenceAngleEngineEnabled();
+  if (engineOn) {
     out.push(
       ...detectEngineAbsenceSituations({
         injuries: input.injuries,
@@ -97,6 +98,10 @@ export function detectPlaybookSituations(input: {
     );
   } else {
     out.push(...legacyAbsencePlaybookSituations(input));
+  }
+
+  if (engineOn) {
+    return dedupeSituations(out);
   }
 
   const teamIdByPlayer = new Map<string, string>();

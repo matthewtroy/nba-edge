@@ -9,6 +9,7 @@ import {
   pickBestSameGameSgmCombo,
   pickCrossGameLegsForGame,
   CROSS_SGM_MIN_GAMES,
+  CROSS_SGM_MAX_LEGS,
   CROSS_LEGS_PER_GAME,
   SGM_MIN_LEG_PRICE,
 } from "./same-game-sgm-search.js";
@@ -76,6 +77,8 @@ import {
 import {
   MAIN_PLAY_COMBINED_MIN,
   MAIN_PLAY_COMBINED_MAX,
+  BOOSTER_MAX_LEGS,
+  BOOSTER_COMBINED_MAX,
   MAIN_PLAY_FALLBACK_MIN,
   MAIN_PLAY_SWEET_MIN,
   MAIN_PLAY_SWEET_MAX,
@@ -1180,10 +1183,13 @@ function pickBoosterAtBookie(
   let best: BoosterComboPick | undefined;
 
   const dfs = (idx: number, chosen: PickLeg[], steppedFlags: boolean[]) => {
+    if (chosen.length > BOOSTER_MAX_LEGS) return;
     if (idx >= mainLegs.length) {
       const stepped = steppedFlags.filter(Boolean).length;
       if (stepped < 2) return;
       if (multiHasClash(chosen)) return;
+      const totalProbe = comboProduct(chosen, bookie);
+      if (totalProbe > BOOSTER_COMBINED_MAX + 1e-9) return;
       if (!boosterLegsMeetEdge(chosen, bookie, minEdgeFraction)) return;
       const total = comboProduct(chosen, bookie);
       if (total <= 1) return;
@@ -1620,8 +1626,12 @@ function buildCrossGameSgm(
     }
 
     if (!assembled.length) continue;
-    const total = comboProduct(assembled, bookie);
-    const p = combinedProb(assembled);
+    const trimmed =
+      assembled.length > CROSS_SGM_MAX_LEGS
+        ? assembled.slice(0, CROSS_SGM_MAX_LEGS)
+        : assembled;
+    const total = comboProduct(trimmed, bookie);
+    const p = combinedProb(trimmed);
     const ev = p * total;
     const better =
       !bestAcross ||
@@ -1634,7 +1644,7 @@ function buildCrossGameSgm(
                 (total > bestAcross.total ||
                   (Math.abs(total - bestAcross.total) < 1e-9 &&
                     betterBookiePick(bestAcross, p, total))))))));
-    const row = { legs: assembled, bookie, p, total, groups, gamesIncluded, gamesCovered };
+    const row = { legs: trimmed, bookie, p, total, groups, gamesIncluded, gamesCovered };
     crossRanked.push(row);
     if (better) {
       bestAcross = row;

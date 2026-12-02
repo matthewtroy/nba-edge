@@ -3,7 +3,7 @@ import path from "path";
 import type { SlatePublicationStatus } from "./slate-publication.js";
 import type { SlateGame } from "./types.js";
 import { sydneyDateString } from "./official-card-time.js";
-import { publishAtForNextSlate } from "./index-schedule.js";
+import { capPublishAtBeforeFirstTip, publishAtForNextSlate } from "./index-schedule.js";
 
 export interface DataIndexDateEntry {
   date: string;
@@ -102,16 +102,29 @@ export function buildDataIndex(
   );
   const defaultEntry = sorted.find((d) => d.date === defaultDate);
   const firstTipAt = defaultEntry?.firstTipIso ?? null;
+  const nextSlateDate = hasTomorrow
+    ? tomorrowDate
+    : defaultDate > todayDate
+      ? defaultDate
+      : null;
+  let nextPublishAt: string | undefined;
+  if (nextSlateDate) {
+    const nextTip =
+      sorted.find((d) => d.date === nextSlateDate)?.firstTipIso ?? firstTipAt;
+    nextPublishAt = capPublishAtBeforeFirstTip(
+      publishAtForNextSlate(nextSlateDate, now),
+      nextTip,
+      nextSlateDate
+    );
+  }
   return {
     updatedAt: now.toISOString(),
     todayDate,
     tomorrowDate: hasTomorrow ? tomorrowDate : null,
     defaultDate,
     dates: sorted,
-    nextPublishAt: hasTomorrow
-      ? publishAtForNextSlate(tomorrowDate, now)
-      : undefined,
-    nextSlateDate: hasTomorrow ? tomorrowDate : null,
+    nextPublishAt,
+    nextSlateDate: nextSlateDate ?? null,
     firstTipAt,
     games:
       opts.defaultSlate?.length && defaultDate

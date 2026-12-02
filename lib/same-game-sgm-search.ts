@@ -15,6 +15,7 @@ export const SGM_BAND_MIN = 7;
 export const SGM_BAND_MAX = 15;
 /** Minimum games with at least one cross leg @ one bookie, or not built. */
 export const CROSS_SGM_MIN_GAMES = 4;
+export const CROSS_SGM_MAX_LEGS = 6;
 export const CROSS_LEGS_PER_GAME = 2;
 export const CROSS_LEGS_PER_GAME_MAX = 3;
 export const SGM_MIN_LEGS = 2;

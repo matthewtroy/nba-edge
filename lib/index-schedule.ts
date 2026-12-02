@@ -38,6 +38,20 @@ export function publishAtForNextSlate(slateYmd: string, now = new Date()): strin
   return eve;
 }
 
+/** Official publish must never fall at or after the slate's first tip. */
+export function capPublishAtBeforeFirstTip(
+  publishIso: string,
+  firstTipIso: string | null | undefined,
+  slateYmd: string | null | undefined
+): string {
+  if (!firstTipIso) return publishIso;
+  const tip = new Date(firstTipIso).getTime();
+  const pub = new Date(publishIso).getTime();
+  if (pub < tip) return publishIso;
+  if (slateYmd) return nextSydneyPublishIsoBeforeSlate(slateYmd);
+  return new Date(tip - 600_000).toISOString();
+}
+
 /** Next 21:50 Australia/Sydney as UTC ISO (pipeline official-card window). */
 export function nextSydneyPublishIso(now = new Date()): string {
   const stepMs = 60_000;

@@ -45,7 +45,7 @@ export function shouldShowSlateBuildingScreen(opts: {
 
   if (isForwardPreviewSlate(index, slateDate, slateEmpty)) return true;
 
-  if (slateDate !== todayDate && !officialInUse) return true;
+  if (slateDate !== todayDate && !officialInUse && slateEmpty) return true;
 
   if (noGamesToday && slateDate === todayDate && !officialInUse) {
     if (index.dates.some((d) => d.date === todayDate)) return false;

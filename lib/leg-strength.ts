@@ -173,13 +173,27 @@ export function enrichLegStrengthOnPicks(input: {
   slateDate?: string;
   rootDir?: string;
 }): void {
+  const engineStrengthCache = new Map<string, number>();
   const sorted = [...input.picks].sort((a, b) => {
     const sa = computeLegStrength({ ...input, leg: a }).score;
     const sb = computeLegStrength({ ...input, leg: b }).score;
     return sb - sa;
   });
   for (const leg of input.picks) {
-    const r = computeLegStrength({ ...input, leg });
+    const play = playbookPlayFromLeg(leg);
+    const cacheKey =
+      absenceAngleEngineEnabled() && play
+        ? `${leg.playerId}|${leg.market}|${play}`
+        : null;
+    let r = computeLegStrength({ ...input, leg });
+    if (cacheKey != null) {
+      const cached = engineStrengthCache.get(cacheKey);
+      if (cached != null) {
+        r = { ...r, score: cached };
+      } else {
+        engineStrengthCache.set(cacheKey, r.score);
+      }
+    }
     leg.tags = leg.tags.filter((t) => t !== "strength:weak");
     if (r.weakReason) leg.tags.push("strength:weak");
     const ctx = leg.signals?.context ?? {};

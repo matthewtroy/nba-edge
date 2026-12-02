@@ -146,7 +146,16 @@ export function PickLegRow({
         {reasonLines.length > 0 && (
           <div className="mt-1 space-y-px">
             {reasonLines.map((r) => {
-              const reasonUi = legReasonLineUi(r.text);
+              const reasonUi =
+                "roleRisk" in r && r.roleRisk
+                  ? legReasonLineUi(r.text)
+                  : r.injury
+                    ? legReasonLineUi(r.text)
+                    : {
+                        className:
+                          "text-xs text-white/50 font-normal leading-snug break-words",
+                        prefix: "",
+                      };
               return (
                 <p key={r.text} className={reasonUi.className}>
                   {reasonUi.prefix}

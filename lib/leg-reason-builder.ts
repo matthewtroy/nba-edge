@@ -23,6 +23,8 @@ import {
   shotVolumeReason,
   threesVolumeFromLogs,
 } from "./player-tracking-reasons.js";
+import { absenceAngleEngineEnabled } from "./absence-angle-config.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { houseReasonText } from "./leg-reason-house.js";
 import { q1HitRateLast10, q1SeasonHitFraction } from "./leg-history.js";
 import { ensureLegReasonMinimum } from "./leg-reason-minimum.js";
@@ -216,6 +218,13 @@ export function buildLegReasons(input: {
   /** Team PPG this season from game scores (not player season avg). */
   teamSeasonPpg?: number;
 }): LegReason[] {
+  const enginePlay = absenceAngleEngineEnabled() ? playbookPlayFromLeg(input.leg) : null;
+  const engineAbsenceOnly =
+    enginePlay === "R1" ||
+    enginePlay === "R2" ||
+    enginePlay === "R3" ||
+    enginePlay === "R4";
+
   const byType = new Map<string, LegReason>();
 
   const put = (type: LegReason["type"], text: string) => {
@@ -240,7 +249,7 @@ export function buildLegReasons(input: {
 
   const m = input.leg.market;
   const q1Market = m.startsWith("q1");
-  if (!q1Market && input.tracking) {
+  if (!q1Market && input.tracking && !engineAbsenceOnly) {
     if (m === "ast") {
       const t = potentialAstReason(input.tracking);
       if (t) put("tracking", t);
@@ -256,7 +265,7 @@ export function buildLegReasons(input: {
     if (t) put("tracking", t);
   }
 
-  if (!q1Market) {
+  if (!q1Market && !engineAbsenceOnly) {
     const matchup = matchupPhrase(
       input.defense,
       input.defendingTeamId,
@@ -306,7 +315,10 @@ export function buildLegReasons(input: {
     }
   }
 
-  const form = q1Market ? undefined : formPhrase(input.logs, input.leg.market, input.leg.line);
+  const form =
+    q1Market || engineAbsenceOnly
+      ? undefined
+      : formPhrase(input.logs, input.leg.market, input.leg.line);
   if (form) put("form", form);
 
   const avg = avgPhrase(

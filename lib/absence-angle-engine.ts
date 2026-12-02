@@ -13,7 +13,10 @@ import {
 } from "./playbook/new-absence.js";
 import { rawModelProbability } from "./model-prob-from-stats.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./playbook/types.js";
-import { qualifiesStarter } from "./starter-eligibility.js";
+import {
+  passesAbsenceRotationGate,
+  qualifiesStarter,
+} from "./starter-eligibility.js";
 import { teammateReturnProbability } from "./role-risk.js";
 import { ABSENCE_ANGLE_THRESHOLDS } from "./absence-angle-config.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
@@ -286,7 +289,7 @@ export function playsForLifts(
 export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, market?: PickLeg["market"]): string {
   const parts: string[] = [];
   if (lifts.min >= 1.5) parts.push(`+${lifts.min.toFixed(0)} min without ${absentLabel}`);
-  if (lifts.fga >= 0.08) parts.push(`FGA up ${(lifts.fga * 48).toFixed(1)}/48`);
+  if (lifts.fga >= 0.08) parts.push(`Shot volume up without ${absentLabel}`);
   if (lifts.usage >= 0.08) parts.push(`usage +${(lifts.usage * 48).toFixed(1)}/48`);
   if (lifts.reb >= 0.06) parts.push(`reb +${(lifts.reb * 32).toFixed(1)}/32`);
   if (lifts.ast >= 0.04) parts.push(`ast +${(lifts.ast * 32).toFixed(1)}/32`);
@@ -297,7 +300,13 @@ export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, marke
   } else if (lifts.trackingSource === "espn") {
     parts.push("no NBA tracking — log volume only");
   }
-  if (!parts.length) parts.push(`${absentLabel} out — n=${lifts.withoutN} without games`);
+  if (!parts.length) {
+    parts.push(
+      lifts.withoutN >= 2
+        ? `${absentLabel} out — ${lifts.withoutN} games without them`
+        : `${absentLabel} out — limited without sample`
+    );
+  }
   return parts.join(" · ");
 }
 
@@ -685,6 +694,7 @@ export function detectEngineAbsenceSituations(input: {
     ];
     if (!eligibleProjectionAbsent(inj, input.logsByPlayer, teamIds)) continue;
     const absentLogs = input.logsByPlayer.get(absentId) ?? [];
+    if (!passesAbsenceRotationGate(absentLogs)) continue;
     if (usualMinutes(absentLogs) > 0 && usualMinutes(absentLogs) < T.minAbsentUsualMinutes) continue;
     const absentRates = perMinuteRates(absentLogs);
     const absentMins = projectedMinutes(logsForModelRates(absentLogs));
@@ -693,6 +703,7 @@ export function detectEngineAbsenceSituations(input: {
       if (benId === absentId) continue;
       const benLogs = input.logsByPlayer.get(benId) ?? [];
       if (!benLogs.length) continue;
+      if (!passesAbsenceRotationGate(benLogs)) continue;
       const lifts = computeVolumeLifts({
         beneficiaryLogs: benLogs,
         absentId,
@@ -787,8 +798,7 @@ export function absenceStrengthForLeg(
   const base = engineStrengthScoreScaled(lifts, { r7: play === "R7" });
   const playBoost =
     play === "R2" ? 14 : play === "R3" ? 10 : play === "R4" ? 12 : play === "R1" ? 8 : 0;
-  const lineBoost = Math.min(14, leg.line * 0.55);
-  let score = base + playBoost + lineBoost;
+  let score = base + playBoost;
   if (!outcomeStrong(leg.market, lifts)) score = Math.round(score * 0.9);
   return Math.min(100, score);
 }

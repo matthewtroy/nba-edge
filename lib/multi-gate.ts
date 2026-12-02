@@ -13,6 +13,7 @@ import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { qualifiesCrossGameSgmLeg } from "./cross-game-sgm-leg.js";
 import {
   CROSS_SGM_MIN_GAMES,
+  CROSS_SGM_MAX_LEGS,
   CROSS_LEGS_PER_GAME,
   CROSS_LEGS_PER_GAME_MAX,
 } from "./same-game-sgm-search.js";
@@ -22,6 +23,8 @@ import {
   MAIN_PLAY_FALLBACK_MIN,
   DOUBLE_UP_MIN,
   DOUBLE_UP_MAX,
+  BOOSTER_MAX_LEGS,
+  BOOSTER_COMBINED_MAX,
 } from "./pricing-config.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { combinedFairAndTakeAt, DEFAULT_MIN_EDGE } from "./multi-combined.js";
@@ -273,6 +276,13 @@ function checkTypeRules(
   if (type === "booster" && fair < 1) {
     issues.push("Booster: invalid fair");
   }
+  if (type === "booster") {
+    if (legs.length > BOOSTER_MAX_LEGS) {
+      issues.push(`Booster: ${legs.length} legs (max ${BOOSTER_MAX_LEGS})`);
+    }
+    const band = bandGateIssue("Booster", shownTotal, buildTotal, 1, BOOSTER_COMBINED_MAX);
+    if (band) issues.push(band);
+  }
   if (type === "boostSgm") {
     if (legs.length < 2 || legs.length > 5) {
       issues.push(`Best SGM: ${legs.length} legs (need 2–5)`);
@@ -351,6 +361,9 @@ function checkTypeRules(
         : byGame.size;
     if (covered < CROSS_SGM_MIN_GAMES) {
       issues.push(`Cross-Game: ${covered} games covered (need ${CROSS_SGM_MIN_GAMES}+)`);
+    }
+    if (legs.length > CROSS_SGM_MAX_LEGS) {
+      issues.push(`Cross-Game: ${legs.length} legs (max ${CROSS_SGM_MAX_LEGS})`);
     }
     for (const [gid, n] of byGame) {
       if (n < 1 || n > CROSS_LEGS_PER_GAME_MAX) {

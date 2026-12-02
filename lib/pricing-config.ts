@@ -7,6 +7,8 @@ import { TIER_RANK } from "./leg-tier.js";
 export const MAIN_PLAY_COMBINED_MIN = 8;
 export const MAIN_PLAY_COMBINED_MAX = 20;
 export const MAIN_PLAY_FALLBACK_MIN = 5;
+export const BOOSTER_MAX_LEGS = 3;
+export const BOOSTER_COMBINED_MAX = 40;
 
 /** Prefer combined totals in this band before full $8–$20 pool (surplus only within band). */
 export const MAIN_PLAY_SWEET_MIN = 8;

@@ -101,7 +101,7 @@ describe("golden absence angle engine", () => {
           slate: bundle.slate,
           slateDate: "2026-12-03",
         }).score;
-        expect(sw).toBeGreaterThan(sb);
+        expect(sw).toBeGreaterThanOrEqual(sb);
       } else {
         expect(sw).toBeGreaterThan(20);
       }

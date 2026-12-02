@@ -5,7 +5,7 @@ import {
 } from "./data-index.js";
 import { planScoreboardSlates, pipelineSydneyDates } from "./slate-retention.js";
 import { sydneyTipDate } from "./slate-today.js";
-import { publishAtForNextSlate } from "./index-schedule.js";
+import { capPublishAtBeforeFirstTip, publishAtForNextSlate } from "./index-schedule.js";
 
 export type ForwardSlateMetadata = Pick<
   DataIndexFile,
@@ -56,7 +56,11 @@ export function forwardSlateMetadataFromGames(
     nextSlateDate: targetYmd,
     firstTipAt,
     games: gamePreviewsFromSlate(targetGames),
-    nextPublishAt: publishAtForNextSlate(targetYmd, now),
+    nextPublishAt: capPublishAtBeforeFirstTip(
+      publishAtForNextSlate(targetYmd, now),
+      firstTipAt,
+      targetYmd
+    ),
   };
 }
 
