@@ -84,8 +84,8 @@ function main() {
     "## 4. Rollout gate",
     "",
     report.rolloutGate.passed
-      ? `**PASS** — min strength **${report.rolloutGate.minStrength}**, min without games **${report.rolloutGate.minWithoutGames}** → ${report.rolloutGate.filteredLegs} legs @ ${fmtPct(report.rolloutGate.filteredRoi)} ROI (legacy ${fmtPct(report.rolloutGate.legacyRoi)}).`
-      : `**FAIL** — no threshold with ≥${800} legs and engine ROI ≥ legacy (${fmtPct(report.rolloutGate.legacyRoi)}). Best filtered scan: ${report.rolloutGate.filteredLegs} legs.`,
+      ? `**Optional slice PASS** — min strength **${report.rolloutGate.minStrength}**, min without games **${report.rolloutGate.minWithoutGames}** → ${report.rolloutGate.filteredLegs} legs @ ${fmtPct(report.rolloutGate.filteredRoi)} ROI (legacy ${fmtPct(report.rolloutGate.legacyRoi)}).`
+      : `**No optional slice** with ≥100 legs beating legacy ROI (${fmtPct(report.rolloutGate.legacyRoi)}); engine still **on** by pooled PIT policy (${fmtPct(report.enginePooled.roi)} vs ${fmtPct(report.legacyPooled.roi)}).`,
     "",
     report.rolloutGate.positiveSegments.length
       ? ["Positive segments:", ...report.rolloutGate.positiveSegments.map((s) => `- ${s}`)].join("\n")

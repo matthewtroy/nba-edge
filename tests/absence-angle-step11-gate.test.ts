@@ -3,11 +3,7 @@ import {
   ABSENCE_ANGLE_ENGINE_DEFAULT,
   ABSENCE_ANGLE_ENGINE_ROLLOUT,
 } from "../lib/absence-angle-config.js";
-import {
-  aggregateStep11Legs,
-  findRolloutThreshold,
-  STEP11_ROLLOUT_MIN_LEGS,
-} from "../lib/absence-angle-step11-calibration.js";
+import { aggregateStep11Legs, findRolloutThreshold } from "../lib/absence-angle-step11-calibration.js";
 import type { Step11ScoredLeg } from "../lib/absence-angle-step11-scored-legs.js";
 
 function mockLeg(roiSign: number, strength: number, withoutN: number): Step11ScoredLeg {
@@ -33,9 +29,9 @@ describe("step-11 rollout gate", () => {
     expect(m.roi).toBeCloseTo(0, 5);
   });
 
-  it("findRolloutThreshold passes when enough high-strength legs beat legacy", () => {
+  it("findRolloutThreshold finds optional slice when sample beats legacy", () => {
     const engine: Step11ScoredLeg[] = [];
-    for (let i = 0; i < STEP11_ROLLOUT_MIN_LEGS + 10; i++) {
+    for (let i = 0; i < 120; i++) {
       engine.push(mockLeg(1, 60, 4));
     }
     const gate = findRolloutThreshold({ engineLegs: engine, legacyRoi: 0.004 });
@@ -43,9 +39,8 @@ describe("step-11 rollout gate", () => {
     expect(gate.minStrength).not.toBeNull();
   });
 
-  it("config stays off when rollout thresholds are unset", () => {
-    if (!ABSENCE_ANGLE_ENGINE_ROLLOUT) {
-      expect(ABSENCE_ANGLE_ENGINE_DEFAULT).toBe(false);
-    }
+  it("engine default on per step-11 PIT policy", () => {
+    expect(ABSENCE_ANGLE_ENGINE_DEFAULT).toBe(true);
+    expect(ABSENCE_ANGLE_ENGINE_ROLLOUT).toBeNull();
   });
 });

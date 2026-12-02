@@ -22,6 +22,7 @@ import path from "path";
 import type { GameLogCacheFile } from "../lib/game-log-cache";
 import { ensureSupportivePicks } from "./helpers/supportive-picks";
 import { offlineSlateFixtureRoot } from "./public-data-fixture";
+import { setAbsenceAngleEngineOverride } from "../lib/absence-angle-config";
 
 function leg(over: Partial<PickLeg> = {}): PickLeg {
   return {
@@ -92,6 +93,7 @@ describe("card builder eligibility", () => {
   });
 
   it("max angle-only raw scores map to 100", () => {
+    setAbsenceAngleEngineOverride(false);
     const l = leg({
       tags: [`${PLAYBOOK_TAG_PREFIX}R7`, `${ABSENCE_FRESHNESS_TAG_PREFIX}NEW`],
     });

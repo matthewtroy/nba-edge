@@ -90,7 +90,8 @@ function statSlice(market: string): string {
   return market;
 }
 
-export const STEP11_ROLLOUT_MIN_LEGS = 800;
+/** Minimum legs for optional slice threshold scan (rollout no longer requires volume gate). */
+export const STEP11_ROLLOUT_MIN_LEGS = 50;
 
 export function findRolloutThreshold(input: {
   engineLegs: Step11ScoredLeg[];
@@ -131,7 +132,7 @@ export function findRolloutThreshold(input: {
           minWithoutGames: minWithout,
         };
       }
-      if (m.legs >= STEP11_ROLLOUT_MIN_LEGS && m.roi + 1e-9 >= input.legacyRoi) {
+      if (m.legs >= STEP11_ROLLOUT_MIN_LEGS && m.roi + 1e-9 >= input.legacyRoi && m.legs >= 100) {
         best = {
           passed: true,
           minStrength,

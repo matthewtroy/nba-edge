@@ -64,6 +64,23 @@ describe("golden absence angle engine", () => {
       expect(play === "R1" || play === "R2" || play === "R3" || play === "R4").toBe(true);
     });
 
+    it("tagged legs reach high end of 0–100 strength scale", () => {
+      const tagged = picks.filter((p) => playbookPlayFromLeg(p));
+      let maxS = 0;
+      for (const leg of tagged) {
+        const s = computeLegStrength({
+          leg,
+          injuries: bundle.injuries,
+          logsByPlayer: bundle.logsByPlayer,
+          ctx,
+          slate: bundle.slate,
+          slateDate: "2026-12-03",
+        }).score;
+        maxS = Math.max(maxS, s);
+      }
+      expect(maxS).toBeGreaterThanOrEqual(55);
+    });
+
     it("Ware reb10+ strength above Burries reb5+", () => {
       const ware = legTag(picks, "Kel'el Ware", "reb", 10)!;
       const bur = legTag(picks, "Brayden Burries", "reb", 5);

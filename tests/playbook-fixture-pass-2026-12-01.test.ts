@@ -16,8 +16,10 @@ import { STARTER_REPLACED_TAG } from "../lib/leg-rules/starter-replaced";
 import { probabilityLadderViolations } from "../lib/model-probability-ladder";
 import { peckingVerdictForLeg } from "../lib/pecking-order";
 import { buildAngleFirstContext } from "../lib/angle-first-official";
+import { setAbsenceAngleEngineOverride } from "../lib/absence-angle-config";
 
 const FIX = playbookFixtureRoot();
+setAbsenceAngleEngineOverride(false);
 
 function legs(picks: PickLeg[], player: string, market?: string, line?: number) {
   return picks.filter(

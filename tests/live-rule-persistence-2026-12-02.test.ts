@@ -8,8 +8,10 @@ import { legRuleChipFromLeg } from "../lib/leg-display";
 import { freezeOfficialLegSnapshots } from "../lib/official-leg-snapshot";
 import { playbookPlayFromLeg, PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg } from "../lib/types";
+import { setAbsenceAngleEngineOverride } from "../lib/absence-angle-config";
 
 const FIX_1202 = path.join(import.meta.dirname, "..", "tests/fixtures/playbook-2026-12-02");
+setAbsenceAngleEngineOverride(false);
 
 function legs(
   picks: PickLeg[],

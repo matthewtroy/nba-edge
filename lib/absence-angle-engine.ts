@@ -301,6 +301,9 @@ export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, marke
   return parts.join(" · ");
 }
 
+/** Typical raw volume score for a confirmed absence lift (maps into 0–78 leg-strength band). */
+export const ENGINE_STRENGTH_VOL_MULT = 4.2;
+
 export function engineStrengthScore(lifts: VolumeLifts, extras: { r7?: boolean; r8?: boolean } = {}): number {
   const vol =
     Math.max(0, lifts.min / 12) +
@@ -317,6 +320,14 @@ export function engineStrengthScore(lifts: VolumeLifts, extras: { r7?: boolean; 
     (extras.r7 ? 18 : 0) +
     (extras.r8 ? 12 : 0);
   return Math.min(100, Math.round(raw));
+}
+
+/** Volume-only component for card strength (scaled so golden/PIT tags use most of 0–100). */
+export function engineStrengthScoreScaled(
+  lifts: VolumeLifts,
+  extras: { r7?: boolean; r8?: boolean } = {}
+): number {
+  return Math.min(78, Math.round(engineStrengthScore(lifts, extras) * ENGINE_STRENGTH_VOL_MULT));
 }
 
 function eligibleProjectionAbsent(
@@ -773,12 +784,13 @@ export function absenceStrengthForLeg(
   play: PlaybookPlayId | null
 ): number {
   if (!lifts) return 0;
-  if (!outcomeStrong(leg.market, lifts)) return Math.round(engineStrengthScore(lifts) * 0.55);
-  const base = engineStrengthScore(lifts, { r7: play === "R7" });
+  const base = engineStrengthScoreScaled(lifts, { r7: play === "R7" });
   const playBoost =
-    play === "R2" ? 12 : play === "R3" ? 8 : play === "R4" ? 10 : play === "R1" ? 6 : 0;
-  const lineBoost = Math.min(12, leg.line * 0.45);
-  return Math.min(100, base + playBoost + lineBoost);
+    play === "R2" ? 14 : play === "R3" ? 10 : play === "R4" ? 12 : play === "R1" ? 8 : 0;
+  const lineBoost = Math.min(14, leg.line * 0.55);
+  let score = base + playBoost + lineBoost;
+  if (!outcomeStrong(leg.market, lifts)) score = Math.round(score * 0.9);
+  return Math.min(100, score);
 }
 
 export function buildBeneficiaryEngineRows(input: {
