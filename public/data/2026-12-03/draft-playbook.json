@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scoutedAt": "2026-12-02T07:17:54.046Z",
+  "scoutedAt": "2026-12-02T08:48:18.449Z",
   "situations": [
     {
       "play": "R3",
@@ -1405,15 +1405,31 @@
     },
     {
       "play": "R7",
+      "team": "Detroit Pistons",
+      "gameId": "401910076",
+      "headline": "Memphis Grizzlies thin up front → Detroit Pistons bigs",
+      "causePlayerIds": [],
+      "beneficiaryPlayerIds": [
+        "4432166",
+        "4432166",
+        "4432166",
+        "4432166"
+      ],
+      "evidence": [
+        "opponent out bigs 2"
+      ]
+    },
+    {
+      "play": "R7",
       "team": "Milwaukee Bucks",
       "gameId": "401910080",
       "headline": "New York Knicks thin up front → Milwaukee Bucks bigs",
       "causePlayerIds": [],
       "beneficiaryPlayerIds": [
-        "4432848",
-        "4432848",
-        "4432848",
-        "4432848"
+        "5082206",
+        "5082206",
+        "5082206",
+        "5082206"
       ],
       "evidence": [
         "opponent out bigs 1"
@@ -1442,10 +1458,10 @@
       "headline": "Atlanta Hawks thin up front → Indiana Pacers bigs",
       "causePlayerIds": [],
       "beneficiaryPlayerIds": [
-        "4398207",
-        "4398207",
-        "4398207",
-        "4398207"
+        "4065731",
+        "4065731",
+        "4065731",
+        "5105854"
       ],
       "evidence": [
         "opponent out bigs 1"
@@ -1458,8 +1474,8 @@
       "headline": "Toronto Raptors thin up front → San Antonio Spurs bigs",
       "causePlayerIds": [],
       "beneficiaryPlayerIds": [
-        "4066259",
-        "4066259",
+        "6578",
+        "4592479",
         "4592479",
         "4592479"
       ],
