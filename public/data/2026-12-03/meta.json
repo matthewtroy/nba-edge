@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T17:19:07.890Z",
+  "lastUpdated": "2026-12-02T17:34:09.701Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -46,8 +46,8 @@
     "Andre Drummond (New York Knicks): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 149,
-  "modelSanityFailures": 20,
-  "formGuardExcludedCount": 366,
+  "modelSanityFailures": 21,
+  "formGuardExcludedCount": 369,
   "gameOddsPriceAge": {
     "401910076": "Prices from 11:49 pm",
     "401910077": "Prices from 11:49 pm",
@@ -63,44 +63,44 @@
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [
-    "Spencer Jones out → Nikola Jokic +3.0 pts",
-    "Sergio de Larrea out → Walter Clayton Jr. boards",
-    "Dejounte Murray out → Derik Queen boards"
+    "Spencer Jones out → Jamal Murray +4.6 pts",
+    "Sergio de Larrea out → Cooper Flagg boards",
+    "Dejounte Murray out → Jeremiah Fears boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_15PM.pdf",
-    "reportTime": "2026-12-02T17:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_30PM.pdf",
+    "reportTime": "2026-12-02T17:30:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 404,
-      "priced": 323
+      "total": 409,
+      "priced": 328
     },
     "reb": {
-      "total": 381,
-      "priced": 257
-    },
-    "ast": {
-      "total": 229,
-      "priced": 161
+      "total": 387,
+      "priced": 259
     },
     "3pm": {
-      "total": 454,
-      "priced": 345
+      "total": 449,
+      "priced": 340
     },
     "q1reb": {
-      "total": 88,
+      "total": 90,
       "priced": 0
+    },
+    "ast": {
+      "total": 235,
+      "priced": 163
     }
   },
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T17:19:08.011Z",
+    "ranAt": "2026-12-02T17:34:09.816Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -110,7 +110,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
         "pass": false,
