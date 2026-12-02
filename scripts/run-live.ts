@@ -191,6 +191,18 @@ import {
   pruneH2hSeasonCacheBeyondModelWindow,
 } from "../lib/h2h-season-cache-merge.js";
 import { atomicWriteJsonSync } from "../lib/atomic-json.js";
+import { scoutLogFullPull, scoutLogPropsProbe, scoutLogSkip } from "../lib/scout-log.js";
+import {
+  resolveScoutPriorSlateGames,
+  scoutTargetSlateDate,
+  scoutTargetSlateGames,
+} from "../lib/scout-slate.js";
+import {
+  planScoutOddsTick,
+  scoutOddsDeclineReason,
+  scoutPipelineEnvBlock,
+  scoutPullTriggerFromPlan,
+} from "../lib/scout-tick.js";
 
 const ET = "America/New_York";
 
@@ -808,56 +820,120 @@ export async function runLivePipeline(
   if (scheduled950 && !publishNowProbeOnly && !fromLive && !skipOddsEnv) {
     pullTrigger = "scheduled_950";
   }
-  const scoutPriorSlate = planScoreboardSlates(unionSlate, now).today;
-  if (
-    scoutMode &&
-    !publishNowProbeOnly &&
-    !fromLive &&
-    !skipOddsEnv &&
-    !scheduled950 &&
-    !publishNow
-  ) {
-  const {
-    loadScoutMeta,
-    writeScoutMeta,
-    shouldRunScoutThisTick,
-    scoutPropsProbeDue,
-    recordScoutPropsProbe,
-  } = await import("../lib/scout-budget.js");
-  const { isScoutWindowOpen } = await import("../lib/scout-window.js");
-  const scoutTarget = nextSlateTip;
-  const windowOpen = isScoutWindowOpen(now, scoutPriorSlate);
-  let scoutMeta = loadScoutMeta(outDir);
-  pullTrigger = null;
-  if (windowOpen && scoutTarget) {
-    const propsKnown = scoutMeta.propsPostedForTarget === true;
-    if (
-      apiKey &&
-      scoutPropsProbeDue(scoutMeta, now, scoutTarget, windowOpen, propsKnown)
-    ) {
-      const probe = await runPublishNowProbe(apiKey, nextSlateGames);
-      scoutMeta = recordScoutPropsProbe(scoutMeta, now, probe.creditsUsed, {
-        targetSlateDate: scoutTarget,
-        propsPosted: probe.anyProbedHasProps,
-        apiCreditsRemaining: probe.remaining,
-      });
-      writeScoutMeta(outDir, scoutMeta);
-      if (!probe.anyProbedHasProps) {
-        console.log("scout: props not posted yet");
+  const scoutPriorSlate = resolveScoutPriorSlateGames(
+    outDir,
+    scoreboardMerged.length ? scoreboardMerged : unionSlate,
+    now
+  );
+  let scoutRunLog: string | undefined;
+  let scoutPullSlot = "first";
+  const scoutEnvBlock = scoutPipelineEnvBlock({
+    scoutMode,
+    publishNowProbeOnly,
+    fromLive,
+    skipOddsEnv,
+    scheduled950,
+    publishNow,
+    apiKey,
+  });
+  if (scoutMode) {
+    if (scoutEnvBlock) {
+      scoutRunLog = scoutLogSkip(scoutEnvBlock);
+    } else {
+      const {
+        loadScoutMeta,
+        writeScoutMeta,
+        recordScoutPropsProbe,
+      } = await import("../lib/scout-budget.js");
+      const indexNext = loadDataIndexFile(outDir)?.nextSlateDate;
+      const scoutTarget =
+        indexNext ??
+        scoutTargetSlateDate(
+          scoreboardMerged.length ? scoreboardMerged : unionSlate,
+          now
+        ) ??
+        nextSlateTip;
+      const scoutTargetGames =
+        scoutTarget === nextSlateTip && nextSlateGames.length
+          ? nextSlateGames
+          : scoutTarget
+            ? scoutTargetSlateGames(
+                scoreboardMerged.length ? scoreboardMerged : unionSlate,
+                now
+              )
+            : nextSlateGames;
+      let scoutMeta = loadScoutMeta(outDir);
+      const propsKnown = scoutMeta.propsPostedForTarget === true;
+      const plan = planScoutOddsTick(
+        now,
+        scoutMeta,
+        scoutPriorSlate,
+        scoutTarget,
+        cache.creditsRemaining,
+        propsKnown
+      );
+      pullTrigger = null;
+      if (plan.windowOpen && plan.targetSlateDate) {
+        if (apiKey && plan.propsProbeDue) {
+          const probe = await runPublishNowProbe(apiKey, scoutTargetGames);
+          scoutMeta = recordScoutPropsProbe(scoutMeta, now, probe.creditsUsed, {
+            targetSlateDate: plan.targetSlateDate,
+            propsPosted: probe.anyProbedHasProps,
+            apiCreditsRemaining: probe.remaining,
+          });
+          writeScoutMeta(outDir, scoutMeta);
+          scoutRunLog = scoutLogPropsProbe(
+            probe.creditsUsed,
+            probe.anyProbedHasProps
+          );
+          if (probe.remaining != null) {
+            cache.creditsRemaining = probe.remaining;
+            cache.creditsRemainingAt = now.toISOString();
+          }
+        }
+        const planAfterProbe = planScoutOddsTick(
+          now,
+          scoutMeta,
+          scoutPriorSlate,
+          scoutTarget,
+          cache.creditsRemaining,
+          scoutMeta.propsPostedForTarget === true
+        );
+        const trigger = scoutPullTriggerFromPlan(planAfterProbe);
+        if (trigger) {
+          pullTrigger = trigger;
+          scoutPullSlot = planAfterProbe.pullSlot ?? "first";
+        } else if (!scoutRunLog) {
+          scoutRunLog = scoutLogSkip(
+            scoutOddsDeclineReason(
+              planAfterProbe,
+              scoutMeta,
+              now,
+              cache.creditsRemaining,
+              apiKey
+            )
+          );
+        }
+      } else if (!scoutRunLog) {
+        const declinePlan = planScoutOddsTick(
+          now,
+          scoutMeta,
+          scoutPriorSlate,
+          scoutTarget,
+          cache.creditsRemaining,
+          propsKnown
+        );
+        scoutRunLog = scoutLogSkip(
+          scoutOddsDeclineReason(
+            declinePlan,
+            scoutMeta,
+            now,
+            cache.creditsRemaining,
+            apiKey
+          )
+        );
       }
     }
-    if (
-      shouldRunScoutThisTick(scoutMeta, now, {
-        targetSlateDate: scoutTarget,
-        priorSlate: scoutPriorSlate,
-        windowOpen,
-        apiCreditsRemaining: cache.creditsRemaining,
-        propsPosted: scoutMeta.propsPostedForTarget,
-      })
-    ) {
-      pullTrigger = "scout";
-    }
-  }
   }
   if ((publishNow || missedPublishSafety) && !publishNowProbeOnly && !fromLive) {
     pullTrigger = "scheduled_9pm";
@@ -1314,8 +1390,20 @@ export async function runLivePipeline(
   writeMarketPlattFile(outDir, history.legs);
   atomicWriteJsonSync(oddsCachePath, cache);
   console.log(oddsCreditsLogLine(cache));
-  if (scoutMode && lastCreditsUsed > 0) {
-    const { loadScoutMeta, writeScoutMeta, recordScoutPull, scoutCreditsLogLine } =
+  let scoutPricedLegs = 0;
+  if (nextSlateTip) {
+    const picksPath = path.join(outDir, nextSlateTip, "picks.json");
+    if (fs.existsSync(picksPath)) {
+      const picks = JSON.parse(
+        fs.readFileSync(picksPath, "utf8")
+      ) as import("../lib/types.js").PickLeg[];
+      scoutPricedLegs = picks.filter(
+        (p) => p.bestPrice != null && Number.isFinite(p.bestPrice) && p.bestPrice > 1
+      ).length;
+    }
+  }
+  if (scoutMode && lastPullTrigger === "scout" && lastCreditsUsed > 0) {
+    const { loadScoutMeta, writeScoutMeta, recordScoutPull } =
       await import("../lib/scout-budget.js");
     const { scoutWindowOpenReason } = await import("../lib/scout-window.js");
     const prior = loadScoutMeta(outDir);
@@ -1324,9 +1412,13 @@ export async function runLivePipeline(
       targetSlateDate: nextSlateTip,
       priorSlate: scoutPriorSlate,
       openReason: scoutWindowOpenReason(scoutPriorSlate) ?? undefined,
+      slotId: scoutPullSlot,
     });
     writeScoutMeta(outDir, next);
-    console.log(scoutCreditsLogLine(next, cache));
+    scoutRunLog = scoutLogFullPull(scoutPullSlot, lastCreditsUsed, scoutPricedLegs);
+  }
+  if (scoutMode && scoutRunLog) {
+    console.log(scoutRunLog);
   }
   const mergedIndexEntries = rebuildIndexEntriesFromDisk(indexEntries, outDir, now);
   const defaultSlate =

@@ -1,7 +1,12 @@
 import path from "node:path";
 import { loadDataIndexFile } from "./index-guard.js";
 import { loadOfficialCard } from "./official-card.js";
-import { loadPersistedSlate, pipelineSydneyDates } from "./slate-retention.js";
+import {
+  loadPersistedSlate,
+  nextSlateCandidateYmds,
+  pipelineSydneyDates,
+} from "./slate-retention.js";
+import { resolveScoutPriorSlateGames } from "./scout-slate.js";
 import {
   loadScoutMeta,
   readOddsCacheCreditsRemaining,
@@ -22,8 +27,16 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
   }
 
   const { todayYmd } = pipelineSydneyDates(now);
-  const priorSlate = loadPersistedSlate(dataRoot, todayYmd);
-  const targetSlateDate = next;
+  const priorSlate = resolveScoutPriorSlateGames(dataRoot, [], now);
+  let targetSlateDate = next;
+  if (!targetSlateDate) {
+    for (const ymd of nextSlateCandidateYmds(now)) {
+      if (loadPersistedSlate(dataRoot, ymd).length) {
+        targetSlateDate = ymd;
+        break;
+      }
+    }
+  }
 
   const scoutMeta = loadScoutMeta(dataRoot);
   const apiRemaining = readOddsCacheCreditsRemaining(dataRoot);
