@@ -1825,6 +1825,1341 @@
     ]
   },
   {
+    "id": "6583-pts-15",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "pts",
+    "line": 15,
+    "probability": 0.948,
+    "modelProbability": 0.948,
+    "preBlendModelProbability": 0.948,
+    "probabilityMatchupShadow": 0.948,
+    "fairPrice": 1.05,
+    "takeAt": 1.13,
+    "tags": [
+      "High probability",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 26.8 pts, 3rd of 71 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      20,
+      33,
+      22,
+      36,
+      25,
+      23,
+      14,
+      30,
+      21,
+      44
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.929,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-pts-20",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "pts",
+    "line": 20,
+    "probability": 0.84,
+    "modelProbability": 0.84,
+    "preBlendModelProbability": 0.84,
+    "probabilityMatchupShadow": 0.84,
+    "fairPrice": 1.19,
+    "takeAt": 1.29,
+    "tags": [
+      "High probability",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 26.8 pts, 3rd of 71 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      20,
+      33,
+      22,
+      36,
+      25,
+      23,
+      14,
+      30,
+      21,
+      44
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.781,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-pts-25",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "pts",
+    "line": 25,
+    "probability": 0.64,
+    "modelProbability": 0.64,
+    "preBlendModelProbability": 0.64,
+    "probabilityMatchupShadow": 0.64,
+    "fairPrice": 1.56,
+    "takeAt": 1.68,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 26.8 pts last 10"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 26.8 pts, 3rd of 71 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      20,
+      33,
+      22,
+      36,
+      25,
+      23,
+      14,
+      30,
+      21,
+      44
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.534,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6583-pts-35",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "pts",
+    "line": 35,
+    "probability": 0.182,
+    "modelProbability": 0.182,
+    "preBlendModelProbability": 0.182,
+    "probabilityMatchupShadow": 0.182,
+    "fairPrice": 5.51,
+    "takeAt": 5.95,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      20,
+      33,
+      22,
+      36,
+      25,
+      23,
+      14,
+      30,
+      21,
+      44
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.098,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-reb-7",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.896,
+    "modelProbability": 0.896,
+    "preBlendModelProbability": 0.896,
+    "probabilityMatchupShadow": 0.896,
+    "fairPrice": 1.12,
+    "takeAt": 1.21,
+    "tags": [
+      "High probability",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 10.8 reb, 4th of 71 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      13,
+      7,
+      11,
+      14,
+      4,
+      8,
+      15,
+      13,
+      13
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.736,
+    "signals": {
+      "context": {
+        "angleStrength": "75",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "diamond"
+  },
+  {
+    "id": "6583-reb-10",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "reb",
+    "line": 10,
+    "probability": 0.73,
+    "modelProbability": 0.73,
+    "preBlendModelProbability": 0.73,
+    "probabilityMatchupShadow": 0.73,
+    "fairPrice": 1.37,
+    "takeAt": 1.48,
+    "tags": [
+      "High probability",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 10.8 reb, 4th of 71 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      13,
+      7,
+      11,
+      14,
+      4,
+      8,
+      15,
+      13,
+      13
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.497,
+    "signals": {
+      "context": {
+        "angleStrength": "75",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-ast-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.168,
+    "modelProbability": 0.168,
+    "preBlendModelProbability": 0.168,
+    "probabilityMatchupShadow": 0.168,
+    "fairPrice": 5.95,
+    "takeAt": 6.43,
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      7,
+      1,
+      1,
+      3,
+      2,
+      0,
+      5,
+      4,
+      0,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "2/10 at this line",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.172,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th creator (Young, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6583-3pm-1",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.375,
+    "modelProbability": 0.375,
+    "preBlendModelProbability": 0.375,
+    "probabilityMatchupShadow": 0.375,
+    "fairPrice": 2.67,
+    "takeAt": 2.88,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.388,
+    "signals": {
+      "context": {
+        "angleStrength": "64",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-3pm-2",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.167,
+    "modelProbability": 0.167,
+    "preBlendModelProbability": 0.167,
+    "probabilityMatchupShadow": 0.167,
+    "fairPrice": 5.99,
+    "takeAt": 6.47,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.175,
+    "signals": {
+      "context": {
+        "angleStrength": "64",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-3pm-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.078,
+    "modelProbability": 0.078,
+    "preBlendModelProbability": 0.078,
+    "probabilityMatchupShadow": 0.078,
+    "fairPrice": 12.8,
+    "takeAt": 13.82,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.083,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "64",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +9.7/32 · ast +2.1/32 · 3PA up"
+      }
+    },
+    "legTier": "bronze"
+  },
+  {
+    "id": "6583-q1reb-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "headshotUrl": "headshots/6583.png",
+    "market": "q1reb",
+    "line": 3,
+    "probability": 0.751,
+    "modelProbability": 0.751,
+    "preBlendModelProbability": 0.751,
+    "probabilityMatchupShadow": 0.751,
+    "fairPrice": 1.33,
+    "takeAt": 1.44,
+    "tags": [
+      "High probability"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "7/10 Q1 at line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.8 Q1 reb last 10"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      5,
+      3,
+      2,
+      7,
+      2,
+      2,
+      5,
+      3,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00"
+    ],
+    "q1Last10HitRate": 0.7,
+    "q1SeasonHitAtLine": {
+      "hits": 9,
+      "total": 18
+    },
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 35.081795689219284,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 26.75,
+      "reb": 10.583333333333334,
+      "ast": 2.3333333333333335,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 27.2,
+      "reb": 11,
+      "ast": 2.8,
+      "threes": 1
+    },
+    "reasonLine": "7/10 Q1 at line · Avg 3.8 Q1 reb last 10",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.605,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "7/10 Q1 at line · Avg 3.8 Q1 reb last 10"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "5142718-pts-10",
     "gameId": "401910086",
     "team": "Washington Wizards",
@@ -1848,7 +3183,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -1934,14 +3269,14 @@
       "ast": 5.2,
       "threes": 1.6
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.927,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -1972,7 +3307,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -2058,14 +3393,14 @@
       "ast": 5.2,
       "threes": 1.6
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.678,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2098,7 +3433,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -2184,14 +3519,14 @@
       "ast": 5.2,
       "threes": 1.6
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.773,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2225,7 +3560,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -2311,14 +3646,14 @@
       "ast": 5.2,
       "threes": 1.6
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.555,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2466,7 +3801,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -2552,14 +3887,14 @@
       "ast": 5.2,
       "threes": 1.6
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.621,
     "signals": {
       "context": {
         "angleStrength": "60",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2716,7 +4051,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
@@ -2802,14 +4137,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.91,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2842,7 +4177,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "rank",
@@ -2924,14 +4259,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.703,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -2964,7 +4299,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
@@ -3050,14 +4385,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.759,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -3088,7 +4423,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
@@ -3174,14 +4509,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.744,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -3212,7 +4547,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
@@ -3298,14 +4633,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.839,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -3336,7 +4671,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
@@ -3422,14 +4757,14 @@
       "ast": 4.2,
       "threes": 2.4
     },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.627,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -4492,7 +5827,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -4582,14 +5917,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.684,
     "signals": {
       "context": {
         "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -4620,7 +5955,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -4706,14 +6041,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.254,
     "signals": {
       "context": {
         "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -4745,7 +6080,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -4831,13 +6166,13 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "signals": {
       "context": {
         "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -4871,7 +6206,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "h2h",
@@ -4961,14 +6296,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.684,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -5114,7 +6449,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "tracking",
@@ -5200,14 +6535,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.357,
     "signals": {
       "context": {
         "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "legTier": "bronze"
@@ -5235,7 +6570,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "tracking",
@@ -5321,14 +6656,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.186,
     "signals": {
       "context": {
         "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "legTier": "bronze"
@@ -5356,7 +6691,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "tracking",
@@ -5442,14 +6777,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.106,
     "signals": {
       "context": {
         "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "legTier": "bronze"
@@ -5477,7 +6812,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "tracking",
@@ -5563,14 +6898,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "preAbsenceProbability": 0.063,
     "signals": {
       "context": {
         "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "legTier": "bronze"
@@ -5598,7 +6933,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "text": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       },
       {
         "type": "tracking",
@@ -5680,14 +7015,14 @@
       "ast": 0.8,
       "threes": 2
     },
-    "reasonLine": "+24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up",
+    "reasonLine": "+24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "57",
-        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Watkins · Shot volume up without Watkins · reb +5.5/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +24 min without Beekman · Shot volume up without Beekman · reb +5.5/32 · 3PA up"
       }
     },
     "legTier": "bronze"
@@ -5820,20 +7155,21 @@
     "headshotUrl": "headshots/5160992.png",
     "market": "pts",
     "line": 5,
-    "probability": 0.686,
-    "modelProbability": 0.686,
-    "preBlendModelProbability": 0.686,
-    "probabilityMatchupShadow": 0.686,
-    "fairPrice": 1.46,
-    "takeAt": 1.58,
+    "probability": 0.825,
+    "modelProbability": 0.825,
+    "preBlendModelProbability": 0.825,
+    "probabilityMatchupShadow": 0.825,
+    "fairPrice": 1.21,
+    "takeAt": 1.31,
     "tags": [
+      "High probability",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "form",
@@ -5919,15 +7255,14 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.678,
+    "preAbsenceProbability": 0.767,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -5946,12 +7281,12 @@
     "headshotUrl": "headshots/5160992.png",
     "market": "pts",
     "line": 10,
-    "probability": 0.247,
-    "modelProbability": 0.247,
-    "preBlendModelProbability": 0.247,
-    "probabilityMatchupShadow": 0.247,
-    "fairPrice": 4.04,
-    "takeAt": 4.36,
+    "probability": 0.604,
+    "modelProbability": 0.604,
+    "preBlendModelProbability": 0.604,
+    "probabilityMatchupShadow": 0.604,
+    "fairPrice": 1.65,
+    "takeAt": 1.78,
     "tags": [
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
@@ -5959,11 +7294,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "4/10 at this line"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "rank",
@@ -6045,15 +7376,135 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.233,
+    "preAbsenceProbability": 0.436,
+    "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5160992-pts-20",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5160992",
+    "playerName": "Alex Sarr",
+    "headshotUrl": "headshots/5160992.png",
+    "market": "pts",
+    "line": 20,
+    "probability": 0.142,
+    "modelProbability": 0.142,
+    "preBlendModelProbability": 0.142,
+    "probabilityMatchupShadow": 0.142,
+    "fairPrice": 7.03,
+    "takeAt": 7.59,
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      9,
+      9,
+      7,
+      10,
+      3,
+      13,
+      6,
+      25,
+      30,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 27,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 11.428571428571429,
+      "reb": 6.714285714285714,
+      "ast": 1.1428571428571428,
+      "threes": 1.4285714285714286
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 4.6,
+      "ast": 0.6,
+      "threes": 1.2
+    },
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 14,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6087,7 +7538,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -6173,15 +7624,14 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.373,
+    "preAbsenceProbability": 0.555,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6212,7 +7662,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -6294,16 +7744,15 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.178,
+    "preAbsenceProbability": 0.321,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6334,7 +7783,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -6416,15 +7865,15 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
+    "preAbsenceProbability": 0.113,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6456,7 +7905,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -6538,15 +7987,14 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6578,7 +8026,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -6660,15 +8108,14 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6686,12 +8133,12 @@
     "headshotUrl": "headshots/5160992.png",
     "market": "3pm",
     "line": 1,
-    "probability": 0.524,
-    "modelProbability": 0.524,
-    "preBlendModelProbability": 0.524,
-    "probabilityMatchupShadow": 0.524,
-    "fairPrice": 1.91,
-    "takeAt": 2.06,
+    "probability": 0.653,
+    "modelProbability": 0.653,
+    "preBlendModelProbability": 0.653,
+    "probabilityMatchupShadow": 0.653,
+    "fairPrice": 1.53,
+    "takeAt": 1.65,
     "tags": [
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
@@ -6699,7 +8146,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "form",
@@ -6785,15 +8232,14 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.517,
+    "preAbsenceProbability": 0.621,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -6812,12 +8258,12 @@
     "headshotUrl": "headshots/5160992.png",
     "market": "3pm",
     "line": 3,
-    "probability": 0.128,
-    "modelProbability": 0.128,
-    "preBlendModelProbability": 0.128,
-    "probabilityMatchupShadow": 0.128,
-    "fairPrice": 7.82,
-    "takeAt": 8.45,
+    "probability": 0.209,
+    "modelProbability": 0.209,
+    "preBlendModelProbability": 0.209,
+    "probabilityMatchupShadow": 0.209,
+    "fairPrice": 4.78,
+    "takeAt": 5.16,
     "tags": [
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
@@ -6825,7 +8271,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "text": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       },
       {
         "type": "form",
@@ -6907,16 +8353,15 @@
       "ast": 0.6,
       "threes": 1.2
     },
-    "reasonLine": "+26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up",
-    "roleMinutesDropPct": 0.25000000000000006,
+    "reasonLine": "+26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.124,
+    "preAbsenceProbability": 0.186,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Watkins · Shot volume up without Watkins · reb +8.0/32 · ast +1.4/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +26 min without Beekman · Shot volume up without Beekman · reb +8.0/32 · ast +1.4/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7035,10 +8480,9 @@
       "threes": 1.2
     },
     "reasonLine": "18/20 Q1 at line · Avg 1.6 Q1 reb last 10",
-    "roleMinutesDropPct": 0.25000000000000006,
     "absenceAdjusted": true,
     "withoutSampleGames": 14,
-    "preAbsenceProbability": 0.503,
+    "preAbsenceProbability": 0.606,
     "signals": {
       "context": {
         "angleStrength": "0",
@@ -7073,7 +8517,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7148,7 +8592,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7163,14 +8607,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.91,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7203,7 +8647,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7278,7 +8722,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7293,14 +8737,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.757,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7332,7 +8776,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7407,7 +8851,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7422,14 +8866,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.52,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7461,7 +8905,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7528,7 +8972,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7543,14 +8987,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.276,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7581,7 +9025,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7652,7 +9096,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7667,14 +9111,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.107,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7706,7 +9150,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7773,7 +9217,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7788,14 +9232,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7827,7 +9271,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -7902,7 +9346,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -7917,14 +9361,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.947,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -7954,7 +9398,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -8029,7 +9473,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8044,14 +9488,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.814,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8080,7 +9524,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -8155,7 +9599,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8170,14 +9614,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.622,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8206,7 +9650,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -8273,7 +9717,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8288,14 +9732,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.339,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8324,7 +9768,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -8391,7 +9835,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8406,7 +9850,7 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.151,
@@ -8414,7 +9858,7 @@
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8445,7 +9889,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "form",
@@ -8516,7 +9960,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8531,14 +9975,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.838,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8570,7 +10014,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "form",
@@ -8641,7 +10085,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8656,14 +10100,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.619,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8695,7 +10139,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "text": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       },
       {
         "type": "form",
@@ -8762,7 +10206,7 @@
     "b2b": false,
     "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 33.02206418631976,
+    "projectedMinutes": 33.02206418631975,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
@@ -8777,14 +10221,14 @@
       "ast": 8.4,
       "threes": 3.4
     },
-    "reasonLine": "+33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up",
+    "reasonLine": "+33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
     "preAbsenceProbability": 0.419,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Watkins · Shot volume up without Watkins · reb +2.1/32 · ast +7.9/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +33 min without Beekman · Shot volume up without Beekman · reb +2.1/32 · ast +7.9/32 · 3PA up"
       }
     },
     "adminNotes": [
@@ -8792,1341 +10236,6 @@
       "Angle-first: Price only (not on official card)"
     ],
     "legTier": "bronze"
-  },
-  {
-    "id": "6583-pts-15",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "pts",
-    "line": 15,
-    "probability": 0.948,
-    "modelProbability": 0.948,
-    "preBlendModelProbability": 0.948,
-    "probabilityMatchupShadow": 0.948,
-    "fairPrice": 1.05,
-    "takeAt": 1.13,
-    "tags": [
-      "High probability",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 26.8 pts, 3rd of 71 forwards"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      20,
-      33,
-      22,
-      36,
-      25,
-      23,
-      14,
-      30,
-      21,
-      44
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.929,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-pts-20",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "pts",
-    "line": 20,
-    "probability": 0.84,
-    "modelProbability": 0.84,
-    "preBlendModelProbability": 0.84,
-    "probabilityMatchupShadow": 0.84,
-    "fairPrice": 1.19,
-    "takeAt": 1.29,
-    "tags": [
-      "High probability",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 26.8 pts, 3rd of 71 forwards"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      20,
-      33,
-      22,
-      36,
-      25,
-      23,
-      14,
-      30,
-      21,
-      44
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.781,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-pts-25",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "pts",
-    "line": 25,
-    "probability": 0.64,
-    "modelProbability": 0.64,
-    "preBlendModelProbability": 0.64,
-    "probabilityMatchupShadow": 0.64,
-    "fairPrice": 1.56,
-    "takeAt": 1.68,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 26.8 pts last 10"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 26.8 pts, 3rd of 71 forwards"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      20,
-      33,
-      22,
-      36,
-      25,
-      23,
-      14,
-      30,
-      21,
-      44
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.534,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6583-pts-35",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "pts",
-    "line": 35,
-    "probability": 0.182,
-    "modelProbability": 0.182,
-    "preBlendModelProbability": 0.182,
-    "probabilityMatchupShadow": 0.182,
-    "fairPrice": 5.51,
-    "takeAt": 5.95,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      20,
-      33,
-      22,
-      36,
-      25,
-      23,
-      14,
-      30,
-      21,
-      44
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.098,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-reb-7",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.896,
-    "modelProbability": 0.896,
-    "preBlendModelProbability": 0.896,
-    "probabilityMatchupShadow": 0.896,
-    "fairPrice": 1.12,
-    "takeAt": 1.21,
-    "tags": [
-      "High probability",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 10.8 reb, 4th of 71 forwards"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      13,
-      7,
-      11,
-      14,
-      4,
-      8,
-      15,
-      13,
-      13
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.736,
-    "signals": {
-      "context": {
-        "angleStrength": "75",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "diamond"
-  },
-  {
-    "id": "6583-reb-10",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "reb",
-    "line": 10,
-    "probability": 0.73,
-    "modelProbability": 0.73,
-    "preBlendModelProbability": 0.73,
-    "probabilityMatchupShadow": 0.73,
-    "fairPrice": 1.37,
-    "takeAt": 1.48,
-    "tags": [
-      "High probability",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "7/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 10.8 reb, 4th of 71 forwards"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      13,
-      7,
-      11,
-      14,
-      4,
-      8,
-      15,
-      13,
-      13
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.497,
-    "signals": {
-      "context": {
-        "angleStrength": "75",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-ast-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.168,
-    "modelProbability": 0.168,
-    "preBlendModelProbability": 0.168,
-    "probabilityMatchupShadow": 0.168,
-    "fairPrice": 5.95,
-    "takeAt": 6.43,
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      7,
-      1,
-      1,
-      3,
-      2,
-      0,
-      5,
-      4,
-      0,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "2/10 at this line",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.172,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th creator (Young, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6583-3pm-1",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.375,
-    "modelProbability": 0.375,
-    "preBlendModelProbability": 0.375,
-    "probabilityMatchupShadow": 0.375,
-    "fairPrice": 2.67,
-    "takeAt": 2.88,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.388,
-    "signals": {
-      "context": {
-        "angleStrength": "64",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-3pm-2",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.167,
-    "modelProbability": 0.167,
-    "preBlendModelProbability": 0.167,
-    "probabilityMatchupShadow": 0.167,
-    "fairPrice": 5.99,
-    "takeAt": 6.47,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.175,
-    "signals": {
-      "context": {
-        "angleStrength": "64",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-3pm-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.078,
-    "modelProbability": 0.078,
-    "preBlendModelProbability": 0.078,
-    "probabilityMatchupShadow": 0.078,
-    "fairPrice": 12.8,
-    "takeAt": 13.82,
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 2.6 3PA last 5 (2.0 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      2,
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "+35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.083,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "64",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Watkins · Shot volume up without Watkins · reb +9.7/32 · ast +2.1/32 · 3PA up"
-      }
-    },
-    "legTier": "bronze"
-  },
-  {
-    "id": "6583-q1reb-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "headshotUrl": "headshots/6583.png",
-    "market": "q1reb",
-    "line": 3,
-    "probability": 0.751,
-    "modelProbability": 0.751,
-    "preBlendModelProbability": 0.751,
-    "probabilityMatchupShadow": 0.751,
-    "fairPrice": 1.33,
-    "takeAt": 1.44,
-    "tags": [
-      "High probability"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "7/10 Q1 at line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 3.8 Q1 reb last 10"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      5,
-      5,
-      3,
-      2,
-      7,
-      2,
-      2,
-      5,
-      3,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00"
-    ],
-    "q1Last10HitRate": 0.7,
-    "q1SeasonHitAtLine": {
-      "hits": 9,
-      "total": 18
-    },
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 35.081795689219284,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 26.75,
-      "reb": 10.583333333333334,
-      "ast": 2.3333333333333335,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 27.2,
-      "reb": 11,
-      "ast": 2.8,
-      "threes": 1
-    },
-    "reasonLine": "7/10 Q1 at line · Avg 3.8 Q1 reb last 10",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 12,
-    "preAbsenceProbability": 0.605,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "7/10 Q1 at line · Avg 3.8 Q1 reb last 10"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
   },
   {
     "id": "4066650-pts-5",
