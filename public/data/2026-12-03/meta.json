@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T09:49:28.214Z",
+  "lastUpdated": "2026-12-02T10:04:27.910Z",
   "oddsLastPulled": "2026-12-02T09:18:03.584Z",
   "sources": {
     "espn": "ok",
@@ -108,14 +108,22 @@
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_05_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_04_45AM.pdf",
-    "reportTime": "2026-12-02T09:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_05_00AM.pdf",
+    "reportTime": "2026-12-02T10:00:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
+    "reb": {
+      "total": 371,
+      "priced": 251
+    },
+    "3pm": {
+      "total": 456,
+      "priced": 353
+    },
     "pts": {
       "total": 450,
       "priced": 360
@@ -124,21 +132,13 @@
       "total": 266,
       "priced": 179
     },
-    "3pm": {
-      "total": 456,
-      "priced": 353
-    },
-    "reb": {
-      "total": 371,
-      "priced": 251
-    },
     "q1reb": {
       "total": 94,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-02T09:49:28.353Z",
+    "ranAt": "2026-12-02T10:04:28.034Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
