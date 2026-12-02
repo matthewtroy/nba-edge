@@ -43,6 +43,7 @@ import {
   legSheetLastTenSummary,
 } from "@lib/leg-sheet-display";
 import { PlayerAvatar } from "./PlayerAvatar";
+import { legSheetAbsenceModelLine } from "@lib/leg-sheet-absence";
 
 interface Props {
   leg: PickLeg | null;
@@ -333,6 +334,7 @@ export function LegSheet({
   const legTier = leg.legTier ? normalizeLegTier(leg.legTier) : classifyLegTier(modelLeg, tierBookie);
   const legNameClass = tierLegTitleLineClass(legTier);
   const tierExplain = legTierExplanationLine(legTier, modelLeg, tierBookie);
+  const absenceModelLine = legSheetAbsenceModelLine(modelLeg);
 
   const movement = legLineMovement(legSnapshot, modelLeg, clvStore, {
     shownBookie: selectedBookie || undefined,
@@ -569,6 +571,14 @@ export function LegSheet({
         {tierExplain ? (
           <p className="mb-3 text-xs text-white/55" data-testid="leg-sheet-tier-line">
             {tierExplain}
+          </p>
+        ) : null}
+        {absenceModelLine ? (
+          <p
+            className="mb-3 text-xs text-white/60 tabular-nums"
+            data-testid="leg-sheet-absence-model"
+          >
+            {absenceModelLine}
           </p>
         ) : null}
         {allWhyLines.length > 0 ? (

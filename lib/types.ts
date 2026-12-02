@@ -152,6 +152,12 @@ export interface PickLeg {
   roleMinutesDropPct?: number;
   /** Block supportive form/avg when true (stats mostly without returner). */
   returningMostlyWithout?: boolean;
+  /** Model p before teammate-absence projection (same line). */
+  preAbsenceProbability?: number;
+  /** Log-based with/without blend applied for tonight's outs. */
+  absenceAdjusted?: boolean;
+  /** Count of beneficiary games without the absent teammate(s). */
+  withoutSampleGames?: number;
 }
 
 export type MultiType =

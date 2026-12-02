@@ -69,6 +69,13 @@ import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
 import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
+import {
+  applyTeamAbsenceProjection,
+  enrichAbsencePlaybookReasons,
+  type AbsenceProjectionPlayerMeta,
+} from "../lib/absence-projection-adjust.js";
+import { absenceProjectionAdjustEnabled } from "../lib/absence-projection-config.js";
+import { rawModelProbability } from "../lib/model-prob-from-stats.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -147,6 +154,7 @@ export function runModel(input: ModelRunInput): {
   }
 
   const picks: PickLeg[] = [];
+  const absenceMetaByPlayer = new Map<string, AbsenceProjectionPlayerMeta>();
   const allCombineLog: import("../lib/injury-combine-log-ui.js").InjuryCombineLogEntry[] =
     [];
   let slatePlayerCount = 0;
@@ -273,6 +281,18 @@ export function runModel(input: ModelRunInput): {
     );
     for (const [pid, ctx] of teamReturnCtx) {
       returnContextByPlayer.set(pid, ctx);
+    }
+
+    if (absenceProjectionAdjustEnabled()) {
+      const teamMeta = applyTeamAbsenceProjection({
+        players: profiles,
+        injuries: teamInjuries,
+        gameLogsByPlayer,
+        adjusted,
+        rates: rates as Map<string, NonNullable<ReturnType<typeof perMinuteRates>>>,
+        reasons,
+      });
+      for (const [pid, m] of teamMeta) absenceMetaByPlayer.set(pid, m);
     }
 
     if (minutesForecastLiveEnabled()) {
@@ -427,10 +447,19 @@ export function runModel(input: ModelRunInput): {
           playerHome: home,
           teamSeasonPpg: input.teamSeasonPpgByTeamId?.get(teamId),
         });
+      const absenceMeta = absenceMetaByPlayer.get(p.id);
       for (const leg of newLegs) {
         if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;
         if (retCtx?.effects?.length && retCtx.towardWithBlend > 0.3) {
           leg.returningMostlyWithout = retCtx.effects.some((e) => e.shareWithout >= 0.55);
+        }
+        if (absenceMeta?.absenceAdjusted) {
+          leg.absenceAdjusted = true;
+          leg.withoutSampleGames = absenceMeta.withoutSampleGames;
+          const preP = rawModelProbability(leg.market, leg.line, absenceMeta.preStats, p.gameLogs);
+          if (preP != null && preP >= 0.05 && preP <= 0.95) {
+            leg.preAbsenceProbability = Math.round(preP * 1000) / 1000;
+          }
         }
       }
       picks.push(...newLegs);
@@ -532,6 +561,7 @@ export function runModel(input: ModelRunInput): {
       logsByPlayer,
       slate: input.slate,
     });
+    enrichAbsencePlaybookReasons(eligiblePicks, absenceMetaByPlayer);
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
     refreshLegReasonLinesAfterRules(eligiblePicks);
     enrichLegStrengthOnPicks({
