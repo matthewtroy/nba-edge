@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T15:49:29.561Z",
+  "lastUpdated": "2026-12-02T16:04:05.695Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -41,14 +41,9 @@
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Malik Dia (New Orleans Pelicans): no redistribution reasons on slate legs",
     "Julian Reese (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Dejounte Murray (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
-    "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Jalen Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Cason Wallace (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs"
+    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 149,
   "modelSanityFailures": 20,
@@ -69,13 +64,13 @@
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Sergio de Larrea out → Walter Clayton Jr. boards",
-    "Chet Holmgren out → Alex Caruso boards"
+    "Sergio de Larrea out → Daniel Gafford boards",
+    "Dejounte Murray out → Saddiq Bey boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_10_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_11_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_10_45AM.pdf",
-    "reportTime": "2026-12-02T15:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_11_00AM.pdf",
+    "reportTime": "2026-12-02T16:00:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
@@ -88,10 +83,6 @@
       "total": 386,
       "priced": 259
     },
-    "ast": {
-      "total": 236,
-      "priced": 163
-    },
     "3pm": {
       "total": 450,
       "priced": 341
@@ -99,13 +90,17 @@
     "q1reb": {
       "total": 90,
       "priced": 0
+    },
+    "ast": {
+      "total": 236,
+      "priced": 163
     }
   },
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T15:49:29.676Z",
+    "ranAt": "2026-12-02T16:04:05.809Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
