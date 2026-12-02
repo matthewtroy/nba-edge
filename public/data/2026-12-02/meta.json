@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T21:56:22.572Z",
+  "lastUpdated": "2026-12-02T05:03:35.643Z",
   "oddsLastPulled": "2026-12-01T14:17:54.951Z",
   "sources": {
     "espn": "ok",
@@ -9,11 +9,63 @@
   "slateSize": 8,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Jock Landale (Atlanta Hawks): no redistribution reasons on slate legs"
+    "Jock Landale (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
+    "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Leonard Miller (Chicago Bulls): no redistribution reasons on slate legs",
+    "Norman Powell (Chicago Bulls): no redistribution reasons on slate legs",
+    "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
+    "James Harden (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Stephen Curry (Golden State Warriors): no redistribution reasons on slate legs",
+    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
+    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Isaiah Crawford (Houston Rockets): no redistribution reasons on slate legs",
+    "Fred VanVleet (Houston Rockets): no redistribution reasons on slate legs",
+    "Tyrese Haliburton (Indiana Pacers): no redistribution reasons on slate legs",
+    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
+    "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): top modeled delta +1.1 pts on Kobe Sanders (below display threshold)",
+    "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
+    "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
+    "Zach Edey (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Josh Hart (New York Knicks): no redistribution reasons on slate legs",
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
+    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
+    "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
+    "Chris Youngblood (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Kawhi Leonard (Toronto Raptors): no redistribution reasons on slate legs",
+    "RJ Barrett (Toronto Raptors): no redistribution reasons on slate legs",
+    "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
+    "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
+    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
+    "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 154,
-  "modelSanityFailures": 62,
-  "formGuardExcludedCount": 460,
+  "modelSanityChecked": 45,
+  "modelSanityFailures": 32,
+  "formGuardExcludedCount": 97,
   "gameOddsPriceAge": {
     "401910068": "Prices from 1:17 am",
     "401910069": "Prices from 1:17 am",
@@ -25,52 +77,46 @@
     "401910075": "Prices from 1:17 am"
   },
   "slateTipDate": "2026-12-02",
-  "whatChanged": [
-    "Josh Hart out → Jalen Brunson +3.2 pts",
-    "Norchad Omier out → Jarrett Allen +2.1 pts",
-    "Zach Edey out → Cam Spencer +1.6 pts"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_04_45PM.pdf",
-    "reportTime": "2026-12-01T21:45:00.000Z",
-    "rowsParsed": 95,
-    "rowsMatchedToSlate": 71
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_12_00AM.pdf",
+    "reportTime": "2026-12-02T05:00:00.000Z",
+    "rowsParsed": 62,
+    "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 503,
-      "priced": 372
+      "total": 129,
+      "priced": 81
     },
     "reb": {
-      "total": 405,
-      "priced": 275
-    },
-    "ast": {
-      "total": 289,
-      "priced": 192
-    },
-    "q1reb": {
-      "total": 91,
-      "priced": 0
+      "total": 90,
+      "priced": 55
     },
     "3pm": {
-      "total": 426,
-      "priced": 350
+      "total": 101,
+      "priced": 70
+    },
+    "ast": {
+      "total": 46,
+      "priced": 29
+    },
+    "q1reb": {
+      "total": 20,
+      "priced": 0
     }
   },
   "gateViolations": [
     "Best Double Up: Ace Bailey has Check news",
-    "Best Double Up: Meleek Thomas has Check news",
-    "Best Double Up: Meleek Thomas: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best Double Up: Tre Jones: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best SGM: Darius Garland edge miss at Betr",
-    "Best SGM: leg fails starter/main-line/Bronze eligibility"
+    "Best SGM: Ayo Dosunmu edge miss at Betr",
+    "Best SGM: leg fails starter/main-line/Bronze eligibility",
+    "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-01T21:56:22.711Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-02T05:03:35.708Z",
+    "passCount": 1,
+    "failCount": 7,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -82,23 +128,23 @@
       },
       "lac_beal": {
         "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=3.9"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Gradey Dick Δ=15.3"
       },
       "nyk_hart": {
-        "pass": true,
-        "why": "NYK guard (Jalen Brunson) Hart out: Δ+4.5"
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
       },
       "grimes_reaves": {
         "pass": false,
         "why": "no Quentin Grimes ast leg"
       },
       "coward_edey_boozer": {
-        "pass": true,
-        "why": "pool=true Δ=5.3 p=0.78 reb line 5"
+        "pass": false,
+        "why": "no Coward reb leg"
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=4.1 min, guard absence backing=true"
+        "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -112,8 +158,8 @@
     "slateDate": "2026-12-02",
     "bookie": "TABtouch"
   },
-  "slatePublicationStatus": "official",
-  "slateStatusLabel": "Official · published 10:24pm",
+  "slatePublicationStatus": "locked_at_tip",
+  "slateStatusLabel": "Locked at tip",
   "injuriesAtTip": [
     {
       "playerId": "4702134",
@@ -289,12 +335,12 @@
       "teamId": "4",
       "teamName": "Chicago Bulls",
       "gameId": "401910071",
-      "status": "Questionable",
-      "source": "NBA Official",
-      "updatedAt": "2026-12-01T21:45:00.000Z",
-      "reportTime": "2026-12-01T21:45:00.000Z",
-      "statusChangedAt": "2026-11-30T23:00:00.000Z",
-      "firstObservedAt": "2026-11-30T23:00:00.000Z"
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T23:18Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
     },
     {
       "playerId": "2595516",
@@ -717,12 +763,12 @@
       "teamId": "22",
       "teamName": "Portland Trail Blazers",
       "gameId": "401910074",
-      "status": "Questionable",
-      "source": "NBA Official",
-      "updatedAt": "2026-12-01T21:45:00.000Z",
-      "reportTime": "2026-12-01T21:45:00.000Z",
-      "statusChangedAt": "2026-12-01T08:45:00.000Z",
-      "firstObservedAt": "2026-11-29T19:20:00.000Z"
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-02T02:18Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
     },
     {
       "playerId": "5217746",
@@ -858,6 +904,528 @@
       "reportTime": "2026-12-01T21:45:00.000Z",
       "statusChangedAt": "2026-08-24T20:23:00.000Z",
       "firstObservedAt": "2026-08-24T20:23:00.000Z"
+    },
+    {
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "teamId": "5",
+      "teamName": "Cleveland Cavaliers",
+      "gameId": "401910068",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T23:12Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4432158",
+          "playerName": "Evan Mobley",
+          "stat": "pts",
+          "delta": 3.4
+        },
+        {
+          "playerId": "4432158",
+          "playerName": "Evan Mobley",
+          "stat": "reb",
+          "delta": 1.6
+        },
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "reb",
+          "delta": 1.1
+        },
+        {
+          "playerId": "4702134",
+          "playerName": "Norchad Omier",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "5157066",
+      "playerName": "Johnny Furphy",
+      "teamId": "11",
+      "teamName": "Indiana Pacers",
+      "gameId": "401910068",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-28T22:22Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4433076",
+      "playerName": "Ben Sheppard",
+      "teamId": "11",
+      "teamName": "Indiana Pacers",
+      "gameId": "401910068",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-28T21:41Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4600663",
+      "playerName": "Zach Edey",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T22:24Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4431785",
+      "playerName": "Scotty Pippen Jr.",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-24T23:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5041935",
+      "playerName": "Cameron Boozer",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-23T23:07Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "2991070",
+      "playerName": "Jerami Grant",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-23T04:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5105550",
+      "playerName": "GG Jackson",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T23:18Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5105462",
+      "playerName": "Richie Saunders",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-07T17:24Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3912848",
+      "playerName": "Dean Wade",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T22:29Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "3917376",
+          "playerName": "Jaylen Brown",
+          "stat": "pts",
+          "delta": 5.6
+        },
+        {
+          "playerId": "3917376",
+          "playerName": "Jaylen Brown",
+          "stat": "reb",
+          "delta": 1.4
+        }
+      ]
+    },
+    {
+      "playerId": "3917376",
+      "playerName": "Jaylen Brown",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T22:07Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "3912848",
+          "playerName": "Dean Wade",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "3912848",
+          "playerName": "Dean Wade",
+          "stat": "reb",
+          "delta": 1.4
+        }
+      ]
+    },
+    {
+      "playerId": "4871141",
+      "playerName": "Ariel Hukporti",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401910069",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-06T19:17Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3146557",
+      "playerName": "Jock Landale",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401910070",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T22:13Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4873201",
+      "playerName": "Asa Newell",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401910070",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:16Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "2490149",
+      "playerName": "CJ McCollum",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401910070",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:08Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4712863",
+      "playerName": "Mouhamed Gueye",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401910070",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-13T00:06Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5105571",
+      "playerName": "Henri Veesaar",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401910070",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-09-21T19:50Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3062679",
+      "playerName": "Josh Hart",
+      "teamId": "18",
+      "teamName": "New York Knicks",
+      "gameId": "401910071",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T18:42Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "2528426",
+      "playerName": "Jordan Clarkson",
+      "teamId": "18",
+      "teamName": "New York Knicks",
+      "gameId": "401910071",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T18:24Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "6585",
+      "playerName": "Andre Drummond",
+      "teamId": "18",
+      "teamName": "New York Knicks",
+      "gameId": "401910071",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T21:51Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "3062679",
+          "playerName": "Josh Hart",
+          "stat": "reb",
+          "delta": 1.8
+        },
+        {
+          "playerId": "3062679",
+          "playerName": "Josh Hart",
+          "stat": "pts",
+          "delta": 1.6
+        }
+      ]
+    },
+    {
+      "playerId": "6450",
+      "playerName": "Kawhi Leonard",
+      "teamId": "28",
+      "teamName": "Toronto Raptors",
+      "gameId": "401910072",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-02T00:22Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4395625",
+      "playerName": "RJ Barrett",
+      "teamId": "28",
+      "teamName": "Toronto Raptors",
+      "gameId": "401910072",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-02T00:20Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5108024",
+      "playerName": "Yanic Konan Niederhauser",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910073",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T19:05Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4702352",
+          "playerName": "Kobe Sanders",
+          "stat": "pts",
+          "delta": 1.1
+        }
+      ]
+    },
+    {
+      "playerId": "6580",
+      "playerName": "Bradley Beal",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910073",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-15T01:03Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4396818",
+      "playerName": "Jordan Miller",
+      "teamId": "12",
+      "teamName": "LA Clippers",
+      "gameId": "401910073",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-08-26T20:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4701232",
+      "playerName": "Mark Williams",
+      "teamId": "21",
+      "teamName": "Phoenix Suns",
+      "gameId": "401910073",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-09-11T16:03Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4432816",
+      "playerName": "LaMelo Ball",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910074",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-30T22:49Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4397002",
+          "playerName": "Ayo Dosunmu",
+          "stat": "pts",
+          "delta": 2.7
+        },
+        {
+          "playerId": "4431671",
+          "playerName": "Jaden McDaniels",
+          "stat": "pts",
+          "delta": 2.2
+        },
+        {
+          "playerId": "4433247",
+          "playerName": "Jonathan Kuminga",
+          "stat": "pts",
+          "delta": 1.7
+        },
+        {
+          "playerId": "4432847",
+          "playerName": "Terrence Shannon Jr.",
+          "stat": "pts",
+          "delta": 1.6
+        },
+        {
+          "playerId": "4592492",
+          "playerName": "Bones Hyland",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "3032976",
+          "playerName": "Rudy Gobert",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "3032976",
+          "playerName": "Rudy Gobert",
+          "stat": "reb",
+          "delta": 1
+        },
+        {
+          "playerId": "3136196",
+          "playerName": "Trey Lyles",
+          "stat": "pts",
+          "delta": 0.9
+        },
+        {
+          "playerId": "4432247",
+          "playerName": "Jaylen Clark",
+          "stat": "pts",
+          "delta": 0.7
+        }
+      ]
+    },
+    {
+      "playerId": "4432247",
+      "playerName": "Jaylen Clark",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910074",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T19:07Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3934673",
+      "playerName": "Donte DiVincenzo",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910074",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-24T17:10Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4594268",
+      "playerName": "Anthony Edwards",
+      "teamId": "16",
+      "teamName": "Minnesota Timberwolves",
+      "gameId": "401910074",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-29T18:33Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
     }
   ],
   "reasonsAtTip": [

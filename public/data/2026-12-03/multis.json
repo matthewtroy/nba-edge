@@ -19,7 +19,7 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 8 games @ one bookie; pool =0; missing @ Sportsbet: MEM @ DET, DEN @ PHI, CHA @ BOS, ORL @ DAL, NYK @ MIL, LAL @ NOP, BKN @ OKC, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool =0; missing @ Sportsbet: MEM @ DET, DEN @ PHI, CHA @ BOS, ORL @ DAL, NYK @ MIL, LAL @ NOP, BKN @ OKC, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
     },
     {
       "type": "boostSgm",
@@ -29,7 +29,7 @@
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot @ one bookie ($2–$5 per leg, playbook-tagged, DD/TD/30+ pts, 8% edge)"
+      "reason": "No longshot @ one bookie ($2–$5 per leg, playbook-tagged angle legs)"
     },
     {
       "type": "q1Multi",
