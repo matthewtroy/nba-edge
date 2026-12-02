@@ -5,22 +5,21 @@
       "label": "Main Play",
       "legs": [
         "5174983-reb-7",
-        "4712849-ast-5"
+        "5082206-reb-5",
+        "4566434-ast-7"
       ],
-      "combinedProbability": 0.27944100000000005,
-      "combinedFairPrice": 3.58,
-      "combinedTakeAt": 3.87,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 5.35,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 5.35,
+      "combinedProbability": 0.19279902,
+      "combinedFairPrice": 5.19,
+      "combinedTakeAt": 5.61,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 6.66,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 6.66,
       "bookieTotals": {
-        "Ladbrokes": 5.35,
-        "Neds": 5.35,
-        "Unibet": 6.47
+        "Sportsbet": 6.66
       },
-      "summary": "2 starter main lines",
-      "cardTier": "bronze"
+      "summary": "3 starter main lines",
+      "cardTier": "diamond"
     },
     {
       "type": "doubleUp",
@@ -31,26 +30,46 @@
       "combinedProbability": 0.509,
       "combinedFairPrice": 1.96,
       "combinedTakeAt": 2.12,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 2.1,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2.1,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.15,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.15,
       "bookieTotals": {
+        "Sportsbet": 2.15,
         "Ladbrokes": 2.02,
         "Neds": 2.02,
-        "PointsBet": 2.1,
-        "Unibet": 2.12
+        "Unibet": 2.12,
+        "Betr": 2.15,
+        "Picklebet": 2.15,
+        "Bet Right": 2.15
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "legs": [
+        "5174983-reb-10",
+        "5082206-reb-7",
+        "4566434-ast-7"
+      ],
+      "combinedProbability": 0.05377378000000001,
+      "combinedFairPrice": 18.6,
+      "combinedTakeAt": 20.09,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 26.78,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 26.78,
+      "bookieTotals": {
+        "Neds": 26.78
+      },
+      "stakeUnits": 0.1,
+      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Sportsbet)",
       "cardTier": "bronze"
     }
   ],
   "notBuilt": [
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Neds); Aday Mara Over 6.5 reb @ Neds: next rung offered (1); Anthony Black Over 4.5 ast @ Neds: no higher rung)"
-    },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
