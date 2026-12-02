@@ -4,63 +4,44 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
-        "3936299-ast-7",
-        "3155942-reb-10",
+        "5174983-reb-7",
         "4712849-ast-5"
       ],
-      "combinedProbability": 0.13864032,
-      "combinedFairPrice": 7.21,
-      "combinedTakeAt": 7.79,
+      "combinedProbability": 0.309087,
+      "combinedFairPrice": 3.24,
+      "combinedTakeAt": 3.5,
       "buildBookie": "Neds",
-      "buildBookieTotal": 10.74,
+      "buildBookieTotal": 5.35,
       "bestBookie": "Neds",
-      "bestBookieTotal": 10.74,
+      "bestBookieTotal": 5.35,
       "bookieTotals": {
-        "Ladbrokes": 10.74,
-        "Neds": 10.74
+        "Ladbrokes": 5.35,
+        "Neds": 5.35,
+        "Unibet": 6.47
       },
-      "summary": "3 starter main lines",
-      "cardTier": "diamond"
+      "summary": "2 starter main lines",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "5082206-reb-5"
+        "5174983-reb-7"
       ],
-      "combinedProbability": 0.66,
-      "combinedFairPrice": 1.52,
-      "combinedTakeAt": 1.64,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 1.8,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 1.8,
+      "combinedProbability": 0.563,
+      "combinedFairPrice": 1.78,
+      "combinedTakeAt": 1.92,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.1,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.1,
       "bookieTotals": {
-        "Sportsbet": 1.8
+        "Ladbrokes": 2.02,
+        "Neds": 2.02,
+        "PointsBet": 2.1,
+        "Unibet": 2.12
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "radiant"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
-        "5174983-reb-7",
-        "3936299-ast-7",
-        "4712849-ast-5"
-      ],
-      "combinedProbability": 0.10146864,
-      "combinedFairPrice": 9.86,
-      "combinedTakeAt": 10.65,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 14.04,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 14.04,
-      "bookieTotals": {
-        "Ladbrokes": 14.04,
-        "Neds": 14.04
-      },
-      "summary": "3 legs · EV-ranked @ Neds",
       "cardTier": "bronze"
     }
   ],
@@ -68,17 +49,22 @@
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Neds); Jamal Murray Over 6.5 ast @ Neds: no higher rung; Domantas Sabonis Over 9.5 reb @ Neds: next rung offered (1); Anthony Black Over 4.5 ast @ Neds: no higher rung)"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Neds); Aday Mara Over 6.5 reb @ Neds: next rung offered (1); Anthony Black Over 4.5 ast @ Neds: no higher rung)"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Neds=5; missing @ Neds: MEM @ DET, DEN @ PHI, CHA @ BOS, NYK @ MIL, LAL @ NOP, IND @ ATL, TOR @ SAS, MIN @ LAC)"
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=4; missing @ Ladbrokes: MEM @ DET, DEN @ PHI, CHA @ BOS, NYK @ MIL, LAL @ NOP, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 0 built)"
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 1 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
     },
     {
       "type": "q1Multi",

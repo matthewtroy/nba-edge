@@ -229608,7 +229608,9 @@
       "playerId": "4397886",
       "gameId": "401910075",
       "market": "pts",
-      "line": 5
+      "line": 5,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "2990969-pts-10",
@@ -229617,7 +229619,9 @@
       "playerId": "2990969",
       "gameId": "401910075",
       "market": "pts",
-      "line": 10
+      "line": 10,
+      "result": "miss",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "2990969-3pm-3",
@@ -229626,7 +229630,9 @@
       "playerId": "2990969",
       "gameId": "401910075",
       "market": "3pm",
-      "line": 3
+      "line": 3,
+      "result": "miss",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4709138-pts-10",
@@ -229635,7 +229641,9 @@
       "playerId": "4709138",
       "gameId": "401910075",
       "market": "pts",
-      "line": 10
+      "line": 10,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4997536-3pm-4",
@@ -229644,7 +229652,9 @@
       "playerId": "4997536",
       "gameId": "401910075",
       "market": "3pm",
-      "line": 4
+      "line": 4,
+      "result": "miss",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "3032976-reb-3",
@@ -229653,7 +229663,9 @@
       "playerId": "3032976",
       "gameId": "401910074",
       "market": "reb",
-      "line": 3
+      "line": 3,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4592492-pts-5",
@@ -229662,7 +229674,9 @@
       "playerId": "4592492",
       "gameId": "401910074",
       "market": "pts",
-      "line": 5
+      "line": 5,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4592492-reb-7",
@@ -229671,7 +229685,9 @@
       "playerId": "4592492",
       "gameId": "401910074",
       "market": "reb",
-      "line": 7
+      "line": 7,
+      "result": "miss",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4592492-ast-10",
@@ -229680,7 +229696,9 @@
       "playerId": "4592492",
       "gameId": "401910074",
       "market": "ast",
-      "line": 10
+      "line": 10,
+      "result": "miss",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "3136196-pts-5",
@@ -229689,7 +229707,9 @@
       "playerId": "3136196",
       "gameId": "401910074",
       "market": "pts",
-      "line": 5
+      "line": 5,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     },
     {
       "id": "4431671-pts-10",
@@ -229698,7 +229718,9 @@
       "playerId": "4431671",
       "gameId": "401910074",
       "market": "pts",
-      "line": 10
+      "line": 10,
+      "result": "hit",
+      "gradedAt": "2026-12-02T08:30:28.781Z"
     }
   ],
   "multis": [
@@ -233515,14 +233537,14 @@
     {
       "range": "70-80%",
       "expected": 0.75,
-      "actual": 0.6581986143187067,
-      "count": 1299
+      "actual": 0.6584615384615384,
+      "count": 1300
     },
     {
       "range": "80-90%",
       "expected": 0.8500000000000001,
-      "actual": 0.7572953736654804,
-      "count": 1405
+      "actual": 0.7574679943100996,
+      "count": 1406
     }
   ]
 }
