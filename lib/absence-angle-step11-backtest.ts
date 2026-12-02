@@ -22,6 +22,10 @@ import {
 import { setAbsenceAngleEngineOverride } from "./absence-angle-config.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
 import type { PriceBucketRow } from "./backtest-placebo.js";
+import { buildPitLogsMap } from "./point-in-time-audit.js";
+import { scoreFirstRungLegs, type Step11ScoredLeg } from "./absence-angle-step11-scored-legs.js";
+
+export type { Step11ScoredLeg } from "./absence-angle-step11-scored-legs.js";
 
 export type AbsenceAngleBacktestRow = {
   label: string;
@@ -68,7 +72,12 @@ function mergePlays(
   return out;
 }
 
-function finalizeRow(label: string, plays: PlaybookPlayId[], c: PlaybookMetricAcc, slates: number): AbsenceAngleBacktestRow {
+function finalizeRow(
+  label: string,
+  plays: PlaybookPlayId[],
+  c: PlaybookMetricAcc,
+  slates: number
+): AbsenceAngleBacktestRow {
   return {
     label,
     plays,
@@ -90,10 +99,11 @@ function loadGameLogCacheOrBranch(dataRoot: string): GameLogCacheFile {
   return loadGameLogCache(dataRoot);
 }
 
-export function runAbsenceAngleStep11Backtest(input: {
+export function runAbsenceAngleStep11SlateLoop(input: {
   dataRoot: string;
   baselineBuckets: PriceBucketRow[];
-}): { rows: AbsenceAngleBacktestRow[]; slateDates: string[] } {
+  onSlate?: (chunk: { date: string; engine: Step11ScoredLeg[]; legacy: Step11ScoredLeg[] }) => void;
+}): { slateDates: string[]; engineLegs: Step11ScoredLeg[]; legacyLegs: Step11ScoredLeg[] } {
   const slateDates = backtest17SlateDates(input.dataRoot);
   const cache = loadGameLogCacheOrBranch(input.dataRoot);
   const historyLegs = historyLegsFromData();
@@ -103,19 +113,13 @@ export function runAbsenceAngleStep11Backtest(input: {
       .map(([k, v]) => [k, v!.logs])
   );
 
-  const arms: { label: string; engine: boolean; plays: PlaybookPlayId[] }[] = [
-    { label: "Engine-tagged (R1–R4)", engine: true, plays: ["R1", "R2", "R3", "R4"] },
-    { label: "Legacy (R2–R4)", engine: false, plays: ["R2", "R3", "R4"] },
-  ];
+  const engineLegs: Step11ScoredLeg[] = [];
+  const legacyLegs: Step11ScoredLeg[] = [];
 
-  const rows: AbsenceAngleBacktestRow[] = [];
-
-  for (const arm of arms) {
+  for (const engine of [true, false] as const) {
     const allRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
-    let slatesRun = 0;
-
     applyBacktestPlaybookArm();
-    setAbsenceAngleEngineOverride(arm.engine);
+    setAbsenceAngleEngineOverride(engine);
     try {
       for (const date of slateDates) {
         const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
@@ -127,10 +131,12 @@ export function runAbsenceAngleStep11Backtest(input: {
           rootDir: BACKTEST_REPO_ROOT,
           injuries: pit.injuries,
         });
+        const slateGameIds = new Set(pool.slate.map((g) => g.id));
+        const pitLogs = buildPitLogsMap(logsByPlayer, date, slateGameIds);
         const picks = applyPlaybookTagsOffline({
           picks: pool.picks,
           injuries: pit.injuries,
-          logsByPlayer,
+          logsByPlayer: pitLogs,
           slate: pool.slate,
           rootDir: BACKTEST_REPO_ROOT,
           slateDate: date,
@@ -140,7 +146,7 @@ export function runAbsenceAngleStep11Backtest(input: {
           historyLegs,
           picks,
           injuries: pit.injuries,
-          logsByPlayer,
+          logsByPlayer: pitLogs,
         });
         const historyOdds = readHistoryOddsMap(input.dataRoot, date);
         const slateMetrics = accumulatePlaybookSlateMetrics({
@@ -150,16 +156,118 @@ export function runAbsenceAngleStep11Backtest(input: {
           historyOdds,
         });
         mergeAccMaps(allRule, slateMetrics.byRule);
-        slatesRun += 1;
+
+        const scored = scoreFirstRungLegs({
+          picks,
+          rows: rowsSettled,
+          historyOdds,
+          injuries: pit.injuries,
+          pitLogs,
+          slateDate: date,
+          arm: engine ? "engine" : "legacy",
+        });
+        if (engine) {
+          engineLegs.push(...scored);
+          input.onSlate?.({ date, engine: scored, legacy: [] });
+        } else {
+          legacyLegs.push(...scored);
+          input.onSlate?.({ date, engine: [], legacy: scored });
+        }
       }
     } finally {
       setAbsenceAngleEngineOverride(null);
       clearBacktestArmOverrides();
     }
-
-    const pooled = mergePlays(allRule, arm.plays);
-    rows.push(finalizeRow(arm.label, arm.plays, pooled, slatesRun));
+    void allRule;
   }
+
+  return { slateDates, engineLegs, legacyLegs };
+}
+
+export function runAbsenceAngleStep11Backtest(input: {
+  dataRoot: string;
+  baselineBuckets: PriceBucketRow[];
+}): { rows: AbsenceAngleBacktestRow[]; slateDates: string[] } {
+  const enginePlays: PlaybookPlayId[] = ["R1", "R2", "R3", "R4"];
+  const legacyPlays: PlaybookPlayId[] = ["R2", "R3", "R4"];
+  const allEngineRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
+  const allLegacyRule = new Map<PlaybookPlayId, PlaybookMetricAcc>();
+  let slatesRun = 0;
+
+  const slateDates = backtest17SlateDates(input.dataRoot);
+  const cache = loadGameLogCacheOrBranch(input.dataRoot);
+  const historyLegs = historyLegsFromData();
+  const logsByPlayer = new Map(
+    Object.entries(cache)
+      .filter(([, v]) => v?.logs?.length)
+      .map(([k, v]) => [k, v!.logs])
+  );
+
+  for (const engine of [true, false] as const) {
+    applyBacktestPlaybookArm();
+    setAbsenceAngleEngineOverride(engine);
+    try {
+      for (const date of slateDates) {
+        const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
+        if (!pit.ok) continue;
+        const pool = playbookPickPoolForSlate({
+          slateDate: date,
+          cache,
+          dataRoot: input.dataRoot,
+          rootDir: BACKTEST_REPO_ROOT,
+          injuries: pit.injuries,
+        });
+        const slateGameIds = new Set(pool.slate.map((g) => g.id));
+        const pitLogs = buildPitLogsMap(logsByPlayer, date, slateGameIds);
+        const picks = applyPlaybookTagsOffline({
+          picks: pool.picks,
+          injuries: pit.injuries,
+          logsByPlayer: pitLogs,
+          slate: pool.slate,
+          rootDir: BACKTEST_REPO_ROOT,
+          slateDate: date,
+        });
+        const rowsSettled = settledRowsForSlatePicks({
+          date,
+          historyLegs,
+          picks,
+          injuries: pit.injuries,
+          logsByPlayer: pitLogs,
+        });
+        const historyOdds = readHistoryOddsMap(input.dataRoot, date);
+        const slateMetrics = accumulatePlaybookSlateMetrics({
+          picks,
+          rows: rowsSettled,
+          baselineBuckets: input.baselineBuckets,
+          historyOdds,
+        });
+        if (engine) {
+          mergeAccMaps(allEngineRule, slateMetrics.byRule);
+          slatesRun += 1;
+        } else {
+          mergeAccMaps(allLegacyRule, slateMetrics.byRule);
+        }
+      }
+    } finally {
+      setAbsenceAngleEngineOverride(null);
+      clearBacktestArmOverrides();
+    }
+  }
+
+  const rows: AbsenceAngleBacktestRow[] = [
+    finalizeRow(
+      "Engine-tagged (R1–R4)",
+      enginePlays,
+      mergePlays(allEngineRule, enginePlays),
+      slatesRun
+    ),
+    finalizeRow(
+      "Legacy (R2–R4)",
+      legacyPlays,
+      mergePlays(allLegacyRule, legacyPlays),
+      slatesRun
+    ),
+  ];
 
   return { rows, slateDates };
 }

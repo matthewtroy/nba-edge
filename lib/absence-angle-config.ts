@@ -39,8 +39,14 @@ export const ABSENCE_ANGLE_THRESHOLDS = {
  * Master switch: absence tags + final-step model projection.
  * Default false until step-11 backtest shows engine-tagged ROI ≥ legacy R2–R4 (first rung $1.50+).
  */
-/** Step-11 (38 PIT slates): engine pooled −2.6% ROI vs legacy R2–R4 +0.5%. */
+/** Step-11 PIT (38 slates, first rung $1.50+): engine −8.9% vs legacy −14.0%; no ≥800-leg threshold beats legacy. */
 export const ABSENCE_ANGLE_ENGINE_DEFAULT = false;
+
+/** When set, step-11 backtest found min strength + without-sample gate beating legacy at ≥800 legs. */
+export const ABSENCE_ANGLE_ENGINE_ROLLOUT: {
+  minStrength: number;
+  minWithoutGames: number;
+} | null = null;
 
 let absenceAngleOverride: boolean | null = null;
 
