@@ -4,6 +4,7 @@ import {
   gamesInClvRecheckWindow,
   legsForClvRecheckGame,
   officialLegIdsFromMultis,
+  trackedClvLegsForGame,
   PRE_TIP_FINAL_MAX_MS,
   PRE_TIP_FINAL_MIN_MS,
 } from "../lib/clv-pretip-recheck";
@@ -69,6 +70,12 @@ describe("CLV pre-tip re-check", () => {
     expect(
       officialLegIdsFromMultis([{ legs: ["a", "b"], type: "mainPlay" } as never])
     ).toEqual(new Set(["a", "b"]));
+  });
+
+  it("filters to tracked clv store leg ids when set", () => {
+    const legs = [{ id: "a" }, { id: "b" }] as PickLeg[];
+    expect(trackedClvLegsForGame(legs, new Set(["b"])).map((l) => l.id)).toEqual(["b"]);
+    expect(trackedClvLegsForGame(legs, new Set()).map((l) => l.id)).toEqual(["a", "b"]);
   });
 
   it("uses all priced picks per game for recheck markets", () => {

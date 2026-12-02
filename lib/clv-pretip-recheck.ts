@@ -39,6 +39,8 @@ export interface ClvRecheckContext {
   fetchMarkets: OddsEventFetcher;
   extractAllOdds: (payload: unknown) => Map<string, Record<string, number>>;
   sweepState: SweepStateFile;
+  /** When set, only legs already in clv-legs.json are re-priced. */
+  trackedLegIds?: Set<string>;
 }
 
 function gamesInClvWindow(
@@ -73,6 +75,11 @@ export function officialLegIdsFromMultis(multis: MultiBet[]): Set<string> {
 }
 
 /** All priced picks for a game (full slate, not card-only). */
+export function trackedClvLegsForGame(legs: PickLeg[], trackedLegIds: Set<string>): PickLeg[] {
+  if (!trackedLegIds.size) return legs;
+  return legs.filter((l) => trackedLegIds.has(l.id));
+}
+
 export function legsForClvRecheckGame(
   officialLegs: Record<string, OfficialLegSnapshot>,
   picksById: Map<string, PickLeg>,
@@ -120,7 +127,10 @@ export async function runClvPretipRecheckForGame(
 ): Promise<{ records: ClvLegRecord[]; creditsUsed: number } | null> {
   if (gameClvPassDone(ctx.sweepState, game.id, pass)) return null;
   const oddsEventId = ctx.oddsEventIdByGameId.get(game.id) ?? game.id;
-  const legs = legsForClvRecheckGame(ctx.officialLegs, ctx.picksById, game.id);
+  const priced = legsForClvRecheckGame(ctx.officialLegs, ctx.picksById, game.id);
+  const legs = ctx.trackedLegIds?.size
+    ? trackedClvLegsForGame(priced, ctx.trackedLegIds)
+    : priced;
   const officialIds = officialLegIdsFromMultis(ctx.multis);
   if (!legs.length) return null;
   const markets = uniqueOddsApiMarketsForLegs(legs);

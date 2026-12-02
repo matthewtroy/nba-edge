@@ -42,6 +42,7 @@ import {
   tryAcquireSweepLock,
   type SweepMetaSource,
 } from "../lib/sweep-meta.js";
+import { loadSlateGamesFromData } from "../lib/clv-pretip-slate.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -207,6 +208,15 @@ export async function runInjurySweep(): Promise<void> {
   const lock = tryAcquireSweepLock(outDir, source, now);
   if (!lock.acquired) {
     console.log(`injury-sweep: concurrent sweep skipped — ${lock.reason}`);
+    try {
+      const slate = loadSlateGamesFromData(outDir, now);
+      if (slate.length) {
+        const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
+        await runClvInjurySweepStep(rootDir, slate, now);
+      }
+    } catch (e) {
+      console.error("injury-sweep: clv pretip failed", e);
+    }
     return;
   }
 
