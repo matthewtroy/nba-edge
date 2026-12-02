@@ -1,0 +1,77 @@
+{
+  "slateDate": "2026-12-02",
+  "writtenAt": "2026-12-02T04:18:14.949Z",
+  "pitOk": true,
+  "pitViolations": [],
+  "legCount": 0,
+  "note": "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.",
+  "valueOnly": {
+    "ABSENCE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "ROLE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    }
+  },
+  "combined": {
+    "ABSENCE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "ROLE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    }
+  },
+  "byMarket": []
+}
