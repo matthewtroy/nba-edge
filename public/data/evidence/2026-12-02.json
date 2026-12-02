@@ -1,17 +1,17 @@
 {
   "slateDate": "2026-12-02",
-  "writtenAt": "2026-12-02T06:20:02.790Z",
+  "writtenAt": "2026-12-02T06:32:01.804Z",
   "pitOk": true,
   "pitViolations": [],
   "legCount": 1449,
   "note": "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.",
   "valueOnly": {
     "ABSENCE": {
-      "legs": 28,
+      "legs": 27,
       "hits": 11,
-      "hitRate": 0.39285714285714285,
-      "avgModelP": 0.3769999999999999,
-      "roi": 20.72
+      "hitRate": 0.4074074074074074,
+      "avgModelP": 0.3699259259259258,
+      "roi": 21.72
     },
     "ROLE": {
       "legs": 0,
@@ -28,20 +28,20 @@
       "roi": 0
     },
     "PRICE_ONLY": {
-      "legs": 259,
+      "legs": 260,
       "hits": 67,
-      "hitRate": 0.25868725868725867,
-      "avgModelP": 0.3516447876447878,
-      "roi": -62.269999999999996
+      "hitRate": 0.25769230769230766,
+      "avgModelP": 0.3524769230769232,
+      "roi": -63.269999999999996
     }
   },
   "combined": {
     "ABSENCE": {
-      "legs": 75,
-      "hits": 33,
-      "hitRate": 0.44,
-      "avgModelP": 0.41105333333333327,
-      "roi": 10.830000000000004,
+      "legs": 73,
+      "hits": 32,
+      "hitRate": 0.4383561643835616,
+      "avgModelP": 0.4024383561643835,
+      "roi": 11.640000000000002,
       "clvSamples": 0,
       "clvAvg": 0
     },
@@ -64,11 +64,11 @@
       "clvAvg": 0
     },
     "PRICE_ONLY": {
-      "legs": 1374,
-      "hits": 522,
-      "hitRate": 0.3799126637554585,
-      "avgModelP": 0.38405822416302765,
-      "roi": -361.6600000000001,
+      "legs": 1376,
+      "hits": 523,
+      "hitRate": 0.3800872093023256,
+      "avgModelP": 0.3845545058139535,
+      "roi": -362.4700000000001,
       "clvSamples": 0,
       "clvAvg": 0
     }
@@ -77,11 +77,11 @@
     {
       "bucket": "PRICE_ONLY",
       "market": "pts",
-      "legs": 388,
-      "hits": 140,
-      "hitRate": 0.36082474226804123,
-      "avgModelP": 0.4390824742268045,
-      "roi": -134.62000000000006,
+      "legs": 390,
+      "hits": 141,
+      "hitRate": 0.36153846153846153,
+      "avgModelP": 0.44055128205128247,
+      "roi": -135.43000000000006,
       "clvSamples": 0,
       "clvAvg": 0
     },
@@ -121,11 +121,11 @@
     {
       "bucket": "ABSENCE",
       "market": "pts",
-      "legs": 51,
-      "hits": 19,
-      "hitRate": 0.37254901960784315,
-      "avgModelP": 0.4007450980392156,
-      "roi": 10.520000000000003,
+      "legs": 49,
+      "hits": 18,
+      "hitRate": 0.3673469387755102,
+      "avgModelP": 0.38748979591836724,
+      "roi": 11.330000000000002,
       "clvSamples": 0,
       "clvAvg": 0
     },
