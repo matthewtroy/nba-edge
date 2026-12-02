@@ -19,6 +19,7 @@ export const DEFAULT_CONFIG: MyBookieConfig = {
   feedAliases: {
     "Ladbrokes/Neds": ["Ladbrokes", "Neds"],
     Dabble: ["Dabble AU", "dabble"],
+    PointsBet: ["PointsBet", "PointsBet (AU)", "pointsbet (au)", "pointsbet"],
   },
   excludeFromMyBookies: ["TABtouch", "Picklebet", "Unibet", "Bet Right", "Neds", "Ladbrokes"],
   manualQ1Bookie: "bet365",

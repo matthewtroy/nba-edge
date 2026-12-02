@@ -2,7 +2,7 @@ import type { PickLeg } from "./types.js";
 import type { LegTier } from "./leg-tier.js";
 import { freezeLegTier } from "./leg-tier.js";
 import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
-import { playbookOfficialPoolActive } from "./playbook-official-eligibility.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { bestExactLineAuPriceExBet365 } from "./best-line-bookie.js";
 import type { CardLegResult } from "./settle-core.js";
@@ -56,12 +56,11 @@ function singlesSupportiveOk(leg: PickLeg): boolean {
 export function freezeValueSingles(picks: PickLeg[]): FrozenValueSingle[] {
   const seen = new Set<string>();
   const out: FrozenValueSingle[] = [];
-  const builderPool = playbookOfficialPoolActive(picks);
   for (const leg of picks) {
     if (!isValueSingle(leg) || !singlesSupportiveOk(leg)) continue;
     const best = bestAuPriceExBet365(leg);
     if (!best) continue;
-    if (builderPool && !qualifiesCardBuilderLeg(leg, best.bookie)) continue;
+    if (playbookPlayFromLeg(leg) && !qualifiesCardBuilderLeg(leg, best.bookie)) continue;
     const key = `${leg.playerId}:${leg.market}:${leg.line}`;
     if (seen.has(key)) continue;
     seen.add(key);

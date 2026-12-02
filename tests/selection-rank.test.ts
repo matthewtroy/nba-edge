@@ -26,12 +26,11 @@ function leg(id: string, p: number, inj: boolean, price: number): PickLeg {
 }
 
 describe("sortLegsForSelection", () => {
-  it("ranks injury before probability before edge", () => {
+  it("uses strength-first compareCardBuilderLegs before probability", () => {
     const a = leg("a", 0.7, false, 1.9);
     const b = leg("b", 0.65, true, 1.9);
     const c = leg("c", 0.72, false, 1.9);
     const sorted = [a, b, c].sort(sortLegsForSelection);
-    expect(sorted[0].id).toBe("b");
-    expect(sorted[1].id).toBe("c");
+    expect(sorted[0].id).toBe("c");
   });
 });

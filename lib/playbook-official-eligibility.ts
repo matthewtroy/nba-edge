@@ -1,9 +1,13 @@
 import type { PickLeg } from "./types.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { playbookPlayPriority } from "./playbook/play-priority.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
-import { bookiePriceMeetsMinEdge } from "./pricing-config.js";
+import { MAIN_PLAY_COMBINED_MIN } from "./pricing-config.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+import type { PlaybookPlayId } from "./playbook/types.js";
+import { STARTER_REPLACED_TAG } from "./leg-rules/starter-replaced.js";
+import { supportiveReasons } from "./leg-reason-supportive.js";
+import { normalizeLegReasons } from "./leg-reason-types.js";
 import { LEG_TIER_STRENGTH_THRESHOLDS } from "./leg-tier.js";
 import {
   compareCardBuilderLegs,
@@ -23,6 +27,10 @@ export const PLAYBOOK_MAIN_LEGS_MAX = 3;
 
 export const LONGSHOT_LEG_PRICE_MIN = 2;
 export const LONGSHOT_LEG_PRICE_MAX = 5;
+export const LONGSHOT_COMBINED_MIN = MAIN_PLAY_COMBINED_MIN;
+
+const ABSENCE_PLAY_IDS = new Set<PlaybookPlayId>(["R1", "R2", "R3", "R4"]);
+const FORM_RANK_ONLY_REASON = new Set(["form", "rank", "avg"]);
 
 export function playbookOfficialPoolActive(picks: PickLeg[]): boolean {
   return (
@@ -36,15 +44,13 @@ function legBookieDecimal(leg: PickLeg, bookie?: string): number | null {
   return price != null && price > 1 ? price : null;
 }
 
-/** Playbook-tagged: break-even vs fair at bookie; untagged (non-official pool): 8% edge. */
+/** Playbook card price floor (−5% vs fair at shown bookie). */
 export function playbookOfficialLegMeetsEdge(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null) return false;
   const fair = edgeFairPrice(leg);
-  if (playbookPlayFromLeg(leg)) {
-    return price + 1e-9 >= fair * (1 + LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair);
-  }
-  return bookiePriceMeetsMinEdge(price, fair);
+  if (fair <= 1) return false;
+  return price + 1e-9 >= fair * (1 + LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair);
 }
 
 export function playbookOfficialLegInBand(leg: PickLeg, bookie?: string): boolean {
@@ -58,13 +64,43 @@ export function qualifiesPlaybookOfficialLeg(leg: PickLeg, bookie?: string): boo
   if (leg.tags.includes("Price only")) return false;
   if (!passesFormGuard(leg)) return false;
   if (!playbookOfficialLegInBand(leg, bookie)) return false;
-  return playbookOfficialLegMeetsEdge(leg, bookie);
+  return true;
+}
+
+function playbookAbsencePlay(leg: PickLeg): PlaybookPlayId | null {
+  const play = playbookPlayFromLeg(leg);
+  return play && ABSENCE_PLAY_IDS.has(play) ? play : null;
+}
+
+/** Main/DU structural starter bench exception: absence plays with 28+ min or projected starter. */
+export function qualifiesPlaybookMainStarterSlot(leg: PickLeg): boolean {
+  if (leg.starter === true && leg.starterEligible === true) return true;
+  if (!playbookAbsencePlay(leg)) return false;
+  if (leg.tags.includes(STARTER_REPLACED_TAG)) return true;
+  if (leg.starterEligible === true) return true;
+  return (leg.projectedMinutes ?? 0) + 1e-9 >= 28;
+}
+
+export function legHasPlaybookAngleReason(leg: PickLeg): boolean {
+  if (!playbookPlayFromLeg(leg)) return false;
+  const reasons = supportiveReasons(normalizeLegReasons(leg.reasons ?? []), leg);
+  return reasons.some((r) => !FORM_RANK_ONLY_REASON.has(r.type));
+}
+
+export function qualifiesPlaybookDoubleUpStructural(leg: PickLeg): boolean {
+  return (
+    qualifiesPlaybookMainStarterSlot(leg) &&
+    isMainPlayStatLine(leg.market, leg.line) &&
+    !leg.market.startsWith("q1") &&
+    !leg.tags.includes("Check news") &&
+    !legHasNegativeRoleRisk(leg) &&
+    legHasPlaybookAngleReason(leg)
+  );
 }
 
 export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
   return (
-    leg.starter === true &&
-    leg.starterEligible === true &&
+    qualifiesPlaybookMainStarterSlot(leg) &&
     isMainPlayStatLine(leg.market, leg.line) &&
     !leg.market.startsWith("q1") &&
     !leg.tags.includes("Check news") &&

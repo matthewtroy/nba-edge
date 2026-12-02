@@ -37,7 +37,10 @@ describe("Best Double Up builder", () => {
       starter: true,
       starterEligible: true,
       tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
-      reasons: [{ type: "form", text: "8/10 at this line" }],
+      reasons: [
+        { type: "injury", text: "Star out → usage" },
+        { type: "form", text: "8/10 at this line" },
+      ],
       recentTenVsLine: Array(10).fill("hit"),
       bookiePrices: { Sportsbet: price },
       bestPrice: price,
@@ -72,8 +75,9 @@ describe("Best Double Up builder", () => {
           (n) =>
             n.type === "doubleUp" &&
             (/\$1\.8–\$2\.2/.test(n.reason) ||
-              /No Double Up legs at Bronze\+/.test(n.reason) ||
-              /No 1–2 leg Double Up/.test(n.reason))
+              /No Double Up legs at builder strength/.test(n.reason) ||
+              /No 1–2 leg Double Up/.test(n.reason) ||
+              /playbook angle legs/.test(n.reason))
         )
       ).toBe(true);
     }

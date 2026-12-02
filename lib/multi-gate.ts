@@ -26,13 +26,14 @@ import {
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { combinedFairAndTakeAt, DEFAULT_MIN_EDGE } from "./multi-combined.js";
 import { legPriceAtBookie } from "./single-bookie.js";
-import { legMeetsBookieEdge } from "./bookie-edge-pool.js";
+import { builderLegMeetsCardPrice } from "./builder-leg-eligibility.js";
 import {
   resolveShownBookieQuote,
   type ShownBookieLegQualifies,
 } from "./multi-shown-bookie.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import {
+  LONGSHOT_COMBINED_MIN,
   LONGSHOT_LEG_PRICE_MAX,
   LONGSHOT_LEG_PRICE_MIN,
   PLAYBOOK_MAIN_LEGS_MAX,
@@ -70,10 +71,7 @@ function gateLegQualifies(
   legs?: PickLeg[]
 ): ShownBookieLegQualifies | undefined {
   if (type === "mainPlay") {
-    if (legs && playbookGateActive(legs)) {
-      return (leg, bookie) => qualifiesPlaybookMainLeg(leg, bookie);
-    }
-    return (leg, bookie) => qualifiesMainPlayPoolLeg(leg, bookie);
+    return (leg, bookie) => qualifiesPlaybookMainLeg(leg, bookie);
   }
   if (type === "boostSgm") {
     return (leg, bookie) => qualifiesOfficialBoostLeg(leg, bookie);
@@ -215,7 +213,7 @@ function checkTypeRules(
 
   if (type === "mainPlay") {
     const playbook = playbookGateActive(legs);
-    const maxLegs = playbook ? PLAYBOOK_MAIN_LEGS_MAX : 4;
+    const maxLegs = PLAYBOOK_MAIN_LEGS_MAX;
     if (legs.length < 2 || legs.length > maxLegs) {
       issues.push(`Main Play: ${legs.length} legs (need 2–${maxLegs})`);
     }
@@ -228,14 +226,10 @@ function checkTypeRules(
     );
     if (band) issues.push(band);
     if (shownBookie) {
-      const ok = playbook
-        ? legs.every((l) => qualifiesPlaybookMainLeg(l, shownBookie))
-        : legs.every((l) => qualifiesMainPlayPoolLeg(l, shownBookie));
+      const ok = legs.every((l) => qualifiesPlaybookMainLeg(l, shownBookie));
       if (!ok) {
         issues.push(
-          playbook
-            ? "Main Play: leg fails playbook Main Play gate (tagged, $1.50–$3.00, 8% edge, starter main line)"
-            : "Main Play: leg fails starter/main-line/eligibility"
+          "Main Play: leg fails playbook Main Play gate (angle, $1.50–$3.00, strength+price vs fair)"
         );
       }
     }
@@ -306,7 +300,7 @@ function checkTypeRules(
   }
   if (type === "longshot") {
   const playbook = playbookGateActive(legs);
-    const longMin = playbook ? LONGSHOT_LEG_PRICE_MIN * 2 : 30;
+    const longMin = playbook ? LONGSHOT_COMBINED_MIN : 30;
     const longMax = playbook ? LONGSHOT_LEG_PRICE_MAX ** 2 : 150;
     const band = bandGateIssue("Longshot", shownTotal, buildTotal, longMin, longMax);
     if (band) {
@@ -434,9 +428,9 @@ export function gateMulti(
         multi.type === "boostSgm" ||
         multi.type === "longshot")
     ) {
-      const edgeOk = playbookGateActive(legs)
-        ? playbookOfficialLegMeetsEdge(leg, bookieForLegs)
-        : legMeetsBookieEdge(leg, bookieForLegs);
+      const edgeOk = playbookPlayFromLeg(leg)
+        ? builderLegMeetsCardPrice(leg, bookieForLegs)
+        : playbookOfficialLegMeetsEdge(leg, bookieForLegs);
       if (!edgeOk) {
         violations.push(`${label}: ${leg.playerName} edge miss at ${bookieForLegs}`);
       }

@@ -31,7 +31,10 @@ function synth(
     starter: true,
     starterEligible: true,
     tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
-    reasons: [{ type: "form", text: "8/10 at this line" }],
+    reasons: [
+      { type: "injury", text: "Star out → usage" },
+      { type: "form", text: "8/10 at this line" },
+    ],
     recentTenVsLine: Array(10).fill("hit"),
     bookiePrices: { Sportsbet: price },
     bestPrice: price,

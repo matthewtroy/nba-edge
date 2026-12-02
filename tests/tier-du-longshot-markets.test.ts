@@ -55,7 +55,10 @@ function synth(over: Partial<PickLeg> & Pick<PickLeg, "id">): PickLeg {
     starterEligible: true,
     tags,
     signals,
-    reasons: [{ type: "form", text: "8/10 at this line" }],
+    reasons: [
+      { type: "injury", text: "Star out → usage" },
+      { type: "form", text: "8/10 at this line" },
+    ],
     recentTenVsLine: Array(10).fill("hit"),
     reasonLine: "8/10 at line",
     bookiePrices: { Sportsbet: 2.05 },
@@ -163,34 +166,34 @@ describe("Best Double Up single and fallback", () => {
 });
 
 describe("Longshot EV pool", () => {
-  it("uses 30+ pts with 8% edge and supportive reason", () => {
+  it("uses 30+ pts angle legs in longshot band", () => {
     const leg = synth({
       id: "sc",
       market: "pts",
       line: 30,
-      probability: 0.22,
-      fairPrice: 4.5,
-      takeAt: 4.86,
-      bestPrice: 5.4,
+      probability: 0.42,
+      fairPrice: 2.35,
+      takeAt: 2.54,
+      bestPrice: 2.9,
       projectedMinutes: 32,
-      bookiePrices: { Sportsbet: 5.4, Ladbrokes: 5.2 },
-      tags: ["High probability"],
-      signals: undefined,
+      bookiePrices: { Sportsbet: 2.9, Ladbrokes: 2.88 },
+      tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+      signals: { context: { angleStrength: "72" } },
     });
     const mate = synth({
       id: "sc2",
       gameId: "g2",
       playerId: "p2",
       market: "pts",
-      line: 30,
-      probability: 0.2,
-      fairPrice: 5,
-      takeAt: 5.4,
-      bestPrice: 6.5,
+      line: 32,
+      probability: 0.38,
+      fairPrice: 2.5,
+      takeAt: 2.7,
+      bestPrice: 2.95,
       projectedMinutes: 30,
-      bookiePrices: { Sportsbet: 6.5 },
-      tags: ["High probability"],
-      signals: undefined,
+      bookiePrices: { Sportsbet: 2.95 },
+      tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+      signals: { context: { angleStrength: "72" } },
     });
     const { bets } = buildMultis([leg, mate], 2);
     const ls = bets.find((b) => b.type === "longshot");
