@@ -4,19 +4,19 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
-        "5174983-reb-7",
         "5082206-reb-5",
-        "4431671-pts-20"
+        "5174983-reb-7",
+        "4566434-ast-7"
       ],
-      "combinedProbability": 0.166330002,
-      "combinedFairPrice": 6.01,
-      "combinedTakeAt": 6.49,
+      "combinedProbability": 0.19279902,
+      "combinedFairPrice": 5.19,
+      "combinedTakeAt": 5.61,
       "buildBookie": "Sportsbet",
-      "buildBookieTotal": 9.79,
+      "buildBookieTotal": 6.66,
       "bestBookie": "Sportsbet",
-      "bestBookieTotal": 9.79,
+      "bestBookieTotal": 6.66,
       "bookieTotals": {
-        "Sportsbet": 9.79
+        "Sportsbet": 6.66
       },
       "summary": "3 starter main lines",
       "cardTier": "diamond"
@@ -47,26 +47,48 @@
       "cardTier": "bronze"
     },
     {
+      "type": "booster",
+      "label": "Booster",
+      "legs": [
+        "5082206-reb-7",
+        "5174983-reb-10",
+        "4566434-ast-7"
+      ],
+      "combinedProbability": 0.05377378000000001,
+      "combinedFairPrice": 18.6,
+      "combinedTakeAt": 20.09,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 26.21,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 26.21,
+      "bookieTotals": {
+        "Neds": 26.21
+      },
+      "stakeUnits": 0.1,
+      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Sportsbet)",
+      "cardTier": "bronze"
+    },
+    {
       "type": "longshot",
       "label": "Longshot",
       "legs": [
-        "4222252-ast-5",
+        "5174983-reb-7",
         "4712849-ast-5",
-        "4431671-pts-20"
+        "3155942-pts-15"
       ],
-      "combinedProbability": 0.13692609000000003,
-      "combinedFairPrice": 7.3,
-      "combinedTakeAt": 7.88,
+      "combinedProbability": 0.12435124500000003,
+      "combinedFairPrice": 8.04,
+      "combinedTakeAt": 8.68,
       "buildBookie": "Betr",
-      "buildBookieTotal": 17.76,
+      "buildBookieTotal": 13.41,
       "bestBookie": "Betr",
-      "bestBookieTotal": 17.76,
+      "bestBookieTotal": 13.41,
       "bookieTotals": {
-        "Ladbrokes": 13.46,
-        "Neds": 13.46,
-        "Betr": 17.76,
-        "Picklebet": 17.4,
-        "Bet Right": 17.4
+        "Ladbrokes": 11.03,
+        "Neds": 11.03,
+        "Betr": 13.41,
+        "Picklebet": 13.41,
+        "Bet Right": 13.41
       },
       "summary": "3 legs · EV-ranked @ Betr",
       "cardTier": "bronze"
@@ -74,14 +96,9 @@
   ],
   "notBuilt": [
     {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Aday Mara Over 6.5 reb @ Sportsbet: next rung offered (1); Brayden Burries Over 4.5 reb @ Sportsbet: 1 higher rung(s), none priced; Jaden McDaniels Over 19.5 pts @ Sportsbet: next rung offered (1))"
-    },
-    {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=6; missing @ Ladbrokes: MEM @ DET, DEN @ PHI, CHA @ BOS, NYK @ MIL, LAL @ NOP, IND @ ATL, TOR @ SAS, SAC @ PHX)"
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=3; missing @ Ladbrokes: MEM @ DET, DEN @ PHI, CHA @ BOS, NYK @ MIL, LAL @ NOP, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
     },
     {
       "type": "boostSgm",
