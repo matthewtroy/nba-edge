@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T13:03:58.725Z",
+  "lastUpdated": "2026-12-02T13:19:59.172Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -60,13 +60,13 @@
   "slateTipDate": "2026-12-03",
   "whatChanged": [
     "Spencer Jones out → Jamal Murray +4.6 pts",
-    "Sergio de Larrea out → Walter Clayton Jr. boards",
+    "Sergio de Larrea out → Daniel Gafford boards",
     "Myles Turner out → Nate Ament boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_00AM.pdf",
-    "reportTime": "2026-12-02T13:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_15AM.pdf",
+    "reportTime": "2026-12-02T13:15:00.000Z",
     "rowsParsed": 62,
     "rowsMatchedToSlate": 57
   },
@@ -79,10 +79,6 @@
       "total": 375,
       "priced": 253
     },
-    "ast": {
-      "total": 232,
-      "priced": 159
-    },
     "3pm": {
       "total": 447,
       "priced": 338
@@ -90,13 +86,17 @@
     "q1reb": {
       "total": 89,
       "priced": 0
+    },
+    "ast": {
+      "total": 232,
+      "priced": 159
     }
   },
   "gateViolations": [
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-02T13:03:58.832Z",
+    "ranAt": "2026-12-02T13:19:59.309Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -106,7 +106,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+4.7 fc=31"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.9 fc=34"
       },
       "lac_beal": {
         "pass": false,
