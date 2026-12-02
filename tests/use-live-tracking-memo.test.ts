@@ -10,6 +10,6 @@ describe("useLiveTracking snapshot reuse", () => {
     );
     expect(src).toContain("stableSnapshotKey");
     expect(src).toMatch(/useMemo[\s\S]*liveViewsForLegs/);
-    expect(src).toMatch(/\[legs, slate, snapshotKey, snapshot\]/);
+    expect(src).toMatch(/\[legs, slate, snapshotKey, snapshot, slateDate, gradedLegs\]/);
   });
 });

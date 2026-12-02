@@ -7,7 +7,7 @@ export function legProgressRightLabel(view: LiveLegView): string | null {
     case "pending":
       return null;
     case "void":
-      return "—";
+      return "VOID";
     case "live":
       return view.actual != null ? String(view.actual) : "0";
     default:
@@ -28,7 +28,7 @@ export function legProgressPillSymbol(view: LiveLegView): string {
     case "lost":
       return "✗";
     case "void":
-      return "—";
+      return "VOID";
     case "live":
       return "•";
     default:

@@ -1,3 +1,4 @@
+import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { MultiBet, PickLeg, SlateGame } from "./types.js";
 import type { LiveSourceSnapshot } from "./live-source.js";
 import { liveLegView, type LiveLegState, type LiveLegView } from "./live-leg.js";
@@ -52,10 +53,48 @@ export function liveBoardByGame(
   return m;
 }
 
+export function liveLegViewFromGraded(
+  leg: PickLeg,
+  row: GradedProjectionLeg
+): LiveLegView | null {
+  if (row.result === "pending") return null;
+  return {
+    state: row.result,
+    actual: row.actualValue,
+    line: leg.line,
+    progress: null,
+  };
+}
+
+/** Overlay settled picks from results.json gradedLegs when ESPN view is still pending. */
+export function overlayGradedPickLiveViews(
+  views: Map<string, LiveLegView>,
+  legs: PickLeg[],
+  gradedLegs: GradedProjectionLeg[] | undefined,
+  slateDate: string
+): Map<string, LiveLegView> {
+  if (!gradedLegs?.length || !slateDate) return views;
+  const byId = new Map(
+    gradedLegs.filter((g) => g.slateDate === slateDate).map((g) => [g.id, g] as const)
+  );
+  if (!byId.size) return views;
+  const out = new Map(views);
+  for (const leg of legs) {
+    const current = out.get(leg.id);
+    if (current && current.state !== "pending") continue;
+    const graded = byId.get(leg.id);
+    if (!graded) continue;
+    const settled = liveLegViewFromGraded(leg, graded);
+    if (settled) out.set(leg.id, settled);
+  }
+  return out;
+}
+
 export function liveViewsForLegs(
   legs: PickLeg[],
   slate: SlateGame[],
-  snapshot: LiveSourceSnapshot | null
+  snapshot: LiveSourceSnapshot | null,
+  opts?: { slateDate?: string; gradedLegs?: GradedProjectionLeg[] }
 ): Map<string, LiveLegView> {
   const games = slateGameMap(slate);
   const boards = liveBoardByGame(snapshot);
@@ -77,7 +116,7 @@ export function liveViewsForLegs(
       })
     );
   }
-  return out;
+  return overlayGradedPickLiveViews(out, legs, opts?.gradedLegs, opts?.slateDate ?? "");
 }
 
 export function liveMultiKey(multi: MultiBet): string {

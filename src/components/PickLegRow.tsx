@@ -27,13 +27,9 @@ import {
   tierLegTitleLineClass,
   legTierGlintSuppressed,
 } from "@lib/tier-materials";
-import { formatBestVsYourBookieLine } from "@lib/best-line-bookie";
+import { formatBestLineForPicks } from "@lib/best-line-bookie";
 import { BestLineBookieChip } from "./BestLineBookieChip";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
-import type { OfficialLegSnapshot } from "@lib/official-card-time";
-import type { ClvStoreFile } from "@lib/clv-store";
-import { legLineMovement } from "@lib/clv-leg-display";
-import { LineMovementBadge } from "./LineMovementBadge";
 
 interface Props {
   leg: PickLeg;
@@ -47,8 +43,6 @@ interface Props {
   reasonsAtTip?: ReasonAtTipSnapshot[];
   /** Slate built before its odds pull: model fair/probability only. */
   pricesPending?: boolean;
-  legSnapshot?: OfficialLegSnapshot;
-  clvStore?: ClvStoreFile | null;
   hideRuleChip?: boolean;
 }
 
@@ -80,8 +74,6 @@ export function PickLegRow({
   trackPlaceholder = false,
   reasonsAtTip,
   pricesPending = false,
-  legSnapshot,
-  clvStore = null,
   hideRuleChip = false,
 }: Props) {
   const badgeLabels = legRowBadgeLabels(leg, myBookie);
@@ -103,12 +95,8 @@ export function PickLegRow({
   const marketLabel = leg.feedLineNote
     ? leg.feedLineNote
     : bookieMarketLabel(leg.market, leg.line);
-  const bestPriceLine =
-    !pricesPending ? formatBestVsYourBookieLine(leg, myBookie) : null;
+  const bestPriceLine = !pricesPending ? formatBestLineForPicks(leg) : null;
   const slateGame = slate?.find((g) => g.id === leg.gameId);
-  const movement = legLineMovement(legSnapshot, leg, clvStore, {
-    shownBookie: myBookie || undefined,
-  });
 
   return (
     <button
@@ -200,11 +188,6 @@ export function PickLegRow({
           <p className="text-[11px] text-white/40">—</p>
         )}
         <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
-        {movement ? (
-          <div className="mt-0.5">
-            <LineMovementBadge badge={movement} />
-          </div>
-        ) : null}
         {bestPriceLine ? <BestLineBookieChip label={bestPriceLine} /> : null}
         {pricesPending && (
           <p className={ui.legFair} data-testid="leg-model-prob">

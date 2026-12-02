@@ -49,12 +49,13 @@ describe("fixture card coverage — 2026-12-02", () => {
     }
   });
 
-  it("PickLegRow source uses best-vs-your price helper", () => {
+  it("PickLegRow source uses picks-only best line helper", () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/components/PickLegRow.tsx"),
       "utf8"
     );
-    expect(src).toContain("formatBestVsYourBookieLine");
+    expect(src).toContain("formatBestLineForPicks");
+    expect(src).not.toContain("LineMovementBadge");
   });
 
   it("best price line labels Best and optional Your best", () => {

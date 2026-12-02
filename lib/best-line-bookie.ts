@@ -95,6 +95,13 @@ export function legMeetsExactLineBookieEdge(
   return bookieHighProbMeetsFair(price, fair, leg.probability);
 }
 
+/** Picks row chip: best AU price only (no my-bookie suffix). */
+export function formatBestLineForPicks(leg: PickLeg): string | null {
+  const best = bestLineBookieChip(leg);
+  if (!best) return null;
+  return `Best: $${best.price.toFixed(2)} ${best.label}`;
+}
+
 /** User-facing label: best AU feed price vs best on viewer my-bookies. */
 export function formatBestVsYourBookieLine(
   leg: PickLeg,

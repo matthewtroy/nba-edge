@@ -69,7 +69,8 @@ export default function App() {
     liveInputs.slate,
     liveInputs.legs,
     multisForLive,
-    !data.loading && !data.error
+    !data.loading && !data.error,
+    data.results?.gradedLegs
   );
   const badgeInjuries = injuriesForBadges(data.injuries, {
     slate: data.slate,

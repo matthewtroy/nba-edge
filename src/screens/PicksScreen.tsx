@@ -177,6 +177,7 @@ export function PicksScreen({
         onLegTap={onLegTap}
         reasonsAtTip={reasonsAtTip}
         pricesPending={awaitingPrices}
+        liveTracking={liveTracking}
       />
 
       <div
@@ -285,8 +286,6 @@ export function PicksScreen({
                 trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
                 pricesPending={awaitingPrices}
-                legSnapshot={data.officialCard?.legSnapshots?.[leg.id]}
-                clvStore={data.clvStore}
               />
             );
           })}

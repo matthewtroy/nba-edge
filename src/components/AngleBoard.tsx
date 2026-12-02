@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { PickLeg, InjuryEntry, SlateGame } from "@lib/types";
 import type { DataBundle } from "../hooks/useData";
+import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import { buildAngleBoard } from "@lib/angle-board";
 import { buildAngleFirstContext } from "@lib/angle-first-official";
 import type { LegTapHandler } from "@lib/leg-sheet-open";
@@ -17,6 +18,7 @@ type Props = {
   onLegTap: LegTapHandler;
   reasonsAtTip?: ReasonAtTipSnapshot[];
   pricesPending?: boolean;
+  liveTracking?: LiveTrackingState;
 };
 
 export function AngleBoard({
@@ -26,6 +28,7 @@ export function AngleBoard({
   onLegTap,
   reasonsAtTip,
   pricesPending = false,
+  liveTracking,
 }: Props) {
   const [stat, setStat] = useState("");
   const [rule, setRule] = useState("");
@@ -117,6 +120,12 @@ export function AngleBoard({
         {rows.slice(0, 80).map((row) => {
           const leg = legsById.get(row.legId);
           if (!leg) return null;
+          const liveView = liveTracking?.legViews.get(leg.id);
+          const board = liveTracking?.snapshot?.games.find(
+            (g) => g.gameId === leg.gameId
+          );
+          const trackPlaceholder =
+            !liveView && board != null && board.phase !== "scheduled";
           return (
             <div key={row.legId} className="relative">
               <span
@@ -132,10 +141,11 @@ export function AngleBoard({
                 slate={data.slate as SlateGame[]}
                 myBookie={myBookie}
                 onTap={onLegTap}
+                liveView={liveView}
+                liveBoard={board}
+                trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
                 pricesPending={pricesPending}
-                legSnapshot={data.officialCard?.legSnapshots?.[leg.id]}
-                clvStore={data.clvStore}
                 hideRuleChip
               />
             </div>

@@ -27,7 +27,7 @@ describe("leg-progress ui", () => {
   it("right labels use N ✓/✗ — not Won/Lost/Hit words", () => {
     expect(legProgressRightLabel(view({ state: "won", actual: 22 }))).toBe("22 ✓");
     expect(legProgressRightLabel(view({ state: "lost", actual: 14 }))).toBe("14 ✗");
-    expect(legProgressRightLabel(view({ state: "void" }))).toBe("—");
+    expect(legProgressRightLabel(view({ state: "void" }))).toBe("VOID");
     expect(legProgressRightLabel(view({ state: "live", actual: 12 }))).toBe("12");
     expect(liveLegStateLabel(view({ state: "won", actual: 22 }))).toBe("22 ✓");
     expect(liveLegStateLabel(view({ state: "lost", actual: 14 }))).toBe("14 ✗");

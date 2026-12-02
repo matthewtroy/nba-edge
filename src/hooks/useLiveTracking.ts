@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { GradedProjectionLeg } from "@lib/graded-leg";
 import type { MultiBet, PickLeg, SlateGame } from "@lib/types";
 import {
   LIVE_POLL_MS,
@@ -25,7 +26,8 @@ export function useLiveTracking(
   slate: SlateGame[],
   legs: PickLeg[],
   multis: MultiBet[],
-  enabled = true
+  enabled = true,
+  gradedLegs?: GradedProjectionLeg[] | null
 ): LiveTrackingState {
   const [snapshot, setSnapshot] = useState<LiveSourceSnapshot | null>(null);
   const [error, setError] = useState<string | undefined>();
@@ -53,8 +55,12 @@ export function useLiveTracking(
 
   const snapshotKey = snapshot ? stableSnapshotKey(snapshot) : "";
   const legViews = useMemo(
-    () => liveViewsForLegs(legs, slate, snapshot),
-    [legs, slate, snapshotKey, snapshot]
+    () =>
+      liveViewsForLegs(legs, slate, snapshot, {
+        slateDate,
+        gradedLegs: gradedLegs ?? undefined,
+      }),
+    [legs, slate, snapshotKey, snapshot, slateDate, gradedLegs]
   );
   const betViews = useMemo(
     () => liveBetViewsForMultis(multis, legViews),
