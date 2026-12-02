@@ -148,6 +148,84 @@ describe("absence projection adjust", () => {
     expect(ctx.adjusted.get("ben")!.minutes).toBeLessThanOrEqual(40);
   });
 
+  it("per-absent split: without sample when only one of two outs is absent", () => {
+    const ctx = baseTeam();
+    ctx.profiles.push({
+      id: "out2",
+      name: "T. Haliburton",
+      teamId: "t1",
+      teamName: "Team",
+      position: "G",
+      age: 24,
+      headshotUrl: "",
+      seasonAvgMinutes: 32,
+      gameLogs: [],
+    });
+    ctx.injuries.push({
+      playerId: "out2",
+      playerName: "Tyrese Haliburton",
+      teamId: "t1",
+      teamName: "Team",
+      status: "Doubtful",
+    });
+    const withGames = ["w1", "w2", "w3", "w4", "w5"].map((id, i) =>
+      log(id, `2026-11-${20 + i}`, 24, 6)
+    );
+    const turnerOnlyOut = ["wo1", "wo2", "wo3"].map((id, i) =>
+      log(id, `2026-11-${10 + i}`, 31, 12)
+    );
+    ctx.gameLogsByPlayer.set("ben", [...withGames, ...turnerOnlyOut]);
+    ctx.gameLogsByPlayer.set(
+      "out",
+      withGames.map((g) => log(g.gameId, g.date, 30, 8))
+    );
+    ctx.gameLogsByPlayer.set("out2", withGames.map((g) => log(g.gameId, g.date, 32, 5)));
+
+    const meta = applyTeamAbsenceProjection({ ...ctx, players: ctx.profiles });
+    expect(meta.get("ben")?.withoutSampleGames).toBeGreaterThanOrEqual(3);
+    expect(ctx.adjusted.get("ben")!.minutes).toBeGreaterThan(27);
+  });
+
+  it("treats partial minutes as absent when below 50% of usual", () => {
+    const ctx = baseTeam();
+    const usualOutMin = 30;
+    const withGames = ["w1", "w2", "w3", "w4", "w5"].map((id, i) =>
+      log(id, `2026-11-${20 + i}`, 22, 5)
+    );
+    const partialOut = log("wo1", "2026-11-12", 32, 11);
+    const fullOut = log("wo2", "2026-11-13", 33, 12);
+    const partialIn = log("wo3", "2026-11-14", 22, 5);
+    ctx.gameLogsByPlayer.set("ben", [...withGames, partialOut, fullOut, partialIn]);
+    ctx.gameLogsByPlayer.set("out", [
+      ...withGames.map((g) => log(g.gameId, g.date, usualOutMin, 8)),
+      log("wo1", "2026-11-12", 12, 2),
+      log("wo2", "2026-11-13", 0, 0),
+      log("wo3", "2026-11-14", usualOutMin, 8),
+    ]);
+
+    const meta = applyTeamAbsenceProjection({ ...ctx, players: ctx.profiles });
+    expect(meta.get("ben")?.withoutSampleGames).toBe(2);
+  });
+
+  it("skips beneficiary when without-sample average below 18 minutes", () => {
+    const ctx = baseTeam();
+    const withGames = ["w1", "w2", "w3", "w4", "w5"].map((id, i) =>
+      log(id, `2026-11-${20 + i}`, 24, 6)
+    );
+    const shallowWithout = ["wo1", "wo2", "wo3"].map((id, i) =>
+      log(id, `2026-11-${10 + i}`, 16, 8)
+    );
+    ctx.gameLogsByPlayer.set("ben", [...withGames, ...shallowWithout]);
+    ctx.gameLogsByPlayer.set(
+      "out",
+      withGames.map((g) => log(g.gameId, g.date, 30, 8))
+    );
+    const before = { ...ctx.adjusted.get("ben")! };
+    const meta = applyTeamAbsenceProjection({ ...ctx, players: ctx.profiles });
+    expect(meta.size).toBe(0);
+    expect(ctx.adjusted.get("ben")).toEqual(before);
+  });
+
   it("R2 reason quotes without-sample numbers", () => {
     const meta = new Map([
       [

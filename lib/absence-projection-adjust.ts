@@ -6,9 +6,32 @@ import { playerLastName } from "./player-last-name.js";
 import { historicalAbsorptionWeights } from "./minutes-forecast.js";
 import type { PickLeg } from "./types.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import {
+  consecutiveMissedFromPlayerLog,
+  consecutiveTeamGamesMissed,
+  teamGamesForAbsent,
+} from "./playbook/new-absence.js";
+import { rawModelProbability } from "./model-prob-from-stats.js";
 
 const MAX_BENEFICIARY_MINUTES = 40;
 const MIN_WITHOUT_GAMES = 2;
+const MIN_ABSENT_USUAL_MINUTES = 15;
+const MIN_WITHOUT_BENEFICIARY_MINUTES = 18;
+const MAX_ABSENCE_PP = 0.25;
+const LONG_TERM_MISSED = 3;
+
+const PROBE_LINES: { market: "pts" | "reb" | "ast" | "3pm"; line: number }[] = [
+  { market: "reb", line: 3 },
+  { market: "reb", line: 5 },
+  { market: "reb", line: 8 },
+  { market: "reb", line: 10 },
+  { market: "pts", line: 10 },
+  { market: "pts", line: 15 },
+  { market: "ast", line: 3 },
+  { market: "ast", line: 5 },
+  { market: "3pm", line: 1 },
+  { market: "3pm", line: 2 },
+];
 
 export type AbsenceProjectionPlayerMeta = {
   absenceAdjusted: boolean;
@@ -18,9 +41,18 @@ export type AbsenceProjectionPlayerMeta = {
   preStats: ProjectedStats;
 };
 
+function usualMinutes(logs: PlayerGameLog[]): number {
+  const played = logsForModelRates(logs);
+  if (!played.length) return 0;
+  return played.reduce((s, g) => s + g.minutes, 0) / played.length;
+}
+
 function teammateAbsentInGame(teammateLogs: PlayerGameLog[], gameId: string): boolean {
   const row = teammateLogs.find((g) => g.gameId === gameId);
-  return !row || row.minutes < 10;
+  if (!row || row.minutes < 1) return true;
+  const usual = usualMinutes(teammateLogs);
+  if (usual < 1) return row.minutes < 10;
+  return row.minutes < usual * 0.5;
 }
 
 function absentInGame(logs: PlayerGameLog[], gameId: string): boolean {
@@ -64,26 +96,14 @@ function perMinuteStat(games: PlayerGameLog[], key: "pts" | "reb" | "ast" | "thr
   return games.reduce((s, g) => s + g[key], 0) / mins;
 }
 
-function withoutGamesForAbsent(
+function withoutGamesForSingleAbsent(
   beneficiaryLogs: PlayerGameLog[],
-  absentIds: string[],
+  absentId: string,
   logsByPlayer: Map<string, PlayerGameLog[]>
 ): PlayerGameLog[] {
   const played = logsForModelRates(beneficiaryLogs);
-  return played.filter((g) =>
-    absentIds.every((id) => absentInGame(logsByPlayer.get(id) ?? [], g.gameId))
-  );
-}
-
-function withGamesForAnyAbsent(
-  beneficiaryLogs: PlayerGameLog[],
-  absentIds: string[],
-  logsByPlayer: Map<string, PlayerGameLog[]>
-): PlayerGameLog[] {
-  const played = logsForModelRates(beneficiaryLogs);
-  return played.filter((g) =>
-    absentIds.some((id) => !absentInGame(logsByPlayer.get(id) ?? [], g.gameId))
-  );
+  const absentLogs = logsByPlayer.get(absentId) ?? [];
+  return played.filter((g) => absentInGame(absentLogs, g.gameId));
 }
 
 function promotionFromWithout(without: PlayerGameLog[]): boolean {
@@ -94,6 +114,86 @@ function promotionFromWithout(without: PlayerGameLog[]): boolean {
     (g) => g.started === true || (g.started !== false && g.minutes >= 20)
   ).length;
   return started >= 2 || avgMin >= 28;
+}
+
+function eligibleProjectionAbsent(
+  inj: InjuryEntry,
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  teamPlayerIds: string[]
+): boolean {
+  const logs = logsByPlayer.get(inj.playerId) ?? [];
+  const usual = usualMinutes(logs);
+  if (usual > 0 && usual < MIN_ABSENT_USUAL_MINUTES) return false;
+  const teamGames = teamGamesForAbsent(logs, logsByPlayer, teamPlayerIds);
+  const missed = teamGames.length
+    ? consecutiveTeamGamesMissed(logs, teamGames)
+    : consecutiveMissedFromPlayerLog(logs);
+  if (missed >= LONG_TERM_MISSED) return false;
+  return true;
+}
+
+function maxProbePpDelta(
+  preStats: ProjectedStats,
+  projected: ProjectedStats,
+  logs: PlayerGameLog[]
+): number {
+  let max = 0;
+  for (const { market, line } of PROBE_LINES) {
+    const pre = rawModelProbability(market, line, preStats, logs);
+    const post = rawModelProbability(market, line, projected, logs);
+    if (pre == null || post == null) continue;
+    max = Math.max(max, Math.abs(post - pre));
+  }
+  return max;
+}
+
+function capBlendForMaxPp(
+  preStats: ProjectedStats,
+  seasonRates: PerMinuteRates,
+  withoutRates: PerMinuteRates,
+  targetMinutes: number,
+  blendW: number,
+  logs: PlayerGameLog[],
+  playerName: string
+): {
+  projected: ProjectedStats;
+  blendedRates: PerMinuteRates;
+  cappedLegs: string[];
+} {
+  let w = blendW;
+  const cappedLegs: string[] = [];
+  for (let step = 0; step < 12; step++) {
+    const blendedRates: PerMinuteRates = {
+      pts: seasonRates.pts * (1 - w) + withoutRates.pts * w,
+      reb: seasonRates.reb * (1 - w) + withoutRates.reb * w,
+      ast: seasonRates.ast * (1 - w) + withoutRates.ast * w,
+      threes: seasonRates.threes * (1 - w) + withoutRates.threes * w,
+    };
+    const projected = projectBaseline(blendedRates, targetMinutes);
+    projected.minutes = targetMinutes;
+    const maxPp = maxProbePpDelta(preStats, projected, logs);
+    if (maxPp <= MAX_ABSENCE_PP + 1e-9) {
+      return { projected, blendedRates, cappedLegs };
+    }
+    if (w <= 0.05) {
+      for (const { market, line } of PROBE_LINES) {
+        const pre = rawModelProbability(market, line, preStats, logs);
+        const post = rawModelProbability(market, line, projected, logs);
+        if (pre != null && post != null && Math.abs(post - pre) > MAX_ABSENCE_PP) {
+          cappedLegs.push(
+            `${playerName} ${market} ${line}+ Δ${Math.round((post - pre) * 1000) / 10}pp`
+          );
+        }
+      }
+      return { projected: { ...preStats }, blendedRates: { ...seasonRates }, cappedLegs };
+    }
+    w *= 0.72;
+  }
+  return {
+    projected: { ...preStats },
+    blendedRates: { ...seasonRates },
+    cappedLegs: [`${playerName}: absence blend capped at 25pp`],
+  };
 }
 
 export type AbsenceProjectionTeamInput = {
@@ -112,12 +212,18 @@ export function applyTeamAbsenceProjection(
   const outs = input.injuries.filter((i) => isOutOrDoubtful(i.status));
   if (!outs.length) return meta;
 
-  const outIds = outs.map((i) => i.playerId);
+  const teamPlayerIds = input.players.map((p) => p.id);
+  const eligibleOuts = outs.filter((i) =>
+    eligibleProjectionAbsent(i, input.gameLogsByPlayer, teamPlayerIds)
+  );
+  if (!eligibleOuts.length) return meta;
+
+  const outIds = eligibleOuts.map((i) => i.playerId);
   const beneficiaries = input.players.filter((p) => !outIds.includes(p.id));
   if (!beneficiaries.length) return meta;
 
   const weightByPlayer = new Map<string, number>();
-  for (const inj of outs) {
+  for (const inj of eligibleOuts) {
     const w = historicalAbsorptionWeights(
       inj.playerId,
       beneficiaries.map((p) => ({
@@ -141,42 +247,108 @@ export function applyTeamAbsenceProjection(
     if (!cur || !baseRates || cur.minutes < 8) continue;
 
     const tmLogs = input.gameLogsByPlayer.get(p.id) ?? p.gameLogs;
-    const without = withoutGamesForAbsent(tmLogs, outIds, input.gameLogsByPlayer);
-    if (without.length < MIN_WITHOUT_GAMES) continue;
 
-    const withGames = withGamesForAnyAbsent(tmLogs, outIds, input.gameLogsByPlayer);
-    const blendW = withoutSampleBlendWeight(without.length);
+    let weightedWithoutMin = 0;
+    let weightedRates: PerMinuteRates = { pts: 0, reb: 0, ast: 0, threes: 0 };
+    let bestWithoutCount = 0;
+    let weightSumSample = 0;
+    const combinedWithout: PlayerGameLog[] = [];
+
+    for (const inj of eligibleOuts) {
+      const without = withoutGamesForSingleAbsent(
+        tmLogs,
+        inj.playerId,
+        input.gameLogsByPlayer
+      );
+      if (without.length < MIN_WITHOUT_GAMES) continue;
+      const lift = weightByPlayer.get(p.id) ?? 0;
+      const share =
+        lift > 0
+          ? lift
+          : 1 /
+            Math.max(
+              1,
+              beneficiaries.filter(
+                (b) => positionGroup(b.position) === positionGroup(p.position)
+              ).length
+            );
+      const wPts = perMinuteStat(without, "pts");
+      const wReb = perMinuteStat(without, "reb");
+      const wAst = perMinuteStat(without, "ast");
+      const wThrees = perMinuteStat(without, "threes");
+      const wMin = recentWeightedAvg(without, (g) => g.minutes);
+      weightedWithoutMin += share * wMin;
+      weightedRates.pts += share * wPts;
+      weightedRates.reb += share * wReb;
+      weightedRates.ast += share * wAst;
+      weightedRates.threes += share * wThrees;
+      weightSumSample += share;
+      bestWithoutCount = Math.max(bestWithoutCount, without.length);
+      for (const g of without) {
+        if (!combinedWithout.some((x) => x.gameId === g.gameId)) combinedWithout.push(g);
+      }
+    }
+
+    if (weightSumSample < 1e-6 || bestWithoutCount < MIN_WITHOUT_GAMES) continue;
+    const withoutMin = weightedWithoutMin / weightSumSample;
+    const withoutAvgMin =
+      combinedWithout.length > 0
+        ? combinedWithout.reduce((s, g) => s + g.minutes, 0) / combinedWithout.length
+        : withoutMin;
+    if (withoutAvgMin < MIN_WITHOUT_BENEFICIARY_MINUTES) continue;
+
+    const blendW = withoutSampleBlendWeight(bestWithoutCount);
 
     const seasonMin = cur.minutes;
-    const withoutMin = recentWeightedAvg(without, (g) => g.minutes);
     let newMin = seasonMin * (1 - blendW) + withoutMin * blendW;
-    if (promotionFromWithout(without)) {
+    const promoted = promotionFromWithout(combinedWithout);
+    if (promoted) {
       newMin = Math.max(newMin, Math.min(withoutMin, MAX_BENEFICIARY_MINUTES));
     }
 
     const roleShare =
       weightByPlayer.get(p.id) ??
-      (1 / Math.max(1, beneficiaries.filter((b) => positionGroup(b.position) === positionGroup(p.position)).length));
-    const nOut = outIds.length;
-    const multiCap = nOut > 1 ? MAX_BENEFICIARY_MINUTES : MAX_BENEFICIARY_MINUTES;
-    const capLift = Math.min(multiCap, seasonMin + (newMin - seasonMin) * (0.5 + 0.5 * roleShare));
-    newMin = Math.min(multiCap, Math.max(seasonMin, capLift));
+      (1 /
+        Math.max(
+          1,
+          beneficiaries.filter(
+            (b) => positionGroup(b.position) === positionGroup(p.position)
+          ).length
+        ));
+    const multiCap = MAX_BENEFICIARY_MINUTES;
+    if (!promoted) {
+      const capLift = Math.min(
+        multiCap,
+        seasonMin + (newMin - seasonMin) * (0.5 + 0.5 * roleShare)
+      );
+      newMin = Math.min(multiCap, Math.max(seasonMin, capLift));
+    } else {
+      newMin = Math.min(multiCap, Math.max(seasonMin, newMin));
+    }
 
     const seasonRates = baseRates;
-    const wPts = perMinuteStat(without, "pts");
-    const wReb = perMinuteStat(without, "reb");
-    const wAst = perMinuteStat(without, "ast");
-    const wThrees = perMinuteStat(without, "threes");
-    const blendedRates: PerMinuteRates = {
-      pts: seasonRates.pts * (1 - blendW) + wPts * blendW,
-      reb: seasonRates.reb * (1 - blendW) + wReb * blendW,
-      ast: seasonRates.ast * (1 - blendW) + wAst * blendW,
-      threes: seasonRates.threes * (1 - blendW) + wThrees * blendW,
+    const withoutRates: PerMinuteRates = {
+      pts: weightedRates.pts / weightSumSample,
+      reb: weightedRates.reb / weightSumSample,
+      ast: weightedRates.ast / weightSumSample,
+      threes: weightedRates.threes / weightSumSample,
     };
 
     const preStats: ProjectedStats = { ...cur };
-    const projected = projectBaseline(blendedRates, newMin);
-    projected.minutes = newMin;
+    const finalMin = Math.min(multiCap, Math.max(seasonMin, newMin));
+    const { projected, blendedRates, cappedLegs } = capBlendForMaxPp(
+      preStats,
+      seasonRates,
+      withoutRates,
+      finalMin,
+      blendW,
+      tmLogs,
+      p.name
+    );
+    if (cappedLegs.length) {
+      for (const line of cappedLegs) console.log(`absence-projection: capped ${line}`);
+    }
+    projected.minutes = finalMin;
 
     const moved =
       Math.abs(projected.minutes - preStats.minutes) >= 0.75 ||
@@ -189,7 +361,7 @@ export function applyTeamAbsenceProjection(
     input.adjusted.set(p.id, projected);
     input.rates.set(p.id, blendedRates);
 
-    const primary = outs[0]!;
+    const primary = eligibleOuts[0]!;
     const last = playerLastName(primary.playerName) || "Teammate";
     const statForSnippet =
       projected.reb - preStats.reb >= projected.pts - preStats.pts &&
@@ -199,7 +371,7 @@ export function applyTeamAbsenceProjection(
           ? ("ast" as const)
           : ("pts" as const);
     const statVal = projected[statForSnippet];
-    const snippet = `${last} out: ${newMin.toFixed(0)} min, ${statVal.toFixed(1)} ${statForSnippet} in ${without.length} games`;
+    const snippet = `${last} out: ${projected.minutes.toFixed(0)} min, ${statVal.toFixed(1)} ${statForSnippet} in ${bestWithoutCount} games`;
 
     const arr = input.reasons.get(p.id) ?? [];
     if (!arr.includes(snippet)) arr.unshift(snippet);
@@ -207,7 +379,7 @@ export function applyTeamAbsenceProjection(
 
     meta.set(p.id, {
       absenceAdjusted: true,
-      withoutSampleGames: without.length,
+      withoutSampleGames: bestWithoutCount,
       absentLabel: last,
       reasonSnippet: snippet,
       preStats,
