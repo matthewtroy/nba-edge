@@ -70,6 +70,8 @@ export function applyPlaybookFixture(
     injuries: bundle.injuries,
     logsByPlayer: bundle.logsByPlayer,
     slate: bundle.slate,
+    slateDate: bundle.slateDate,
+    rootDir: path.dirname(path.dirname(fixtureSubdir)),
   });
   sanitizePlaybookTagsAfterRules(picks, bundle.logsByPlayer);
   enrichLegStrengthOnPicks({

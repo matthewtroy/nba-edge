@@ -8,6 +8,9 @@ import {
 import { weakAbsenceReasonForLeg } from "./weak-absence-reason.js";
 import { buildLegAngles, angleScore } from "./leg-angle.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
+import { absenceAngleEngineEnabled } from "./absence-angle-config.js";
+import { absenceStrengthForLeg, computeVolumeLifts } from "./absence-angle-engine.js";
+import { isOutOrDoubtful } from "./injury-match.js";
 
 const RULE_BACKTEST_WEIGHT: Partial<Record<PlaybookPlayId, number>> = {
   R7: 18,
@@ -44,7 +47,7 @@ export function computeLegStrength(input: {
   let raw = 0;
 
   const play = playbookPlayFromLeg(leg);
-  if (play) {
+  if (play && !absenceAngleEngineEnabled()) {
     raw += RULE_BACKTEST_WEIGHT[play] ?? 8;
   }
 
@@ -64,8 +67,31 @@ export function computeLegStrength(input: {
       defendingTeamId: input.ctx.defendingTeamIdByPlayer?.get(leg.playerId),
       playerPosition: input.ctx.positionByPlayer?.get(leg.playerId),
     });
-    const aScore = angleScore(angles);
-    raw += Math.min(12, aScore * 3);
+    if (absenceAngleEngineEnabled() && input.injuries && input.logsByPlayer && play) {
+      const teamOut = input.injuries.find(
+        (i) =>
+          isOutOrDoubtful(i.status) &&
+          (i.teamName === leg.team || i.teamId === leg.team) &&
+          i.playerId
+      );
+      const cause = teamOut?.playerId;
+      const lifts =
+        cause && input.logsByPlayer
+          ? computeVolumeLifts({
+              beneficiaryLogs: input.logsByPlayer.get(leg.playerId) ?? [],
+              absentId: cause,
+              logsByPlayer: input.logsByPlayer,
+              rootDir: input.rootDir,
+              slateDate: input.slateDate,
+              playerId: leg.playerId,
+            })
+          : null;
+      const eng = absenceStrengthForLeg(leg, lifts, play);
+      raw += eng * 0.35;
+    } else {
+      const aScore = angleScore(angles);
+      raw += Math.min(12, aScore * 3);
+    }
   }
 
   const tip = leg.reasonLine?.trim();

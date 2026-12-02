@@ -74,6 +74,8 @@ export function applyPlaybookToPicks(input: {
   logsByPlayer: Map<string, PlayerGameLog[]>;
   slate: SlateGame[];
   rosterIdsByTeam?: Map<string, string[]>;
+  rootDir?: string;
+  slateDate?: string;
 }): { situations: ReturnType<typeof detectPlaybookSituations>; playbookPickIds: Set<string> } {
   const situations = detectPlaybookSituations(input);
   const pecking: PeckingBuildContext = {

@@ -15,6 +15,8 @@ import { legBestMyBookieQuote } from "./my-bookies.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { returningTeammateLosers } from "./injury-return-losers.js";
 import { beneficiaryMinutesCause, causeEndsRiskLine } from "./injury-rise-cause.js";
+import { absenceAngleEngineEnabled } from "./absence-angle-config.js";
+import { buildBeneficiaryEngineRows } from "./absence-angle-engine.js";
 
 export type StatSplit = {
   label: string;
@@ -241,7 +243,61 @@ export function buildInjuryBeneficiaryRows(input: {
   picks: PickLeg[];
   logsByPlayer: Map<string, PlayerGameLog[]>;
   teamPlayerIdsByTeam: Map<string, string[]>;
+  rootDir?: string;
+  slateDate?: string;
 }): BeneficiaryRow[] {
+  if (absenceAngleEngineEnabled()) {
+    const engine = buildBeneficiaryEngineRows({
+      injuries: input.injuries,
+      picks: input.picks,
+      logsByPlayer: input.logsByPlayer,
+      teamPlayerIdsByTeam: input.teamPlayerIdsByTeam,
+      rootDir: input.rootDir,
+      slateDate: input.slateDate,
+    });
+    const rows: BeneficiaryRow[] = [];
+    for (const e of engine.slice(0, 40)) {
+      const inj = input.injuries.find(
+        (i) => e.absentIds.includes(i.playerId) || e.absentLabels.some((l) => i.playerName.includes(l))
+      );
+      if (!inj) continue;
+      const pick = input.picks.find((p) => p.playerId === e.beneficiaryId);
+      rows.push({
+        injuryPlayerId: inj.playerId,
+        injuryPlayerName: inj.playerName,
+        teamName: inj.teamName,
+        beneficiaryId: e.beneficiaryId,
+        beneficiaryName: e.beneficiaryName,
+        risingStats: e.plays.includes("R2")
+          ? ["reb"]
+          : e.plays.includes("R3")
+            ? ["pts", "3pm"]
+            : e.plays.includes("R4")
+              ? ["ast"]
+              : ["pts"],
+        freshness: playbookAbsenceFreshnessForPlayer(
+          input.logsByPlayer.get(inj.playerId) ?? [],
+          teamGamesChronological(
+            input.logsByPlayer,
+            input.teamPlayerIdsByTeam.get(inj.teamId) ?? []
+          )
+        ),
+        projected: e.lifts.withoutN < 2,
+        causeLine: e.reasonLine,
+        causeWeight: e.strength / 100,
+        bestLine: pick
+          ? { market: pick.market, line: pick.line, bookie: pick.bestBookie, price: pick.bestPrice }
+          : undefined,
+        legId: pick?.id,
+        fair: pick ? edgeFairPrice(pick) : undefined,
+        edgePct:
+          pick?.bestPrice && pick.bestPrice > 1 && pick
+            ? Math.round(((pick.bestPrice / edgeFairPrice(pick) - 1) * 100) * 10) / 10
+            : undefined,
+      });
+    }
+    if (rows.length) return rows.sort((a, b) => (b.causeWeight ?? 0) - (a.causeWeight ?? 0));
+  }
   const rows: BeneficiaryRow[] = [];
   for (const inj of input.injuries) {
     rows.push(...buildBeneficiaryRowsForInjury(inj, input));

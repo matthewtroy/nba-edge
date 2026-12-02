@@ -8,6 +8,7 @@ import { applyBookieDisagreementRules } from "./bookie-disagreement.js";
 import { applyNarrativeRules } from "./narratives.js";
 import { applyPeckingDiscountRules } from "./pecking-discount.js";
 import { PLAYBOOK_TAG_PREFIX, playbookPlayFromLeg } from "../playbook/apply.js";
+import { absenceAngleEngineEnabled } from "../absence-angle-config.js";
 import { STARTER_REPLACED_TAG } from "./starter-replaced.js";
 import { BOOKIE_DISAGREEMENT_TAG } from "./bookie-disagreement.js";
 import { OPPONENT_SIZE_TAG } from "./opponent-size.js";
@@ -53,7 +54,13 @@ export function sanitizePlaybookTagsAfterRules(
 ): void {
   for (const leg of picks) {
     if (leg.tags.includes(STARTER_REPLACED_TAG)) {
-      leg.tags = leg.tags.filter((t) => !t.startsWith(PLAYBOOK_TAG_PREFIX));
+      const play = playbookPlayFromLeg(leg);
+      const keep =
+        absenceAngleEngineEnabled() &&
+        (play === "R2" || play === "R3" || play === "R4" || play === "R1");
+      if (!keep) {
+        leg.tags = leg.tags.filter((t) => !t.startsWith(PLAYBOOK_TAG_PREFIX));
+      }
     }
     const play = playbookPlayFromLeg(leg);
     if (play !== "R2" || leg.market !== "reb" || !logsByPlayer) continue;

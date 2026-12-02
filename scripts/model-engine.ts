@@ -74,7 +74,7 @@ import {
   enrichAbsencePlaybookReasons,
   type AbsenceProjectionPlayerMeta,
 } from "../lib/absence-projection-adjust.js";
-import { absenceProjectionAdjustEnabled } from "../lib/absence-projection-config.js";
+import { absenceAngleEngineEnabled } from "../lib/absence-angle-config.js";
 import { rawModelProbability } from "../lib/model-prob-from-stats.js";
 
 export interface ModelPlayer extends PlayerProfile {
@@ -283,18 +283,6 @@ export function runModel(input: ModelRunInput): {
       returnContextByPlayer.set(pid, ctx);
     }
 
-    if (absenceProjectionAdjustEnabled()) {
-      const teamMeta = applyTeamAbsenceProjection({
-        players: profiles,
-        injuries: teamInjuries,
-        gameLogsByPlayer,
-        adjusted,
-        rates: rates as Map<string, NonNullable<ReturnType<typeof perMinuteRates>>>,
-        reasons,
-      });
-      for (const [pid, m] of teamMeta) absenceMetaByPlayer.set(pid, m);
-    }
-
     if (minutesForecastLiveEnabled()) {
       const minutesForecast = buildTeamMinutesForecast({
         teamId,
@@ -361,6 +349,20 @@ export function runModel(input: ModelRunInput): {
         }
         reasons.set(pid, arr);
       }
+    }
+
+    if (absenceAngleEngineEnabled()) {
+      const teamMeta = applyTeamAbsenceProjection({
+        players: profiles,
+        injuries: teamInjuries,
+        gameLogsByPlayer,
+        adjusted,
+        rates: rates as Map<string, NonNullable<ReturnType<typeof perMinuteRates>>>,
+        reasons,
+        rootDir: input.rootDir,
+        slateDate: input.slateTipDate,
+      });
+      for (const [pid, m] of teamMeta) absenceMetaByPlayer.set(pid, m);
     }
 
     for (const p of players) {
@@ -560,6 +562,8 @@ export function runModel(input: ModelRunInput): {
       injuries: input.injuries,
       logsByPlayer,
       slate: input.slate,
+      rootDir: input.rootDir,
+      slateDate: input.slateTipDate,
     });
     enrichAbsencePlaybookReasons(eligiblePicks, absenceMetaByPlayer);
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);

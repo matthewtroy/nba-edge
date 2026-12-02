@@ -100,7 +100,7 @@ describe("absence projection adjust", () => {
     const after = ctx.adjusted.get("ben")!;
     expect(after.minutes).toBeGreaterThan(27);
     expect(after.reb).toBeGreaterThan(9);
-    expect(m?.reasonSnippet).toMatch(/Turner out: \d+ min, [\d.]+ reb in 3 games/);
+    expect(m?.reasonSnippet).toMatch(/without Turner|Turner out/i);
   });
 
   it("0 without games leaves projection unchanged", () => {

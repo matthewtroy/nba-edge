@@ -15,11 +15,18 @@ export {
   threesVolumeFromLogs,
 } from "./player-tracking-reasons.js";
 
-const PASSING_URL =
-  "https://stats.nba.com/stats/leaguedashptstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&Height=&ISTRound=&ISTTeam=&LastNGames=10&LeagueID=00&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PerMode=PerGame&PlayerExperience=&PlayerOrTeam=Player&PlayerPosition=&PtMeasureType=Passing&Season=2025-26&SeasonSegment=&SeasonType=Regular+Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=";
+export function nbaSeasonSlugFromDate(isoDate: string): string {
+  const y = Number.parseInt(isoDate.slice(0, 4), 10);
+  const m = Number.parseInt(isoDate.slice(5, 7), 10);
+  const startYear = m >= 10 ? y : y - 1;
+  return `${startYear}-${String(startYear + 1).slice(-2)}`;
+}
 
-const REB_URL =
-  "https://stats.nba.com/stats/leaguedashptstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&Height=&ISTRound=&ISTTeam=&LastNGames=10&LeagueID=00&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PerMode=PerGame&PlayerExperience=&PlayerOrTeam=Player&PlayerPosition=&PtMeasureType=Rebounding&Season=2025-26&SeasonSegment=&SeasonType=Regular+Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=";
+function ptStatsUrl(measure: "Passing" | "Rebounding", season: string): string {
+  const base =
+    "https://stats.nba.com/stats/leaguedashptstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&Height=&ISTRound=&ISTTeam=&LastNGames=10&LeagueID=00&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PerMode=PerGame&PlayerExperience=&PlayerOrTeam=Player&PlayerPosition=";
+  return `${base}&PtMeasureType=${measure}&Season=${encodeURIComponent(season)}&SeasonSegment=&SeasonType=Regular+Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=`;
+}
 
 async function fetchPtStats(url: string): Promise<Map<string, Record<string, number>>> {
   const res = await fetch(url, { headers: NBA_STATS_HEADERS, cache: "no-store" });
@@ -98,8 +105,9 @@ export async function ensurePlayerTracking(
 
   if (probe.status === "ok") {
     try {
-      const passing = await fetchPtStats(PASSING_URL);
-      const rebounding = await fetchPtStats(REB_URL);
+      const season = nbaSeasonSlugFromDate(slateDate);
+      const passing = await fetchPtStats(ptStatsUrl("Passing", season));
+      const rebounding = await fetchPtStats(ptStatsUrl("Rebounding", season));
       for (const p of players) {
         const key = normalizePlayerName(p.name);
         const pass = passing.get(key);

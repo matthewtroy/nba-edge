@@ -17,7 +17,12 @@ export function playbookGuardrailOk(input: {
 }): { ok: boolean; why?: string } {
   const { leg } = input;
   if (leg.questionable) return { ok: false, why: "questionable" };
-  if (spreadAbsForGame(input.slate, leg.gameId) >= 10 && leg.starterEligible && leg.market === "pts") {
+  if (
+    !input.playRelievesPecking &&
+    spreadAbsForGame(input.slate, leg.gameId) >= 10 &&
+    leg.starterEligible &&
+    leg.market === "pts"
+  ) {
     return { ok: false, why: "blowout star pts" };
   }
   if (leg.ageB2B && leg.market === "pts" && (leg.projectedMinutes ?? 0) >= 24) {
