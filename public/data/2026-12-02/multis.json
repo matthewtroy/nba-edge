@@ -30,29 +30,6 @@
       "type": "longshot",
       "label": "Longshot",
       "legs": [
-        "5041955-reb-5",
-        "4683021-pts-25"
-      ],
-      "combinedProbability": 0.213877,
-      "combinedFairPrice": 4.68,
-      "combinedTakeAt": 5.05,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 4.4,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 4.4,
-      "bookieTotals": {
-        "Sportsbet": 4.36,
-        "Ladbrokes": 4.12,
-        "Neds": 4.12,
-        "PointsBet": 4.4
-      },
-      "summary": "2 legs · EV-ranked @ PointsBet",
-      "cardTier": "bronze"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
         "4683021-pts-25",
         "5041955-reb-5"
       ],
@@ -70,7 +47,30 @@
         "PointsBet": 4.4
       },
       "summary": "2 legs · EV-ranked @ PointsBet",
-      "cardTier": "bronze"
+      "cardTier": "diamond"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5041955-reb-5",
+        "4683021-pts-25"
+      ],
+      "combinedProbability": 0.213877,
+      "combinedFairPrice": 4.68,
+      "combinedTakeAt": 5.05,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 4.4,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 4.4,
+      "bookieTotals": {
+        "Sportsbet": 4.36,
+        "Ladbrokes": 4.12,
+        "Neds": 4.12,
+        "PointsBet": 4.4
+      },
+      "summary": "2 legs · EV-ranked @ PointsBet",
+      "cardTier": "diamond"
     },
     {
       "type": "mainPlay",
@@ -132,7 +132,7 @@
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Ladbrokes=2, range-cands 0)"
+      "reason": "No 2–4 leg main @ edge+clash+bookie total $8–$20 (edge best Sportsbet=2, range-cands 0)"
     },
     {
       "type": "booster",
@@ -142,12 +142,12 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=3; missing @ Ladbrokes: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX)"
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Ladbrokes=7; missing @ Ladbrokes: IND @ CLE, MEM @ PHI, ATL @ MIA, NYK @ CHI, TOR @ HOU, LAC @ PHX)"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Gate: Ayo Dosunmu edge miss at Betr; leg fails starter/main-line/Bronze eligibility (legs: Deni Avdija Over 24.5 pts, Ayo Dosunmu Over 1.5 3PM)",
+      "reason": "Gate: Ayo Dosunmu edge miss at Betr; leg fails starter/main-line eligibility (legs: Deni Avdija Over 24.5 pts, Ayo Dosunmu Over 1.5 3PM)",
       "players": [
         "Deni Avdija",
         "Ayo Dosunmu"
