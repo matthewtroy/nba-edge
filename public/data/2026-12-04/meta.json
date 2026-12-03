@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T17:33:43.606Z",
+  "lastUpdated": "2026-12-03T17:48:58.913Z",
   "oddsLastPulled": "2026-12-03T13:01:19.143Z",
   "sources": {
     "espn": "ok",
@@ -34,9 +34,13 @@
     "Kobe Bufkin (Utah Jazz): no redistribution reasons on slate legs",
     "Harrison Ingram (Utah Jazz): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 17,
-  "modelSanityFailures": 1,
-  "formGuardExcludedCount": 73,
+  "q1ExclusionLog": [
+    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 29%",
+    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 24%"
+  ],
+  "modelSanityChecked": 59,
+  "modelSanityFailures": 3,
+  "formGuardExcludedCount": 224,
   "gameOddsPriceAge": {
     "401910086": "Prices from 12:01 am",
     "401910087": "Prices from 12:01 am",
@@ -44,37 +48,37 @@
   },
   "slateTipDate": "2026-12-04",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_30PM.pdf",
-    "reportTime": "2026-12-03T17:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_45PM.pdf",
+    "reportTime": "2026-12-03T17:45:00.000Z",
     "rowsParsed": 29,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 71,
-      "priced": 38
+      "total": 226,
+      "priced": 39
     },
     "reb": {
-      "total": 48,
-      "priced": 22
+      "total": 192,
+      "priced": 27
     },
     "ast": {
-      "total": 41,
-      "priced": 14
+      "total": 138,
+      "priced": 17
     },
     "3pm": {
-      "total": 46,
-      "priced": 30
+      "total": 190,
+      "priced": 33
     },
     "q1reb": {
-      "total": 6,
+      "total": 29,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-03T17:33:43.636Z",
+    "ranAt": "2026-12-03T17:48:58.954Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -108,7 +112,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
