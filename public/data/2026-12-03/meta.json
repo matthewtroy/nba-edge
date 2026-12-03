@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T05:03:47.146Z",
+  "lastUpdated": "2026-12-03T05:19:19.513Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -85,7 +85,7 @@
     "RJ Barrett (Toronto Raptors): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 19,
-  "modelSanityFailures": 5,
+  "modelSanityFailures": 4,
   "formGuardExcludedCount": 29,
   "gameOddsPriceAge": {
     "401910076": "Prices from 11:49 pm",
@@ -102,20 +102,16 @@
   },
   "slateTipDate": "2026-12-03",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_00AM.pdf",
-    "reportTime": "2026-12-03T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_12_15AM.pdf",
+    "reportTime": "2026-12-03T05:15:00.000Z",
     "rowsParsed": 29,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
-    "ast": {
-      "total": 10,
-      "priced": 0
-    },
     "3pm": {
-      "total": 34,
+      "total": 33,
       "priced": 0
     },
     "pts": {
@@ -123,12 +119,16 @@
       "priced": 0
     },
     "reb": {
-      "total": 27,
+      "total": 28,
+      "priced": 0
+    },
+    "ast": {
+      "total": 9,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-03T05:03:47.198Z",
+    "ranAt": "2026-12-03T05:19:19.591Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {

@@ -1,108 +1,5 @@
 [
   {
-    "id": "4700852-ast-3",
-    "gameId": "401910076",
-    "team": "Detroit Pistons",
-    "opponent": "Memphis Grizzlies",
-    "playerId": "4700852",
-    "playerName": "Chaz Lanier",
-    "headshotUrl": "headshots/4700852.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.093,
-    "modelProbability": 0.093,
-    "preBlendModelProbability": 0.093,
-    "probabilityMatchupShadow": 0.093,
-    "fairPrice": 10.75,
-    "takeAt": 11.61,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "DEN",
-      "MIL",
-      "@ORL",
-      "TOR",
-      "@NOP",
-      "@SAS",
-      "WAS",
-      "@CHA"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T01:00:00.000+00:00",
-      "2026-11-18T01:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.599999999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.5,
-      "reb": 1.1666666666666667,
-      "ast": 0.5,
-      "threes": 1.5
-    },
-    "lastFiveAvg": {
-      "pts": 5.6,
-      "reb": 1.4,
-      "ast": 0.6,
-      "threes": 1.6
-    },
-    "reasonLine": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "4700852-3pm-1",
     "gameId": "401910076",
     "team": "Detroit Pistons",
@@ -224,50 +121,42 @@
     ]
   },
   {
-    "id": "4700852-3pm-3",
-    "gameId": "401910076",
-    "team": "Detroit Pistons",
-    "opponent": "Memphis Grizzlies",
-    "playerId": "4700852",
-    "playerName": "Chaz Lanier",
-    "headshotUrl": "headshots/4700852.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.234,
-    "modelProbability": 0.234,
-    "preBlendModelProbability": 0.234,
-    "probabilityMatchupShadow": 0.234,
-    "fairPrice": 4.27,
-    "takeAt": 4.61,
+    "id": "5239590-pts-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5239590",
+    "playerName": "Liam McNeeley",
+    "headshotUrl": "headshots/5239590.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.246,
+    "modelProbability": 0.246,
+    "preBlendModelProbability": 0.246,
+    "probabilityMatchupShadow": 0.246,
+    "fairPrice": 4.06,
+    "takeAt": 4.38,
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
     "tags": [],
     "reasons": [
       {
-        "type": "matchup",
-        "text": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 13 min last 5 (9 season)"
+        "type": "h2h",
+        "text": "Best this season: 8 vs Celtics"
       }
     ],
     "recentVsLine": [
-      "hit",
-      "hit",
       "miss",
       "miss",
-      "miss"
+      "miss",
+      "miss",
+      "hit"
     ],
     "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
       "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
       "hit",
       "miss",
       "miss",
@@ -276,69 +165,69 @@
     ],
     "lastTenStatValues": [
       3,
+      2,
+      0,
+      0,
+      8,
+      8,
       3,
-      1,
       0,
-      0,
-      3,
-      1,
-      0,
-      0,
-      1
+      4,
+      0
     ],
     "lastTenOpponentAbbrevs": [
-      "DEN",
-      "DEN",
-      "MIL",
-      "@ORL",
-      "TOR",
-      "@NOP",
-      "@SAS",
-      "WAS",
-      "WAS",
-      "@CHA"
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL",
+      "@BKN"
     ],
     "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T00:30:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-21T00:30:00.000+00:00",
-      "2026-11-19T01:00:00.000+00:00",
-      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
       "2026-11-10T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23",
+      "2026-10-21"
     ],
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
-    "blowoutRisk": false,
+    "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 12.959999999999997,
+    "projectedMinutes": 9.305999999999997,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 6.125,
-      "reb": 0.875,
-      "ast": 0.5,
-      "threes": 1.625
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
     },
     "lastFiveAvg": {
-      "pts": 7.2,
-      "reb": 0.8,
-      "ast": 0.6,
-      "threes": 2
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
     },
-    "reasonLine": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7) · 3/10 at this line · Playing more: 13 min last 5 (9 season)",
+    "reasonLine": "Best this season: 8 vs Celtics",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7) · 3/10 at this line · Playing more: 13 min last 5 (9 season)"
+        "strengthReasons": "Best this season: 8 vs Celtics"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd shooter (Joe, Robinson playing)",
+      "Pecking order: 4th scorer (White, Miller playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -1063,6 +952,109 @@
     "legTier": "bronze"
   },
   {
+    "id": "5281370-pts-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5281370",
+    "playerName": "Hannes Steinbach",
+    "headshotUrl": "headshots/5281370.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.174,
+    "modelProbability": 0.174,
+    "preBlendModelProbability": 0.174,
+    "probabilityMatchupShadow": 0.174,
+    "fairPrice": 5.74,
+    "takeAt": 6.2,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/8 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      3,
+      3,
+      2,
+      4,
+      2,
+      0,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 11.373999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 5,
+      "ast": 0.8333333333333334,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 5.6,
+      "ast": 0.8,
+      "threes": 0
+    },
+    "reasonLine": "2/8 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2/8 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "5281370-reb-3",
     "gameId": "401910078",
     "team": "Charlotte Hornets",
@@ -1395,117 +1387,6 @@
       }
     },
     "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5239590-pts-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5239590",
-    "playerName": "Liam McNeeley",
-    "headshotUrl": "headshots/5239590.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.246,
-    "modelProbability": 0.246,
-    "preBlendModelProbability": 0.246,
-    "probabilityMatchupShadow": 0.246,
-    "fairPrice": 4.06,
-    "takeAt": 4.38,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Best this season: 8 vs Celtics"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      2,
-      0,
-      0,
-      8,
-      8,
-      3,
-      0,
-      4,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL",
-      "@BKN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23",
-      "2026-10-21"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 9.305999999999997,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
-    },
-    "reasonLine": "Best this season: 8 vs Celtics",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Best this season: 8 vs Celtics"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th scorer (White, Miller playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -2765,6 +2646,601 @@
       }
     },
     "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-pts-5",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.05,
+    "modelProbability": 0.05,
+    "preBlendModelProbability": 0.05,
+    "probabilityMatchupShadow": 0.05,
+    "marketProbability": 0.381,
+    "fairPrice": 5.48,
+    "takeAt": 5.92,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 33pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      5,
+      18,
+      5,
+      10
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "4/10 at this line · Bookie disagreement: bookie higher by 33pp",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "4/10 at this line · Bookie disagreement: bookie higher by 33pp"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Wagner, Bane playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-reb-3",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.245,
+    "modelProbability": 0.245,
+    "preBlendModelProbability": 0.295,
+    "probabilityMatchupShadow": 0.295,
+    "fairPrice": 3.39,
+    "takeAt": 3.66,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Flagg)"
+      },
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      1,
+      1,
+      5,
+      4,
+      3,
+      12,
+      5,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-reb-5",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.03,
+    "modelProbability": 0.03,
+    "preBlendModelProbability": 0.073,
+    "probabilityMatchupShadow": 0.073,
+    "fairPrice": 13.66,
+    "takeAt": 14.75,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Flagg)"
+      },
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      1,
+      1,
+      5,
+      4,
+      3,
+      12,
+      5,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-3pm-1",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.223,
+    "modelProbability": 0.223,
+    "preBlendModelProbability": 0.223,
+    "probabilityMatchupShadow": 0.223,
+    "fairPrice": 4.48,
+    "takeAt": 4.84,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
+      },
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th shooter (Silva, Carter playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-3pm-2",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.065,
+    "modelProbability": 0.065,
+    "preBlendModelProbability": 0.065,
+    "probabilityMatchupShadow": 0.065,
+    "fairPrice": 15.29,
+    "takeAt": 16.51,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th shooter (Silva, Carter playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -4031,601 +4507,6 @@
     ]
   },
   {
-    "id": "4278572-pts-5",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.05,
-    "modelProbability": 0.05,
-    "preBlendModelProbability": 0.05,
-    "probabilityMatchupShadow": 0.05,
-    "marketProbability": 0.381,
-    "fairPrice": 5.48,
-    "takeAt": 5.92,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "Bookie disagreement"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "4/10 at this line"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: bookie higher by 33pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      2,
-      0,
-      2,
-      0,
-      5,
-      18,
-      5,
-      10
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "4/10 at this line · Bookie disagreement: bookie higher by 33pp",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "4/10 at this line · Bookie disagreement: bookie higher by 33pp"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Wagner, Bane playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-reb-3",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.245,
-    "modelProbability": 0.245,
-    "preBlendModelProbability": 0.295,
-    "probabilityMatchupShadow": 0.295,
-    "fairPrice": 3.39,
-    "takeAt": 3.66,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
-      },
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      1,
-      1,
-      5,
-      4,
-      3,
-      12,
-      5,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-reb-5",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.03,
-    "modelProbability": 0.03,
-    "preBlendModelProbability": 0.073,
-    "probabilityMatchupShadow": 0.073,
-    "fairPrice": 13.66,
-    "takeAt": 14.75,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      1,
-      1,
-      5,
-      4,
-      3,
-      12,
-      5,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-3pm-1",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.223,
-    "modelProbability": 0.223,
-    "preBlendModelProbability": 0.223,
-    "probabilityMatchupShadow": 0.223,
-    "fairPrice": 4.48,
-    "takeAt": 4.84,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
-      },
-      {
-        "type": "form",
-        "text": "4/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th shooter (Silva, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-3pm-2",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.065,
-    "modelProbability": 0.065,
-    "preBlendModelProbability": 0.065,
-    "probabilityMatchupShadow": 0.065,
-    "fairPrice": 15.29,
-    "takeAt": 16.51,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th shooter (Silva, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "4277843-pts-5",
     "gameId": "401910080",
     "team": "Milwaukee Bucks",
@@ -4741,6 +4622,125 @@
     },
     "adminNotes": [
       "Pecking order: 5th scorer (Herro, Kuzma playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277843-reb-3",
+    "gameId": "401910080",
+    "team": "Milwaukee Bucks",
+    "opponent": "New York Knicks",
+    "playerId": "4277843",
+    "playerName": "Gary Trent Jr.",
+    "headshotUrl": "headshots/4277843.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.066,
+    "modelProbability": 0.066,
+    "preBlendModelProbability": 0.116,
+    "probabilityMatchupShadow": 0.116,
+    "fairPrice": 8.6,
+    "takeAt": 9.29,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Hart)"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 16 min last 5 (12 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "OKC",
+      "@TOR",
+      "POR",
+      "@MIA",
+      "ATL",
+      "@ORL",
+      "LAL",
+      "@NYK",
+      "CLE",
+      "HOU"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T01:00:00.000+00:00",
+      "2026-11-24T00:30:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-16T01:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00",
+      "2026-11-11T00:30:00.000+00:00",
+      "2026-11-01",
+      "2026-10-29"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.442857142857143,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5,
+      "reb": 1,
+      "ast": 0.2857142857142857,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 0.4,
+      "threes": 0.8
+    },
+    "reasonLine": "Opponent still has size (Hart) · Playing more: 16 min last 5 (12 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Hart) · Playing more: 16 min last 5 (12 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 12th rebounder (Ware, Burries playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -5206,101 +5206,6 @@
     },
     "adminNotes": [
       "Pecking order: 6th rebounder (Ware, Burries playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "3442-pts-5",
-    "gameId": "401910081",
-    "team": "New Orleans Pelicans",
-    "opponent": "Los Angeles Lakers",
-    "playerId": "3442",
-    "playerName": "DeAndre Jordan",
-    "headshotUrl": "headshots/3442.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.142,
-    "modelProbability": 0.142,
-    "preBlendModelProbability": 0.142,
-    "probabilityMatchupShadow": 0.142,
-    "fairPrice": 7.04,
-    "takeAt": 7.6,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/6 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      3,
-      8,
-      6,
-      0,
-      3,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@SAC",
-      "DET",
-      "MEM",
-      "BKN",
-      "DEN",
-      "@DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T03:00:00.000+00:00",
-      "2026-11-19T01:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-12T01:00:00.000+00:00",
-      "2026-10-29",
-      "2026-10-25"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 14.599999999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.25,
-      "reb": 6,
-      "ast": 0.75,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4.25,
-      "reb": 6,
-      "ast": 0.75,
-      "threes": 0
-    },
-    "reasonLine": "3/6 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3/6 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 12th scorer (Williamson, Fears playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -10965,6 +10870,323 @@
       }
     },
     "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4700852-ast-3",
+    "gameId": "401910076",
+    "team": "Detroit Pistons",
+    "opponent": "Memphis Grizzlies",
+    "playerId": "4700852",
+    "playerName": "Chaz Lanier",
+    "headshotUrl": "headshots/4700852.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.093,
+    "modelProbability": 0.093,
+    "preBlendModelProbability": 0.093,
+    "probabilityMatchupShadow": 0.093,
+    "fairPrice": 10.75,
+    "takeAt": 11.61,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "DEN",
+      "MIL",
+      "@ORL",
+      "TOR",
+      "@NOP",
+      "@SAS",
+      "WAS",
+      "@CHA"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.599999999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.5,
+      "reb": 1.1666666666666667,
+      "ast": 0.5,
+      "threes": 1.5
+    },
+    "lastFiveAvg": {
+      "pts": 5.6,
+      "reb": 1.4,
+      "ast": 0.6,
+      "threes": 1.6
+    },
+    "reasonLine": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Grizzlies rank #4 in allowing ast to guards (avg. 5.8)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4700852-3pm-3",
+    "gameId": "401910076",
+    "team": "Detroit Pistons",
+    "opponent": "Memphis Grizzlies",
+    "playerId": "4700852",
+    "playerName": "Chaz Lanier",
+    "headshotUrl": "headshots/4700852.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.234,
+    "modelProbability": 0.234,
+    "preBlendModelProbability": 0.234,
+    "probabilityMatchupShadow": 0.234,
+    "fairPrice": 4.27,
+    "takeAt": 4.61,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 13 min last 5 (9 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      3,
+      1,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "DEN",
+      "DEN",
+      "MIL",
+      "@ORL",
+      "TOR",
+      "@NOP",
+      "@SAS",
+      "WAS",
+      "WAS",
+      "@CHA"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T00:30:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-21T00:30:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 12.959999999999997,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.125,
+      "reb": 0.875,
+      "ast": 0.5,
+      "threes": 1.625
+    },
+    "lastFiveAvg": {
+      "pts": 7.2,
+      "reb": 0.8,
+      "ast": 0.6,
+      "threes": 2
+    },
+    "reasonLine": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7) · 3/10 at this line · Playing more: 13 min last 5 (9 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Grizzlies rank #6 in allowing 3s to guards (avg. 2.7) · 3/10 at this line · Playing more: 13 min last 5 (9 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Joe, Robinson playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3442-pts-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "3442",
+    "playerName": "DeAndre Jordan",
+    "headshotUrl": "headshots/3442.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.142,
+    "modelProbability": 0.142,
+    "preBlendModelProbability": 0.142,
+    "probabilityMatchupShadow": 0.142,
+    "fairPrice": 7.04,
+    "takeAt": 7.6,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/6 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      3,
+      8,
+      6,
+      0,
+      3,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@SAC",
+      "DET",
+      "MEM",
+      "BKN",
+      "DEN",
+      "@DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T03:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00",
+      "2026-10-29",
+      "2026-10-25"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 14.599999999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.25,
+      "reb": 6,
+      "ast": 0.75,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.25,
+      "reb": 6,
+      "ast": 0.75,
+      "threes": 0
+    },
+    "reasonLine": "3/6 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3/6 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 12th scorer (Williamson, Fears playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -69825,109 +70047,6 @@
     "legTier": "bronze"
   },
   {
-    "id": "5281370-pts-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5281370",
-    "playerName": "Hannes Steinbach",
-    "headshotUrl": "headshots/5281370.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.174,
-    "modelProbability": 0.174,
-    "preBlendModelProbability": 0.174,
-    "probabilityMatchupShadow": 0.174,
-    "fairPrice": 5.74,
-    "takeAt": 6.2,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/8 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      3,
-      3,
-      2,
-      4,
-      2,
-      0,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 11.373999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 5,
-      "ast": 0.8333333333333334,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 5.6,
-      "ast": 0.8,
-      "threes": 0
-    },
-    "reasonLine": "2/8 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2/8 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (White, Miller playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "5211176-pts-5",
     "gameId": "401910078",
     "team": "Charlotte Hornets",
@@ -115705,125 +115824,6 @@
     },
     "adminNotes": [
       "Pecking order: 6th shooter (Green, Trent playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4277843-reb-3",
-    "gameId": "401910080",
-    "team": "Milwaukee Bucks",
-    "opponent": "New York Knicks",
-    "playerId": "4277843",
-    "playerName": "Gary Trent Jr.",
-    "headshotUrl": "headshots/4277843.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.066,
-    "modelProbability": 0.066,
-    "preBlendModelProbability": 0.116,
-    "probabilityMatchupShadow": 0.116,
-    "fairPrice": 8.6,
-    "takeAt": 9.29,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Hart)"
-      },
-      {
-        "type": "min",
-        "text": "Playing more: 16 min last 5 (12 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      1,
-      1,
-      2,
-      0,
-      1,
-      0,
-      1,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "OKC",
-      "@TOR",
-      "POR",
-      "@MIA",
-      "ATL",
-      "@ORL",
-      "LAL",
-      "@NYK",
-      "CLE",
-      "HOU"
-    ],
-    "lastTenGameDates": [
-      "2026-11-29T01:00:00.000+00:00",
-      "2026-11-24T00:30:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-16T01:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-12T01:00:00.000+00:00",
-      "2026-11-11T00:30:00.000+00:00",
-      "2026-11-01",
-      "2026-10-29"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.442857142857143,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5,
-      "reb": 1,
-      "ast": 0.2857142857142857,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 0.4,
-      "threes": 0.8
-    },
-    "reasonLine": "Opponent still has size (Hart) · Playing more: 16 min last 5 (12 season)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Hart) · Playing more: 16 min last 5 (12 season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 12th rebounder (Ware, Burries playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
