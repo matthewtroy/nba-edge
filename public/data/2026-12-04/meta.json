@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T12:56:23.283Z",
-  "oddsLastPulled": "2026-12-03T12:54:56.803Z",
+  "lastUpdated": "2026-12-03T13:02:09.799Z",
+  "oddsLastPulled": "2026-12-03T13:01:19.143Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -36,37 +36,37 @@
   ],
   "modelSanityChecked": 59,
   "modelSanityFailures": 3,
-  "formGuardExcludedCount": 140,
+  "formGuardExcludedCount": 131,
   "gameOddsPriceAge": {
-    "401910086": "Prices from 11:54 pm",
-    "401910087": "Prices from 11:54 pm",
-    "401910089": "Prices from 11:54 pm"
+    "401910086": "Prices from 12:01 am",
+    "401910087": "Prices from 12:01 am",
+    "401910089": "Prices from 12:01 am"
   },
   "slateTipDate": "2026-12-04",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_07_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_07_45AM.pdf",
-    "reportTime": "2026-12-03T12:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_00AM.pdf",
+    "reportTime": "2026-12-03T13:00:00.000Z",
     "rowsParsed": 29,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 176,
-      "priced": 151
+      "total": 162,
+      "priced": 142
     },
     "reb": {
-      "total": 180,
-      "priced": 118
+      "total": 183,
+      "priced": 134
     },
     "ast": {
-      "total": 130,
-      "priced": 92
+      "total": 117,
+      "priced": 91
     },
     "3pm": {
-      "total": 189,
-      "priced": 152
+      "total": 175,
+      "priced": 144
     },
     "q1reb": {
       "total": 22,
@@ -79,7 +79,7 @@
   ],
   "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-03T12:56:23.329Z",
+    "ranAt": "2026-12-03T13:02:09.883Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -113,7 +113,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "7 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "9 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },

@@ -1,0 +1,40 @@
+{
+  "bets": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Only 0 legs meet playbook Main Play rules (need 2–3; angle, $1.50–$3.00, strength+price vs fair)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool =0; missing @ Sportsbet: PHI @ ATL, SAS @ DAL)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
+    }
+  ]
+}

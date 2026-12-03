@@ -1,0 +1,105 @@
+{
+  "lastUpdated": "2026-12-03T13:02:11.805Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 2,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
+    "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Tobi Lawal (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 40,
+  "modelSanityFailures": 1,
+  "formGuardExcludedCount": 83,
+  "gameOddsPriceAge": {
+    "401909450": "Prices from 12:01 am",
+    "401909451": "Prices from 12:01 am"
+  },
+  "slateTipDate": "2026-12-05",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_00AM.pdf",
+    "reportTime": "2026-12-03T13:00:00.000Z",
+    "rowsParsed": 29,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 97,
+      "priced": 0
+    },
+    "reb": {
+      "total": 108,
+      "priced": 0
+    },
+    "ast": {
+      "total": 74,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 105,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 17,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-03T13:02:11.822Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=5.2 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "injuriesAtTip": []
+}
