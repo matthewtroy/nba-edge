@@ -121,6 +121,1276 @@
     ]
   },
   {
+    "id": "2583632-pts-10",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.064,
+    "modelProbability": 0.064,
+    "preBlendModelProbability": 0.064,
+    "probabilityMatchupShadow": 0.064,
+    "fairPrice": 15.6,
+    "takeAt": 16.85,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      9,
+      13,
+      3,
+      7,
+      10,
+      7,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — pts dipped vs early absence · watch Landale/Braun return — workload may share",
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — pts dipped vs early absence · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 12th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "2583632-reb-3",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.431,
+    "modelProbability": 0.431,
+    "preBlendModelProbability": 0.481,
+    "probabilityMatchupShadow": 0.481,
+    "fairPrice": 2.08,
+    "takeAt": 2.25,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.1 reb last 10 (season 3.2)"
+      },
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      1,
+      1,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "diamond"
+  },
+  {
+    "id": "2583632-reb-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.135,
+    "modelProbability": 0.135,
+    "preBlendModelProbability": 0.185,
+    "probabilityMatchupShadow": 0.185,
+    "fairPrice": 5.4,
+    "takeAt": 5.83,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      },
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      1,
+      1,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "2583632-reb-7",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.03,
+    "modelProbability": 0.03,
+    "preBlendModelProbability": 0.058,
+    "probabilityMatchupShadow": 0.058,
+    "fairPrice": 17.33,
+    "takeAt": 18.72,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      },
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      6,
+      1,
+      1,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "2583632-3pm-1",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.535,
+    "modelProbability": 0.535,
+    "preBlendModelProbability": 0.535,
+    "probabilityMatchupShadow": 0.535,
+    "fairPrice": 1.87,
+    "takeAt": 2.02,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 1.4 3pm last 10 (season 1.3)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      3,
+      4,
+      1,
+      2,
+      2,
+      2,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share",
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th shooter (Miller, White playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "2583632-3pm-3",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "2583632",
+    "playerName": "Royce O'Neale",
+    "headshotUrl": "headshots/2583632.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.163,
+    "modelProbability": 0.163,
+    "preBlendModelProbability": 0.163,
+    "probabilityMatchupShadow": 0.163,
+    "fairPrice": 6.12,
+    "takeAt": 6.61,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      3,
+      4,
+      1,
+      2,
+      2,
+      2,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "@PHX",
+      "CLE",
+      "BOS",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-13T02:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-05T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 18.49521212121212,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.636363636363637,
+      "reb": 3.1818181818181817,
+      "ast": 0.9090909090909091,
+      "threes": 1.2727272727272727
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 2.8,
+      "ast": 0.8,
+      "threes": 1.4
+    },
+    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share",
+    "signals": {
+      "context": {
+        "angleStrength": "63",
+        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th shooter (Miller, White playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5239590-pts-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5239590",
+    "playerName": "Liam McNeeley",
+    "headshotUrl": "headshots/5239590.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.246,
+    "modelProbability": 0.246,
+    "preBlendModelProbability": 0.246,
+    "probabilityMatchupShadow": 0.246,
+    "fairPrice": 4.06,
+    "takeAt": 4.38,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Best this season: 8 vs Celtics"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      2,
+      0,
+      0,
+      8,
+      8,
+      3,
+      0,
+      4,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23",
+      "2026-10-21"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 9.305999999999997,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
+    },
+    "reasonLine": "Best this season: 8 vs Celtics",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Best this season: 8 vs Celtics"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5281370-pts-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5281370",
+    "playerName": "Hannes Steinbach",
+    "headshotUrl": "headshots/5281370.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.174,
+    "modelProbability": 0.174,
+    "preBlendModelProbability": 0.174,
+    "probabilityMatchupShadow": 0.174,
+    "fairPrice": 5.74,
+    "takeAt": 6.2,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/8 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      3,
+      3,
+      2,
+      4,
+      2,
+      0,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 11.373999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 5,
+      "ast": 0.8333333333333334,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 5.6,
+      "ast": 0.8,
+      "threes": 0
+    },
+    "reasonLine": "2/8 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2/8 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5281370-reb-3",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5281370",
+    "playerName": "Hannes Steinbach",
+    "headshotUrl": "headshots/5281370.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.692,
+    "modelProbability": 0.692,
+    "preBlendModelProbability": 0.742,
+    "probabilityMatchupShadow": 0.742,
+    "fairPrice": 1.35,
+    "takeAt": 1.46,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      },
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      },
+      {
+        "type": "form",
+        "text": "5/8 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      3,
+      1,
+      3,
+      11,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 11.373999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 5,
+      "ast": 0.8333333333333334,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 5.6,
+      "ast": 0.8,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · 5/8 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · 5/8 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5281370-reb-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5281370",
+    "playerName": "Hannes Steinbach",
+    "headshotUrl": "headshots/5281370.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.356,
+    "modelProbability": 0.356,
+    "preBlendModelProbability": 0.406,
+    "probabilityMatchupShadow": 0.406,
+    "fairPrice": 2.46,
+    "takeAt": 2.66,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      },
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      3,
+      1,
+      3,
+      11,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 11.373999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 5,
+      "ast": 0.8333333333333334,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 5.6,
+      "ast": 0.8,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5281370-reb-7",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5281370",
+    "playerName": "Hannes Steinbach",
+    "headshotUrl": "headshots/5281370.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.097,
+    "modelProbability": 0.097,
+    "preBlendModelProbability": 0.167,
+    "probabilityMatchupShadow": 0.167,
+    "fairPrice": 5.99,
+    "takeAt": 6.47,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Queta)"
+      },
+      {
+        "type": "matchup",
+        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+      },
+      {
+        "type": "h2h",
+        "text": "Best this season: 11 vs Celtics"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      10,
+      3,
+      1,
+      3,
+      11,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "BKN",
+      "CHI",
+      "MEM",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T23:00:00.000+00:00",
+      "2026-11-26T00:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 11.373999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 5,
+      "ast": 0.8333333333333334,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4.4,
+      "reb": 5.6,
+      "ast": 0.8,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · Best this season: 11 vs Celtics",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · Best this season: 11 vs Celtics"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "3138160-pts-5",
     "gameId": "401910079",
     "team": "Dallas Mavericks",
@@ -1658,400 +2928,34 @@
     ]
   },
   {
-    "id": "2583632-pts-10",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
+    "id": "4278572-pts-5",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
     "market": "pts",
-    "line": 10,
-    "probability": 0.064,
-    "modelProbability": 0.064,
-    "preBlendModelProbability": 0.064,
-    "probabilityMatchupShadow": 0.064,
-    "fairPrice": 15.6,
-    "takeAt": 16.85,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      9,
-      13,
-      3,
-      7,
-      10,
-      7,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
-    },
-    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — pts dipped vs early absence · watch Landale/Braun return — workload may share",
-    "signals": {
-      "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — pts dipped vs early absence · watch Landale/Braun return — workload may share"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 12th scorer (White, Miller playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "2583632-reb-3",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.431,
-    "modelProbability": 0.431,
-    "preBlendModelProbability": 0.481,
-    "probabilityMatchupShadow": 0.481,
-    "fairPrice": 2.08,
-    "takeAt": 2.25,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
-      },
-      {
-        "type": "form",
-        "text": "7/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 3.1 reb last 10 (season 3.2)"
-      },
-      {
-        "type": "context",
-        "text": "Opponent still has size (Queta)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      1,
-      1,
-      4,
-      3,
-      4,
-      3,
-      4,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
-    },
-    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "diamond"
-  },
-  {
-    "id": "2583632-reb-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
-    "market": "reb",
     "line": 5,
-    "probability": 0.135,
-    "modelProbability": 0.135,
-    "preBlendModelProbability": 0.185,
-    "probabilityMatchupShadow": 0.185,
-    "fairPrice": 5.4,
-    "takeAt": 5.83,
+    "probability": 0.05,
+    "modelProbability": 0.05,
+    "preBlendModelProbability": 0.05,
+    "probabilityMatchupShadow": 0.05,
+    "marketProbability": 0.381,
+    "fairPrice": 5.48,
+    "takeAt": 5.92,
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
     "tags": [
-      "boards shared",
-      "Opponent size",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
+      "Bookie disagreement"
     ],
     "reasons": [
       {
-        "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+        "type": "form",
+        "text": "4/10 at this line"
       },
       {
-        "type": "context",
-        "text": "Opponent still has size (Queta)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      6,
-      1,
-      1,
-      4,
-      3,
-      4,
-      3,
-      4,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
-    },
-    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "2583632-reb-7",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.03,
-    "modelProbability": 0.03,
-    "preBlendModelProbability": 0.058,
-    "probabilityMatchupShadow": 0.058,
-    "fairPrice": 17.33,
-    "takeAt": 18.72,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
-      },
-      {
-        "type": "context",
-        "text": "Opponent still has size (Queta)"
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 33pp"
       }
     ],
     "recentVsLine": [
@@ -2068,222 +2972,463 @@
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
+      "hit",
+      "hit",
+      "hit",
+      "hit"
     ],
     "lastTenStatValues": [
+      0,
+      0,
       2,
-      6,
-      1,
-      1,
-      4,
-      3,
-      4,
-      3,
-      4,
-      3
+      0,
+      2,
+      0,
+      5,
+      18,
+      5,
+      10
     ],
     "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
       "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
+      "WAS"
     ],
     "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
-    "blowoutRisk": true,
+    "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
+    "projectedMinutes": 9.059999999999999,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
     },
     "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
     },
-    "reasonLine": "Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share",
+    "reasonLine": "4/10 at this line · Bookie disagreement: bookie higher by 33pp",
     "formGuardExcluded": true,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R2) · Established absence · reb up since Schroder out · watch Landale/Braun return — workload may share"
+        "angleStrength": "0",
+        "strengthReasons": "4/10 at this line · Bookie disagreement: bookie higher by 33pp"
       }
     },
     "adminNotes": [
-      "Pecking order: 6th rebounder (Steinbach, Diabate playing)",
+      "Pecking order: 9th scorer (Wagner, Bane playing)",
       "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
+    ]
   },
   {
-    "id": "2583632-3pm-1",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.535,
-    "modelProbability": 0.535,
-    "preBlendModelProbability": 0.535,
-    "probabilityMatchupShadow": 0.535,
-    "fairPrice": 1.87,
-    "takeAt": 2.02,
+    "id": "4278572-reb-3",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.245,
+    "modelProbability": 0.245,
+    "preBlendModelProbability": 0.295,
+    "probabilityMatchupShadow": 0.295,
+    "fairPrice": 3.39,
+    "takeAt": 3.66,
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
     "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
+      "boards shared",
+      "Opponent size"
     ],
     "reasons": [
       {
-        "type": "form",
-        "text": "6/10 at this line"
+        "type": "context",
+        "text": "Opponent still has size (Flagg)"
       },
       {
-        "type": "avg",
-        "text": "Avg 1.4 3pm last 10 (season 1.3)"
+        "type": "matchup",
+        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
       "miss",
-      "hit",
+      "miss",
       "hit"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "miss",
+      "miss",
       "hit",
       "hit",
       "hit",
       "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      1,
+      1,
+      5,
+      4,
+      3,
+      12,
+      5,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-reb-5",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.03,
+    "modelProbability": 0.03,
+    "preBlendModelProbability": 0.073,
+    "probabilityMatchupShadow": 0.073,
+    "fairPrice": 13.66,
+    "takeAt": 14.75,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Flagg)"
+      },
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
       "hit",
       "hit",
       "miss"
     ],
     "lastTenStatValues": [
-      0,
-      0,
-      0,
-      3,
-      4,
       1,
-      2,
-      2,
-      2,
-      0
+      0,
+      1,
+      1,
+      5,
+      4,
+      3,
+      12,
+      5,
+      3
     ],
     "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
       "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
+      "WAS"
     ],
     "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
-    "blowoutRisk": true,
+    "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
+    "projectedMinutes": 9.059999999999999,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
     },
     "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
     },
-    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share",
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line",
     "signals": {
       "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share"
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line"
       }
     },
     "adminNotes": [
-      "Pecking order: 9th shooter (Miller, White playing)",
+      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
       "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
+    ]
   },
   {
-    "id": "2583632-3pm-3",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "2583632",
-    "playerName": "Royce O'Neale",
-    "headshotUrl": "headshots/2583632.png",
+    "id": "4278572-3pm-1",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
     "market": "3pm",
-    "line": 3,
-    "probability": 0.163,
-    "modelProbability": 0.163,
-    "preBlendModelProbability": 0.163,
-    "probabilityMatchupShadow": 0.163,
-    "fairPrice": 6.12,
-    "takeAt": 6.61,
+    "line": 1,
+    "probability": 0.223,
+    "modelProbability": 0.223,
+    "preBlendModelProbability": 0.223,
+    "probabilityMatchupShadow": 0.223,
+    "fairPrice": 4.48,
+    "takeAt": 4.84,
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
+    "tags": [],
     "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
+      },
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 9.059999999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
+    },
+    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th shooter (Silva, Carter playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4278572-3pm-2",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4278572",
+    "playerName": "Jamal Cain",
+    "headshotUrl": "headshots/4278572.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.065,
+    "modelProbability": 0.065,
+    "preBlendModelProbability": 0.065,
+    "probabilityMatchupShadow": 0.065,
+    "fairPrice": 15.29,
+    "takeAt": 16.51,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
+      },
       {
         "type": "form",
         "text": "2/10 at this line"
@@ -2293,434 +3438,106 @@
       "miss",
       "miss",
       "miss",
-      "hit",
-      "hit"
+      "miss",
+      "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
       "hit",
-      "hit",
       "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
+      "hit"
     ],
     "lastTenStatValues": [
       0,
       0,
       0,
-      3,
-      4,
+      0,
+      0,
+      0,
       1,
       2,
-      2,
-      2,
-      0
+      1,
+      2
     ],
     "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
+      "@WAS",
+      "DET",
+      "@WAS",
+      "PHI",
+      "@BOS",
+      "MIL",
+      "@SAC",
+      "@GSW",
       "@PHX",
-      "CLE",
-      "BOS",
-      "@BKN"
+      "WAS"
     ],
     "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-13T02:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-05T00:30:00.000+00:00"
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T00:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-14T00:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
     ],
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
-    "blowoutRisk": true,
+    "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 18.49521212121212,
+    "projectedMinutes": 9.059999999999999,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4.636363636363637,
-      "reb": 3.1818181818181817,
-      "ast": 0.9090909090909091,
-      "threes": 1.2727272727272727
+      "pts": 4.7,
+      "reb": 3.6,
+      "ast": 0.5,
+      "threes": 0.7
     },
     "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 2.8,
-      "ast": 0.8,
-      "threes": 1.4
+      "pts": 0.8,
+      "reb": 2.4,
+      "ast": 0.2,
+      "threes": 0
     },
-    "reasonLine": "Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share",
-    "signals": {
-      "context": {
-        "angleStrength": "63",
-        "strengthReasons": "Absence is established — line may already reflect it | Schroder out → Royce O'Neale (R3) · Established absence · check line — threes dipped vs early absence · watch Landale/Braun return — workload may share"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th shooter (Miller, White playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5239590-pts-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5239590",
-    "playerName": "Liam McNeeley",
-    "headshotUrl": "headshots/5239590.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.246,
-    "modelProbability": 0.246,
-    "preBlendModelProbability": 0.246,
-    "probabilityMatchupShadow": 0.246,
-    "fairPrice": 4.06,
-    "takeAt": 4.38,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Best this season: 8 vs Celtics"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      2,
-      0,
-      0,
-      8,
-      8,
-      3,
-      0,
-      4,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL",
-      "@BKN"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23",
-      "2026-10-21"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 9.305999999999997,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
-    },
-    "reasonLine": "Best this season: 8 vs Celtics",
+    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line",
+    "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Best this season: 8 vs Celtics"
+        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line"
       }
     },
     "adminNotes": [
-      "Pecking order: 4th scorer (White, Miller playing)",
+      "Pecking order: 5th shooter (Silva, Carter playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5281370-pts-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5281370",
-    "playerName": "Hannes Steinbach",
-    "headshotUrl": "headshots/5281370.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.174,
-    "modelProbability": 0.174,
-    "preBlendModelProbability": 0.174,
-    "probabilityMatchupShadow": 0.174,
-    "fairPrice": 5.74,
-    "takeAt": 6.2,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/8 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      3,
-      3,
-      2,
-      4,
-      2,
-      0,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 11.373999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 5,
-      "ast": 0.8333333333333334,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 5.6,
-      "ast": 0.8,
-      "threes": 0
-    },
-    "reasonLine": "2/8 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2/8 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (White, Miller playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5281370-reb-3",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5281370",
-    "playerName": "Hannes Steinbach",
-    "headshotUrl": "headshots/5281370.png",
+    "id": "4593034-reb-3",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4593034",
+    "playerName": "Alex Morales",
+    "headshotUrl": "headshots/4593034.png",
     "market": "reb",
     "line": 3,
-    "probability": 0.692,
-    "modelProbability": 0.692,
-    "preBlendModelProbability": 0.742,
-    "probabilityMatchupShadow": 0.742,
-    "fairPrice": 1.35,
-    "takeAt": 1.46,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "High probability",
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Queta)"
-      },
-      {
-        "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
-      },
-      {
-        "type": "form",
-        "text": "5/8 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      3,
-      1,
-      3,
-      11,
-      2,
-      0,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 11.373999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 5,
-      "ast": 0.8333333333333334,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 5.6,
-      "ast": 0.8,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · 5/8 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · 5/8 at this line"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5281370-reb-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5281370",
-    "playerName": "Hannes Steinbach",
-    "headshotUrl": "headshots/5281370.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.356,
-    "modelProbability": 0.356,
-    "preBlendModelProbability": 0.406,
-    "probabilityMatchupShadow": 0.406,
-    "fairPrice": 2.46,
-    "takeAt": 2.66,
+    "probability": 0.389,
+    "modelProbability": 0.389,
+    "preBlendModelProbability": 0.439,
+    "probabilityMatchupShadow": 0.439,
+    "fairPrice": 2.28,
+    "takeAt": 2.46,
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
     "tags": [
       "boards shared",
@@ -2729,201 +3546,549 @@
     "reasons": [
       {
         "type": "context",
-        "text": "Opponent still has size (Queta)"
+        "text": "Opponent still has size (Flagg)"
       },
       {
         "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
+        "text": "Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
       }
     ],
     "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
       "hit",
-      "miss",
-      "miss",
-      "miss",
       "hit"
     ],
     "recentTenVsLine": [
-      "hit",
       "miss",
       "miss",
       "miss",
       "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      3,
-      1,
-      3,
-      11,
-      2,
-      0,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 11.373999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 5,
-      "ast": 0.8333333333333334,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 5.6,
-      "ast": 0.8,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5281370-reb-7",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5281370",
-    "playerName": "Hannes Steinbach",
-    "headshotUrl": "headshots/5281370.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.097,
-    "modelProbability": 0.097,
-    "preBlendModelProbability": 0.167,
-    "probabilityMatchupShadow": 0.167,
-    "fairPrice": 5.99,
-    "takeAt": 6.47,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Queta)"
-      },
-      {
-        "type": "matchup",
-        "text": "Celtics rank #2 in allowing reb to forwards (avg. 7.9)"
-      },
-      {
-        "type": "h2h",
-        "text": "Best this season: 11 vs Celtics"
-      }
-    ],
-    "recentVsLine": [
       "hit",
       "miss",
       "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
       "miss",
       "miss",
       "miss"
     ],
     "lastTenStatValues": [
-      10,
-      3,
+      0,
+      0,
       1,
-      3,
-      11,
+      4,
+      7,
       2,
       0,
-      5
+      2,
+      1,
+      2
     ],
     "lastTenOpponentAbbrevs": [
-      "BKN",
-      "CHI",
-      "MEM",
-      "CLE",
-      "BOS",
+      "@WAS",
       "DET",
       "@WAS",
-      "ATL"
+      "@UTA",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS",
+      "@TOR",
+      "@TOR"
     ],
     "lastTenGameDates": [
-      "2026-11-28T23:00:00.000+00:00",
-      "2026-11-26T00:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
       "2026-11-03T00:30:00.000+00:00",
       "2026-10-30",
-      "2026-10-23"
+      "2026-10-28"
     ],
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
-    "blowoutRisk": true,
+    "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 11.373999999999999,
+    "projectedMinutes": 15.36,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4,
-      "reb": 5,
-      "ast": 0.8333333333333334,
-      "threes": 0
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
     },
     "lastFiveAvg": {
-      "pts": 4.4,
-      "reb": 5.6,
-      "ast": 0.8,
-      "threes": 0
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
     },
-    "reasonLine": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · Best this season: 11 vs Celtics",
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)",
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Queta) · Celtics rank #2 in allowing reb to forwards (avg. 7.9) · Best this season: 11 vs Celtics"
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
       }
     },
     "adminNotes": [
+      "Pecking order: 6th rebounder (Bitadze, Vucevic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4593034-reb-5",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4593034",
+    "playerName": "Alex Morales",
+    "headshotUrl": "headshots/4593034.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.079,
+    "modelProbability": 0.079,
+    "preBlendModelProbability": 0.129,
+    "probabilityMatchupShadow": 0.129,
+    "fairPrice": 7.78,
+    "takeAt": 8.4,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "Opponent size"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Opponent still has size (Flagg)"
+      },
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      1,
+      4,
+      7,
+      2,
+      0,
+      2,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "@UTA",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS",
+      "@TOR",
+      "@TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-28"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.36,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "lastFiveAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th rebounder (Bitadze, Vucevic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4593034-ast-3",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4593034",
+    "playerName": "Alex Morales",
+    "headshotUrl": "headshots/4593034.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.104,
+    "modelProbability": 0.104,
+    "preBlendModelProbability": 0.104,
+    "probabilityMatchupShadow": 0.104,
+    "fairPrice": 9.65,
+    "takeAt": 10.42,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      2,
+      3,
+      0,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "@UTA",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.36,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "lastFiveAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Richardson, Carter playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4593034-3pm-1",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4593034",
+    "playerName": "Alex Morales",
+    "headshotUrl": "headshots/4593034.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.287,
+    "modelProbability": 0.287,
+    "preBlendModelProbability": 0.287,
+    "probabilityMatchupShadow": 0.287,
+    "fairPrice": 3.48,
+    "takeAt": 3.76,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 1.4 3PA last 5 (1.0 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "@UTA",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS",
+      "@TOR",
+      "@TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-28"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.36,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "lastFiveAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 10th shooter (Silva, Carter playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4593034-3pm-2",
+    "gameId": "401910079",
+    "team": "Orlando Magic",
+    "opponent": "Dallas Mavericks",
+    "playerId": "4593034",
+    "playerName": "Alex Morales",
+    "headshotUrl": "headshots/4593034.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.075,
+    "modelProbability": 0.075,
+    "preBlendModelProbability": 0.075,
+    "probabilityMatchupShadow": 0.075,
+    "fairPrice": 13.36,
+    "takeAt": 14.43,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 1.4 3PA last 5 (1.0 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@WAS",
+      "DET",
+      "@WAS",
+      "@UTA",
+      "@SAC",
+      "@GSW",
+      "@PHX",
+      "WAS",
+      "@TOR",
+      "@TOR"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T00:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-08T01:30:00.000+00:00",
+      "2026-11-06T02:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-28"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 15.36,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "lastFiveAvg": {
+      "pts": 3,
+      "reb": 3.2,
+      "ast": 1.2,
+      "threes": 0.4
+    },
+    "reasonLine": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 10th shooter (Silva, Carter playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -4183,1171 +5348,6 @@
       }
     },
     "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-pts-5",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.05,
-    "modelProbability": 0.05,
-    "preBlendModelProbability": 0.05,
-    "probabilityMatchupShadow": 0.05,
-    "marketProbability": 0.381,
-    "fairPrice": 5.48,
-    "takeAt": 5.92,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "Bookie disagreement"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "4/10 at this line"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: bookie higher by 33pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      2,
-      0,
-      2,
-      0,
-      5,
-      18,
-      5,
-      10
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "4/10 at this line · Bookie disagreement: bookie higher by 33pp",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "4/10 at this line · Bookie disagreement: bookie higher by 33pp"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Wagner, Bane playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-reb-3",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.245,
-    "modelProbability": 0.245,
-    "preBlendModelProbability": 0.295,
-    "probabilityMatchupShadow": 0.295,
-    "fairPrice": 3.39,
-    "takeAt": 3.66,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
-      },
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      1,
-      1,
-      5,
-      4,
-      3,
-      12,
-      5,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 6/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-reb-5",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.03,
-    "modelProbability": 0.03,
-    "preBlendModelProbability": 0.073,
-    "probabilityMatchupShadow": 0.073,
-    "fairPrice": 13.66,
-    "takeAt": 14.75,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #6 in allowing reb to forwards (avg. 7.6)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      1,
-      1,
-      5,
-      4,
-      3,
-      12,
-      5,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #6 in allowing reb to forwards (avg. 7.6) · 3/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-3pm-1",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.223,
-    "modelProbability": 0.223,
-    "preBlendModelProbability": 0.223,
-    "probabilityMatchupShadow": 0.223,
-    "fairPrice": 4.48,
-    "takeAt": 4.84,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
-      },
-      {
-        "type": "form",
-        "text": "4/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 4/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th shooter (Silva, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4278572-3pm-2",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4278572",
-    "playerName": "Jamal Cain",
-    "headshotUrl": "headshots/4278572.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.065,
-    "modelProbability": 0.065,
-    "preBlendModelProbability": 0.065,
-    "probabilityMatchupShadow": 0.065,
-    "fairPrice": 15.29,
-    "takeAt": 16.51,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "PHI",
-      "@BOS",
-      "MIL",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T00:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-14T00:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.059999999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.7,
-      "reb": 3.6,
-      "ast": 0.5,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 0.8,
-      "reb": 2.4,
-      "ast": 0.2,
-      "threes": 0
-    },
-    "reasonLine": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #8 in allowing 3s to forwards (avg. 2.3) · 2/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th shooter (Silva, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4593034-reb-3",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4593034",
-    "playerName": "Alex Morales",
-    "headshotUrl": "headshots/4593034.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.389,
-    "modelProbability": 0.389,
-    "preBlendModelProbability": 0.439,
-    "probabilityMatchupShadow": 0.439,
-    "fairPrice": 2.28,
-    "takeAt": 2.46,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      1,
-      4,
-      7,
-      2,
-      0,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "@UTA",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS",
-      "@TOR",
-      "@TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-28"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.36,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "lastFiveAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4593034-reb-5",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4593034",
-    "playerName": "Alex Morales",
-    "headshotUrl": "headshots/4593034.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.079,
-    "modelProbability": 0.079,
-    "preBlendModelProbability": 0.129,
-    "probabilityMatchupShadow": 0.129,
-    "fairPrice": 7.78,
-    "takeAt": 8.4,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "Opponent size"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Opponent still has size (Flagg)"
-      },
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      1,
-      4,
-      7,
-      2,
-      0,
-      2,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "@UTA",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS",
-      "@TOR",
-      "@TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-28"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.36,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "lastFiveAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Opponent still has size (Flagg) · Mavericks rank #8 in allowing reb to guards (avg. 5.1)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th rebounder (Bitadze, Vucevic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4593034-ast-3",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4593034",
-    "playerName": "Alex Morales",
-    "headshotUrl": "headshots/4593034.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.104,
-    "modelProbability": 0.104,
-    "preBlendModelProbability": 0.104,
-    "probabilityMatchupShadow": 0.104,
-    "fairPrice": 9.65,
-    "takeAt": 10.42,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      2,
-      3,
-      0,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "@UTA",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.36,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "lastFiveAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #8 in allowing ast to guards (avg. 5.3)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd creator (Richardson, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4593034-3pm-1",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4593034",
-    "playerName": "Alex Morales",
-    "headshotUrl": "headshots/4593034.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.287,
-    "modelProbability": 0.287,
-    "preBlendModelProbability": 0.287,
-    "probabilityMatchupShadow": 0.287,
-    "fairPrice": 3.48,
-    "takeAt": 3.76,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2)"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 1.4 3PA last 5 (1.0 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "@UTA",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS",
-      "@TOR",
-      "@TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-28"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.36,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "lastFiveAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 10th shooter (Silva, Carter playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4593034-3pm-2",
-    "gameId": "401910079",
-    "team": "Orlando Magic",
-    "opponent": "Dallas Mavericks",
-    "playerId": "4593034",
-    "playerName": "Alex Morales",
-    "headshotUrl": "headshots/4593034.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.075,
-    "modelProbability": 0.075,
-    "preBlendModelProbability": 0.075,
-    "probabilityMatchupShadow": 0.075,
-    "fairPrice": 13.36,
-    "takeAt": 14.43,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2)"
-      },
-      {
-        "type": "tracking",
-        "text": "More 3s: 1.4 3PA last 5 (1.0 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@WAS",
-      "DET",
-      "@WAS",
-      "@UTA",
-      "@SAC",
-      "@GSW",
-      "@PHX",
-      "WAS",
-      "@TOR",
-      "@TOR"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T00:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-08T01:30:00.000+00:00",
-      "2026-11-06T02:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-28"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 15.36,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "lastFiveAvg": {
-      "pts": 3,
-      "reb": 3.2,
-      "ast": 1.2,
-      "threes": 0.4
-    },
-    "reasonLine": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Mavericks rank #1 in allowing 3s to guards (avg. 3.2) · More 3s: 1.4 3PA last 5 (1.0 season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 10th shooter (Silva, Carter playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -6958,236 +6958,6 @@
       "Angle-first: Price only (not on official card)"
     ],
     "legTier": "bronze"
-  },
-  {
-    "id": "4683634-pts-5",
-    "gameId": "401910081",
-    "team": "New Orleans Pelicans",
-    "opponent": "Los Angeles Lakers",
-    "playerId": "4683634",
-    "playerName": "Bennedict Mathurin",
-    "headshotUrl": "headshots/4683634.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.305,
-    "modelProbability": 0.305,
-    "preBlendModelProbability": 0.305,
-    "probabilityMatchupShadow": 0.305,
-    "fairPrice": 3.28,
-    "takeAt": 3.54,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "Check news"
-    ],
-    "reasons": [
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      6,
-      6,
-      2,
-      2,
-      4,
-      7,
-      10,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@SAC",
-      "MEM",
-      "@GSW",
-      "@LAC",
-      "MIN",
-      "UTA",
-      "@MEM",
-      "ATL",
-      "SAC",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T03:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-10T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:00:00.000+00:00",
-      "2026-10-31",
-      "2026-10-30",
-      "2026-10-29"
-    ],
-    "questionable": true,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.18,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 1.4,
-      "ast": 0.4,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4,
-      "reb": 1.4,
-      "ast": 0.4,
-      "threes": 0
-    },
-    "reasonLine": "Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd scorer (Pierre, Matkovic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683634-reb-3",
-    "gameId": "401910081",
-    "team": "New Orleans Pelicans",
-    "opponent": "Los Angeles Lakers",
-    "playerId": "4683634",
-    "playerName": "Bennedict Mathurin",
-    "headshotUrl": "headshots/4683634.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.063,
-    "modelProbability": 0.063,
-    "preBlendModelProbability": 0.063,
-    "probabilityMatchupShadow": 0.063,
-    "fairPrice": 15.93,
-    "takeAt": 17.2,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "Check news"
-    ],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      2,
-      0,
-      0,
-      5,
-      0,
-      1,
-      3,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@SAC",
-      "MEM",
-      "@GSW",
-      "@LAC",
-      "MIN",
-      "UTA",
-      "@MEM",
-      "ATL",
-      "SAC",
-      "DEN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T03:00:00.000+00:00",
-      "2026-11-14T01:00:00.000+00:00",
-      "2026-11-10T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:00:00.000+00:00",
-      "2026-10-31",
-      "2026-10-30",
-      "2026-10-29"
-    ],
-    "questionable": true,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.18,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4,
-      "reb": 1.4,
-      "ast": 0.4,
-      "threes": 0
-    },
-    "lastFiveAvg": {
-      "pts": 4,
-      "reb": 1.4,
-      "ast": 0.4,
-      "threes": 0
-    },
-    "reasonLine": "2/10 at this line · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "2/10 at this line · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th rebounder (Jordan, Matkovic playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
   },
   {
     "id": "4997538-pts-5",
@@ -9438,6 +9208,236 @@
     },
     "adminNotes": [
       "Pecking order: 4th rebounder (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683634-pts-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4683634",
+    "playerName": "Bennedict Mathurin",
+    "headshotUrl": "headshots/4683634.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.305,
+    "modelProbability": 0.305,
+    "preBlendModelProbability": 0.305,
+    "probabilityMatchupShadow": 0.305,
+    "fairPrice": 3.28,
+    "takeAt": 3.54,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      6,
+      6,
+      2,
+      2,
+      4,
+      7,
+      10,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@SAC",
+      "MEM",
+      "@GSW",
+      "@LAC",
+      "MIN",
+      "UTA",
+      "@MEM",
+      "ATL",
+      "SAC",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T03:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-10T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:00:00.000+00:00",
+      "2026-10-31",
+      "2026-10-30",
+      "2026-10-29"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.18,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd scorer (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683634-reb-3",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4683634",
+    "playerName": "Bennedict Mathurin",
+    "headshotUrl": "headshots/4683634.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.063,
+    "modelProbability": 0.063,
+    "preBlendModelProbability": 0.063,
+    "probabilityMatchupShadow": 0.063,
+    "fairPrice": 15.93,
+    "takeAt": 17.2,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      5,
+      0,
+      1,
+      3,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@SAC",
+      "MEM",
+      "@GSW",
+      "@LAC",
+      "MIN",
+      "UTA",
+      "@MEM",
+      "ATL",
+      "SAC",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T03:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-10T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:00:00.000+00:00",
+      "2026-10-31",
+      "2026-10-30",
+      "2026-10-29"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.18,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "reasonLine": "2/10 at this line · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2/10 at this line · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th rebounder (Jordan, Matkovic playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -15217,769 +15217,6 @@
     ]
   },
   {
-    "id": "4066262-pts-5",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.832,
-    "modelProbability": 0.832,
-    "preBlendModelProbability": 0.832,
-    "probabilityMatchupShadow": 0.832,
-    "fairPrice": 1.2,
-    "takeAt": 1.3,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "High probability",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #3 in allowing pts to guards (avg. 19.5)"
-      },
-      {
-        "type": "form",
-        "text": "7/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 7.9 pts last 10 (season 9.8)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      15,
-      5,
-      15,
-      3,
-      2,
-      8,
-      14,
-      7,
-      1,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.747,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4066262-reb-3",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.179,
-    "modelProbability": 0.179,
-    "preBlendModelProbability": 0.179,
-    "probabilityMatchupShadow": 0.179,
-    "fairPrice": 5.6,
-    "takeAt": 6.05,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #9 in allowing reb to guards (avg. 5.1)"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      0,
-      3,
-      0,
-      0,
-      1,
-      1,
-      4,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.141,
-    "signals": {
-      "context": {
-        "angleStrength": "64",
-        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th rebounder (Sabonis, Cardwell playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "4066262-reb-5",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.064,
-    "modelProbability": 0.064,
-    "preBlendModelProbability": 0.064,
-    "probabilityMatchupShadow": 0.064,
-    "fairPrice": 15.61,
-    "takeAt": 16.86,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "boards shared",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #9 in allowing reb to guards (avg. 5.1)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      0,
-      3,
-      0,
-      0,
-      1,
-      1,
-      4,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "64",
-        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th rebounder (Sabonis, Cardwell playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "4066262-ast-3",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.577,
-    "modelProbability": 0.577,
-    "preBlendModelProbability": 0.577,
-    "probabilityMatchupShadow": 0.577,
-    "fairPrice": 1.73,
-    "takeAt": 1.87,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "playbook:R1"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #6 in allowing ast to guards (avg. 5.0)"
-      },
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 3.1 ast last 10 (season 3.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      4,
-      4,
-      1,
-      3,
-      2,
-      10,
-      3,
-      0,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.425,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "+7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4066262-3pm-1",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.566,
-    "modelProbability": 0.566,
-    "preBlendModelProbability": 0.566,
-    "probabilityMatchupShadow": 0.566,
-    "fairPrice": 1.77,
-    "takeAt": 1.91,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #5 in allowing 3s to guards (avg. 2.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      0,
-      4,
-      0,
-      0,
-      2,
-      1,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.433,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4066262-3pm-3",
-    "gameId": "401910083",
-    "team": "Sacramento Kings",
-    "opponent": "Phoenix Suns",
-    "playerId": "4066262",
-    "playerName": "Malik Monk",
-    "headshotUrl": "headshots/4066262.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.205,
-    "modelProbability": 0.205,
-    "preBlendModelProbability": 0.205,
-    "probabilityMatchupShadow": 0.205,
-    "fairPrice": 4.88,
-    "takeAt": 5.27,
-    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+7 min without Pedulla"
-      },
-      {
-        "type": "matchup",
-        "text": "Suns rank #5 in allowing 3s to guards (avg. 2.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      3,
-      0,
-      4,
-      0,
-      0,
-      2,
-      1,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "MIN",
-      "@GSW",
-      "SAS",
-      "BOS",
-      "@LAL",
-      "PHX",
-      "OKC",
-      "POR",
-      "ORL",
-      "MIA"
-    ],
-    "lastTenGameDates": [
-      "2026-11-30T02:00:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-22T03:00:00.000+00:00",
-      "2026-11-21T03:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-16T02:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-11T03:00:00.000+00:00",
-      "2026-11-09T02:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 18.504272995877784,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9.846153846153847,
-      "reb": 1.3076923076923077,
-      "ast": 3.6923076923076925,
-      "threes": 1.5384615384615385
-    },
-    "lastFiveAvg": {
-      "pts": 8,
-      "reb": 1.2,
-      "ast": 2.6,
-      "threes": 1.4
-    },
-    "reasonLine": "+7 min without Pedulla",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 13,
-    "preAbsenceProbability": 0.129,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
     "id": "4702352-pts-5",
     "gameId": "401910084",
     "team": "LA Clippers",
@@ -16757,6 +15994,769 @@
     "adminNotes": [
       "Angle-first: Price only (not on official card)"
     ]
+  },
+  {
+    "id": "4066262-pts-5",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.832,
+    "modelProbability": 0.832,
+    "preBlendModelProbability": 0.832,
+    "probabilityMatchupShadow": 0.832,
+    "fairPrice": 1.2,
+    "takeAt": 1.3,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #3 in allowing pts to guards (avg. 19.5)"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 7.9 pts last 10 (season 9.8)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      15,
+      5,
+      15,
+      3,
+      2,
+      8,
+      14,
+      7,
+      1,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "preAbsenceProbability": 0.747,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4066262-reb-3",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.179,
+    "modelProbability": 0.179,
+    "preBlendModelProbability": 0.179,
+    "probabilityMatchupShadow": 0.179,
+    "fairPrice": 5.6,
+    "takeAt": 6.05,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #9 in allowing reb to guards (avg. 5.1)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      4,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "preAbsenceProbability": 0.141,
+    "signals": {
+      "context": {
+        "angleStrength": "64",
+        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th rebounder (Sabonis, Cardwell playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "4066262-reb-5",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.064,
+    "modelProbability": 0.064,
+    "preBlendModelProbability": 0.064,
+    "probabilityMatchupShadow": 0.064,
+    "fairPrice": 15.61,
+    "takeAt": 16.86,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "boards shared",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #9 in allowing reb to guards (avg. 5.1)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      4,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "64",
+        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th rebounder (Sabonis, Cardwell playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "4066262-ast-3",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.577,
+    "modelProbability": 0.577,
+    "preBlendModelProbability": 0.577,
+    "probabilityMatchupShadow": 0.577,
+    "fairPrice": 1.73,
+    "takeAt": 1.87,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R1"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #6 in allowing ast to guards (avg. 5.0)"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.1 ast last 10 (season 3.7)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      4,
+      4,
+      1,
+      3,
+      2,
+      10,
+      3,
+      0,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "preAbsenceProbability": 0.425,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "+7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4066262-3pm-1",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.566,
+    "modelProbability": 0.566,
+    "preBlendModelProbability": 0.566,
+    "probabilityMatchupShadow": 0.566,
+    "fairPrice": 1.77,
+    "takeAt": 1.91,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #5 in allowing 3s to guards (avg. 2.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      0,
+      4,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "preAbsenceProbability": 0.433,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4066262-3pm-3",
+    "gameId": "401910083",
+    "team": "Sacramento Kings",
+    "opponent": "Phoenix Suns",
+    "playerId": "4066262",
+    "playerName": "Malik Monk",
+    "headshotUrl": "headshots/4066262.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.205,
+    "modelProbability": 0.205,
+    "preBlendModelProbability": 0.205,
+    "probabilityMatchupShadow": 0.205,
+    "fairPrice": 4.88,
+    "takeAt": 5.27,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+7 min without Pedulla"
+      },
+      {
+        "type": "matchup",
+        "text": "Suns rank #5 in allowing 3s to guards (avg. 2.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      0,
+      4,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MIN",
+      "@GSW",
+      "SAS",
+      "BOS",
+      "@LAL",
+      "PHX",
+      "OKC",
+      "POR",
+      "ORL",
+      "MIA"
+    ],
+    "lastTenGameDates": [
+      "2026-11-30T02:00:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T03:00:00.000+00:00",
+      "2026-11-21T03:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-16T02:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-11T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 18.504272995877784,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9.846153846153847,
+      "reb": 1.3076923076923077,
+      "ast": 3.6923076923076925,
+      "threes": 1.5384615384615385
+    },
+    "lastFiveAvg": {
+      "pts": 8,
+      "reb": 1.2,
+      "ast": 2.6,
+      "threes": 1.4
+    },
+    "reasonLine": "+7 min without Pedulla",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 13,
+    "preAbsenceProbability": 0.129,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +7 min without Pedulla"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
   },
   {
     "id": "4997538-pts-10",
