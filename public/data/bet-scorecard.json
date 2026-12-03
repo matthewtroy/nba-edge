@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T21:49:07.332Z",
+  "generatedAt": "2026-12-03T22:43:16.845Z",
   "today": "2026-12-04",
   "windows": [
     {
@@ -8,7 +8,7 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 5,
+          "bets": 4,
           "wins": 0,
           "units": 4,
           "pnl": -4,
@@ -36,7 +36,7 @@
         },
         {
           "type": "Best Double Up",
-          "bets": 5,
+          "bets": 4,
           "wins": 2,
           "units": 4,
           "pnl": -0.1399999999999999,
@@ -64,7 +64,7 @@
         },
         {
           "type": "Booster",
-          "bets": 2,
+          "bets": 1,
           "wins": 0,
           "units": 0.05,
           "pnl": -0.05,
@@ -78,7 +78,7 @@
         },
         {
           "type": "Longshot",
-          "bets": 4,
+          "bets": 3,
           "wins": 0,
           "units": 0.2,
           "pnl": -0.2,
@@ -176,7 +176,7 @@
         },
         {
           "type": "Overall",
-          "bets": 30,
+          "bets": 26,
           "wins": 3,
           "units": 11.55,
           "pnl": -5.13,
@@ -196,7 +196,7 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 6,
+          "bets": 5,
           "wins": 0,
           "units": 5,
           "pnl": -5,
@@ -224,7 +224,7 @@
         },
         {
           "type": "Best Double Up",
-          "bets": 5,
+          "bets": 4,
           "wins": 2,
           "units": 4,
           "pnl": -0.1399999999999999,
@@ -252,7 +252,7 @@
         },
         {
           "type": "Booster",
-          "bets": 3,
+          "bets": 2,
           "wins": 0,
           "units": 0.1,
           "pnl": -0.1,
@@ -266,7 +266,7 @@
         },
         {
           "type": "Longshot",
-          "bets": 5,
+          "bets": 4,
           "wins": 0,
           "units": 0.3,
           "pnl": -0.3,
@@ -364,7 +364,7 @@
         },
         {
           "type": "Overall",
-          "bets": 36,
+          "bets": 32,
           "wins": 3,
           "units": 13.8,
           "pnl": -7.38,
@@ -384,7 +384,7 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 6,
+          "bets": 5,
           "wins": 0,
           "units": 5,
           "pnl": -5,
@@ -412,7 +412,7 @@
         },
         {
           "type": "Best Double Up",
-          "bets": 5,
+          "bets": 4,
           "wins": 2,
           "units": 4,
           "pnl": -0.1399999999999999,
@@ -440,7 +440,7 @@
         },
         {
           "type": "Booster",
-          "bets": 3,
+          "bets": 2,
           "wins": 0,
           "units": 0.1,
           "pnl": -0.1,
@@ -454,7 +454,7 @@
         },
         {
           "type": "Longshot",
-          "bets": 5,
+          "bets": 4,
           "wins": 0,
           "units": 0.3,
           "pnl": -0.3,
@@ -552,7 +552,7 @@
         },
         {
           "type": "Overall",
-          "bets": 36,
+          "bets": 32,
           "wins": 3,
           "units": 13.8,
           "pnl": -7.38,
@@ -573,7 +573,7 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 15,
+          "legs": 12,
           "hitRate": 0.18181818181818182,
           "meanClv": 0.05976167067731593,
           "roi": -0.6909090909090909,
@@ -594,7 +594,7 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 20,
+          "legs": 17,
           "hitRate": 0.375,
           "meanClv": 0.05976167067731593,
           "roi": -0.376875,
@@ -615,7 +615,7 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 20,
+          "legs": 17,
           "hitRate": 0.375,
           "meanClv": 0.05976167067731593,
           "roi": -0.376875,
@@ -632,7 +632,7 @@
       ]
     }
   ],
-  "bets": 36,
+  "bets": 32,
   "draftBets": 5,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }

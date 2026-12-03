@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T21:48:51.558Z",
+  "lastUpdated": "2026-12-03T22:42:54.466Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -23,45 +23,53 @@
     "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 40,
-  "modelSanityFailures": 1,
-  "formGuardExcludedCount": 116,
+  "modelSanityFailures": 3,
+  "formGuardExcludedCount": 119,
   "gameOddsPriceAge": {
-    "401909450": "Prices from 12:01 am",
-    "401909451": "Prices from 12:01 am"
+    "401909450": "Prices from 9:42 am",
+    "401909451": "Prices from 9:42 am"
   },
   "slateTipDate": "2026-12-05",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_04_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_04_45PM.pdf",
-    "reportTime": "2026-12-03T21:45:00.000Z",
-    "rowsParsed": 29,
-    "rowsMatchedToSlate": 0
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
+    "reportTime": "2026-12-03T22:30:00.000Z",
+    "rowsParsed": 38,
+    "rowsMatchedToSlate": 8
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 126,
+      "total": 129,
       "priced": 0
     },
     "reb": {
-      "total": 113,
+      "total": 111,
       "priced": 0
     },
     "ast": {
-      "total": 83,
+      "total": 81,
       "priced": 0
     },
     "3pm": {
-      "total": 119,
+      "total": 122,
       "priced": 0
     },
     "q1reb": {
       "total": 25,
       "priced": 0
+    },
+    "dd": {
+      "total": 11,
+      "priced": 0
+    },
+    "td": {
+      "total": 2,
+      "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-03T21:48:51.578Z",
+    "ranAt": "2026-12-03T22:42:54.486Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {

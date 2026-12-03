@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T21:48:49.870Z",
-  "oddsLastPulled": "2026-12-03T13:01:19.143Z",
+  "lastUpdated": "2026-12-03T22:42:52.470Z",
+  "oddsLastPulled": "2026-12-03T22:42:01.352Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -41,45 +41,53 @@
   ],
   "modelSanityChecked": 58,
   "modelSanityFailures": 3,
-  "formGuardExcludedCount": 219,
+  "formGuardExcludedCount": 253,
   "gameOddsPriceAge": {
-    "401910086": "Prices from 12:01 am",
-    "401910087": "Prices from 12:01 am",
-    "401910089": "Prices from 12:01 am"
+    "401910086": "Prices from 9:42 am",
+    "401910087": "Prices from 9:42 am",
+    "401910089": "Prices from 9:42 am"
   },
   "slateTipDate": "2026-12-04",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_04_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_04_45PM.pdf",
-    "reportTime": "2026-12-03T21:45:00.000Z",
-    "rowsParsed": 29,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
+    "reportTime": "2026-12-03T22:30:00.000Z",
+    "rowsParsed": 38,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 223,
-      "priced": 38
+      "total": 225,
+      "priced": 163
     },
     "reb": {
-      "total": 190,
-      "priced": 27
+      "total": 192,
+      "priced": 136
     },
     "ast": {
-      "total": 138,
-      "priced": 17
+      "total": 144,
+      "priced": 95
     },
     "3pm": {
-      "total": 187,
-      "priced": 33
+      "total": 193,
+      "priced": 153
+    },
+    "dd": {
+      "total": 36,
+      "priced": 36
     },
     "q1reb": {
       "total": 29,
       "priced": 0
+    },
+    "td": {
+      "total": 15,
+      "priced": 15
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-03T21:48:49.924Z",
+    "ranAt": "2026-12-03T22:42:52.528Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -113,15 +121,16 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "14 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
   "officialCard": {
-    "lockedAt": "2026-12-03T11:32:59.775Z",
+    "lockedAt": "2026-12-03T22:42:01.352Z",
     "publishedAt": "2026-12-03T11:32:59.775Z",
+    "republishedAt": "2026-12-03T22:42:01.352Z",
     "slateDate": "2026-12-04",
-    "bookie": "Sportsbet"
+    "bookie": ""
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 10:32pm",
