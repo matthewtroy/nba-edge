@@ -18,7 +18,7 @@ export type BreakingAngle = {
   evidence: string;
 };
 
-const MARKETS = new Set(["pts", "ast", "reb", "3pm", "dd"]);
+const MARKETS = new Set(["pts", "ast", "reb", "3pm", "dd", "td"]);
 
 export function bestMyBookiePrice(leg: PickLeg): { price: number; bookie: string } | null {
   let best: { price: number; bookie: string } | null = null;
@@ -59,7 +59,12 @@ export function breakingAnglesFromPicks(input: {
         beneficiaryId: ben.playerId,
         market: leg.market,
         line: leg.line,
-        rung: `${leg.market} ${leg.line}+`,
+        rung:
+          leg.market === "dd"
+            ? "Double-double"
+            : leg.market === "td"
+              ? "Triple-double"
+              : `${leg.market} ${leg.line}+`,
         bookie: quote.bookie,
         price: quote.price,
         fair: leg.fairPrice,

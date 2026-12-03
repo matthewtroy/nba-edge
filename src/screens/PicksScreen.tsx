@@ -46,8 +46,8 @@ const MARKET_LABEL: Record<string, string> = {
   q1pts: "Q1 pts",
   q1reb: "Q1 reb",
   q1ast: "Q1 ast",
-  dd: "DD",
-  td: "TD",
+  dd: "Double-double",
+  td: "Triple-double",
 };
 
 function FilterPill({

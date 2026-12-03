@@ -16,8 +16,8 @@ export function rawModelProbability(
   logs: PlayerGameLog[]
 ): number | null {
   const modelLogs = logsForModelRates(logs);
-  if (market === "dd") return probDoubleDouble(means) >= 0.03 ? probDoubleDouble(means) : null;
-  if (market === "td") return probTripleDouble(means) >= 0.03 ? probTripleDouble(means) : null;
+  if (market === "dd") return probDoubleDouble(means);
+  if (market === "td") return probTripleDouble(means);
 
   if (market === "q1pts" || market === "q1reb" || market === "q1ast") {
     const stat = market === "q1pts" ? "pts" : market === "q1reb" ? "reb" : "ast";

@@ -124,14 +124,14 @@ export function monteCarloCombo(
     };
     const drawNb = (mean: number, disp: number) => {
       const { r, p } = nbParams(Math.max(0.01, mean), disp);
-      let sum = 0;
-      const lam = r * (1 - p) / p;
-      const n = Math.min(200, Math.ceil(lam * 3));
-      for (let j = 0; j < n; j++) {
-        if (rng() < p) break;
-        sum++;
+      let failures = 0;
+      let successes = 0;
+      const target = Math.max(1, r);
+      while (successes < target) {
+        if (rng() < p) successes++;
+        else failures++;
       }
-      return sum;
+      return failures;
     };
     const p = {
       pts: Math.round(means.pts * factor + (rng() - 0.5) * 0.27 * means.pts * factor),
@@ -148,6 +148,23 @@ export function probDoubleDouble(means: { pts: number; reb: number; ast: number 
     const cats = [p.pts >= 10, p.reb >= 10, p.ast >= 10].filter(Boolean).length;
     return cats >= 2;
   });
+}
+
+/** Independent product of P(stat ≥ 10). Correlated minutes should beat this. */
+export function probDoubleDoubleIndependent(means: {
+  pts: number;
+  reb: number;
+  ast: number;
+}): number {
+  const pPts = probPointsOver(means.pts, 10, means.pts * 0.27);
+  const pReb = probNbOver(means.reb, REB_DISPERSION, 10);
+  const pAst = probNbOver(means.ast, AST_DISPERSION, 10);
+  const pNone = (1 - pPts) * (1 - pReb) * (1 - pAst);
+  const pOne =
+    pPts * (1 - pReb) * (1 - pAst) +
+    (1 - pPts) * pReb * (1 - pAst) +
+    (1 - pPts) * (1 - pReb) * pAst;
+  return Math.min(0.92, 1 - pNone - pOne);
 }
 
 export function probTripleDouble(means: { pts: number; reb: number; ast: number }): number {

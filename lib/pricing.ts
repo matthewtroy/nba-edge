@@ -203,14 +203,25 @@ export function buildLegsForPlayer(
         deltaPp: Math.round(delta * 1000) / 10,
       });
     }
-    modelP = shrinkModelProbability({
-      sampleP: modelP,
-      market,
-      line,
-      position: ctx.playerPosition,
-      logs: ctx.logs,
-    });
-    if (modelP < 0.05) return;
+    const milestone = market === "dd" || market === "td";
+    if (!milestone) {
+      modelP = shrinkModelProbability({
+        sampleP: modelP,
+        market,
+        line,
+        position: ctx.playerPosition,
+        logs: ctx.logs,
+      });
+    } else {
+      modelP = Math.min(PROBABILITY_CAP, Math.max(0, modelP));
+    }
+    const oddKeyEarly = legOddsLookupKey(ctx.playerName, market, line);
+    const bookEarly =
+      ctx.bestOdds?.get(oddKeyEarly) ??
+      ctx.bestOdds?.get(`${ctx.playerName}|${market}|${line}`) ??
+      ctx.bestOdds?.get(`${normalizePlayerName(ctx.playerName)}|${market}|${line}`);
+    if (!milestone && modelP < 0.05) return;
+    if (milestone && modelP < 0.01 && !bookEarly) return;
     if (market.startsWith("q1")) {
       const hr = q1HitRateLast10(
         displayLogs,
@@ -227,8 +238,10 @@ export function buildLegsForPlayer(
     const oddKey = legOddsLookupKey(ctx.playerName, market, line);
     const displayKey = `${ctx.playerName}|${market}|${line}`;
     const book =
+      bookEarly ??
       ctx.bestOdds?.get(oddKey) ??
-      ctx.bestOdds?.get(displayKey);
+      ctx.bestOdds?.get(displayKey) ??
+      ctx.bestOdds?.get(`${normalizePlayerName(ctx.playerName)}|${market}|${line}`);
 
     let marketP: number | undefined;
     if (book) {
@@ -262,7 +275,8 @@ export function buildLegsForPlayer(
 
     const blended = marketP != null ? blendProbability(modelP, marketP) : modelP;
     const finalP = Math.min(PROBABILITY_CAP, blended);
-    if (finalP < 0.05) return;
+    if (!milestone && finalP < 0.05) return;
+    if (milestone && finalP < 0.01 && !book) return;
 
     const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
     const id = `${ctx.playerId}-${market}-${line}`;
@@ -415,12 +429,21 @@ export function buildLegsForPlayer(
   const comboMeans = { pts: means.pts, reb: means.reb, ast: means.ast };
   const pDd = probDoubleDouble(comboMeans);
   const pTd = probTripleDouble(comboMeans);
-  if (pDd >= 0.03) addLeg("dd", 1, pDd);
-  if (pTd >= 0.03) addLeg("td", 1, pTd);
+  const ddQuoted =
+    ctx.bestOdds?.has(legOddsLookupKey(ctx.playerName, "dd", 1)) ||
+    ctx.bestOdds?.has(`${normalizePlayerName(ctx.playerName)}|dd|1`);
+  const tdQuoted =
+    ctx.bestOdds?.has(legOddsLookupKey(ctx.playerName, "td", 1)) ||
+    ctx.bestOdds?.has(`${normalizePlayerName(ctx.playerName)}|td|1`);
+  if (pDd >= 0.03 || ddQuoted) addLeg("dd", 1, pDd);
+  if (pTd >= 0.03 || tdQuoted) addLeg("td", 1, pTd);
 
   enforceMonotonicModelProbabilities(legs);
 
   return legs.filter(
-    (l) => (l.reasons?.length ?? 0) > 0 || Boolean(l.reasonLine?.trim())
+    (l) =>
+      ((l.market === "dd" || l.market === "td") && (l.bestPrice ?? 0) > 1) ||
+      (l.reasons?.length ?? 0) > 0 ||
+      Boolean(l.reasonLine?.trim())
   );
 }

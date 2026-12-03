@@ -89,9 +89,16 @@ export function AngleBoard({
             onChange={(e) => setStat(e.target.value)}
           >
             <option value="">All</option>
-            {["pts", "reb", "ast", "3pm"].map((m) => (
+            {[
+              ["pts", "pts"],
+              ["reb", "reb"],
+              ["ast", "ast"],
+              ["3pm", "3pm"],
+              ["dd", "Double-double"],
+              ["td", "Triple-double"],
+            ].map(([m, label]) => (
               <option key={m} value={m}>
-                {m}
+                {label}
               </option>
             ))}
           </select>

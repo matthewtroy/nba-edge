@@ -96,6 +96,7 @@ import {
 } from "../lib/absence-projection-adjust.js";
 import { absenceAngleEngineEnabled } from "../lib/absence-angle-config.js";
 import { rawModelProbability } from "../lib/model-prob-from-stats.js";
+import { attachDoubleDoubleAngleTag } from "../lib/dd-td-angle.js";
 
 export interface ModelPlayer extends PlayerProfile {
   gameId: string;
@@ -190,6 +191,7 @@ export function runModel(input: ModelRunInput): {
   }
 
   const picks: PickLeg[] = [];
+  const projectedByPlayer = new Map<string, import("../lib/baseline.js").ProjectedStats>();
   const absenceMetaByPlayer = new Map<string, AbsenceProjectionPlayerMeta>();
   const allCombineLog: import("../lib/injury-combine-log-ui.js").InjuryCombineLogEntry[] =
     [];
@@ -551,6 +553,7 @@ export function runModel(input: ModelRunInput): {
         b2b,
         age: p.age,
       });
+      projectedByPlayer.set(p.id, ctxAdj);
 
       const playerReasons = [...(reasons.get(p.id) ?? [])];
 
@@ -768,6 +771,27 @@ export function runModel(input: ModelRunInput): {
     if (likelyBeneficiaryIds.has(leg.playerId) && !leg.tags.includes("before-the-news")) {
       leg.tags.push("before-the-news");
     }
+  }
+  for (const leg of eligiblePicks) {
+    if (leg.market !== "dd") continue;
+    const meta = absenceMetaByPlayer.get(leg.playerId);
+    if (!meta?.absentPlayerId) continue;
+    const player = input.players.find((p) => p.id === leg.playerId);
+    const logs = logsByPlayer.get(leg.playerId);
+    if (!player || !logs) continue;
+    attachDoubleDoubleAngleTag(leg, {
+      absentId: meta.absentPlayerId,
+      absentName: meta.absentLabel,
+      beneficiaryLogs: logs,
+      logsByPlayer,
+      projected: {
+        pts: projectedByPlayer.get(leg.playerId)?.pts ?? leg.seasonAvg?.pts ?? 0,
+        reb: projectedByPlayer.get(leg.playerId)?.reb ?? leg.seasonAvg?.reb ?? 0,
+        ast: projectedByPlayer.get(leg.playerId)?.ast ?? leg.seasonAvg?.ast ?? 0,
+      },
+      seasonPts: meta.preStats.pts,
+      seasonReb: meta.preStats.reb,
+    });
   }
   if (confirmedByTeam.size) {
     const alerts = confirmedLineupMisses(eligiblePicks, confirmedByTeam, teamIdByPlayer);

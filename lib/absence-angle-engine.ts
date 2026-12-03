@@ -43,6 +43,7 @@ export type AbsenceProjectionPlayerMeta = {
   absenceAdjusted: boolean;
   withoutSampleGames: number;
   absentLabel: string;
+  absentPlayerId?: string;
   reasonSnippet: string;
   preStats: ProjectedStats;
   engineScore?: number;
@@ -655,6 +656,7 @@ export function applyTeamAbsenceProjection(
         absenceAdjusted: false,
         withoutSampleGames: ranked.without.length,
         absentLabel: primaryAbsentLabel,
+        absentPlayerId: ranked.injury.playerId,
         reasonSnippet: snippet,
         preStats: { ...cur },
         volumeLine: snippet,
@@ -727,6 +729,7 @@ export function applyTeamAbsenceProjection(
         absenceAdjusted: false,
         withoutSampleGames: without.length,
         absentLabel: primaryAbsentLabel,
+        absentPlayerId: ranked.injury.playerId,
         reasonSnippet: snippet,
         preStats,
         volumeLine: snippet,
@@ -745,6 +748,7 @@ export function applyTeamAbsenceProjection(
       absenceAdjusted: true,
       withoutSampleGames: without.length,
       absentLabel: primaryAbsentLabel,
+      absentPlayerId: ranked.injury.playerId,
       reasonSnippet: snippet,
       preStats,
       engineScore: engineStrengthScore(ranked.lifts),

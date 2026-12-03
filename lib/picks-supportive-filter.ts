@@ -8,5 +8,10 @@ export function legHasSupportiveReason(leg: PickLeg): boolean {
 
 /** UI + builders: drop legs with zero supportive reasons (Q1 exempt). */
 export function filterPicksWithSupportiveReasons(picks: PickLeg[]): PickLeg[] {
-  return picks.filter((leg) => leg.market.startsWith("q1") || legHasSupportiveReason(leg));
+  return picks.filter(
+    (leg) =>
+      leg.market.startsWith("q1") ||
+      ((leg.market === "dd" || leg.market === "td") && (leg.bestPrice ?? 0) > 1) ||
+      legHasSupportiveReason(leg)
+  );
 }

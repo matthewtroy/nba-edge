@@ -17,6 +17,14 @@ export function statValue(log: PlayerGameLog, market: Market): number | null {
       return log.q1Reb ?? null;
     case "q1ast":
       return log.q1Ast ?? null;
+    case "dd": {
+      const cats = [log.pts >= 10, log.reb >= 10, log.ast >= 10].filter(Boolean).length;
+      return cats >= 2 ? 1 : 0;
+    }
+    case "td": {
+      const cats = [log.pts >= 10, log.reb >= 10, log.ast >= 10].filter(Boolean).length;
+      return cats >= 3 ? 1 : 0;
+    }
     default:
       return null;
   }

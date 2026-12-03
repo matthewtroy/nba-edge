@@ -12,6 +12,7 @@ export const NEWS_ODDS_MARKETS = [
   "player_rebounds",
   "player_threes",
   "player_double_double",
+  "player_triple_double",
 ] as const;
 
 export type NewsOddsQuote = {
