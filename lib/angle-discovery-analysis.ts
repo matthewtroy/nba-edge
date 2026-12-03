@@ -1,17 +1,12 @@
 import fs from "fs";
 import { backtest17SlateDates } from "./backtest-slate-range.js";
 import { BACKTEST_REPO_ROOT } from "./backtest-data-read.js";
-import { pitInjurySnapshotForSlate } from "./backtest-pit-injuries.js";
-import {
-  applyPlaybookTagsOffline,
-  rosterIdsByTeamOnSlate,
-} from "./playbook-offline-pool.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { injuriesForAngleDiscovery } from "./angle-discovery-injuries.js";
+import { rosterIdsByTeamOnSlate } from "./playbook-offline-pool.js";
 import {
   bootstrapStemPicksFromHistoryOdds,
   picksFromHistoryOddsMap,
 } from "./offline-slate-bootstrap.js";
-import { readHistoryInjuries } from "./history-odds-map.js";
 import { readHistorySlate } from "./history-slate.js";
 import type { InjuryEntry } from "./types.js";
 import { buildPitLogsMap, assertPointInTimeInputs } from "./point-in-time-audit.js";
@@ -25,7 +20,6 @@ import { historyLegsFromData } from "./model-calibration-offline.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import { gameLogCachePath, loadGameLogCache } from "./game-log-cache.js";
 import { fromDataBranch } from "./model-calibration-offline.js";
-import { buildAngleFirstContext } from "./angle-first-official.js";
 import {
   applyBacktestPlaybookArm,
   clearBacktestArmOverrides,
@@ -35,6 +29,7 @@ import { discoveryHoldoutSplit } from "./angle-discovery-split.js";
 import { discoveryBestAuPrice } from "./angle-discovery-price.js";
 import {
   angleFamiliesForDiscoveryLegMerged,
+  priceTagFamilies,
   auBookSpreadFromHistory,
   isSubSliceOf,
   legPoolKey,
@@ -57,6 +52,8 @@ import {
   ANGLE_DISCOVERY_MISSING_CAUSES,
   assertRequestedBaseFamiliesPresent,
 } from "./angle-discovery-requested.js";
+import { absenceMetaForLeg } from "./angle-discovery-injuries.js";
+import { focusFamilySections, formatFocusMarkdown } from "./angle-discovery-focus.js";
 
 export type AngleDiscoveryReport = {
   generatedAt: string;
@@ -75,14 +72,9 @@ export type AngleDiscoveryReport = {
   priceBandView: PriceBandSlice[];
   nearMissPerSlate: PerSlateRoiRow[];
   nearMissFamily: string;
+  focusMarkdown: string;
 };
 
-function pitInjuriesFast(dataRoot: string, date: string): InjuryEntry[] | null {
-  const hist = readHistoryInjuries<InjuryEntry[]>(dataRoot, date);
-  if (hist?.length) return hist;
-  const pit = pitInjurySnapshotForSlate(BACKTEST_REPO_ROOT, date);
-  return pit.ok ? pit.injuries : null;
-}
 
 function settleLegResult(
   date: string,
@@ -150,6 +142,12 @@ export function runAngleDiscoveryAnalysis(
   const holdoutSet = new Set(holdout);
   const cache = loadCache(dataRoot);
   const historyLegs = historyLegsFromData();
+  const historyLegsByDate = new Map<string, import("./types.js").HistoryLeg[]>();
+  for (const h of historyLegs) {
+    const arr = historyLegsByDate.get(h.date) ?? [];
+    arr.push(h);
+    historyLegsByDate.set(h.date, arr);
+  }
   const logsByPlayer = new Map(
     Object.entries(cache)
       .filter(([, v]) => v?.logs?.length)
@@ -172,8 +170,6 @@ export function runAngleDiscoveryAnalysis(
   applyBacktestPlaybookArm();
   try {
     for (const date of slateDates) {
-      const injuries = pitInjuriesFast(dataRoot, date);
-      if (!injuries) continue;
       const historyOdds = readHistoryOddsMap(dataRoot, date);
       if (!historyOdds?.size) continue;
       const slate = readHistorySlate(dataRoot, date);
@@ -192,6 +188,13 @@ export function runAngleDiscoveryAnalysis(
       const slateGameIds = new Set(slate.map((g) => g.id));
       const pitLogs = buildPitLogsMap(logsByPlayer, date, slateGameIds);
       const stems = bootstrapStemPicksFromHistoryOdds(poolInput);
+      const injuries = injuriesForAngleDiscovery({
+        dataRoot,
+        date,
+        picks: stems,
+        slate,
+      });
+      if (!injuries) continue;
       const rosterIdsByTeam = rosterIdsByTeamOnSlate(slate, BACKTEST_REPO_ROOT);
       const detectInput = {
         injuries,
@@ -207,31 +210,11 @@ export function runAngleDiscoveryAnalysis(
       const playsEngine = situationPlaysByPlayer(detectPlaybookSituations(detectInput));
       setAbsenceAngleEngineOverride(false);
       const playsLegacy = situationPlaysByPlayer(detectPlaybookSituations(detectInput));
-      const stemTagged = applyPlaybookTagsOffline({
-        picks: stems,
-        injuries,
-        logsByPlayer: pitLogs,
-        slate,
-        rootDir: BACKTEST_REPO_ROOT,
-        slateDate: date,
-      });
-      for (const s of stemTagged) {
-        const play = playbookPlayFromLeg(s);
-        if (!play) continue;
-        const arr = playsLegacy.get(s.playerId) ?? [];
-        if (!arr.includes(play)) arr.push(play);
-        playsLegacy.set(s.playerId, arr);
-      }
       setAbsenceAngleEngineOverride(null);
 
       const picks = picksStem.map((p) => structuredClone(p));
       for (const leg of picks) auBookSpreadFromHistory(leg, historyOdds);
 
-      const ctx = buildAngleFirstContext({
-        picks,
-        injuries,
-        logsByPlayer: pitLogs,
-      });
       const pitCheck = assertPointInTimeInputs({
         slateDate: date,
         slate,
@@ -244,28 +227,62 @@ export function runAngleDiscoveryAnalysis(
       }
 
       const firstIds = firstRungIds(picks);
+      const familyCache = new Map<string, string[]>();
+      const metaCache = new Map<string, ReturnType<typeof absenceMetaForLeg>>();
+      const settleCache = new Map<string, "hit" | "miss" | null>();
+      const dayHistory = historyLegsByDate.get(date) ?? [];
 
       for (const leg of picks) {
         const priced = discoveryBestAuPrice(leg, historyOdds);
         if (!priced) continue;
-        const result = settleLegResult(date, leg, historyLegs, logsByPlayer);
+        let result = settleCache.get(leg.id);
+        if (result === undefined) {
+          result = settleLegResult(date, leg, dayHistory, logsByPlayer);
+          settleCache.set(leg.id, result);
+        }
         if (!result) continue;
         const implied = 1 / priced.price;
         const hit = result === "hit";
         const profit = hit ? priced.price - 1 : -1;
-        const families = angleFamiliesForDiscoveryLegMerged({
-          leg,
-          ctx,
-          impliedFromPrice: implied,
-          settledPrice: priced.price,
-          enginePlays: playsEngine.get(leg.playerId),
-          legacyPlays: playsLegacy.get(leg.playerId),
-          slate,
-          slateDate: date,
-          slateGameIds,
-          logsByPlayer: pitLogs,
-          injuries,
-        });
+        const meta =
+          metaCache.get(leg.playerId) ??
+          absenceMetaForLeg({
+            leg,
+            injuries,
+            picks,
+            slate,
+            logsByPlayer: pitLogs,
+            slateDate: date,
+          });
+        metaCache.set(leg.playerId, meta);
+        const coreKey = `${leg.playerId}|${leg.market}`;
+        let coreFamilies = familyCache.get(coreKey);
+        if (!coreFamilies) {
+          const merged = angleFamiliesForDiscoveryLegMerged({
+            leg,
+            picks,
+            ctx: { picks, injuries, logsByPlayer: pitLogs },
+            impliedFromPrice: implied,
+            settledPrice: priced.price,
+            enginePlays: playsEngine.get(leg.playerId),
+            legacyPlays: playsLegacy.get(leg.playerId),
+            slate,
+            slateDate: date,
+            slateGameIds,
+            logsByPlayer: pitLogs,
+            injuries,
+          });
+          coreFamilies = merged.filter(
+            (f) => !f.startsWith("price_") && f !== "line_gap_model"
+          );
+          familyCache.set(coreKey, coreFamilies);
+        }
+        const families = [
+          ...new Set([
+            ...coreFamilies,
+            ...priceTagFamilies(leg, implied, priced.price),
+          ]),
+        ];
         for (const family of families) {
             const key = legPoolKey(leg, date);
             const split = discoverySet.has(date) ? "discovery" : "holdout";
@@ -285,6 +302,9 @@ export function runAngleDiscoveryAnalysis(
               bookie: priced.bookie,
               playerId: leg.playerId,
               firstRung: firstIds.has(leg.id),
+              market: leg.market,
+              starterAbsent: meta.starterAbsent,
+              absencePhase: meta.absencePhase,
             });
         }
       }
@@ -335,6 +355,13 @@ export function runAngleDiscoveryAnalysis(
     discoverySet
   );
 
+  const focusSections = focusFamilySections(
+    legRows,
+    ["abs_engine_R1", "abs_engine_R2", "opp_absence"],
+    discoverySet
+  );
+  const focusMarkdown = formatFocusMarkdown(focusSections);
+
   return {
     generatedAt: new Date().toISOString(),
     slateCount: slateDates.length,
@@ -352,5 +379,6 @@ export function runAngleDiscoveryAnalysis(
     priceBandView: summarizePriceBandView(legRows, discoverySet, holdoutSet),
     nearMissPerSlate,
     nearMissFamily: NEAR_MISS_FAMILY,
+    focusMarkdown,
   };
 }

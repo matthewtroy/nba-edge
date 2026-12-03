@@ -9,6 +9,9 @@ export type LegRow = {
   bookie: string;
   playerId: string;
   firstRung: boolean;
+  market: string;
+  starterAbsent: boolean;
+  absencePhase: "new" | "established" | "none";
 };
 
 export type PriceBandSlice = {

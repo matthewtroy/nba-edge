@@ -1,6 +1,6 @@
 import type { PickLeg, PlayerGameLog, SlateGame } from "./types.js";
 import { filterLogsPointInTime } from "./point-in-time-audit.js";
-import { isOutOrDoubtful } from "./injury-match.js";
+import { injuryOnOpponent } from "./angle-discovery-injuries.js";
 import type { InjuryEntry } from "./types.js";
 
 function gameForLeg(slate: SlateGame[], leg: PickLeg): SlateGame | undefined {
@@ -33,6 +33,7 @@ function statAtLine(leg: PickLeg, g: PlayerGameLog): boolean {
 
 export function discoveryContextFamilies(input: {
   leg: PickLeg;
+  picks: PickLeg[];
   slate: SlateGame[];
   slateDate: string;
   slateGameIds: Set<string>;
@@ -43,13 +44,9 @@ export function discoveryContextFamilies(input: {
   const game = gameForLeg(input.slate, input.leg);
   if (!game) return out;
 
-  if (opponentAbsenceFamily(input.leg, input.injuries, input.leg.opponent)) {
+  if (opponentAbsenceFamily(input.leg, input.injuries, input.leg.opponent, input.picks, input.slate)) {
     out.push("context_matchup");
   }
-  if (input.leg.tags.includes("Pecking order block")) {
-    out.push("context_pecking_block");
-  }
-
   const total = game.consensusTotal ?? game.total;
   const spread = game.consensusSpread ?? game.spread;
   out.push("context_game_total");
@@ -89,11 +86,9 @@ export function discoveryContextFamilies(input: {
 export function opponentAbsenceFamily(
   leg: PickLeg,
   injuries: InjuryEntry[],
-  opponentTeam: string
+  opponentTeam: string,
+  picks: PickLeg[],
+  slate: SlateGame[]
 ): boolean {
-  return injuries.some(
-    (i) =>
-      isOutOrDoubtful(i.status) &&
-      (i.teamName === opponentTeam || i.teamName?.trim() === opponentTeam)
-  );
+  return injuryOnOpponent(injuries, opponentTeam, picks, slate);
 }

@@ -78,4 +78,33 @@ describe("angle discovery PIT + split", () => {
     expect(report.slateCount).toBe(1);
     expect(report.totalLegRows).toBeGreaterThan(50);
   }, 120_000);
+
+  it("discovery and holdout both emit every base family (mini PIT window)", () => {
+    const dataRoot = path.join(__dirname, "../../public/data");
+    const mini = [
+      "2026-10-24",
+      "2026-10-25",
+      "2026-10-31",
+      "2026-11-28",
+      "2026-11-29",
+    ];
+    const report = runAngleDiscoveryAnalysis(dataRoot, mini, {
+      requireBaseFamilies: false,
+    });
+    const splitFamilies = REQUESTED_BASE_FAMILIES.filter(
+      (f) => f !== "returning_fade"
+    );
+    for (const f of splitFamilies) {
+      const row = report.baseFamilyCounts.find((x) => x.family === f);
+      expect(row?.discovery ?? 0, `${f} discovery`).toBeGreaterThan(0);
+      expect(row?.holdout ?? 0, `${f} holdout`).toBeGreaterThan(0);
+    }
+    const returning = report.baseFamilyCounts.find(
+      (x) => x.family === "returning_fade"
+    );
+    expect(
+      (returning?.discovery ?? 0) + (returning?.holdout ?? 0),
+      "returning_fade"
+    ).toBeGreaterThan(0);
+  }, 240_000);
 });

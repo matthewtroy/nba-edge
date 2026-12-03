@@ -66,6 +66,11 @@ export const ANGLE_DISCOVERY_MISSING_CAUSES: { family: string; cause: string }[]
     family: "context game lines (total, spread, rest, B2B, home/away)",
     cause: "Slate game context families were not implemented in `angleFamiliesForLeg` (only pecking/matchup from angle-first).",
   },
+  {
+    family: "holdout abs_engine_* / opp_absence = 0",
+    cause:
+      "`pitInjuriesFast` in `lib/angle-discovery-analysis.ts` (prior L80–85) preferred `history/<date>/injuries.json` when `length>0` but those rows lack `teamName`; `teamOut` / `opponentAbsenceFamily` in `lib/angle-discovery-families.ts` L118–122 compared `inj.teamName===leg.team` so holdout never labeled. Discovery slates without history injuries used PIT snapshot (named teams) → skewed splits.",
+  },
 ];
 
 export function priceBandFamily(price: number): RequestedBaseFamily {
@@ -78,15 +83,25 @@ export function priceBandFamily(price: number): RequestedBaseFamily {
 export function assertRequestedBaseFamiliesPresent(
   rowCounts: Map<string, { discovery: number; holdout: number }>
 ): void {
-  const missing: string[] = [];
+  const missingTotal: string[] = [];
+  const missingDiscovery: string[] = [];
+  const missingHoldout: string[] = [];
   for (const f of REQUESTED_BASE_FAMILIES) {
     const c = rowCounts.get(f);
-    const n = (c?.discovery ?? 0) + (c?.holdout ?? 0);
-    if (n < 1) missing.push(f);
+    const d = c?.discovery ?? 0;
+    const h = c?.holdout ?? 0;
+    if (d + h < 1) missingTotal.push(f);
+    if (d < 1) missingDiscovery.push(f);
+    if (h < 1) missingHoldout.push(f);
   }
-  if (missing.length) {
+  if (missingTotal.length) {
     throw new Error(
-      `angle discovery: requested base families with 0 legs: ${missing.join(", ")}`
+      `angle discovery: requested base families with 0 legs: ${missingTotal.join(", ")}`
+    );
+  }
+  if (missingDiscovery.length || missingHoldout.length) {
+    throw new Error(
+      `angle discovery: requested base families with 0 legs in a split — discovery: ${missingDiscovery.join(", ") || "ok"}; holdout: ${missingHoldout.join(", ") || "ok"}`
     );
   }
 }

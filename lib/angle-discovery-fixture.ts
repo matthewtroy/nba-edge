@@ -229,6 +229,7 @@ export function familiesEmittedOnFixtureSlate(): Set<string> {
     });
     const families = angleFamiliesForDiscoveryLeg({
       leg: row.leg,
+      picks: legs.map((x) => x.leg),
       ctx,
       engineTagged: row.engine,
       impliedFromPrice: 1 / row.price,

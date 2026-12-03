@@ -1,12 +1,11 @@
 import type { InjuryEntry, PickLeg, SlateGame } from "./types.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
-import { classifyLegAngleFirst, type AngleFirstContext } from "./angle-first-official.js";
+import type { AngleFirstContext } from "./angle-first-official.js";
 import { BOOKIE_DISAGREEMENT_TAG } from "./leg-rules/bookie-disagreement.js";
-import {
-  discoveryContextFamilies,
-  opponentAbsenceFamily,
-} from "./angle-discovery-context.js";
+import { discoveryContextFamilies, opponentAbsenceFamily } from "./angle-discovery-context.js";
+import { injuryOnTeam } from "./angle-discovery-injuries.js";
+import { peckingVerdictForLeg } from "./pecking-order.js";
 import { priceBandFamily } from "./angle-discovery-requested.js";
 import { DISCOVERY_AU_BOOKMAKERS } from "./angle-discovery-price.js";
 import { historyQuotePrice, type HistoryOddsQuote } from "./history-odds-quote.js";
@@ -36,7 +35,7 @@ function auPrices(leg: PickLeg): number[] {
   return out;
 }
 
-function priceTagFamilies(
+export function priceTagFamilies(
   leg: PickLeg,
   impliedFromPrice: number,
   settledPrice: number
@@ -80,6 +79,7 @@ function playsForLeg(
 /** One leg: shared context/price/stat plus engine + legacy absence plays. */
 export function angleFamiliesForDiscoveryLegMerged(input: {
   leg: PickLeg;
+  picks: PickLeg[];
   ctx: AngleFirstContext;
   impliedFromPrice: number;
   settledPrice: number;
@@ -93,6 +93,7 @@ export function angleFamiliesForDiscoveryLegMerged(input: {
 }): AngleFamilyId[] {
   const sharedOn = {
     leg: input.leg,
+    picks: input.picks,
     ctx: input.ctx,
     engineTagged: false,
     impliedFromPrice: input.impliedFromPrice,
@@ -115,10 +116,11 @@ export function angleFamiliesForDiscoveryLegMerged(input: {
       out.add("volume_role");
     }
   }
-  const teamOut = input.injuries.some(
-    (i) =>
-      (i.teamName === input.leg.team || i.teamName?.trim() === input.leg.team) &&
-      /out|doubt/i.test(i.status)
+  const teamOut = injuryOnTeam(
+    input.injuries,
+    input.leg.team,
+    input.picks,
+    input.slate
   );
   if (teamOut) {
     const absPlay =
@@ -181,6 +183,7 @@ export function angleFamiliesForDiscoveryLegMerged(input: {
 /** All angle family labels for discovery (pool legs + situation map). */
 export function angleFamiliesForDiscoveryLeg(input: {
   leg: PickLeg;
+  picks: PickLeg[];
   ctx: AngleFirstContext;
   engineTagged: boolean;
   impliedFromPrice: number;
@@ -208,22 +211,27 @@ export function angleFamiliesForDiscoveryLeg(input: {
   }
   if (
     !input.engineTagged &&
-    opponentAbsenceFamily(input.leg, input.injuries, input.leg.opponent)
+    opponentAbsenceFamily(input.leg, input.injuries, input.leg.opponent, input.picks, input.slate)
   ) {
     out.add("opp_absence");
   }
 
-  const cls = classifyLegAngleFirst(input.leg, input.ctx);
-  for (const a of cls.angles) {
-    const k = a.kind.toUpperCase();
-    if (k === "ABSENCE") out.add("volume_absence");
-    if (k === "ROLE") out.add("volume_role");
-    if (k === "MATCHUP") out.add("context_matchup");
+  const pecking = peckingVerdictForLeg(
+    input.leg,
+    {
+      picks: input.picks,
+      injuries: input.injuries,
+      logsByPlayer: input.logsByPlayer,
+    },
+    { leg: input.leg }
+  );
+  if (pecking.blocked || input.leg.tags.includes("Pecking order block")) {
+    out.add("context_pecking_block");
   }
-  if (cls.peckingBlocked) out.add("context_pecking_block");
 
   for (const tag of discoveryContextFamilies({
     leg: input.leg,
+    picks: input.picks,
     slate: input.slate,
     slateDate: input.slateDate,
     slateGameIds: input.slateGameIds,
@@ -299,6 +307,7 @@ export function angleFamiliesForLeg(input: {
 }): AngleFamilyId[] {
   return angleFamiliesForDiscoveryLeg({
     ...input,
+    picks: [input.leg],
     settledPrice: 2,
     slate: [],
     slateDate: "1970-01-01",
