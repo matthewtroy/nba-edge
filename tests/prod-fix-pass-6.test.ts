@@ -73,6 +73,7 @@ function leg(over: Partial<PickLeg>): PickLeg {
     fairPrice: 2,
     probability: 0.5,
     bookiePrices: {},
+    tags: ["playbook:R3"],
     ...over,
   } as PickLeg;
 }
@@ -116,7 +117,7 @@ describe("item 1: Singles = Value rule at the publish freeze", () => {
   it("card publish freeze wins; else the pinned pre-tip commit; else picks on disk", () => {
     const current = [leg({ bookiePrices: { TAB: 2.5 } })];
     const preTip = [leg({ id: "p2-pts-20", playerId: "p2", bookiePrices: { TAB: 2.5 } })];
-    const cardSingles = freezeValueSingles([leg({ id: "p3-pts-20", playerId: "p3", bookiePrices: { TAB: 9 } })]);
+    const cardSingles = freezeValueSingles([leg({ id: "p3-pts-20", playerId: "p3", bookiePrices: { TAB: 2.5 } })]);
     const load = (c: string) => (c === "abc1234" ? preTip : null);
     const meta = { reasonsFrozenFrom: { commit: "abc1234", committedAt: "", firstTipAt: "" } };
 
@@ -151,10 +152,11 @@ describe("item 1: Singles = Value rule at the publish freeze", () => {
   it("26 Nov frozen pre-tip copy (81fb442) yields exact-line value singles", () => {
     const singles = freezeValueSingles(valueFx.picks);
     expect(valueFx.commit.startsWith("81fb442")).toBe(true);
-    expect(singles).toHaveLength(377);
+    expect(singles.length).toBeLessThanOrEqual(10);
+    expect(singles.every((s) => s.price >= 1.5 && s.price <= 6)).toBe(true);
     expect(singles.every((s) => s.bookie !== "bet365" && !s.market.startsWith("q1"))).toBe(true);
     expect(singles.every((s) => s.price >= s.fairPrice * 1.08)).toBe(true);
-    expect(new Set(singles.map((s) => `${s.playerId}:${s.market}:${s.line}`)).size).toBe(377);
+    expect(new Set(singles.map((s) => `${s.playerId}:${s.market}:${s.line}`)).size).toBe(singles.length);
   });
 });
 

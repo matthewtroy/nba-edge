@@ -37,6 +37,16 @@ export function formatMilestoneAbsenceEvidence(input: {
   return `${input.absentName} out: ${input.beneficiaryName} ${mins.toFixed(0)} min, ${pts.toFixed(1)} pts, ${reb.toFixed(1)} reb without him (season ${input.seasonPts.toFixed(1)} / ${input.seasonReb.toFixed(1)})`;
 }
 
+export const TD_ANGLE_TAG = "td-angle";
+
+/** Triple-double needs a lift in pts, reb, and ast together. */
+export function tripleComponentsLifted(lifts: VolumeLifts): boolean {
+  const pts = lifts.pts > T.minPtsUsageLift || lifts.usage > T.minPtsUsageLift;
+  const reb = lifts.reb > T.minRebLift;
+  const ast = lifts.ast > T.minAstLift;
+  return pts && reb && ast;
+}
+
 export function attachDoubleDoubleAngleTag(
   leg: PickLeg,
   input: {
@@ -49,19 +59,27 @@ export function attachDoubleDoubleAngleTag(
     seasonReb: number;
   }
 ): boolean {
-  if (leg.market !== "dd") return false;
+  if (leg.market !== "dd" && leg.market !== "td") return false;
   const lifts = computeVolumeLifts({
     beneficiaryLogs: input.beneficiaryLogs,
     absentId: input.absentId,
     logsByPlayer: input.logsByPlayer,
     playerId: leg.playerId,
   });
-  if (!lifts || !milestoneDualLiftOk(lifts, input.projected)) return false;
+  if (!lifts) return false;
+  if (leg.market === "td") {
+    if (!tripleComponentsLifted(lifts)) return false;
+  } else if (!milestoneDualLiftOk(lifts, input.projected)) {
+    return false;
+  }
   const samples = absenceSamples(input.beneficiaryLogs, input.absentId, input.logsByPlayer);
   const without = samples?.without ?? [];
   if (!without.length) return false;
-  if (!leg.tags.includes(DD_ANGLE_TAG)) leg.tags.push(DD_ANGLE_TAG);
-  if (!leg.tags.some((t) => t.startsWith("playbook:"))) leg.tags.push("playbook:R2");
+  const angleTag = leg.market === "td" ? TD_ANGLE_TAG : DD_ANGLE_TAG;
+  if (!leg.tags.includes(angleTag)) leg.tags.push(angleTag);
+  if (!leg.tags.some((t) => t.startsWith("playbook:"))) {
+    leg.tags.push(leg.market === "td" ? "playbook:R6" : "playbook:R2");
+  }
   const evidence = formatMilestoneAbsenceEvidence({
     absentName: input.absentName,
     beneficiaryName: leg.playerName,

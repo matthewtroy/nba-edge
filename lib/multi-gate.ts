@@ -32,6 +32,7 @@ import {
   type ShownBookieLegQualifies,
 } from "./multi-shown-bookie.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { clearsMinutesFloor } from "./capped-starter-minutes.js";
 import {
   LONGSHOT_COMBINED_MIN,
   LONGSHOT_LEG_PRICE_MAX,
@@ -300,7 +301,7 @@ function checkTypeRules(
       issues.push("Best SGM: leg fails starter/main-line eligibility");
     }
     for (const leg of legs) {
-      if ((leg.projectedMinutes ?? 0) < 24) {
+      if (!clearsMinutesFloor(leg, 24)) {
         issues.push(`Best SGM: ${leg.playerName} projected ${(leg.projectedMinutes ?? 0).toFixed(0)} min (<24)`);
       }
     }

@@ -13,6 +13,8 @@ import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { cappedStarterProductionOk, clearsMinutesFloor } from "./capped-starter-minutes.js";
+import { qualifiesPlaybookMainStarterSlot } from "./playbook-official-eligibility.js";
 
 const ABSENCE_MAIN_PLAYS = new Set(["R1", "R4", "R2"]);
 
@@ -23,13 +25,15 @@ const ABSENCE_MAIN_PLAYS = new Set(["R1", "R4", "R2"]);
 export function mainPlayAbsenceException(leg: PickLeg): boolean {
   const play = playbookPlayFromLeg(leg);
   if (!play || !ABSENCE_MAIN_PLAYS.has(play)) return false;
-  if ((leg.projectedMinutes ?? 0) < 18) return false;
+  if (!clearsMinutesFloor(leg, 18)) return false;
   if (leg.bestPrice == null || !(leg.fairPrice > 1)) return false;
   return leg.bestPrice + 1e-9 >= leg.fairPrice * 1.1;
 }
 
 function mainPlayStarterOrAbsence(leg: PickLeg): boolean {
   if (leg.starter === true && leg.starterEligible === true) return true;
+  if (cappedStarterProductionOk(leg)) return true;
+  if (qualifiesPlaybookMainStarterSlot(leg)) return true;
   return mainPlayAbsenceException(leg);
 }
 
@@ -68,7 +72,7 @@ export function gateLineViolation(
       }
       return `${leg.playerName}: not a starter (24+ min, 4/5 ESPN starts)`;
     }
-  } else if (!leg.starterEligible) {
+  } else if (!leg.starterEligible && !cappedStarterProductionOk(leg)) {
     return `${leg.playerName}: not a starter (24+ min, 4/5 ESPN starts)`;
   }
   if (allowQ1) {
@@ -172,7 +176,7 @@ export function qualifiesMainPlayLegRelaxed(leg: PickLeg, bookie?: string): bool
 
 export function qualifiesCrossBoostLeg(leg: PickLeg, bookie?: string): boolean {
   return (
-    leg.starterEligible === true &&
+    (leg.starterEligible === true || cappedStarterProductionOk(leg)) &&
     isSgmMainLine(leg.market, leg.line) &&
     !isQ1Market(leg.market) &&
     legBookiePriceInBand(leg, bookie, 1.35, 2.5) &&
@@ -190,8 +194,8 @@ export function qualifiesQ1MultiLeg(leg: PickLeg): boolean {
 }
 
 export function qualifiesLongshotLeg(leg: PickLeg): boolean {
-  if (!leg.starterEligible) return false;
-  if ((leg.projectedMinutes ?? 0) < 24) return false;
+  if (!leg.starterEligible && !cappedStarterProductionOk(leg)) return false;
+  if (!clearsMinutesFloor(leg, 24)) return false;
   const special =
     leg.market === "dd" ||
     leg.market === "td" ||

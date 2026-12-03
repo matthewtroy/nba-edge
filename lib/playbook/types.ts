@@ -8,6 +8,8 @@ export type PlaybookSituation = {
   causePlayerIds: string[];
   beneficiaryPlayerIds: string[];
   evidence: string[];
+  /** When set, the situation tags only these markets. */
+  markets?: string[];
 };
 
 export type PlaybookLegMeta = {

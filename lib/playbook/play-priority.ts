@@ -58,6 +58,7 @@ export function matchingPlaysForPick(
     if (s.gameId && pick.gameId !== s.gameId) continue;
     if (pick.team !== s.team) continue;
     if (!s.beneficiaryPlayerIds.includes(pick.playerId)) continue;
+    if (s.markets && !s.markets.includes(pick.market)) continue;
     if (!marketMatchesPlay(pick.market, s.play)) continue;
     if (
       s.play === "R7" &&
@@ -85,7 +86,8 @@ export function bestPlayForPick(
       s.play === play &&
       s.beneficiaryPlayerIds.includes(pick.playerId) &&
       (!s.gameId || s.gameId === pick.gameId) &&
-      s.team === pick.team
+      s.team === pick.team &&
+      (!s.markets || s.markets.includes(pick.market))
   );
   return { play, situation };
 }

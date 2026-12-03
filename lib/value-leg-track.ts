@@ -1,10 +1,12 @@
 import type { PickLeg } from "./types.js";
 import type { LegTier } from "./leg-tier.js";
 import { freezeLegTier } from "./leg-tier.js";
-import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
+import { builderLegStrength } from "./builder-leg-eligibility.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { bestExactLineAuPriceExBet365 } from "./best-line-bookie.js";
+import { legBestMyBookieQuote, myBookieFeedKeys } from "./my-bookies.js";
+import { DD_ANGLE_TAG, TD_ANGLE_TAG } from "./dd-td-angle.js";
 import type { CardLegResult } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
 
@@ -13,6 +15,9 @@ const Q1_MARKETS = new Set(["q1pts", "q1reb", "q1ast"]);
 /** Singles rule: best AU price (ex bet365) at least fair × 1.08. */
 export const VALUE_SINGLE_MIN_EDGE = 1.08;
 export const VALUE_SINGLE_STAKE_UNITS = 1;
+export const VALUE_SINGLE_PRICE_MIN = 1.5;
+export const VALUE_SINGLE_PRICE_MAX = 6;
+export const VALUE_SINGLE_MAX = 10;
 
 export function bestAuPriceExBet365(
   leg: Pick<PickLeg, "bookiePrices" | "bestBookie" | "bestPrice">
@@ -52,33 +57,63 @@ function singlesSupportiveOk(leg: PickLeg): boolean {
   return legHasSupportiveReason(leg);
 }
 
-/** Value singles from a frozen picks copy; one per player/market/line. */
+function milestoneComponentsOk(leg: PickLeg): boolean {
+  if (leg.market !== "dd" && leg.market !== "td") return true;
+  if (leg.market === "dd") return leg.tags.includes(DD_ANGLE_TAG);
+  return leg.tags.includes(TD_ANGLE_TAG);
+}
+
+function valueSingleQuote(leg: PickLeg): { price: number; bookie: string } | null {
+  const mine = legBestMyBookieQuote(leg.bookiePrices);
+  if (!mine) return null;
+  if (mine.price + 1e-9 < VALUE_SINGLE_PRICE_MIN || mine.price > VALUE_SINGLE_PRICE_MAX + 1e-9) {
+    return null;
+  }
+  if (!(leg.fairPrice > 1) || mine.price + 1e-9 < leg.fairPrice * VALUE_SINGLE_MIN_EDGE) return null;
+  const keys = new Set(myBookieFeedKeys(mine.bookie).map((k) => k.toLowerCase()));
+  let bookie = mine.bookie;
+  for (const [raw, price] of Object.entries(leg.bookiePrices ?? {})) {
+    if (price !== mine.price || !keys.has(raw.toLowerCase())) continue;
+    bookie = raw;
+    break;
+  }
+  return { price: mine.price, bookie };
+}
+
+/** Value singles from a frozen picks copy; one per player/market/line, at most 10. */
 export function freezeValueSingles(picks: PickLeg[]): FrozenValueSingle[] {
   const seen = new Set<string>();
-  const out: FrozenValueSingle[] = [];
+  const ranked: { leg: PickLeg; quote: { price: number; bookie: string } }[] = [];
   for (const leg of picks) {
-    if (!isValueSingle(leg) || !singlesSupportiveOk(leg)) continue;
-    const best = bestAuPriceExBet365(leg);
-    if (!best) continue;
-    if (playbookPlayFromLeg(leg) && !qualifiesCardBuilderLeg(leg, best.bookie)) continue;
+    if (Q1_MARKETS.has(leg.market) || !singlesSupportiveOk(leg)) continue;
+    if (!playbookPlayFromLeg(leg) || !milestoneComponentsOk(leg)) continue;
+    const quote = valueSingleQuote(leg);
+    if (!quote) continue;
     const key = `${leg.playerId}:${leg.market}:${leg.line}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({
-      id: leg.id,
-      playerId: leg.playerId,
-      playerName: leg.playerName,
-      gameId: leg.gameId,
-      market: leg.market,
-      line: leg.line,
-      price: best.price,
-      bookie: best.bookie,
-      fairPrice: leg.fairPrice,
-      probability: leg.probability,
-      legTier: freezeLegTier(leg, best.bookie),
-    });
+    ranked.push({ leg, quote });
   }
-  return out;
+  ranked.sort((a, b) => {
+    const strength = builderLegStrength(b.leg) - builderLegStrength(a.leg);
+    if (strength !== 0) return strength;
+    const edgeA = a.quote.price / a.leg.fairPrice;
+    const edgeB = b.quote.price / b.leg.fairPrice;
+    return edgeB - edgeA;
+  });
+  return ranked.slice(0, VALUE_SINGLE_MAX).map(({ leg, quote }) => ({
+    id: leg.id,
+    playerId: leg.playerId,
+    playerName: leg.playerName,
+    gameId: leg.gameId,
+    market: leg.market,
+    line: leg.line,
+    price: quote.price,
+    bookie: quote.bookie,
+    fairPrice: leg.fairPrice,
+    probability: leg.probability,
+    legTier: freezeLegTier(leg, quote.bookie),
+  }));
 }
 
 export interface ValueLegRow {

@@ -757,7 +757,6 @@ export function runModel(input: ModelRunInput): {
     const ramp = rampSentenceByPlayer.get(leg.playerId);
     if (ramp) {
       if (!leg.tags.includes(RAMP_TAG)) leg.tags.push(RAMP_TAG);
-      if (!leg.tags.some((t) => t.startsWith("playbook:"))) leg.tags.push("playbook:R1");
       if (!leg.reasons.some((r) => r.text.startsWith("Minutes ramp:"))) {
         leg.reasons.unshift({ type: "min", text: ramp.sentence });
       }
@@ -773,7 +772,7 @@ export function runModel(input: ModelRunInput): {
     }
   }
   for (const leg of eligiblePicks) {
-    if (leg.market !== "dd") continue;
+    if (leg.market !== "dd" && leg.market !== "td") continue;
     const meta = absenceMetaByPlayer.get(leg.playerId);
     if (!meta?.absentPlayerId) continue;
     const player = input.players.find((p) => p.id === leg.playerId);

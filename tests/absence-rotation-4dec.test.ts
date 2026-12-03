@@ -151,9 +151,13 @@ describe("4 Dec absence rotation", () => {
       .flatMap((s) => [s.headline, ...s.evidence])
       .join("\n");
     expect(text).not.toMatch(/Johnson|Sellers|Sharpe/i);
-    const headline = (id: string) =>
-      situations.find((s) => s.beneficiaryPlayerIds.includes(id))?.headline ?? "";
-    expect(headline(GIDDEY)).toMatch(/Powell out: Giddey 12\.3 ast, 31 min in 6 games without him \(season 8\.0\)/);
+    const headline = (id: string, stat?: string) =>
+      situations.find(
+        (s) =>
+          s.beneficiaryPlayerIds.includes(id) &&
+          (stat == null || s.markets?.includes(stat) || s.headline.includes(` ${stat},`))
+      )?.headline ?? "";
+    expect(headline(GIDDEY, "ast")).toMatch(/Powell out: Giddey 12\.3 ast, 31 min in 6 games without him \(season 8\.0\)/);
     expect(headline(BUZELIS)).toMatch(/Powell out: Buzelis/);
     expect(headline(SCOOT)).toMatch(/Lillard out: Henderson/);
     expect(headline(NURKIC)).toMatch(/Markkanen out: Nurkic|Jackson out: Nurkic/);

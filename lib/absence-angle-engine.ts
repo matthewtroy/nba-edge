@@ -247,10 +247,21 @@ export function absenceRankScore(usageShare: number, shrunkLift: number, confide
   return Math.max(0, usageShare) * Math.max(0, shrunkLift) * Math.max(0, confidence);
 }
 
-function meanStat(games: PlayerGameLog[], stat: "minutes" | "pts" | "reb" | "ast"): number {
+function meanStat(
+  games: PlayerGameLog[],
+  stat: "minutes" | "pts" | "reb" | "ast" | "threes"
+): number {
   if (!games.length) return 0;
-  return games.reduce((s, g) => s + (stat === "minutes" ? g.minutes : g[stat]), 0) / games.length;
+  return (
+    games.reduce((s, g) => {
+      if (stat === "minutes") return s + g.minutes;
+      if (stat === "threes") return s + (g.threes ?? 0);
+      return s + g[stat];
+    }, 0) / games.length
+  );
 }
+
+export type HeadlineStat = "pts" | "reb" | "ast" | "3pm";
 
 /** "Powell out: Giddey 12.3 ast, 31 min in 6 games without him (season 8.0)". */
 export function formatHeadlineAbsence(input: {
@@ -258,26 +269,33 @@ export function formatHeadlineAbsence(input: {
   beneficiaryName: string;
   without: PlayerGameLog[];
   baseline: PlayerGameLog[];
+  stat?: HeadlineStat;
 }): string {
   const absent = playerLastName(input.absentName);
   const ben = playerLastName(input.beneficiaryName);
   const stats = ["ast", "pts", "reb"] as const;
-  let best: (typeof stats)[number] = "ast";
-  let bestLift = -Infinity;
-  for (const stat of stats) {
-    const lift = meanStat(input.without, stat) - meanStat(input.baseline, stat);
-    if (lift > bestLift) {
-      bestLift = lift;
-      best = stat;
+  let best: HeadlineStat = "ast";
+  if (input.stat) {
+    best = input.stat;
+  } else {
+    let bestLift = -Infinity;
+    for (const stat of stats) {
+      const lift = meanStat(input.without, stat) - meanStat(input.baseline, stat);
+      if (lift > bestLift) {
+        bestLift = lift;
+        best = stat;
+      }
+    }
+    if (!(bestLift > 0)) {
+      best = stats.reduce((a, b) => (meanStat(input.without, a) >= meanStat(input.without, b) ? a : b));
     }
   }
-  if (!(bestLift > 0)) {
-    best = stats.reduce((a, b) => (meanStat(input.without, a) >= meanStat(input.without, b) ? a : b));
-  }
-  const avg = meanStat(input.without, best);
+  const field = best === "3pm" ? "threes" : best;
+  const label = best === "3pm" ? "3pm" : best;
+  const avg = meanStat(input.without, field);
   const mins = meanStat(input.without, "minutes");
-  const season = meanStat(input.baseline, best);
-  return `${absent} out: ${ben} ${avg.toFixed(1)} ${best}, ${mins.toFixed(0)} min in ${input.without.length} games without him (season ${season.toFixed(1)})`;
+  const season = meanStat(input.baseline, field);
+  return `${absent} out: ${ben} ${avg.toFixed(1)} ${label}, ${mins.toFixed(0)} min in ${input.without.length} games without him (season ${season.toFixed(1)})`;
 }
 
 function teammateLogsFor(
@@ -441,12 +459,67 @@ export function playsForLifts(
   return [...new Set(out)];
 }
 
-/** When the per-minute play gates miss, the ranked headline stat is still the angle. */
-function playsFromHeadline(headline: string): PlaybookPlayId[] {
-  if (/\d+\.\d+ ast,/.test(headline)) return ["R4"];
-  if (/\d+\.\d+ reb,/.test(headline)) return ["R2"];
-  if (/\d+\.\d+ pts,/.test(headline)) return ["R3"];
-  return [];
+export type StatMatchedAngle = {
+  play: PlaybookPlayId;
+  market: HeadlineStat;
+  headline: string;
+};
+
+/**
+ * A tag is only for the stat that lifted. Pts uses pts or usage/FGA, reb uses
+ * reb or minutes plus a missing big, ast uses ast or usage, 3pm uses 3PA.
+ */
+export function statMatchedAngles(input: {
+  lifts: VolumeLifts | null;
+  headline: string;
+  without: PlayerGameLog[];
+  baseline: PlayerGameLog[];
+  absentName: string;
+  beneficiaryName: string;
+  absentRebPerMin?: number;
+  absentMins?: number;
+  /** Games with the absent player. A short with-sample is not an angle. */
+  withSample?: number;
+}): StatMatchedAngle[] {
+  const headlineFor = (stat: HeadlineStat) =>
+    formatHeadlineAbsence({
+      absentName: input.absentName,
+      beneficiaryName: input.beneficiaryName,
+      without: input.without,
+      baseline: input.baseline,
+      stat,
+    });
+  if (!input.lifts) {
+    if ((input.withSample ?? 0) > 0) return [];
+    const stat = headlineAbsenceMarket(input.headline);
+    if (!stat) return [];
+    return [{ play: "R1", market: stat, headline: input.headline }];
+  }
+  const lifts = input.lifts;
+  const out: StatMatchedAngle[] = [];
+  const pts = lifts.fga >= T.minFgaLift || lifts.usage >= T.minPtsUsageLift;
+  const absentRebBig =
+    (input.absentRebPerMin ?? 0) >= 0.11 && (input.absentMins ?? 0) >= T.minAbsentUsualMinutes;
+  const reb =
+    (lifts.reb >= T.minRebLift &&
+      (lifts.min >= T.minMinutesLift * 0.8 || lifts.rebChances >= T.minRebLift)) ||
+    (absentRebBig && lifts.min >= 3 && lifts.min >= T.minMinutesLift * 0.6);
+  const ast = lifts.ast >= T.minAstLift || lifts.usage >= T.minPtsUsageLift;
+  const threes = lifts.fg3a >= T.min3paLift;
+  if (pts) out.push({ play: "R3", market: "pts", headline: headlineFor("pts") });
+  if (reb) out.push({ play: "R2", market: "reb", headline: headlineFor("reb") });
+  if (ast) out.push({ play: "R4", market: "ast", headline: headlineFor("ast") });
+  if (threes) out.push({ play: "R3", market: "3pm", headline: headlineFor("3pm") });
+  const headlineStat = headlineAbsenceMarket(input.headline);
+  if (headlineStat && !out.some((a) => a.market === headlineStat)) {
+    const field = headlineStat === "3pm" ? "threes" : headlineStat;
+    const gameLift = meanStat(input.without, field) - meanStat(input.baseline, field);
+    if (gameLift > 0.5) {
+      const play = headlineStat === "reb" ? "R2" : headlineStat === "ast" ? "R4" : "R3";
+      out.push({ play, market: headlineStat, headline: input.headline });
+    }
+  }
+  return out;
 }
 
 export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, market?: PickLeg["market"]): string {
@@ -771,6 +844,8 @@ export function enrichAbsencePlaybookReasons(
     const m = metaByPlayer.get(leg.playerId);
     if (!m?.reasonSnippet) continue;
     const quoted = m.volumeLine ?? m.reasonSnippet;
+    const quotedStat = headlineAbsenceMarket(quoted);
+    if (quotedStat && quotedStat !== leg.market) continue;
     if (!leg.reasons.some((r) => (typeof r === "string" ? r : r.text) === quoted)) {
       leg.reasons = [{ type: "injury" as const, text: quoted }, ...(leg.reasons ?? [])].slice(0, 5);
     }
@@ -779,9 +854,11 @@ export function enrichAbsencePlaybookReasons(
 }
 
 /** Stat the ranked headline quotes, so the sentence lands on that market. */
-export function headlineAbsenceMarket(snippet: string): "pts" | "reb" | "ast" | null {
-  const match = snippet.match(/\d+\.\d+ (pts|reb|ast),/);
-  if (match?.[1] === "pts" || match?.[1] === "reb" || match?.[1] === "ast") return match[1];
+export function headlineAbsenceMarket(snippet: string): HeadlineStat | null {
+  const match = snippet.match(/\d+\.\d+ (pts|reb|ast|3pm),/);
+  if (match?.[1] === "pts" || match?.[1] === "reb" || match?.[1] === "ast" || match?.[1] === "3pm") {
+    return match[1];
+  }
   return null;
 }
 
@@ -884,30 +961,34 @@ export function detectEngineAbsenceSituations(input: {
       const absentLogs = input.logsByPlayer.get(ranked.injury.playerId) ?? [];
       const absentRates = perMinuteRates(absentLogs);
       const absentMins = projectedMinutes(logsForModelRates(absentLogs));
-      const fromLifts = ranked.lifts
-        ? playsForLifts(ranked.lifts, { absentRebPerMin: absentRates?.reb, absentMins })
-        : [];
-      const plays = fromLifts.length
-        ? fromLifts
-        : ranked.lifts
-          ? playsFromHeadline(ranked.headline)
-          : ranked.withGames.length === 0
-            ? (["R1"] as PlaybookPlayId[])
-            : [];
-      if (!plays.length) continue;
+      const baseline =
+        ranked.withGames.length >= LIFT_SAMPLE_MIN ? ranked.withGames : benLogs;
+      const angles = statMatchedAngles({
+        lifts: ranked.lifts,
+        headline: ranked.headline,
+        without: ranked.without,
+        baseline,
+        absentName: ranked.injury.playerName,
+        beneficiaryName: name,
+        absentRebPerMin: absentRates?.reb,
+        absentMins,
+        withSample: ranked.withGames.length,
+      });
+      if (!angles.length) continue;
       const benPick = teamPicks.find((p) => p.playerId === benId);
-      const evidence = [ranked.headline];
-      if (ranked.lifts?.trackingSource === "espn") evidence.push("no tracking");
-      if (ranked.lifts?.trackingSource === "nba") evidence.push("nba tracking");
-      for (const play of plays) {
+      for (const angle of angles) {
+        const evidence = [angle.headline];
+        if (ranked.lifts?.trackingSource === "espn") evidence.push("no tracking");
+        if (ranked.lifts?.trackingSource === "nba") evidence.push("nba tracking");
         out.push({
-          play,
+          play: angle.play,
           team: teamName,
           gameId: benPick?.gameId ?? ranked.injury.gameId,
-          headline: ranked.headline,
+          headline: angle.headline,
           causePlayerIds: [ranked.injury.playerId],
           beneficiaryPlayerIds: [benId],
           evidence,
+          markets: [angle.market],
         });
       }
     }

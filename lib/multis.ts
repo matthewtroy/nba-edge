@@ -27,6 +27,7 @@ import {
 import type { CrossGameSgmGroup, SlateGame } from "./types.js";
 import { crossGameMultiHasClash, legsClash, multiHasClash } from "./clash.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
+import { clearsMinutesFloor } from "./capped-starter-minutes.js";
 import {
   qualifiesCrossBoostLeg,
   qualifiesMainPlayPoolLeg,
@@ -1431,7 +1432,7 @@ function bestQ1LegPerGame(
     if (
       !l.market.startsWith("q1") ||
       !l.starterEligible ||
-      (l.projectedMinutes ?? 0) < 24 ||
+      !clearsMinutesFloor(l, 24) ||
       l.fairPrice < minFair ||
       !passesQ1MultiHitGap(l) ||
       !officialAngleOk(l)
