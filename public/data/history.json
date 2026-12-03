@@ -223800,7 +223800,9 @@
       "playerId": "4702352",
       "gameId": "401910073",
       "market": "reb",
-      "line": 5
+      "line": 5,
+      "result": "hit",
+      "gradedAt": "2026-12-03T06:19:06.933Z"
     },
     {
       "id": "4702352-ast-3",
@@ -248672,6 +248674,15 @@
       "gameId": "401910088",
       "market": "q1reb",
       "line": 1
+    },
+    {
+      "id": "4702352-reb-5",
+      "date": "2026-12-03",
+      "probability": 0.123,
+      "playerId": "4702352",
+      "gameId": "401910084",
+      "market": "reb",
+      "line": 5
     }
   ],
   "multis": [
