@@ -104,6 +104,7 @@
     "firstObservedAt": "2026-12-03T01:00:00.000Z"
   },
   {
+    "playerId": "4066211",
     "playerName": "Robert Williams III",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -114,10 +115,11 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
-    "firstObservedAt": "2026-12-02T14:58:00.000Z",
-    "statusChangedAt": "2026-12-02T14:58:00.000Z"
+    "firstObservedAt": "2026-12-03T01:18:00.000Z",
+    "statusChangedAt": "2026-12-03T01:18:00.000Z"
   },
   {
+    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -128,8 +130,8 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "firstObservedAt": "2026-12-02T14:58:00.000Z",
-    "statusChangedAt": "2026-12-03T01:13:00.000Z"
+    "firstObservedAt": "2026-12-03T01:15:00.000Z",
+    "statusChangedAt": "2026-12-03T01:15:00.000Z"
   },
   {
     "playerId": "6606",
@@ -142,7 +144,33 @@
     "updatedAt": "2026-12-03T05:00:00.000Z",
     "reportTime": "2026-12-03T05:00:00.000Z",
     "statusChangedAt": "2026-12-03T01:00:00.000Z",
-    "firstObservedAt": "2026-12-03T01:00:00.000Z"
+    "firstObservedAt": "2026-12-03T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4706557",
+        "playerName": "Chris Youngblood",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4703889",
+        "playerName": "Jayson Kent",
+        "stat": "pts",
+        "delta": 1
+      }
+    ]
   },
   {
     "playerId": "4578893",
@@ -210,6 +238,7 @@
     "firstObservedAt": "2026-12-03T01:00:00.000Z"
   },
   {
+    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",

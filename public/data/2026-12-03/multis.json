@@ -213,9 +213,34 @@
   ],
   "notBuilt": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Only 0 legs meet playbook Main Play rules (need 2–3; angle, $1.50–$3.00, strength+price vs fair)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Betr); Kenrich Williams Over 4.5 reb @ Betr: 1 higher rung(s), none priced; Anthony Black Over 14.5 pts @ Betr: no higher rung; Jeremiah Fears Over 4.5 reb @ Betr: next rung offered (1))"
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool =0; missing @ Sportsbet: MEM @ DET, DEN @ PHI, CHA @ BOS, ORL @ DAL, NYK @ MIL, LAL @ NOP, BKN @ OKC, IND @ ATL, TOR @ SAS, SAC @ PHX, MIN @ LAC)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
     },
     {
       "type": "q1Multi",
