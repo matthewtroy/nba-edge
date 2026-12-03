@@ -589,6 +589,14 @@
     "adminFlags": [
       "Awaiting official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "4431785",
+        "playerName": "Scotty Pippen Jr.",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ],
     "firstObservedAt": "2026-11-17T23:18:00.000Z",
     "statusChangedAt": "2026-11-17T23:18:00.000Z"
   },
@@ -945,15 +953,15 @@
         "delta": 2.9
       },
       {
-        "playerId": "4683692",
-        "playerName": "Cason Wallace",
-        "stat": "pts",
-        "delta": 1.5
-      },
-      {
         "playerId": "4433255",
         "playerName": "Chet Holmgren",
         "stat": "reb",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4683692",
+        "playerName": "Cason Wallace",
+        "stat": "pts",
         "delta": 1.5
       }
     ],
@@ -989,16 +997,16 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4433255",
-        "playerName": "Chet Holmgren",
-        "stat": "pts",
-        "delta": 2.5
-      },
-      {
         "playerId": "4593803",
         "playerName": "Jalen Williams",
         "stat": "pts",
-        "delta": 2.1
+        "delta": 2.3
+      },
+      {
+        "playerId": "4433255",
+        "playerName": "Chet Holmgren",
+        "stat": "pts",
+        "delta": 2.3
       },
       {
         "playerId": "4433255",

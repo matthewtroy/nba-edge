@@ -1,5 +1,5 @@
 {
-  "lockedAt": "2026-12-03T08:33:54.652Z",
+  "lockedAt": "2026-12-03T09:18:12.140Z",
   "slateDate": "2026-12-04",
   "bookie": "",
   "legSnapshots": {},
@@ -8,12 +8,12 @@
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "No bookie with 2+ main legs in pool (best PointsBet=1)"
+      "reason": "No bookie with 2+ main legs in pool (best =0)"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No 1–2 leg Double Up @ $1.8–$2.2 (pool best PointsBet=1, range-cands 0)"
+      "reason": "No Double Up legs at builder strength (best =0)"
     },
     {
       "type": "booster",
@@ -53,8 +53,8 @@
       "gameId": "401910087",
       "status": "Probable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "2595516",
@@ -64,8 +64,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "5095151",
@@ -75,8 +75,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "3992",
@@ -86,8 +86,8 @@
       "gameId": "401910087",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4702134",
@@ -97,8 +97,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z",
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z",
       "teammateEffects": [
         {
           "playerId": "3992",
@@ -116,8 +116,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4432158",
@@ -127,8 +127,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4706557",
@@ -138,8 +138,8 @@
       "gameId": "401910089",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4066211",
@@ -175,8 +175,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z",
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z",
       "teammateEffects": [
         {
           "playerId": "4066211",
@@ -212,8 +212,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4914336",
@@ -223,8 +223,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4432811",
@@ -234,8 +234,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "3133602",
@@ -245,8 +245,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z",
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z",
       "teammateEffects": [
         {
           "playerId": "4066336",
@@ -288,8 +288,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4277961",
@@ -312,8 +312,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "5105841",
@@ -323,8 +323,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4432907",
@@ -334,8 +334,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4606840",
@@ -345,8 +345,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4432187",
@@ -356,8 +356,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "3032977",
@@ -367,8 +367,8 @@
       "gameId": "401910086",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4431786",
@@ -378,8 +378,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4601025",
@@ -389,8 +389,8 @@
       "gameId": "401910086",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "5105555",
@@ -400,8 +400,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4898010",
@@ -411,8 +411,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4684682",
@@ -422,8 +422,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4683736",
@@ -433,8 +433,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     },
     {
       "playerId": "4433618",
@@ -444,11 +444,11 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T08:30:00.000Z",
-      "reportTime": "2026-12-03T08:30:00.000Z"
+      "updatedAt": "2026-12-03T09:15:00.000Z",
+      "reportTime": "2026-12-03T09:15:00.000Z"
     }
   ],
-  "oddsLastPulled": "2026-12-03T08:33:54.652Z",
+  "oddsLastPulled": "2026-12-03T09:18:12.140Z",
   "gamesSgms": {
     "bets": [],
     "notBuilt": [
@@ -673,19 +673,6 @@
   },
   "valueSingles": [
     {
-      "id": "6609-3pm-1",
-      "playerId": "6609",
-      "playerName": "Khris Middleton",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 1,
-      "price": 3.75,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.33,
-      "probability": 0.429,
-      "legTier": "none"
-    },
-    {
       "id": "5174563-reb-10",
       "playerId": "5174563",
       "playerName": "Kyshawn George",
@@ -709,6 +696,32 @@
       "bookie": "Sportsbet",
       "fairPrice": 7.3,
       "probability": 0.137,
+      "legTier": "bronze"
+    },
+    {
+      "id": "6609-3pm-1",
+      "playerId": "6609",
+      "playerName": "Khris Middleton",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 1,
+      "price": 3.75,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.33,
+      "probability": 0.429,
+      "legTier": "none"
+    },
+    {
+      "id": "5104155-reb-7",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 7,
+      "price": 7.5,
+      "bookie": "Ladbrokes",
+      "fairPrice": 4.9,
+      "probability": 0.204,
       "legTier": "bronze"
     },
     {
@@ -800,19 +813,6 @@
       "bookie": "Sportsbet",
       "fairPrice": 8.06,
       "probability": 0.109,
-      "legTier": "bronze"
-    },
-    {
-      "id": "5104155-reb-7",
-      "playerId": "5104155",
-      "playerName": "Bilal Coulibaly",
-      "gameId": "401910086",
-      "market": "reb",
-      "line": 7,
-      "price": 7.5,
-      "bookie": "Ladbrokes",
-      "fairPrice": 4.9,
-      "probability": 0.204,
       "legTier": "bronze"
     },
     {
@@ -934,5 +934,5 @@
     }
   ],
   "draft": true,
-  "scoutedAt": "2026-12-03T08:33:54.652Z"
+  "scoutedAt": "2026-12-03T09:18:12.140Z"
 }
