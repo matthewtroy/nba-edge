@@ -104,6 +104,7 @@
     "firstObservedAt": "2026-12-03T01:00:00.000Z"
   },
   {
+    "playerId": "4066211",
     "playerName": "Robert Williams III",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -118,6 +119,7 @@
     "statusChangedAt": "2026-12-03T01:18:00.000Z"
   },
   {
+    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -142,7 +144,33 @@
     "updatedAt": "2026-12-03T11:00:00.000Z",
     "reportTime": "2026-12-03T11:00:00.000Z",
     "statusChangedAt": "2026-12-03T01:00:00.000Z",
-    "firstObservedAt": "2026-12-03T01:00:00.000Z"
+    "firstObservedAt": "2026-12-03T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4706557",
+        "playerName": "Chris Youngblood",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4703889",
+        "playerName": "Jayson Kent",
+        "stat": "pts",
+        "delta": 1
+      }
+    ]
   },
   {
     "playerId": "4578893",
@@ -194,7 +222,33 @@
     "updatedAt": "2026-12-03T11:00:00.000Z",
     "reportTime": "2026-12-03T11:00:00.000Z",
     "statusChangedAt": "2026-12-03T01:00:00.000Z",
-    "firstObservedAt": "2026-12-03T01:00:00.000Z"
+    "firstObservedAt": "2026-12-03T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066336",
+        "playerName": "Lauri Markkanen",
+        "stat": "pts",
+        "delta": 3.7
+      },
+      {
+        "playerId": "4277919",
+        "playerName": "Mo Bamba",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4066336",
+        "playerName": "Lauri Markkanen",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4683766",
+        "playerName": "Isaiah Collier",
+        "stat": "pts",
+        "delta": 0.9
+      }
+    ]
   },
   {
     "playerId": "4066336",
@@ -210,6 +264,7 @@
     "firstObservedAt": "2026-12-03T01:00:00.000Z"
   },
   {
+    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",
