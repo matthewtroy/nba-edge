@@ -17,6 +17,7 @@ import { passesFormGuard } from "./form-guard.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { mainPlayReasonBeyondRankAvg } from "./leg-display.js";
+import { isPriorityAngleLeg } from "./priority-angles.js";
 
 /** Playbook official single-leg decimal band (exact line at shown bookie). */
 export const PLAYBOOK_OFFICIAL_PRICE_MIN = 1.5;
@@ -80,6 +81,7 @@ export function playbookAbsencePlay(leg: PickLeg): PlaybookPlayId | null {
 /** Main/DU structural starter bench exception: absence plays with 28+ min or projected starter. */
 export function qualifiesPlaybookMainStarterSlot(leg: PickLeg): boolean {
   if (leg.starter === true && leg.starterEligible === true) return true;
+  if (isPriorityAngleLeg(leg) && (leg.projectedMinutes ?? 0) + 1e-9 >= 18) return true;
   if (!playbookAbsencePlay(leg)) return false;
   if (leg.tags.includes(STARTER_REPLACED_TAG)) return true;
   if (leg.starterEligible === true) return true;
@@ -87,6 +89,7 @@ export function qualifiesPlaybookMainStarterSlot(leg: PickLeg): boolean {
 }
 
 export function legHasPlaybookAngleReason(leg: PickLeg): boolean {
+  if (isPriorityAngleLeg(leg)) return true;
   if (!playbookPlayFromLeg(leg)) return false;
   const reasons = supportiveReasons(normalizeLegReasons(leg.reasons ?? []), leg);
   return reasons.some((r) => !FORM_RANK_ONLY_REASON.has(r.type));
@@ -117,7 +120,7 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
 export function qualifiesPlaybookMainLeg(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
-  if (!playbookAbsencePlay(leg)) return false;
+  if (!playbookAbsencePlay(leg) && !isPriorityAngleLeg(leg)) return false;
   if (!qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false })) return false;
   if (leg.tags.includes("Price only")) return false;
   if (!passesFormGuard(leg)) return false;

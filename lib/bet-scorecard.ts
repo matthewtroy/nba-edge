@@ -265,8 +265,13 @@ function mean(values: number[]): number | null {
   return values.reduce((sum, n) => sum + n, 0) / values.length;
 }
 
+const EXTRA_BET_LABELS: Record<string, string> = {
+  alert: "Alert",
+  "R1-ramp": "R1-ramp",
+};
+
 function typeLabel(bet: ScorecardBet): string {
-  const known = (BET_LABELS as Record<string, string>)[bet.type];
+  const known = EXTRA_BET_LABELS[bet.type] ?? (BET_LABELS as Record<string, string>)[bet.type];
   const base = known ?? bet.label ?? bet.type;
   return bet.source === "draft" ? `${base} (draft)` : base;
 }
@@ -323,6 +328,8 @@ function rowFor(type: string, bets: ScorecardBet[]): ScorecardTypeRow {
 }
 
 const TYPE_ORDER = [
+  "alert",
+  "R1-ramp",
   "mainPlay",
   "doubleUp",
   "booster",
@@ -331,6 +338,78 @@ const TYPE_ORDER = [
   "crossGameSgm",
   "q1Multi",
 ];
+
+/** Alert rows record the price at the moment we flagged the rung, for CLV. */
+export function alertScorecardBet(input: {
+  slateDate: string;
+  playerName: string;
+  market: string;
+  line: number;
+  bookie: string;
+  alertPrice: number;
+  fair: number;
+  at: string;
+  closePrice?: number;
+  closeAt?: string;
+}): ScorecardBet {
+  return {
+    slateDate: input.slateDate,
+    source: "official",
+    type: "alert",
+    label: "Alert",
+    bookie: input.bookie,
+    stake: 1,
+    shownPrice: input.alertPrice,
+    legs: [
+      {
+        id: `alert-${input.playerName}-${input.market}-${input.line}`,
+        playerName: input.playerName,
+        market: input.market,
+        line: input.line,
+        fairAtPublish: input.fair,
+        publishPrice: input.alertPrice,
+        publishAt: input.at,
+        ...(input.closePrice != null && input.closePrice > 1
+          ? { finalClose: { price: input.closePrice, at: input.closeAt } }
+          : {}),
+        result: "pending",
+      },
+    ],
+  };
+}
+
+/** Ramp angles are their own scorecard rows so the minutes path is tracked. */
+export function rampScorecardBet(input: {
+  slateDate: string;
+  playerName: string;
+  sentence: string;
+  market: string;
+  line: number;
+  bookie: string;
+  price: number;
+  fair: number;
+}): ScorecardBet {
+  return {
+    slateDate: input.slateDate,
+    source: "official",
+    type: "R1-ramp",
+    label: input.sentence,
+    bookie: input.bookie,
+    stake: 1,
+    shownPrice: input.price,
+    legs: [
+      {
+        id: `ramp-${input.playerName}-${input.market}-${input.line}`,
+        playerName: input.playerName,
+        market: input.market,
+        line: input.line,
+        fairAtPublish: input.fair,
+        publishPrice: input.price,
+        result: "pending",
+      },
+    ],
+  };
+}
 
 function orderedGroups(bets: ScorecardBet[]): { type: string; bets: ScorecardBet[] }[] {
   const groups = new Map<string, ScorecardBet[]>();

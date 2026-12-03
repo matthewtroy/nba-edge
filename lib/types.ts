@@ -35,6 +35,8 @@ export interface SlateGame {
   homeB2B: boolean;
   awayB2B: boolean;
   status: string;
+  /** When the scoreboard first reported this game final. Scout opens at this time. */
+  finalAt?: string;
 }
 
 export interface InjuryTeammateEffect {

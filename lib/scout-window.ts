@@ -30,18 +30,48 @@ export function scoutWindowOpenReason(priorSlate: SlateGame[]): ScoutOpenReason 
   return "last tip+3h";
 }
 
+function latestFinalAtMs(slate: SlateGame[]): number | null {
+  const times = slate.map((g) => Date.parse(g.finalAt ?? "")).filter((t) => Number.isFinite(t));
+  if (times.length !== slate.length || !times.length) return null;
+  return Math.max(...times);
+}
+
 /**
- * Scout opens after slate N is done: all finals on the live board, or last tip + 3h fallback.
+ * Scout opens on the tick after the previous slate's last game is final.
+ * When every game carries a final timestamp, that time is the open — not last
+ * tip + 3h. Last tip + 3h remains the fallback when the board has no final.
  */
 export function scoutWindowOpenAt(priorSlate: SlateGame[], _now = new Date()): Date {
   if (!priorSlate.length) return new Date(Number.MAX_SAFE_INTEGER);
   if (slateAllFinal(priorSlate)) {
+    const finalAt = latestFinalAtMs(priorSlate);
+    if (finalAt != null) return new Date(finalAt);
     const lastTip = slateLastTipMs(priorSlate);
     if (lastTip != null) return new Date(lastTip);
   }
   const lastTip = slateLastTipMs(priorSlate);
   if (lastTip == null) return new Date(Number.MAX_SAFE_INTEGER);
   return new Date(lastTip + FALLBACK_HOURS_AFTER_LAST_TIP * 3_600_000);
+}
+
+/** Logged once the window is open because the last game is final. */
+export function scoutSlateOpenedLog(priorSlate: SlateGame[], now: Date): string | null {
+  if (!slateAllFinal(priorSlate) || !isScoutWindowOpen(now, priorSlate)) return null;
+  const at = latestFinalAtMs(priorSlate) ?? slateLastTipMs(priorSlate) ?? now.getTime();
+  return `scout: slate opened — last game final at ${new Date(at).toISOString()}`;
+}
+
+/** Copy a live scoreboard status (ESPN, else NBA.com) onto the prior slate by id. */
+export function overlayLiveStatus(prior: SlateGame[], live: SlateGame[]): SlateGame[] {
+  if (!live.length) return prior;
+  const byId = new Map(live.map((g) => [g.id, g]));
+  return prior.map((g) => {
+    const hit =
+      byId.get(g.id) ??
+      live.find((l) => l.homeTeamId === g.homeTeamId && l.awayTeamId === g.awayTeamId);
+    if (!hit?.status) return g;
+    return { ...g, status: hit.status, finalAt: hit.finalAt ?? g.finalAt };
+  });
 }
 
 export function isScoutPastPublishCutoff(now: Date): boolean {

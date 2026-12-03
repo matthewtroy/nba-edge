@@ -8,7 +8,7 @@ import type {
   MetaJson,
 } from "../lib/types.js";
 import { appendInjuryCombineLog } from "../lib/injury-combine-log.js";
-import { perMinuteRates, projectedMinutes, projectBaseline } from "../lib/baseline.js";
+import { logsForModelRates, perMinuteRates, projectedMinutes, projectBaseline } from "../lib/baseline.js";
 import {
   applyInjuryRedistribution,
   countOpponentOutBigs,
@@ -43,6 +43,16 @@ import {
 } from "../lib/injury-leg-tags.js";
 import { buildWhatChanged } from "../lib/what-changed.js";
 import { passesAbsenceRotationGate, qualifiesStarter } from "../lib/starter-eligibility.js";
+import { teamGamesChronological } from "../lib/teammate-log-absence.js";
+import { returnFromInjuryRamp, RAMP_TAG } from "../lib/return-ramp.js";
+import { diffNewsEvents, type NewsEvent } from "../lib/news-events.js";
+import { rankNewsBeneficiaries, type NewsBeneficiary } from "../lib/absence-angle-engine.js";
+import {
+  isLikelyAbsenceTick,
+  likelyAbsences,
+  restedOnPriorBackToBack,
+  type LikelyAbsence,
+} from "../lib/likely-absences.js";
 import {
   CONFIRMED_STARTER_TAG,
   PROJECTED_STARTER_TAG,
@@ -116,7 +126,20 @@ export interface ModelRunInput {
   persistInjuryCombineLog?: boolean;
   /** Clock for the 30-minute confirmed-lineup window. Defaults to now. */
   now?: Date;
+  /** Injury rows from the previous tick. No file means this tick seeds, it does not alert. */
+  priorInjuries?: InjuryEntry[];
+  hadPriorInjuries?: boolean;
+  /** 9:50pm build or a scout pull: write likely absences. */
+  speedTick?: { atPublish?: boolean; scoutPull?: boolean };
 }
+
+export type ModelSpeed = {
+  newsEvents: NewsEvent[];
+  beneficiaries: (NewsBeneficiary & { absentPlayerId: string })[];
+  rampSentences: { playerId: string; playerName: string; sentence: string }[];
+  beforeTheNews: LikelyAbsence[];
+  beforeTheNewsTick: boolean;
+};
 
 export function runModel(input: ModelRunInput): {
   picks: PickLeg[];
@@ -125,6 +148,7 @@ export function runModel(input: ModelRunInput): {
   meta: MetaJson;
   whatChanged: string[];
   modelSanity: ModelSanityResult;
+  speed: ModelSpeed;
 } {
   loadAliasMap(input.rootDir);
   const minEdge = input.minEdge ?? 1.08;
@@ -181,6 +205,95 @@ export function runModel(input: ModelRunInput): {
     byTeam.set(p.teamId, arr);
   }
   const clock = input.now ?? new Date();
+  const rampSentenceByPlayer = new Map<string, { playerName: string; sentence: string }>();
+  const logsByPlayerAll = new Map(input.players.map((p) => [p.id, p.gameLogs]));
+  const teamOfPlayer = new Map(input.players.map((p) => [p.id, p.teamId]));
+  const newsEvents = diffNewsEvents({
+    previous: input.priorInjuries ?? [],
+    next: input.injuries,
+    hadPrevious: input.hadPriorInjuries === true,
+    at: clock.toISOString(),
+    logsByPlayer: logsByPlayerAll,
+    teamIdByPlayer: teamOfPlayer,
+  });
+  const newsBeneficiaries: ModelSpeed["beneficiaries"] = [];
+  for (const event of newsEvents) {
+    const teammates = input.players
+      .filter((p) => p.teamId === event.teamId)
+      .map((p) => {
+        const mins = projectedMinutes(p.gameLogs);
+        return {
+          playerId: p.id,
+          playerName: p.name,
+          logs: p.gameLogs,
+          projectedMinutes: mins,
+          projectedStarter: qualifiesStarter(p.gameLogs, mins),
+        };
+      });
+    for (const ben of rankNewsBeneficiaries({
+      absentId: event.playerId,
+      absentName: event.playerName,
+      teammates,
+      logsByPlayer: logsByPlayerAll,
+    })) {
+      newsBeneficiaries.push({ ...ben, absentPlayerId: event.playerId });
+    }
+  }
+  const newsBeneficiaryIds = new Set(newsBeneficiaries.map((b) => b.playerId));
+  const beforeTheNewsTick = isLikelyAbsenceTick(clock, input.speedTick);
+  const beforeTheNews: LikelyAbsence[] = beforeTheNewsTick
+    ? likelyAbsences({
+        slate: input.slate,
+        injuries: input.injuries,
+        players: input.players.map((p) => {
+          const season = logsForModelRates(p.gameLogs);
+          const ppg = season.length
+            ? season.reduce((sum, g) => sum + g.pts, 0) / season.length
+            : 0;
+          const mpg = season.length
+            ? season.reduce((sum, g) => sum + g.minutes, 0) / season.length
+            : 0;
+          const teamIds = input.players.filter((m) => m.teamId === p.teamId).map((m) => m.id);
+          return {
+            playerId: p.id,
+            playerName: p.name,
+            teamId: p.teamId,
+            teamName: p.teamName,
+            star: ppg >= 18 || mpg >= 30,
+            restedPriorB2B: restedOnPriorBackToBack(
+              p.gameLogs,
+              teamGamesChronological(logsByPlayerAll, teamIds)
+            ),
+            logs: p.gameLogs,
+          };
+        }),
+        beneficiariesFor: (playerId) => {
+          const player = input.players.find((p) => p.id === playerId);
+          if (!player) return [];
+          const teammates = input.players
+            .filter((p) => p.teamId === player.teamId)
+            .map((p) => {
+              const mins = projectedMinutes(p.gameLogs);
+              return {
+                playerId: p.id,
+                playerName: p.name,
+                logs: p.gameLogs,
+                projectedMinutes: mins,
+                projectedStarter: qualifiesStarter(p.gameLogs, mins),
+              };
+            });
+          return rankNewsBeneficiaries({
+            absentId: playerId,
+            absentName: player.name,
+            teammates,
+            logsByPlayer: logsByPlayerAll,
+          });
+        },
+      })
+    : [];
+  const likelyBeneficiaryIds = new Set(
+    beforeTheNews.flatMap((row) => row.beneficiaries.map((b) => b.playerId))
+  );
   const storedConfirmed = loadStoredConfirmedLineups(input.rootDir, input.slateTipDate);
   const confirmedByTeam = new Map<string, Set<string>>();
 
@@ -225,7 +338,15 @@ export function runModel(input: ModelRunInput): {
       }
       let r = perMinuteRates(p.gameLogs);
       if (!r) continue;
-      const mins = projectedMinutes(p.gameLogs);
+      const teamSchedule = teamGamesChronological(
+        gameLogsByPlayer,
+        profiles.map((row) => row.id)
+      );
+      const ramp = returnFromInjuryRamp(p.gameLogs, teamSchedule);
+      if (ramp) {
+        rampSentenceByPlayer.set(p.id, { playerName: p.name, sentence: ramp.reasonLine });
+      }
+      const mins = ramp ? Math.min(42, ramp.shrunkMinutes) : projectedMinutes(p.gameLogs);
       const trackingRow = trackingCache?.players[p.id];
       if (trackingRow) {
         r = blendRatesWithTracking(r, trackingRow, mins);
@@ -629,6 +750,25 @@ export function runModel(input: ModelRunInput): {
       slateDate: input.slateTipDate ?? "",
     });
   }
+  for (const leg of eligiblePicks) {
+    const ramp = rampSentenceByPlayer.get(leg.playerId);
+    if (ramp) {
+      if (!leg.tags.includes(RAMP_TAG)) leg.tags.push(RAMP_TAG);
+      if (!leg.tags.some((t) => t.startsWith("playbook:"))) leg.tags.push("playbook:R1");
+      if (!leg.reasons.some((r) => r.text.startsWith("Minutes ramp:"))) {
+        leg.reasons.unshift({ type: "min", text: ramp.sentence });
+      }
+      if (!leg.reasonLine?.includes("Minutes ramp:")) {
+        leg.reasonLine = leg.reasonLine ? `${ramp.sentence}. ${leg.reasonLine}` : ramp.sentence;
+      }
+    }
+    if (newsBeneficiaryIds.has(leg.playerId) && !leg.tags.includes("breaking-angle")) {
+      leg.tags.push("breaking-angle");
+    }
+    if (likelyBeneficiaryIds.has(leg.playerId) && !leg.tags.includes("before-the-news")) {
+      leg.tags.push("before-the-news");
+    }
+  }
   if (confirmedByTeam.size) {
     const alerts = confirmedLineupMisses(eligiblePicks, confirmedByTeam, teamIdByPlayer);
     for (const line of alerts) console.log(`::warning::${line}`);
@@ -721,6 +861,17 @@ export function runModel(input: ModelRunInput): {
     meta,
     whatChanged: whatChanged,
     modelSanity,
+    speed: {
+      newsEvents,
+      beneficiaries: newsBeneficiaries,
+      rampSentences: [...rampSentenceByPlayer.entries()].map(([playerId, row]) => ({
+        playerId,
+        playerName: row.playerName,
+        sentence: row.sentence,
+      })),
+      beforeTheNews,
+      beforeTheNewsTick,
+    },
   };
 }
 

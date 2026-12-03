@@ -144,6 +144,12 @@ export function PickLegRow({
             {ruleChip}
           </p>
         ) : null}
+        {leg.tags?.includes("R1-ramp") ? (
+          <p className="mt-1 text-xs text-amber-200/90" data-testid="minutes-ramp">
+            {leg.reasons.find((r) => r.text.startsWith("Minutes ramp:"))?.text ??
+              (leg.reasonLine?.includes("Minutes ramp:") ? leg.reasonLine : "Minutes ramp")}
+          </p>
+        ) : null}
         {reasonLines.length > 0 && (
           <div className="mt-1 space-y-px">
             {reasonLines.map((r) => {

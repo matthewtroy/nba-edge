@@ -270,7 +270,8 @@ export async function runInjurySweep(): Promise<void> {
       rosterIndex
     );
     const priorPath = path.join(outSlateDir, "injuries.json");
-    const prior = fs.existsSync(priorPath)
+    const hadPrevious = fs.existsSync(priorPath);
+    const prior = hadPrevious
       ? (JSON.parse(fs.readFileSync(priorPath, "utf8")) as InjuryEntry[])
       : [];
     const teamPlayerIds = teamPlayerIdsFromCache(games, gameCache);
@@ -286,6 +287,80 @@ export async function runInjurySweep(): Promise<void> {
     writeInjuryStatusHistoryFile(histPath, history);
     fs.writeFileSync(priorPath, `${JSON.stringify(injuries, null, 2)}\n`);
     console.log(`injury-sweep: ${tipDate} · ${injuries.length} injuries`);
+    try {
+      const { diffNewsEvents, mergeNewsEvents } = await import("../lib/news-events.js");
+      const {
+        executeNewsOddsPull,
+        newsBudgetForDay,
+        newsOddsLiveEnabled,
+        NEWS_ODDS_MARKETS,
+      } = await import("../lib/news-odds-budget.js");
+      const logsByPlayer = new Map(
+        Object.entries(gameCache).map(([id, row]) => [id, row.logs ?? []])
+      );
+      const teamIdByPlayer = new Map(
+        Object.entries(gameCache)
+          .filter(([, row]) => row.teamId)
+          .map(([id, row]) => [id, row.teamId as string])
+      );
+      const fresh = diffNewsEvents({
+        previous: prior,
+        next: injuries,
+        hadPrevious,
+        at: now.toISOString(),
+        logsByPlayer,
+        teamIdByPlayer,
+      });
+      const eventsPath = path.join(outSlateDir, "news-events.json");
+      const existing = fs.existsSync(eventsPath)
+        ? (JSON.parse(fs.readFileSync(eventsPath, "utf8")) as import("../lib/news-events.js").NewsEvent[])
+        : [];
+      fs.writeFileSync(
+        eventsPath,
+        `${JSON.stringify(mergeNewsEvents(existing, fresh), null, 2)}\n`
+      );
+      if (fresh.length) {
+        console.log(`news: ${fresh.length} event${fresh.length === 1 ? "" : "s"} on ${tipDate}`);
+      }
+      const { loadOddsApiKey } = await import("./lib/env.js");
+      const apiKey = newsOddsLiveEnabled() ? loadOddsApiKey(rootDir) : undefined;
+      if (fresh.length && apiKey) {
+        const budgetPath = path.join(outDir, "news-odds-budget.json");
+        const budget = newsBudgetForDay(
+          fs.existsSync(budgetPath)
+            ? (JSON.parse(fs.readFileSync(budgetPath, "utf8")) as { date: string; spent: number })
+            : null,
+          now
+        );
+        const { fetchOddsForEventMarkets } = await import("./fetch/odds-events.js");
+        const pull = await executeNewsOddsPull({
+          eventIds: [...new Set(fresh.map((e) => e.gameId))],
+          markets: NEWS_ODDS_MARKETS,
+          spentToday: budget.spent,
+          creditsRemaining: (() => {
+            try {
+              const cache = JSON.parse(
+                fs.readFileSync(path.join(outDir, "odds-cache.json"), "utf8")
+              ) as { creditsRemaining?: number };
+              return typeof cache.creditsRemaining === "number" ? cache.creditsRemaining : null;
+            } catch {
+              return null;
+            }
+          })(),
+          fetchMarket: async (eventId, market) => {
+            await fetchOddsForEventMarkets(apiKey, eventId, [market]);
+            return [];
+          },
+        });
+        budget.spent += pull.credits;
+        fs.writeFileSync(budgetPath, `${JSON.stringify(budget)}\n`);
+        console.log(
+          `news odds: ${pull.credits} credits (not scout) · ${pull.calls.length} markets`
+        );
+      }
+    } catch (err) {
+      console.warn("news-watch failed:", err instanceof Error ? err.message : err);
+    }
   }
 
   backfillCurrentInjuryStatusFields(outDir, dates, teamPlayerIdsFromCache(slate, gameCache), now);

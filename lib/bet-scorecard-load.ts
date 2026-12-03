@@ -6,7 +6,14 @@ import type { ScoutLegPricePoint, ScoutPriceTrackFile } from "./scout-price-trac
 import type { ClvStoreFile } from "./clv-store-ui.js";
 import { officialStakeUnits } from "./pricing-config.js";
 import type { ResultsSlice } from "./results-types.js";
-import type { ScorecardBet, ScorecardLeg, ScorecardLegResult } from "./bet-scorecard.js";
+import {
+  alertScorecardBet,
+  rampScorecardBet,
+  type ScorecardBet,
+  type ScorecardLeg,
+  type ScorecardLegResult,
+} from "./bet-scorecard.js";
+import type { BreakingAngle } from "./breaking-angles.js";
 
 const DATE_DIR = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -172,26 +179,47 @@ export function loadScorecardBets(dataRoot: string): ScorecardBet[] {
       bets.push(
         ...betsFromCard(official.slateDate || slateDate, official, "official", track, clv, slateResults)
       );
-      continue;
-    }
-    if (draft?.multis?.length) {
+    } else if (draft?.multis?.length) {
       bets.push(
         ...betsFromCard(draft.slateDate || slateDate, draft, "draft", track, clv, slateResults)
       );
-      continue;
+    } else {
+      const multis = multisFromUnknown(multisRaw);
+      if (multis.length) {
+        const synthetic: OfficialCardFile = {
+          lockedAt: "",
+          slateDate,
+          bookie: "",
+          multis,
+          notBuilt: [],
+          whatChanged: [],
+          injuries: [],
+        };
+        bets.push(...betsFromCard(slateDate, synthetic, "draft", track, clv, slateResults));
+      }
     }
-    const multis = multisFromUnknown(multisRaw);
-    if (!multis.length) continue;
-    const synthetic: OfficialCardFile = {
-      lockedAt: "",
-      slateDate,
-      bookie: "",
-      multis,
-      notBuilt: [],
-      whatChanged: [],
-      injuries: [],
-    };
-    bets.push(...betsFromCard(slateDate, synthetic, "draft", track, clv, slateResults));
+    const angles = readJson<BreakingAngle[]>(path.join(dir, "breaking-angles.json")) ?? [];
+    for (const angle of angles) {
+      bets.push(
+        alertScorecardBet({
+          slateDate,
+          playerName: angle.beneficiary,
+          market: angle.market,
+          line: angle.line,
+          bookie: angle.bookie,
+          alertPrice: angle.price,
+          fair: angle.fair,
+          at: angle.at,
+        })
+      );
+    }
+    const ramps =
+      readJson<{ playerName: string; sentence: string; market: string; line: number; bookie: string; price: number; fair: number }[]>(
+        path.join(dir, "ramp-angles.json")
+      ) ?? [];
+    for (const ramp of ramps) {
+      bets.push(rampScorecardBet({ slateDate, ...ramp }));
+    }
   }
   return bets;
 }

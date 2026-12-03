@@ -919,10 +919,17 @@ export async function runLivePipeline(
             : nextSlateGames;
       let scoutMeta = loadScoutMeta(outDir);
       const propsKnown = scoutMeta.propsPostedForTarget === true;
+      const { scoutSlateOpenedLog, overlayLiveStatus } = await import("../lib/scout-window.js");
+      const scoutPriorLive = overlayLiveStatus(
+        scoutPriorSlate,
+        scoreboardMerged.length ? scoreboardMerged : unionSlate
+      );
+      const openedLine = scoutSlateOpenedLog(scoutPriorLive, now);
+      if (openedLine) console.log(openedLine);
       const plan = planScoutOddsTick(
         now,
         scoutMeta,
-        scoutPriorSlate,
+        scoutPriorLive,
         scoutTarget,
         cache.creditsRemaining,
         propsKnown
@@ -949,7 +956,7 @@ export async function runLivePipeline(
         const planAfterProbe = planScoutOddsTick(
           now,
           scoutMeta,
-          scoutPriorSlate,
+          scoutPriorLive,
           scoutTarget,
           cache.creditsRemaining,
           scoutMeta.propsPostedForTarget === true
@@ -1449,6 +1456,8 @@ export async function runLivePipeline(
             publishCheckedAt: publishVisibility.publishCheckedAt,
           }
         : {}),
+      speedAtPublish: scheduled950,
+      speedScoutPull: scoutMode && (pullTrigger === "scout" || lastPullTrigger === "scout"),
       defense: defenseBundle,
       matchupSignalsEnabled,
       positionRanks,

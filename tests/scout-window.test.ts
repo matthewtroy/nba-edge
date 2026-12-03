@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isScoutWindowOpen,
   isScoutWindowSydney,
+  scoutSlateOpenedLog,
   scoutWindowOpenAt,
   scoutWindowOpenAtSydney,
 } from "../lib/scout-window";
@@ -45,6 +46,24 @@ describe("scout window", () => {
     expect(isScoutWindowSydney(afterFinal, openAt)).toBe(true);
     const tenPm = new Date("2026-12-02T11:05:00.000Z");
     expect(isScoutWindowOpen(tenPm, prior)).toBe(false);
+  });
+
+  it("opens on the tick after last game final, not last tip+3h", () => {
+    const prior = [
+      {
+        ...baseGame("g1", "2026-12-02T06:00:00.000Z", "final"),
+        finalAt: "2026-12-02T08:10:00.000Z",
+      },
+    ];
+    const beforeFinal = new Date("2026-12-02T08:09:00.000Z");
+    const tickAfter = new Date("2026-12-02T08:11:00.000Z");
+    expect(isScoutWindowOpen(beforeFinal, prior)).toBe(false);
+    expect(isScoutWindowOpen(tickAfter, prior)).toBe(true);
+    expect(scoutSlateOpenedLog(prior, tickAfter)).toBe(
+      "scout: slate opened — last game final at 2026-12-02T08:10:00.000Z"
+    );
+    const noStatus = [baseGame("g1", "2026-12-02T06:00:00.000Z", "")];
+    expect(isScoutWindowOpen(tickAfter, noStatus)).toBe(false);
   });
 
   it("opens at last tip+3h when finals unknown", () => {

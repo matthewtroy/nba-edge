@@ -1024,3 +1024,113 @@ export function buildBeneficiaryEngineRows(input: {
 }
 
 export { outcomeStrong };
+
+/** Teammates priced off a news absence must clear this projected role. */
+export const NEWS_BENEFICIARY_MIN_MINUTES = 28;
+
+export type NewsBeneficiary = {
+  playerId: string;
+  playerName: string;
+  projectedStarter: boolean;
+  projectedMinutes: number;
+  withoutGames: number;
+  withGames: number;
+  minutes: number;
+  usage: number;
+  pts: number;
+  ast: number;
+  reb: number;
+  fg3a: number;
+  rankScore: number;
+  evidence: string;
+};
+
+export function absenceSamples(
+  beneficiaryLogs: PlayerGameLog[],
+  absentId: string,
+  logsByPlayer: Map<string, PlayerGameLog[]>
+): { without: PlayerGameLog[]; with: PlayerGameLog[] } | null {
+  const without = withoutGamesForSingleAbsent(beneficiaryLogs, absentId, logsByPlayer);
+  const withG = withGamesForSingleAbsent(beneficiaryLogs, absentId, logsByPlayer);
+  if (without.length < LIFT_SAMPLE_MIN || withG.length < LIFT_SAMPLE_MIN) return null;
+  if (recentWeightedAvg(without, (g) => g.minutes) < T.minBeneficiaryMinutesWithout) return null;
+  return { without, with: withG };
+}
+
+function meanOf(games: PlayerGameLog[], pick: (g: PlayerGameLog) => number): number {
+  if (!games.length) return 0;
+  return games.reduce((sum, g) => sum + pick(g), 0) / games.length;
+}
+
+function usagePerGame(g: PlayerGameLog): number {
+  const attempts = (g.fga ?? 0) + 0.44 * (g.fta ?? 0);
+  return attempts > 0 ? attempts : (g.pts ?? 0) * 0.45;
+}
+
+/**
+ * Top teammates who absorb a news absence. Ranked and shrunk. A teammate
+ * needs 3 games with the absent player and 3 without, and must be a projected
+ * starter or projected for 28+ minutes.
+ */
+export function rankNewsBeneficiaries(input: {
+  absentId: string;
+  absentName: string;
+  teammates: {
+    playerId: string;
+    playerName: string;
+    logs: PlayerGameLog[];
+    projectedMinutes: number;
+    projectedStarter: boolean;
+  }[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+}): NewsBeneficiary[] {
+  const ranked: NewsBeneficiary[] = [];
+  for (const mate of input.teammates) {
+    if (mate.playerId === input.absentId) continue;
+    const role =
+      mate.projectedStarter || mate.projectedMinutes + 1e-9 >= NEWS_BENEFICIARY_MIN_MINUTES;
+    if (!role) continue;
+    const samples = absenceSamples(mate.logs, input.absentId, input.logsByPlayer);
+    if (!samples) continue;
+    const lifts = computeVolumeLifts({
+      beneficiaryLogs: mate.logs,
+      absentId: input.absentId,
+      logsByPlayer: input.logsByPlayer,
+      playerId: mate.playerId,
+    });
+    const shrunkMin = (lifts?.min ?? 0) * liftShrinkWeight(samples.without.length);
+    const usageShare = seasonUsageShare(mate.logs, {
+      teammateLogs: input.teammates
+        .filter((t) => t.playerId !== mate.playerId)
+        .map((t) => t.logs),
+    });
+    const score = absenceRankScore(
+      usageShare,
+      Math.max(0, shrunkMin) + Math.max(0, lifts?.pts ?? 0) + Math.max(0, lifts?.ast ?? 0),
+      lifts?.confidence ?? confidenceFromSample(samples.without.length)
+    );
+    const minutes = meanOf(samples.without, (g) => g.minutes);
+    const pts = meanOf(samples.without, (g) => g.pts);
+    const ast = meanOf(samples.without, (g) => g.ast);
+    const reb = meanOf(samples.without, (g) => g.reb);
+    const fg3a = meanOf(samples.without, (g) => g.fg3a ?? 0);
+    ranked.push({
+      playerId: mate.playerId,
+      playerName: mate.playerName,
+      projectedStarter: mate.projectedStarter,
+      projectedMinutes: mate.projectedMinutes,
+      withoutGames: samples.without.length,
+      withGames: samples.with.length,
+      minutes,
+      usage: meanOf(samples.without, usagePerGame),
+      pts,
+      ast,
+      reb,
+      fg3a,
+      rankScore: score,
+      evidence: `${input.absentName} out: ${mate.playerName} ${pts.toFixed(1)} pts, ${minutes.toFixed(0)} min in ${samples.without.length} games without him`,
+    });
+  }
+  ranked.sort((a, b) => b.rankScore - a.rankScore || b.pts - a.pts);
+  return ranked.slice(0, 3);
+}

@@ -46,6 +46,10 @@ import {
   writeInjuryStatusHistoryFile,
 } from "../lib/injury-status-history.js";
 import { prepareInjuriesForPersist } from "../lib/injury-status-persist.js";
+import { mergeNewsEvents, type NewsEvent } from "../lib/news-events.js";
+import { bestMyBookiePrice, breakingAnglesFromPicks } from "../lib/breaking-angles.js";
+import { notifyBreakingAngles } from "../lib/breaking-notify.js";
+import type { ModelSpeed } from "./model-engine.js";
 import type { GameLogCacheFile } from "../lib/game-log-cache.js";
 import type { RostersFile } from "../lib/rosters-file.js";
 import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
@@ -89,6 +93,10 @@ export interface SlateBundleInput {
   rostersFile?: RostersFile | null;
   /** Scout run: write draft-card.json (never official-card.json). */
   scoutDraft?: boolean;
+  /** 9:50pm publish build. */
+  speedAtPublish?: boolean;
+  /** This tick is a scout odds pull. */
+  speedScoutPull?: boolean;
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -141,11 +149,19 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
 
   ensureTrackingCacheLoaded(input.rootDir, tipDate, players);
 
+  const priorForNewsPath = path.join(outDir, "injuries.json");
+  const hadPriorInjuries = fs.existsSync(priorForNewsPath);
+  const priorForNews = hadPriorInjuries
+    ? (JSON.parse(fs.readFileSync(priorForNewsPath, "utf8")) as InjuryEntry[])
+    : [];
   const modelRun = runModel({
     rootDir: input.rootDir,
     slate: input.slate,
     injuries,
     players,
+    priorInjuries: priorForNews,
+    hadPriorInjuries,
+    speedTick: { atPublish: input.speedAtPublish, scoutPull: input.speedScoutPull },
     rosterIds,
     oddsMap: input.oddsMap,
     allOddsMap: input.allOddsMap,
@@ -502,6 +518,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     JSON.stringify(oddsCoverage, null, 2)
   );
   fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(metaOut, null, 2));
+  writeSpeedFiles(outDir, input.now, modelRun.speed, picksOut);
 
   const priced = picksOut.filter(
     (p) =>
@@ -529,4 +546,68 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     lastUpdated: metaOut.lastUpdated,
     firstTipIso,
   };
+}
+
+function writeSpeedFiles(
+  outDir: string,
+  now: Date,
+  speed: ModelSpeed,
+  picks: PickLeg[]
+): void {
+  const eventsPath = path.join(outDir, "news-events.json");
+  let existing: NewsEvent[] = [];
+  if (fs.existsSync(eventsPath)) {
+    try {
+      existing = JSON.parse(fs.readFileSync(eventsPath, "utf8")) as NewsEvent[];
+    } catch {
+      existing = [];
+    }
+  }
+  const events = mergeNewsEvents(existing, speed.newsEvents);
+  fs.writeFileSync(eventsPath, `${JSON.stringify(events, null, 2)}\n`);
+  const angles = breakingAnglesFromPicks({
+    at: now.toISOString(),
+    events,
+    beneficiaries: speed.beneficiaries,
+    picks,
+  });
+  fs.writeFileSync(path.join(outDir, "breaking-angles.json"), `${JSON.stringify(angles, null, 2)}\n`);
+  const before = speed.beforeTheNews.map((row) => ({
+    ...row,
+    beneficiaries: row.beneficiaries.map((b) => {
+      const leg = picks.find((p) => p.playerId === b.playerId && p.market === "pts");
+      const quote = leg ? bestMyBookiePrice(leg) : null;
+      return {
+        ...b,
+        rung: leg ? `${leg.market} ${leg.line}+` : b.rung,
+        bookie: quote?.bookie,
+        price: quote?.price,
+        fair: leg?.fairPrice,
+      };
+    }),
+  }));
+  if (speed.beforeTheNewsTick) {
+    fs.writeFileSync(
+      path.join(outDir, "before-the-news.json"),
+      `${JSON.stringify(before, null, 2)}\n`
+    );
+  }
+  const ramps = speed.rampSentences.flatMap((row) => {
+    const leg = picks.find((p) => p.playerId === row.playerId && p.tags.includes("R1-ramp"));
+    if (!leg) return [];
+    const quote = bestMyBookiePrice(leg);
+    return [
+      {
+        playerName: row.playerName,
+        sentence: row.sentence,
+        market: leg.market,
+        line: leg.line,
+        bookie: quote?.bookie ?? leg.bestBookie ?? "",
+        price: quote?.price ?? leg.bestPrice ?? leg.fairPrice,
+        fair: leg.fairPrice,
+      },
+    ];
+  });
+  fs.writeFileSync(path.join(outDir, "ramp-angles.json"), `${JSON.stringify(ramps, null, 2)}\n`);
+  void notifyBreakingAngles(angles);
 }

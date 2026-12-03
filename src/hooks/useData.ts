@@ -28,6 +28,8 @@ import { SCOUT_META_FILE } from "@lib/scout-budget-ui";
 import type { OddsCacheFile } from "@lib/odds-cache-file";
 import type { GameLogCacheFile } from "@lib/game-log-cache-ui";
 import type { BetScorecard } from "@lib/bet-scorecard";
+import type { BreakingAngle } from "@lib/breaking-angles";
+import type { LikelyAbsence } from "@lib/likely-absences";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -43,6 +45,8 @@ export interface DataBundle {
   injuryStatusHistory: InjuryStatusHistoryFile | null;
   results: ResultsJson | null;
   betScorecard?: BetScorecard | null;
+  breakingAngles?: BreakingAngle[];
+  beforeTheNews?: LikelyAbsence[];
   clvStore: ClvStoreFile | null;
   sweepMeta: SweepMetaFile | null;
   scoutMeta: ScoutMetaFile | null;
@@ -150,6 +154,23 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
         } catch {
           betScorecard = null;
         }
+        let breakingAngles: BreakingAngle[] = [];
+        try {
+          const raw = await fetchDataJson<BreakingAngle[] | { angles?: BreakingAngle[] }>(
+            `${prefix}breaking-angles.json`,
+            v
+          );
+          breakingAngles = Array.isArray(raw) ? raw : raw.angles ?? [];
+        } catch {
+          breakingAngles = [];
+        }
+        let beforeTheNews: LikelyAbsence[] = [];
+        try {
+          beforeTheNews = await fetchDataJson<LikelyAbsence[]>(`${prefix}before-the-news.json`, v);
+          if (!Array.isArray(beforeTheNews)) beforeTheNews = [];
+        } catch {
+          beforeTheNews = [];
+        }
         let clvStore: ClvStoreFile | null = null;
         try {
           clvStore = await fetchDataJson<ClvStoreFile>(CLV_STORE_FILE, v);
@@ -246,6 +267,8 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             injuryStatusHistory,
             results,
             betScorecard,
+            breakingAngles,
+            beforeTheNews,
             clvStore,
             sweepMeta,
             scoutMeta,

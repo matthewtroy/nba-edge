@@ -1,4 +1,5 @@
 import type { PickLeg, MultiBet, MultiType, MultiNotBuilt, PlayerGameLog } from "./types.js";
+import { priorityAngleCount } from "./priority-angles.js";
 import { q1MultiBlendP, passesQ1MultiHitGap } from "./q1-multi-probability.js";
 import { nearestPricedRung } from "./nearest-bookie-line.js";
 import {
@@ -246,10 +247,12 @@ function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
     const fair = edgeFairPrice(leg);
     priceVsFair += fair > 1 ? price / fair : 0;
   }
-  return strength * 1000 + priceVsFair;
+  return priorityAngleCount(legs) * 1_000_000 + strength * 1000 + priceVsFair;
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
+  const priority = priorityAngleCount([b]) - priorityAngleCount([a]);
+  if (priority !== 0) return priority;
   const ctx = getAngleFirstContext();
   const strengthCmp = compareCardBuilderLegs(a, b, a.bestBookie ?? undefined, { ctx });
   if (strengthCmp !== 0) return strengthCmp;
@@ -605,6 +608,8 @@ function compareDoubleUpCand(
   a: { legs: PickLeg[]; bookie: string },
   b: { legs: PickLeg[]; bookie: string }
 ): number {
+  const priority = priorityAngleCount(b.legs) - priorityAngleCount(a.legs);
+  if (priority !== 0) return priority;
   const tierA = cardTierForLegs(a.legs, a.bookie);
   const tierB = cardTierForLegs(b.legs, b.bookie);
   const tierCmp = compareCardTiers(tierA, tierB);
