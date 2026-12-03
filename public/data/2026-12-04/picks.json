@@ -8344,64 +8344,56 @@
     ]
   },
   {
-    "id": "5174563-pts-10",
+    "id": "5142718-pts-10",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "pts",
     "line": 10,
-    "probability": 0.861,
-    "modelProbability": 0.911,
-    "preBlendModelProbability": 0.911,
-    "probabilityMatchupShadow": 0.911,
-    "marketProbability": 0.787,
-    "fairPrice": 1.16,
-    "takeAt": 1.25,
-    "bestPrice": 1.27,
+    "probability": 0.885,
+    "modelProbability": 0.916,
+    "preBlendModelProbability": 0.916,
+    "probabilityMatchupShadow": 0.916,
+    "marketProbability": 0.84,
+    "fairPrice": 1.13,
+    "takeAt": 1.22,
+    "bestPrice": 1.19,
     "bestBookie": "PointsBet (AU)",
     "bookiePrices": {
-      "SportsBet": 1.14,
-      "Swiftbet": 1.14,
-      "Betr": 1.14,
-      "Picklebet (AU)": 1.14,
-      "Bet Right": 1.14,
-      "TAB": 1.22,
-      "Dabble AU": 1.15,
-      "Neds": 1.17,
-      "Ladbrokes": 1.17,
-      "PointsBet (AU)": 1.16
+      "SportsBet": 1.1,
+      "Betr": 1.09,
+      "Picklebet (AU)": 1.09,
+      "Bet Right": 1.09,
+      "TAB": 1.07,
+      "Neds": 1.11,
+      "Ladbrokes": 1.11,
+      "PointsBet (AU)": 1.11
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "High probability",
-      "Value",
-      "Bookie disagreement",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
-        "text": "10/10 at this line"
+        "text": "9/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 17.3 pts, 3rd of 20 forwards"
+        "text": "Averages 16.7 pts, 4th of 20 forwards"
       },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 12pp"
       }
     ],
     "recentVsLine": [
@@ -8420,20 +8412,20 @@
       "hit",
       "hit",
       "hit",
-      "hit",
+      "miss",
       "hit"
     ],
     "lastTenStatValues": [
-      13,
-      13,
-      24,
-      24,
-      11,
+      17,
+      16,
       20,
-      18,
-      11,
-      14,
-      25
+      16,
+      20,
+      23,
+      21,
+      16,
+      5,
+      13
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -8464,219 +8456,64 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.91,
+    "preAbsenceProbability": 0.927,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5174563-pts-15",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
-    "market": "pts",
-    "line": 15,
-    "probability": 0.613,
-    "modelProbability": 0.704,
-    "preBlendModelProbability": 0.704,
-    "probabilityMatchupShadow": 0.704,
-    "marketProbability": 0.476,
-    "fairPrice": 1.63,
-    "takeAt": 1.76,
-    "bestPrice": 2.1,
-    "bestBookie": "SportsBet",
-    "bookiePrices": {
-      "SportsBet": 1.66,
-      "Swiftbet": 1.7,
-      "Betr": 1.69,
-      "Picklebet (AU)": 1.7,
-      "Bet Right": 1.7,
-      "TAB": 1.68,
-      "Dabble AU": 1.77,
-      "Neds": 1.67,
-      "Ladbrokes": 1.67,
-      "PointsBet (AU)": 1.69
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "Value",
-      "Bookie disagreement",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "5/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 17.3 pts, 3rd of 20 forwards"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 23pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      13,
-      13,
-      24,
-      24,
-      11,
-      20,
-      18,
-      11,
-      14,
-      25
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.703,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-pts-20",
+    "id": "5142718-pts-15",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "pts",
-    "line": 20,
-    "probability": 0.323,
-    "modelProbability": 0.393,
-    "preBlendModelProbability": 0.393,
-    "probabilityMatchupShadow": 0.393,
-    "marketProbability": 0.217,
-    "fairPrice": 3.1,
-    "takeAt": 3.35,
-    "bestPrice": 4.6,
+    "line": 15,
+    "probability": 0.591,
+    "modelProbability": 0.632,
+    "preBlendModelProbability": 0.632,
+    "probabilityMatchupShadow": 0.632,
+    "marketProbability": 0.529,
+    "fairPrice": 1.69,
+    "takeAt": 1.83,
+    "bestPrice": 1.89,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 3.28,
-      "Swiftbet": 3.3,
-      "Betr": 3.3,
-      "Picklebet (AU)": 3.3,
-      "Bet Right": 3.3,
-      "TAB": 3.1,
-      "Dabble AU": 3.3,
-      "TABtouch": 3.15,
-      "Unibet": 3.15,
-      "Neds": 3.1,
-      "Ladbrokes": 3.1,
-      "PointsBet (AU)": 3.1
+      "SportsBet": 1.52,
+      "Betr": 1.5,
+      "Picklebet (AU)": 1.5,
+      "Bet Right": 1.5,
+      "TAB": 1.33,
+      "Dabble AU": 1.38,
+      "Neds": 1.52,
+      "Ladbrokes": 1.52,
+      "PointsBet (AU)": 1.53
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
@@ -8688,7 +8525,155 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "8/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 16.7 pts, 4th of 20 forwards"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 10pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      17,
+      16,
+      20,
+      16,
+      20,
+      23,
+      21,
+      16,
+      5,
+      13
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 33.59559999999999,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.678,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5142718-pts-20",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
+    "market": "pts",
+    "line": 20,
+    "probability": 0.242,
+    "modelProbability": 0.242,
+    "preBlendModelProbability": 0.242,
+    "probabilityMatchupShadow": 0.242,
+    "marketProbability": 0.263,
+    "fairPrice": 3.99,
+    "takeAt": 4.31,
+    "bestPrice": 3.8,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 2.78,
+      "Betr": 2.9,
+      "Picklebet (AU)": 2.9,
+      "Bet Right": 2.9,
+      "TAB": 2.2,
+      "Dabble AU": 2.3,
+      "TABtouch": 2.7,
+      "Unibet": 2.65,
+      "Neds": 2.6,
+      "Ladbrokes": 2.6,
+      "PointsBet (AU)": 2.75
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -8697,42 +8682,38 @@
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 18pp"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
       "hit",
-      "hit",
-      "miss"
+      "miss",
+      "hit"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "hit",
-      "hit",
       "miss",
       "hit",
+      "hit",
+      "hit",
       "miss",
       "miss",
-      "miss",
-      "hit"
+      "miss"
     ],
     "lastTenStatValues": [
-      13,
-      13,
-      24,
-      24,
-      11,
+      17,
+      16,
       20,
-      18,
-      11,
-      14,
-      25
+      16,
+      20,
+      23,
+      21,
+      16,
+      5,
+      13
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -8763,196 +8744,60 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.391,
+    "preAbsenceProbability": 0.297,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5174563-pts-25",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
-    "market": "pts",
-    "line": 25,
-    "probability": 0.116,
-    "modelProbability": 0.14,
-    "preBlendModelProbability": 0.14,
-    "probabilityMatchupShadow": 0.14,
-    "marketProbability": 0.08,
-    "fairPrice": 8.6,
-    "takeAt": 9.29,
-    "bestPrice": 12.5,
-    "bestBookie": "Neds",
-    "bookiePrices": {
-      "SportsBet": 6.5,
-      "TAB": 7.5,
-      "Dabble AU": 6,
-      "Neds": 8,
-      "Ladbrokes": 8,
-      "PointsBet (AU)": 7
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      13,
-      13,
-      24,
-      24,
-      11,
-      20,
-      18,
-      11,
-      14,
-      25
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.138,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-reb-3",
+    "id": "5142718-reb-5",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "reb",
-    "line": 3,
-    "probability": 0.76,
-    "modelProbability": 0.857,
-    "preBlendModelProbability": 0.857,
-    "probabilityMatchupShadow": 0.857,
-    "marketProbability": 0.613,
-    "fairPrice": 1.32,
-    "takeAt": 1.43,
-    "bestPrice": 1.63,
-    "bestBookie": "PointsBet (AU)",
+    "line": 5,
+    "probability": 0.78,
+    "modelProbability": 0.873,
+    "preBlendModelProbability": 0.873,
+    "probabilityMatchupShadow": 0.873,
+    "marketProbability": 0.641,
+    "fairPrice": 1.28,
+    "takeAt": 1.38,
+    "bestPrice": 1.56,
+    "bestBookie": "SportsBet",
     "bookiePrices": {
-      "Swiftbet": 1.15,
-      "Betr": 1.15,
-      "Picklebet (AU)": 1.15,
-      "Bet Right": 1.15,
-      "Neds": 1.17,
-      "Ladbrokes": 1.17
+      "Betr": 1.21,
+      "Picklebet (AU)": 1.21,
+      "Bet Right": 1.21,
+      "Neds": 1.26,
+      "Ladbrokes": 1.26
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
@@ -8966,15 +8811,15 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
-        "text": "7/10 at this line"
+        "text": "9/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 4.8 reb, 7th of 20 forwards"
+        "text": "Averages 7.7 reb, 3rd of 20 forwards"
       },
       {
         "type": "pace",
@@ -8982,7 +8827,7 @@
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 24pp"
+        "text": "Bookie disagreement: model higher by 23pp"
       }
     ],
     "recentVsLine": [
@@ -8998,23 +8843,23 @@
       "hit",
       "hit",
       "hit",
-      "miss",
       "hit",
-      "miss",
-      "miss",
-      "hit"
+      "hit",
+      "hit",
+      "hit",
+      "miss"
     ],
     "lastTenStatValues": [
-      4,
-      5,
-      9,
-      3,
-      7,
-      2,
       6,
-      2,
-      1,
-      9
+      6,
+      11,
+      8,
+      10,
+      12,
+      5,
+      7,
+      8,
+      4
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9045,66 +8890,219 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.759,
+    "preAbsenceProbability": 0.773,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ],
     "legTier": "bronze"
   },
   {
-    "id": "5174563-reb-5",
+    "id": "5142718-reb-7",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "reb",
-    "line": 5,
-    "probability": 0.474,
-    "modelProbability": 0.605,
-    "preBlendModelProbability": 0.605,
-    "probabilityMatchupShadow": 0.605,
-    "marketProbability": 0.278,
-    "fairPrice": 2.11,
-    "takeAt": 2.28,
-    "bestPrice": 3.6,
+    "line": 7,
+    "probability": 0.562,
+    "modelProbability": 0.702,
+    "preBlendModelProbability": 0.702,
+    "probabilityMatchupShadow": 0.702,
+    "marketProbability": 0.352,
+    "fairPrice": 1.78,
+    "takeAt": 1.92,
+    "bestPrice": 2.84,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 1.88,
-      "Swiftbet": 1.88,
-      "Betr": 1.87,
-      "Picklebet (AU)": 1.88,
-      "Bet Right": 1.88,
-      "Unibet": 1.85,
+      "SportsBet": 1.87,
+      "Swiftbet": 1.83,
+      "Betr": 1.83,
+      "Picklebet (AU)": 1.83,
+      "Bet Right": 1.83,
+      "Unibet": 1.8,
       "Neds": 1.94,
       "Ladbrokes": 1.94,
       "PointsBet (AU)": 1.87
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "boards shared",
+      "Check news",
+      "Bookie disagreement",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 7.7 reb, 3rd of 20 forwards"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 35pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      6,
+      6,
+      11,
+      8,
+      10,
+      12,
+      5,
+      7,
+      8,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 33.59559999999999,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.555,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5142718-reb-10",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
+    "market": "reb",
+    "line": 10,
+    "probability": 0.269,
+    "modelProbability": 0.334,
+    "preBlendModelProbability": 0.407,
+    "probabilityMatchupShadow": 0.407,
+    "marketProbability": 0.154,
+    "fairPrice": 3.27,
+    "takeAt": 3.53,
+    "bestPrice": 6.5,
+    "bestBookie": "TABtouch",
+    "bookiePrices": {
+      "SportsBet": 4.65,
+      "Betr": 5.35,
+      "Picklebet (AU)": 5.25,
+      "Bet Right": 5.25,
+      "TAB": 4.25,
+      "Dabble AU": 4.25,
+      "TABtouch": 4.4,
+      "Unibet": 4.4,
+      "Neds": 4.2,
+      "Ladbrokes": 4.2,
+      "PointsBet (AU)": 5
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
@@ -9118,151 +9116,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "5/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 33pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      4,
-      5,
-      9,
-      3,
-      7,
-      2,
-      6,
-      2,
-      1,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.457,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5174563-reb-7",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.254,
-    "modelProbability": 0.349,
-    "preBlendModelProbability": 0.349,
-    "probabilityMatchupShadow": 0.349,
-    "marketProbability": 0.111,
-    "fairPrice": 3.94,
-    "takeAt": 4.26,
-    "bestPrice": 9,
-    "bestBookie": "PointsBet (AU)",
-    "bookiePrices": {
-      "Swiftbet": 4.1,
-      "Betr": 4.1,
-      "Picklebet (AU)": 4.1,
-      "Bet Right": 4.1,
-      "Neds": 3.5,
-      "Ladbrokes": 3.5
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "boards shared",
-      "Check prices",
-      "Value",
-      "Bookie disagreement",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "form",
@@ -9273,8 +9127,12 @@
         "text": "Fast game: both teams top-10 pace"
       },
       {
+        "type": "context",
+        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
+      },
+      {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 24pp"
+        "text": "Bookie disagreement: model higher by 18pp"
       }
     ],
     "recentVsLine": [
@@ -9290,23 +9148,23 @@
       "hit",
       "miss",
       "hit",
+      "hit",
       "miss",
       "miss",
       "miss",
-      "miss",
-      "hit"
+      "miss"
     ],
     "lastTenStatValues": [
-      4,
-      5,
-      9,
-      3,
-      7,
-      2,
       6,
-      2,
-      1,
-      9
+      6,
+      11,
+      8,
+      10,
+      12,
+      5,
+      7,
+      8,
+      4
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9337,58 +9195,194 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.223,
+    "preAbsenceProbability": 0.265,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ],
     "legTier": "diamond"
   },
   {
-    "id": "5174563-reb-10",
+    "id": "5142718-reb-13",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "reb",
-    "line": 10,
-    "probability": 0.077,
-    "modelProbability": 0.093,
-    "preBlendModelProbability": 0.114,
-    "probabilityMatchupShadow": 0.114,
-    "marketProbability": 0.05,
-    "fairPrice": 11.33,
-    "takeAt": 12.24,
+    "line": 13,
+    "probability": 0.109,
+    "modelProbability": 0.153,
+    "preBlendModelProbability": 0.187,
+    "probabilityMatchupShadow": 0.187,
+    "marketProbability": 0.029,
+    "fairPrice": 8.06,
+    "takeAt": 8.7,
+    "bestPrice": 34,
+    "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 13,
-      "Dabble AU": 9
+      "SportsBet": 34
     },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "boards shared",
+      "Check prices",
+      "Bookie disagreement",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "context",
+        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 12pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      6,
+      6,
+      11,
+      8,
+      10,
+      12,
+      5,
+      7,
+      8,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 33.59559999999999,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.1,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5142718-reb-15",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
+    "market": "reb",
+    "line": 15,
+    "probability": 0.07,
+    "modelProbability": 0.082,
+    "preBlendModelProbability": 0.1,
+    "probabilityMatchupShadow": 0.1,
+    "marketProbability": 0.05,
+    "fairPrice": 12.48,
+    "takeAt": 13.48,
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "boards shared",
@@ -9398,7 +9392,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "pace",
@@ -9406,7 +9400,7 @@
       },
       {
         "type": "context",
-        "text": "Pecking order: 5th rebounder (Davis, Sarr playing) — discounted"
+        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
       }
     ],
     "recentVsLine": [
@@ -9429,16 +9423,16 @@
       "miss"
     ],
     "lastTenStatValues": [
-      4,
-      5,
-      9,
-      3,
-      7,
-      2,
       6,
-      2,
-      1,
-      9
+      6,
+      11,
+      8,
+      10,
+      12,
+      5,
+      7,
+      8,
+      4
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9469,93 +9463,82 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.057,
     "formGuardExcluded": true,
     "signals": {
       "context": {
         "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ],
     "legTier": "bronze"
   },
   {
-    "id": "5174563-ast-3",
+    "id": "5142718-ast-3",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "ast",
     "line": 3,
-    "probability": 0.662,
-    "modelProbability": 0.71,
-    "preBlendModelProbability": 0.71,
-    "probabilityMatchupShadow": 0.71,
-    "marketProbability": 0.588,
-    "fairPrice": 1.51,
-    "takeAt": 1.63,
-    "bestPrice": 1.7,
-    "bestBookie": "Neds",
+    "probability": 0.48,
+    "modelProbability": 0.557,
+    "preBlendModelProbability": 0.557,
+    "probabilityMatchupShadow": 0.557,
+    "marketProbability": 0.364,
+    "fairPrice": 2.08,
+    "takeAt": 2.25,
+    "bestPrice": 2.75,
+    "bestBookie": "SportsBet",
     "bookiePrices": {
-      "Swiftbet": 1.26,
-      "Betr": 1.26,
-      "Picklebet (AU)": 1.26,
-      "Bet Right": 1.26,
-      "TABtouch": 1.24,
-      "Unibet": 1.22,
-      "Neds": 1.26,
-      "Ladbrokes": 1.26
+      "Betr": 1.56,
+      "Picklebet (AU)": 1.55,
+      "Bet Right": 1.55,
+      "TABtouch": 1.64,
+      "Unibet": 1.62,
+      "Neds": 1.48,
+      "Ladbrokes": 1.48
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "Value",
-      "Bookie disagreement",
-      "playbook:R1"
+      "Bookie disagreement"
     ],
     "reasons": [
       {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
         "type": "form",
-        "text": "9/10 at this line"
+        "text": "7/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 3.8 ast, 5th of 20 forwards"
+        "text": "Averages 3.8 ast, 4th of 20 forwards"
       },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 12pp"
       }
     ],
     "recentVsLine": [
@@ -9571,23 +9554,23 @@
       "hit",
       "hit",
       "hit",
+      "miss",
       "hit",
       "miss",
       "hit",
-      "hit",
-      "hit"
+      "miss"
     ],
     "lastTenStatValues": [
-      5,
       4,
       3,
-      4,
-      5,
-      4,
+      7,
+      6,
+      6,
+      2,
+      3,
       1,
       4,
-      5,
-      3
+      2
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9618,75 +9601,71 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "7/10 at this line · Averages 3.8 ast, 4th of 20 forwards · Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.744,
+    "preAbsenceProbability": 0.681,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "0",
+        "strengthReasons": "7/10 at this line · Averages 3.8 ast, 4th of 20 forwards · Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
+      "Pecking order: 4th creator (Young, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-ast-5",
+    "id": "5142718-ast-5",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "ast",
     "line": 5,
-    "probability": 0.339,
-    "modelProbability": 0.398,
-    "preBlendModelProbability": 0.398,
-    "probabilityMatchupShadow": 0.398,
-    "marketProbability": 0.25,
-    "fairPrice": 2.95,
-    "takeAt": 3.19,
-    "bestPrice": 4,
-    "bestBookie": "SportsBet",
+    "probability": 0.207,
+    "modelProbability": 0.266,
+    "preBlendModelProbability": 0.266,
+    "probabilityMatchupShadow": 0.266,
+    "marketProbability": 0.118,
+    "fairPrice": 4.84,
+    "takeAt": 5.23,
+    "bestPrice": 8.5,
+    "bestBookie": "PointsBet (AU)",
     "bookiePrices": {
-      "Swiftbet": 2.3,
-      "Betr": 2.35,
-      "Picklebet (AU)": 2.3,
-      "Bet Right": 2.3,
-      "TABtouch": 2.28,
-      "Unibet": 2.25,
-      "Neds": 2.2,
-      "Ladbrokes": 2.2
+      "Betr": 3.8,
+      "Picklebet (AU)": 3.8,
+      "Bet Right": 3.8,
+      "TABtouch": 4.3,
+      "Unibet": 4.3,
+      "Neds": 3.05,
+      "Ladbrokes": 3.05
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
+      "Check prices",
       "Value",
-      "Bookie disagreement",
-      "playbook:R1"
+      "Bookie disagreement"
     ],
     "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
       {
         "type": "form",
         "text": "3/10 at this line"
@@ -9701,35 +9680,35 @@
       }
     ],
     "recentVsLine": [
+      "miss",
+      "miss",
       "hit",
-      "miss",
-      "miss",
-      "miss",
+      "hit",
       "hit"
     ],
     "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
       "hit",
       "miss",
       "miss",
       "miss",
-      "hit",
       "miss",
-      "miss",
-      "miss",
-      "hit",
       "miss"
     ],
     "lastTenStatValues": [
-      5,
       4,
       3,
-      4,
-      5,
-      4,
+      7,
+      6,
+      6,
+      2,
+      3,
       1,
       4,
-      5,
-      3
+      2
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9760,69 +9739,65 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "3/10 at this line · Fast game: both teams top-10 pace · Bookie disagreement: model higher by 15pp",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.439,
+    "preAbsenceProbability": 0.382,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "0",
+        "strengthReasons": "3/10 at this line · Fast game: both teams top-10 pace · Bookie disagreement: model higher by 15pp"
       }
     },
     "adminNotes": [
+      "Pecking order: 4th creator (Young, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-ast-7",
+    "id": "5142718-ast-7",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "ast",
     "line": 7,
-    "probability": 0.148,
-    "modelProbability": 0.18,
-    "preBlendModelProbability": 0.18,
-    "probabilityMatchupShadow": 0.18,
-    "marketProbability": 0.1,
-    "fairPrice": 6.76,
-    "takeAt": 7.3,
-    "bestPrice": 10,
-    "bestBookie": "PointsBet (AU)",
+    "probability": 0.086,
+    "modelProbability": 0.108,
+    "preBlendModelProbability": 0.108,
+    "probabilityMatchupShadow": 0.108,
+    "marketProbability": 0.053,
+    "fairPrice": 11.63,
+    "takeAt": 12.56,
+    "bestPrice": 19,
+    "bestBookie": "Neds",
     "bookiePrices": {
-      "TABtouch": 5.5,
-      "Unibet": 5.5,
-      "Neds": 4.75,
-      "Ladbrokes": 4.75
+      "Neds": 8,
+      "Ladbrokes": 8
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
-      "playbook:R1"
+      "Check prices",
+      "Value"
     ],
     "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
@@ -9831,14 +9806,14 @@
     "recentVsLine": [
       "miss",
       "miss",
-      "miss",
+      "hit",
       "miss",
       "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
-      "miss",
+      "hit",
       "miss",
       "miss",
       "miss",
@@ -9848,16 +9823,16 @@
       "miss"
     ],
     "lastTenStatValues": [
-      5,
       4,
       3,
-      4,
-      5,
-      4,
+      7,
+      6,
+      6,
+      2,
+      3,
       1,
       4,
-      5,
-      3
+      2
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -9888,68 +9863,70 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "Fast game: both teams top-10 pace",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.209,
-    "formGuardExcluded": true,
+    "preAbsenceProbability": 0.18,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace"
       }
     },
     "adminNotes": [
+      "Pecking order: 4th creator (Young, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-3pm-1",
+    "id": "5142718-3pm-1",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "3pm",
     "line": 1,
-    "probability": 0.781,
-    "modelProbability": 0.849,
-    "preBlendModelProbability": 0.849,
-    "probabilityMatchupShadow": 0.849,
-    "marketProbability": 0.68,
-    "fairPrice": 1.28,
-    "takeAt": 1.38,
-    "bestPrice": 1.47,
-    "bestBookie": "TABtouch",
+    "probability": 0.498,
+    "modelProbability": 0.568,
+    "preBlendModelProbability": 0.568,
+    "probabilityMatchupShadow": 0.568,
+    "marketProbability": 0.392,
+    "fairPrice": 2.01,
+    "takeAt": 2.17,
+    "bestPrice": 2.55,
+    "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 1.07,
-      "TAB": 1.04,
-      "Dabble AU": 1.05,
-      "TABtouch": 1.09,
-      "Unibet": 1.07,
-      "Neds": 1.06,
-      "Ladbrokes": 1.06,
-      "PointsBet (AU)": 1.09
+      "SportsBet": 1.25,
+      "Betr": 1.29,
+      "Picklebet (AU)": 1.29,
+      "Bet Right": 1.29,
+      "TAB": 1.26,
+      "Dabble AU": 1.26,
+      "TABtouch": 1.29,
+      "Unibet": 1.27,
+      "Neds": 1.32,
+      "Ladbrokes": 1.32,
+      "PointsBet (AU)": 1.29
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
-      "High probability",
       "Value",
       "Bookie disagreement",
       "playbook:R3",
@@ -9958,7 +9935,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -9966,198 +9943,47 @@
       },
       {
         "type": "form",
-        "text": "9/10 at this line"
+        "text": "7/10 at this line"
       },
       {
         "type": "avg",
-        "text": "Avg 2.7 3pm last 10 (season 2.9)"
+        "text": "Avg 1.2 3pm last 10 (season 1.1)"
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 17pp"
+        "text": "Bookie disagreement: model higher by 18pp"
       }
     ],
     "recentVsLine": [
       "hit",
+      "hit",
+      "hit",
       "miss",
-      "hit",
-      "hit",
       "hit"
     ],
     "recentTenVsLine": [
       "hit",
+      "hit",
+      "hit",
       "miss",
       "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      4,
-      6,
-      1,
-      4,
-      2,
-      1,
-      3,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.839,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5174563-3pm-2",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.56,
-    "modelProbability": 0.643,
-    "preBlendModelProbability": 0.643,
-    "probabilityMatchupShadow": 0.643,
-    "marketProbability": 0.435,
-    "fairPrice": 1.79,
-    "takeAt": 1.93,
-    "bestPrice": 2.3,
-    "bestBookie": "PointsBet (AU)",
-    "bookiePrices": {
-      "SportsBet": 1.41,
-      "Swiftbet": 1.44,
-      "Betr": 1.43,
-      "Picklebet (AU)": 1.44,
-      "Bet Right": 1.44,
-      "TAB": 1.38,
-      "Dabble AU": 1.44,
-      "TABtouch": 1.45,
-      "Unibet": 1.43,
-      "Neds": 1.48,
-      "Ladbrokes": 1.48,
-      "PointsBet (AU)": 1.44
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "Value",
-      "Bookie disagreement",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
-        "type": "matchup",
-        "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
-      },
-      {
-        "type": "form",
-        "text": "6/10 at this line"
-      },
-      {
-        "type": "avg",
-        "text": "Avg 2.7 3pm last 10 (season 2.9)"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 21pp"
-      }
-    ],
-    "recentVsLine": [
       "miss",
-      "miss",
+      "hit",
       "hit",
       "hit",
       "miss"
     ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
     "lastTenStatValues": [
-      1,
+      2,
+      2,
+      2,
       0,
-      4,
-      6,
+      2,
+      0,
       1,
-      4,
       2,
       1,
-      3,
-      5
+      0
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -10188,64 +10014,65 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.627,
+    "preAbsenceProbability": 0.621,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "60",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
+      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-3pm-3",
+    "id": "5142718-3pm-2",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "3pm",
-    "line": 3,
-    "probability": 0.365,
-    "modelProbability": 0.452,
-    "preBlendModelProbability": 0.452,
-    "probabilityMatchupShadow": 0.452,
-    "marketProbability": 0.235,
-    "fairPrice": 2.74,
-    "takeAt": 2.96,
-    "bestPrice": 4.25,
+    "line": 2,
+    "probability": 0.232,
+    "modelProbability": 0.275,
+    "preBlendModelProbability": 0.275,
+    "probabilityMatchupShadow": 0.275,
+    "marketProbability": 0.167,
+    "fairPrice": 4.32,
+    "takeAt": 4.67,
+    "bestPrice": 6,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 2.25,
-      "Swiftbet": 2.25,
-      "Betr": 2.25,
-      "Picklebet (AU)": 2.25,
-      "Bet Right": 2.25,
-      "TAB": 2.2,
-      "Dabble AU": 2.3,
-      "TABtouch": 2.3,
-      "Unibet": 2.28,
+      "SportsBet": 2.2,
+      "Swiftbet": 2.3,
+      "Betr": 2.3,
+      "Picklebet (AU)": 2.3,
+      "Bet Right": 2.3,
+      "TAB": 2.05,
+      "Dabble AU": 2.15,
+      "TABtouch": 2.28,
+      "Unibet": 2.25,
       "Neds": 2.35,
       "Ladbrokes": 2.35,
       "PointsBet (AU)": 2.35
@@ -10260,7 +10087,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -10276,39 +10103,39 @@
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 22pp"
+        "text": "Bookie disagreement: model higher by 11pp"
       }
     ],
     "recentVsLine": [
-      "miss",
-      "miss",
       "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
       "hit",
       "hit",
       "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
       "hit"
     ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
     "lastTenStatValues": [
-      1,
+      2,
+      2,
+      2,
       0,
-      4,
-      6,
+      2,
+      0,
       1,
-      4,
       2,
       1,
-      3,
-      5
+      0
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -10339,128 +10166,250 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.435,
+    "preAbsenceProbability": 0.324,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "60",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
+      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-3pm-4",
+    "id": "5142718-3pm-3",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.098,
+    "modelProbability": 0.123,
+    "preBlendModelProbability": 0.123,
+    "probabilityMatchupShadow": 0.123,
+    "marketProbability": 0.059,
+    "fairPrice": 10.25,
+    "takeAt": 11.07,
+    "bestPrice": 17,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 5,
+      "Betr": 4.9,
+      "Picklebet (AU)": 4.75,
+      "Bet Right": 4.75,
+      "TAB": 4.25,
+      "Dabble AU": 4.25,
+      "TABtouch": 4.7,
+      "Unibet": 4.7,
+      "Neds": 5.2,
+      "Ladbrokes": 5.2,
+      "PointsBet (AU)": 4.75
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "Check prices",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      },
+      {
+        "type": "matchup",
+        "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      2,
+      2,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 33.59559999999999,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.154,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "60",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 8th shooter (Johnson, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5142718-3pm-4",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "3pm",
     "line": 4,
-    "probability": 0.227,
-    "modelProbability": 0.301,
-    "preBlendModelProbability": 0.301,
-    "probabilityMatchupShadow": 0.301,
-    "marketProbability": 0.114,
-    "fairPrice": 4.41,
-    "takeAt": 4.76,
-    "bestPrice": 8.75,
-    "bestBookie": "SportsBet",
+    "probability": 0.052,
+    "modelProbability": 0.053,
+    "preBlendModelProbability": 0.053,
+    "probabilityMatchupShadow": 0.053,
+    "marketProbability": 0.05,
+    "fairPrice": 19.34,
+    "takeAt": 20.89,
     "bookiePrices": {
-      "SportsBet": 4.3,
-      "Swiftbet": 4.1,
-      "Betr": 4.1,
-      "Picklebet (AU)": 4.1,
-      "Bet Right": 4.1,
-      "TAB": 4,
-      "Dabble AU": 4,
-      "TABtouch": 4,
-      "Unibet": 4,
-      "Neds": 4.25,
-      "Ladbrokes": 4.25,
-      "PointsBet (AU)": 4.2
+      "SportsBet": 13,
+      "Dabble AU": 7.5,
+      "PointsBet (AU)": 12
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
-      "Check prices",
-      "Value",
-      "Bookie disagreement",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       },
       {
         "type": "matchup",
         "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
       },
       {
-        "type": "form",
-        "text": "4/10 at this line"
-      },
-      {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 19pp"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
-      "hit",
-      "hit",
+      "miss",
+      "miss",
       "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
       "miss",
       "miss",
       "miss",
-      "hit"
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
     ],
     "lastTenStatValues": [
-      1,
+      2,
+      2,
+      2,
       0,
-      4,
-      6,
+      2,
+      0,
       1,
-      4,
       2,
       1,
-      3,
-      5
+      0
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -10491,198 +10440,53 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.287,
+    "preAbsenceProbability": 0.07,
+    "formGuardExcluded": true,
     "signals": {
       "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+        "angleStrength": "60",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
       }
     },
     "adminNotes": [
+      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5174563-3pm-5",
+    "id": "5142718-q1reb-1",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
-    "market": "3pm",
-    "line": 5,
-    "probability": 0.137,
-    "modelProbability": 0.193,
-    "preBlendModelProbability": 0.193,
-    "probabilityMatchupShadow": 0.193,
-    "marketProbability": 0.053,
-    "fairPrice": 7.3,
-    "takeAt": 7.88,
-    "bestPrice": 19,
-    "bestBookie": "SportsBet",
-    "bookiePrices": {
-      "SportsBet": 9,
-      "TAB": 8.5,
-      "Dabble AU": 6.5,
-      "Neds": 8.75,
-      "Ladbrokes": 8.75,
-      "PointsBet (AU)": 8.5
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "Check prices",
-      "Value",
-      "Bookie disagreement",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      },
-      {
-        "type": "matchup",
-        "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 14pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      4,
-      6,
-      1,
-      4,
-      2,
-      1,
-      3,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.182,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5174563-q1reb-1",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "headshotUrl": "headshots/5174563.png",
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "headshotUrl": "headshots/5142718.png",
     "market": "q1reb",
     "line": 1,
-    "probability": 0.841,
-    "modelProbability": 0.841,
-    "preBlendModelProbability": 0.841,
-    "probabilityMatchupShadow": 0.841,
-    "fairPrice": 1.19,
-    "takeAt": 1.29,
+    "probability": 0.779,
+    "modelProbability": 0.779,
+    "preBlendModelProbability": 0.779,
+    "probabilityMatchupShadow": 0.779,
+    "fairPrice": 1.28,
+    "takeAt": 1.38,
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "High probability"
@@ -10690,11 +10494,11 @@
     "reasons": [
       {
         "type": "form",
-        "text": "15/21 Q1 at line"
+        "text": "13/17 Q1 at line"
       },
       {
         "type": "avg",
-        "text": "Avg 2.1 Q1 reb last 10"
+        "text": "Avg 1.5 Q1 reb last 10"
       }
     ],
     "recentVsLine": [
@@ -10710,23 +10514,23 @@
       "hit",
       "hit",
       "hit",
-      "miss",
-      "hit",
       "hit",
       "miss",
-      "hit"
+      "hit",
+      "miss",
+      "miss"
     ],
     "lastTenStatValues": [
+      2,
+      2,
+      2,
+      2,
       1,
-      3,
-      3,
-      1,
-      3,
+      5,
       0,
-      4,
       1,
       0,
-      5
+      0
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -10752,43 +10556,43 @@
       "2026-11-13T00:00:00.000+00:00",
       "2026-11-12T00:00:00.000+00:00"
     ],
-    "q1Last10HitRate": 0.8,
+    "q1Last10HitRate": 0.7,
     "q1SeasonHitAtLine": {
-      "hits": 15,
-      "total": 21
+      "hits": 13,
+      "total": 17
     },
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 32.824799999999996,
+    "projectedMinutes": 33.59559999999999,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 18.6,
-      "reb": 4.666666666666667,
-      "ast": 4.4,
-      "threes": 2.8666666666666667
+      "pts": 16.533333333333335,
+      "reb": 7.4,
+      "ast": 3.3333333333333335,
+      "threes": 1.0666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17,
-      "reb": 5.6,
-      "ast": 4.2,
-      "threes": 2.4
+      "pts": 17.8,
+      "reb": 8.2,
+      "ast": 5.2,
+      "threes": 1.6
     },
-    "reasonLine": "15/21 Q1 at line · Avg 2.1 Q1 reb last 10",
+    "reasonLine": "13/17 Q1 at line · Avg 1.5 Q1 reb last 10",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.732,
+    "preAbsenceProbability": 0.67,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "15/21 Q1 at line · Avg 2.1 Q1 reb last 10"
+        "strengthReasons": "13/17 Q1 at line · Avg 1.5 Q1 reb last 10"
       }
     },
     "adminNotes": [
-      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -13361,179 +13165,39 @@
     "legTier": "bronze"
   },
   {
-    "id": "5142718-pts-10",
+    "id": "5174563-pts-10",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "pts",
     "line": 10,
-    "probability": 0.885,
-    "modelProbability": 0.916,
-    "preBlendModelProbability": 0.916,
-    "probabilityMatchupShadow": 0.916,
-    "marketProbability": 0.84,
-    "fairPrice": 1.13,
-    "takeAt": 1.22,
-    "bestPrice": 1.19,
+    "probability": 0.861,
+    "modelProbability": 0.911,
+    "preBlendModelProbability": 0.911,
+    "probabilityMatchupShadow": 0.911,
+    "marketProbability": 0.787,
+    "fairPrice": 1.16,
+    "takeAt": 1.25,
+    "bestPrice": 1.27,
     "bestBookie": "PointsBet (AU)",
     "bookiePrices": {
-      "SportsBet": 1.1,
-      "Betr": 1.09,
-      "Picklebet (AU)": 1.09,
-      "Bet Right": 1.09,
-      "TAB": 1.07,
-      "Neds": 1.11,
-      "Ladbrokes": 1.11,
-      "PointsBet (AU)": 1.11
+      "SportsBet": 1.14,
+      "Swiftbet": 1.14,
+      "Betr": 1.14,
+      "Picklebet (AU)": 1.14,
+      "Bet Right": 1.14,
+      "TAB": 1.22,
+      "Dabble AU": 1.15,
+      "Neds": 1.17,
+      "Ladbrokes": 1.17,
+      "PointsBet (AU)": 1.16
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "High probability",
-      "playbook:R3",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 16.7 pts, 4th of 20 forwards"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      17,
-      16,
-      20,
-      16,
-      20,
-      23,
-      21,
-      16,
-      5,
-      13
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.927,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5142718-pts-15",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "pts",
-    "line": 15,
-    "probability": 0.591,
-    "modelProbability": 0.632,
-    "preBlendModelProbability": 0.632,
-    "probabilityMatchupShadow": 0.632,
-    "marketProbability": 0.529,
-    "fairPrice": 1.69,
-    "takeAt": 1.83,
-    "bestPrice": 1.89,
-    "bestBookie": "SportsBet",
-    "bookiePrices": {
-      "SportsBet": 1.52,
-      "Betr": 1.5,
-      "Picklebet (AU)": 1.5,
-      "Bet Right": 1.5,
-      "TAB": 1.33,
-      "Dabble AU": 1.38,
-      "Neds": 1.52,
-      "Ladbrokes": 1.52,
-      "PointsBet (AU)": 1.53
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
       "Value",
       "Bookie disagreement",
       "playbook:R3",
@@ -13542,15 +13206,15 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
-        "text": "8/10 at this line"
+        "text": "10/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 16.7 pts, 4th of 20 forwards"
+        "text": "Averages 17.3 pts, 3rd of 20 forwards"
       },
       {
         "type": "pace",
@@ -13558,7 +13222,7 @@
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 10pp"
+        "text": "Bookie disagreement: model higher by 12pp"
       }
     ],
     "recentVsLine": [
@@ -13577,20 +13241,20 @@
       "hit",
       "hit",
       "hit",
-      "miss",
-      "miss"
+      "hit",
+      "hit"
     ],
     "lastTenStatValues": [
-      17,
-      16,
+      13,
+      13,
+      24,
+      24,
+      11,
       20,
-      16,
-      20,
-      23,
-      21,
-      16,
-      5,
-      13
+      18,
+      11,
+      14,
+      25
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -13621,222 +13285,87 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.678,
+    "preAbsenceProbability": 0.91,
     "signals": {
       "context": {
         "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
+      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
       "Angle-first: Price only (not on official card)"
-    ]
+    ],
+    "legTier": "bronze"
   },
   {
-    "id": "5142718-pts-20",
+    "id": "5174563-pts-15",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "pts",
-    "line": 20,
-    "probability": 0.242,
-    "modelProbability": 0.242,
-    "preBlendModelProbability": 0.242,
-    "probabilityMatchupShadow": 0.242,
-    "marketProbability": 0.263,
-    "fairPrice": 3.99,
-    "takeAt": 4.31,
-    "bestPrice": 3.8,
+    "line": 15,
+    "probability": 0.613,
+    "modelProbability": 0.704,
+    "preBlendModelProbability": 0.704,
+    "probabilityMatchupShadow": 0.704,
+    "marketProbability": 0.476,
+    "fairPrice": 1.63,
+    "takeAt": 1.76,
+    "bestPrice": 2.1,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 2.78,
-      "Betr": 2.9,
-      "Picklebet (AU)": 2.9,
-      "Bet Right": 2.9,
-      "TAB": 2.2,
-      "Dabble AU": 2.3,
-      "TABtouch": 2.7,
-      "Unibet": 2.65,
-      "Neds": 2.6,
-      "Ladbrokes": 2.6,
-      "PointsBet (AU)": 2.75
+      "SportsBet": 1.66,
+      "Swiftbet": 1.7,
+      "Betr": 1.69,
+      "Picklebet (AU)": 1.7,
+      "Bet Right": 1.7,
+      "TAB": 1.68,
+      "Dabble AU": 1.77,
+      "Neds": 1.67,
+      "Ladbrokes": 1.67,
+      "PointsBet (AU)": 1.69
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
+      "Value",
+      "Bookie disagreement",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
-        "text": "4/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      17,
-      16,
-      20,
-      16,
-      20,
-      23,
-      21,
-      16,
-      5,
-      13
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.297,
-    "signals": {
-      "context": {
-        "angleStrength": "67",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5142718-reb-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.78,
-    "modelProbability": 0.873,
-    "preBlendModelProbability": 0.873,
-    "probabilityMatchupShadow": 0.873,
-    "marketProbability": 0.641,
-    "fairPrice": 1.28,
-    "takeAt": 1.38,
-    "bestPrice": 1.56,
-    "bestBookie": "SportsBet",
-    "bookiePrices": {
-      "Betr": 1.21,
-      "Picklebet (AU)": 1.21,
-      "Bet Right": 1.21,
-      "Neds": 1.26,
-      "Ladbrokes": 1.26
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "High probability",
-      "boards shared",
-      "Value",
-      "Bookie disagreement",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "9/10 at this line"
+        "text": "5/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 7.7 reb, 3rd of 20 forwards"
+        "text": "Averages 17.3 pts, 3rd of 20 forwards"
       },
       {
         "type": "pace",
@@ -13848,35 +13377,35 @@
       }
     ],
     "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
+      "miss",
+      "miss",
       "hit",
       "hit",
       "miss"
     ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
     "lastTenStatValues": [
-      6,
-      6,
+      13,
+      13,
+      24,
+      24,
       11,
-      8,
-      10,
-      12,
-      5,
-      7,
-      8,
-      4
+      20,
+      18,
+      11,
+      14,
+      25
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -13907,245 +13436,88 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.773,
+    "preAbsenceProbability": 0.703,
     "signals": {
       "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
       "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
+    ]
   },
   {
-    "id": "5142718-reb-7",
+    "id": "5174563-pts-20",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.562,
-    "modelProbability": 0.702,
-    "preBlendModelProbability": 0.702,
-    "probabilityMatchupShadow": 0.702,
-    "marketProbability": 0.352,
-    "fairPrice": 1.78,
-    "takeAt": 1.92,
-    "bestPrice": 2.84,
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "pts",
+    "line": 20,
+    "probability": 0.323,
+    "modelProbability": 0.393,
+    "preBlendModelProbability": 0.393,
+    "probabilityMatchupShadow": 0.393,
+    "marketProbability": 0.217,
+    "fairPrice": 3.1,
+    "takeAt": 3.35,
+    "bestPrice": 4.6,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 1.87,
-      "Swiftbet": 1.83,
-      "Betr": 1.83,
-      "Picklebet (AU)": 1.83,
-      "Bet Right": 1.83,
-      "Unibet": 1.8,
-      "Neds": 1.94,
-      "Ladbrokes": 1.94,
-      "PointsBet (AU)": 1.87
+      "SportsBet": 3.28,
+      "Swiftbet": 3.3,
+      "Betr": 3.3,
+      "Picklebet (AU)": 3.3,
+      "Bet Right": 3.3,
+      "TAB": 3.1,
+      "Dabble AU": 3.3,
+      "TABtouch": 3.15,
+      "Unibet": 3.15,
+      "Neds": 3.1,
+      "Ladbrokes": 3.1,
+      "PointsBet (AU)": 3.1
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
-      "boards shared",
-      "Check news",
+      "Value",
       "Bookie disagreement",
-      "playbook:R2",
+      "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "form",
-        "text": "6/10 at this line"
-      },
-      {
-        "type": "rank",
-        "text": "Averages 7.7 reb, 3rd of 20 forwards"
+        "text": "4/10 at this line"
       },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 35pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      6,
-      6,
-      11,
-      8,
-      10,
-      12,
-      5,
-      7,
-      8,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.555,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5142718-reb-10",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "reb",
-    "line": 10,
-    "probability": 0.269,
-    "modelProbability": 0.334,
-    "preBlendModelProbability": 0.407,
-    "probabilityMatchupShadow": 0.407,
-    "marketProbability": 0.154,
-    "fairPrice": 3.27,
-    "takeAt": 3.53,
-    "bestPrice": 6.5,
-    "bestBookie": "TABtouch",
-    "bookiePrices": {
-      "SportsBet": 4.65,
-      "Betr": 5.35,
-      "Picklebet (AU)": 5.25,
-      "Bet Right": 5.25,
-      "TAB": 4.25,
-      "Dabble AU": 4.25,
-      "TABtouch": 4.4,
-      "Unibet": 4.4,
-      "Neds": 4.2,
-      "Ladbrokes": 4.2,
-      "PointsBet (AU)": 5
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "boards shared",
-      "Check prices",
-      "Check news",
-      "Bookie disagreement",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      },
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "context",
-        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
       },
       {
         "type": "price",
@@ -14156,32 +13528,32 @@
       "miss",
       "miss",
       "hit",
-      "miss",
-      "hit"
+      "hit",
+      "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "hit",
-      "miss",
-      "hit",
       "hit",
       "miss",
+      "hit",
       "miss",
       "miss",
-      "miss"
+      "miss",
+      "hit"
     ],
     "lastTenStatValues": [
-      6,
-      6,
+      13,
+      13,
+      24,
+      24,
       11,
-      8,
-      10,
-      12,
-      5,
-      7,
-      8,
-      4
+      20,
+      18,
+      11,
+      14,
+      25
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -14212,63 +13584,202 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.265,
+    "preAbsenceProbability": 0.391,
     "signals": {
       "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
+      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
       "Angle-first: Price only (not on official card)"
     ],
-    "legTier": "diamond"
+    "legTier": "bronze"
   },
   {
-    "id": "5142718-reb-13",
+    "id": "5174563-pts-25",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "reb",
-    "line": 13,
-    "probability": 0.109,
-    "modelProbability": 0.153,
-    "preBlendModelProbability": 0.187,
-    "probabilityMatchupShadow": 0.187,
-    "marketProbability": 0.029,
-    "fairPrice": 8.06,
-    "takeAt": 8.7,
-    "bestPrice": 34,
-    "bestBookie": "SportsBet",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "pts",
+    "line": 25,
+    "probability": 0.116,
+    "modelProbability": 0.14,
+    "preBlendModelProbability": 0.14,
+    "probabilityMatchupShadow": 0.14,
+    "marketProbability": 0.08,
+    "fairPrice": 8.6,
+    "takeAt": 9.29,
+    "bestPrice": 12.5,
+    "bestBookie": "Neds",
     "bookiePrices": {
-      "SportsBet": 34
+      "SportsBet": 6.5,
+      "TAB": 7.5,
+      "Dabble AU": 6,
+      "Neds": 8,
+      "Ladbrokes": 8,
+      "PointsBet (AU)": 7
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      13,
+      13,
+      24,
+      24,
+      11,
+      20,
+      18,
+      11,
+      14,
+      25
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.138,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5174563-reb-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.76,
+    "modelProbability": 0.857,
+    "preBlendModelProbability": 0.857,
+    "probabilityMatchupShadow": 0.857,
+    "marketProbability": 0.613,
+    "fairPrice": 1.32,
+    "takeAt": 1.43,
+    "bestPrice": 1.63,
+    "bestBookie": "PointsBet (AU)",
+    "bookiePrices": {
+      "Swiftbet": 1.15,
+      "Betr": 1.15,
+      "Picklebet (AU)": 1.15,
+      "Bet Right": 1.15,
+      "Neds": 1.17,
+      "Ladbrokes": 1.17
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "High probability",
       "boards shared",
-      "Check prices",
+      "Value",
       "Bookie disagreement",
       "playbook:R2",
       "absence-freshness:ESTABLISHED"
@@ -14276,286 +13787,23 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "context",
-        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
-      },
-      {
-        "type": "price",
-        "text": "Bookie disagreement: model higher by 12pp"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      6,
-      6,
-      11,
-      8,
-      10,
-      12,
-      5,
-      7,
-      8,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.1,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5142718-reb-15",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "reb",
-    "line": 15,
-    "probability": 0.07,
-    "modelProbability": 0.082,
-    "preBlendModelProbability": 0.1,
-    "probabilityMatchupShadow": 0.1,
-    "marketProbability": 0.05,
-    "fairPrice": 12.48,
-    "takeAt": 13.48,
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "boards shared",
-      "playbook:R2",
-      "absence-freshness:ESTABLISHED"
-    ],
-    "reasons": [
-      {
-        "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      },
-      {
-        "type": "context",
-        "text": "Pecking order: 3rd rebounder (Davis, Sarr playing) — discounted"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      6,
-      6,
-      11,
-      8,
-      10,
-      12,
-      5,
-      7,
-      8,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@CHA",
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "@TOR",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND"
-    ],
-    "lastTenGameDates": [
-      "2026-12-01T00:00:00.000+00:00",
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-19T00:30:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
-    },
-    "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
-    },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 15,
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "71",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "bronze"
-  },
-  {
-    "id": "5142718-ast-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.48,
-    "modelProbability": 0.557,
-    "preBlendModelProbability": 0.557,
-    "probabilityMatchupShadow": 0.557,
-    "marketProbability": 0.364,
-    "fairPrice": 2.08,
-    "takeAt": 2.25,
-    "bestPrice": 2.75,
-    "bestBookie": "SportsBet",
-    "bookiePrices": {
-      "Betr": 1.56,
-      "Picklebet (AU)": 1.55,
-      "Bet Right": 1.55,
-      "TABtouch": 1.64,
-      "Unibet": 1.62,
-      "Neds": 1.48,
-      "Ladbrokes": 1.48
-    },
-    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
-    "tags": [
-      "Value",
-      "Bookie disagreement"
-    ],
-    "reasons": [
       {
         "type": "form",
         "text": "7/10 at this line"
       },
       {
         "type": "rank",
-        "text": "Averages 3.8 ast, 4th of 20 forwards"
+        "text": "Averages 4.8 reb, 7th of 20 forwards"
       },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 24pp"
       }
     ],
     "recentVsLine": [
@@ -14574,20 +13822,20 @@
       "miss",
       "hit",
       "miss",
-      "hit",
-      "miss"
+      "miss",
+      "hit"
     ],
     "lastTenStatValues": [
       4,
+      5,
+      9,
       3,
       7,
-      6,
+      2,
       6,
       2,
-      3,
       1,
-      4,
-      2
+      9
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -14618,71 +13866,648 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "7/10 at this line · Averages 3.8 ast, 4th of 20 forwards · Fast game: both teams top-10 pace",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.681,
+    "preAbsenceProbability": 0.759,
     "signals": {
       "context": {
-        "angleStrength": "0",
-        "strengthReasons": "7/10 at this line · Averages 3.8 ast, 4th of 20 forwards · Fast game: both teams top-10 pace"
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 4th creator (Young, George playing)",
+      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5174563-reb-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.474,
+    "modelProbability": 0.605,
+    "preBlendModelProbability": 0.605,
+    "probabilityMatchupShadow": 0.605,
+    "marketProbability": 0.278,
+    "fairPrice": 2.11,
+    "takeAt": 2.28,
+    "bestPrice": 3.6,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 1.88,
+      "Swiftbet": 1.88,
+      "Betr": 1.87,
+      "Picklebet (AU)": 1.88,
+      "Bet Right": 1.88,
+      "Unibet": 1.85,
+      "Neds": 1.94,
+      "Ladbrokes": 1.94,
+      "PointsBet (AU)": 1.87
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "boards shared",
+      "Check prices",
+      "Check news",
+      "Bookie disagreement",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "5/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 33pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      4,
+      5,
+      9,
+      3,
+      7,
+      2,
+      6,
+      2,
+      1,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.457,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-ast-5",
+    "id": "5174563-reb-7",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.207,
-    "modelProbability": 0.266,
-    "preBlendModelProbability": 0.266,
-    "probabilityMatchupShadow": 0.266,
-    "marketProbability": 0.118,
-    "fairPrice": 4.84,
-    "takeAt": 5.23,
-    "bestPrice": 8.5,
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.254,
+    "modelProbability": 0.349,
+    "preBlendModelProbability": 0.349,
+    "probabilityMatchupShadow": 0.349,
+    "marketProbability": 0.111,
+    "fairPrice": 3.94,
+    "takeAt": 4.26,
+    "bestPrice": 9,
     "bestBookie": "PointsBet (AU)",
     "bookiePrices": {
-      "Betr": 3.8,
-      "Picklebet (AU)": 3.8,
-      "Bet Right": 3.8,
-      "TABtouch": 4.3,
-      "Unibet": 4.3,
-      "Neds": 3.05,
-      "Ladbrokes": 3.05
+      "Swiftbet": 4.1,
+      "Betr": 4.1,
+      "Picklebet (AU)": 4.1,
+      "Bet Right": 4.1,
+      "Neds": 3.5,
+      "Ladbrokes": 3.5
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
+      "boards shared",
       "Check prices",
       "Value",
-      "Bookie disagreement"
+      "Bookie disagreement",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 24pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      4,
+      5,
+      9,
+      3,
+      7,
+      2,
+      6,
+      2,
+      1,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.223,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "diamond"
+  },
+  {
+    "id": "5174563-reb-10",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "reb",
+    "line": 10,
+    "probability": 0.077,
+    "modelProbability": 0.093,
+    "preBlendModelProbability": 0.114,
+    "probabilityMatchupShadow": 0.114,
+    "marketProbability": 0.05,
+    "fairPrice": 11.33,
+    "takeAt": 12.24,
+    "bookiePrices": {
+      "SportsBet": 13,
+      "Dabble AU": 9
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "boards shared",
+      "playbook:R2",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "context",
+        "text": "Pecking order: 5th rebounder (Davis, Sarr playing) — discounted"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      4,
+      5,
+      9,
+      3,
+      7,
+      2,
+      6,
+      2,
+      1,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.057,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "71",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "bronze"
+  },
+  {
+    "id": "5174563-ast-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.662,
+    "modelProbability": 0.71,
+    "preBlendModelProbability": 0.71,
+    "probabilityMatchupShadow": 0.71,
+    "marketProbability": 0.588,
+    "fairPrice": 1.51,
+    "takeAt": 1.63,
+    "bestPrice": 1.7,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Swiftbet": 1.26,
+      "Betr": 1.26,
+      "Picklebet (AU)": 1.26,
+      "Bet Right": 1.26,
+      "TABtouch": 1.24,
+      "Unibet": 1.22,
+      "Neds": 1.26,
+      "Ladbrokes": 1.26
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "Value",
+      "Bookie disagreement",
+      "playbook:R1"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 3.8 ast, 5th of 20 forwards"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 12pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      4,
+      3,
+      4,
+      5,
+      4,
+      1,
+      4,
+      5,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.744,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5174563-ast-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.339,
+    "modelProbability": 0.398,
+    "preBlendModelProbability": 0.398,
+    "probabilityMatchupShadow": 0.398,
+    "marketProbability": 0.25,
+    "fairPrice": 2.95,
+    "takeAt": 3.19,
+    "bestPrice": 4,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "Swiftbet": 2.3,
+      "Betr": 2.35,
+      "Picklebet (AU)": 2.3,
+      "Bet Right": 2.3,
+      "TABtouch": 2.28,
+      "Unibet": 2.25,
+      "Neds": 2.2,
+      "Ladbrokes": 2.2
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "Value",
+      "Bookie disagreement",
+      "playbook:R1"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
       {
         "type": "form",
         "text": "3/10 at this line"
@@ -14697,35 +14522,35 @@
       }
     ],
     "recentVsLine": [
+      "hit",
       "miss",
       "miss",
-      "hit",
-      "hit",
+      "miss",
       "hit"
     ],
     "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "hit",
       "hit",
       "miss",
       "miss",
       "miss",
+      "hit",
       "miss",
+      "miss",
+      "miss",
+      "hit",
       "miss"
     ],
     "lastTenStatValues": [
+      5,
       4,
       3,
-      7,
-      6,
-      6,
-      2,
-      3,
+      4,
+      5,
+      4,
       1,
       4,
-      2
+      5,
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -14756,65 +14581,69 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "3/10 at this line · Fast game: both teams top-10 pace · Bookie disagreement: model higher by 15pp",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.382,
+    "preAbsenceProbability": 0.439,
     "signals": {
       "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3/10 at this line · Fast game: both teams top-10 pace · Bookie disagreement: model higher by 15pp"
+        "angleStrength": "67",
+        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 4th creator (Young, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-ast-7",
+    "id": "5174563-ast-7",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "ast",
     "line": 7,
-    "probability": 0.086,
-    "modelProbability": 0.108,
-    "preBlendModelProbability": 0.108,
-    "probabilityMatchupShadow": 0.108,
-    "marketProbability": 0.053,
-    "fairPrice": 11.63,
-    "takeAt": 12.56,
-    "bestPrice": 19,
-    "bestBookie": "Neds",
+    "probability": 0.148,
+    "modelProbability": 0.18,
+    "preBlendModelProbability": 0.18,
+    "probabilityMatchupShadow": 0.18,
+    "marketProbability": 0.1,
+    "fairPrice": 6.76,
+    "takeAt": 7.3,
+    "bestPrice": 10,
+    "bestBookie": "PointsBet (AU)",
     "bookiePrices": {
-      "Neds": 8,
-      "Ladbrokes": 8
+      "TABtouch": 5.5,
+      "Unibet": 5.5,
+      "Neds": 4.75,
+      "Ladbrokes": 4.75
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
-      "Check prices",
-      "Value"
+      "playbook:R1"
     ],
     "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
       {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
@@ -14823,14 +14652,14 @@
     "recentVsLine": [
       "miss",
       "miss",
-      "hit",
+      "miss",
       "miss",
       "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
-      "hit",
+      "miss",
       "miss",
       "miss",
       "miss",
@@ -14840,16 +14669,16 @@
       "miss"
     ],
     "lastTenStatValues": [
+      5,
       4,
       3,
-      7,
-      6,
-      6,
-      2,
-      3,
+      4,
+      5,
+      4,
       1,
       4,
-      2
+      5,
+      3
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -14880,67 +14709,216 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "Fast game: both teams top-10 pace",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.18,
+    "preAbsenceProbability": 0.209,
+    "formGuardExcluded": true,
     "signals": {
       "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Fast game: both teams top-10 pace"
+        "angleStrength": "67",
+        "strengthReasons": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 4th creator (Young, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-3pm-1",
+    "id": "5174563-3pm-1",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "3pm",
     "line": 1,
-    "probability": 0.498,
-    "modelProbability": 0.568,
-    "preBlendModelProbability": 0.568,
-    "probabilityMatchupShadow": 0.568,
-    "marketProbability": 0.392,
-    "fairPrice": 2.01,
-    "takeAt": 2.17,
-    "bestPrice": 2.55,
-    "bestBookie": "SportsBet",
+    "probability": 0.781,
+    "modelProbability": 0.849,
+    "preBlendModelProbability": 0.849,
+    "probabilityMatchupShadow": 0.849,
+    "marketProbability": 0.68,
+    "fairPrice": 1.28,
+    "takeAt": 1.38,
+    "bestPrice": 1.47,
+    "bestBookie": "TABtouch",
     "bookiePrices": {
-      "SportsBet": 1.25,
-      "Betr": 1.29,
-      "Picklebet (AU)": 1.29,
-      "Bet Right": 1.29,
-      "TAB": 1.26,
-      "Dabble AU": 1.26,
-      "TABtouch": 1.29,
-      "Unibet": 1.27,
-      "Neds": 1.32,
-      "Ladbrokes": 1.32,
-      "PointsBet (AU)": 1.29
+      "SportsBet": 1.07,
+      "TAB": 1.04,
+      "Dabble AU": 1.05,
+      "TABtouch": 1.09,
+      "Unibet": 1.07,
+      "Neds": 1.06,
+      "Ladbrokes": 1.06,
+      "PointsBet (AU)": 1.09
+    },
+    "oddsPulledAt": "2026-12-03T09:18:12.140Z",
+    "tags": [
+      "High probability",
+      "Value",
+      "Bookie disagreement",
+      "playbook:R3",
+      "absence-freshness:ESTABLISHED"
+    ],
+    "reasons": [
+      {
+        "type": "injury",
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      },
+      {
+        "type": "matchup",
+        "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 2.7 3pm last 10 (season 2.9)"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 17pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      4,
+      6,
+      1,
+      4,
+      2,
+      1,
+      3,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@CHA",
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "@TOR",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T00:00:00.000+00:00",
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T00:30:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 32.824799999999996,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
+    },
+    "lastFiveAvg": {
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
+    },
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 15,
+    "preAbsenceProbability": 0.839,
+    "signals": {
+      "context": {
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "5174563-3pm-2",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.56,
+    "modelProbability": 0.643,
+    "preBlendModelProbability": 0.643,
+    "probabilityMatchupShadow": 0.643,
+    "marketProbability": 0.435,
+    "fairPrice": 1.79,
+    "takeAt": 1.93,
+    "bestPrice": 2.3,
+    "bestBookie": "PointsBet (AU)",
+    "bookiePrices": {
+      "SportsBet": 1.41,
+      "Swiftbet": 1.44,
+      "Betr": 1.43,
+      "Picklebet (AU)": 1.44,
+      "Bet Right": 1.44,
+      "TAB": 1.38,
+      "Dabble AU": 1.44,
+      "TABtouch": 1.45,
+      "Unibet": 1.43,
+      "Neds": 1.48,
+      "Ladbrokes": 1.48,
+      "PointsBet (AU)": 1.44
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
@@ -14952,7 +14930,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -14960,47 +14938,47 @@
       },
       {
         "type": "form",
-        "text": "7/10 at this line"
+        "text": "6/10 at this line"
       },
       {
         "type": "avg",
-        "text": "Avg 1.2 3pm last 10 (season 1.1)"
+        "text": "Avg 2.7 3pm last 10 (season 2.9)"
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 18pp"
+        "text": "Bookie disagreement: model higher by 21pp"
       }
     ],
     "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
       "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
       "miss",
-      "hit",
-      "miss",
-      "hit",
       "hit",
       "hit",
       "miss"
     ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
     "lastTenStatValues": [
-      2,
-      2,
-      2,
-      0,
-      2,
-      0,
       1,
+      0,
+      4,
+      6,
+      1,
+      4,
       2,
       1,
-      0
+      3,
+      5
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -15031,65 +15009,64 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.621,
+    "preAbsenceProbability": 0.627,
     "signals": {
       "context": {
-        "angleStrength": "60",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-3pm-2",
+    "id": "5174563-3pm-3",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "3pm",
-    "line": 2,
-    "probability": 0.232,
-    "modelProbability": 0.275,
-    "preBlendModelProbability": 0.275,
-    "probabilityMatchupShadow": 0.275,
-    "marketProbability": 0.167,
-    "fairPrice": 4.32,
-    "takeAt": 4.67,
-    "bestPrice": 6,
+    "line": 3,
+    "probability": 0.365,
+    "modelProbability": 0.452,
+    "preBlendModelProbability": 0.452,
+    "probabilityMatchupShadow": 0.452,
+    "marketProbability": 0.235,
+    "fairPrice": 2.74,
+    "takeAt": 2.96,
+    "bestPrice": 4.25,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 2.2,
-      "Swiftbet": 2.3,
-      "Betr": 2.3,
-      "Picklebet (AU)": 2.3,
-      "Bet Right": 2.3,
-      "TAB": 2.05,
-      "Dabble AU": 2.15,
-      "TABtouch": 2.28,
-      "Unibet": 2.25,
+      "SportsBet": 2.25,
+      "Swiftbet": 2.25,
+      "Betr": 2.25,
+      "Picklebet (AU)": 2.25,
+      "Bet Right": 2.25,
+      "TAB": 2.2,
+      "Dabble AU": 2.3,
+      "TABtouch": 2.3,
+      "Unibet": 2.28,
       "Neds": 2.35,
       "Ladbrokes": 2.35,
       "PointsBet (AU)": 2.35
@@ -15104,7 +15081,7 @@
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "matchup",
@@ -15120,39 +15097,39 @@
       },
       {
         "type": "price",
-        "text": "Bookie disagreement: model higher by 11pp"
+        "text": "Bookie disagreement: model higher by 22pp"
       }
     ],
     "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
       "miss",
       "miss",
       "hit",
-      "miss",
+      "hit",
       "miss"
     ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
     "lastTenStatValues": [
-      2,
-      2,
-      2,
-      0,
-      2,
-      0,
       1,
+      0,
+      4,
+      6,
+      1,
+      4,
       2,
       1,
-      0
+      3,
+      5
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -15183,118 +15160,128 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.324,
+    "preAbsenceProbability": 0.435,
     "signals": {
       "context": {
-        "angleStrength": "60",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-3pm-3",
+    "id": "5174563-3pm-4",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "3pm",
-    "line": 3,
-    "probability": 0.098,
-    "modelProbability": 0.123,
-    "preBlendModelProbability": 0.123,
-    "probabilityMatchupShadow": 0.123,
-    "marketProbability": 0.059,
-    "fairPrice": 10.25,
-    "takeAt": 11.07,
-    "bestPrice": 17,
+    "line": 4,
+    "probability": 0.227,
+    "modelProbability": 0.301,
+    "preBlendModelProbability": 0.301,
+    "probabilityMatchupShadow": 0.301,
+    "marketProbability": 0.114,
+    "fairPrice": 4.41,
+    "takeAt": 4.76,
+    "bestPrice": 8.75,
     "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 5,
-      "Betr": 4.9,
-      "Picklebet (AU)": 4.75,
-      "Bet Right": 4.75,
-      "TAB": 4.25,
-      "Dabble AU": 4.25,
-      "TABtouch": 4.7,
-      "Unibet": 4.7,
-      "Neds": 5.2,
-      "Ladbrokes": 5.2,
-      "PointsBet (AU)": 4.75
+      "SportsBet": 4.3,
+      "Swiftbet": 4.1,
+      "Betr": 4.1,
+      "Picklebet (AU)": 4.1,
+      "Bet Right": 4.1,
+      "TAB": 4,
+      "Dabble AU": 4,
+      "TABtouch": 4,
+      "Unibet": 4,
+      "Neds": 4.25,
+      "Ladbrokes": 4.25,
+      "PointsBet (AU)": 4.2
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "Check prices",
+      "Value",
+      "Bookie disagreement",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "matchup",
         "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
       },
       {
+        "type": "form",
+        "text": "4/10 at this line"
+      },
+      {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 19pp"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
-      "miss",
-      "miss",
+      "hit",
+      "hit",
       "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
+      "hit"
     ],
     "lastTenStatValues": [
-      2,
-      2,
-      2,
-      0,
-      2,
-      0,
       1,
+      0,
+      4,
+      6,
+      1,
+      4,
       2,
       1,
-      0
+      3,
+      5
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -15325,108 +15312,122 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.154,
-    "formGuardExcluded": true,
+    "preAbsenceProbability": 0.287,
     "signals": {
       "context": {
-        "angleStrength": "60",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
   {
-    "id": "5142718-3pm-4",
+    "id": "5174563-3pm-5",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "3pm",
-    "line": 4,
-    "probability": 0.052,
-    "modelProbability": 0.053,
-    "preBlendModelProbability": 0.053,
-    "probabilityMatchupShadow": 0.053,
-    "marketProbability": 0.05,
-    "fairPrice": 19.34,
-    "takeAt": 20.89,
+    "line": 5,
+    "probability": 0.137,
+    "modelProbability": 0.193,
+    "preBlendModelProbability": 0.193,
+    "probabilityMatchupShadow": 0.193,
+    "marketProbability": 0.053,
+    "fairPrice": 7.3,
+    "takeAt": 7.88,
+    "bestPrice": 19,
+    "bestBookie": "SportsBet",
     "bookiePrices": {
-      "SportsBet": 13,
-      "Dabble AU": 7.5,
-      "PointsBet (AU)": 12
+      "SportsBet": 9,
+      "TAB": 8.5,
+      "Dabble AU": 6.5,
+      "Neds": 8.75,
+      "Ladbrokes": 8.75,
+      "PointsBet (AU)": 8.5
     },
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
+      "Check prices",
+      "Value",
+      "Bookie disagreement",
       "playbook:R3",
       "absence-freshness:ESTABLISHED"
     ],
     "reasons": [
       {
         "type": "injury",
-        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "text": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       },
       {
         "type": "matchup",
         "text": "Heat rank #4 in allowing 3s to forwards (avg. 2.7)"
       },
       {
+        "type": "form",
+        "text": "2/10 at this line"
+      },
+      {
         "type": "pace",
         "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 14pp"
       }
     ],
     "recentVsLine": [
       "miss",
       "miss",
       "miss",
-      "miss",
+      "hit",
       "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "miss",
+      "hit",
       "miss",
       "miss",
       "miss",
       "miss",
       "miss",
-      "miss",
-      "miss"
+      "hit"
     ],
     "lastTenStatValues": [
-      2,
-      2,
-      2,
-      0,
-      2,
-      0,
       1,
+      0,
+      4,
+      6,
+      1,
+      4,
       2,
       1,
-      0
+      3,
+      5
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -15457,53 +15458,52 @@
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up",
+    "reasonLine": "+35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.07,
-    "formGuardExcluded": true,
+    "preAbsenceProbability": 0.182,
     "signals": {
       "context": {
-        "angleStrength": "60",
-        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +6.7/32 · ast +3.0/32 · 3PA up"
+        "angleStrength": "67",
+        "strengthReasons": "Absence is established — line may already reflect it | +35 min without Beekman · Shot volume up without Beekman · reb +4.3/32 · ast +4.1/32 · 3PA up"
       }
     },
     "adminNotes": [
-      "Pecking order: 8th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
-    ]
+    ],
+    "legTier": "bronze"
   },
   {
-    "id": "5142718-q1reb-1",
+    "id": "5174563-q1reb-1",
     "gameId": "401910086",
     "team": "Washington Wizards",
     "opponent": "Miami Heat",
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "headshotUrl": "headshots/5142718.png",
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "headshotUrl": "headshots/5174563.png",
     "market": "q1reb",
     "line": 1,
-    "probability": 0.779,
-    "modelProbability": 0.779,
-    "preBlendModelProbability": 0.779,
-    "probabilityMatchupShadow": 0.779,
-    "fairPrice": 1.28,
-    "takeAt": 1.38,
+    "probability": 0.841,
+    "modelProbability": 0.841,
+    "preBlendModelProbability": 0.841,
+    "probabilityMatchupShadow": 0.841,
+    "fairPrice": 1.19,
+    "takeAt": 1.29,
     "oddsPulledAt": "2026-12-03T09:18:12.140Z",
     "tags": [
       "High probability"
@@ -15511,11 +15511,11 @@
     "reasons": [
       {
         "type": "form",
-        "text": "13/17 Q1 at line"
+        "text": "15/21 Q1 at line"
       },
       {
         "type": "avg",
-        "text": "Avg 1.5 Q1 reb last 10"
+        "text": "Avg 2.1 Q1 reb last 10"
       }
     ],
     "recentVsLine": [
@@ -15531,23 +15531,23 @@
       "hit",
       "hit",
       "hit",
-      "hit",
       "miss",
       "hit",
+      "hit",
       "miss",
-      "miss"
+      "hit"
     ],
     "lastTenStatValues": [
-      2,
-      2,
-      2,
-      2,
       1,
-      5,
+      3,
+      3,
+      1,
+      3,
       0,
+      4,
       1,
       0,
-      0
+      5
     ],
     "lastTenOpponentAbbrevs": [
       "@CHA",
@@ -15573,43 +15573,43 @@
       "2026-11-13T00:00:00.000+00:00",
       "2026-11-12T00:00:00.000+00:00"
     ],
-    "q1Last10HitRate": 0.7,
+    "q1Last10HitRate": 0.8,
     "q1SeasonHitAtLine": {
-      "hits": 13,
-      "total": 17
+      "hits": 15,
+      "total": 21
     },
     "questionable": false,
     "boardsShared": true,
     "b2b": false,
     "blowoutRisk": true,
     "ageB2B": false,
-    "projectedMinutes": 33.59559999999999,
+    "projectedMinutes": 32.824799999999996,
     "starter": true,
     "starterEligible": true,
     "seasonAvg": {
-      "pts": 16.533333333333335,
-      "reb": 7.4,
-      "ast": 3.3333333333333335,
-      "threes": 1.0666666666666667
+      "pts": 18.6,
+      "reb": 4.666666666666667,
+      "ast": 4.4,
+      "threes": 2.8666666666666667
     },
     "lastFiveAvg": {
-      "pts": 17.8,
-      "reb": 8.2,
-      "ast": 5.2,
-      "threes": 1.6
+      "pts": 17,
+      "reb": 5.6,
+      "ast": 4.2,
+      "threes": 2.4
     },
-    "reasonLine": "13/17 Q1 at line · Avg 1.5 Q1 reb last 10",
+    "reasonLine": "15/21 Q1 at line · Avg 2.1 Q1 reb last 10",
     "absenceAdjusted": true,
     "withoutSampleGames": 15,
-    "preAbsenceProbability": 0.67,
+    "preAbsenceProbability": 0.732,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "13/17 Q1 at line · Avg 1.5 Q1 reb last 10"
+        "strengthReasons": "15/21 Q1 at line · Avg 2.1 Q1 reb last 10"
       }
     },
     "adminNotes": [
-      "Pecking order: 3rd rebounder (Davis, Sarr playing)",
+      "Pecking order: 5th rebounder (Davis, Sarr playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
