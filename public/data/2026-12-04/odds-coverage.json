@@ -1,6 +1,6 @@
 {
   "pulledAt": "2026-12-03T11:52:51.360Z",
-  "eventsProbed": 3,
+  "eventsProbed": 0,
   "marketsRequested": [
     "player_points",
     "player_rebounds",
@@ -11,29 +11,16 @@
     "player_threes",
     "player_threes_alternate",
     "player_double_double",
-    "player_triple_double",
-    "player_points_q1"
+    "player_triple_double"
   ],
-  "marketsPresent": {
-    "player_assists": 15,
-    "player_assists_alternate": 32,
-    "player_double_double": 18,
-    "player_points": 15,
-    "player_points_alternate": 32,
-    "player_points_q1": 3,
-    "player_rebounds": 15,
-    "player_rebounds_alternate": 32,
-    "player_threes": 15,
-    "player_threes_alternate": 31,
-    "player_triple_double": 18
-  },
+  "marketsPresent": {},
   "uniquePlayersByCoreMarket": {
-    "pts": 45,
-    "reb": 44,
-    "ast": 43
+    "pts": 0,
+    "reb": 0,
+    "ast": 0
   },
-  "corePlayerLines": 1655,
-  "threesPlayerLines": 470,
+  "corePlayerLines": 0,
+  "threesPlayerLines": 0,
   "onlyThreesOffered": false,
   "slateTipDate": "2026-12-04",
   "slateGameCount": 3
