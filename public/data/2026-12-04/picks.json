@@ -1172,951 +1172,6 @@
     ]
   },
   {
-    "id": "4845374-pts-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.295,
-    "modelProbability": 0.295,
-    "preBlendModelProbability": 0.295,
-    "probabilityMatchupShadow": 0.295,
-    "fairPrice": 3.39,
-    "takeAt": 3.66,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Heat rank #10 in allowing pts to guards (avg. 19.3)"
-      },
-      {
-        "type": "h2h",
-        "text": "Hit 5+ in all 3 vs Heat (avg 18.7)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      3,
-      0,
-      11,
-      2,
-      0,
-      4,
-      9
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Heat rank #10 in allowing pts to guards (avg. 19.3) · Hit 5+ in all 3 vs Heat (avg 18.7) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Heat rank #10 in allowing pts to guards (avg. 19.3) · Hit 5+ in all 3 vs Heat (avg 18.7) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Davis, Dybantsa playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-reb-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.147,
-    "modelProbability": 0.147,
-    "preBlendModelProbability": 0.147,
-    "probabilityMatchupShadow": 0.147,
-    "fairPrice": 6.82,
-    "takeAt": 7.37,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Heat rank #9 in allowing reb to guards (avg. 5.2)"
-      },
-      {
-        "type": "h2h",
-        "text": "Meeting avg 3.7 reb vs Heat (3 meetings)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Heat rank #9 in allowing reb to guards (avg. 5.2) · Meeting avg 3.7 reb vs Heat (3 meetings) · Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Heat rank #9 in allowing reb to guards (avg. 5.2) · Meeting avg 3.7 reb vs Heat (3 meetings) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th rebounder (Davis, Sarr playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-ast-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.256,
-    "modelProbability": 0.256,
-    "preBlendModelProbability": 0.256,
-    "probabilityMatchupShadow": 0.256,
-    "fairPrice": 3.9,
-    "takeAt": 4.21,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Heat rank #3 in allowing ast to guards (avg. 5.9)"
-      },
-      {
-        "type": "h2h",
-        "text": "Hit 3+ in all 3 vs Heat (avg 6.0)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      0,
-      0,
-      0,
-      4,
-      2,
-      0,
-      4,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Heat rank #3 in allowing ast to guards (avg. 5.9) · Hit 3+ in all 3 vs Heat (avg 6.0) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Heat rank #3 in allowing ast to guards (avg. 5.9) · Hit 3+ in all 3 vs Heat (avg 6.0) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd creator (Young, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-ast-5",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.076,
-    "modelProbability": 0.076,
-    "preBlendModelProbability": 0.076,
-    "probabilityMatchupShadow": 0.076,
-    "fairPrice": 13.14,
-    "takeAt": 14.19,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Heat rank #3 in allowing ast to guards (avg. 5.9)"
-      },
-      {
-        "type": "h2h",
-        "text": "2 of 3 ast 5+ vs Heat"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      0,
-      0,
-      0,
-      4,
-      2,
-      0,
-      4,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Heat rank #3 in allowing ast to guards (avg. 5.9) · 2 of 3 ast 5+ vs Heat · Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Heat rank #3 in allowing ast to guards (avg. 5.9) · 2 of 3 ast 5+ vs Heat · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 3rd creator (Young, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-3pm-1",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.436,
-    "modelProbability": 0.436,
-    "preBlendModelProbability": 0.436,
-    "probabilityMatchupShadow": 0.436,
-    "fairPrice": 2.3,
-    "takeAt": 2.48,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Hit 1+ in all 3 vs Heat (avg 4.0)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      0,
-      3,
-      0,
-      0,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Hit 1+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Hit 1+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th shooter (Johnson, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-3pm-2",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.213,
-    "modelProbability": 0.213,
-    "preBlendModelProbability": 0.213,
-    "probabilityMatchupShadow": 0.213,
-    "fairPrice": 4.7,
-    "takeAt": 5.08,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Hit 2+ in all 3 vs Heat (avg 4.0)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      0,
-      3,
-      0,
-      0,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Hit 2+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Hit 2+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th shooter (Johnson, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-3pm-3",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "3pm",
-    "line": 3,
-    "probability": 0.108,
-    "modelProbability": 0.108,
-    "preBlendModelProbability": 0.108,
-    "probabilityMatchupShadow": 0.108,
-    "fairPrice": 9.3,
-    "takeAt": 10.04,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Hit 3+ in all 3 vs Heat (avg 4.0)"
-      },
-      {
-        "type": "form",
-        "text": "2/10 at this line"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      0,
-      3,
-      0,
-      0,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Hit 3+ in all 3 vs Heat (avg 4.0) · 2/10 at this line · Fast game: both teams top-10 pace",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Hit 3+ in all 3 vs Heat (avg 4.0) · 2/10 at this line · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th shooter (Johnson, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4845374-3pm-4",
-    "gameId": "401910086",
-    "team": "Washington Wizards",
-    "opponent": "Miami Heat",
-    "playerId": "4845374",
-    "playerName": "Bub Carrington",
-    "headshotUrl": "headshots/4845374.png",
-    "market": "3pm",
-    "line": 4,
-    "probability": 0.055,
-    "modelProbability": 0.055,
-    "preBlendModelProbability": 0.055,
-    "probabilityMatchupShadow": 0.055,
-    "fairPrice": 18.04,
-    "takeAt": 19.48,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "h2h",
-        "text": "Meeting avg 4.0 3pm vs Heat (3 meetings)"
-      },
-      {
-        "type": "pace",
-        "text": "Fast game: both teams top-10 pace"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      0,
-      1,
-      0,
-      3,
-      0,
-      0,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ORL",
-      "BOS",
-      "ORL",
-      "@CHI",
-      "MEM",
-      "HOU",
-      "DET",
-      "@IND",
-      "@DET",
-      "@OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T22:00:00.000+00:00",
-      "2026-11-25T01:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-21T01:00:00.000+00:00",
-      "2026-11-17T00:00:00.000+00:00",
-      "2026-11-16T00:00:00.000+00:00",
-      "2026-11-13T00:00:00.000+00:00",
-      "2026-11-12T00:00:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-08T01:00:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 13.695799999999998,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 3.7,
-      "reb": 1.6,
-      "ast": 1.9,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 3.2,
-      "reb": 0.8,
-      "ast": 1.6,
-      "threes": 0.8
-    },
-    "reasonLine": "Meeting avg 4.0 3pm vs Heat (3 meetings) · Fast game: both teams top-10 pace",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Meeting avg 4.0 3pm vs Heat (3 meetings) · Fast game: both teams top-10 pace"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th shooter (Johnson, George playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "5142718-pts-10",
     "gameId": "401910086",
     "team": "Washington Wizards",
@@ -8943,6 +7998,951 @@
     },
     "adminNotes": [
       "Pecking order: 7th shooter (Johnson, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-pts-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.295,
+    "modelProbability": 0.295,
+    "preBlendModelProbability": 0.295,
+    "probabilityMatchupShadow": 0.295,
+    "fairPrice": 3.39,
+    "takeAt": 3.66,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Heat rank #10 in allowing pts to guards (avg. 19.3)"
+      },
+      {
+        "type": "h2h",
+        "text": "Hit 5+ in all 3 vs Heat (avg 18.7)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      11,
+      2,
+      0,
+      4,
+      9
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Heat rank #10 in allowing pts to guards (avg. 19.3) · Hit 5+ in all 3 vs Heat (avg 18.7) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Heat rank #10 in allowing pts to guards (avg. 19.3) · Hit 5+ in all 3 vs Heat (avg 18.7) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Davis, Dybantsa playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-reb-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.147,
+    "modelProbability": 0.147,
+    "preBlendModelProbability": 0.147,
+    "probabilityMatchupShadow": 0.147,
+    "fairPrice": 6.82,
+    "takeAt": 7.37,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [
+      "boards shared"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Heat rank #9 in allowing reb to guards (avg. 5.2)"
+      },
+      {
+        "type": "h2h",
+        "text": "Meeting avg 3.7 reb vs Heat (3 meetings)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Heat rank #9 in allowing reb to guards (avg. 5.2) · Meeting avg 3.7 reb vs Heat (3 meetings) · Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Heat rank #9 in allowing reb to guards (avg. 5.2) · Meeting avg 3.7 reb vs Heat (3 meetings) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 7th rebounder (Davis, Sarr playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-ast-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.256,
+    "modelProbability": 0.256,
+    "preBlendModelProbability": 0.256,
+    "probabilityMatchupShadow": 0.256,
+    "fairPrice": 3.9,
+    "takeAt": 4.21,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Heat rank #3 in allowing ast to guards (avg. 5.9)"
+      },
+      {
+        "type": "h2h",
+        "text": "Hit 3+ in all 3 vs Heat (avg 6.0)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      4,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Heat rank #3 in allowing ast to guards (avg. 5.9) · Hit 3+ in all 3 vs Heat (avg 6.0) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Heat rank #3 in allowing ast to guards (avg. 5.9) · Hit 3+ in all 3 vs Heat (avg 6.0) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Young, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-ast-5",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.076,
+    "modelProbability": 0.076,
+    "preBlendModelProbability": 0.076,
+    "probabilityMatchupShadow": 0.076,
+    "fairPrice": 13.14,
+    "takeAt": 14.19,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Heat rank #3 in allowing ast to guards (avg. 5.9)"
+      },
+      {
+        "type": "h2h",
+        "text": "2 of 3 ast 5+ vs Heat"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      4,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Heat rank #3 in allowing ast to guards (avg. 5.9) · 2 of 3 ast 5+ vs Heat · Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Heat rank #3 in allowing ast to guards (avg. 5.9) · 2 of 3 ast 5+ vs Heat · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Young, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-3pm-1",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.436,
+    "modelProbability": 0.436,
+    "preBlendModelProbability": 0.436,
+    "probabilityMatchupShadow": 0.436,
+    "fairPrice": 2.3,
+    "takeAt": 2.48,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Hit 1+ in all 3 vs Heat (avg 4.0)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Hit 1+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Hit 1+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th shooter (Johnson, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-3pm-2",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.213,
+    "modelProbability": 0.213,
+    "preBlendModelProbability": 0.213,
+    "probabilityMatchupShadow": 0.213,
+    "fairPrice": 4.7,
+    "takeAt": 5.08,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Hit 2+ in all 3 vs Heat (avg 4.0)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Hit 2+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Hit 2+ in all 3 vs Heat (avg 4.0) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th shooter (Johnson, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-3pm-3",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.108,
+    "modelProbability": 0.108,
+    "preBlendModelProbability": 0.108,
+    "probabilityMatchupShadow": 0.108,
+    "fairPrice": 9.3,
+    "takeAt": 10.04,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Hit 3+ in all 3 vs Heat (avg 4.0)"
+      },
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Hit 3+ in all 3 vs Heat (avg 4.0) · 2/10 at this line · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Hit 3+ in all 3 vs Heat (avg 4.0) · 2/10 at this line · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th shooter (Johnson, George playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845374-3pm-4",
+    "gameId": "401910086",
+    "team": "Washington Wizards",
+    "opponent": "Miami Heat",
+    "playerId": "4845374",
+    "playerName": "Bub Carrington",
+    "headshotUrl": "headshots/4845374.png",
+    "market": "3pm",
+    "line": 4,
+    "probability": 0.055,
+    "modelProbability": 0.055,
+    "preBlendModelProbability": 0.055,
+    "probabilityMatchupShadow": 0.055,
+    "fairPrice": 18.04,
+    "takeAt": 19.48,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Meeting avg 4.0 3pm vs Heat (3 meetings)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "ORL",
+      "BOS",
+      "ORL",
+      "@CHI",
+      "MEM",
+      "HOU",
+      "DET",
+      "@IND",
+      "@DET",
+      "@OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T22:00:00.000+00:00",
+      "2026-11-25T01:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-17T00:00:00.000+00:00",
+      "2026-11-16T00:00:00.000+00:00",
+      "2026-11-13T00:00:00.000+00:00",
+      "2026-11-12T00:00:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-08T01:00:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 13.695799999999998,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 3.7,
+      "reb": 1.6,
+      "ast": 1.9,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 3.2,
+      "reb": 0.8,
+      "ast": 1.6,
+      "threes": 0.8
+    },
+    "reasonLine": "Meeting avg 4.0 3pm vs Heat (3 meetings) · Fast game: both teams top-10 pace",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Meeting avg 4.0 3pm vs Heat (3 meetings) · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th shooter (Johnson, George playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -21218,7 +21218,7 @@
     },
     "adminNotes": [
       "Angle-first: Price only (not on official card)",
-      "Best price: PointsBet (AU) $3.70 vs typical $2.95 · 46m old"
+      "Best price: PointsBet (AU) $3.70 vs typical $2.95 · 61m old"
     ]
   },
   {
@@ -22054,116 +22054,6 @@
     ]
   },
   {
-    "id": "4703889-3pm-2",
-    "gameId": "401910089",
-    "team": "Portland Trail Blazers",
-    "opponent": "Utah Jazz",
-    "playerId": "4703889",
-    "playerName": "Jayson Kent",
-    "headshotUrl": "headshots/4703889.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.216,
-    "modelProbability": 0.216,
-    "preBlendModelProbability": 0.216,
-    "probabilityMatchupShadow": 0.216,
-    "fairPrice": 4.63,
-    "takeAt": 5,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      0,
-      3,
-      0,
-      0,
-      2,
-      2,
-      1,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK",
-      "@MIL",
-      "@MIN",
-      "@MIN",
-      "@SAC",
-      "SAS",
-      "PHX"
-    ],
-    "lastTenGameDates": [
-      "2026-11-28T02:30:00.000+00:00",
-      "2026-11-26T03:00:00.000+00:00",
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-22T00:30:00.000+00:00",
-      "2026-11-20T01:00:00.000+00:00",
-      "2026-11-18T01:00:00.000+00:00",
-      "2026-11-17T01:00:00.000+00:00",
-      "2026-11-14T03:00:00.000+00:00",
-      "2026-11-08T03:00:00.000+00:00",
-      "2026-10-22"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.846666666666666,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.111111111111111,
-      "reb": 1.5555555555555556,
-      "ast": 0.4444444444444444,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 2.8,
-      "reb": 1.8,
-      "ast": 0.6,
-      "threes": 0.8
-    },
-    "reasonLine": "3/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "4066211-pts-5",
     "gameId": "401910089",
     "team": "Portland Trail Blazers",
@@ -22530,6 +22420,116 @@
     ]
   },
   {
+    "id": "4703889-3pm-2",
+    "gameId": "401910089",
+    "team": "Portland Trail Blazers",
+    "opponent": "Utah Jazz",
+    "playerId": "4703889",
+    "playerName": "Jayson Kent",
+    "headshotUrl": "headshots/4703889.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.216,
+    "modelProbability": 0.216,
+    "preBlendModelProbability": 0.216,
+    "probabilityMatchupShadow": 0.216,
+    "fairPrice": 4.63,
+    "takeAt": 5,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      0,
+      3,
+      0,
+      0,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "GSW",
+      "SAS",
+      "@PHI",
+      "@NYK",
+      "@MIL",
+      "@MIN",
+      "@MIN",
+      "@SAC",
+      "SAS",
+      "PHX"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-22T00:30:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-14T03:00:00.000+00:00",
+      "2026-11-08T03:00:00.000+00:00",
+      "2026-10-22"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.846666666666666,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.111111111111111,
+      "reb": 1.5555555555555556,
+      "ast": 0.4444444444444444,
+      "threes": 1
+    },
+    "lastFiveAvg": {
+      "pts": 2.8,
+      "reb": 1.8,
+      "ast": 0.6,
+      "threes": 0.8
+    },
+    "reasonLine": "3/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "4706557-pts-5",
     "gameId": "401910089",
     "team": "Portland Trail Blazers",
@@ -22724,669 +22724,6 @@
       "context": {
         "angleStrength": "0",
         "strengthReasons": "5/6 at this line · Avg 1.3 3pm last 6 (season 1.4)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-pts-5",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.65,
-    "modelProbability": 0.65,
-    "preBlendModelProbability": 0.65,
-    "probabilityMatchupShadow": 0.799,
-    "fairPrice": 1.54,
-    "takeAt": 1.66,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [
-      "Model capped"
-    ],
-    "reasons": [
-      {
-        "type": "avg",
-        "text": "Avg 5.8 pts last 10"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      4,
-      10,
-      0,
-      3,
-      7,
-      17,
-      6,
-      4,
-      0,
-      7
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "Avg 5.8 pts last 10",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Avg 5.8 pts last 10"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-reb-3",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.336,
-    "modelProbability": 0.336,
-    "preBlendModelProbability": 0.336,
-    "probabilityMatchupShadow": 0.336,
-    "fairPrice": 2.98,
-    "takeAt": 3.22,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      2,
-      1,
-      2,
-      3,
-      5,
-      4,
-      3,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "Blazers rank #2 in allowing reb to guards (avg. 6.4)",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-reb-5",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.122,
-    "modelProbability": 0.122,
-    "preBlendModelProbability": 0.122,
-    "probabilityMatchupShadow": 0.122,
-    "fairPrice": 8.21,
-    "takeAt": 8.87,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "matchup",
-        "text": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      2,
-      1,
-      2,
-      3,
-      5,
-      4,
-      3,
-      1,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "Blazers rank #2 in allowing reb to guards (avg. 6.4)",
-    "formGuardExcluded": true,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-ast-3",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.441,
-    "modelProbability": 0.441,
-    "preBlendModelProbability": 0.441,
-    "probabilityMatchupShadow": 0.441,
-    "fairPrice": 2.27,
-    "takeAt": 2.45,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "rank",
-        "text": "Averages 3.0 ast, 15th of 61 guards"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      7,
-      2,
-      5,
-      2,
-      5,
-      3,
-      3,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "Averages 3.0 ast, 15th of 61 guards",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Averages 3.0 ast, 15th of 61 guards"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-ast-5",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.185,
-    "modelProbability": 0.185,
-    "preBlendModelProbability": 0.185,
-    "probabilityMatchupShadow": 0.185,
-    "fairPrice": 5.4,
-    "takeAt": 5.83,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "3/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      7,
-      2,
-      5,
-      2,
-      5,
-      3,
-      3,
-      0,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "3/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3/10 at this line"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4683766-3pm-1",
-    "gameId": "401910089",
-    "team": "Utah Jazz",
-    "opponent": "Portland Trail Blazers",
-    "playerId": "4683766",
-    "playerName": "Isaiah Collier",
-    "headshotUrl": "headshots/4683766.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.202,
-    "modelProbability": 0.202,
-    "preBlendModelProbability": 0.202,
-    "probabilityMatchupShadow": 0.202,
-    "fairPrice": 4.95,
-    "takeAt": 5.35,
-    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "form",
-        "text": "4/10 at this line"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      0,
-      1,
-      1,
-      4,
-      0,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@LAL",
-      "DAL",
-      "@LAL",
-      "@HOU",
-      "ORL",
-      "MIA",
-      "@MIN",
-      "@DAL",
-      "@NOP",
-      "@SAS"
-    ],
-    "lastTenGameDates": [
-      "2026-11-24T03:00:00.000+00:00",
-      "2026-11-23T00:00:00.000+00:00",
-      "2026-11-19T03:00:00.000+00:00",
-      "2026-11-14T01:30:00.000+00:00",
-      "2026-11-12T02:00:00.000+00:00",
-      "2026-11-11T02:00:00.000+00:00",
-      "2026-11-09T00:00:00.000+00:00",
-      "2026-11-07T01:00:00.000+00:00",
-      "2026-11-05T01:00:00.000+00:00",
-      "2026-11-03T01:30:00.000+00:00"
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": true,
-    "ageB2B": false,
-    "projectedMinutes": 12.417399999999999,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 5.8,
-      "reb": 2.5,
-      "ast": 3,
-      "threes": 0.7
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 2,
-      "ast": 3.4,
-      "threes": 0.6
-    },
-    "reasonLine": "4/10 at this line",
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "4/10 at this line"
       }
     },
     "adminNotes": [
@@ -24377,6 +23714,669 @@
       "context": {
         "angleStrength": "60",
         "strengthReasons": "Green out → Mo Bamba (R1)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-pts-5",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.65,
+    "modelProbability": 0.65,
+    "preBlendModelProbability": 0.65,
+    "probabilityMatchupShadow": 0.799,
+    "fairPrice": 1.54,
+    "takeAt": 1.66,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [
+      "Model capped"
+    ],
+    "reasons": [
+      {
+        "type": "avg",
+        "text": "Avg 5.8 pts last 10"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      4,
+      10,
+      0,
+      3,
+      7,
+      17,
+      6,
+      4,
+      0,
+      7
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "Avg 5.8 pts last 10",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Avg 5.8 pts last 10"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-reb-3",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.336,
+    "modelProbability": 0.336,
+    "preBlendModelProbability": 0.336,
+    "probabilityMatchupShadow": 0.336,
+    "fairPrice": 2.98,
+    "takeAt": 3.22,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      2,
+      1,
+      2,
+      3,
+      5,
+      4,
+      3,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "Blazers rank #2 in allowing reb to guards (avg. 6.4)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-reb-5",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.122,
+    "modelProbability": 0.122,
+    "preBlendModelProbability": 0.122,
+    "probabilityMatchupShadow": 0.122,
+    "fairPrice": 8.21,
+    "takeAt": 8.87,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      2,
+      1,
+      2,
+      3,
+      5,
+      4,
+      3,
+      1,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "Blazers rank #2 in allowing reb to guards (avg. 6.4)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Blazers rank #2 in allowing reb to guards (avg. 6.4)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-ast-3",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.441,
+    "modelProbability": 0.441,
+    "preBlendModelProbability": 0.441,
+    "probabilityMatchupShadow": 0.441,
+    "fairPrice": 2.27,
+    "takeAt": 2.45,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "rank",
+        "text": "Averages 3.0 ast, 15th of 61 guards"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      7,
+      2,
+      5,
+      2,
+      5,
+      3,
+      3,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "Averages 3.0 ast, 15th of 61 guards",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Averages 3.0 ast, 15th of 61 guards"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-ast-5",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.185,
+    "modelProbability": 0.185,
+    "preBlendModelProbability": 0.185,
+    "probabilityMatchupShadow": 0.185,
+    "fairPrice": 5.4,
+    "takeAt": 5.83,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      7,
+      2,
+      5,
+      2,
+      5,
+      3,
+      3,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "3/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683766-3pm-1",
+    "gameId": "401910089",
+    "team": "Utah Jazz",
+    "opponent": "Portland Trail Blazers",
+    "playerId": "4683766",
+    "playerName": "Isaiah Collier",
+    "headshotUrl": "headshots/4683766.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.202,
+    "modelProbability": 0.202,
+    "preBlendModelProbability": 0.202,
+    "probabilityMatchupShadow": 0.202,
+    "fairPrice": 4.95,
+    "takeAt": 5.35,
+    "oddsPulledAt": "2026-12-03T06:33:10.963Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@LAL",
+      "DAL",
+      "@LAL",
+      "@HOU",
+      "ORL",
+      "MIA",
+      "@MIN",
+      "@DAL",
+      "@NOP",
+      "@SAS"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-19T03:00:00.000+00:00",
+      "2026-11-14T01:30:00.000+00:00",
+      "2026-11-12T02:00:00.000+00:00",
+      "2026-11-11T02:00:00.000+00:00",
+      "2026-11-09T00:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:30:00.000+00:00"
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 12.417399999999999,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 5.8,
+      "reb": 2.5,
+      "ast": 3,
+      "threes": 0.7
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 2,
+      "ast": 3.4,
+      "threes": 0.6
+    },
+    "reasonLine": "4/10 at this line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "4/10 at this line"
       }
     },
     "adminNotes": [
