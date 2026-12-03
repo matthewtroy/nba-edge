@@ -15,6 +15,16 @@ export interface OddsCacheFile {
   oddsMap?: Record<string, { price: number; bookie: string }>;
   lastScheduled9pmSlate?: string;
   bySlateDate?: Record<string, SlateOddsSnapshot>;
+  /** Games noted at the 9:50pm build that still need a player-prop pull. */
+  missingPropGames?: MissingPropGame[];
+}
+
+export interface MissingPropGame {
+  slateDate: string;
+  gameId: string;
+  tip: string;
+  away: string;
+  home: string;
 }
 export function oddsCreditsLogLine(cache: OddsCacheFile): string {
   if (cache.creditsRemaining == null) return "odds credits: unknown (no Odds API response recorded)";

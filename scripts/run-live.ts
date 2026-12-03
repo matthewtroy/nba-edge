@@ -57,7 +57,14 @@ import {
   type OddsCacheFile,
   type OddsPullTrigger,
 } from "./odds-schedule.js";
-import { pullBudgetedOddsForSlate } from "./budgeted-odds-pull.js";
+import { pullBudgetedOddsForSlate, pullMissingPropGames } from "./budgeted-odds-pull.js";
+import {
+  confirmedOut,
+  playersFromLogsWhenRosterMisses,
+  resolveSlateTeamId,
+  type PricedPlayerDrop,
+} from "../lib/priced-player-coverage.js";
+import { dueMissingPropGames, noteMissingPropGames } from "../lib/missing-prop-retry.js";
 import {
   createSupabaseClient,
   finalizePipelineSupabaseSync,
@@ -494,6 +501,8 @@ export async function runLivePipeline(
 
   const players: ModelPlayer[] = [];
   const rosterIds = new Set<string>();
+  const playerSkips: PricedPlayerDrop[] = [];
+  const failedRosterTeamIds = new Set<string>();
   const summaryCache = new Map<string, Awaited<ReturnType<typeof fetchSummary>>>();
 
   async function getSummary(id: string) {
@@ -508,18 +517,37 @@ export async function runLivePipeline(
       espnRosterFetch.length > 0
         ? espnRosterFetch
         : await mapPool(teamIds, 2, async (tid) => {
-            const raw = (await fetchRoster(tid)) as {
-              team?: { displayName?: string; abbreviation?: string };
-              athletes?: {
-                id: string;
-                displayName?: string;
-                fullName?: string;
-                position?: { abbreviation?: string };
-                age?: number;
-                headshot?: { href?: string };
-              }[];
-            };
-            return { tid, raw };
+            try {
+              const raw = (await fetchRoster(tid)) as {
+                team?: { displayName?: string; abbreviation?: string };
+                athletes?: {
+                  id: string;
+                  displayName?: string;
+                  fullName?: string;
+                  position?: { abbreviation?: string };
+                  age?: number;
+                  headshot?: { href?: string };
+                }[];
+              };
+              if (!raw.athletes?.length) failedRosterTeamIds.add(tid);
+              return { tid, raw };
+            } catch {
+              failedRosterTeamIds.add(tid);
+              return {
+                tid,
+                raw: {
+                  team: undefined as { displayName?: string; abbreviation?: string } | undefined,
+                  athletes: [] as {
+                    id: string;
+                    displayName?: string;
+                    fullName?: string;
+                    position?: { abbreviation?: string };
+                    age?: number;
+                    headshot?: { href?: string };
+                  }[],
+                },
+              };
+            }
           });
 
     type AthleteMeta = NonNullable<
@@ -532,9 +560,6 @@ export async function runLivePipeline(
         tasks.push({ athleteId: a.id, teamId: tid, teamName, meta: a });
       }
     }
-
-    const gameForTeam = (tid: string) =>
-      slate.find((g) => g.homeTeamId === tid || g.awayTeamId === tid);
 
     let cacheHits = 0;
     await mapPool(tasks, 8, async (task) => {
@@ -560,11 +585,35 @@ export async function runLivePipeline(
           );
         }
         logs = normalizeLogsForPlayer(logs);
+        const playerName = task.meta.displayName ?? task.meta.fullName ?? "";
+        const slateTeamIds = new Set(slate.flatMap((g) => [g.homeTeamId, g.awayTeamId]));
+        const resolved = resolveSlateTeamId({
+          rosterTeamId: task.teamId,
+          logs,
+          slateTeamIds,
+        });
+        const teamId = resolved.teamId;
+        if (
+          confirmedOut(injuries, {
+            id: task.athleteId,
+            name: playerName,
+            teamId,
+          })
+        ) {
+          playerSkips.push({ name: playerName, reason: "confirmed Out" });
+          return;
+        }
         const rateLogs = logsForModelRates(logs);
-        if (rateLogs.length < 3) return;
+        if (rateLogs.length < 3) {
+          playerSkips.push({ name: playerName, reason: "no projection" });
+          return;
+        }
 
         const avgMin = rateLogs.reduce((s, g) => s + g.minutes, 0) / rateLogs.length;
-        if (avgMin < 12) return;
+        if (avgMin < 12) {
+          playerSkips.push({ name: playerName, reason: "minutes under 12" });
+          return;
+        }
 
         const recentIds = logs.slice(0, 5).map((g) => g.gameId);
         for (const gid of recentIds) {
@@ -580,19 +629,23 @@ export async function runLivePipeline(
           }
         }
 
-        const game = gameForTeam(task.teamId);
-        if (!game) return;
+        const game = slate.find((g) => g.homeTeamId === teamId || g.awayTeamId === teamId);
+        if (!game) {
+          playerSkips.push({ name: playerName, reason: "not on slate" });
+          return;
+        }
 
-        const home = game.homeTeamId === task.teamId;
+        const home = game.homeTeamId === teamId;
         const opponent = home ? game.awayTeam : game.homeTeam;
         const opponentTeamId = home ? game.awayTeamId : game.homeTeamId;
+        const teamName = home ? game.homeTeam : game.awayTeam;
 
         rosterIds.add(task.athleteId);
         players.push({
           id: task.athleteId,
-          name: task.meta.displayName ?? task.meta.fullName ?? "",
-          teamId: task.teamId,
-          teamName: task.teamName,
+          name: playerName,
+          teamId,
+          teamName,
           position: task.meta.position?.abbreviation ?? "G",
           age: task.meta.age,
           headshotUrl: espnHeadshotUrl(task.athleteId, headshotHref),
@@ -603,7 +656,8 @@ export async function runLivePipeline(
           opponentTeamId,
         });
       } catch {
-        /* skip player */
+        const name = task.meta.displayName ?? task.meta.fullName ?? task.athleteId;
+        playerSkips.push({ name, reason: "log fetch failed" });
       }
     });
     const backfillTasks = tasks.map((t) => ({
@@ -969,6 +1023,7 @@ export async function runLivePipeline(
 
   let usedLiveOddsPull = false;
   let publishedPicksCount = 0;
+  let pulledPropPayloads = new Map<string, unknown>();
 
   if (fromLive) {
     try {
@@ -1060,6 +1115,18 @@ export async function runLivePipeline(
         oddsMap = pull.oddsMap;
         allOddsMap = pull.allOddsMap;
         oddsPayloads = pull.payloads;
+        pulledPropPayloads = pull.payloadByGameId;
+        const propTip = slateTipDateFromGames(targetSlate);
+        if (propTip && (scheduled950 || publishNow)) {
+          cache.missingPropGames = noteMissingPropGames({
+            prior: cache.missingPropGames,
+            slateDate: propTip,
+            slate: targetSlate,
+            payloadByGameId: pull.payloadByGameId,
+            now,
+            recordNewGaps: true,
+          });
+        }
         const pulledAnything = pull.pulledGameIds.size > 0 && pull.creditsUsed > 0;
         if (pulledAnything) {
           oddsPullSucceeded = true;
@@ -1136,6 +1203,80 @@ export async function runLivePipeline(
     }
   } else if (Object.keys(cache.oddsMap ?? {}).length) {
     sources.odds = "ok";
+  }
+
+  const dueProps = dueMissingPropGames(cache.missingPropGames, now).filter(
+    (g) => !pulledPropPayloads.has(g.gameId)
+  );
+  if (apiKey && dueProps.length && !fromLive) {
+    const byId = new Map(unionSlate.map((g) => [g.id, g]));
+    const games = dueProps.map((g) => byId.get(g.gameId)).filter((g): g is NonNullable<typeof g> => Boolean(g));
+    try {
+      const retry = await pullMissingPropGames({
+        apiKey,
+        games,
+        now,
+        dataRoot: outDir,
+        creditsRemaining: cache.creditsRemaining,
+        reserveCredits: pullReserveCredits,
+      });
+      if (retry.pulledGameIds.size) {
+        oddsMap = mergeBestOddsMaps(oddsMap, retry.oddsMap, { postTipOff: isPostTipOff(now, unionSlate) });
+        for (const [k, v] of retry.allOddsMap) allOddsMap.set(k, v);
+        oddsPayloads.push(...retry.payloads);
+        lastCreditsUsed += retry.creditsUsed;
+        if (retry.creditsRemaining != null) {
+          cache.creditsRemaining = retry.creditsRemaining;
+          cache.creditsRemainingAt = now.toISOString();
+        }
+        usedLiveOddsPull = true;
+      }
+      cache.missingPropGames = noteMissingPropGames({
+        prior: cache.missingPropGames,
+        slateDate: dueProps[0]?.slateDate ?? "",
+        slate: games,
+        payloadByGameId: retry.payloadByGameId,
+        now,
+        recordNewGaps: false,
+      });
+    } catch (e) {
+      console.warn("missing props retry:", e instanceof Error ? e.message : e);
+    }
+  }
+
+  if (failedRosterTeamIds.size) {
+    const pricedNames = new Set<string>();
+    for (const key of oddsMap.keys()) {
+      const name = key.split("|")[0]?.trim();
+      if (name) pricedNames.add(normalizePlayerName(name));
+    }
+    const already = new Set(players.map((p) => normalizePlayerName(p.name)));
+    const cachePlayers = Object.entries(gameLogCache).map(([id, row]) => ({
+      id,
+      name: row.playerName ?? "",
+      teamId: row.teamId,
+      position: row.position,
+      headshot: row.headshot,
+      logs: row.logs ?? [],
+    }));
+    const supplemented = playersFromLogsWhenRosterMisses({
+      cachePlayers,
+      alreadyNames: already,
+      pricedNames,
+      slate: unionSlate,
+      injuries,
+      onlyTeamIds: failedRosterTeamIds,
+    });
+    for (const row of supplemented.added) {
+      rosterIds.add(row.id);
+      players.push({ ...row, age: undefined });
+    }
+    playerSkips.push(...supplemented.drops);
+    if (supplemented.added.length) {
+      console.log(
+        `roster miss: added ${supplemented.added.length} priced players from game logs`
+      );
+    }
   }
 
   const playerNames = players.map((p) => p.name);
@@ -1228,6 +1369,7 @@ export async function runLivePipeline(
       injuriesAll: injuries,
       playersAll: players,
       rosterIds,
+      playerSkips,
       oddsMap: pricingOdds,
       allOddsMap: slateAll,
       oddsPulledAt: slatePulledAt,

@@ -9,14 +9,22 @@ function logSeasonDate(date: string | undefined): string {
   return date.slice(0, 10);
 }
 
-/** Rates use only this-season ESPN player game logs (not league boxscore backfill). */
+function seasonPlayedLog(g: PlayerGameLog): boolean {
+  const d = logSeasonDate(g.date);
+  if (d && d < NBA_SEASON_OPENING_UTC) return false;
+  return g.minutes >= 1 && g.pts + g.reb + g.ast + g.threes > 0;
+}
+
+/**
+ * Prefer this-season ESPN player logs. When that sample is under 3 (league
+ * backfill stored the rest as boxscore), use those game logs so a priced
+ * player is not dropped for an empty ESPN slice.
+ */
 export function logsForModelRates(logs: PlayerGameLog[]): PlayerGameLog[] {
-  return logs.filter((g) => {
-    if (g.source === "boxscore") return false;
-    const d = logSeasonDate(g.date);
-    if (d && d < NBA_SEASON_OPENING_UTC) return false;
-    return g.minutes >= 1 && g.pts + g.reb + g.ast + g.threes > 0;
-  });
+  const season = logs.filter(seasonPlayedLog);
+  const espn = season.filter((g) => g.source !== "boxscore");
+  if (espn.length >= 3) return espn;
+  return season;
 }
 
 export interface PerMinuteRates {

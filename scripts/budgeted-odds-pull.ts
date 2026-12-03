@@ -52,6 +52,7 @@ export interface BudgetedOddsResult {
   creditsRemaining?: number;
   creditsPerGame: number;
   gameNames: string[];
+  payloadByGameId: Map<string, unknown>;
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
@@ -144,6 +145,7 @@ export async function pullBudgetedOddsForSlate(opts: {
         creditsRemaining,
         creditsPerGame,
         gameNames: [],
+        payloadByGameId: new Map(),
         consensusLinesByGameId: {},
       };
     }
@@ -193,6 +195,7 @@ export async function pullBudgetedOddsForSlate(opts: {
       creditsRemaining,
       creditsPerGame,
       gameNames: [],
+      payloadByGameId: new Map(),
       consensusLinesByGameId: {},
     };
   }
@@ -234,6 +237,7 @@ export async function pullBudgetedOddsForSlate(opts: {
 
   const payloads: unknown[] = [];
   const pulledIds = new Set<string>();
+  const payloadByGameId = new Map<string, unknown>();
   const gameNames: string[] = [];
 
   for (const row of selected) {
@@ -248,6 +252,7 @@ export async function pullBudgetedOddsForSlate(opts: {
     }
     if (data) {
       payloads.push(data);
+      payloadByGameId.set(g.id, data);
       pulledIds.add(g.id);
       gameNames.push(`${g.awayTeam} @ ${g.homeTeam}`);
       if (opts.dataRoot) archiveOddsPayload(opts.dataRoot, oddsId, data, opts.now);
@@ -342,6 +347,7 @@ export async function pullBudgetedOddsForSlate(opts: {
     creditsRemaining,
     creditsPerGame: measuredPerGame,
     gameNames,
+    payloadByGameId,
     ...(q1Probe
       ? {
           q1MarketsEnabled: q1Probe.enabled,
@@ -350,5 +356,72 @@ export async function pullBudgetedOddsForSlate(opts: {
         }
       : {}),
     consensusLinesByGameId,
+  };
+}
+
+/** One list-events plus one event pull per game still missing player props. */
+export async function pullMissingPropGames(opts: {
+  apiKey: string;
+  games: SlateGame[];
+  now: Date;
+  dataRoot?: string;
+  creditsRemaining?: number;
+  reserveCredits: number;
+}): Promise<{
+  oddsMap: Map<string, { price: number; bookie: string }>;
+  allOddsMap: Map<string, Record<string, number>>;
+  payloads: unknown[];
+  pulledGameIds: Set<string>;
+  creditsUsed: number;
+  creditsRemaining?: number;
+  payloadByGameId: Map<string, unknown>;
+}> {
+  const payloadByGameId = new Map<string, unknown>();
+  const empty = {
+    oddsMap: new Map<string, { price: number; bookie: string }>(),
+    allOddsMap: new Map<string, Record<string, number>>(),
+    payloads: [] as unknown[],
+    pulledGameIds: new Set<string>(),
+    creditsUsed: 0,
+    creditsRemaining: opts.creditsRemaining,
+    payloadByGameId,
+  };
+  if (!opts.games.length) return empty;
+  if (shouldPauseForReserve(opts.creditsRemaining, opts.reserveCredits)) return empty;
+
+  const { events, remaining: remAfterList } = await listOddsEvents(opts.apiKey);
+  let creditsRemaining = remAfterList ?? opts.creditsRemaining;
+  const payloads: unknown[] = [];
+  const pulledIds = new Set<string>();
+  for (const g of opts.games) {
+    if (shouldPauseForReserve(creditsRemaining, opts.reserveCredits)) break;
+    const oddsId = matchOddsEventId(g, events);
+    if (!oddsId) continue;
+    const { data, remaining } = await fetchOddsForEvent(opts.apiKey, oddsId);
+    if (remaining != null) creditsRemaining = remaining;
+    if (data) {
+      payloads.push(data);
+      payloadByGameId.set(g.id, data);
+      pulledIds.add(g.id);
+      if (opts.dataRoot) archiveOddsPayload(opts.dataRoot, oddsId, data, opts.now);
+      console.log(`missing props retry: ${g.awayTeam} @ ${g.homeTeam}`);
+    }
+  }
+  const bundles = extractOddsBundles(payloads);
+  const creditsUsed =
+    opts.creditsRemaining != null && creditsRemaining != null
+      ? Math.max(0, opts.creditsRemaining - creditsRemaining)
+      : pulledIds.size + (payloads.length ? 1 : 0);
+  console.log(
+    `missing props retry: ${pulledIds.size} games, credits used ${creditsUsed}, credits left ${creditsRemaining ?? "?"}`
+  );
+  return {
+    oddsMap: bundles.best,
+    allOddsMap: bundles.all,
+    payloads,
+    pulledGameIds: pulledIds,
+    creditsUsed,
+    creditsRemaining,
+    payloadByGameId,
   };
 }

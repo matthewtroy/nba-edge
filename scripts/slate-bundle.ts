@@ -50,6 +50,7 @@ import type { GameLogCacheFile } from "../lib/game-log-cache.js";
 import type { RostersFile } from "../lib/rosters-file.js";
 import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
 import { writeDraftCardBundle } from "../lib/draft-card-write.js";
+import { summarizePricedCoverage, type PricedPlayerDrop } from "../lib/priced-player-coverage.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -58,6 +59,7 @@ export interface SlateBundleInput {
   injuriesAll: InjuryEntry[];
   playersAll: ModelPlayer[];
   rosterIds: Set<string>;
+  playerSkips?: PricedPlayerDrop[];
   oddsMap: Map<string, { price: number; bookie: string }>;
   allOddsMap: Map<string, Record<string, number>>;
   oddsPulledAt?: string;
@@ -157,6 +159,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   });
 
   let { picks, multis, multisPayload, meta, whatChanged } = modelRun;
+  const coverage = summarizePricedCoverage({
+    oddsKeys: input.oddsMap.keys(),
+    consideredNames: players,
+    picks,
+    skips: input.playerSkips ?? [],
+  });
+  console.log(coverage.line);
+  if (coverage.warning) console.log(coverage.warning);
   injuries = attachTeammateEffectsToInjuries(injuries, players);
   const preFreezeOfficial = loadOfficialCard(outDir);
   if (preFreezeOfficial?.legSnapshots && countPricedPickLegs(picks) === 0) {

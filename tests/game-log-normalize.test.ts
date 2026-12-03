@@ -27,11 +27,16 @@ describe("game log normalize", () => {
     expect(perMinuteRates(stamped)).not.toBeNull();
   });
 
-  it("excludes boxscore-only rows from rates", () => {
+  it("uses boxscore rows when the ESPN sample is under 3", () => {
     const logs = [0, 1, 2].map((i) => ({
       ...legacyRow(i),
       source: "boxscore" as const,
     }));
-    expect(logsForModelRates(logs)).toHaveLength(0);
+    expect(logsForModelRates(logs)).toHaveLength(3);
+    const mixed = [
+      ...logs,
+      ...[0, 1, 2].map((i) => ({ ...legacyRow(i + 10), source: "espn" as const })),
+    ];
+    expect(logsForModelRates(mixed).every((g) => g.source !== "boxscore")).toBe(true);
   });
 });
