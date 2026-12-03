@@ -13,6 +13,7 @@ import {
   confirmedLineupMisses,
   projectTeamStarters,
   PROJECTED_STARTER_TAG,
+  startedLastThreePlayed,
 } from "../lib/projected-starters";
 
 const FIX = path.join(import.meta.dirname, "fixtures/absence-2026-12-04");
@@ -206,6 +207,18 @@ describe("4 Dec absence rotation", () => {
     expect(gateLineViolation(nurkicLeg, false, { mainPlay: true })).toBeNull();
     const shortPrice = { ...nurkicLeg, bestPrice: nurkicLeg.fairPrice * 1.05 };
     expect(mainPlayStructuralOk(shortPrice)).toBe(false);
+  });
+
+  it("projects Giddey from the last game he played with starter flags", () => {
+    const bulls = players.filter((p) => p.teamId === "4");
+    const projected = projectTeamStarters({
+      teamId: "4",
+      players: bulls.map((p) => ({ id: p.id, logs: p.logs })),
+      injuries: injuries.filter((i) => i.teamId === "4"),
+    });
+    expect(startedLastThreePlayed(player(GIDDEY).logs)).toBe(true);
+    expect(projected.playerIds).toContain(GIDDEY);
+    expect(projected.playerIds).toHaveLength(5);
   });
 
   it("projects Nurkic as a starter and replaces an Out starter", () => {

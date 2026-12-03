@@ -12,10 +12,10 @@ import { measuredSplitEffect } from "../lib/injury-combine-measured";
 import { recentFormAlreadyWithout } from "../lib/injury-measured-window";
 import { capModelProbability, MODEL_CAP_GAP_PP } from "../lib/probability-ceiling";
 import {
-  MAIN_PLAY_COMBINED_MIN,
-  MAIN_PLAY_COMBINED_MAX,
-  MAIN_PLAY_FALLBACK_MIN,
-} from "../lib/pricing-config";
+  PLAYBOOK_MAIN_COMBINED_MAX,
+  PLAYBOOK_MAIN_COMBINED_MIN,
+  PLAYBOOK_MAIN_LEGS_MIN,
+} from "../lib/playbook-official-eligibility";
 import { legTierEv } from "../lib/leg-tier";
 
 function syntheticLogs(ptsSeries: number[]): PlayerGameLog[] {
@@ -103,10 +103,10 @@ describe("model calibration", () => {
     expect(ok.capped).toBe(false);
   });
 
-  it("main play band $8–$20 with $5 fallback min", () => {
-    expect(MAIN_PLAY_COMBINED_MIN).toBe(8);
-    expect(MAIN_PLAY_COMBINED_MAX).toBe(20);
-    expect(MAIN_PLAY_FALLBACK_MIN).toBe(5);
+  it("main play has no $8 floor and caps the three-leg total at $25", () => {
+    expect(PLAYBOOK_MAIN_LEGS_MIN).toBe(3);
+    expect(PLAYBOOK_MAIN_COMBINED_MIN).toBe(0);
+    expect(PLAYBOOK_MAIN_COMBINED_MAX).toBe(25);
   });
 
   it("Poole 2+ 3PM Nov 30 fixture stays +EV at listed bookie", () => {

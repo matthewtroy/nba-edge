@@ -42,7 +42,7 @@ import {
   indexInjuriesForRoster,
 } from "../lib/injury-leg-tags.js";
 import { buildWhatChanged } from "../lib/what-changed.js";
-import { qualifiesStarter } from "../lib/starter-eligibility.js";
+import { passesAbsenceRotationGate, qualifiesStarter } from "../lib/starter-eligibility.js";
 import {
   CONFIRMED_STARTER_TAG,
   PROJECTED_STARTER_TAG,
@@ -275,9 +275,15 @@ export function runModel(input: ModelRunInput): {
     const oppTeamName =
       teamGame?.homeTeamId === teamId ? teamGame.awayTeam : teamGame?.homeTeam;
 
+    const movingInjuries = teamInjuries.filter((inj) => {
+      if (!isOutOrDoubtful(inj.status)) return true;
+      const absent = profiles.find((p) => p.id === inj.playerId);
+      const mates = profiles.filter((p) => p.id !== inj.playerId).map((p) => p.gameLogs);
+      return passesAbsenceRotationGate(absent?.gameLogs ?? [], { teamId, teammateLogs: mates });
+    });
     const teamCtx = {
       players: profiles,
-      injuries: teamInjuries,
+      injuries: movingInjuries,
       gameLogsByPlayer,
       opponentOutBigCount,
       opponentPlayers: oppProfiles,
@@ -317,19 +323,19 @@ export function runModel(input: ModelRunInput): {
         teamId,
         gameId: teamGame?.id ?? players[0]!.gameId,
         players: profiles,
-        injuries: teamInjuries,
+        injuries: movingInjuries,
         gameLogsByPlayer,
         rosterIds: input.rosterIds,
       });
       const applyMinutesForecast =
         minutesForecastBacktestForceEnabled() ||
-        teamInjuries.some(
+        movingInjuries.some(
           (i) =>
             isOutOrDoubtful(i.status) ||
             i.status === "Questionable" ||
             i.status === "Probable"
         );
-      const usageOuts = teamInjuries
+      const usageOuts = movingInjuries
         .filter((i) => isOutOrDoubtful(i.status))
         .map((i) => {
           const plogs = gameLogsByPlayer.get(i.playerId) ?? [];

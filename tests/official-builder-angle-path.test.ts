@@ -30,7 +30,7 @@ function angleLeg(
     takeAt: fair * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R3`],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
     reasons: [
       { type: "injury", text: "J. Star out → usage" },
       { type: "form", text: "7/10 at this line" },
@@ -57,7 +57,7 @@ describe("official angle-first builders", () => {
     const { bets } = buildMultis(picks, 6);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeTruthy();
-    expect(main!.legs.length).toBeGreaterThanOrEqual(2);
+    expect(main!.legs.length).toBe(3);
   });
 
   it("multis.ts does not call legMeetsBookieEdge in builder pools", () => {

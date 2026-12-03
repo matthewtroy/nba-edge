@@ -79,11 +79,7 @@ import {
   MAIN_PLAY_COMBINED_MAX,
   BOOSTER_MAX_LEGS,
   BOOSTER_COMBINED_MAX,
-  MAIN_PLAY_FALLBACK_MIN,
-  MAIN_PLAY_SWEET_MIN,
-  MAIN_PLAY_SWEET_MAX,
   compareMainPlayCandidates,
-  mainPlayInSweetSpot,
   DOUBLE_UP_MIN,
   DOUBLE_UP_MAX,
   DOUBLE_UP_EXTRA_LEG_PP,
@@ -94,6 +90,8 @@ import {
   officialStakeUnits,
 } from "./pricing-config.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
+import { computeLegStrength } from "./leg-strength.js";
+import { edgeFairPrice } from "./leg-edge-fair.js";
 import { logHeap } from "./process-heap.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { cardTierForLegs, compareCardTiers, type CardTier } from "./card-tier.js";
@@ -109,6 +107,7 @@ import {
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import {
   PLAYBOOK_MAIN_LEGS_MAX,
+  PLAYBOOK_MAIN_LEGS_MIN,
   PLAYBOOK_MAIN_COMBINED_MIN,
   PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
@@ -234,6 +233,20 @@ function legStrengthFromSignals(leg: PickLeg): number {
   const raw = leg.signals?.context?.angleStrength;
   const n = raw != null ? Number(raw) : NaN;
   return Number.isFinite(n) ? n : 0;
+}
+
+/** Angle strength first, then price ÷ fair. Strength is scaled so it always wins the tie-break. */
+function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
+  let strength = 0;
+  let priceVsFair = 0;
+  for (const leg of legs) {
+    const signaled = legStrengthFromSignals(leg);
+    strength += signaled > 0 ? signaled : computeLegStrength({ leg }).score;
+    const price = legPriceAtBookie(leg, bookie) ?? leg.bestPrice ?? 0;
+    const fair = edgeFairPrice(leg);
+    priceVsFair += fair > 1 ? price / fair : 0;
+  }
+  return strength * 1000 + priceVsFair;
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
@@ -776,8 +789,8 @@ function buildMainPlay(
       playbookOfficial?: boolean;
     }
   ): { bet: MultiBet | null; reason: string } => {
-  if (eligible.length < 2) {
-    const reason = `Only ${eligible.length} legs meet playbook Main Play rules (need 2–${PLAYBOOK_MAIN_LEGS_MAX}; angle, $1.50–$3.00, strength+price vs fair)`;
+  if (eligible.length < PLAYBOOK_MAIN_LEGS_MIN) {
+    const reason = `Only ${eligible.length} legs meet Main Play rules (need ${PLAYBOOK_MAIN_LEGS_MIN}; angle, $1.50+, strength then price vs fair)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -796,6 +809,7 @@ function buildMainPlay(
     p: number;
     total: number;
     surplus: number;
+    rank: number;
   } | null = null;
   let maxEdgePool = 0;
   let maxEdgeBookie = "";
@@ -809,7 +823,7 @@ function buildMainPlay(
       maxEdgePool = pool.length;
       maxEdgeBookie = bookie;
     }
-    if (pool.length < 2) continue;
+    if (pool.length < PLAYBOOK_MAIN_LEGS_MIN) continue;
     const found = findMainPlaySubset(pool, slateSize, bookie, search);
     maxRange = Math.max(maxRange, found.rangeCandidates);
     maxClash = Math.max(maxClash, found.clashCandidates);
@@ -819,35 +833,19 @@ function buildMainPlay(
     const p = combinedProb(found.legs);
     const fair = 1 / p;
     const surplus = edgeSurplus(total, fair);
-    const candidate = {
-      total,
-      surplus,
-      p,
-      legCount: found.legs.length,
-      cardTier: cardTierForLegs(found.legs, bookie),
-    };
-    if (
-      best &&
-      compareMainPlayCandidates(candidate, {
-        total: best.total,
-        surplus: best.surplus,
-        p: best.p,
-        legCount: best.legs.length,
-        cardTier: cardTierForLegs(best.legs, best.bookie),
-      }) >= 0
-    ) {
-      continue;
-    }
-    best = { legs: found.legs, bookie, p, total, surplus };
+    const rank = mainPlayRankScore(found.legs, bookie);
+    const bestRank = best ? mainPlayRankScore(best.legs, best.bookie) : -1;
+    if (best && rank <= bestRank) continue;
+    best = { legs: found.legs, bookie, p, total, surplus, rank };
   }
 
   if (!best) {
     const reason =
-      maxEdgePool < 2
-        ? `No bookie with 2+ main legs in pool (best ${maxEdgeBookie}=${maxEdgePool})`
+      maxEdgePool < PLAYBOOK_MAIN_LEGS_MIN
+        ? `Fewer than ${PLAYBOOK_MAIN_LEGS_MIN} Main Play legs at any bookie (best ${maxEdgeBookie}=${maxEdgePool}; each leg $1.50+)`
         : bestShortfall
           ? `Main Play combo shortfall: ${bestShortfall}`
-          : `No 2–3 leg main @ clash+bookie total $${MAIN_PLAY_COMBINED_MIN}–$${MAIN_PLAY_COMBINED_MAX} (pool best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
+          : `No ${PLAYBOOK_MAIN_LEGS_MIN}-leg Main Play at one bookie (each leg $1.50+, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}, no clashes; pool best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -870,9 +868,7 @@ function buildMainPlay(
     clashCandidates: maxClash,
     rangeCandidates: maxRange,
     built: true,
-      detail: `${best.legs.length} legs @ ${best.bookie} $${best.total.toFixed(2)} · path ${
-        mainPlayInSweetSpot(best.total) ? "sweetSpot" : "fullBand"
-      } $${MAIN_PLAY_SWEET_MIN}–$${MAIN_PLAY_SWEET_MAX}`,
+      detail: `${best.legs.length} legs @ ${best.bookie} $${best.total.toFixed(2)} · angle strength then price vs fair, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}`,
   });
 
   return {
@@ -912,19 +908,10 @@ function buildMainPlay(
       ...(opts?.minLegs != null ? { minLegs: opts.minLegs } : {}),
     });
 
-  let out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
-    minLegs: 3,
-    maxLegs: 3,
+  const out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
+    minLegs: PLAYBOOK_MAIN_LEGS_MIN,
+    maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
   });
-  if (!out.bet) {
-    out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
-      minLegs: 2,
-      maxLegs: 2,
-    });
-  }
-  if (!out.bet) {
-    out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX);
-  }
   return { ...out, confluenceRelaxed: false };
 }
 
@@ -967,6 +954,7 @@ function findMainPlaySubset(
     req: number;
     legCount: number;
     cardTier: ReturnType<typeof cardTierForLegs>;
+    rank: number;
   };
   const ranked: { bestPassing: Ranked | null; worstShort: Ranked | null } = {
     bestPassing: null,
@@ -1018,14 +1006,14 @@ function findMainPlaySubset(
       req,
       legCount: depth,
       cardTier: cardTierForLegs(chosen, b),
+      rank: search?.playbookOfficial ? mainPlayRankScore(chosen, b) : 0,
     };
+    const better =
+      search?.playbookOfficial
+        ? !ranked.bestPassing || row.rank > ranked.bestPassing.rank
+        : !ranked.bestPassing || compareMainPlayCandidates(row, ranked.bestPassing) < 0;
     if (search?.requireEdge === false || actual + 1e-12 >= req) {
-      if (
-        !ranked.bestPassing ||
-        compareMainPlayCandidates(row, ranked.bestPassing) < 0
-      ) {
-        ranked.bestPassing = row;
-      }
+      if (better) ranked.bestPassing = row;
     } else if (
       !ranked.worstShort ||
       actual > ranked.worstShort.actual + 1e-12 ||

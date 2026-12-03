@@ -18,9 +18,6 @@ import {
   CROSS_LEGS_PER_GAME_MAX,
 } from "./same-game-sgm-search.js";
 import {
-  MAIN_PLAY_COMBINED_MIN,
-  MAIN_PLAY_COMBINED_MAX,
-  MAIN_PLAY_FALLBACK_MIN,
   DOUBLE_UP_MIN,
   DOUBLE_UP_MAX,
   BOOSTER_MAX_LEGS,
@@ -40,6 +37,8 @@ import {
   LONGSHOT_LEG_PRICE_MAX,
   LONGSHOT_LEG_PRICE_MIN,
   PLAYBOOK_MAIN_LEGS_MAX,
+  PLAYBOOK_MAIN_LEGS_MIN,
+  PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
   qualifiesPlaybookOfficialLeg,
   playbookOfficialLegMeetsEdge,
@@ -215,24 +214,22 @@ function checkTypeRules(
   }
 
   if (type === "mainPlay") {
-    const playbook = playbookGateActive(legs);
-    const maxLegs = PLAYBOOK_MAIN_LEGS_MAX;
-    if (legs.length < 2 || legs.length > maxLegs) {
-      issues.push(`Main Play: ${legs.length} legs (need 2–${maxLegs})`);
+    if (legs.length !== PLAYBOOK_MAIN_LEGS_MIN || legs.length > PLAYBOOK_MAIN_LEGS_MAX) {
+      issues.push(`Main Play: ${legs.length} legs (need ${PLAYBOOK_MAIN_LEGS_MIN})`);
     }
     const band = bandGateIssue(
       "Main Play",
       shownTotal,
       buildTotal,
-      MAIN_PLAY_FALLBACK_MIN,
-      MAIN_PLAY_COMBINED_MAX
+      0,
+      PLAYBOOK_MAIN_COMBINED_MAX
     );
     if (band) issues.push(band);
     if (shownBookie) {
       const ok = legs.every((l) => qualifiesPlaybookMainLeg(l, shownBookie));
       if (!ok) {
         issues.push(
-          "Main Play: leg fails playbook Main Play gate (angle, $1.50–$3.00, strength+price vs fair)"
+          "Main Play: leg fails Main Play gate (angle, $1.50+, strength then price vs fair)"
         );
       }
     }

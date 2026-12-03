@@ -8,6 +8,7 @@ import {
 } from "./distributions.js";
 import { effectiveNbDispersion, effectivePointsSd } from "./observed-dispersion.js";
 import { capModelProbability } from "./probability-ceiling.js";
+import { PROBABILITY_CAP, shrinkModelProbability } from "./sample-probability.js";
 import { logsForModelRates, q1Share } from "./baseline.js";
 import type { ProjectedStats } from "./baseline.js";
 import type { PlayerGameLog } from "./types.js";
@@ -202,7 +203,14 @@ export function buildLegsForPlayer(
         deltaPp: Math.round(delta * 1000) / 10,
       });
     }
-    if (modelP < 0.05 || modelP > 0.95) return;
+    modelP = shrinkModelProbability({
+      sampleP: modelP,
+      market,
+      line,
+      position: ctx.playerPosition,
+      logs: ctx.logs,
+    });
+    if (modelP < 0.05) return;
     if (market.startsWith("q1")) {
       const hr = q1HitRateLast10(
         displayLogs,
@@ -252,9 +260,9 @@ export function buildLegsForPlayer(
     modelP = capped.probability;
     const modelCapped = capped.capped;
 
-    const finalP =
-      marketP != null ? blendProbability(modelP, marketP) : modelP;
-    if (finalP < 0.05 || finalP > 0.95) return;
+    const blended = marketP != null ? blendProbability(modelP, marketP) : modelP;
+    const finalP = Math.min(PROBABILITY_CAP, blended);
+    if (finalP < 0.05) return;
 
     const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
     const id = `${ctx.playerId}-${market}-${line}`;

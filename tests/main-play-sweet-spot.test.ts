@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import fs from "fs";
 import path from "path";
 
-describe("Main Play sweet-spot selection", () => {
-  it("multis imports sweet-spot helpers and logs path", () => {
+describe("Main Play selection", () => {
+  it("ranks three legs by angle strength then price vs fair, with no combined floor", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "lib/multis.ts"), "utf8");
-    expect(src).toMatch(/MAIN_PLAY_SWEET_MIN/);
-    expect(src).toMatch(/compareMainPlayCandidates/);
-    expect(src).toMatch(/sweetSpot/);
+    expect(src).toMatch(/mainPlayRankScore/);
+    expect(src).toMatch(/PLAYBOOK_MAIN_LEGS_MIN/);
+    expect(src).toMatch(/angle strength then price vs fair/);
+    expect(src).not.toMatch(/sweetSpot/);
   });
 });

@@ -60,10 +60,10 @@ describe("Booster chains from Main Play", () => {
     const slate = new Set(picks.map((p) => p.gameId)).size;
     const { bets, notBuilt } = buildMultis(picks, slate);
     const main = bets.find((b) => b.type === "mainPlay");
-    expect(["Ladbrokes", "Neds"]).toContain(main?.bestBookie);
-    expect(main?.legs.length).toBeGreaterThanOrEqual(3);
-    expect(main?.legs.length).toBeLessThanOrEqual(3);
-    expect(main?.buildBookieTotal).toBeGreaterThanOrEqual(8);
+    expect(main?.bestBookie).toBeTruthy();
+    expect(main?.legs.length).toBe(3);
+    expect(main?.buildBookieTotal ?? 0).toBeLessThanOrEqual(25);
+    expect(main?.buildBookieTotal ?? 0).toBeGreaterThan(1);
 
     const booster = bets.find((b) => b.type === "booster");
     const boosterReason = notBuilt.find((n) => n.type === "booster")?.reason ?? "";
@@ -71,7 +71,7 @@ describe("Booster chains from Main Play", () => {
       expect(boosterReason).toMatch(/stepped|higher rung/i);
       return;
     }
-    expect(["Ladbrokes", "Neds"]).toContain(booster.bestBookie);
+    expect(booster.bestBookie).toBe(main!.bestBookie);
     expect(booster.legs.length).toBe(main!.legs.length);
     expect([0.05, 0.1]).toContain(booster.stakeUnits);
 
@@ -129,7 +129,7 @@ describe("Booster chains from Main Play", () => {
     expect(nb?.reason).toMatch(/Ladbrokes/);
   });
 
-  it("2-leg Main Play still builds booster", () => {
+  it("a 2-leg combo is not a Main Play, so no booster is chained", () => {
     const picks: PickLeg[] = [
       synthMain(1, "g1", "p1", "Player 1", 15, 1.4, { Ladbrokes: 2.05, Sportsbet: 2.04 }),
       synthMain(2, "g1", "p1", "Player 1", 20, 1.75, { Ladbrokes: 2.35, Sportsbet: 2.34 }),
@@ -137,10 +137,8 @@ describe("Booster chains from Main Play", () => {
       synthMain(4, "g2", "p2", "Player 2", 20, 1.9, { Ladbrokes: 2.4, Sportsbet: 2.38 }),
     ];
     const { bets, notBuilt } = buildMultis(picks, 2);
-    const main = bets.find((b) => b.type === "mainPlay");
-    expect(main?.legs.length).toBeGreaterThanOrEqual(2);
-    const boosterBuilt = bets.some((b) => b.type === "booster");
-    const boosterReason = notBuilt.find((n) => n.type === "booster")?.reason ?? "";
-    expect(boosterBuilt || /stepped|booster/i.test(boosterReason)).toBe(true);
+    expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/3/);
+    expect(notBuilt.find((n) => n.type === "booster")?.reason).toMatch(/Main Play/);
   });
 });

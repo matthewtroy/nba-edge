@@ -83,9 +83,15 @@ describe("Booster Sportsbet leg walk", () => {
       synthMain(8, "g4", "p4", 25, 2.05, { Sportsbet: 2.6 }),
     ];
     const { bets, notBuilt } = buildMultis(picks, 8);
-    expect(bets.find((b) => b.type === "mainPlay")).toBeDefined();
+    const main = bets.find((b) => b.type === "mainPlay");
+    expect(main?.bestBookie).toBe("Sportsbet");
+    const booster = bets.find((b) => b.type === "booster");
     const nb = notBuilt.find((n) => n.type === "booster");
-    expect(nb?.reason).toMatch(/≥2 stepped legs|leg-combos tried/i);
-    expect(nb?.reason).toMatch(/Sportsbet/);
+    if (booster) {
+      expect(booster.bestBookie).toBe("Sportsbet");
+    } else {
+      expect(nb?.reason).toMatch(/≥2 stepped legs|leg-combos tried/i);
+      expect(nb?.reason).toMatch(/Sportsbet/);
+    }
   });
 });

@@ -105,10 +105,59 @@ function minutesProxyFive(players: RosterPlayer[], injuries: InjuryEntry[]): str
     .map((p) => p.id);
 }
 
+function knownStartGames(logs: PlayerGameLog[]): PlayerGameLog[] {
+  return logs
+    .filter((g) => g.minutes >= 1 && (g.started === true || g.started === false))
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+}
+
+/** Last three played games that actually carry a starter flag, all starts. */
+export function startedLastThreePlayed(logs: PlayerGameLog[]): boolean {
+  const known = knownStartGames(logs);
+  return known.length >= 3 && known.slice(0, 3).every((g) => g.started === true);
+}
+
+function flaggedTeamGames(players: RosterPlayer[]): Map<string, { date: string; starterIds: Set<string> }> {
+  const byGame = new Map<string, { date: string; starterIds: Set<string> }>();
+  for (const p of players) {
+    for (const g of p.logs) {
+      if (g.started !== true) continue;
+      const row = byGame.get(g.gameId) ?? { date: g.date ?? "", starterIds: new Set<string>() };
+      if ((g.date ?? "") > row.date) row.date = g.date ?? "";
+      row.starterIds.add(p.id);
+      byGame.set(g.gameId, row);
+    }
+  }
+  for (const [id, row] of byGame) {
+    if (row.starterIds.size < 4) byGame.delete(id);
+  }
+  return byGame;
+}
+
 /**
- * Projected starters: the team's most recent boxscore five, with Out/Doubtful
- * players replaced by whoever started in that player's previous absences,
- * else the highest-minutes teammate. Minutes proxy only when no boxscore five exists.
+ * Most recent game this player played in which the team's starters were flagged.
+ * A team boxscore the player sat out does not decide his status.
+ */
+export function personalLatestFlaggedStart(
+  player: RosterPlayer,
+  flagged: Map<string, { date: string; starterIds: Set<string> }>
+): PlayerGameLog | null {
+  const played = [...player.logs]
+    .filter((g) => g.minutes >= 1)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  for (const g of played) {
+    const row = flagged.get(g.gameId);
+    if (!row) continue;
+    if (g.started === true || g.started === false) return g;
+  }
+  return null;
+}
+
+/**
+ * Projected five: each player's most recent flagged game, plus anyone who
+ * started his last three played games. Out/Doubtful are removed. A one-game
+ * fill-in loses the spot to the regular who sat that night. Minutes proxy
+ * only when no boxscore flags exist.
  */
 export function projectTeamStarters(input: {
   teamId: string;
@@ -116,6 +165,7 @@ export function projectTeamStarters(input: {
   injuries: InjuryEntry[];
   depthChartStarterIds?: string[] | null;
 }): TeamStarterProjection {
+  const flagged = flaggedTeamGames(input.players);
   const box = latestBoxscoreStarters(input.players);
   if (!box) {
     return {
@@ -124,12 +174,43 @@ export function projectTeamStarters(input: {
       source: "minutes-proxy",
     };
   }
-  const ids = new Set(box.starterIds);
-  for (const starterId of box.starterIds) {
+  type Cand = { id: string; last3: boolean; recentStarts: number; minutes: number };
+  const cands: Cand[] = [];
+  for (const p of input.players) {
+    if (isOutTonight(p.id, input.injuries)) continue;
+    const known = knownStartGames(p.logs);
+    const last3 = startedLastThreePlayed(p.logs);
+    const latest = personalLatestFlaggedStart(p, flagged);
+    if (!last3 && latest?.started !== true) continue;
+    cands.push({
+      id: p.id,
+      last3,
+      recentStarts: known.slice(0, 5).filter((g) => g.started === true).length,
+      minutes: averageMinutes(p.logs),
+    });
+  }
+  cands.sort(
+    (a, b) =>
+      Number(b.last3) - Number(a.last3) ||
+      b.recentStarts - a.recentStarts ||
+      b.minutes - a.minutes
+  );
+  const ids = new Set(cands.slice(0, 5).map((c) => c.id));
+  if (ids.size < 5) {
+    for (const starterId of box.starterIds) {
+      if (ids.size >= 5) break;
+      if (isOutTonight(starterId, input.injuries)) continue;
+      ids.add(starterId);
+    }
+  }
+  for (const starterId of [...ids]) {
     if (!isOutTonight(starterId, input.injuries)) continue;
     ids.delete(starterId);
-    const next = replacementForAbsentStarter(starterId, input.players, ids, input.injuries);
-    if (next) ids.add(next.id);
+  }
+  while (ids.size < 5) {
+    const next = replacementForAbsentStarter("__gap__", input.players, ids, input.injuries);
+    if (!next) break;
+    ids.add(next.id);
   }
   const playerIds = [...ids];
   let depthChartNote: string | undefined;
