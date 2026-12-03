@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T12:49:07.917Z",
-  "oddsLastPulled": "2026-12-03T11:52:51.360Z",
+  "lastUpdated": "2026-12-03T12:56:23.283Z",
+  "oddsLastPulled": "2026-12-03T12:54:56.803Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -38,9 +38,9 @@
   "modelSanityFailures": 3,
   "formGuardExcludedCount": 140,
   "gameOddsPriceAge": {
-    "401910086": "Prices from 10:52 pm",
-    "401910087": "Prices from 10:52 pm",
-    "401910089": "Prices from 10:52 pm"
+    "401910086": "Prices from 11:54 pm",
+    "401910087": "Prices from 11:54 pm",
+    "401910089": "Prices from 11:54 pm"
   },
   "slateTipDate": "2026-12-04",
   "whatChanged": [],
@@ -73,8 +73,13 @@
       "priced": 0
     }
   },
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-03T12:49:07.965Z",
+    "ranAt": "2026-12-03T12:56:23.329Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
