@@ -1,36 +1,344 @@
 {
-  "lockedAt": "2026-12-03T22:42:01.352Z",
+  "lockedAt": "2026-12-03T23:14:46.945Z",
   "publishedAt": "2026-12-03T11:32:59.775Z",
-  "republishedAt": "2026-12-03T22:42:01.352Z",
+  "republishedAt": "2026-12-03T23:14:46.945Z",
   "slateDate": "2026-12-04",
-  "bookie": "",
-  "legSnapshots": {},
-  "multis": [],
-  "notBuilt": [
+  "bookie": "Sportsbet",
+  "legSnapshots": {
+    "5041955-reb-5": {
+      "id": "5041955-reb-5",
+      "playerId": "5041955",
+      "playerName": "Darryn Peterson",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png",
+      "gameId": "401910089",
+      "team": "Utah Jazz",
+      "opponent": "Portland Trail Blazers",
+      "market": "reb",
+      "line": 5,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 2,
+      "fairPrice": 1.77,
+      "takeAt": 1.91,
+      "probability": 0.522,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Mykhailiuk out: Peterson 23.0 pts, 36 min in 4 games without him (season 14.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Clingan)"
+        }
+      ],
+      "reasonLine": "Mykhailiuk out: Peterson 23.0 pts, 36 min in 4 games without him (season 14.9)",
+      "recentVsLine": [
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        5,
+        3,
+        5,
+        6,
+        3,
+        10,
+        1,
+        5,
+        5,
+        7
+      ],
+      "bookiePrices": {
+        "SportsBet": 2,
+        "PointsBet (AU)": 1.95,
+        "Picklebet (AU)": 1.94,
+        "Betr": 1.87,
+        "Bet Right": 1.94,
+        "TABtouch": 1.91,
+        "Unibet": 1.88,
+        "Neds": 1.92,
+        "Ladbrokes": 1.92
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Value",
+        "Opponent size",
+        "playbook:R2",
+        "absence-freshness:NEW",
+        "breaking-angle"
+      ],
+      "legTier": "radiant"
+    },
+    "4711294-pts-20": {
+      "id": "4711294-pts-20",
+      "playerId": "4711294",
+      "playerName": "Matas Buzelis",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png",
+      "gameId": "401910087",
+      "team": "Chicago Bulls",
+      "opponent": "Cleveland Cavaliers",
+      "market": "pts",
+      "line": 20,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 1.96,
+      "fairPrice": 2.31,
+      "takeAt": 2.49,
+      "probability": 0.433,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Powell out: Buzelis 20.0 pts, 33 min in 7 games without him (season 14.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 15.0 FGA last 5 (11.5 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 20.1 pts last 10 (season 16.4)"
+        }
+      ],
+      "reasonLine": "Powell out: Buzelis 20.0 pts, 33 min in 7 games without him (season 14.5)",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        26,
+        26,
+        22,
+        22,
+        24,
+        15,
+        15,
+        21,
+        21,
+        9
+      ],
+      "bookiePrices": {
+        "SportsBet": 1.96,
+        "PointsBet (AU)": 2,
+        "Picklebet (AU)": 1.94,
+        "Betr": 1.91,
+        "Bet Right": 1.94,
+        "TAB": 1.87,
+        "TABtouch": 1.89,
+        "Unibet": 1.88,
+        "Dabble AU": 1.82,
+        "Neds": 1.96,
+        "Ladbrokes": 1.96
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "none"
+    },
+    "4397189-3pm-4": {
+      "id": "4397189-3pm-4",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397189.png",
+      "gameId": "401910087",
+      "team": "Chicago Bulls",
+      "opponent": "Cleveland Cavaliers",
+      "market": "3pm",
+      "line": 4,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 4.8,
+      "fairPrice": 3.81,
+      "takeAt": 4.11,
+      "probability": 0.262,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 28 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 16pp"
+        }
+      ],
+      "reasonLine": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)",
+      "recentVsLine": [
+        "hit",
+        "miss",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "miss",
+        "miss",
+        "hit",
+        "miss",
+        "miss",
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        6,
+        2,
+        1,
+        6,
+        2,
+        3,
+        1,
+        5,
+        5,
+        2
+      ],
+      "bookiePrices": {
+        "SportsBet": 4.8,
+        "PointsBet (AU)": 4.2,
+        "Picklebet (AU)": 4.5,
+        "Betr": 4.2,
+        "Bet Right": 4.5,
+        "TAB": 3.75,
+        "TABtouch": 4.3,
+        "Unibet": 4.3,
+        "Dabble AU": 3.85,
+        "Neds": 4.4,
+        "Ladbrokes": 4.4
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "bronze"
+    }
+  },
+  "multis": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Only 0 legs meet Main Play rules (need 3; angle, $1.50+, strength then price vs fair)"
+      "legs": [
+        "5041955-reb-5",
+        "4711294-pts-20",
+        "4397189-3pm-4"
+      ],
+      "combinedProbability": 0.059218812,
+      "combinedFairPrice": 16.89,
+      "combinedTakeAt": 18.24,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 18.82,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 18.82,
+      "bookieTotals": {
+        "Sportsbet": 18.82,
+        "TABtouch": 15.52,
+        "Ladbrokes": 16.56,
+        "Neds": 16.56,
+        "PointsBet": 16.38,
+        "Unibet": 15.2,
+        "Betr": 15,
+        "Picklebet": 16.94,
+        "Bet Right": 16.94
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "bronze",
+      "stakeUnits": 1
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
-    },
+      "legs": [
+        "5041955-reb-5"
+      ],
+      "combinedProbability": 0.522,
+      "combinedFairPrice": 1.92,
+      "combinedTakeAt": 2.07,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2,
+      "bookieTotals": {
+        "Sportsbet": 2,
+        "TABtouch": 1.91,
+        "Ladbrokes": 1.92,
+        "Neds": 1.92,
+        "PointsBet": 1.95,
+        "Unibet": 1.88,
+        "Betr": 1.87,
+        "Picklebet": 1.94,
+        "Bet Right": 1.94
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant",
+      "stakeUnits": 1
+    }
+  ],
+  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Darryn Peterson Over 4.5 reb @ Sportsbet: no higher rung; Matas Buzelis Over 19.5 pts @ Sportsbet: next rung offered (1); Jalen Smith Over 3.5 3PM @ Sportsbet: next rung offered (1))"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool =0; missing @ Sportsbet: WAS @ MIA, CLE @ CHI, UTA @ POR)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
+      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool Ladbrokes=2; missing @ Ladbrokes: WAS @ MIA)"
     },
     {
       "type": "longshot",
@@ -38,12 +346,24 @@
       "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
     },
     {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Jusuf Nurkic projected 19 min (<24) (legs: Darryn Peterson Over 4.5 reb, Jusuf Nurkic Over 6.5 ast)",
+      "players": [
+        "Darryn Peterson",
+        "Jusuf Nurkic"
+      ]
+    },
+    {
       "type": "q1Multi",
       "label": "Q1 Multi",
       "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 2 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ],
-  "whatChanged": [],
+  "whatChanged": [
+    "Svi Mykhailiuk out → Keyonte George boards",
+    "Lauri Markkanen out → Jaxson Hayes boards"
+  ],
   "injuries": [
     {
       "playerId": "2595516",
@@ -53,8 +373,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-11-30T20:39:00.000Z",
       "firstObservedAt": "2026-11-30T20:39:00.000Z"
     },
@@ -66,8 +386,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-11-12T21:35:00.000Z",
       "firstObservedAt": "2026-11-12T21:35:00.000Z"
     },
@@ -79,8 +399,8 @@
       "gameId": "401910087",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-02T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T23:00:00.000Z"
     },
@@ -92,10 +412,18 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-02T23:00:00.000Z",
-      "firstObservedAt": "2026-12-02T23:00:00.000Z"
+      "firstObservedAt": "2026-12-02T23:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "3992",
+          "playerName": "James Harden",
+          "stat": "ast",
+          "delta": 1.6
+        }
+      ]
     },
     {
       "playerId": "5106268",
@@ -105,8 +433,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-02T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T23:00:00.000Z"
     },
@@ -118,8 +446,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-02T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T23:00:00.000Z"
     },
@@ -134,6 +462,14 @@
       "updatedAt": "2026-12-03T21:05Z",
       "adminFlags": [
         "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4683678",
+          "playerName": "Scoot Henderson",
+          "stat": "pts",
+          "delta": 1.3
+        }
       ],
       "firstObservedAt": "2026-12-03T21:05:00.000Z",
       "statusChangedAt": "2026-12-03T21:05:00.000Z"
@@ -161,8 +497,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -174,8 +510,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -187,8 +523,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -200,10 +536,30 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
-      "firstObservedAt": "2026-12-03T01:00:00.000Z"
+      "firstObservedAt": "2026-12-03T01:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4433627",
+          "playerName": "Keyonte George",
+          "stat": "pts",
+          "delta": 0.8
+        },
+        {
+          "playerId": "4066336",
+          "playerName": "Lauri Markkanen",
+          "stat": "pts",
+          "delta": 0.7
+        },
+        {
+          "playerId": "5041955",
+          "playerName": "Darryn Peterson",
+          "stat": "pts",
+          "delta": 0.6
+        }
+      ]
     },
     {
       "playerId": "3133602",
@@ -213,10 +569,54 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
-      "firstObservedAt": "2026-12-03T01:00:00.000Z"
+      "firstObservedAt": "2026-12-03T01:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4433627",
+          "playerName": "Keyonte George",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "4066336",
+          "playerName": "Lauri Markkanen",
+          "stat": "pts",
+          "delta": 1.3
+        },
+        {
+          "playerId": "4277961",
+          "playerName": "Jaren Jackson Jr.",
+          "stat": "pts",
+          "delta": 1.1
+        },
+        {
+          "playerId": "5041955",
+          "playerName": "Darryn Peterson",
+          "stat": "pts",
+          "delta": 1
+        },
+        {
+          "playerId": "4873138",
+          "playerName": "Ace Bailey",
+          "stat": "pts",
+          "delta": 0.9
+        },
+        {
+          "playerId": "4397077",
+          "playerName": "Jaxson Hayes",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "5105839",
+          "playerName": "Brice Sensabaugh",
+          "stat": "pts",
+          "delta": 0.6
+        }
+      ]
     },
     {
       "playerId": "4066336",
@@ -226,8 +626,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -254,8 +654,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-11-23T22:10:00.000Z",
       "firstObservedAt": "2026-11-23T22:10:00.000Z"
     },
@@ -267,8 +667,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-12-02T20:45:00.000Z",
       "firstObservedAt": "2026-11-29T22:24:00.000Z"
     },
@@ -280,8 +680,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-10-28T18:38:00.000Z",
       "firstObservedAt": "2026-10-28T18:38:00.000Z"
     },
@@ -293,8 +693,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "statusChangedAt": "2026-07-30T20:11:00.000Z",
       "firstObservedAt": "2026-07-30T20:11:00.000Z"
     },
@@ -306,8 +706,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T20:45:00.000Z",
       "statusChangedAt": "2026-12-02T20:45:00.000Z"
     },
@@ -319,8 +719,8 @@
       "gameId": "401910086",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T22:00:00.000Z",
       "statusChangedAt": "2026-12-02T22:00:00.000Z"
     },
@@ -332,8 +732,8 @@
       "gameId": "401910086",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T22:00:00.000Z",
       "statusChangedAt": "2026-12-02T22:00:00.000Z"
     },
@@ -345,8 +745,8 @@
       "gameId": "401910086",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T22:00:00.000Z",
       "statusChangedAt": "2026-12-02T22:00:00.000Z"
     },
@@ -358,8 +758,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T20:15:00.000Z",
       "statusChangedAt": "2026-12-02T20:15:00.000Z"
     },
@@ -371,8 +771,8 @@
       "gameId": "401910087",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T14:57:00.000Z",
       "statusChangedAt": "2026-12-03T18:00:00.000Z"
     },
@@ -384,8 +784,8 @@
       "gameId": "401910087",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-02T20:15:00.000Z",
       "statusChangedAt": "2026-12-02T20:15:00.000Z"
     },
@@ -397,8 +797,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -410,8 +810,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -423,8 +823,8 @@
       "gameId": "401910089",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z"
     },
@@ -436,13 +836,13 @@
       "gameId": "401910089",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-03T22:30:00.000Z",
-      "reportTime": "2026-12-03T22:30:00.000Z",
+      "updatedAt": "2026-12-03T23:00:00.000Z",
+      "reportTime": "2026-12-03T23:00:00.000Z",
       "firstObservedAt": "2026-12-03T01:00:00.000Z",
       "statusChangedAt": "2026-12-03T01:00:00.000Z"
     }
   ],
-  "oddsLastPulled": "2026-12-03T22:42:01.352Z",
+  "oddsLastPulled": "2026-12-03T23:14:46.945Z",
   "gamesSgms": {
     "bets": [
       {
@@ -467,28 +867,127 @@
         "game": "CLE @ CHI",
         "filter": "1.5–4",
         "legs": [
+          "2990984-pts-15",
+          "4397189-3pm-2"
+        ],
+        "bookie": "Picklebet",
+        "total": 3.31,
+        "fair": 3.48,
+        "takeAt": 3.76,
+        "stakeUnits": 1,
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "game": "CLE @ CHI",
+        "filter": "3–6",
+        "legs": [
+          "2990984-pts-15",
           "4397189-3pm-2",
           "4711294-3pm-2"
         ],
         "bookie": "Betr",
-        "total": 1.96,
-        "fair": 3.07,
-        "takeAt": 3.32,
+        "total": 4.51,
+        "fair": 5.74,
+        "takeAt": 6.2,
         "stakeUnits": 1,
         "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "game": "CLE @ CHI",
+        "filter": "4–10",
+        "legs": [
+          "2990984-reb-5",
+          "2990984-pts-15",
+          "4711294-3pm-2"
+        ],
+        "bookie": "Bet Right",
+        "total": 9.7,
+        "fair": 13.47,
+        "takeAt": 14.55,
+        "stakeUnits": 1,
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "game": "CLE @ CHI",
+        "filter": "10–20",
+        "legs": [
+          "4397189-3pm-4",
+          "2990984-pts-15",
+          "4711294-3pm-2"
+        ],
+        "bookie": "Picklebet",
+        "total": 14.08,
+        "fair": 13.57,
+        "takeAt": 14.66,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401910087",
+        "game": "CLE @ CHI",
+        "filter": "20–50",
+        "legs": [
+          "4432822-reb-5",
+          "2990984-reb-5",
+          "4711294-3pm-2"
+        ],
+        "bookie": "Picklebet",
+        "total": 20.33,
+        "fair": 31.89,
+        "takeAt": 34.44,
+        "stakeUnits": 0.5,
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "game": "CLE @ CHI",
+        "filter": "50+",
+        "legs": [
+          "2990984-3pm-5",
+          "4397189-3pm-4",
+          "2990984-pts-15"
+        ],
+        "bookie": "Sportsbet",
+        "total": 57.1584,
+        "fair": 36.89,
+        "takeAt": 39.84,
+        "stakeUnits": 0.25,
+        "style": "value",
+        "cardTier": "bronze"
       },
       {
         "gameId": "401910089",
         "game": "UTA @ POR",
         "filter": "1.5–4",
         "legs": [
-          "3102530-ast-7",
-          "4433627-ast-5"
+          "4873138-pts-15",
+          "3102530-ast-7"
         ],
-        "bookie": "TABtouch",
-        "total": 2.98,
-        "fair": 2.71,
-        "takeAt": 2.93,
+        "bookie": "Sportsbet",
+        "total": 3.7828,
+        "fair": 2.7,
+        "takeAt": 2.92,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401910089",
+        "game": "UTA @ POR",
+        "filter": "3–6",
+        "legs": [
+          "4397077-pts-10",
+          "3102530-ast-7",
+          "4397077-reb-5"
+        ],
+        "bookie": "Ladbrokes",
+        "total": 5.95584,
+        "fair": 4.02,
+        "takeAt": 4.34,
         "stakeUnits": 1,
         "style": "value",
         "cardTier": "bronze"
@@ -498,31 +997,31 @@
         "game": "UTA @ POR",
         "filter": "4–10",
         "legs": [
-          "4433627-ast-7",
           "4397077-pts-10",
-          "4433627-3pm-2"
+          "5041955-reb-5",
+          "3102530-ast-7"
         ],
-        "bookie": "Picklebet",
-        "total": 9.59,
-        "fair": 9.93,
-        "takeAt": 10.72,
+        "bookie": "Sportsbet",
+        "total": 9.765799999999999,
+        "fair": 5.3,
+        "takeAt": 5.72,
         "stakeUnits": 1,
         "style": "value",
-        "cardTier": "bronze"
+        "cardTier": "diamond"
       },
       {
         "gameId": "401910089",
         "game": "UTA @ POR",
         "filter": "10–20",
         "legs": [
-          "4433627-ast-7",
           "5081727-pts-10",
+          "4397077-pts-10",
           "3102530-ast-7"
         ],
         "bookie": "Sportsbet",
-        "total": 16.63956,
-        "fair": 9.64,
-        "takeAt": 10.41,
+        "total": 13.867435999999998,
+        "fair": 6.38,
+        "takeAt": 6.89,
         "stakeUnits": 1,
         "style": "value",
         "cardTier": "diamond"
@@ -532,14 +1031,14 @@
         "game": "UTA @ POR",
         "filter": "20–50",
         "legs": [
-          "4433627-ast-7",
-          "5081727-pts-10",
-          "4397077-pts-10"
+          "3102530-ast-10",
+          "4397077-pts-10",
+          "4873138-pts-15"
         ],
-        "bookie": "Sportsbet",
-        "total": 22.18608,
-        "fair": 12.86,
-        "takeAt": 13.89,
+        "bookie": "PointsBet",
+        "total": 23.619374999999998,
+        "fair": 8.72,
+        "takeAt": 9.42,
         "stakeUnits": 0.5,
         "style": "value",
         "cardTier": "diamond"
@@ -550,15 +1049,15 @@
         "filter": "50+",
         "legs": [
           "3102530-ast-10",
-          "5081727-pts-10",
+          "4433627-ast-7",
           "4397077-pts-10",
-          "4433627-ast-5"
+          "4397077-reb-5"
         ],
-        "bookie": "TABtouch",
-        "total": 53.15,
-        "fair": 30.52,
-        "takeAt": 32.96,
-        "stakeUnits": 0.25,
+        "bookie": "Ladbrokes",
+        "total": 34.42032,
+        "fair": 20.37,
+        "takeAt": 22,
+        "stakeUnits": 0.5,
         "style": "value",
         "cardTier": "bronze"
       }
@@ -639,20 +1138,8 @@
       {
         "gameId": "401910087",
         "filter": "3–6",
-        "reason": "Cavaliers @ Bulls: Only 2 legs are paying fair or better at one bookie (need 3).",
-        "style": "value"
-      },
-      {
-        "gameId": "401910087",
-        "filter": "3–6",
         "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
         "style": "highProbability"
-      },
-      {
-        "gameId": "401910087",
-        "filter": "4–10",
-        "reason": "Cavaliers @ Bulls: Only 2 legs are paying fair or better at one bookie (need 3).",
-        "style": "value"
       },
       {
         "gameId": "401910087",
@@ -663,32 +1150,14 @@
       {
         "gameId": "401910087",
         "filter": "10–20",
-        "reason": "Cavaliers @ Bulls: Only 2 legs are paying fair or better at one bookie (need 3).",
-        "style": "value"
-      },
-      {
-        "gameId": "401910087",
-        "filter": "10–20",
         "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910087",
         "filter": "20–50",
-        "reason": "Cavaliers @ Bulls: nothing fits $20.0–50 after form and clash rules.",
-        "style": "value"
-      },
-      {
-        "gameId": "401910087",
-        "filter": "20–50",
         "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
         "style": "highProbability"
-      },
-      {
-        "gameId": "401910087",
-        "filter": "50+",
-        "reason": "Cavaliers @ Bulls: nothing fits $50.0–50+ after form and clash rules.",
-        "style": "value"
       },
       {
         "gameId": "401910087",
@@ -699,43 +1168,37 @@
       {
         "gameId": "401910089",
         "filter": "1.5–4",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910089",
         "filter": "3–6",
-        "reason": "Jazz @ Blazers: nothing fits $3.0–6 after form and clash rules.",
-        "style": "value"
-      },
-      {
-        "gameId": "401910089",
-        "filter": "3–6",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910089",
         "filter": "4–10",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910089",
         "filter": "10–20",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910089",
         "filter": "20–50",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       },
       {
         "gameId": "401910089",
         "filter": "50+",
-        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "reason": "Jazz @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
         "style": "highProbability"
       }
     ],
@@ -758,18 +1221,14 @@
         "reasons": [
           {
             "type": "matchup",
-            "text": "Wizards rank #4 in allowing pts to guards (avg. 18.7)"
+            "text": "Wizards rank #9 in allowing pts to guards (avg. 18.1)"
           },
           {
             "type": "form",
             "text": "3/10 at this line"
-          },
-          {
-            "type": "pace",
-            "text": "Fast game: both teams top-10 pace"
           }
         ],
-        "reasonLine": "Wizards rank #4 in allowing pts to guards (avg. 18.7) · 3/10 at this line · Fast game: both teams top-10 pace",
+        "reasonLine": "Wizards rank #9 in allowing pts to guards (avg. 18.1) · 3/10 at this line",
         "recentVsLine": [
           "hit",
           "miss",
@@ -836,18 +1295,18 @@
         "reasons": [
           {
             "type": "matchup",
-            "text": "Wizards rank #5 in allowing 3s to guards (avg. 2.9)"
+            "text": "Wizards rank #10 in allowing 3s to guards (avg. 2.6)"
           },
           {
             "type": "form",
             "text": "6/10 at this line"
           },
           {
-            "type": "pace",
-            "text": "Fast game: both teams top-10 pace"
+            "type": "price",
+            "text": "Bookie disagreement: bookie higher by 9pp"
           }
         ],
-        "reasonLine": "Wizards rank #5 in allowing 3s to guards (avg. 2.9) · 6/10 at this line · Fast game: both teams top-10 pace",
+        "reasonLine": "Wizards rank #10 in allowing 3s to guards (avg. 2.6) · 6/10 at this line · Bookie disagreement: bookie higher by 9pp",
         "recentVsLine": [
           "hit",
           "miss",
@@ -882,8 +1341,8 @@
         "bookiePrices": {
           "SportsBet": 3.1,
           "Betr": 3,
-          "Picklebet (AU)": 3,
-          "Bet Right": 3,
+          "Picklebet (AU)": 2.8,
+          "Bet Right": 2.8,
           "TAB": 2.5,
           "Dabble AU": 2.6,
           "TABtouch": 2.6,
@@ -917,7 +1376,7 @@
         "reasons": [
           {
             "type": "matchup",
-            "text": "Wizards rank #4 in allowing pts to guards (avg. 18.7)"
+            "text": "Wizards rank #9 in allowing pts to guards (avg. 18.1)"
           },
           {
             "type": "form",
@@ -928,7 +1387,7 @@
             "text": "Avg 17.2 pts last 10 (season 16.7)"
           }
         ],
-        "reasonLine": "Wizards rank #4 in allowing pts to guards (avg. 18.7) · 7/10 at this line · Avg 17.2 pts last 10 (season 16.7)",
+        "reasonLine": "Wizards rank #9 in allowing pts to guards (avg. 18.1) · 7/10 at this line · Avg 17.2 pts last 10 (season 16.7)",
         "recentVsLine": [
           "hit",
           "miss",
@@ -963,19 +1422,101 @@
         "bookiePrices": {
           "SportsBet": 1.91,
           "Betr": 2,
-          "Picklebet (AU)": 2,
-          "Bet Right": 2,
+          "Picklebet (AU)": 1.96,
+          "Bet Right": 1.96,
           "TAB": 1.9,
           "Dabble AU": 1.98,
           "Neds": 1.95,
           "Ladbrokes": 1.95,
-          "PointsBet (AU)": 1.95
+          "PointsBet (AU)": 2
         },
         "questionable": false,
         "tags": [
           "Projected starter",
           "Value",
           "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "2990984-pts-15": {
+        "id": "2990984-pts-15",
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png",
+        "gameId": "401910087",
+        "team": "Chicago Bulls",
+        "opponent": "Cleveland Cavaliers",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 2.3,
+        "fairPrice": 2.1,
+        "takeAt": 2.27,
+        "probability": 0.464,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Powell out: Hield 16.8 pts, 29 min in 5 games without him (season 8.1)"
+          },
+          {
+            "type": "matchup",
+            "text": "Cavaliers rank #5 in allowing pts to guards (avg. 18.7)"
+          },
+          {
+            "type": "tracking",
+            "text": "More shots: 12.0 FGA last 5 (7.9 season)"
+          },
+          {
+            "type": "form",
+            "text": "7/10 at this line"
+          }
+        ],
+        "reasonLine": "Powell out: Hield 16.8 pts, 29 min in 5 games without him (season 8.1)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          6,
+          6,
+          19,
+          19,
+          9,
+          17,
+          17,
+          33,
+          33,
+          15
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.29,
+          "PointsBet (AU)": 2.25,
+          "Picklebet (AU)": 2.3,
+          "Betr": 2.3,
+          "Bet Right": 2.3,
+          "TAB": 2,
+          "Dabble AU": 2.08,
+          "Neds": 2.1,
+          "Ladbrokes": 2.1
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter"
         ],
         "legTier": "none"
       },
@@ -989,22 +1530,30 @@
         "opponent": "Cleveland Cavaliers",
         "market": "3pm",
         "line": 2,
-        "publishedBookie": "Betr",
-        "publishedPrice": 1.43,
-        "fairPrice": 1.72,
-        "takeAt": 1.86,
-        "probability": 0.566,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 1.44,
+        "fairPrice": 1.61,
+        "takeAt": 1.74,
+        "probability": 0.62,
         "reasons": [
           {
+            "type": "injury",
+            "text": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)"
+          },
+          {
             "type": "form",
-            "text": "7/10 at this line"
+            "text": "8/10 at this line"
           },
           {
             "type": "avg",
-            "text": "Avg 2.9 3pm last 10 (season 2.3)"
+            "text": "Avg 3.3 3pm last 10 (season 2.1)"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 28 min last 5 (25 season)"
           }
         ],
-        "reasonLine": "7/10 at this line · Avg 2.9 3pm last 10 (season 2.3)",
+        "reasonLine": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)",
         "recentVsLine": [
           "hit",
           "hit",
@@ -1022,7 +1571,7 @@
           "miss",
           "hit",
           "hit",
-          "miss"
+          "hit"
         ],
         "lastTenStatValues": [
           6,
@@ -1033,12 +1582,12 @@
           3,
           1,
           5,
-          2,
-          1
+          5,
+          2
         ],
         "bookiePrices": {
-          "SportsBet": 1.47,
-          "PointsBet (AU)": 1.5,
+          "SportsBet": 1.45,
+          "PointsBet (AU)": 1.48,
           "Picklebet (AU)": 1.44,
           "Betr": 1.43,
           "Bet Right": 1.44,
@@ -1051,7 +1600,9 @@
         },
         "questionable": false,
         "tags": [
-          "Projected starter"
+          "Projected starter",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
         ],
         "legTier": "none"
       },
@@ -1067,54 +1618,62 @@
         "line": 2,
         "publishedBookie": "Betr",
         "publishedPrice": 1.37,
-        "fairPrice": 1.56,
-        "takeAt": 1.68,
-        "probability": 0.576,
+        "fairPrice": 1.52,
+        "takeAt": 1.64,
+        "probability": 0.606,
         "reasons": [
+          {
+            "type": "injury",
+            "text": "Powell out: Buzelis 20.0 pts, 33 min in 7 games without him (season 14.5)"
+          },
           {
             "type": "form",
             "text": "8/10 at this line"
           },
           {
             "type": "avg",
-            "text": "Avg 2.7 3pm last 10 (season 2.1)"
+            "text": "Avg 2.7 3pm last 10 (season 2.2)"
           },
           {
             "type": "min",
-            "text": "Playing more: 33 min last 5 (29 season)"
+            "text": "Playing more: 34 min last 5 (29 season)"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: bookie higher by 13pp"
           }
         ],
-        "reasonLine": "8/10 at this line · Avg 2.7 3pm last 10 (season 2.1) · Playing more: 33 min last 5 (29 season)",
+        "reasonLine": "Powell out: Buzelis 20.0 pts, 33 min in 7 games without him (season 14.5)",
         "recentVsLine": [
           "hit",
           "hit",
-          "miss",
           "hit",
-          "hit"
+          "hit",
+          "miss"
         ],
         "recentTenVsLine": [
           "hit",
           "hit",
-          "miss",
           "hit",
           "hit",
           "miss",
           "hit",
           "hit",
           "hit",
-          "hit"
+          "hit",
+          "miss"
         ],
         "lastTenStatValues": [
           3,
+          3,
+          2,
           2,
           0,
           4,
           4,
-          1,
-          5,
-          3,
-          2,
-          3
+          4,
+          4,
+          1
         ],
         "bookiePrices": {
           "SportsBet": 1.37,
@@ -1132,7 +1691,410 @@
         "questionable": false,
         "tags": [
           "Projected starter",
+          "Bookie disagreement",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "none"
+      },
+      "2990984-reb-5": {
+        "id": "2990984-reb-5",
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png",
+        "gameId": "401910087",
+        "team": "Chicago Bulls",
+        "opponent": "Cleveland Cavaliers",
+        "market": "reb",
+        "line": 5,
+        "publishedBookie": "Bet Right",
+        "publishedPrice": 3.1,
+        "fairPrice": 2.79,
+        "takeAt": 3.01,
+        "probability": 0.264,
+        "reasons": [
+          {
+            "type": "context",
+            "text": "Opponent still has size (Allen)"
+          },
+          {
+            "type": "form",
+            "text": "6/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 25 min last 5 (19 season)"
+          }
+        ],
+        "reasonLine": "Opponent still has size (Allen) · 6/10 at this line · Playing more: 25 min last 5 (19 season)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          1,
+          1,
+          6,
+          6,
+          4,
+          5,
+          5,
+          7,
+          7,
+          4
+        ],
+        "bookiePrices": {
+          "SportsBet": 3.1,
+          "Picklebet (AU)": 3.25,
+          "Betr": 3,
+          "Bet Right": 3.1,
+          "TABtouch": 3.1,
+          "Unibet": 3.05,
+          "Neds": 2.75,
+          "Ladbrokes": 2.75
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "boards shared",
+          "Opponent size",
           "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4397189-3pm-4": {
+        "id": "4397189-3pm-4",
+        "playerId": "4397189",
+        "playerName": "Jalen Smith",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397189.png",
+        "gameId": "401910087",
+        "team": "Chicago Bulls",
+        "opponent": "Cleveland Cavaliers",
+        "market": "3pm",
+        "line": 4,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 4.5,
+        "fairPrice": 3.81,
+        "takeAt": 4.11,
+        "probability": 0.262,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)"
+          },
+          {
+            "type": "form",
+            "text": "4/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 28 min last 5 (25 season)"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 16pp"
+          }
+        ],
+        "reasonLine": "Powell out: Smith 18.7 pts, 30 min in 6 games without him (season 12.2)",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          6,
+          2,
+          1,
+          6,
+          2,
+          3,
+          1,
+          5,
+          5,
+          2
+        ],
+        "bookiePrices": {
+          "SportsBet": 4.8,
+          "PointsBet (AU)": 4.2,
+          "Picklebet (AU)": 4.5,
+          "Betr": 4.2,
+          "Bet Right": 4.5,
+          "TAB": 3.75,
+          "TABtouch": 4.3,
+          "Unibet": 4.3,
+          "Dabble AU": 3.85,
+          "Neds": 4.4,
+          "Ladbrokes": 4.4
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "bronze"
+      },
+      "4432822-reb-5": {
+        "id": "4432822-reb-5",
+        "playerId": "4432822",
+        "playerName": "Isaac Okoro",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4432822.png",
+        "gameId": "401910087",
+        "team": "Chicago Bulls",
+        "opponent": "Cleveland Cavaliers",
+        "market": "reb",
+        "line": 5,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 4.6,
+        "fairPrice": 3.96,
+        "takeAt": 4.28,
+        "probability": 0.196,
+        "reasons": [
+          {
+            "type": "context",
+            "text": "Opponent still has size (Allen)"
+          },
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          }
+        ],
+        "reasonLine": "Opponent still has size (Allen) · 3/10 at this line",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          5,
+          5,
+          2,
+          2,
+          3,
+          4,
+          4,
+          1,
+          1,
+          7
+        ],
+        "bookiePrices": {
+          "SportsBet": 4.6,
+          "Picklebet (AU)": 4.6,
+          "Betr": 4.3,
+          "Bet Right": 4.33,
+          "TABtouch": 3.9,
+          "Unibet": 3.9,
+          "Neds": 4,
+          "Ladbrokes": 4
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "former_team",
+          "boards shared",
+          "Opponent size"
+        ],
+        "legTier": "none"
+      },
+      "2990984-3pm-5": {
+        "id": "2990984-3pm-5",
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png",
+        "gameId": "401910087",
+        "team": "Chicago Bulls",
+        "opponent": "Cleveland Cavaliers",
+        "market": "3pm",
+        "line": 5,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 5.2,
+        "fairPrice": 4.45,
+        "takeAt": 4.81,
+        "probability": 0.223,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Powell out: Hield 16.8 pts, 29 min in 5 games without him (season 8.1)"
+          },
+          {
+            "type": "matchup",
+            "text": "Cavaliers rank #8 in allowing 3s to guards (avg. 2.6)"
+          },
+          {
+            "type": "form",
+            "text": "4/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 25 min last 5 (19 season)"
+          }
+        ],
+        "reasonLine": "Powell out: Hield 16.8 pts, 29 min in 5 games without him (season 8.1)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          2,
+          2,
+          5,
+          5,
+          3,
+          4,
+          4,
+          7,
+          7,
+          4
+        ],
+        "bookiePrices": {
+          "SportsBet": 5.2,
+          "PointsBet (AU)": 4.4,
+          "TAB": 3.5,
+          "TABtouch": 4.7,
+          "Unibet": 4.7,
+          "Dabble AU": 3.6,
+          "Neds": 4.5,
+          "Ladbrokes": 4.5
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "playbook:R1"
+        ],
+        "legTier": "none"
+      },
+      "4873138-pts-15": {
+        "id": "4873138-pts-15",
+        "playerId": "4873138",
+        "playerName": "Ace Bailey",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png",
+        "gameId": "401910089",
+        "team": "Utah Jazz",
+        "opponent": "Portland Trail Blazers",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 1.96,
+        "fairPrice": 1.72,
+        "takeAt": 1.86,
+        "probability": 0.582,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Mykhailiuk out: Bailey 18.0 pts, 34 min in 4 games without him (season 12.9)"
+          },
+          {
+            "type": "form",
+            "text": "6/10 at this line"
+          }
+        ],
+        "reasonLine": "Mykhailiuk out: Bailey 18.0 pts, 34 min in 4 games without him (season 12.9)",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          26,
+          18,
+          8,
+          18,
+          16,
+          7,
+          19,
+          5,
+          7,
+          21
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.96,
+          "PointsBet (AU)": 1.95,
+          "Dabble AU": 1.92,
+          "Picklebet (AU)": 1.86,
+          "Betr": 1.87,
+          "Bet Right": 1.9,
+          "TAB": 1.85,
+          "Neds": 1.91,
+          "Ladbrokes": 1.91
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "breaking-angle"
         ],
         "legTier": "none"
       },
@@ -1146,12 +2108,16 @@
         "opponent": "Portland Trail Blazers",
         "market": "ast",
         "line": 7,
-        "publishedBookie": "TABtouch",
-        "publishedPrice": 1.85,
-        "fairPrice": 1.65,
-        "takeAt": 1.78,
-        "probability": 0.607,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 1.93,
+        "fairPrice": 1.57,
+        "takeAt": 1.7,
+        "probability": 0.636,
         "reasons": [
+          {
+            "type": "injury",
+            "text": "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)"
+          },
           {
             "type": "matchup",
             "text": "Blazers rank #2 in allowing ast to centers (avg. 5.5)"
@@ -1163,9 +2129,13 @@
           {
             "type": "avg",
             "text": "Avg 11.0 ast last 3"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 17pp"
           }
         ],
-        "reasonLine": "Blazers rank #2 in allowing ast to centers (avg. 5.5) · 3/3 at this line · Avg 11.0 ast last 3",
+        "reasonLine": "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)",
         "recentVsLine": [
           "hit",
           "hit",
@@ -1182,7 +2152,7 @@
           11
         ],
         "bookiePrices": {
-          "SportsBet": 1.89,
+          "SportsBet": 1.93,
           "PointsBet (AU)": 1.87,
           "TABtouch": 1.85,
           "Unibet": 1.83,
@@ -1193,85 +2163,423 @@
         "tags": [
           "Projected starter",
           "Value",
+          "Bookie disagreement",
+          "playbook:R1"
+        ],
+        "legTier": "none"
+      },
+      "4397077-pts-10": {
+        "id": "4397077-pts-10",
+        "playerId": "4397077",
+        "playerName": "Jaxson Hayes",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png",
+        "gameId": "401910089",
+        "team": "Utah Jazz",
+        "opponent": "Portland Trail Blazers",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 2.2,
+        "fairPrice": 1.76,
+        "takeAt": 1.9,
+        "probability": 0.568,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "5/10 at this line"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 21pp"
+          }
+        ],
+        "reasonLine": "5/10 at this line · Bookie disagreement: model higher by 21pp",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          6,
+          1,
+          12,
+          8,
+          18,
+          6,
+          12,
+          11,
+          6,
+          18
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.53,
+          "PointsBet (AU)": 2.55,
+          "Dabble AU": 2.3,
+          "Picklebet (AU)": 2.38,
+          "Betr": 2.35,
+          "Bet Right": 2.38,
+          "TAB": 1.95,
+          "TABtouch": 2.45,
+          "Unibet": 2.43,
+          "Neds": 2.2,
+          "Ladbrokes": 2.2
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Model capped",
+          "Value",
           "Bookie disagreement"
         ],
         "legTier": "none"
       },
-      "4433627-ast-5": {
-        "id": "4433627-ast-5",
-        "playerId": "4433627",
-        "playerName": "Keyonte George",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
+      "4397077-reb-5": {
+        "id": "4397077-reb-5",
+        "playerId": "4397077",
+        "playerName": "Jaxson Hayes",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png",
         "gameId": "401910089",
         "team": "Utah Jazz",
         "opponent": "Portland Trail Blazers",
-        "market": "ast",
+        "market": "reb",
         "line": 5,
-        "publishedBookie": "TABtouch",
-        "publishedPrice": 1.61,
-        "fairPrice": 1.49,
-        "takeAt": 1.61,
-        "probability": 0.608,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 1.44,
+        "fairPrice": 1.37,
+        "takeAt": 1.48,
+        "probability": 0.688,
         "reasons": [
           {
+            "type": "injury",
+            "text": "Markkanen out: Hayes 7.0 reb, 24 min in 11 games without him (season 5.7)"
+          },
+          {
+            "type": "injury",
+            "text": "Blazers without Williams (C) → +1.2 reb"
+          },
+          {
             "type": "matchup",
-            "text": "Blazers rank #8 in allowing ast to guards (avg. 5.4)"
+            "text": "Blazers rank #10 in allowing reb to centers (avg. 12.0)"
           },
           {
             "type": "form",
             "text": "8/10 at this line"
           },
           {
-            "type": "avg",
-            "text": "Avg 6.5 ast last 10"
+            "type": "context",
+            "text": "Opponent still has size (Clingan)"
           }
         ],
-        "reasonLine": "Blazers rank #8 in allowing ast to guards (avg. 5.4) · 8/10 at this line · Avg 6.5 ast last 10",
+        "reasonLine": "Markkanen out: Hayes 7.0 reb, 24 min in 11 games without him (season 5.7)",
         "recentVsLine": [
           "hit",
           "hit",
-          "miss",
+          "hit",
           "miss",
           "hit"
         ],
         "recentTenVsLine": [
           "hit",
           "hit",
+          "hit",
           "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          10,
+          6,
+          5,
+          3,
+          14,
+          7,
+          5,
+          8,
+          2,
+          6
+        ],
+        "bookiePrices": {
+          "Picklebet (AU)": 1.33,
+          "Betr": 1.31,
+          "Bet Right": 1.32,
+          "TABtouch": 1.38,
+          "Unibet": 1.36,
+          "Neds": 1.44,
+          "Ladbrokes": 1.44
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "boards shared",
+          "Opponent size",
+          "playbook:R2",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "bronze"
+      },
+      "5041955-reb-5": {
+        "id": "5041955-reb-5",
+        "playerId": "5041955",
+        "playerName": "Darryn Peterson",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png",
+        "gameId": "401910089",
+        "team": "Utah Jazz",
+        "opponent": "Portland Trail Blazers",
+        "market": "reb",
+        "line": 5,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2,
+        "fairPrice": 1.77,
+        "takeAt": 1.91,
+        "probability": 0.522,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Mykhailiuk out: Peterson 23.0 pts, 36 min in 4 games without him (season 14.9)"
+          },
+          {
+            "type": "matchup",
+            "text": "Blazers rank #7 in allowing reb to guards (avg. 5.0)"
+          },
+          {
+            "type": "form",
+            "text": "7/10 at this line"
+          },
+          {
+            "type": "context",
+            "text": "Opponent still has size (Clingan)"
+          }
+        ],
+        "reasonLine": "Mykhailiuk out: Peterson 23.0 pts, 36 min in 4 games without him (season 14.9)",
+        "recentVsLine": [
+          "hit",
           "miss",
           "hit",
           "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
           "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
           "hit",
           "hit",
           "hit"
         ],
         "lastTenStatValues": [
           5,
+          3,
           5,
-          4,
-          2,
-          7,
           6,
+          3,
           10,
-          11,
-          8,
+          1,
+          5,
+          5,
           7
         ],
         "bookiePrices": {
-          "SportsBet": 1.56,
-          "Picklebet (AU)": 1.57,
-          "Betr": 1.54,
-          "Bet Right": 1.53,
-          "TABtouch": 1.61,
-          "Unibet": 1.6,
-          "Neds": 1.55,
-          "Ladbrokes": 1.55
+          "SportsBet": 2,
+          "PointsBet (AU)": 1.95,
+          "Picklebet (AU)": 1.94,
+          "Betr": 1.87,
+          "Bet Right": 1.94,
+          "TABtouch": 1.91,
+          "Unibet": 1.88,
+          "Neds": 1.92,
+          "Ladbrokes": 1.92
         },
         "questionable": false,
         "tags": [
           "Projected starter",
+          "boards shared",
+          "Value",
+          "Opponent size",
+          "playbook:R2",
+          "absence-freshness:NEW",
+          "breaking-angle"
+        ],
+        "legTier": "radiant"
+      },
+      "5081727-pts-10": {
+        "id": "5081727-pts-10",
+        "playerId": "5081727",
+        "playerName": "Sidy Cissoko",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png",
+        "gameId": "401910089",
+        "team": "Portland Trail Blazers",
+        "opponent": "Utah Jazz",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2.84,
+        "fairPrice": 2.3,
+        "takeAt": 2.48,
+        "probability": 0.434,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Lillard out: Cissoko 8.7 pts, 30 min in 3 games without him (season 8.3)"
+          },
+          {
+            "type": "tracking",
+            "text": "More shots: 7.8 FGA last 5 (6.1 season)"
+          },
+          {
+            "type": "form",
+            "text": "5/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 30 min last 5 (25 season)"
+          }
+        ],
+        "reasonLine": "Lillard out: Cissoko 8.7 pts, 30 min in 3 games without him (season 8.3)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          4,
+          4,
+          18,
+          18,
+          4,
+          16,
+          5,
+          11,
+          13,
+          6
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.84,
+          "PointsBet (AU)": 2.6,
+          "Dabble AU": 2.2,
+          "Picklebet (AU)": 2.6,
+          "Betr": 2.6,
+          "Bet Right": 2.6,
+          "TAB": 2.2,
+          "TABtouch": 2.75,
+          "Unibet": 2.75,
+          "Neds": 2.55,
+          "Ladbrokes": 2.55
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
           "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "3102530-ast-10": {
+        "id": "3102530-ast-10",
+        "playerId": "3102530",
+        "playerName": "Jusuf Nurkic",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3102530.png",
+        "gameId": "401910089",
+        "team": "Utah Jazz",
+        "opponent": "Portland Trail Blazers",
+        "market": "ast",
+        "line": 10,
+        "publishedBookie": "PointsBet",
+        "publishedPrice": 4.75,
+        "fairPrice": 2.88,
+        "takeAt": 3.11,
+        "probability": 0.347,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)"
+          },
+          {
+            "type": "matchup",
+            "text": "Blazers rank #2 in allowing ast to centers (avg. 5.5)"
+          },
+          {
+            "type": "form",
+            "text": "2/3 at this line"
+          },
+          {
+            "type": "avg",
+            "text": "Avg 11.0 ast last 3"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 25pp"
+          }
+        ],
+        "reasonLine": "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)",
+        "recentVsLine": [
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          9,
+          13,
+          11
+        ],
+        "bookiePrices": {
+          "SportsBet": 4.65,
+          "PointsBet (AU)": 4.75,
+          "Dabble AU": 3.75,
+          "TAB": 3.75,
+          "TABtouch": 4.9,
+          "Unibet": 4.9,
+          "Neds": 4.1,
+          "Ladbrokes": 4.1
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Check prices",
+          "Value",
+          "Bookie disagreement",
+          "playbook:R1"
         ],
         "legTier": "none"
       },
@@ -1285,15 +2593,15 @@
         "opponent": "Portland Trail Blazers",
         "market": "ast",
         "line": 7,
-        "publishedBookie": "Picklebet",
-        "publishedPrice": 3.1,
-        "fairPrice": 2.35,
-        "takeAt": 2.54,
-        "probability": 0.391,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 2.65,
+        "fairPrice": 2.45,
+        "takeAt": 2.65,
+        "probability": 0.362,
         "reasons": [
           {
             "type": "matchup",
-            "text": "Blazers rank #8 in allowing ast to guards (avg. 5.4)"
+            "text": "Blazers rank #5 in allowing ast to guards (avg. 5.4)"
           },
           {
             "type": "form",
@@ -1301,10 +2609,10 @@
           },
           {
             "type": "price",
-            "text": "Bookie disagreement: bookie higher by 8pp"
+            "text": "Bookie disagreement: bookie higher by 11pp"
           }
         ],
-        "reasonLine": "Blazers rank #8 in allowing ast to guards (avg. 5.4) · 5/10 at this line · Bookie disagreement: bookie higher by 8pp",
+        "reasonLine": "Blazers rank #5 in allowing ast to guards (avg. 5.4) · 5/10 at this line · Bookie disagreement: bookie higher by 11pp",
         "recentVsLine": [
           "miss",
           "miss",
@@ -1349,305 +2657,8 @@
         "questionable": false,
         "tags": [
           "Projected starter",
-          "Bookie disagreement"
-        ],
-        "legTier": "none"
-      },
-      "4397077-pts-10": {
-        "id": "4397077-pts-10",
-        "playerId": "4397077",
-        "playerName": "Jaxson Hayes",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png",
-        "gameId": "401910089",
-        "team": "Utah Jazz",
-        "opponent": "Portland Trail Blazers",
-        "market": "pts",
-        "line": 10,
-        "publishedBookie": "Picklebet",
-        "publishedPrice": 2.38,
-        "fairPrice": 2.2,
-        "takeAt": 2.38,
-        "probability": 0.455,
-        "reasons": [
-          {
-            "type": "form",
-            "text": "5/10 at this line"
-          }
-        ],
-        "reasonLine": "5/10 at this line",
-        "recentVsLine": [
-          "miss",
-          "miss",
-          "hit",
-          "miss",
-          "hit"
-        ],
-        "recentTenVsLine": [
-          "miss",
-          "miss",
-          "hit",
-          "miss",
-          "hit",
-          "miss",
-          "hit",
-          "hit",
-          "miss",
-          "hit"
-        ],
-        "lastTenStatValues": [
-          6,
-          1,
-          12,
-          8,
-          18,
-          6,
-          12,
-          11,
-          6,
-          18
-        ],
-        "bookiePrices": {
-          "SportsBet": 2.52,
-          "PointsBet (AU)": 2.4,
-          "Dabble AU": 2.3,
-          "Picklebet (AU)": 2.38,
-          "Betr": 2.45,
-          "Bet Right": 2.38,
-          "TAB": 1.95,
-          "TABtouch": 2.45,
-          "Unibet": 2.43,
-          "Neds": 2.2,
-          "Ladbrokes": 2.2
-        },
-        "questionable": false,
-        "tags": [
-          "Projected starter"
-        ],
-        "legTier": "none"
-      },
-      "4433627-3pm-2": {
-        "id": "4433627-3pm-2",
-        "playerId": "4433627",
-        "playerName": "Keyonte George",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
-        "gameId": "401910089",
-        "team": "Utah Jazz",
-        "opponent": "Portland Trail Blazers",
-        "market": "3pm",
-        "line": 2,
-        "publishedBookie": "Picklebet",
-        "publishedPrice": 1.3,
-        "fairPrice": 1.65,
-        "takeAt": 1.78,
-        "probability": 0.566,
-        "reasons": [
-          {
-            "type": "form",
-            "text": "8/10 at this line"
-          },
-          {
-            "type": "avg",
-            "text": "Avg 3.2 3pm last 10 (season 2.5)"
-          },
-          {
-            "type": "price",
-            "text": "Bookie disagreement: bookie higher by 11pp"
-          }
-        ],
-        "reasonLine": "8/10 at this line · Avg 3.2 3pm last 10 (season 2.5) · Bookie disagreement: bookie higher by 11pp",
-        "recentVsLine": [
-          "hit",
-          "hit",
-          "hit",
-          "hit",
-          "hit"
-        ],
-        "recentTenVsLine": [
-          "hit",
-          "hit",
-          "hit",
-          "hit",
-          "hit",
-          "miss",
-          "hit",
-          "hit",
-          "miss",
-          "hit"
-        ],
-        "lastTenStatValues": [
-          2,
-          7,
-          5,
-          2,
-          2,
-          0,
-          5,
-          4,
-          1,
-          4
-        ],
-        "bookiePrices": {
-          "SportsBet": 1.3,
-          "PointsBet (AU)": 1.31,
-          "Dabble AU": 1.22,
-          "Picklebet (AU)": 1.3,
-          "Betr": 1.33,
-          "Bet Right": 1.3,
-          "TAB": 1.25,
-          "TABtouch": 1.3,
-          "Unibet": 1.29,
-          "Neds": 1.33,
-          "Ladbrokes": 1.33
-        },
-        "questionable": false,
-        "tags": [
-          "Projected starter",
-          "Bookie disagreement"
-        ],
-        "legTier": "none"
-      },
-      "5081727-pts-10": {
-        "id": "5081727-pts-10",
-        "playerId": "5081727",
-        "playerName": "Sidy Cissoko",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png",
-        "gameId": "401910089",
-        "team": "Portland Trail Blazers",
-        "opponent": "Utah Jazz",
-        "market": "pts",
-        "line": 10,
-        "publishedBookie": "Sportsbet",
-        "publishedPrice": 2.84,
-        "fairPrice": 2.29,
-        "takeAt": 2.47,
-        "probability": 0.437,
-        "reasons": [
-          {
-            "type": "tracking",
-            "text": "More shots: 7.8 FGA last 5 (6.1 season)"
-          },
-          {
-            "type": "form",
-            "text": "5/10 at this line"
-          },
-          {
-            "type": "min",
-            "text": "Playing more: 30 min last 5 (25 season)"
-          }
-        ],
-        "reasonLine": "More shots: 7.8 FGA last 5 (6.1 season) · 5/10 at this line · Playing more: 30 min last 5 (25 season)",
-        "recentVsLine": [
-          "miss",
-          "miss",
-          "hit",
-          "hit",
-          "miss"
-        ],
-        "recentTenVsLine": [
-          "miss",
-          "miss",
-          "hit",
-          "hit",
-          "miss",
-          "hit",
-          "miss",
-          "hit",
-          "hit",
-          "miss"
-        ],
-        "lastTenStatValues": [
-          4,
-          4,
-          18,
-          18,
-          4,
-          16,
-          5,
-          11,
-          13,
-          6
-        ],
-        "bookiePrices": {
-          "SportsBet": 2.84,
-          "PointsBet (AU)": 2.6,
-          "Dabble AU": 2.2,
-          "Picklebet (AU)": 2.6,
-          "Betr": 2.55,
-          "Bet Right": 2.6,
-          "TAB": 2.2,
-          "TABtouch": 2.75,
-          "Unibet": 2.75,
-          "Neds": 2.55,
-          "Ladbrokes": 2.55
-        },
-        "questionable": false,
-        "tags": [
-          "Projected starter",
-          "Value",
-          "Bookie disagreement"
-        ],
-        "legTier": "none"
-      },
-      "3102530-ast-10": {
-        "id": "3102530-ast-10",
-        "playerId": "3102530",
-        "playerName": "Jusuf Nurkic",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3102530.png",
-        "gameId": "401910089",
-        "team": "Utah Jazz",
-        "opponent": "Portland Trail Blazers",
-        "market": "ast",
-        "line": 10,
-        "publishedBookie": "TABtouch",
-        "publishedPrice": 4.9,
-        "fairPrice": 3.68,
-        "takeAt": 3.97,
-        "probability": 0.271,
-        "reasons": [
-          {
-            "type": "matchup",
-            "text": "Blazers rank #2 in allowing ast to centers (avg. 5.5)"
-          },
-          {
-            "type": "form",
-            "text": "2/3 at this line"
-          },
-          {
-            "type": "avg",
-            "text": "Avg 11.0 ast last 3"
-          }
-        ],
-        "reasonLine": "Blazers rank #2 in allowing ast to centers (avg. 5.5) · 2/3 at this line · Avg 11.0 ast last 3",
-        "recentVsLine": [
-          "miss",
-          "hit",
-          "hit"
-        ],
-        "recentTenVsLine": [
-          "miss",
-          "hit",
-          "hit"
-        ],
-        "lastTenStatValues": [
-          9,
-          13,
-          11
-        ],
-        "bookiePrices": {
-          "SportsBet": 4.6,
-          "PointsBet (AU)": 5,
-          "Dabble AU": 3.75,
-          "TAB": 3.75,
-          "TABtouch": 4.9,
-          "Unibet": 4.9,
-          "Neds": 4.1,
-          "Ladbrokes": 4.1
-        },
-        "questionable": false,
-        "tags": [
-          "Projected starter",
-          "Value",
-          "Bookie disagreement"
+          "Bookie disagreement",
+          "breaking-angle"
         ],
         "legTier": "none"
       }
@@ -1655,68 +2666,29 @@
   },
   "valueSingles": [
     {
-      "id": "5107157-pts-10",
-      "playerId": "5107157",
-      "playerName": "Ryan Conwell",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 10,
-      "price": 2.75,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.24,
-      "probability": 0.447,
-      "legTier": "none"
-    },
-    {
-      "id": "5107157-pts-15",
-      "playerId": "5107157",
-      "playerName": "Ryan Conwell",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 15,
-      "price": 8.75,
-      "bookie": "Ladbrokes",
-      "fairPrice": 5.63,
-      "probability": 0.178,
-      "legTier": "none"
-    },
-    {
-      "id": "5107157-pts-20",
-      "playerId": "5107157",
-      "playerName": "Ryan Conwell",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 20,
-      "price": 14,
-      "bookie": "Sportsbet",
-      "fairPrice": 12.03,
-      "probability": 0.078,
-      "legTier": "none"
-    },
-    {
-      "id": "5107157-3pm-4",
-      "playerId": "5107157",
-      "playerName": "Ryan Conwell",
+      "id": "4066261-3pm-4",
+      "playerId": "4066261",
+      "playerName": "Bam Adebayo",
       "gameId": "401910086",
       "market": "3pm",
       "line": 4,
-      "price": 9,
+      "price": 19,
       "bookie": "Sportsbet",
-      "fairPrice": 8.23,
-      "probability": 0.107,
+      "fairPrice": 16.96,
+      "probability": 0.059,
       "legTier": "none"
     },
     {
-      "id": "5107157-3pm-5",
-      "playerId": "5107157",
-      "playerName": "Ryan Conwell",
+      "id": "4066261-td-1",
+      "playerId": "4066261",
+      "playerName": "Bam Adebayo",
       "gameId": "401910086",
-      "market": "3pm",
-      "line": 5,
-      "price": 19,
+      "market": "td",
+      "line": 1,
+      "price": 101,
       "bookie": "Sportsbet",
-      "fairPrice": 17.12,
-      "probability": 0.053,
+      "fairPrice": 20,
+      "probability": 0.002,
       "legTier": "none"
     },
     {
@@ -1759,45 +2731,6 @@
       "legTier": "none"
     },
     {
-      "id": "3059319-pts-10",
-      "playerId": "3059319",
-      "playerName": "Andrew Wiggins",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 10,
-      "price": 2.65,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.37,
-      "probability": 0.423,
-      "legTier": "none"
-    },
-    {
-      "id": "4066261-3pm-4",
-      "playerId": "4066261",
-      "playerName": "Bam Adebayo",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 4,
-      "price": 19,
-      "bookie": "Sportsbet",
-      "fairPrice": 16.96,
-      "probability": 0.059,
-      "legTier": "none"
-    },
-    {
-      "id": "4066261-td-1",
-      "playerId": "4066261",
-      "playerName": "Bam Adebayo",
-      "gameId": "401910086",
-      "market": "td",
-      "line": 1,
-      "price": 81,
-      "bookie": "Sportsbet",
-      "fairPrice": 20,
-      "probability": 0.002,
-      "legTier": "none"
-    },
-    {
       "id": "4278053-pts-10",
       "playerId": "4278053",
       "playerName": "Davion Mitchell",
@@ -1818,7 +2751,7 @@
       "market": "pts",
       "line": 15,
       "price": 2,
-      "bookie": "Betr",
+      "bookie": "PointsBet",
       "fairPrice": 1.68,
       "probability": 0.595,
       "legTier": "none"
@@ -1850,6 +2783,19 @@
       "legTier": "none"
     },
     {
+      "id": "4278053-ast-13",
+      "playerId": "4278053",
+      "playerName": "Davion Mitchell",
+      "gameId": "401910086",
+      "market": "ast",
+      "line": 13,
+      "price": 7,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.28,
+      "probability": 0.159,
+      "legTier": "none"
+    },
+    {
       "id": "4278053-3pm-3",
       "playerId": "4278053",
       "playerName": "Davion Mitchell",
@@ -1869,7 +2815,7 @@
       "gameId": "401910086",
       "market": "3pm",
       "line": 4,
-      "price": 6.75,
+      "price": 6.5,
       "bookie": "Sportsbet",
       "fairPrice": 5.07,
       "probability": 0.188,
@@ -1882,7 +2828,7 @@
       "gameId": "401910086",
       "market": "3pm",
       "line": 5,
-      "price": 16,
+      "price": 14,
       "bookie": "Sportsbet",
       "fairPrice": 9.34,
       "probability": 0.107,
@@ -1895,7 +2841,7 @@
       "gameId": "401910086",
       "market": "dd",
       "line": 1,
-      "price": 2.89,
+      "price": 2.88,
       "bookie": "Sportsbet",
       "fairPrice": 2.57,
       "probability": 0.39,
@@ -1921,8 +2867,8 @@
       "gameId": "401910086",
       "market": "pts",
       "line": 10,
-      "price": 1.62,
-      "bookie": "Ladbrokes",
+      "price": 1.64,
+      "bookie": "Sportsbet",
       "fairPrice": 1.47,
       "probability": 0.68,
       "legTier": "none"
@@ -1934,7 +2880,7 @@
       "gameId": "401910086",
       "market": "pts",
       "line": 15,
-      "price": 3.6,
+      "price": 3.9,
       "bookie": "Sportsbet",
       "fairPrice": 3.03,
       "probability": 0.309,
@@ -2006,16 +2952,172 @@
       "legTier": "none"
     },
     {
-      "id": "3032977-3pm-2",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
+      "id": "5107157-pts-10",
+      "playerId": "5107157",
+      "playerName": "Ryan Conwell",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 10,
+      "price": 2.75,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.24,
+      "probability": 0.447,
+      "legTier": "none"
+    },
+    {
+      "id": "5107157-pts-15",
+      "playerId": "5107157",
+      "playerName": "Ryan Conwell",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 15,
+      "price": 8.75,
+      "bookie": "Ladbrokes",
+      "fairPrice": 5.63,
+      "probability": 0.178,
+      "legTier": "none"
+    },
+    {
+      "id": "5107157-pts-20",
+      "playerId": "5107157",
+      "playerName": "Ryan Conwell",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 20,
+      "price": 14,
+      "bookie": "Sportsbet",
+      "fairPrice": 12.03,
+      "probability": 0.078,
+      "legTier": "none"
+    },
+    {
+      "id": "5107157-3pm-4",
+      "playerId": "5107157",
+      "playerName": "Ryan Conwell",
       "gameId": "401910086",
       "market": "3pm",
-      "line": 2,
-      "price": 8,
+      "line": 4,
+      "price": 9,
+      "bookie": "Sportsbet",
+      "fairPrice": 8.23,
+      "probability": 0.107,
+      "legTier": "none"
+    },
+    {
+      "id": "5107157-3pm-5",
+      "playerId": "5107157",
+      "playerName": "Ryan Conwell",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 5,
+      "price": 19,
+      "bookie": "Sportsbet",
+      "fairPrice": 17.12,
+      "probability": 0.053,
+      "legTier": "none"
+    },
+    {
+      "id": "5104155-pts-10",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 10,
+      "price": 3.8,
+      "bookie": "Picklebet",
+      "fairPrice": 3.43,
+      "probability": 0.292,
+      "legTier": "none"
+    },
+    {
+      "id": "5104155-pts-15",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 15,
+      "price": 10,
+      "bookie": "Sportsbet",
+      "fairPrice": 7.48,
+      "probability": 0.134,
+      "legTier": "none"
+    },
+    {
+      "id": "5104155-3pm-3",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 3,
+      "price": 8.5,
       "bookie": "Betr",
-      "fairPrice": 5.79,
-      "probability": 0.148,
+      "fairPrice": 7.24,
+      "probability": 0.135,
+      "legTier": "none"
+    },
+    {
+      "id": "6609-pts-5",
+      "playerId": "6609",
+      "playerName": "Khris Middleton",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 5,
+      "price": 1.8,
+      "bookie": "TAB",
+      "fairPrice": 1.63,
+      "probability": 0.614,
+      "legTier": "none"
+    },
+    {
+      "id": "6609-3pm-1",
+      "playerId": "6609",
+      "playerName": "Khris Middleton",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 1,
+      "price": 3.75,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.15,
+      "probability": 0.466,
+      "legTier": "none"
+    },
+    {
+      "id": "5160992-pts-15",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 15,
+      "price": 6.25,
+      "bookie": "Ladbrokes",
+      "fairPrice": 5.5,
+      "probability": 0.182,
+      "legTier": "none"
+    },
+    {
+      "id": "5160992-3pm-3",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 3,
+      "price": 8,
+      "bookie": "Ladbrokes",
+      "fairPrice": 7.09,
+      "probability": 0.141,
+      "legTier": "none"
+    },
+    {
+      "id": "5238230-pts-10",
+      "playerId": "5238230",
+      "playerName": "Tre Johnson",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 10,
+      "price": 4,
+      "bookie": "Betr",
+      "fairPrice": 3.16,
+      "probability": 0.317,
       "legTier": "none"
     },
     {
@@ -2051,361 +3153,10 @@
       "gameId": "401910086",
       "market": "td",
       "line": 1,
-      "price": 101,
-      "bookie": "Sportsbet",
-      "fairPrice": 20,
-      "probability": 0.003,
-      "legTier": "none"
-    },
-    {
-      "id": "6609-3pm-1",
-      "playerId": "6609",
-      "playerName": "Khris Middleton",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 1,
-      "price": 3.75,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.15,
-      "probability": 0.466,
-      "legTier": "none"
-    },
-    {
-      "id": "4277905-td-1",
-      "playerId": "4277905",
-      "playerName": "Trae Young",
-      "gameId": "401910086",
-      "market": "td",
-      "line": 1,
       "price": 41,
       "bookie": "Bet Right",
       "fairPrice": 20,
-      "probability": 0,
-      "legTier": "none"
-    },
-    {
-      "id": "5104155-pts-15",
-      "playerId": "5104155",
-      "playerName": "Bilal Coulibaly",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 15,
-      "price": 10,
-      "bookie": "PointsBet",
-      "fairPrice": 7.48,
-      "probability": 0.134,
-      "legTier": "none"
-    },
-    {
-      "id": "5104155-ast-3",
-      "playerId": "5104155",
-      "playerName": "Bilal Coulibaly",
-      "gameId": "401910086",
-      "market": "ast",
-      "line": 3,
-      "price": 8.5,
-      "bookie": "Sportsbet",
-      "fairPrice": 4.72,
-      "probability": 0.212,
-      "legTier": "none"
-    },
-    {
-      "id": "5104155-3pm-3",
-      "playerId": "5104155",
-      "playerName": "Bilal Coulibaly",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 3,
-      "price": 8.5,
-      "bookie": "Betr",
-      "fairPrice": 7.24,
-      "probability": 0.135,
-      "legTier": "none"
-    },
-    {
-      "id": "5160992-pts-15",
-      "playerId": "5160992",
-      "playerName": "Alex Sarr",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 15,
-      "price": 6.25,
-      "bookie": "Ladbrokes",
-      "fairPrice": 5.5,
-      "probability": 0.182,
-      "legTier": "none"
-    },
-    {
-      "id": "5160992-3pm-3",
-      "playerId": "5160992",
-      "playerName": "Alex Sarr",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 3,
-      "price": 8,
-      "bookie": "Ladbrokes",
-      "fairPrice": 7.09,
-      "probability": 0.141,
-      "legTier": "none"
-    },
-    {
-      "id": "5160992-3pm-4",
-      "playerId": "5160992",
-      "playerName": "Alex Sarr",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 4,
-      "price": 21,
-      "bookie": "Sportsbet",
-      "fairPrice": 12.66,
-      "probability": 0.079,
-      "legTier": "none"
-    },
-    {
-      "id": "5238230-pts-10",
-      "playerId": "5238230",
-      "playerName": "Tre Johnson",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 10,
-      "price": 4,
-      "bookie": "Betr",
-      "fairPrice": 3.16,
-      "probability": 0.317,
-      "legTier": "none"
-    },
-    {
-      "id": "5238230-pts-15",
-      "playerId": "5238230",
-      "playerName": "Tre Johnson",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 15,
-      "price": 9.5,
-      "bookie": "PointsBet",
-      "fairPrice": 7.44,
-      "probability": 0.134,
-      "legTier": "none"
-    },
-    {
-      "id": "5238230-pts-20",
-      "playerId": "5238230",
-      "playerName": "Tre Johnson",
-      "gameId": "401910086",
-      "market": "pts",
-      "line": 20,
-      "price": 13,
-      "bookie": "Sportsbet",
-      "fairPrice": 10.92,
-      "probability": 0.092,
-      "legTier": "none"
-    },
-    {
-      "id": "5238230-3pm-4",
-      "playerId": "5238230",
-      "playerName": "Tre Johnson",
-      "gameId": "401910086",
-      "market": "3pm",
-      "line": 4,
-      "price": 14,
-      "bookie": "Sportsbet",
-      "fairPrice": 12.68,
-      "probability": 0.079,
-      "legTier": "none"
-    },
-    {
-      "id": "4711294-3pm-5",
-      "playerId": "4711294",
-      "playerName": "Matas Buzelis",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 5,
-      "price": 7.5,
-      "bookie": "Sportsbet",
-      "fairPrice": 6.71,
-      "probability": 0.149,
-      "legTier": "none"
-    },
-    {
-      "id": "4432822-reb-5",
-      "playerId": "4432822",
-      "playerName": "Isaac Okoro",
-      "gameId": "401910087",
-      "market": "reb",
-      "line": 5,
-      "price": 5,
-      "bookie": "Sportsbet",
-      "fairPrice": 4.04,
-      "probability": 0.188,
-      "legTier": "none"
-    },
-    {
-      "id": "4432822-ast-3",
-      "playerId": "4432822",
-      "playerName": "Isaac Okoro",
-      "gameId": "401910087",
-      "market": "ast",
-      "line": 3,
-      "price": 3.25,
-      "bookie": "TABtouch",
-      "fairPrice": 2.75,
-      "probability": 0.303,
-      "legTier": "none"
-    },
-    {
-      "id": "4432822-3pm-4",
-      "playerId": "4432822",
-      "playerName": "Isaac Okoro",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 4,
-      "price": 13,
-      "bookie": "Sportsbet",
-      "fairPrice": 10.89,
-      "probability": 0.092,
-      "legTier": "none"
-    },
-    {
-      "id": "4397189-ast-3",
-      "playerId": "4397189",
-      "playerName": "Jalen Smith",
-      "gameId": "401910087",
-      "market": "ast",
-      "line": 3,
-      "price": 2.6,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.15,
-      "probability": 0.465,
-      "legTier": "none"
-    },
-    {
-      "id": "4397189-3pm-5",
-      "playerId": "4397189",
-      "playerName": "Jalen Smith",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 5,
-      "price": 9.5,
-      "bookie": "Sportsbet",
-      "fairPrice": 7.51,
-      "probability": 0.133,
-      "legTier": "none"
-    },
-    {
-      "id": "4431687-pts-5",
-      "playerId": "4431687",
-      "playerName": "Patrick Williams",
-      "gameId": "401910087",
-      "market": "pts",
-      "line": 5,
-      "price": 1.44,
-      "bookie": "PointsBet",
-      "fairPrice": 1.31,
-      "probability": 0.752,
-      "legTier": "none"
-    },
-    {
-      "id": "4431687-reb-5",
-      "playerId": "4431687",
-      "playerName": "Patrick Williams",
-      "gameId": "401910087",
-      "market": "reb",
-      "line": 5,
-      "price": 4.6,
-      "bookie": "Sportsbet",
-      "fairPrice": 3.69,
-      "probability": 0.229,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-pts-20",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "pts",
-      "line": 20,
-      "price": 5,
-      "bookie": "Sportsbet",
-      "fairPrice": 4.42,
-      "probability": 0.225,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-reb-5",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "reb",
-      "line": 5,
-      "price": 3.2,
-      "bookie": "Picklebet",
-      "fairPrice": 2.9,
-      "probability": 0.242,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-reb-7",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "reb",
-      "line": 7,
-      "price": 7.5,
-      "bookie": "TABtouch",
-      "fairPrice": 6.01,
-      "probability": 0.08,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-ast-5",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "ast",
-      "line": 5,
-      "price": 5.8,
-      "bookie": "Sportsbet",
-      "fairPrice": 5.34,
-      "probability": 0.187,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-ast-7",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "ast",
-      "line": 7,
-      "price": 14,
-      "bookie": "Ladbrokes",
-      "fairPrice": 10.37,
-      "probability": 0.096,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-3pm-5",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 5,
-      "price": 5.2,
-      "bookie": "Sportsbet",
-      "fairPrice": 4.74,
-      "probability": 0.2,
-      "legTier": "none"
-    },
-    {
-      "id": "2990984-dd-1",
-      "playerId": "2990984",
-      "playerName": "Buddy Hield",
-      "gameId": "401910087",
-      "market": "dd",
-      "line": 1,
-      "price": 34,
-      "bookie": "Bet Right",
-      "fairPrice": 20,
-      "probability": 0.013,
+      "probability": 0.003,
       "legTier": "none"
     },
     {
@@ -2415,10 +3166,10 @@
       "gameId": "401910087",
       "market": "pts",
       "line": 10,
-      "price": 2.77,
+      "price": 2.75,
       "bookie": "Sportsbet",
-      "fairPrice": 2.25,
-      "probability": 0.444,
+      "fairPrice": 2.13,
+      "probability": 0.47,
       "legTier": "none"
     },
     {
@@ -2430,8 +3181,190 @@
       "line": 15,
       "price": 9,
       "bookie": "Ladbrokes",
-      "fairPrice": 6.55,
-      "probability": 0.153,
+      "fairPrice": 5.67,
+      "probability": 0.176,
+      "legTier": "none"
+    },
+    {
+      "id": "4278067-reb-5",
+      "playerId": "4278067",
+      "playerName": "Nic Claxton",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 5,
+      "price": 1.83,
+      "bookie": "Ladbrokes",
+      "fairPrice": 1.53,
+      "probability": 0.612,
+      "legTier": "none"
+    },
+    {
+      "id": "4278067-reb-7",
+      "playerId": "4278067",
+      "playerName": "Nic Claxton",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 7,
+      "price": 3.75,
+      "bookie": "Picklebet",
+      "fairPrice": 2.33,
+      "probability": 0.37,
+      "legTier": "none"
+    },
+    {
+      "id": "4278067-reb-10",
+      "playerId": "4278067",
+      "playerName": "Nic Claxton",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 10,
+      "price": 11,
+      "bookie": "Ladbrokes",
+      "fairPrice": 5.59,
+      "probability": 0.094,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-pts-15",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 15,
+      "price": 2.3,
+      "bookie": "Betr",
+      "fairPrice": 2.1,
+      "probability": 0.464,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-pts-20",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 20,
+      "price": 5.2,
+      "bookie": "Sportsbet",
+      "fairPrice": 3.85,
+      "probability": 0.259,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-pts-25",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 25,
+      "price": 10.5,
+      "bookie": "PointsBet",
+      "fairPrice": 8.75,
+      "probability": 0.114,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-pts-30",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 30,
+      "price": 34,
+      "bookie": "Sportsbet",
+      "fairPrice": 15.93,
+      "probability": 0.06,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-reb-5",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 5,
+      "price": 3.25,
+      "bookie": "Picklebet",
+      "fairPrice": 2.79,
+      "probability": 0.264,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-reb-7",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 7,
+      "price": 7.5,
+      "bookie": "TABtouch",
+      "fairPrice": 5.69,
+      "probability": 0.096,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-ast-5",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 5,
+      "price": 6,
+      "bookie": "Picklebet",
+      "fairPrice": 5.06,
+      "probability": 0.198,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-ast-7",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 7,
+      "price": 14,
+      "bookie": "Ladbrokes",
+      "fairPrice": 9.75,
+      "probability": 0.103,
+      "legTier": "none"
+    },
+    {
+      "id": "2990984-dd-1",
+      "playerId": "2990984",
+      "playerName": "Buddy Hield",
+      "gameId": "401910087",
+      "market": "dd",
+      "line": 1,
+      "price": 29,
+      "bookie": "Bet Right",
+      "fairPrice": 20,
+      "probability": 0.018,
+      "legTier": "none"
+    },
+    {
+      "id": "4432822-reb-5",
+      "playerId": "4432822",
+      "playerName": "Isaac Okoro",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 5,
+      "price": 4.6,
+      "bookie": "Sportsbet",
+      "fairPrice": 3.96,
+      "probability": 0.196,
+      "legTier": "none"
+    },
+    {
+      "id": "4432822-3pm-4",
+      "playerId": "4432822",
+      "playerName": "Isaac Okoro",
+      "gameId": "401910087",
+      "market": "3pm",
+      "line": 4,
+      "price": 13,
+      "bookie": "Sportsbet",
+      "fairPrice": 12,
+      "probability": 0.081,
       "legTier": "none"
     },
     {
@@ -2441,10 +3374,101 @@
       "gameId": "401910087",
       "market": "reb",
       "line": 5,
-      "price": 7.5,
+      "price": 7,
+      "bookie": "Sportsbet",
+      "fairPrice": 5.36,
+      "probability": 0.145,
+      "legTier": "none"
+    },
+    {
+      "id": "4711294-3pm-5",
+      "playerId": "4711294",
+      "playerName": "Matas Buzelis",
+      "gameId": "401910087",
+      "market": "3pm",
+      "line": 5,
+      "price": 7.75,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.25,
+      "probability": 0.16,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4397189-ast-3",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 3,
+      "price": 2.6,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.17,
+      "probability": 0.462,
+      "legTier": "none"
+    },
+    {
+      "id": "4397189-ast-5",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 5,
+      "price": 10,
       "bookie": "Picklebet",
-      "fairPrice": 5.81,
-      "probability": 0.122,
+      "fairPrice": 5.4,
+      "probability": 0.185,
+      "legTier": "none"
+    },
+    {
+      "id": "4397189-3pm-4",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "gameId": "401910087",
+      "market": "3pm",
+      "line": 4,
+      "price": 4.8,
+      "bookie": "Sportsbet",
+      "fairPrice": 3.81,
+      "probability": 0.262,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4397189-3pm-5",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "gameId": "401910087",
+      "market": "3pm",
+      "line": 5,
+      "price": 10,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.16,
+      "probability": 0.162,
+      "legTier": "bronze"
+    },
+    {
+      "id": "3908809-reb-7",
+      "playerId": "3908809",
+      "playerName": "Donovan Mitchell",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 7,
+      "price": 5,
+      "bookie": "Sportsbet",
+      "fairPrice": 3.99,
+      "probability": 0.162,
+      "legTier": "none"
+    },
+    {
+      "id": "3908809-dd-1",
+      "playerId": "3908809",
+      "playerName": "Donovan Mitchell",
+      "gameId": "401910087",
+      "market": "dd",
+      "line": 1,
+      "price": 8.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 7.23,
+      "probability": 0.138,
       "legTier": "none"
     },
     {
@@ -2457,85 +3481,7 @@
       "price": 101,
       "bookie": "Sportsbet",
       "fairPrice": 20,
-      "probability": 0.002,
-      "legTier": "none"
-    },
-    {
-      "id": "5023693-pts-10",
-      "playerId": "5023693",
-      "playerName": "Tyrese Proctor",
-      "gameId": "401910087",
-      "market": "pts",
-      "line": 10,
-      "price": 2.9,
-      "bookie": "PointsBet",
-      "fairPrice": 2.63,
-      "probability": 0.38,
-      "legTier": "none"
-    },
-    {
-      "id": "5023693-pts-15",
-      "playerId": "5023693",
-      "playerName": "Tyrese Proctor",
-      "gameId": "401910087",
-      "market": "pts",
-      "line": 15,
-      "price": 9.5,
-      "bookie": "Ladbrokes",
-      "fairPrice": 6.64,
-      "probability": 0.151,
-      "legTier": "none"
-    },
-    {
-      "id": "5023693-3pm-2",
-      "playerId": "5023693",
-      "playerName": "Tyrese Proctor",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 2,
-      "price": 3.3,
-      "bookie": "Ladbrokes",
-      "fairPrice": 3,
-      "probability": 0.3,
-      "legTier": "none"
-    },
-    {
-      "id": "5023693-3pm-3",
-      "playerId": "5023693",
-      "playerName": "Tyrese Proctor",
-      "gameId": "401910087",
-      "market": "3pm",
-      "line": 3,
-      "price": 8.75,
-      "bookie": "Ladbrokes",
-      "fairPrice": 5.75,
-      "probability": 0.166,
-      "legTier": "none"
-    },
-    {
-      "id": "5041951-pts-10",
-      "playerId": "5041951",
-      "playerName": "Meleek Thomas",
-      "gameId": "401910087",
-      "market": "pts",
-      "line": 10,
-      "price": 1.8,
-      "bookie": "Sportsbet",
-      "fairPrice": 1.61,
-      "probability": 0.622,
-      "legTier": "none"
-    },
-    {
-      "id": "4066328-ast-5",
-      "playerId": "4066328",
-      "playerName": "Jarrett Allen",
-      "gameId": "401910087",
-      "market": "ast",
-      "line": 5,
-      "price": 9.5,
-      "bookie": "TABtouch",
-      "fairPrice": 8.14,
-      "probability": 0.123,
+      "probability": 0.006,
       "legTier": "none"
     },
     {
@@ -2565,29 +3511,198 @@
       "legTier": "none"
     },
     {
+      "id": "4066757-reb-3",
+      "playerId": "4066757",
+      "playerName": "Sam Merrill",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 3,
+      "price": 2.06,
+      "bookie": "TABtouch",
+      "fairPrice": 1.83,
+      "probability": 0.504,
+      "legTier": "none"
+    },
+    {
       "id": "4066757-reb-5",
       "playerId": "4066757",
       "playerName": "Sam Merrill",
       "gameId": "401910087",
       "market": "reb",
       "line": 5,
-      "price": 6.5,
+      "price": 6.75,
       "bookie": "Picklebet",
-      "fairPrice": 5.64,
-      "probability": 0.134,
+      "fairPrice": 4.46,
+      "probability": 0.182,
       "legTier": "none"
     },
     {
-      "id": "3992-pts-35",
-      "playerId": "3992",
-      "playerName": "James Harden",
+      "id": "5023693-pts-15",
+      "playerId": "5023693",
+      "playerName": "Tyrese Proctor",
       "gameId": "401910087",
       "market": "pts",
-      "line": 35,
-      "price": 21,
+      "line": 15,
+      "price": 9.5,
       "bookie": "Ladbrokes",
-      "fairPrice": 17.15,
-      "probability": 0.058,
+      "fairPrice": 8.38,
+      "probability": 0.116,
+      "legTier": "none"
+    },
+    {
+      "id": "5041951-pts-10",
+      "playerId": "5041951",
+      "playerName": "Meleek Thomas",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 10,
+      "price": 1.72,
+      "bookie": "TABtouch",
+      "fairPrice": 1.55,
+      "probability": 0.646,
+      "legTier": "none"
+    },
+    {
+      "id": "4683747-pts-15",
+      "playerId": "4683747",
+      "playerName": "Jaylon Tyson",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 15,
+      "price": 5.2,
+      "bookie": "Sportsbet",
+      "fairPrice": 4.67,
+      "probability": 0.214,
+      "legTier": "none"
+    },
+    {
+      "id": "4683747-pts-20",
+      "playerId": "4683747",
+      "playerName": "Jaylon Tyson",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 20,
+      "price": 12,
+      "bookie": "Sportsbet",
+      "fairPrice": 10.32,
+      "probability": 0.097,
+      "legTier": "none"
+    },
+    {
+      "id": "4683747-ast-5",
+      "playerId": "4683747",
+      "playerName": "Jaylon Tyson",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 5,
+      "price": 7.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 4.39,
+      "probability": 0.228,
+      "legTier": "none"
+    },
+    {
+      "id": "4683747-ast-7",
+      "playerId": "4683747",
+      "playerName": "Jaylon Tyson",
+      "gameId": "401910087",
+      "market": "ast",
+      "line": 7,
+      "price": 17,
+      "bookie": "Neds",
+      "fairPrice": 10.58,
+      "probability": 0.094,
+      "legTier": "none"
+    },
+    {
+      "id": "5081727-pts-10",
+      "playerId": "5081727",
+      "playerName": "Sidy Cissoko",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 10,
+      "price": 2.84,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.3,
+      "probability": 0.434,
+      "legTier": "none"
+    },
+    {
+      "id": "5081727-pts-15",
+      "playerId": "5081727",
+      "playerName": "Sidy Cissoko",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 15,
+      "price": 9.5,
+      "bookie": "Ladbrokes",
+      "fairPrice": 5.7,
+      "probability": 0.176,
+      "legTier": "none"
+    },
+    {
+      "id": "5081727-reb-7",
+      "playerId": "5081727",
+      "playerName": "Sidy Cissoko",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 7,
+      "price": 7.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.76,
+      "probability": 0.078,
+      "legTier": "none"
+    },
+    {
+      "id": "5081727-dd-1",
+      "playerId": "5081727",
+      "playerName": "Sidy Cissoko",
+      "gameId": "401910089",
+      "market": "dd",
+      "line": 1,
+      "price": 41,
+      "bookie": "Sportsbet",
+      "fairPrice": 20,
+      "probability": 0.004,
+      "legTier": "none"
+    },
+    {
+      "id": "5105565-3pm-3",
+      "playerId": "5105565",
+      "playerName": "Donovan Clingan",
+      "gameId": "401910089",
+      "market": "3pm",
+      "line": 3,
+      "price": 8.75,
+      "bookie": "Ladbrokes",
+      "fairPrice": 7.72,
+      "probability": 0.13,
+      "legTier": "none"
+    },
+    {
+      "id": "5105565-dd-1",
+      "playerId": "5105565",
+      "playerName": "Donovan Clingan",
+      "gameId": "401910089",
+      "market": "dd",
+      "line": 1,
+      "price": 1.94,
+      "bookie": "TABtouch",
+      "fairPrice": 1.48,
+      "probability": 0.676,
+      "legTier": "none"
+    },
+    {
+      "id": "5105565-td-1",
+      "playerId": "5105565",
+      "playerName": "Donovan Clingan",
+      "gameId": "401910089",
+      "market": "td",
+      "line": 1,
+      "price": 41,
+      "bookie": "Bet Right",
+      "fairPrice": 20,
+      "probability": 0.001,
       "legTier": "none"
     },
     {
@@ -2610,231 +3725,10 @@
       "gameId": "401910089",
       "market": "3pm",
       "line": 5,
-      "price": 15,
+      "price": 14,
       "bookie": "Sportsbet",
       "fairPrice": 9.68,
       "probability": 0.103,
-      "legTier": "none"
-    },
-    {
-      "id": "5105565-ast-5",
-      "playerId": "5105565",
-      "playerName": "Donovan Clingan",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 5,
-      "price": 8.5,
-      "bookie": "Picklebet",
-      "fairPrice": 7.66,
-      "probability": 0.131,
-      "legTier": "none"
-    },
-    {
-      "id": "5105565-dd-1",
-      "playerId": "5105565",
-      "playerName": "Donovan Clingan",
-      "gameId": "401910089",
-      "market": "dd",
-      "line": 1,
-      "price": 1.93,
-      "bookie": "TABtouch",
-      "fairPrice": 1.75,
-      "probability": 0.57,
-      "legTier": "none"
-    },
-    {
-      "id": "5105565-td-1",
-      "playerId": "5105565",
-      "playerName": "Donovan Clingan",
-      "gameId": "401910089",
-      "market": "td",
-      "line": 1,
-      "price": 41,
-      "bookie": "Bet Right",
-      "fairPrice": 20,
-      "probability": 0.001,
-      "legTier": "none"
-    },
-    {
-      "id": "4683678-reb-5",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "gameId": "401910089",
-      "market": "reb",
-      "line": 5,
-      "price": 6.5,
-      "bookie": "Sportsbet",
-      "fairPrice": 4.56,
-      "probability": 0.177,
-      "legTier": "none"
-    },
-    {
-      "id": "4683678-ast-5",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 5,
-      "price": 7.5,
-      "bookie": "Picklebet",
-      "fairPrice": 4.68,
-      "probability": 0.199,
-      "legTier": "none"
-    },
-    {
-      "id": "4683678-ast-7",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 7,
-      "price": 14,
-      "bookie": "Neds",
-      "fairPrice": 12.2,
-      "probability": 0.082,
-      "legTier": "none"
-    },
-    {
-      "id": "4683678-3pm-5",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "gameId": "401910089",
-      "market": "3pm",
-      "line": 5,
-      "price": 19,
-      "bookie": "Sportsbet",
-      "fairPrice": 10.89,
-      "probability": 0.061,
-      "legTier": "none"
-    },
-    {
-      "id": "4683678-dd-1",
-      "playerId": "4683678",
-      "playerName": "Scoot Henderson",
-      "gameId": "401910089",
-      "market": "dd",
-      "line": 1,
-      "price": 41,
-      "bookie": "Bet Right",
-      "fairPrice": 20,
-      "probability": 0.006,
-      "legTier": "none"
-    },
-    {
-      "id": "4431736-pts-15",
-      "playerId": "4431736",
-      "playerName": "Toumani Camara",
-      "gameId": "401910089",
-      "market": "pts",
-      "line": 15,
-      "price": 2.97,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.67,
-      "probability": 0.374,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-pts-10",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "pts",
-      "line": 10,
-      "price": 2.84,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.29,
-      "probability": 0.437,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-pts-15",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "pts",
-      "line": 15,
-      "price": 9.5,
-      "bookie": "Ladbrokes",
-      "fairPrice": 5.6,
-      "probability": 0.178,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-reb-5",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "reb",
-      "line": 5,
-      "price": 2.95,
-      "bookie": "TABtouch",
-      "fairPrice": 2.69,
-      "probability": 0.33,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-reb-7",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "reb",
-      "line": 7,
-      "price": 7.5,
-      "bookie": "Sportsbet",
-      "fairPrice": 5.76,
-      "probability": 0.113,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-ast-5",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 5,
-      "price": 8.75,
-      "bookie": "Neds",
-      "fairPrice": 7.61,
-      "probability": 0.131,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-3pm-3",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "3pm",
-      "line": 3,
-      "price": 5.5,
-      "bookie": "Picklebet",
-      "fairPrice": 4.83,
-      "probability": 0.197,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-3pm-4",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "3pm",
-      "line": 4,
-      "price": 15,
-      "bookie": "Sportsbet",
-      "fairPrice": 11,
-      "probability": 0.091,
-      "legTier": "none"
-    },
-    {
-      "id": "5081727-dd-1",
-      "playerId": "5081727",
-      "playerName": "Sidy Cissoko",
-      "gameId": "401910089",
-      "market": "dd",
-      "line": 1,
-      "price": 41,
-      "bookie": "Sportsbet",
-      "fairPrice": 20,
-      "probability": 0.008,
       "legTier": "none"
     },
     {
@@ -2844,10 +3738,10 @@
       "gameId": "401910089",
       "market": "ast",
       "line": 5,
-      "price": 2.25,
-      "bookie": "PointsBet",
-      "fairPrice": 1.99,
-      "probability": 0.44,
+      "price": 2.2,
+      "bookie": "Sportsbet",
+      "fairPrice": 2,
+      "probability": 0.435,
       "legTier": "none"
     },
     {
@@ -2859,8 +3753,8 @@
       "line": 7,
       "price": 5.5,
       "bookie": "Picklebet",
-      "fairPrice": 3.46,
-      "probability": 0.259,
+      "fairPrice": 3.49,
+      "probability": 0.256,
       "legTier": "none"
     },
     {
@@ -2872,21 +3766,8 @@
       "line": 10,
       "price": 17,
       "bookie": "Ladbrokes",
-      "fairPrice": 9.63,
-      "probability": 0.104,
-      "legTier": "none"
-    },
-    {
-      "id": "3995-3pm-5",
-      "playerId": "3995",
-      "playerName": "Jrue Holiday",
-      "gameId": "401910089",
-      "market": "3pm",
-      "line": 5,
-      "price": 8.75,
-      "bookie": "Sportsbet",
-      "fairPrice": 7.72,
-      "probability": 0.127,
+      "fairPrice": 9.75,
+      "probability": 0.103,
       "legTier": "none"
     },
     {
@@ -2898,8 +3779,8 @@
       "line": 1,
       "price": 17,
       "bookie": "TABtouch",
-      "fairPrice": 15.18,
-      "probability": 0.054,
+      "fairPrice": 15.64,
+      "probability": 0.051,
       "legTier": "none"
     },
     {
@@ -2916,42 +3797,211 @@
       "legTier": "none"
     },
     {
-      "id": "3102530-ast-7",
-      "playerId": "3102530",
-      "playerName": "Jusuf Nurkic",
+      "id": "4683678-pts-20",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 20,
+      "price": 5.2,
+      "bookie": "Sportsbet",
+      "fairPrice": 4.71,
+      "probability": 0.212,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4683678-pts-25",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 25,
+      "price": 12,
+      "bookie": "Sportsbet",
+      "fairPrice": 8.29,
+      "probability": 0.121,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4683678-reb-3",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 3,
+      "price": 2.02,
+      "bookie": "Ladbrokes",
+      "fairPrice": 1.74,
+      "probability": 0.534,
+      "legTier": "none"
+    },
+    {
+      "id": "4683678-reb-5",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 5,
+      "price": 6.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 3.52,
+      "probability": 0.241,
+      "legTier": "none"
+    },
+    {
+      "id": "4683678-ast-3",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "ast",
+      "line": 3,
+      "price": 2.2,
+      "bookie": "Picklebet",
+      "fairPrice": 1.73,
+      "probability": 0.578,
+      "legTier": "none"
+    },
+    {
+      "id": "4683678-ast-5",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "ast",
+      "line": 5,
+      "price": 7.5,
+      "bookie": "Picklebet",
+      "fairPrice": 3.42,
+      "probability": 0.292,
+      "legTier": "none"
+    },
+    {
+      "id": "4683678-ast-7",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
       "gameId": "401910089",
       "market": "ast",
       "line": 7,
-      "price": 1.89,
-      "bookie": "Sportsbet",
-      "fairPrice": 1.65,
-      "probability": 0.607,
+      "price": 14,
+      "bookie": "Neds",
+      "fairPrice": 7.95,
+      "probability": 0.126,
       "legTier": "none"
     },
     {
-      "id": "3102530-ast-10",
-      "playerId": "3102530",
-      "playerName": "Jusuf Nurkic",
+      "id": "4683678-3pm-5",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "3pm",
+      "line": 5,
+      "price": 19,
+      "bookie": "Sportsbet",
+      "fairPrice": 10.57,
+      "probability": 0.066,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4683678-dd-1",
+      "playerId": "4683678",
+      "playerName": "Scoot Henderson",
+      "gameId": "401910089",
+      "market": "dd",
+      "line": 1,
+      "price": 41,
+      "bookie": "Bet Right",
+      "fairPrice": 20,
+      "probability": 0.032,
+      "legTier": "none"
+    },
+    {
+      "id": "4431736-pts-15",
+      "playerId": "4431736",
+      "playerName": "Toumani Camara",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 15,
+      "price": 2.97,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.48,
+      "probability": 0.402,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4431736-pts-20",
+      "playerId": "4431736",
+      "playerName": "Toumani Camara",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 20,
+      "price": 7.75,
+      "bookie": "Ladbrokes",
+      "fairPrice": 6.56,
+      "probability": 0.152,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4433627-pts-30",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 30,
+      "price": 6.25,
+      "bookie": "Betr",
+      "fairPrice": 5.51,
+      "probability": 0.181,
+      "legTier": "none"
+    },
+    {
+      "id": "4433627-ast-7",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
+      "gameId": "401910089",
+      "market": "ast",
+      "line": 7,
+      "price": 3.15,
+      "bookie": "TABtouch",
+      "fairPrice": 2.45,
+      "probability": 0.362,
+      "legTier": "none"
+    },
+    {
+      "id": "4433627-ast-10",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
       "gameId": "401910089",
       "market": "ast",
       "line": 10,
-      "price": 5,
-      "bookie": "PointsBet",
-      "fairPrice": 3.68,
-      "probability": 0.271,
+      "price": 10,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.74,
+      "probability": 0.148,
       "legTier": "none"
     },
     {
-      "id": "3102530-3pm-2",
-      "playerId": "3102530",
-      "playerName": "Jusuf Nurkic",
+      "id": "4433627-dd-1",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
       "gameId": "401910089",
-      "market": "3pm",
-      "line": 2,
-      "price": 3.35,
-      "bookie": "Ladbrokes",
-      "fairPrice": 3.1,
-      "probability": 0.323,
+      "market": "dd",
+      "line": 1,
+      "price": 11,
+      "bookie": "PointsBet",
+      "fairPrice": 6.89,
+      "probability": 0.145,
+      "legTier": "none"
+    },
+    {
+      "id": "4873138-pts-15",
+      "playerId": "4873138",
+      "playerName": "Ace Bailey",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 15,
+      "price": 1.96,
+      "bookie": "Sportsbet",
+      "fairPrice": 1.72,
+      "probability": 0.582,
       "legTier": "none"
     },
     {
@@ -2961,10 +4011,10 @@
       "gameId": "401910089",
       "market": "ast",
       "line": 3,
-      "price": 3.25,
+      "price": 3.2,
       "bookie": "TABtouch",
-      "fairPrice": 2.46,
-      "probability": 0.399,
+      "fairPrice": 2.65,
+      "probability": 0.352,
       "legTier": "none"
     },
     {
@@ -2976,9 +4026,100 @@
       "line": 5,
       "price": 9.5,
       "bookie": "Ladbrokes",
-      "fairPrice": 6.64,
-      "probability": 0.151,
+      "fairPrice": 7.29,
+      "probability": 0.137,
       "legTier": "none"
+    },
+    {
+      "id": "4873138-3pm-3",
+      "playerId": "4873138",
+      "playerName": "Ace Bailey",
+      "gameId": "401910089",
+      "market": "3pm",
+      "line": 3,
+      "price": 3.1,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.59,
+      "probability": 0.386,
+      "legTier": "none"
+    },
+    {
+      "id": "4397077-pts-10",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 10,
+      "price": 2.55,
+      "bookie": "PointsBet",
+      "fairPrice": 1.76,
+      "probability": 0.568,
+      "legTier": "none"
+    },
+    {
+      "id": "4397077-pts-15",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 15,
+      "price": 7.5,
+      "bookie": "PointsBet",
+      "fairPrice": 3.02,
+      "probability": 0.331,
+      "legTier": "none"
+    },
+    {
+      "id": "4397077-reb-10",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 10,
+      "price": 7,
+      "bookie": "TAB",
+      "fairPrice": 4.97,
+      "probability": 0.116,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4397077-dd-1",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "gameId": "401910089",
+      "market": "dd",
+      "line": 1,
+      "price": 9.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.85,
+      "probability": 0.146,
+      "legTier": "none"
+    },
+    {
+      "id": "5041955-reb-5",
+      "playerId": "5041955",
+      "playerName": "Darryn Peterson",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 5,
+      "price": 2,
+      "bookie": "Sportsbet",
+      "fairPrice": 1.77,
+      "probability": 0.522,
+      "legTier": "radiant"
+    },
+    {
+      "id": "5041955-reb-10",
+      "playerId": "5041955",
+      "playerName": "Darryn Peterson",
+      "gameId": "401910089",
+      "market": "reb",
+      "line": 10,
+      "price": 12,
+      "bookie": "Sportsbet",
+      "fairPrice": 8.67,
+      "probability": 0.03,
+      "legTier": "bronze"
     },
     {
       "id": "5041955-ast-7",
@@ -2989,8 +4130,8 @@
       "line": 7,
       "price": 7,
       "bookie": "TABtouch",
-      "fairPrice": 5.16,
-      "probability": 0.156,
+      "fairPrice": 5.68,
+      "probability": 0.127,
       "legTier": "none"
     },
     {
@@ -3003,98 +4144,20 @@
       "price": 23,
       "bookie": "PointsBet",
       "fairPrice": 20,
-      "probability": 0.003,
+      "probability": 0.01,
       "legTier": "none"
     },
     {
-      "id": "4433627-ast-5",
-      "playerId": "4433627",
-      "playerName": "Keyonte George",
+      "id": "4277919-pts-5",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
       "gameId": "401910089",
-      "market": "ast",
+      "market": "pts",
       "line": 5,
-      "price": 1.61,
-      "bookie": "TABtouch",
-      "fairPrice": 1.49,
-      "probability": 0.608,
-      "legTier": "none"
-    },
-    {
-      "id": "4433627-ast-7",
-      "playerId": "4433627",
-      "playerName": "Keyonte George",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 7,
-      "price": 3.15,
-      "bookie": "TABtouch",
-      "fairPrice": 2.35,
-      "probability": 0.391,
-      "legTier": "none"
-    },
-    {
-      "id": "4433627-ast-10",
-      "playerId": "4433627",
-      "playerName": "Keyonte George",
-      "gameId": "401910089",
-      "market": "ast",
-      "line": 10,
-      "price": 12,
+      "price": 1.48,
       "bookie": "PointsBet",
-      "fairPrice": 6.26,
-      "probability": 0.16,
-      "legTier": "none"
-    },
-    {
-      "id": "4433627-dd-1",
-      "playerId": "4433627",
-      "playerName": "Keyonte George",
-      "gameId": "401910089",
-      "market": "dd",
-      "line": 1,
-      "price": 10.5,
-      "bookie": "TABtouch",
-      "fairPrice": 7.01,
-      "probability": 0.143,
-      "legTier": "none"
-    },
-    {
-      "id": "4397077-pts-10",
-      "playerId": "4397077",
-      "playerName": "Jaxson Hayes",
-      "gameId": "401910089",
-      "market": "pts",
-      "line": 10,
-      "price": 2.52,
-      "bookie": "Sportsbet",
-      "fairPrice": 2.2,
-      "probability": 0.455,
-      "legTier": "none"
-    },
-    {
-      "id": "4397077-pts-15",
-      "playerId": "4397077",
-      "playerName": "Jaxson Hayes",
-      "gameId": "401910089",
-      "market": "pts",
-      "line": 15,
-      "price": 7,
-      "bookie": "Sportsbet",
-      "fairPrice": 6.01,
-      "probability": 0.162,
-      "legTier": "none"
-    },
-    {
-      "id": "4397077-reb-10",
-      "playerId": "4397077",
-      "playerName": "Jaxson Hayes",
-      "gameId": "401910089",
-      "market": "reb",
-      "line": 10,
-      "price": 7,
-      "bookie": "TAB",
-      "fairPrice": 6.26,
-      "probability": 0.052,
+      "fairPrice": 1.32,
+      "probability": 0.755,
       "legTier": "none"
     },
     {
@@ -3106,8 +4169,8 @@
       "line": 15,
       "price": 11,
       "bookie": "PointsBet",
-      "fairPrice": 9,
-      "probability": 0.111,
+      "fairPrice": 3.44,
+      "probability": 0.29,
       "legTier": "none"
     }
   ]

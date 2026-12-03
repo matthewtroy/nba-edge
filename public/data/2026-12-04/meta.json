@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T22:42:52.470Z",
-  "oddsLastPulled": "2026-12-03T22:42:01.352Z",
+  "lastUpdated": "2026-12-03T23:15:45.018Z",
+  "oddsLastPulled": "2026-12-03T23:14:46.945Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -20,8 +20,6 @@
     "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
-    "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
-    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
     "Felix Okpara (Washington Wizards): no redistribution reasons on slate legs",
@@ -40,54 +38,60 @@
     "Ja Morant q1ast 1+: last-10 Q1 0% vs model 24%"
   ],
   "modelSanityChecked": 58,
-  "modelSanityFailures": 3,
-  "formGuardExcludedCount": 253,
+  "modelSanityFailures": 11,
+  "formGuardExcludedCount": 221,
   "gameOddsPriceAge": {
-    "401910086": "Prices from 9:42 am",
-    "401910087": "Prices from 9:42 am",
-    "401910089": "Prices from 9:42 am"
+    "401910086": "Prices from 10:14 am",
+    "401910087": "Prices from 10:14 am",
+    "401910089": "Prices from 10:14 am"
   },
   "slateTipDate": "2026-12-04",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
+  "whatChanged": [
+    "Svi Mykhailiuk out → Keyonte George boards",
+    "Lauri Markkanen out → Jaxson Hayes boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_05_30PM.pdf",
-    "reportTime": "2026-12-03T22:30:00.000Z",
-    "rowsParsed": 38,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_00PM.pdf",
+    "reportTime": "2026-12-03T23:00:00.000Z",
+    "rowsParsed": 44,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 225,
-      "priced": 163
+      "total": 208,
+      "priced": 161
     },
     "reb": {
-      "total": 192,
-      "priced": 136
+      "total": 195,
+      "priced": 139
     },
     "ast": {
-      "total": 144,
-      "priced": 95
+      "total": 130,
+      "priced": 90
     },
     "3pm": {
-      "total": 193,
-      "priced": 153
-    },
-    "dd": {
-      "total": 36,
-      "priced": 36
+      "total": 168,
+      "priced": 134
     },
     "q1reb": {
       "total": 29,
       "priced": 0
+    },
+    "dd": {
+      "total": 37,
+      "priced": 36
     },
     "td": {
       "total": 15,
       "priced": 15
     }
   },
+  "gateViolations": [
+    "Best SGM: Jusuf Nurkic projected 19 min (<24)"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-03T22:42:52.528Z",
+    "ranAt": "2026-12-03T23:15:45.107Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -121,16 +125,16 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "14 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "15 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
   "officialCard": {
-    "lockedAt": "2026-12-03T22:42:01.352Z",
+    "lockedAt": "2026-12-03T23:14:46.945Z",
     "publishedAt": "2026-12-03T11:32:59.775Z",
-    "republishedAt": "2026-12-03T22:42:01.352Z",
+    "republishedAt": "2026-12-03T23:14:46.945Z",
     "slateDate": "2026-12-04",
-    "bookie": ""
+    "bookie": "Sportsbet"
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 10:32pm",

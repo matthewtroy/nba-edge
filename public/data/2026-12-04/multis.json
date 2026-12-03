@@ -1,35 +1,86 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Only 0 legs meet Main Play rules (need 3; angle, $1.50+, strength then price vs fair)"
+      "legs": [
+        "5041955-reb-5",
+        "4711294-pts-20",
+        "4397189-3pm-4"
+      ],
+      "combinedProbability": 0.059218812,
+      "combinedFairPrice": 16.89,
+      "combinedTakeAt": 18.24,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 18.82,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 18.82,
+      "bookieTotals": {
+        "Sportsbet": 18.82,
+        "TABtouch": 15.52,
+        "Ladbrokes": 16.56,
+        "Neds": 16.56,
+        "PointsBet": 16.38,
+        "Unibet": 15.2,
+        "Betr": 15,
+        "Picklebet": 16.94,
+        "Bet Right": 16.94
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
-    },
+      "legs": [
+        "5041955-reb-5"
+      ],
+      "combinedProbability": 0.522,
+      "combinedFairPrice": 1.92,
+      "combinedTakeAt": 2.07,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2,
+      "bookieTotals": {
+        "Sportsbet": 2,
+        "TABtouch": 1.91,
+        "Ladbrokes": 1.92,
+        "Neds": 1.92,
+        "PointsBet": 1.95,
+        "Unibet": 1.88,
+        "Betr": 1.87,
+        "Picklebet": 1.94,
+        "Bet Right": 1.94
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Darryn Peterson Over 4.5 reb @ Sportsbet: no higher rung; Matas Buzelis Over 19.5 pts @ Sportsbet: next rung offered (1); Jalen Smith Over 3.5 3PM @ Sportsbet: next rung offered (1))"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool =0; missing @ Sportsbet: WAS @ MIA, CLE @ CHI, UTA @ POR)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
+      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool Ladbrokes=2; missing @ Ladbrokes: WAS @ MIA)"
     },
     {
       "type": "longshot",
       "label": "Longshot",
       "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Jusuf Nurkic projected 19 min (<24) (legs: Darryn Peterson Over 4.5 reb, Jusuf Nurkic Over 6.5 ast)",
+      "players": [
+        "Darryn Peterson",
+        "Jusuf Nurkic"
+      ]
     },
     {
       "type": "q1Multi",
