@@ -298,6 +298,28 @@ export function formatHeadlineAbsence(input: {
   return `${absent} out: ${ben} ${avg.toFixed(1)} ${label}, ${mins.toFixed(0)} min in ${input.without.length} games without him (season ${season.toFixed(1)})`;
 }
 
+function meanUsage(games: PlayerGameLog[]): number {
+  if (!games.length) return 0;
+  return games.reduce((s, g) => s + (g.fga ?? 0) + 0.44 * (g.fta ?? 0), 0) / games.length;
+}
+
+function meanAttempts(games: PlayerGameLog[], key: "fg3a"): number {
+  if (!games.length) return 0;
+  return games.reduce((s, g) => s + (g[key] ?? 0), 0) / games.length;
+}
+
+/** A quoted with/without pair that rounds to the same tenth is not a lift. */
+function numbersLift(withoutAvg: number, baseAvg: number): boolean {
+  return withoutAvg > baseAvg && withoutAvg.toFixed(1) !== baseAvg.toFixed(1);
+}
+
+export function absenceHeadlineIsFlat(snippet: string): boolean {
+  const match = snippet.match(
+    /(\d+\.\d+) (?:pts|reb|ast|3pm),[\s\S]*\(season (\d+\.\d+)\)/
+  );
+  return !!match && match[1] === match[2];
+}
+
 function teammateLogsFor(
   playerId: string,
   teamId: string,
@@ -489,11 +511,43 @@ export function statMatchedAngles(input: {
       baseline: input.baseline,
       stat,
     });
+  const usageLine = () => {
+    const absent = playerLastName(input.absentName);
+    const ben = playerLastName(input.beneficiaryName);
+    const mins = meanStat(input.without, "minutes");
+    const uw = meanUsage(input.without);
+    const ub = meanUsage(input.baseline);
+    return `${absent} out: ${ben} usage ${uw.toFixed(1)} (season ${ub.toFixed(1)}), ${mins.toFixed(0)} min in ${input.without.length} games without him`;
+  };
+  const threePointAttemptLine = () => {
+    const absent = playerLastName(input.absentName);
+    const ben = playerLastName(input.beneficiaryName);
+    const mins = meanStat(input.without, "minutes");
+    const aw = meanAttempts(input.without, "fg3a");
+    const ab = meanAttempts(input.baseline, "fg3a");
+    return `${absent} out: ${ben} 3PA ${aw.toFixed(1)} (season ${ab.toFixed(1)}), ${mins.toFixed(0)} min in ${input.without.length} games without him`;
+  };
+  const keep = (angle: StatMatchedAngle): StatMatchedAngle | null => {
+    const field = angle.market === "3pm" ? "threes" : angle.market;
+    if (numbersLift(meanStat(input.without, field), meanStat(input.baseline, field))) {
+      return { ...angle, headline: headlineFor(angle.market) };
+    }
+    if (angle.market === "ast" || angle.market === "pts") {
+      if (numbersLift(meanUsage(input.without), meanUsage(input.baseline))) {
+        return { ...angle, headline: usageLine() };
+      }
+    }
+    if (angle.market === "3pm" && numbersLift(meanAttempts(input.without, "fg3a"), meanAttempts(input.baseline, "fg3a"))) {
+      return { ...angle, headline: threePointAttemptLine() };
+    }
+    return null;
+  };
   if (!input.lifts) {
     if ((input.withSample ?? 0) > 0) return [];
     const stat = headlineAbsenceMarket(input.headline);
     if (!stat) return [];
-    return [{ play: "R1", market: stat, headline: input.headline }];
+    const angle = keep({ play: "R1", market: stat, headline: input.headline });
+    return angle ? [angle] : [];
   }
   const lifts = input.lifts;
   const out: StatMatchedAngle[] = [];
@@ -519,7 +573,10 @@ export function statMatchedAngles(input: {
       out.push({ play, market: headlineStat, headline: input.headline });
     }
   }
-  return out;
+  return out.flatMap((angle) => {
+    const kept = keep(angle);
+    return kept ? [kept] : [];
+  });
 }
 
 export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, market?: PickLeg["market"]): string {
@@ -844,6 +901,7 @@ export function enrichAbsencePlaybookReasons(
     const m = metaByPlayer.get(leg.playerId);
     if (!m?.reasonSnippet) continue;
     const quoted = m.volumeLine ?? m.reasonSnippet;
+    if (absenceHeadlineIsFlat(quoted)) continue;
     const quotedStat = headlineAbsenceMarket(quoted);
     if (quotedStat && quotedStat !== leg.market) continue;
     if (!leg.reasons.some((r) => (typeof r === "string" ? r : r.text) === quoted)) {
@@ -872,7 +930,7 @@ export function applyRankedAbsenceHeadlines(
 ): void {
   for (const leg of picks) {
     const snippet = metaByPlayer.get(leg.playerId)?.reasonSnippet;
-    if (!snippet) continue;
+    if (!snippet || absenceHeadlineIsFlat(snippet)) continue;
     const stat = headlineAbsenceMarket(snippet);
     if (stat && leg.market !== stat) continue;
     if (leg.reasonLine?.includes(snippet)) continue;

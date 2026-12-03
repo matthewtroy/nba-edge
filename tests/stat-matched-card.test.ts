@@ -120,6 +120,37 @@ describe("stat-matched card", () => {
     expect(bestPlayForPick(reb, situations)).toBeNull();
   });
 
+  it("drops an ast tag when the with and without numbers match and usage did not lift", () => {
+    const row = (id: string, fga: number) =>
+      game({ gameId: id, ast: 11, fga, fta: 0, minutes: 20, pts: 10, reb: 8 });
+    const angles = statMatchedAngles({
+      lifts: null,
+      headline: "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)",
+      without: [row("w0", 6), row("w1", 6), row("w2", 6)],
+      baseline: [row("b0", 6), row("b1", 6), row("b2", 6)],
+      absentName: "Lauri Markkanen",
+      beneficiaryName: "Jusuf Nurkic",
+      withSample: 0,
+    });
+    expect(angles).toEqual([]);
+  });
+
+  it("names both usage numbers when assists are flat and usage lifted", () => {
+    const row = (id: string, fga: number) =>
+      game({ gameId: id, ast: 11, fga, fta: 0, minutes: 20, pts: 10, reb: 8 });
+    const angles = statMatchedAngles({
+      lifts: null,
+      headline: "Markkanen out: Nurkic 11.0 ast, 20 min in 3 games without him (season 11.0)",
+      without: [row("w0", 9), row("w1", 9), row("w2", 9)],
+      baseline: [row("b0", 4), row("b1", 4), row("b2", 4)],
+      absentName: "Lauri Markkanen",
+      beneficiaryName: "Jusuf Nurkic",
+      withSample: 0,
+    });
+    expect(angles.map((a) => a.market)).toEqual(["ast"]);
+    expect(angles[0]?.headline).toMatch(/usage 9\.0 \(season 4\.0\)/);
+  });
+
   it("lets Nurkic ast 7+ through the minutes gates as a capped projected starter", () => {
     const nurkic = leg({});
     expect(cappedStarterProductionOk(nurkic)).toBe(true);

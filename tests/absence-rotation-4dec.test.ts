@@ -8,7 +8,6 @@ import {
   detectEngineAbsenceSituations,
 } from "../lib/absence-angle-engine";
 import { passesAbsenceRotationGate, qualifiesStarter } from "../lib/starter-eligibility";
-import { gateLineViolation, mainPlayStructuralOk } from "../lib/main-play-eligibility";
 import {
   confirmedLineupMisses,
   projectTeamStarters,
@@ -160,7 +159,9 @@ describe("4 Dec absence rotation", () => {
     expect(headline(GIDDEY, "ast")).toMatch(/Powell out: Giddey 12\.3 ast, 31 min in 6 games without him \(season 8\.0\)/);
     expect(headline(BUZELIS)).toMatch(/Powell out: Buzelis/);
     expect(headline(SCOOT)).toMatch(/Lillard out: Henderson/);
-    expect(headline(NURKIC)).toMatch(/Markkanen out: Nurkic|Jackson out: Nurkic/);
+    const nurkic = headline(NURKIC, "ast");
+    expect(nurkic).not.toMatch(/11\.0 ast,.*\(season 11\.0\)/);
+    if (nurkic) expect(nurkic).toMatch(/usage \d+\.\d+ \(season \d+\.\d+\)/);
 
     const profiles: PlayerProfile[] = players.map((p) => ({
       id: p.id,
@@ -201,16 +202,7 @@ describe("4 Dec absence rotation", () => {
     expect(adjusted.get(BUZELIS)!.minutes).toBeGreaterThan(beforeBuzelisMin);
     expect(adjusted.get(NURKIC)!.ast).toBe(beforeNurkic);
 
-    const nurkicSituations = situations.filter((s) => s.beneficiaryPlayerIds.includes(NURKIC));
-    expect(nurkicSituations.some((s) => s.play === "R1" || s.play === "R4" || s.play === "R2")).toBe(true);
-    const nurkicLeg = legFor(player(NURKIC), "ast", 7);
-    nurkicLeg.starter = false;
-    nurkicLeg.starterEligible = false;
-    nurkicLeg.tags = [`playbook:${nurkicSituations[0]!.play}`];
-    expect(mainPlayStructuralOk(nurkicLeg)).toBe(true);
-    expect(gateLineViolation(nurkicLeg, false, { mainPlay: true })).toBeNull();
-    const shortPrice = { ...nurkicLeg, bestPrice: nurkicLeg.fairPrice * 1.05 };
-    expect(mainPlayStructuralOk(shortPrice)).toBe(false);
+    expect(situations.filter((s) => s.beneficiaryPlayerIds.includes(NURKIC))).toEqual([]);
   });
 
   it("projects Giddey from the last game he played with starter flags", () => {

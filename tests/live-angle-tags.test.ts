@@ -53,8 +53,8 @@ describe("live angle tags", () => {
     expect(giddey?.tags.some((t) => t.startsWith("playbook:"))).toBe(true);
     expect(buzelis?.reasonLine).toMatch(/Powell/);
     expect(buzelis?.tags.some((t) => t.startsWith("playbook:"))).toBe(true);
-    expect(nurkic?.reasonLine).toMatch(/Markkanen/);
-    expect(nurkic?.tags.some((t) => t.startsWith("playbook:"))).toBe(true);
+    expect(nurkic?.tags.some((t) => t.startsWith("playbook:"))).toBe(false);
+    expect(nurkic?.reasonLine ?? "").not.toMatch(/11\.0 ast,.*season 11\.0/);
     expect(scoot?.reasonLine).toMatch(/Lillard/);
     expect(scoot?.tags.some((t) => t.startsWith("playbook:"))).toBe(true);
     expect(tagged(picks).length).toBeGreaterThan(20);
