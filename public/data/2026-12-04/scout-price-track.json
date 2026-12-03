@@ -1,0 +1,985 @@
+{
+  "version": 1,
+  "slateDate": "2026-12-04",
+  "legs": {
+    "3899664-pts-5": {
+      "legId": "3899664-pts-5"
+    },
+    "3899664-reb-3": {
+      "legId": "3899664-reb-3"
+    },
+    "3899664-reb-5": {
+      "legId": "3899664-reb-5"
+    },
+    "3899664-ast-3": {
+      "legId": "3899664-ast-3"
+    },
+    "3899664-3pm-1": {
+      "legId": "3899664-3pm-1"
+    },
+    "3899664-3pm-2": {
+      "legId": "3899664-3pm-2"
+    },
+    "3899664-3pm-3": {
+      "legId": "3899664-3pm-3"
+    },
+    "2528210-ast-3": {
+      "legId": "2528210-ast-3"
+    },
+    "2528210-3pm-1": {
+      "legId": "2528210-3pm-1"
+    },
+    "2528210-3pm-2": {
+      "legId": "2528210-3pm-2"
+    },
+    "5104155-pts-5": {
+      "legId": "5104155-pts-5",
+      "firstScoutPrice": 1.36,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.36,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-pts-10": {
+      "legId": "5104155-pts-10",
+      "firstScoutPrice": 3.1,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.1,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-pts-15": {
+      "legId": "5104155-pts-15"
+    },
+    "5104155-reb-3": {
+      "legId": "5104155-reb-3",
+      "firstScoutPrice": 1.45,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.45,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-reb-5": {
+      "legId": "5104155-reb-5",
+      "firstScoutPrice": 2.9,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.9,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-reb-7": {
+      "legId": "5104155-reb-7",
+      "firstScoutPrice": 7.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 7.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-reb-10": {
+      "legId": "5104155-reb-10"
+    },
+    "5104155-ast-3": {
+      "legId": "5104155-ast-3",
+      "firstScoutPrice": 8.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 8.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-3pm-1": {
+      "legId": "5104155-3pm-1",
+      "firstScoutPrice": 1.36,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.36,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-3pm-2": {
+      "legId": "5104155-3pm-2",
+      "firstScoutPrice": 2.7,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.7,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-3pm-3": {
+      "legId": "5104155-3pm-3",
+      "firstScoutPrice": 7,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 7,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5104155-3pm-4": {
+      "legId": "5104155-3pm-4"
+    },
+    "5104155-q1reb-1": {
+      "legId": "5104155-q1reb-1"
+    },
+    "5238230-pts-5": {
+      "legId": "5238230-pts-5"
+    },
+    "5238230-pts-10": {
+      "legId": "5238230-pts-10"
+    },
+    "5238230-pts-15": {
+      "legId": "5238230-pts-15"
+    },
+    "5238230-reb-3": {
+      "legId": "5238230-reb-3"
+    },
+    "5238230-reb-5": {
+      "legId": "5238230-reb-5"
+    },
+    "5238230-ast-3": {
+      "legId": "5238230-ast-3"
+    },
+    "5238230-3pm-1": {
+      "legId": "5238230-3pm-1"
+    },
+    "5238230-3pm-2": {
+      "legId": "5238230-3pm-2"
+    },
+    "5238230-3pm-3": {
+      "legId": "5238230-3pm-3"
+    },
+    "5238230-3pm-4": {
+      "legId": "5238230-3pm-4"
+    },
+    "6609-pts-5": {
+      "legId": "6609-pts-5"
+    },
+    "6609-reb-3": {
+      "legId": "6609-reb-3"
+    },
+    "6609-reb-5": {
+      "legId": "6609-reb-5"
+    },
+    "6609-ast-3": {
+      "legId": "6609-ast-3"
+    },
+    "6609-ast-5": {
+      "legId": "6609-ast-5"
+    },
+    "6609-3pm-1": {
+      "legId": "6609-3pm-1",
+      "firstScoutPrice": 3.75,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.75,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6609-3pm-2": {
+      "legId": "6609-3pm-2"
+    },
+    "6609-3pm-3": {
+      "legId": "6609-3pm-3"
+    },
+    "6609-3pm-4": {
+      "legId": "6609-3pm-4"
+    },
+    "4845374-pts-5": {
+      "legId": "4845374-pts-5"
+    },
+    "4845374-reb-3": {
+      "legId": "4845374-reb-3"
+    },
+    "4845374-ast-3": {
+      "legId": "4845374-ast-3"
+    },
+    "4845374-ast-5": {
+      "legId": "4845374-ast-5"
+    },
+    "4845374-3pm-1": {
+      "legId": "4845374-3pm-1"
+    },
+    "4845374-3pm-2": {
+      "legId": "4845374-3pm-2"
+    },
+    "4845374-3pm-3": {
+      "legId": "4845374-3pm-3"
+    },
+    "4845374-3pm-4": {
+      "legId": "4845374-3pm-4"
+    },
+    "5160992-pts-5": {
+      "legId": "5160992-pts-5",
+      "firstScoutPrice": 1.2,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.2,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-pts-10": {
+      "legId": "5160992-pts-10",
+      "firstScoutPrice": 2.15,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.15,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-pts-15": {
+      "legId": "5160992-pts-15",
+      "firstScoutPrice": 6.4,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 6.4,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-pts-20": {
+      "legId": "5160992-pts-20"
+    },
+    "5160992-reb-5": {
+      "legId": "5160992-reb-5",
+      "firstScoutPrice": 1.44,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.44,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-reb-7": {
+      "legId": "5160992-reb-7",
+      "firstScoutPrice": 2.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-reb-10": {
+      "legId": "5160992-reb-10",
+      "firstScoutPrice": 6.2,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 6.2,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-reb-13": {
+      "legId": "5160992-reb-13",
+      "firstScoutPrice": 34,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 34,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-reb-15": {
+      "legId": "5160992-reb-15"
+    },
+    "5160992-ast-3": {
+      "legId": "5160992-ast-3",
+      "firstScoutPrice": 7.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 7.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-3pm-1": {
+      "legId": "5160992-3pm-1",
+      "firstScoutPrice": 1.53,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.53,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-3pm-2": {
+      "legId": "5160992-3pm-2",
+      "firstScoutPrice": 3.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-3pm-3": {
+      "legId": "5160992-3pm-3",
+      "firstScoutPrice": 8.75,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 8.75,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5160992-3pm-4": {
+      "legId": "5160992-3pm-4"
+    },
+    "5160992-3pm-5": {
+      "legId": "5160992-3pm-5"
+    },
+    "5160992-q1reb-1": {
+      "legId": "5160992-q1reb-1"
+    },
+    "5142718-pts-10": {
+      "legId": "5142718-pts-10",
+      "firstScoutPrice": 1.12,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.12,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-pts-15": {
+      "legId": "5142718-pts-15",
+      "firstScoutPrice": 1.53,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.53,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-pts-20": {
+      "legId": "5142718-pts-20",
+      "firstScoutPrice": 2.65,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.65,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-reb-5": {
+      "legId": "5142718-reb-5",
+      "firstScoutPrice": 1.26,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.26,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-reb-7": {
+      "legId": "5142718-reb-7",
+      "firstScoutPrice": 1.92,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.92,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-reb-10": {
+      "legId": "5142718-reb-10",
+      "firstScoutPrice": 4.25,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 4.25,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-reb-13": {
+      "legId": "5142718-reb-13",
+      "firstScoutPrice": 34,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 34,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-reb-15": {
+      "legId": "5142718-reb-15"
+    },
+    "5142718-ast-3": {
+      "legId": "5142718-ast-3",
+      "firstScoutPrice": 1.48,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.48,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-ast-5": {
+      "legId": "5142718-ast-5",
+      "firstScoutPrice": 3.05,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.05,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-ast-7": {
+      "legId": "5142718-ast-7",
+      "firstScoutPrice": 8,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 8,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-3pm-1": {
+      "legId": "5142718-3pm-1",
+      "firstScoutPrice": 1.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-3pm-2": {
+      "legId": "5142718-3pm-2",
+      "firstScoutPrice": 2.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-3pm-3": {
+      "legId": "5142718-3pm-3",
+      "firstScoutPrice": 5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5142718-3pm-4": {
+      "legId": "5142718-3pm-4"
+    },
+    "5142718-q1reb-1": {
+      "legId": "5142718-q1reb-1"
+    },
+    "5174563-pts-10": {
+      "legId": "5174563-pts-10",
+      "firstScoutPrice": 1.22,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.22,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-pts-15": {
+      "legId": "5174563-pts-15",
+      "firstScoutPrice": 1.68,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.68,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-pts-20": {
+      "legId": "5174563-pts-20",
+      "firstScoutPrice": 3.1,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.1,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-pts-25": {
+      "legId": "5174563-pts-25",
+      "firstScoutPrice": 7.75,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 7.75,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-reb-3": {
+      "legId": "5174563-reb-3",
+      "firstScoutPrice": 1.17,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.17,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-reb-5": {
+      "legId": "5174563-reb-5",
+      "firstScoutPrice": 1.92,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.92,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-reb-7": {
+      "legId": "5174563-reb-7",
+      "firstScoutPrice": 3.45,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.45,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-reb-10": {
+      "legId": "5174563-reb-10"
+    },
+    "5174563-ast-3": {
+      "legId": "5174563-ast-3",
+      "firstScoutPrice": 1.26,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.26,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-ast-5": {
+      "legId": "5174563-ast-5",
+      "firstScoutPrice": 2.2,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.2,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-ast-7": {
+      "legId": "5174563-ast-7",
+      "firstScoutPrice": 4.6,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 4.6,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-3pm-1": {
+      "legId": "5174563-3pm-1",
+      "firstScoutPrice": 1.07,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.07,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-3pm-2": {
+      "legId": "5174563-3pm-2",
+      "firstScoutPrice": 1.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-3pm-3": {
+      "legId": "5174563-3pm-3",
+      "firstScoutPrice": 2.4,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.4,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-3pm-4": {
+      "legId": "5174563-3pm-4",
+      "firstScoutPrice": 4.4,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 4.4,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-3pm-5": {
+      "legId": "5174563-3pm-5",
+      "firstScoutPrice": 9,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 9,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "5174563-q1reb-1": {
+      "legId": "5174563-q1reb-1"
+    },
+    "4277905-pts-5": {
+      "legId": "4277905-pts-5",
+      "firstScoutPrice": 1.05,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.05,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-pts-10": {
+      "legId": "4277905-pts-10",
+      "firstScoutPrice": 1.12,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.12,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-pts-15": {
+      "legId": "4277905-pts-15",
+      "firstScoutPrice": 1.53,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.53,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-pts-20": {
+      "legId": "4277905-pts-20",
+      "firstScoutPrice": 2.6,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.6,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-pts-25": {
+      "legId": "4277905-pts-25",
+      "firstScoutPrice": 6,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 6,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-reb-3": {
+      "legId": "4277905-reb-3",
+      "firstScoutPrice": 2.1,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.1,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-reb-5": {
+      "legId": "4277905-reb-5",
+      "firstScoutPrice": 10,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 10,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-reb-7": {
+      "legId": "4277905-reb-7"
+    },
+    "4277905-ast-3": {
+      "legId": "4277905-ast-3",
+      "firstScoutPrice": 1.05,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.05,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-ast-5": {
+      "legId": "4277905-ast-5",
+      "firstScoutPrice": 1.03,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.03,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-ast-7": {
+      "legId": "4277905-ast-7",
+      "firstScoutPrice": 1.32,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.32,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-ast-10": {
+      "legId": "4277905-ast-10",
+      "firstScoutPrice": 2.8,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.8,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-ast-13": {
+      "legId": "4277905-ast-13",
+      "firstScoutPrice": 13,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 13,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-3pm-1": {
+      "legId": "4277905-3pm-1",
+      "firstScoutPrice": 1.02,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.02,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-3pm-2": {
+      "legId": "4277905-3pm-2",
+      "firstScoutPrice": 1.35,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.35,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-3pm-3": {
+      "legId": "4277905-3pm-3",
+      "firstScoutPrice": 1.95,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.95,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-3pm-4": {
+      "legId": "4277905-3pm-4",
+      "firstScoutPrice": 3.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277905-3pm-5": {
+      "legId": "4277905-3pm-5",
+      "firstScoutPrice": 6.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 6.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-pts-15": {
+      "legId": "6583-pts-15",
+      "firstScoutPrice": 1.11,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.11,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-pts-20": {
+      "legId": "6583-pts-20",
+      "firstScoutPrice": 1.44,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.44,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-pts-25": {
+      "legId": "6583-pts-25",
+      "firstScoutPrice": 2.2,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.2,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-pts-30": {
+      "legId": "6583-pts-30",
+      "firstScoutPrice": 4.2,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 4.2,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-pts-35": {
+      "legId": "6583-pts-35",
+      "firstScoutPrice": 10.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 10.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-reb-5": {
+      "legId": "6583-reb-5",
+      "firstScoutPrice": 1.11,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.11,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-reb-7": {
+      "legId": "6583-reb-7",
+      "firstScoutPrice": 1.16,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.16,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-reb-10": {
+      "legId": "6583-reb-10",
+      "firstScoutPrice": 1.83,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.83,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-reb-13": {
+      "legId": "6583-reb-13",
+      "firstScoutPrice": 5.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 5.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-reb-15": {
+      "legId": "6583-reb-15",
+      "firstScoutPrice": 10.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 10.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-ast-3": {
+      "legId": "6583-ast-3",
+      "firstScoutPrice": 2.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-ast-5": {
+      "legId": "6583-ast-5",
+      "firstScoutPrice": 8.75,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 8.75,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-ast-7": {
+      "legId": "6583-ast-7"
+    },
+    "6583-3pm-1": {
+      "legId": "6583-3pm-1",
+      "firstScoutPrice": 1.91,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.91,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-3pm-2": {
+      "legId": "6583-3pm-2",
+      "firstScoutPrice": 5.4,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 5.4,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "6583-3pm-3": {
+      "legId": "6583-3pm-3"
+    },
+    "6583-q1reb-3": {
+      "legId": "6583-q1reb-3"
+    },
+    "4066650-pts-5": {
+      "legId": "4066650-pts-5"
+    },
+    "4066650-pts-10": {
+      "legId": "4066650-pts-10"
+    },
+    "4066650-reb-3": {
+      "legId": "4066650-reb-3"
+    },
+    "4066650-reb-5": {
+      "legId": "4066650-reb-5"
+    },
+    "4066650-reb-7": {
+      "legId": "4066650-reb-7"
+    },
+    "4066650-ast-3": {
+      "legId": "4066650-ast-3"
+    },
+    "4066650-ast-5": {
+      "legId": "4066650-ast-5"
+    },
+    "4066650-ast-7": {
+      "legId": "4066650-ast-7"
+    },
+    "4066650-3pm-1": {
+      "legId": "4066650-3pm-1"
+    },
+    "4066650-3pm-2": {
+      "legId": "4066650-3pm-2"
+    },
+    "5044385-pts-5": {
+      "legId": "5044385-pts-5"
+    },
+    "5044385-reb-5": {
+      "legId": "5044385-reb-5"
+    },
+    "5044385-ast-3": {
+      "legId": "5044385-ast-3"
+    },
+    "3992-pts-5": {
+      "legId": "3992-pts-5"
+    },
+    "3992-pts-10": {
+      "legId": "3992-pts-10",
+      "firstScoutPrice": 1.1,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.1,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-15": {
+      "legId": "3992-pts-15",
+      "firstScoutPrice": 1.17,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.17,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-20": {
+      "legId": "3992-pts-20",
+      "firstScoutPrice": 1.58,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.58,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-25": {
+      "legId": "3992-pts-25",
+      "firstScoutPrice": 2.55,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.55,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-30": {
+      "legId": "3992-pts-30",
+      "firstScoutPrice": 5.4,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 5.4,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-35": {
+      "legId": "3992-pts-35",
+      "firstScoutPrice": 15,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 15,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-pts-40": {
+      "legId": "3992-pts-40",
+      "firstScoutPrice": 41,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 41,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-reb-3": {
+      "legId": "3992-reb-3",
+      "firstScoutPrice": 1.09,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.09,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-reb-5": {
+      "legId": "3992-reb-5",
+      "firstScoutPrice": 1.57,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.57,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-reb-7": {
+      "legId": "3992-reb-7",
+      "firstScoutPrice": 2.7,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 2.7,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-reb-10": {
+      "legId": "3992-reb-10",
+      "firstScoutPrice": 8,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 8,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-ast-3": {
+      "legId": "3992-ast-3"
+    },
+    "3992-ast-5": {
+      "legId": "3992-ast-5",
+      "firstScoutPrice": 1.09,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.09,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-ast-7": {
+      "legId": "3992-ast-7",
+      "firstScoutPrice": 1.46,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.46,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-ast-10": {
+      "legId": "3992-ast-10",
+      "firstScoutPrice": 3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-ast-13": {
+      "legId": "3992-ast-13"
+    },
+    "3992-3pm-1": {
+      "legId": "3992-3pm-1",
+      "firstScoutPrice": 1.01,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.01,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-3pm-2": {
+      "legId": "3992-3pm-2",
+      "firstScoutPrice": 1.3,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.3,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-3pm-5": {
+      "legId": "3992-3pm-5",
+      "firstScoutPrice": 5.6,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 5.6,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "3992-q1reb-1": {
+      "legId": "3992-q1reb-1"
+    },
+    "3992-q1reb-3": {
+      "legId": "3992-q1reb-3"
+    },
+    "5177362-reb-3": {
+      "legId": "5177362-reb-3"
+    },
+    "4703889-3pm-2": {
+      "legId": "4703889-3pm-2"
+    },
+    "4066211-pts-5": {
+      "legId": "4066211-pts-5",
+      "firstScoutPrice": 1.5,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.5,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4066211-reb-3": {
+      "legId": "4066211-reb-3"
+    },
+    "4066211-reb-5": {
+      "legId": "4066211-reb-5"
+    },
+    "4706557-pts-5": {
+      "legId": "4706557-pts-5"
+    },
+    "4706557-3pm-1": {
+      "legId": "4706557-3pm-1"
+    },
+    "4277919-pts-5": {
+      "legId": "4277919-pts-5",
+      "firstScoutPrice": 1.48,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.48,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277919-pts-15": {
+      "legId": "4277919-pts-15",
+      "firstScoutPrice": 11,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 11,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277919-reb-3": {
+      "legId": "4277919-reb-3"
+    },
+    "4277919-reb-5": {
+      "legId": "4277919-reb-5"
+    },
+    "4277919-reb-7": {
+      "legId": "4277919-reb-7",
+      "firstScoutPrice": 1.87,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 1.87,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277919-reb-10": {
+      "legId": "4277919-reb-10",
+      "firstScoutPrice": 3.7,
+      "firstScoutAt": "2026-12-03T06:33:10.963Z",
+      "lastScoutPrice": 3.7,
+      "lastScoutAt": "2026-12-03T06:33:10.963Z"
+    },
+    "4277919-reb-13": {
+      "legId": "4277919-reb-13"
+    },
+    "4277919-ast-3": {
+      "legId": "4277919-ast-3"
+    },
+    "4683766-pts-5": {
+      "legId": "4683766-pts-5"
+    },
+    "4683766-reb-3": {
+      "legId": "4683766-reb-3"
+    },
+    "4683766-reb-5": {
+      "legId": "4683766-reb-5"
+    },
+    "4683766-ast-3": {
+      "legId": "4683766-ast-3"
+    },
+    "4683766-ast-5": {
+      "legId": "4683766-ast-5"
+    },
+    "4683766-3pm-1": {
+      "legId": "4683766-3pm-1"
+    }
+  },
+  "updatedAt": "2026-12-03T06:33:10.963Z"
+}

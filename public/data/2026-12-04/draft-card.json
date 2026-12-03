@@ -1,0 +1,912 @@
+{
+  "lockedAt": "2026-12-03T06:33:10.963Z",
+  "slateDate": "2026-12-04",
+  "bookie": "",
+  "legSnapshots": {},
+  "multis": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "No bookie with 2+ main legs in pool (best Ladbrokes=1)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No 1–2 leg Double Up @ $1.8–$2.2 (pool best Ladbrokes=1, range-cands 0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool Ladbrokes=4; missing @ Ladbrokes: CLE @ CHI, UTA @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
+    }
+  ],
+  "whatChanged": [
+    "Reece Beekman out → Bilal Coulibaly boards"
+  ],
+  "injuries": [
+    {
+      "playerId": "5044385",
+      "playerName": "Leonard Miller",
+      "teamId": "4",
+      "teamName": "Chicago Bulls",
+      "gameId": "401910087",
+      "status": "Probable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "2595516",
+      "playerName": "Norman Powell",
+      "teamId": "4",
+      "teamName": "Chicago Bulls",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "5095151",
+      "playerName": "Caleb Wilson",
+      "teamId": "4",
+      "teamName": "Chicago Bulls",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "teamId": "5",
+      "teamName": "Cleveland Cavaliers",
+      "gameId": "401910087",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4702134",
+      "playerName": "Norchad Omier",
+      "teamId": "5",
+      "teamName": "Cleveland Cavaliers",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "3992",
+          "playerName": "James Harden",
+          "stat": "ast",
+          "delta": 1.6
+        }
+      ]
+    },
+    {
+      "playerId": "5106268",
+      "playerName": "Nae'Qwan Tomlin",
+      "teamId": "5",
+      "teamName": "Cleveland Cavaliers",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4432158",
+      "playerName": "Evan Mobley",
+      "teamId": "5",
+      "teamName": "Cleveland Cavaliers",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4706557",
+      "playerName": "Chris Youngblood",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4066211",
+      "playerName": "Robert Williams III",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Questionable",
+      "source": "ESPN",
+      "updatedAt": "2026-12-03T01:18Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "5217746",
+      "playerName": "Yang Hansen",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-03T01:15Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "6606",
+      "playerName": "Damian Lillard",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4066211",
+          "playerName": "Robert Williams III",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "4066211",
+          "playerName": "Robert Williams III",
+          "stat": "reb",
+          "delta": 1.4
+        },
+        {
+          "playerId": "4706557",
+          "playerName": "Chris Youngblood",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "4703889",
+          "playerName": "Jayson Kent",
+          "stat": "pts",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "playerId": "4578893",
+      "playerName": "Vit Krejci",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4914336",
+      "playerName": "Shaedon Sharpe",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4432811",
+      "playerName": "Josh Green",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "3133602",
+      "playerName": "Svi Mykhailiuk",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4066336",
+          "playerName": "Lauri Markkanen",
+          "stat": "pts",
+          "delta": 3.5
+        },
+        {
+          "playerId": "4277961",
+          "playerName": "Jaren Jackson Jr.",
+          "stat": "pts",
+          "delta": 3
+        },
+        {
+          "playerId": "4277919",
+          "playerName": "Mo Bamba",
+          "stat": "pts",
+          "delta": 1.1
+        },
+        {
+          "playerId": "4066336",
+          "playerName": "Lauri Markkanen",
+          "stat": "reb",
+          "delta": 1.1
+        },
+        {
+          "playerId": "4683766",
+          "playerName": "Isaiah Collier",
+          "stat": "pts",
+          "delta": 0.8
+        }
+      ]
+    },
+    {
+      "playerId": "4066336",
+      "playerName": "Lauri Markkanen",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4277961",
+      "playerName": "Jaren Jackson Jr.",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-27T19:25Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4997537",
+      "playerName": "Tristan Vukcevic",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "5105841",
+      "playerName": "Felix Okpara",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4432907",
+      "playerName": "Justin Champagnie",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4606840",
+      "playerName": "Jamir Watkins",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4432187",
+      "playerName": "Reece Beekman",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "teamId": "14",
+      "teamName": "Miami Heat",
+      "gameId": "401910086",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4431786",
+      "playerName": "Keshad Johnson",
+      "teamId": "14",
+      "teamName": "Miami Heat",
+      "gameId": "401910086",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4601025",
+      "playerName": "Pelle Larsson",
+      "teamId": "14",
+      "teamName": "Miami Heat",
+      "gameId": "401910086",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "5105555",
+      "playerName": "Tobe Awaka",
+      "teamId": "4",
+      "teamName": "Chicago Bulls",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4898010",
+      "playerName": "Jaylin Sellers",
+      "teamId": "4",
+      "teamName": "Chicago Bulls",
+      "gameId": "401910087",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4684682",
+      "playerName": "Jonas Aidoo",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4683736",
+      "playerName": "Kobe Bufkin",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    },
+    {
+      "playerId": "4433618",
+      "playerName": "Harrison Ingram",
+      "teamId": "26",
+      "teamName": "Utah Jazz",
+      "gameId": "401910089",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-03T06:30:00.000Z",
+      "reportTime": "2026-12-03T06:30:00.000Z"
+    }
+  ],
+  "oddsLastPulled": "2026-12-03T06:33:10.963Z",
+  "gamesSgms": {
+    "bets": [],
+    "notBuilt": [
+      {
+        "gameId": "401910086",
+        "filter": "1.5–4",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "1.5–4",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "3–6",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "3–6",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "4–10",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "4–10",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "10–20",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "10–20",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "20–50",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "20–50",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "50+",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910086",
+        "filter": "50+",
+        "reason": "Wizards @ Heat: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "1.5–4",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "1.5–4",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "3–6",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "3–6",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "4–10",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "4–10",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "10–20",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "10–20",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "20–50",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "20–50",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "50+",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910087",
+        "filter": "50+",
+        "reason": "Cavaliers @ Bulls: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "1.5–4",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "1.5–4",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "3–6",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "3–6",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "4–10",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "4–10",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "10–20",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "10–20",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "20–50",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "20–50",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "50+",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401910089",
+        "filter": "50+",
+        "reason": "Jazz @ Blazers: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      }
+    ],
+    "legSnapshots": {}
+  },
+  "valueSingles": [
+    {
+      "id": "5104155-reb-7",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 7,
+      "price": 7.5,
+      "bookie": "Ladbrokes",
+      "fairPrice": 4.9,
+      "probability": 0.204,
+      "legTier": "bronze"
+    },
+    {
+      "id": "6609-3pm-1",
+      "playerId": "6609",
+      "playerName": "Khris Middleton",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 1,
+      "price": 3.75,
+      "bookie": "Sportsbet",
+      "fairPrice": 2.33,
+      "probability": 0.429,
+      "legTier": "none"
+    },
+    {
+      "id": "5160992-pts-15",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 15,
+      "price": 6.4,
+      "bookie": "Ladbrokes",
+      "fairPrice": 4.02,
+      "probability": 0.249,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5160992-pts-20",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "pts",
+      "line": 20,
+      "price": 14,
+      "bookie": "Sportsbet",
+      "fairPrice": 11.79,
+      "probability": 0.085,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5160992-reb-10",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 10,
+      "price": 6.2,
+      "bookie": "Ladbrokes",
+      "fairPrice": 3.93,
+      "probability": 0.254,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5160992-reb-13",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 13,
+      "price": 34,
+      "bookie": "Sportsbet",
+      "fairPrice": 10.47,
+      "probability": 0.096,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5160992-3pm-3",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 3,
+      "price": 8.75,
+      "bookie": "Ladbrokes",
+      "fairPrice": 7.04,
+      "probability": 0.142,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5160992-3pm-4",
+      "playerId": "5160992",
+      "playerName": "Alex Sarr",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 4,
+      "price": 21,
+      "bookie": "Sportsbet",
+      "fairPrice": 12.45,
+      "probability": 0.08,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5142718-reb-13",
+      "playerId": "5142718",
+      "playerName": "AJ Dybantsa",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 13,
+      "price": 34,
+      "bookie": "Sportsbet",
+      "fairPrice": 8.06,
+      "probability": 0.109,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5174563-reb-10",
+      "playerId": "5174563",
+      "playerName": "Kyshawn George",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 10,
+      "price": 13,
+      "bookie": "Sportsbet",
+      "fairPrice": 11.33,
+      "probability": 0.077,
+      "legTier": "bronze"
+    },
+    {
+      "id": "5174563-3pm-5",
+      "playerId": "5174563",
+      "playerName": "Kyshawn George",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 5,
+      "price": 9.25,
+      "bookie": "Sportsbet",
+      "fairPrice": 7.3,
+      "probability": 0.137,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4277905-reb-5",
+      "playerId": "4277905",
+      "playerName": "Trae Young",
+      "gameId": "401910086",
+      "market": "reb",
+      "line": 5,
+      "price": 10,
+      "bookie": "Sportsbet",
+      "fairPrice": 6.54,
+      "probability": 0.153,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4277905-3pm-5",
+      "playerId": "4277905",
+      "playerName": "Trae Young",
+      "gameId": "401910086",
+      "market": "3pm",
+      "line": 5,
+      "price": 11.5,
+      "bookie": "Sportsbet",
+      "fairPrice": 9.87,
+      "probability": 0.101,
+      "legTier": "bronze"
+    },
+    {
+      "id": "3992-pts-30",
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 30,
+      "price": 6,
+      "bookie": "Sportsbet",
+      "fairPrice": 5.34,
+      "probability": 0.187,
+      "legTier": "none"
+    },
+    {
+      "id": "3992-pts-35",
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 35,
+      "price": 15,
+      "bookie": "Ladbrokes",
+      "fairPrice": 9.53,
+      "probability": 0.105,
+      "legTier": "none"
+    },
+    {
+      "id": "3992-pts-40",
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "gameId": "401910087",
+      "market": "pts",
+      "line": 40,
+      "price": 41,
+      "bookie": "Sportsbet",
+      "fairPrice": 17.82,
+      "probability": 0.056,
+      "legTier": "none"
+    },
+    {
+      "id": "3992-reb-10",
+      "playerId": "3992",
+      "playerName": "James Harden",
+      "gameId": "401910087",
+      "market": "reb",
+      "line": 10,
+      "price": 12,
+      "bookie": "Sportsbet",
+      "fairPrice": 9.2,
+      "probability": 0.109,
+      "legTier": "none"
+    },
+    {
+      "id": "4277919-pts-5",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
+      "gameId": "401910089",
+      "market": "pts",
+      "line": 5,
+      "price": 1.48,
+      "bookie": "PointsBet",
+      "fairPrice": 1.32,
+      "probability": 0.757,
+      "legTier": "bronze"
+    }
+  ],
+  "draft": true,
+  "scoutedAt": "2026-12-03T06:33:10.963Z"
+}
