@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T11:19:22.248Z",
+  "lastUpdated": "2026-12-03T11:34:02.552Z",
   "oddsLastPulled": "2026-12-02T12:49:05.931Z",
   "sources": {
     "espn": "ok",
@@ -12,62 +12,13 @@
     "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
     "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
     "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
     "Dennis Schroder (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Tobi Lawal (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
-    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
-    "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
-    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Tyrese Haliburton (Indiana Pacers): no redistribution reasons on slate legs",
-    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
-    "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
-    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
-    "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
-    "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
-    "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Kasparas Jakucionis (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
-    "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Jalen Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Cason Wallace (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Chet Holmgren (Oklahoma City Thunder): no redistribution reasons on slate legs",
-    "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
-    "Izaiyah Nelson (Orlando Magic): no redistribution reasons on slate legs",
-    "Jonathan Isaac (Orlando Magic): no redistribution reasons on slate legs",
-    "Noah Penda (Orlando Magic): no redistribution reasons on slate legs",
-    "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
-    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
-    "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
-    "Dejounte Murray (Phoenix Suns): no redistribution reasons on slate legs",
-    "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
-    "Zach LaVine (Sacramento Kings): no redistribution reasons on slate legs",
-    "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
-    "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Kawhi Leonard (Toronto Raptors): no redistribution reasons on slate legs",
-    "RJ Barrett (Toronto Raptors): no redistribution reasons on slate legs"
+    "Tobi Lawal (Dallas Mavericks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 21,
-  "modelSanityFailures": 4,
-  "formGuardExcludedCount": 34,
+  "modelSanityChecked": 234,
+  "modelSanityFailures": 10,
+  "formGuardExcludedCount": 448,
   "gameOddsPriceAge": {
     "401910076": "Prices from 11:49 pm",
     "401910077": "Prices from 11:49 pm",
@@ -82,68 +33,72 @@
     "401910088": "Prices from 11:49 pm"
   },
   "slateTipDate": "2026-12-03",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_15AM.pdf",
+  "whatChanged": [
+    "Henri Veesaar out → Nickeil Alexander-Walker boards",
+    "Nolan Traore out → Noah Clowney boards",
+    "Kon Knueppel out → Sion James boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_15AM.pdf",
-    "reportTime": "2026-12-03T11:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_30AM.pdf",
+    "reportTime": "2026-12-03T11:30:00.000Z",
     "rowsParsed": 29,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
-    "3pm": {
-      "total": 47,
-      "priced": 8
-    },
     "pts": {
-      "total": 30,
+      "total": 554,
       "priced": 8
     },
     "reb": {
-      "total": 38,
+      "total": 574,
       "priced": 6
     },
-    "ast": {
-      "total": 19,
-      "priced": 6
+    "3pm": {
+      "total": 627,
+      "priced": 8
     },
     "q1reb": {
-      "total": 2,
+      "total": 110,
       "priced": 0
+    },
+    "ast": {
+      "total": 346,
+      "priced": 6
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-03T11:19:22.302Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-03T11:34:02.664Z",
+    "passCount": 5,
+    "failCount": 3,
     "checks": {
       "queen_reb_zion": {
-        "pass": false,
-        "why": "no Derik Queen reb leg"
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 21→26 min (Δ+5.1)"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "Pistons bigs / ORL bigs (not Wagner) want ABSENCE Δup; best Jevon Carter Δ=11.3"
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.3 fc=33"
       },
       "lac_beal": {
         "pass": false,
-        "why": "no LAC ast leg (excl Beal)"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.8"
       },
       "nyk_hart": {
-        "pass": false,
-        "why": "no NYK guard leg (excl Hart)"
+        "pass": true,
+        "why": "NYK guards flat with Hart in: |Δ|<2"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "no Quentin Grimes ast leg"
+        "why": "Grimes want ROLE Δdown; got Δ=5.2, angles=ABSENCE"
       },
       "coward_edey_boozer": {
-        "pass": false,
-        "why": "no Coward reb leg"
+        "pass": true,
+        "why": "pool=true Δ=5.2 p=0.77 reb line 5"
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=5.9 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,

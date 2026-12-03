@@ -1,35 +1,128 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "No bookie with 2+ main legs in pool (best PointsBet=1)"
+      "legs": [
+        "5081727-pts-10",
+        "4278053-pts-15",
+        "6475-3pm-4"
+      ],
+      "combinedProbability": 0.12645577,
+      "combinedFairPrice": 7.91,
+      "combinedTakeAt": 8.54,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 13.32,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 13.32,
+      "bookieTotals": {
+        "Sportsbet": 13.32,
+        "Ladbrokes": 10.76,
+        "Neds": 10.76,
+        "PointsBet": 12.02
+      },
+      "summary": "3 starter main lines",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No 1–2 leg Double Up @ $1.8–$2.2 (pool best PointsBet=1, range-cands 0)"
+      "legs": [
+        "4873138-pts-15"
+      ],
+      "combinedProbability": 0.474,
+      "combinedFairPrice": 2.11,
+      "combinedTakeAt": 2.28,
+      "buildBookie": "Dabble",
+      "buildBookieTotal": 2.08,
+      "bestBookie": "Dabble",
+      "bestBookieTotal": 2.08,
+      "bookieTotals": {
+        "Sportsbet": 1.96,
+        "Ladbrokes": 1.98,
+        "Neds": 1.98,
+        "PointsBet": 2,
+        "Betr": 1.95,
+        "Picklebet": 1.96,
+        "Bet Right": 1.96
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "bronze"
     },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool Ladbrokes=4; missing @ Ladbrokes: CLE @ CHI, UTA @ POR)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
+      "legs": [
+        "5081727-pts-10",
+        "4278053-pts-20",
+        "6475-3pm-5"
+      ],
+      "combinedProbability": 0.034277819999999994,
+      "combinedFairPrice": 29.17,
+      "combinedTakeAt": 31.5,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 38.03,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 54.14,
+      "bookieTotals": {
+        "Sportsbet": 54.14,
+        "Ladbrokes": 36.8,
+        "Neds": 36.8,
+        "PointsBet": 38.03
+      },
+      "stakeUnits": 0.1,
+      "summary": "Main Play chain: +1 rung where offered (2 stepped @ Sportsbet)",
+      "cardTier": "bronze"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+      "legs": [
+        "5081727-pts-10",
+        "2990984-pts-15",
+        "4278053-pts-15"
+      ],
+      "combinedProbability": 0.11664899599999999,
+      "combinedFairPrice": 8.57,
+      "combinedTakeAt": 9.26,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 13.37,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 13.37,
+      "bookieTotals": {
+        "Sportsbet": 13.14,
+        "Ladbrokes": 10.51,
+        "Neds": 10.51,
+        "PointsBet": 12.58,
+        "Betr": 13.37,
+        "Picklebet": 13.02,
+        "Bet Right": 13.02
+      },
+      "summary": "3 legs · EV-ranked @ Betr",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Gate: 3 games covered (need 4+) (legs: AJ Dybantsa Over 9.5 pts, Anthony Davis Over 14.5 pts, Meleek Thomas Over 0.5 3PM, Jrue Holiday Over 9.5 pts, Darryn Peterson Over 9.5 pts)",
+      "players": [
+        "AJ Dybantsa",
+        "Anthony Davis",
+        "Meleek Thomas",
+        "Jrue Holiday",
+        "Darryn Peterson"
+      ]
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Kyshawn George edge miss at Betr (legs: Davion Mitchell Over 14.5 pts, Kyshawn George Over 1.5 3PM)",
+      "players": [
+        "Davion Mitchell",
+        "Kyshawn George"
+      ]
     },
     {
       "type": "q1Multi",

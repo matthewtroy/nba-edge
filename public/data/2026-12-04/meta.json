@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T11:19:25.560Z",
-  "oddsLastPulled": "2026-12-03T11:18:29.121Z",
+  "lastUpdated": "2026-12-03T11:34:13.887Z",
+  "oddsLastPulled": "2026-12-03T11:32:59.775Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,11 +13,9 @@
     "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
     "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
@@ -26,61 +24,64 @@
     "Felix Okpara (Washington Wizards): no redistribution reasons on slate legs",
     "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs",
-    "Keshad Johnson (Miami Heat): no redistribution reasons on slate legs",
-    "Tobe Awaka (Chicago Bulls): no redistribution reasons on slate legs",
-    "Jaylin Sellers (Chicago Bulls): no redistribution reasons on slate legs",
-    "Jonas Aidoo (Utah Jazz): no redistribution reasons on slate legs",
-    "Kobe Bufkin (Utah Jazz): no redistribution reasons on slate legs",
-    "Harrison Ingram (Utah Jazz): no redistribution reasons on slate legs"
+    "Tobe Awaka (Chicago Bulls): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 17,
-  "modelSanityFailures": 4,
-  "formGuardExcludedCount": 49,
+  "modelSanityChecked": 59,
+  "modelSanityFailures": 3,
+  "formGuardExcludedCount": 159,
   "gameOddsPriceAge": {
-    "401910086": "Prices from 10:18 pm",
-    "401910087": "Prices from 10:18 pm",
-    "401910089": "Prices from 10:18 pm"
+    "401910086": "Prices from 10:32 pm",
+    "401910087": "Prices from 10:32 pm",
+    "401910089": "Prices from 10:32 pm"
   },
   "slateTipDate": "2026-12-04",
   "whatChanged": [
-    "Reece Beekman out → AJ Dybantsa boards"
+    "Evan Mobley out → Jarrett Allen boards",
+    "Shaedon Sharpe out → Scoot Henderson boards",
+    "Reece Beekman out → Bilal Coulibaly boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_15AM.pdf",
-    "reportTime": "2026-12-03T11:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_30AM.pdf",
+    "reportTime": "2026-12-03T11:30:00.000Z",
     "rowsParsed": 29,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 46,
-      "priced": 31
+      "total": 184,
+      "priced": 154
     },
     "reb": {
-      "total": 54,
-      "priced": 27
+      "total": 181,
+      "priced": 117
     },
     "ast": {
-      "total": 33,
-      "priced": 17
+      "total": 131,
+      "priced": 91
     },
     "3pm": {
-      "total": 51,
-      "priced": 24
+      "total": 194,
+      "priced": 154
     },
     "q1reb": {
-      "total": 7,
+      "total": 29,
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Cross-Game: 3 games covered (need 4+)",
+    "Cross-Game: 3 games covered (need 4+)",
+    "Cross-Game: 3 games covered (need 4+)",
+    "Best SGM: Kyshawn George edge miss at Betr"
+  ],
   "q1MarketsEnabled": true,
   "q1MarketsBookies": [
     "SportsBet"
   ],
   "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-03T11:19:25.574Z",
+    "ranAt": "2026-12-03T11:34:13.928Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -114,11 +115,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "7 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "officialCard": {
+    "lockedAt": "2026-12-03T11:32:59.775Z",
+    "publishedAt": "2026-12-03T11:32:59.775Z",
+    "slateDate": "2026-12-04",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 10:32pm",
   "injuriesAtTip": []
 }
