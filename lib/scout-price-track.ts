@@ -9,12 +9,21 @@ export interface ScoutLegPricePoint {
   legId: string;
   firstScoutPrice?: number;
   firstScoutAt?: string;
+  secondScoutPrice?: number;
+  secondScoutAt?: string;
   lastScoutPrice?: number;
   lastScoutAt?: string;
   publishPrice?: number;
   publishAt?: string;
   closePrice?: number;
   closeAt?: string;
+  earlyClosePrice?: number;
+  earlyCloseAt?: string;
+  finalClosePrice?: number;
+  finalCloseAt?: string;
+  /** Other my-bookie prices at the close used for the suspect-close check. */
+  otherBookieClosePrices?: number[];
+  closeLine?: number;
 }
 
 export interface ScoutPriceTrackFile {
@@ -62,16 +71,47 @@ export function mergeScoutPullPrices(
     const price = bestAuPrice(p);
     const row = legs[p.id] ?? { legId: p.id };
     if (price != null && price > 1) {
+      const at = now.toISOString();
       if (row.firstScoutPrice == null) {
         row.firstScoutPrice = price;
-        row.firstScoutAt = now.toISOString();
+        row.firstScoutAt = at;
+      } else if (row.secondScoutPrice == null && row.firstScoutAt !== at) {
+        row.secondScoutPrice = price;
+        row.secondScoutAt = at;
       }
       row.lastScoutPrice = price;
-      row.lastScoutAt = now.toISOString();
+      row.lastScoutAt = at;
     }
     legs[p.id] = row;
   }
   return { ...base, slateDate, legs, updatedAt: now.toISOString() };
+}
+
+export function stampScoutLegClose(
+  track: ScoutPriceTrackFile,
+  row: {
+    legId: string;
+    price: number;
+    at: string;
+    kind: "early" | "final";
+    otherBookiePrices?: number[];
+    closeLine?: number;
+  }
+): ScoutPriceTrackFile {
+  const legs = { ...track.legs };
+  const prev = legs[row.legId] ?? { legId: row.legId };
+  const next = { ...prev, closePrice: row.price, closeAt: row.at };
+  if (row.kind === "final") {
+    next.finalClosePrice = row.price;
+    next.finalCloseAt = row.at;
+  } else {
+    next.earlyClosePrice = row.price;
+    next.earlyCloseAt = row.at;
+  }
+  if (row.otherBookiePrices?.length) next.otherBookieClosePrices = row.otherBookiePrices;
+  if (row.closeLine != null) next.closeLine = row.closeLine;
+  legs[row.legId] = next;
+  return { ...track, legs, updatedAt: row.at };
 }
 
 export function stampPublishPrices(

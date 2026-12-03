@@ -32,6 +32,7 @@ import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
 import { legLineMovement } from "@lib/clv-leg-display";
 import { LineMovementBadge } from "./LineMovementBadge";
+import { PriceVsFairLine } from "./PriceVsFairLine";
 
 interface Props {
   leg: PickLeg;
@@ -166,6 +167,7 @@ export function MultiLegRow({
             })}
           </div>
         )}
+        <PriceVsFairLine price={price} fair={leg.fairPrice} />
         <LegRowMeta ticks={ticks} injuryStatus={injStatus}>
           {badgeLabels.map((t) => (
             <LegBadge

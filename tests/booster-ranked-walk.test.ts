@@ -30,8 +30,8 @@ function synthMain(
     starterEligible: true,
     tags:
       probability >= 0.6
-        ? ["Value", `${PLAYBOOK_TAG_PREFIX}R7`]
-        : [`${PLAYBOOK_TAG_PREFIX}R7`],
+        ? ["Value", `${PLAYBOOK_TAG_PREFIX}R2`]
+        : [`${PLAYBOOK_TAG_PREFIX}R2`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },

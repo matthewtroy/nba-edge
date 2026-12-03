@@ -1,10 +1,21 @@
+import fs from "fs";
+import path from "path";
 import type { OfficialLegSnapshot } from "./official-card-time.js";
 import type { MultiBet, PickLeg, SlateGame } from "./types.js";
 import { pickLegHasPublishPrice, pricedLegsForGame } from "./clv-priced.js";
 import { enrichClvRecordFromLeg } from "./clv-seed.js";
 import { uniqueOddsApiMarketsForLegs, clvRecheckCreditsEstimate } from "./clv-markets.js";
 import type { ClvCloseSource, ClvLegRecord } from "./clv-store.js";
-import { lookupLegPriceFromAllOdds } from "./clv-price.js";
+import { legLookupKeyForPick, lookupLegPriceFromAllOdds } from "./clv-price.js";
+import { slateDataDir } from "./data-index.js";
+import { myFeedBookies } from "./my-bookies.js";
+import { legPriceAtBookie } from "./single-bookie.js";
+import {
+  emptyScoutPriceTrack,
+  loadScoutPriceTrack,
+  SCOUT_PRICE_TRACK_FILE,
+  stampScoutLegClose,
+} from "./scout-price-track.js";
 import { appendOddsArchivePayload } from "./odds-archive.js";
 import {
   gameClvPassDone,
@@ -176,9 +187,9 @@ export async function runClvPretipRecheckForGame(
 
   const closeSource: ClvCloseSource = pass === "final" ? "final" : "early";
   const records: ClvLegRecord[] = [];
+  const all = ctx.extractAllOdds(data);
 
   {
-    const all = ctx.extractAllOdds(data);
     for (const leg of legs) {
       const snap = ctx.officialLegs[leg.id];
       const published = snap?.publishedPrice ?? leg.bestPrice;
@@ -216,6 +227,38 @@ export async function runClvPretipRecheckForGame(
         enrichClvRecordFromLeg(base, leg, officialIds.has(leg.id), ctx.gamesSgmLegIds)
       );
     }
+  }
+
+  try {
+    const dir = slateDataDir(ctx.dataRoot, slateDate);
+    fs.mkdirSync(dir, { recursive: true });
+    let track = loadScoutPriceTrack(dir) ?? emptyScoutPriceTrack(slateDate, ctx.now);
+    const at = ctx.now.toISOString();
+    for (const rec of records) {
+      if (rec.closingPrice == null || rec.closingPrice <= 1) continue;
+      const leg = legs.find((l) => l.id === rec.legId);
+      const books = leg ? all.get(legLookupKeyForPick(leg)) : undefined;
+      const others: number[] = [];
+      if (leg && books) {
+        const priced = { ...leg, bookiePrices: books };
+        for (const book of myFeedBookies()) {
+          if (book === rec.publishedBookie) continue;
+          const p = legPriceAtBookie(priced, book);
+          if (p != null && p > 1) others.push(p);
+        }
+      }
+      track = stampScoutLegClose(track, {
+        legId: rec.legId,
+        price: rec.closingPrice,
+        at,
+        kind: pass === "final" ? "final" : "early",
+        ...(others.length ? { otherBookiePrices: others } : {}),
+        ...(leg ? { closeLine: leg.line } : {}),
+      });
+    }
+    fs.writeFileSync(path.join(dir, SCOUT_PRICE_TRACK_FILE), JSON.stringify(track, null, 2));
+  } catch (err) {
+    console.warn("clv pretip: scout price path not written", err);
   }
 
   markGameClvRechecked(ctx.sweepState, game.id, ctx.now, creditsUsed, pass);

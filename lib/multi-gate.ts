@@ -438,9 +438,12 @@ export function gateMulti(
         multi.type === "boostSgm" ||
         multi.type === "longshot")
     ) {
-      const edgeOk = playbookPlayFromLeg(leg)
-        ? builderLegMeetsCardPrice(leg, bookieForLegs)
-        : playbookOfficialLegMeetsEdge(leg, bookieForLegs);
+      const edgeOk =
+        multi.type === "mainPlay"
+          ? true
+          : playbookPlayFromLeg(leg)
+            ? builderLegMeetsCardPrice(leg, bookieForLegs)
+            : playbookOfficialLegMeetsEdge(leg, bookieForLegs);
       if (!edgeOk) {
         violations.push(`${label}: ${leg.playerName} edge miss at ${bookieForLegs}`);
       }

@@ -4,7 +4,7 @@ import { PLAYBOOK_TAG_PREFIX, playbookPlayFromLeg } from "../../lib/playbook/app
 
 export function ensurePlaybookBuilderPick(leg: PickLeg): PickLeg {
   if (playbookPlayFromLeg(leg)) return leg;
-  return { ...leg, tags: [...(leg.tags ?? []), `${PLAYBOOK_TAG_PREFIX}R7`] };
+  return { ...leg, tags: [...(leg.tags ?? []), `${PLAYBOOK_TAG_PREFIX}R2`] };
 }
 
 /** Test helper: supportive reason + playbook tag for card builder gates. */

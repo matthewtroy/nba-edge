@@ -34,7 +34,7 @@ function leg(
     market: "pts",
     line: 20,
     takeAt: Math.round(fairPrice * 1.08 * 100) / 100,
-    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R2`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },
@@ -94,7 +94,7 @@ describe("Main Play requiredEdge curve", () => {
           playerId: `p${bookie}${i}`,
           probability: 0.7,
           bookiePrices: { [bookie]: price },
-          tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+          tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R2`],
         })
       );
 

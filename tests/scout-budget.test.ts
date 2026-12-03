@@ -83,13 +83,15 @@ describe("scout budget", () => {
     ).toBe(true);
   });
 
-  it("allows at most three scout pulls per target slate", () => {
+  it("allows at most two full scout pulls per target slate", () => {
     const prior = [slateGame("2026-12-01T06:00:00.000Z", "final")];
     const target = "2026-12-02";
     const open = scoutWindowOpenAt(prior);
     const publishAt = scoutPublishAtForTargetSlate(target, open);
     const schedule = scoutFollowUpPullSchedule(open, publishAt);
-    expect(schedule.length).toBeGreaterThanOrEqual(1);
+    expect(schedule).toHaveLength(1);
+    expect(schedule[0]!.slotId).toBe("prepublish");
+    expect(publishAt.getTime() - schedule[0]!.at.getTime()).toBe(90 * 60_000);
 
     const firstTick = new Date(open.getTime() + 60_000);
     let meta = { version: 1 as const, month: "2026-12", creditsUsed: 0, pullCount: 0, propsPostedForTarget: true };
@@ -109,9 +111,20 @@ describe("scout budget", () => {
       slotId: "first",
     });
 
-    const midTick = new Date(schedule[0]!.at);
+    const midpoint = new Date((open.getTime() + publishAt.getTime()) / 2);
     expect(
-      shouldRunScoutThisTick(meta, midTick, {
+      shouldRunScoutThisTick(meta, midpoint, {
+        targetSlateDate: target,
+        priorSlate: prior,
+        windowOpen: true,
+        apiCreditsRemaining: 9_000,
+        propsPosted: true,
+      })
+    ).toBe(false);
+
+    const lateTick = new Date(schedule[0]!.at);
+    expect(
+      shouldRunScoutThisTick(meta, lateTick, {
         targetSlateDate: target,
         priorSlate: prior,
         windowOpen: true,
@@ -119,19 +132,13 @@ describe("scout budget", () => {
         propsPosted: true,
       })
     ).toBe(true);
-    meta = recordScoutPull(meta, midTick, SCOUT_EST_CREDITS_PER_PULL, {
+    meta = recordScoutPull(meta, lateTick, SCOUT_EST_CREDITS_PER_PULL, {
       targetSlateDate: target,
       priorSlate: prior,
       slotId: schedule[0]!.slotId,
     });
-
-    const lateTick = new Date(schedule[1]?.at ?? schedule[0]!.at);
-    meta = recordScoutPull(meta, lateTick, SCOUT_EST_CREDITS_PER_PULL, {
-      targetSlateDate: target,
-      priorSlate: prior,
-      slotId: schedule[1]?.slotId ?? "prepublish",
-    });
     expect(meta.pullSlotsToday?.length).toBe(SCOUT_MAX_PULLS_PER_SYDNEY_DAY);
+    expect(SCOUT_MAX_PULLS_PER_SYDNEY_DAY).toBe(2);
 
     expect(
       shouldRunScoutThisTick(meta, lateTick, {

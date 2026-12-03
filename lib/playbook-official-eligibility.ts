@@ -71,7 +71,8 @@ export function qualifiesPlaybookOfficialLeg(leg: PickLeg, bookie?: string): boo
   return true;
 }
 
-function playbookAbsencePlay(leg: PickLeg): PlaybookPlayId | null {
+/** R1–R4 are absence plays. The engine only stamps them after the rotation gate passes. */
+export function playbookAbsencePlay(leg: PickLeg): PlaybookPlayId | null {
   const play = playbookPlayFromLeg(leg);
   return play && ABSENCE_PLAY_IDS.has(play) ? play : null;
 }
@@ -116,10 +117,10 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
 export function qualifiesPlaybookMainLeg(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
-  if (!qualifiesCardBuilderLeg(leg, bookie)) return false;
+  if (!playbookAbsencePlay(leg)) return false;
+  if (!qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false })) return false;
   if (leg.tags.includes("Price only")) return false;
   if (!passesFormGuard(leg)) return false;
-  if (!playbookOfficialLegMeetsEdge(leg, bookie)) return false;
   return qualifiesPlaybookMainStructural(leg);
 }
 

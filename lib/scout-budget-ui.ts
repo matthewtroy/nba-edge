@@ -3,8 +3,6 @@ import { sydneyYmd } from "./odds-budget.js";
 import {
   SCOUT_PROPS_PROBE_MIN_INTERVAL_MS,
   SCOUT_SLOT_FIRST,
-  SCOUT_SLOT_MID,
-  SCOUT_SLOT_PREPUBLISH,
   pipelineTickMatchesInstant,
   scoutFollowUpPullSchedule,
   scoutPublishAtForTargetSlate,
@@ -14,12 +12,12 @@ import { scoutWindowOpenAt } from "./scout-window.js";
 import type { SlateGame } from "./types.js";
 
 /** Calendar-month scout allowance (Odds API credits). Adjust here only. */
-export const SCOUT_MONTHLY_CAP_CREDITS = 7_200;
+export const SCOUT_MONTHLY_CAP_CREDITS = 4_800;
 
 /** Stop scouting for the target slate when API header remaining drops below this. */
 export const SCOUT_API_CREDITS_FLOOR = 3_000;
 
-export const SCOUT_MAX_PULLS_PER_SYDNEY_DAY = 3;
+export const SCOUT_MAX_PULLS_PER_SYDNEY_DAY = 2;
 
 /** Measured in workflow logs: ~8 games × 10 credits/event on scout pull. */
 export const SCOUT_EST_CREDITS_PER_PULL = 80;

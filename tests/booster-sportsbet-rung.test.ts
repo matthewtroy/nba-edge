@@ -16,7 +16,7 @@ function lineLeg(
     takeAt: opts.fairPrice * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R2`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },
@@ -41,7 +41,7 @@ describe("Booster Sportsbet next rung", () => {
         line: 5,
         fairPrice: 1.31,
         bookiePrices: { Sportsbet: 2.05 },
-        tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+        tags: ["Value", "High probability", `${PLAYBOOK_TAG_PREFIX}R2`],
       }),
       lineLeg({
         id: "spencer-ast-7",

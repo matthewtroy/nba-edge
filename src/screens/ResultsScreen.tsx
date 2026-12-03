@@ -5,6 +5,7 @@ import { useAdminMode } from "../hooks/useAdminMode";
 import { TierStylesSheet } from "../components/TierStylesSheet";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { AccountMenu } from "../components/AccountMenu";
+import { BetScorecardSection } from "../components/BetScorecardSection";
 import type { OfficialBetRow } from "@lib/official-bet-settle";
 import type { ResultsSlice } from "@lib/results-types";
 import {
@@ -324,7 +325,8 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
       );
   return (
     <section className="bg-card rounded-xl p-4 space-y-3" data-results="closing-line">
-      <h2 className="text-sm font-semibold">Closing line (CLV)</h2>
+      <h2 className="text-sm font-semibold">Market movement</h2>
+      <p className="text-[11px] text-white/45">All-legs CLV. Secondary to the bet scorecard.</p>
       <div className="grid grid-cols-2 gap-2">
         <Stat label="Legs beat close" value={pct(closing.legsBeatClosePct)} />
         <Stat label="Avg CLV same-book" value={closing.avgLegClv != null ? `${(closing.avgLegClv * 100).toFixed(1)}%` : "—"} />
@@ -640,6 +642,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
         <p className="text-sm text-white/60">
           Official track record appears after the first settled official card.
         </p>
+        {admin ? <BetScorecardSection card={data.betScorecard} /> : null}
         {accountFooter}
       </div>
     );
@@ -687,6 +690,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
       <ByMarketSection valueLegs={results.valueLegs} />
+      {admin ? <BetScorecardSection card={data.betScorecard} /> : null}
       {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
       {results.byTier?.length ? (
         <section className="bg-card rounded-xl p-4 space-y-3" data-results="by-tier">

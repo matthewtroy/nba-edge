@@ -27,6 +27,7 @@ import type { ScoutMetaFile } from "@lib/scout-budget-ui";
 import { SCOUT_META_FILE } from "@lib/scout-budget-ui";
 import type { OddsCacheFile } from "@lib/odds-cache-file";
 import type { GameLogCacheFile } from "@lib/game-log-cache-ui";
+import type { BetScorecard } from "@lib/bet-scorecard";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -41,6 +42,7 @@ export interface DataBundle {
   history: HistoryJson;
   injuryStatusHistory: InjuryStatusHistoryFile | null;
   results: ResultsJson | null;
+  betScorecard?: BetScorecard | null;
   clvStore: ClvStoreFile | null;
   sweepMeta: SweepMetaFile | null;
   scoutMeta: ScoutMetaFile | null;
@@ -142,6 +144,12 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
         } catch {
           results = null;
         }
+        let betScorecard: BetScorecard | null = null;
+        try {
+          betScorecard = await fetchDataJson<BetScorecard>("bet-scorecard.json", v);
+        } catch {
+          betScorecard = null;
+        }
         let clvStore: ClvStoreFile | null = null;
         try {
           clvStore = await fetchDataJson<ClvStoreFile>(CLV_STORE_FILE, v);
@@ -237,6 +245,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             history,
             injuryStatusHistory,
             results,
+            betScorecard,
             clvStore,
             sweepMeta,
             scoutMeta,

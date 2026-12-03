@@ -380,6 +380,22 @@ async function main() {
     );
   }
 
+  try {
+    const { loadScorecardBets } = await import("../lib/bet-scorecard-load.js");
+    const { buildBetScorecard } = await import("../lib/bet-scorecard.js");
+    const scorecard = buildBetScorecard(loadScorecardBets(outDir), now);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(outDir, "bet-scorecard.json"),
+      `${JSON.stringify(scorecard, null, 2)}\n`
+    );
+    console.log(
+      `settle: bet scorecard ${scorecard.bets} bets (${scorecard.draftBets} draft)`
+    );
+  } catch (e) {
+    console.warn("settle: bet scorecard skipped", e);
+  }
+
   await syncSettleToSupabase(rootDir, {
     slates: slateDates.map((slateDate) => ({
       slateDate,

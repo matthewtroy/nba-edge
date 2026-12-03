@@ -90,13 +90,14 @@ export function builderLegStrength(
 export function qualifiesCardBuilderLeg(
   leg: PickLeg,
   bookie?: string,
-  input?: BuilderLegStrengthContext
+  input?: BuilderLegStrengthContext,
+  opts?: { priceVsFair?: boolean }
 ): boolean {
   if (!playbookPlayFromLeg(leg)) return false;
   if (legHasWeakAbsence(leg)) return false;
   if (builderLegHasAntiBet(leg)) return false;
   if (!builderLegHasMyBookiePrice(leg, bookie)) return false;
-  if (!builderLegMeetsCardPrice(leg, bookie)) return false;
+  if (opts?.priceVsFair !== false && !builderLegMeetsCardPrice(leg, bookie)) return false;
   const strength = builderLegStrength(leg, input);
   if (strength + 1e-9 < LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength) return false;
   return true;

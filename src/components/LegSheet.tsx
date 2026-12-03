@@ -28,6 +28,7 @@ import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
 import { legLineMovement } from "@lib/clv-leg-display";
 import { LineMovementBadge } from "./LineMovementBadge";
+import { PriceVsFairLine } from "./PriceVsFairLine";
 import { OVERLAY_Z } from "@lib/overlay-z-index";
 import type { LegSheetOpenContext } from "@lib/leg-sheet-open";
 import {
@@ -537,6 +538,9 @@ export function LegSheet({
               <p className="text-lg tabular-nums text-white/55 font-medium mt-0.5">
                 ${modelLeg.fairPrice.toFixed(2)}
               </p>
+              <div className="mt-1">
+                <PriceVsFairLine price={displayPrice} fair={modelLeg.fairPrice} />
+              </div>
               {edgePct != null ? (
                 <p
                   className={`inline-flex mt-2 text-xs font-medium tabular-nums px-2.5 py-1 rounded-full ${

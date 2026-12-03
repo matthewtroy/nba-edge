@@ -14,7 +14,7 @@ describe("scout admin banner", () => {
       },
       5200
     );
-    expect(line).toMatch(/Scout 240\/7200/);
+    expect(line).toMatch(/Scout 240\/4800/);
     expect(line).toMatch(/Odds API 5200/);
   });
 
@@ -49,7 +49,7 @@ describe("scout admin banner", () => {
       now: new Date("2026-12-02T09:00:00.000Z"),
     });
     expect(line).toMatch(/Scouting 3 Dec/);
-    expect(line).toMatch(/pulls 1\/3/);
+    expect(line).toMatch(/pulls 1\/2/);
     expect(line).toMatch(/last game final/);
   });
 });

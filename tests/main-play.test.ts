@@ -24,7 +24,7 @@ function synthLeg(
     probability: p,
     fairPrice: fair,
     takeAt,
-    tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R7`],
+    tags: ["Value", `${PLAYBOOK_TAG_PREFIX}R2`],
     reasons: [
       { type: "tracking", text: "Shot volume up: 12 FGA last 5" },
       { type: "matchup", text: "Soft defence rank 8" },

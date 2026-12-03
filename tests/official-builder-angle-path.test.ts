@@ -30,7 +30,7 @@ function angleLeg(
     takeAt: fair * 1.08,
     starter: true,
     starterEligible: true,
-    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+    tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R2`],
     reasons: [
       { type: "injury", text: "J. Star out → usage" },
       { type: "form", text: "7/10 at this line" },
