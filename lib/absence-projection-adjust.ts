@@ -2,6 +2,7 @@
 export {
   applyTeamAbsenceProjection,
   enrichAbsencePlaybookReasons,
+  applyRankedAbsenceHeadlines,
   type AbsenceProjectionPlayerMeta,
   type AbsenceProjectionTeamInput,
   computeVolumeLifts,

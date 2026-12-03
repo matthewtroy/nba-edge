@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { detectPlaybookSituations } from "../lib/playbook/detect";
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../lib/types";
 
-function log(min: number, fga: number, gameId: string): PlayerGameLog {
+function log(min: number, fga: number, gameId: string, date: string): PlayerGameLog {
   return {
     gameId,
-    date: "2026-11-10",
+    date,
     minutes: min,
-    pts: 20,
+    pts: Math.round(fga * 1.1),
     reb: 5,
     ast: 4,
     threes: 2,
@@ -58,9 +58,25 @@ describe("playbook detect — out player in shot rank", () => {
         bestBookie: "TAB",
       },
     ];
+    const withDates = ["2026-11-20", "2026-11-22", "2026-11-24", "2026-11-26"];
+    const withoutDates = ["2026-11-21", "2026-11-23", "2026-11-25", "2026-11-27"];
     const logs = new Map<string, PlayerGameLog[]>([
-      ["star", Array.from({ length: 8 }, (_, i) => log(34, 18, `g${i}`))],
-      ["ben", Array.from({ length: 8 }, (_, i) => log(28, 8, `g${i + 10}`))],
+      [
+        "star",
+        [
+          ...withDates.map((date, i) => log(34, 18, `w${i}`, date)),
+          ...["2026-11-14", "2026-11-16", "2026-11-18", "2026-11-19"].map((date, i) =>
+            log(34, 18, `s${i}`, date)
+          ),
+        ],
+      ],
+      [
+        "ben",
+        [
+          ...withDates.map((date, i) => log(28, 4, `w${i}`, date)),
+          ...withoutDates.map((date, i) => log(28, 14, `u${i}`, date)),
+        ],
+      ],
     ]);
     const situations = detectPlaybookSituations({
       injuries,

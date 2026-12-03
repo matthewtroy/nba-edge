@@ -38,6 +38,7 @@ import {
 } from "../lib/headshot-pipeline.js";
 import { loadOddsApiKey } from "./lib/env.js";
 import { runModel, oddsMapFromRecord, oddsMapToRecord, type ModelPlayer } from "./model-engine.js";
+import { refreshLineupsForSlate } from "../lib/lineup-refresh.js";
 import {
   TEAM_PPG_CACHE_FILE,
   applyScoreboardsToTeamPpgCache,
@@ -1361,6 +1362,19 @@ export async function runLivePipeline(
       : slateMaps.lastPulled;
     if (tip && !slateBest.size) {
       console.log(`odds: slate ${tip} · no prices yet (model legs only, no odds credits spent)`);
+    }
+    if (tip) {
+      try {
+        await refreshLineupsForSlate({
+          rootDir,
+          slateDate: tip,
+          slate: oneSlate,
+          players,
+          now,
+        });
+      } catch (err) {
+        console.warn("lineup refresh failed:", err instanceof Error ? err.message : err);
+      }
     }
     const entry = writeSlateBundle({
       rootDir,

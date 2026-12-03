@@ -35,6 +35,8 @@ export function visibleLegTags(tags: string[]): string[] {
 }
 
 export const LEG_ROW_BADGE_WHITELIST = new Set([
+  "Projected starter",
+  "Confirmed starter",
   "Value",
   "High probability",
   "Former team",
@@ -45,6 +47,8 @@ export const LEG_ROW_BADGE_WHITELIST = new Set([
 ]);
 
 const LEG_ROW_BADGE_ORDER = [
+  "Confirmed starter",
+  "Projected starter",
   "Value",
   "High probability",
   "Former team",

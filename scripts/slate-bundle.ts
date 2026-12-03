@@ -156,6 +156,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     slateTipDate: tipDate,
     positionRanks: input.positionRanks,
     teamSeasonPpgByTeamId: input.teamSeasonPpgByTeamId,
+    now: input.now,
   });
 
   let { picks, multis, multisPayload, meta, whatChanged } = modelRun;

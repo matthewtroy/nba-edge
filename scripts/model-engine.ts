@@ -43,6 +43,15 @@ import {
 } from "../lib/injury-leg-tags.js";
 import { buildWhatChanged } from "../lib/what-changed.js";
 import { qualifiesStarter } from "../lib/starter-eligibility.js";
+import {
+  CONFIRMED_STARTER_TAG,
+  PROJECTED_STARTER_TAG,
+  confirmedLineupDue,
+  confirmedLineupMisses,
+  loadStoredConfirmedLineups,
+  loadStoredDepthChartStarters,
+  projectTeamStarters,
+} from "../lib/projected-starters.js";
 import type { DefenseRatingsBundle } from "../lib/defense-ratings.js";
 import type { PlayerPositionRankMap } from "../lib/player-position-rank.js";
 import { applyFormGuardExclusions, passesFormGuard } from "../lib/form-guard.js";
@@ -72,6 +81,7 @@ import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 import {
   applyTeamAbsenceProjection,
   enrichAbsencePlaybookReasons,
+  applyRankedAbsenceHeadlines,
   type AbsenceProjectionPlayerMeta,
 } from "../lib/absence-projection-adjust.js";
 import { absenceAngleEngineEnabled } from "../lib/absence-angle-config.js";
@@ -104,6 +114,8 @@ export interface ModelRunInput {
   teamSeasonPpgByTeamId?: Map<string, number>;
   /** When false (PIT/offline backtest), never write injury-combine-log.json. Default true. */
   persistInjuryCombineLog?: boolean;
+  /** Clock for the 30-minute confirmed-lineup window. Defaults to now. */
+  now?: Date;
 }
 
 export function runModel(input: ModelRunInput): {
@@ -168,6 +180,9 @@ export function runModel(input: ModelRunInput): {
     arr.push(p);
     byTeam.set(p.teamId, arr);
   }
+  const clock = input.now ?? new Date();
+  const storedConfirmed = loadStoredConfirmedLineups(input.rootDir, input.slateTipDate);
+  const confirmedByTeam = new Map<string, Set<string>>();
 
   for (const [teamId, players] of byTeam) {
     const teamInjuries = injuriesByTeam.get(teamId) ?? [];
@@ -225,6 +240,20 @@ export function runModel(input: ModelRunInput): {
     }
 
     const teamGame = input.slate.find((g) => g.homeTeamId === teamId || g.awayTeamId === teamId);
+    const depthChart = loadStoredDepthChartStarters(input.rootDir, teamId);
+    const starterProjection = projectTeamStarters({
+      teamId,
+      players: profiles.map((p) => ({ id: p.id, logs: p.gameLogs })),
+      injuries: teamInjuries,
+      depthChartStarterIds: depthChart,
+    });
+    const projectedStarterIds = new Set(starterProjection.playerIds);
+    const storedFive = storedConfirmed.get(teamId);
+    const useConfirmed = Boolean(
+      teamGame && storedFive?.length && confirmedLineupDue(teamGame.startTime, clock)
+    );
+    const confirmedStarterIds = useConfirmed ? new Set(storedFive) : null;
+    if (confirmedStarterIds) confirmedByTeam.set(teamId, confirmedStarterIds);
     const oppTeamId =
       teamGame?.homeTeamId === teamId ? teamGame.awayTeamId : teamGame?.homeTeamId;
     const oppProfiles: import("../lib/types.js").PlayerProfile[] | undefined = oppTeamId
@@ -403,7 +432,24 @@ export function runModel(input: ModelRunInput): {
         p.gameLogs.reduce((s, g) => s + g.minutes, 0) / Math.max(1, p.gameLogs.length);
       const injuryAngle = playerReasons.some((r) => /\+\d|benefit|redistrib/i.test(r));
       const trackingRow = trackingCache?.players[p.id];
-      const starter = qualifiesStarter(p.gameLogs, ctxAdj.minutes);
+      const inProjected = projectedStarterIds.has(p.id);
+      const inConfirmed = confirmedStarterIds?.has(p.id) ?? false;
+      const starter = qualifiesStarter(
+        p.gameLogs,
+        ctxAdj.minutes,
+        confirmedStarterIds
+          ? { inLineup: inConfirmed, source: "confirmed" }
+          : starterProjection.source === "boxscore"
+            ? { inLineup: inProjected, source: "boxscore" }
+            : { inLineup: false, source: "minutes-proxy" }
+      );
+      const starterTag = confirmedStarterIds
+        ? inConfirmed
+          ? CONFIRMED_STARTER_TAG
+          : null
+        : starterProjection.source === "boxscore" && inProjected
+          ? PROJECTED_STARTER_TAG
+          : null;
       slatePlayerCount += 1;
       if (starter) starterFlagCount += 1;
       const retCtx = returnContextByPlayer.get(p.id);
@@ -418,7 +464,7 @@ export function runModel(input: ModelRunInput): {
           logs: p.gameLogs,
           h2hLogs: p.h2hLogs,
           reasons: playerReasons,
-          tags: [],
+          tags: starterTag ? [starterTag] : [],
           q1Exclusions,
           defense: input.defense,
           defendingTeamId: p.opponentTeamId,
@@ -568,6 +614,7 @@ export function runModel(input: ModelRunInput): {
     enrichAbsencePlaybookReasons(eligiblePicks, absenceMetaByPlayer);
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
     refreshLegReasonLinesAfterRules(eligiblePicks);
+    applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
     enrichLegStrengthOnPicks({
       picks: eligiblePicks,
       injuries: input.injuries,
@@ -575,6 +622,10 @@ export function runModel(input: ModelRunInput): {
       ctx: buildAngleFirstContext({ picks: eligiblePicks, injuries: input.injuries, logsByPlayer }),
       slateDate: input.slateTipDate ?? "",
     });
+  }
+  if (confirmedByTeam.size) {
+    const alerts = confirmedLineupMisses(eligiblePicks, confirmedByTeam, teamIdByPlayer);
+    for (const line of alerts) console.log(`::warning::${line}`);
   }
   let multisPicks = playbookEngineEnabled()
     ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))

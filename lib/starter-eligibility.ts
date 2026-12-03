@@ -1,11 +1,33 @@
 import type { PlayerGameLog } from "./types.js";
 import type { Market } from "./types.js";
+import { logsForModelRates } from "./baseline.js";
 
 const START_MINUTES = 20;
 const MAIN_PLAY_MINUTES = 24;
 const STARTS_IN_LAST_FIVE_MIN = 4;
 const STARTS_IN_LAST_TEN_MIN = 3;
 const ABSENCE_ROTATION_MIN_MPG = 15;
+/** Season games on this team must average this many minutes, or the player started 5+. */
+const ABSENCE_SEASON_MIN_MPG = 20;
+const ABSENCE_SEASON_STARTS = 5;
+/** Meaningful usage: top 7 on the team by minutes per game. */
+const ABSENCE_TOP_BY_MINUTES = 7;
+/** Games inside this window before the team's latest game are "recent". */
+const RECENT_WINDOW_MS = 21 * 24 * 60 * 60 * 1000;
+
+export type AbsenceRotationContext = {
+  /** Season minutes count only for this team. */
+  teamId?: string;
+  /** Other players on the team, for the top-7 minutes cut and the recent window. */
+  teammateLogs?: PlayerGameLog[][];
+};
+
+export type StarterLineupHint = {
+  /** Player is in the projected or confirmed starting five. */
+  inLineup: boolean;
+  /** Minutes proxy is the last resort, when no boxscore or confirmed lineup exists. */
+  source: "boxscore" | "confirmed" | "minutes-proxy";
+};
 
 function recentFive(logs: PlayerGameLog[]): PlayerGameLog[] {
   return [...logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
@@ -16,6 +38,85 @@ function recentTenPlayed(logs: PlayerGameLog[]): PlayerGameLog[] {
     .sort((a, b) => b.date.localeCompare(a.date))
     .filter((g) => g.minutes >= 1)
     .slice(0, 10);
+}
+
+function dayMs(date: string): number {
+  const ms = Date.parse(date.slice(0, 10));
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+/** Latest date on this player or their teammates — the team's most recent game. */
+export function rotationAsOfDate(logs: PlayerGameLog[], ctx?: AbsenceRotationContext): string | undefined {
+  let best = "";
+  const consider = (rows: PlayerGameLog[]) => {
+    for (const g of rows) {
+      if (g.date && g.date > best) best = g.date;
+    }
+  };
+  consider(logs);
+  for (const mate of ctx?.teammateLogs ?? []) consider(mate);
+  return best || undefined;
+}
+
+/** Season games for this team (model-rate logs). */
+export function seasonLogsForTeam(logs: PlayerGameLog[], teamId?: string): PlayerGameLog[] {
+  const played = logsForModelRates(logs).filter((g) => g.minutes >= 1);
+  if (!teamId) return played;
+  return played.filter((g) => !g.teamId || g.teamId === teamId);
+}
+
+/** Played games in the 21 days before the team's latest game. */
+export function recentWindowPlayed(logs: PlayerGameLog[], ctx?: AbsenceRotationContext): PlayerGameLog[] {
+  const season = seasonLogsForTeam(logs, ctx?.teamId);
+  const asOf = rotationAsOfDate(season.length ? season : logs, ctx);
+  if (!asOf) return season.slice(0, 10);
+  const cutoff = dayMs(asOf) - RECENT_WINDOW_MS;
+  return season.filter((g) => dayMs(g.date) >= cutoff);
+}
+
+function averageMinutes(logs: PlayerGameLog[]): number {
+  if (!logs.length) return 0;
+  return logs.reduce((s, g) => s + g.minutes, 0) / logs.length;
+}
+
+function seasonStartCount(logs: PlayerGameLog[]): number {
+  const anyFlag = logs.some((g) => g.started === true || g.started === false);
+  if (!anyFlag) return logs.filter((g) => g.minutes >= START_MINUTES).length;
+  return logs.filter((g) => g.started === true).length;
+}
+
+/** True when this player is inside the team's top 7 by season minutes per game. */
+export function isTopMinutesOnTeam(logs: PlayerGameLog[], ctx?: AbsenceRotationContext): boolean {
+  const mates = ctx?.teammateLogs;
+  if (!mates) return true;
+  const selfAvg = averageMinutes(seasonLogsForTeam(logs, ctx?.teamId));
+  let ahead = 0;
+  for (const mate of mates) {
+    const avg = averageMinutes(seasonLogsForTeam(mate, ctx?.teamId));
+    if (avg > selfAvg) ahead += 1;
+  }
+  return ahead < ABSENCE_TOP_BY_MINUTES;
+}
+
+/**
+ * Season usage volume (FGA + 0.44 FTA, or points when shot attempts are missing).
+ * Share of the team total is the ranking weight for an absence.
+ */
+export function seasonUsageVolume(logs: PlayerGameLog[], teamId?: string): number {
+  const season = seasonLogsForTeam(logs, teamId);
+  let volume = 0;
+  for (const g of season) {
+    const attempts = (g.fga ?? 0) + 0.44 * (g.fta ?? 0);
+    volume += attempts > 0 ? attempts : (g.pts ?? 0) * 0.45;
+  }
+  return volume;
+}
+
+export function seasonUsageShare(logs: PlayerGameLog[], ctx?: AbsenceRotationContext): number {
+  const self = seasonUsageVolume(logs, ctx?.teamId);
+  let total = self;
+  for (const mate of ctx?.teammateLogs ?? []) total += seasonUsageVolume(mate, ctx?.teamId);
+  return total > 0 ? self / total : 0;
 }
 
 /** ESPN boxscore starts in the player's last five games (minutes proxy when `started` missing). */
@@ -41,16 +142,39 @@ export function isRotationRelevantForAbsenceAngle(logs: PlayerGameLog[]): boolea
   return mpg >= ABSENCE_ROTATION_MIN_MPG;
 }
 
-/** When &lt;3 recent games, do not block absence tagging (PIT cache gaps). */
-export function passesAbsenceRotationGate(logs: PlayerGameLog[]): boolean {
-  if (recentTenPlayed(logs).length < 3) return true;
-  return isRotationRelevantForAbsenceAngle(logs);
+/**
+ * An absent player counts only with a real rotation resume on this team:
+ * season games average 20+ minutes or they started 5+, and they are top 7 by minutes.
+ * A thin recent sample (1–2 games in the last 21 days) never passes.
+ * A season-long absentee (no games in that window) still counts when the season test passes.
+ */
+export function passesAbsenceRotationGate(
+  logs: PlayerGameLog[],
+  ctx?: AbsenceRotationContext
+): boolean {
+  const season = seasonLogsForTeam(logs, ctx?.teamId);
+  const recent = recentWindowPlayed(logs, ctx);
+  const avg = averageMinutes(season);
+  const starts = seasonStartCount(season);
+  const seasonTest = season.length > 0 && (avg >= ABSENCE_SEASON_MIN_MPG || starts >= ABSENCE_SEASON_STARTS);
+  const top = isTopMinutesOnTeam(logs, ctx);
+  if (recent.length > 0 && recent.length < 3) return false;
+  if (recent.length === 0) {
+    return season.length >= 3 && seasonTest && top;
+  }
+  return seasonTest && top;
 }
 
+/**
+ * Boxscore / confirmed lineup wins. A starter on a minutes cap is still a starter.
+ * Minutes proxy (24+ projected and 4/5 starts) only when no lineup exists.
+ */
 export function qualifiesStarter(
   logs: PlayerGameLog[],
-  projectedMinutes: number
+  projectedMinutes: number,
+  hint?: StarterLineupHint
 ): boolean {
+  if (hint && hint.source !== "minutes-proxy") return hint.inLineup;
   return projectedMinutes >= MAIN_PLAY_MINUTES && startsInLastFive(logs) >= STARTS_IN_LAST_FIVE_MIN;
 }
 

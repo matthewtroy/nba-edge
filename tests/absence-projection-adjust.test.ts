@@ -194,17 +194,19 @@ describe("absence projection adjust", () => {
     );
     const partialOut = log("wo1", "2026-11-12", 32, 11);
     const fullOut = log("wo2", "2026-11-13", 33, 12);
+    const secondFullOut = log("wo4", "2026-11-15", 34, 13);
     const partialIn = log("wo3", "2026-11-14", 22, 5);
-    ctx.gameLogsByPlayer.set("ben", [...withGames, partialOut, fullOut, partialIn]);
+    ctx.gameLogsByPlayer.set("ben", [...withGames, partialOut, fullOut, secondFullOut, partialIn]);
     ctx.gameLogsByPlayer.set("out", [
       ...withGames.map((g) => log(g.gameId, g.date, usualOutMin, 8)),
       log("wo1", "2026-11-12", 12, 2),
       log("wo2", "2026-11-13", 0, 0),
+      log("wo4", "2026-11-15", 0, 0),
       log("wo3", "2026-11-14", usualOutMin, 8),
     ]);
 
     const meta = applyTeamAbsenceProjection({ ...ctx, players: ctx.profiles });
-    expect(meta.get("ben")?.withoutSampleGames).toBe(2);
+    expect(meta.get("ben")?.withoutSampleGames).toBe(3);
   });
 
   it("skips beneficiary when without-sample average below 18 minutes", () => {

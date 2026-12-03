@@ -3,7 +3,6 @@ import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { logsForModelRates, perMinuteRates, projectBaseline, projectedMinutes } from "./baseline.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { playerLastName } from "./player-last-name.js";
-import { historicalAbsorptionWeights } from "./minutes-forecast.js";
 import type { PickLeg as PickLegType } from "./types.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
 import {
@@ -14,14 +13,18 @@ import {
 import { rawModelProbability } from "./model-prob-from-stats.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./playbook/types.js";
 import {
+  isRotationRelevantForAbsenceAngle,
   passesAbsenceRotationGate,
   qualifiesStarter,
+  seasonUsageShare,
 } from "./starter-eligibility.js";
 import { teammateReturnProbability } from "./role-risk.js";
 import { ABSENCE_ANGLE_THRESHOLDS } from "./absence-angle-config.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
 
 const T = ABSENCE_ANGLE_THRESHOLDS;
+/** Beneficiary lift needs this many with-games and this many without-games. */
+const LIFT_SAMPLE_MIN = 3;
 
 const PROBE_LINES: { market: "pts" | "reb" | "ast" | "3pm"; line: number }[] = [
   { market: "reb", line: 3 },
@@ -198,7 +201,7 @@ export function computeVolumeLifts(input: {
 }): VolumeLifts | null {
   const without = withoutGamesForSingleAbsent(input.beneficiaryLogs, input.absentId, input.logsByPlayer);
   const withG = withGamesForSingleAbsent(input.beneficiaryLogs, input.absentId, input.logsByPlayer);
-  if (without.length < T.minWithoutGamesLow) return null;
+  if (without.length < LIFT_SAMPLE_MIN || withG.length < LIFT_SAMPLE_MIN) return null;
   if (recentWeightedAvg(without, (g) => g.minutes) < T.minBeneficiaryMinutesWithout) return null;
 
   const tr = input.trackingRow ?? null;
@@ -207,7 +210,6 @@ export function computeVolumeLifts(input: {
 
   const potAst = tr?.potentialAst ?? 0;
   const rebChances = tr?.potentialReb ?? 0;
-
   return {
     min: liftDelta(without, withG),
     started: startedRate(without) - startedRate(withG),
@@ -227,10 +229,163 @@ export function computeVolumeLifts(input: {
     trackingSource,
     withoutN: without.length,
     withN: withG.length,
-    confidence: confidenceFromSample(without.length),
+    confidence: confidenceFromSample(Math.min(without.length, withG.length)),
     consistency: (consistencyScore(without, withG, "reb") + consistencyScore(without, withG, "ast")) / 2,
     recency: Math.min(1, without.length / 6),
   };
+}
+
+/** Shrink a lift toward zero. Weight is n/(n+5). */
+export function liftShrinkWeight(n: number): number {
+  if (n <= 0) return 0;
+  return n / (n + 5);
+}
+
+/** Headline rank: season usage share × shrunk lift × confidence. */
+export function absenceRankScore(usageShare: number, shrunkLift: number, confidence: number): number {
+  return Math.max(0, usageShare) * Math.max(0, shrunkLift) * Math.max(0, confidence);
+}
+
+function meanStat(games: PlayerGameLog[], stat: "minutes" | "pts" | "reb" | "ast"): number {
+  if (!games.length) return 0;
+  return games.reduce((s, g) => s + (stat === "minutes" ? g.minutes : g[stat]), 0) / games.length;
+}
+
+/** "Powell out: Giddey 12.3 ast, 31 min in 6 games without him (season 8.0)". */
+export function formatHeadlineAbsence(input: {
+  absentName: string;
+  beneficiaryName: string;
+  without: PlayerGameLog[];
+  baseline: PlayerGameLog[];
+}): string {
+  const absent = playerLastName(input.absentName);
+  const ben = playerLastName(input.beneficiaryName);
+  const stats = ["ast", "pts", "reb"] as const;
+  let best: (typeof stats)[number] = "ast";
+  let bestLift = -Infinity;
+  for (const stat of stats) {
+    const lift = meanStat(input.without, stat) - meanStat(input.baseline, stat);
+    if (lift > bestLift) {
+      bestLift = lift;
+      best = stat;
+    }
+  }
+  if (!(bestLift > 0)) {
+    best = stats.reduce((a, b) => (meanStat(input.without, a) >= meanStat(input.without, b) ? a : b));
+  }
+  const avg = meanStat(input.without, best);
+  const mins = meanStat(input.without, "minutes");
+  const season = meanStat(input.baseline, best);
+  return `${absent} out: ${ben} ${avg.toFixed(1)} ${best}, ${mins.toFixed(0)} min in ${input.without.length} games without him (season ${season.toFixed(1)})`;
+}
+
+function teammateLogsFor(
+  playerId: string,
+  teamId: string,
+  logsByPlayer: Map<string, PlayerGameLog[]>
+): PlayerGameLog[][] {
+  const mates: PlayerGameLog[][] = [];
+  for (const [id, logs] of logsByPlayer) {
+    if (id === playerId) continue;
+    const onTeam = logs.filter((g) => !g.teamId || g.teamId === teamId);
+    if (onTeam.some((g) => g.minutes >= 1)) mates.push(onTeam);
+  }
+  return mates;
+}
+
+export type RankedAbsence = {
+  injury: InjuryEntry;
+  score: number;
+  usageShare: number;
+  shrunkLift: number;
+  confidence: number;
+  lifts: VolumeLifts | null;
+  without: PlayerGameLog[];
+  withGames: PlayerGameLog[];
+  headline: string;
+};
+
+/**
+ * One absence per beneficiary. Score is usage share × shrunk per-game lift × confidence.
+ * A season-long absence with no with-games still gets a name, ranked under any real lift.
+ */
+export function rankAbsencesForBeneficiary(input: {
+  beneficiaryName: string;
+  beneficiaryLogs: PlayerGameLog[];
+  teamId: string;
+  outs: InjuryEntry[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+  playerId: string;
+  trackingRow?: PlayerTrackingDay | null;
+  rootDir?: string;
+  slateDate?: string;
+}): RankedAbsence | null {
+  let best: RankedAbsence | null = null;
+  for (const inj of input.outs) {
+    if (inj.playerId === input.playerId) continue;
+    const absentLogs = input.logsByPlayer.get(inj.playerId) ?? [];
+    const ctx = {
+      teamId: input.teamId,
+      teammateLogs: teammateLogsFor(inj.playerId, input.teamId, input.logsByPlayer),
+    };
+    if (!passesAbsenceRotationGate(absentLogs, ctx)) continue;
+    const without = withoutGamesForSingleAbsent(input.beneficiaryLogs, inj.playerId, input.logsByPlayer);
+    const withG = withGamesForSingleAbsent(input.beneficiaryLogs, inj.playerId, input.logsByPlayer);
+    if (without.length < LIFT_SAMPLE_MIN) continue;
+    if (meanStat(without, "minutes") < T.minBeneficiaryMinutesWithout) continue;
+    const usageShare = seasonUsageShare(absentLogs, ctx);
+    const baseline = withG.length >= LIFT_SAMPLE_MIN ? withG : logsForModelRates(input.beneficiaryLogs);
+    const headline = formatHeadlineAbsence({
+      absentName: inj.playerName,
+      beneficiaryName: input.beneficiaryName,
+      without,
+      baseline,
+    });
+    let lifts: VolumeLifts | null = null;
+    let shrunkLift = 0;
+    let confidence = 0;
+    if (withG.length >= LIFT_SAMPLE_MIN) {
+      lifts = computeVolumeLifts({
+        beneficiaryLogs: input.beneficiaryLogs,
+        absentId: inj.playerId,
+        logsByPlayer: input.logsByPlayer,
+        rootDir: input.rootDir,
+        slateDate: input.slateDate,
+        playerId: input.playerId,
+        trackingRow: input.trackingRow,
+      });
+      if (!lifts) continue;
+      const n = Math.min(without.length, withG.length);
+      const weight = liftShrinkWeight(n);
+      const perGame = Math.max(
+        0,
+        meanStat(without, "minutes") - meanStat(withG, "minutes"),
+        meanStat(without, "pts") - meanStat(withG, "pts"),
+        meanStat(without, "reb") - meanStat(withG, "reb"),
+        meanStat(without, "ast") - meanStat(withG, "ast")
+      );
+      shrunkLift = perGame * weight;
+      confidence = weight;
+    } else {
+      shrunkLift = 0.01;
+      confidence = liftShrinkWeight(without.length);
+    }
+    const score = absenceRankScore(usageShare, shrunkLift, confidence);
+    if (!best || score > best.score) {
+      best = {
+        injury: inj,
+        score,
+        usageShare,
+        shrunkLift,
+        confidence,
+        lifts,
+        without,
+        withGames: withG,
+        headline,
+      };
+    }
+  }
+  return best && best.score > 0 ? best : null;
 }
 
 function outcomeStrong(market: PickLeg["market"], lifts: VolumeLifts): boolean {
@@ -262,8 +417,7 @@ export function playsForLifts(
   opts?: { absentRebPerMin?: number; absentMins?: number }
 ): PlaybookPlayId[] {
   const out: PlaybookPlayId[] = [];
-  const promoted =
-    lifts.started >= 0.45 - 1e-9 || lifts.min >= T.r1PromotedMin - 2;
+  const promoted = lifts.started >= 0.45 - 1e-9 || lifts.min >= T.r1PromotedMin - 2;
   const withoutMinLift = lifts.min >= T.minMinutesLift * 0.6;
   if (promoted && withoutMinLift) out.push("R1");
   const absentRebBig =
@@ -284,6 +438,14 @@ export function playsForLifts(
     out.push("R4");
   }
   return [...new Set(out)];
+}
+
+/** When the per-minute play gates miss, the ranked headline stat is still the angle. */
+function playsFromHeadline(headline: string): PlaybookPlayId[] {
+  if (/\d+\.\d+ ast,/.test(headline)) return ["R4"];
+  if (/\d+\.\d+ reb,/.test(headline)) return ["R2"];
+  if (/\d+\.\d+ pts,/.test(headline)) return ["R1"];
+  return [];
 }
 
 export function volumeFirstReason(lifts: VolumeLifts, absentLabel: string, market?: PickLeg["market"]): string {
@@ -465,98 +627,65 @@ export function applyTeamAbsenceProjection(
   const beneficiaries = input.players.filter((p) => !outIds.includes(p.id));
   if (!beneficiaries.length) return meta;
 
-  const weightByPlayer = new Map<string, number>();
-  for (const inj of eligibleOuts) {
-    const w = historicalAbsorptionWeights(
-      inj.playerId,
-      beneficiaries.map((p) => ({
-        playerId: p.id,
-        logs: input.gameLogsByPlayer.get(p.id) ?? p.gameLogs,
-      })),
-      input.gameLogsByPlayer
-    );
-    for (const [id, lift] of w) {
-      weightByPlayer.set(id, (weightByPlayer.get(id) ?? 0) + lift);
-    }
-  }
-  const weightSum = [...weightByPlayer.values()].reduce((s, v) => s + v, 0);
-  if (weightSum > 0) {
-    for (const [id, w] of weightByPlayer) weightByPlayer.set(id, w / weightSum);
-  }
-
   for (const p of beneficiaries) {
     const cur = input.adjusted.get(p.id);
     const baseRates = input.rates.get(p.id);
     if (!cur || !baseRates || cur.minutes < 8) continue;
 
     const tmLogs = input.gameLogsByPlayer.get(p.id) ?? p.gameLogs;
-
-    let weightedWithoutMin = 0;
-    let weightedRates: PerMinuteRates = { pts: 0, reb: 0, ast: 0, threes: 0 };
-    let bestWithoutCount = 0;
-    let weightSumSample = 0;
-    const combinedWithout: PlayerGameLog[] = [];
-    let primaryAbsentLabel = "";
-
-    for (const inj of eligibleOuts) {
-      const without = withoutGamesForSingleAbsent(tmLogs, inj.playerId, input.gameLogsByPlayer);
-      if (without.length < T.minWithoutGamesLow) continue;
-      const share = weightByPlayer.get(p.id) ?? 1 / Math.max(1, eligibleOuts.length);
-      const dim = 1 / (1 + 0.35 * Math.max(0, eligibleOuts.length - 1));
-      const wShare = share * dim;
-      weightedWithoutMin += wShare * recentWeightedAvg(without, (g) => g.minutes);
-      weightedRates.pts += wShare * perMinutePick(without, (g) => g.pts);
-      weightedRates.reb += wShare * perMinutePick(without, (g) => g.reb);
-      weightedRates.ast += wShare * perMinutePick(without, (g) => g.ast);
-      weightedRates.threes += wShare * perMinutePick(without, (g) => g.threes ?? 0);
-      weightSumSample += wShare;
-      bestWithoutCount = Math.max(bestWithoutCount, without.length);
-      primaryAbsentLabel = playerLastName(inj.playerName);
-      for (const g of without) {
-        if (!combinedWithout.some((x) => x.gameId === g.gameId)) combinedWithout.push(g);
-      }
-    }
-
-    if (weightSumSample < 1e-6 || bestWithoutCount < T.minWithoutGamesLow) continue;
-    const withoutMin = weightedWithoutMin / weightSumSample;
-    const withoutAvgMin =
-      combinedWithout.length > 0
-        ? combinedWithout.reduce((s, g) => s + g.minutes, 0) / combinedWithout.length
-        : withoutMin;
-    if (withoutAvgMin < T.minBeneficiaryMinutesWithout) continue;
-
-    const lifts = computeVolumeLifts({
+    const ranked = rankAbsencesForBeneficiary({
+      beneficiaryName: p.name,
       beneficiaryLogs: tmLogs,
-      absentId: eligibleOuts[0]!.playerId,
+      teamId: p.teamId,
+      outs: eligibleOuts,
       logsByPlayer: input.gameLogsByPlayer,
+      playerId: p.id,
       rootDir: input.rootDir,
       slateDate: input.slateDate,
-      playerId: p.id,
     });
+    if (!ranked) continue;
+    const primaryAbsentLabel = playerLastName(ranked.injury.playerName);
+    const snippet = ranked.headline;
 
-    let blendW = withoutSampleBlendWeight(bestWithoutCount);
-    if (promotionFromWithout(combinedWithout)) blendW = Math.min(0.88, blendW + 0.12);
+    if (!ranked.lifts) {
+      const arr = input.reasons.get(p.id) ?? [];
+      if (!arr.includes(snippet)) arr.unshift(snippet);
+      input.reasons.set(p.id, arr);
+      meta.set(p.id, {
+        absenceAdjusted: false,
+        withoutSampleGames: ranked.without.length,
+        absentLabel: primaryAbsentLabel,
+        reasonSnippet: snippet,
+        preStats: { ...cur },
+        volumeLine: snippet,
+      });
+      continue;
+    }
+
+    const without = ranked.without;
+    const withoutMin = recentWeightedAvg(without, (g) => g.minutes);
+    let blendW = withoutSampleBlendWeight(without.length);
+    if (promotionFromWithout(without)) blendW = Math.min(0.88, blendW + 0.12);
     const seasonMin = cur.minutes;
     let newMin = seasonMin * (1 - blendW) + withoutMin * blendW;
-    const promoted = promotionFromWithout(combinedWithout);
+    const promoted = promotionFromWithout(without);
     if (promoted) {
       newMin = Math.max(newMin, Math.min(withoutMin, T.maxBeneficiaryMinutes), 27);
     }
     newMin = Math.min(T.maxBeneficiaryMinutes, Math.max(seasonMin, newMin));
 
-    const seasonRates = baseRates;
     const withoutRates: PerMinuteRates = {
-      pts: weightedRates.pts / weightSumSample,
-      reb: weightedRates.reb / weightSumSample,
-      ast: weightedRates.ast / weightSumSample,
-      threes: weightedRates.threes / weightSumSample,
+      pts: perMinutePick(without, (g) => g.pts),
+      reb: perMinutePick(without, (g) => g.reb),
+      ast: perMinutePick(without, (g) => g.ast),
+      threes: perMinutePick(without, (g) => g.threes ?? 0),
     };
 
     const preStats: ProjectedStats = { ...cur };
     const finalMin = Math.min(T.maxBeneficiaryMinutes, Math.max(seasonMin, newMin));
     const { projected, blendedRates, cappedLegs } = capBlendForMaxPp(
       preStats,
-      seasonRates,
+      baseRates,
       withoutRates,
       finalMin,
       blendW,
@@ -567,17 +696,16 @@ export function applyTeamAbsenceProjection(
       for (const line of cappedLegs) console.log(`absence-angle: capped ${line}`);
     }
     projected.minutes = finalMin;
-    const absentRebBig = eligibleOuts.some((inj) => {
-      const al = input.gameLogsByPlayer.get(inj.playerId) ?? [];
-      const ar = perMinuteRates(al);
-      return (ar?.reb ?? 0) >= 0.11 && projectedMinutes(logsForModelRates(al)) >= T.minAbsentUsualMinutes;
-    });
-    if (promoted && absentRebBig && combinedWithout.length >= T.minWithoutGamesLow) {
-      const withoutAvgReb =
-        combinedWithout.reduce((s, g) => s + g.reb, 0) / combinedWithout.length;
+    const absentLogs = input.gameLogsByPlayer.get(ranked.injury.playerId) ?? [];
+    const absentRates = perMinuteRates(absentLogs);
+    const absentRebBig =
+      (absentRates?.reb ?? 0) >= 0.11 &&
+      projectedMinutes(logsForModelRates(absentLogs)) >= T.minAbsentUsualMinutes;
+    if (promoted && absentRebBig && without.length >= LIFT_SAMPLE_MIN) {
+      const withoutAvgReb = without.reduce((s, g) => s + g.reb, 0) / without.length;
       const withoutRebRate =
-        combinedWithout.reduce((s, g) => s + g.reb, 0) /
-        Math.max(1, combinedWithout.reduce((s, g) => s + g.minutes, 0));
+        without.reduce((s, g) => s + g.reb, 0) /
+        Math.max(1, without.reduce((s, g) => s + g.minutes, 0));
       projected.reb = Math.max(
         projected.reb,
         finalMin * (withoutRebRate * blendW + baseRates.reb * (1 - blendW)),
@@ -591,15 +719,23 @@ export function applyTeamAbsenceProjection(
       Math.abs(projected.pts - preStats.pts) >= 0.5 ||
       Math.abs(projected.ast - preStats.ast) >= 0.4;
 
-    if (!moved) continue;
+    if (!moved) {
+      const arr = input.reasons.get(p.id) ?? [];
+      if (!arr.includes(snippet)) arr.unshift(snippet);
+      input.reasons.set(p.id, arr);
+      meta.set(p.id, {
+        absenceAdjusted: false,
+        withoutSampleGames: without.length,
+        absentLabel: primaryAbsentLabel,
+        reasonSnippet: snippet,
+        preStats,
+        volumeLine: snippet,
+      });
+      continue;
+    }
 
     input.adjusted.set(p.id, projected);
     input.rates.set(p.id, blendedRates);
-
-    const volLine = lifts
-      ? volumeFirstReason(lifts, primaryAbsentLabel || "Teammate")
-      : `${primaryAbsentLabel} out: ${projected.minutes.toFixed(0)} min in ${bestWithoutCount} games`;
-    const snippet = volLine;
 
     const arr = input.reasons.get(p.id) ?? [];
     if (!arr.includes(snippet)) arr.unshift(snippet);
@@ -607,12 +743,12 @@ export function applyTeamAbsenceProjection(
 
     meta.set(p.id, {
       absenceAdjusted: true,
-      withoutSampleGames: bestWithoutCount,
+      withoutSampleGames: without.length,
       absentLabel: primaryAbsentLabel,
       reasonSnippet: snippet,
       preStats,
-      engineScore: lifts ? engineStrengthScore(lifts) : undefined,
-      volumeLine: volLine,
+      engineScore: engineStrengthScore(ranked.lifts),
+      volumeLine: snippet,
     });
   }
 
@@ -635,6 +771,37 @@ export function enrichAbsencePlaybookReasons(
       leg.reasons = [{ type: "injury" as const, text: quoted }, ...(leg.reasons ?? [])].slice(0, 5);
     }
     leg.reasonLine = quoted;
+  }
+}
+
+/** Stat the ranked headline quotes, so the sentence lands on that market. */
+export function headlineAbsenceMarket(snippet: string): "pts" | "reb" | "ast" | null {
+  const match = snippet.match(/\d+\.\d+ (pts|reb|ast),/);
+  if (match?.[1] === "pts" || match?.[1] === "reb" || match?.[1] === "ast") return match[1];
+  return null;
+}
+
+/**
+ * The ranked absence is the reason even when playbook guardrails decline the tag.
+ * Form lines stay in `reasons`; the headline leads the line for that stat.
+ */
+export function applyRankedAbsenceHeadlines(
+  picks: PickLegType[],
+  metaByPlayer: Map<string, AbsenceProjectionPlayerMeta>
+): void {
+  for (const leg of picks) {
+    const snippet = metaByPlayer.get(leg.playerId)?.reasonSnippet;
+    if (!snippet) continue;
+    const stat = headlineAbsenceMarket(snippet);
+    if (stat && leg.market !== stat) continue;
+    if (leg.reasonLine?.includes(snippet)) continue;
+    const absent = snippet.split(" out:")[0];
+    if (absent && leg.reasonLine?.includes(`${absent} out`)) continue;
+    leg.reasonLine = snippet;
+    const already = (leg.reasons ?? []).some((r) => (typeof r === "string" ? r : r.text) === snippet);
+    if (!already) {
+      leg.reasons = [{ type: "injury" as const, text: snippet }, ...(leg.reasons ?? [])].slice(0, 5);
+    }
   }
 }
 
@@ -672,69 +839,69 @@ export function detectEngineAbsenceSituations(input: {
     picksByTeam.set(p.team, arr);
   }
 
-  function injuryPlayerId(inj: InjuryEntry): string {
-    if (inj.playerId) return inj.playerId;
-    const byName = input.picks.find(
-      (p) => p.playerName.toLowerCase() === inj.playerName.toLowerCase()
-    );
-    return byName?.playerId ?? "";
+  function teamIdForName(name: string): string {
+    for (const g of input.slate) {
+      if (g.homeTeam === name) return g.homeTeamId;
+      if (g.awayTeam === name) return g.awayTeamId;
+    }
+    return "";
   }
 
-  for (const inj of outs) {
-    const absentId = injuryPlayerId(inj);
-    if (!absentId) continue;
-    const teamName = teamNameForInjury(inj, input.picks, input.slate);
-    if (!teamName) continue;
-    const teamIds = [
-      ...new Set(
-        (picksByTeam.get(teamName) ?? [])
-          .map((p) => p.playerId)
-          .filter((id): id is string => Boolean(id))
-      ),
+  for (const [teamName, teamPicks] of picksByTeam) {
+    const teamId = teamIdForName(teamName);
+    const rosterIds = [
+      ...new Set([
+        ...teamPicks.map((p) => p.playerId),
+        ...(input.rosterIdsByTeam?.get(teamName) ?? []),
+        ...(teamId ? input.rosterIdsByTeam?.get(teamId) ?? [] : []),
+      ]),
     ];
-    if (!eligibleProjectionAbsent(inj, input.logsByPlayer, teamIds)) continue;
-    const absentLogs = input.logsByPlayer.get(absentId) ?? [];
-    if (!passesAbsenceRotationGate(absentLogs)) continue;
-    if (usualMinutes(absentLogs) > 0 && usualMinutes(absentLogs) < T.minAbsentUsualMinutes) continue;
-    const absentRates = perMinuteRates(absentLogs);
-    const absentMins = projectedMinutes(logsForModelRates(absentLogs));
-
-    for (const benId of teamIds) {
-      if (benId === absentId) continue;
+    const teamOuts = outs.filter((inj) => teamNameForInjury(inj, input.picks, input.slate) === teamName);
+    const eligible = teamOuts.filter((inj) =>
+      eligibleProjectionAbsent(inj, input.logsByPlayer, rosterIds)
+    );
+    for (const benId of rosterIds) {
+      if (eligible.some((inj) => inj.playerId === benId)) continue;
       const benLogs = input.logsByPlayer.get(benId) ?? [];
       if (!benLogs.length) continue;
-      if (!passesAbsenceRotationGate(benLogs)) continue;
-      const lifts = computeVolumeLifts({
+      if (!isRotationRelevantForAbsenceAngle(benLogs)) continue;
+      const name = input.picks.find((p) => p.playerId === benId)?.playerName ?? benId;
+      const ranked = rankAbsencesForBeneficiary({
+        beneficiaryName: name,
         beneficiaryLogs: benLogs,
-        absentId,
+        teamId,
+        outs: eligible,
         logsByPlayer: input.logsByPlayer,
+        playerId: benId,
         rootDir: input.rootDir,
         slateDate: input.slateDate,
-        playerId: benId,
       });
-      if (!lifts) continue;
-      const plays = playsForLifts(lifts, {
-        absentRebPerMin: absentRates?.reb,
-        absentMins,
-      });
+      if (!ranked) continue;
+      const absentLogs = input.logsByPlayer.get(ranked.injury.playerId) ?? [];
+      const absentRates = perMinuteRates(absentLogs);
+      const absentMins = projectedMinutes(logsForModelRates(absentLogs));
+      const fromLifts = ranked.lifts
+        ? playsForLifts(ranked.lifts, { absentRebPerMin: absentRates?.reb, absentMins })
+        : [];
+      const plays = fromLifts.length
+        ? fromLifts
+        : ranked.lifts
+          ? playsFromHeadline(ranked.headline)
+          : ranked.withGames.length === 0
+            ? (["R1"] as PlaybookPlayId[])
+            : [];
       if (!plays.length) continue;
-      const name = input.picks.find((p) => p.playerId === benId)?.playerName ?? benId;
-      const last = playerLastName(inj.playerName);
-      const headline = volumeFirstReason(lifts, last);
-      const evidence = [headline];
-      if (lifts.trackingSource === "espn") evidence.push("no tracking");
-      if (lifts.trackingSource === "nba") evidence.push("nba tracking");
-      const benPick = input.picks.find(
-        (p) => p.playerId === benId && (!teamName || p.team === teamName)
-      );
-      const gameId = benPick?.gameId ?? inj.gameId;
+      const benPick = teamPicks.find((p) => p.playerId === benId);
+      const evidence = [ranked.headline];
+      if (ranked.lifts?.trackingSource === "espn") evidence.push("no tracking");
+      if (ranked.lifts?.trackingSource === "nba") evidence.push("nba tracking");
       for (const play of plays) {
         out.push({
           play,
           team: teamName,
-          gameId,
-          headline: `${last} out → ${name} (${play})`,
-          causePlayerIds: [absentId],
+          gameId: benPick?.gameId ?? ranked.injury.gameId,
+          headline: ranked.headline,
+          causePlayerIds: [ranked.injury.playerId],
           beneficiaryPlayerIds: [benId],
           evidence,
         });
@@ -812,34 +979,44 @@ export function buildBeneficiaryEngineRows(input: {
   slateDate?: string;
 }): BeneficiaryEngineRow[] {
   const rows: BeneficiaryEngineRow[] = [];
+  const outsByTeam = new Map<string, InjuryEntry[]>();
   for (const inj of input.injuries) {
     if (!isOutOrDoubtful(inj.status)) continue;
-    const teamIds = input.teamPlayerIdsByTeam.get(inj.teamId) ?? [];
-    if (!eligibleProjectionAbsent(inj, input.logsByPlayer, teamIds)) continue;
+    const arr = outsByTeam.get(inj.teamId) ?? [];
+    arr.push(inj);
+    outsByTeam.set(inj.teamId, arr);
+  }
+  for (const [teamId, teamOuts] of outsByTeam) {
+    const teamIds = input.teamPlayerIdsByTeam.get(teamId) ?? [];
+    const eligible = teamOuts.filter((inj) =>
+      eligibleProjectionAbsent(inj, input.logsByPlayer, teamIds)
+    );
     for (const benId of teamIds) {
-      if (benId === inj.playerId) continue;
+      if (eligible.some((inj) => inj.playerId === benId)) continue;
       const benLogs = input.logsByPlayer.get(benId) ?? [];
-      const lifts = computeVolumeLifts({
+      if (!benLogs.length || !isRotationRelevantForAbsenceAngle(benLogs)) continue;
+      const name = input.picks.find((p) => p.playerId === benId)?.playerName ?? benId;
+      const ranked = rankAbsencesForBeneficiary({
+        beneficiaryName: name,
         beneficiaryLogs: benLogs,
-        absentId: inj.playerId,
+        teamId,
+        outs: eligible,
         logsByPlayer: input.logsByPlayer,
+        playerId: benId,
         rootDir: input.rootDir,
         slateDate: input.slateDate,
-        playerId: benId,
       });
-      if (!lifts) continue;
-      const plays = playsForLifts(lifts);
-      const name =
-        input.picks.find((p) => p.playerId === benId)?.playerName ?? benId;
+      if (!ranked?.lifts) continue;
+      const plays = playsForLifts(ranked.lifts);
       rows.push({
         beneficiaryId: benId,
         beneficiaryName: name,
-        absentIds: [inj.playerId],
-        absentLabels: [playerLastName(inj.playerName)],
-        lifts,
+        absentIds: [ranked.injury.playerId],
+        absentLabels: [playerLastName(ranked.injury.playerName)],
+        lifts: ranked.lifts,
         plays,
-        reasonLine: volumeFirstReason(lifts, playerLastName(inj.playerName)),
-        strength: engineStrengthScore(lifts),
+        reasonLine: ranked.headline,
+        strength: engineStrengthScore(ranked.lifts),
       });
     }
   }

@@ -12,6 +12,26 @@ import {
 import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+
+const ABSENCE_MAIN_PLAYS = new Set(["R1", "R4", "R2"]);
+
+/**
+ * Non-starter Main Play path: R1, R4, or R2 from a gate-passing absence,
+ * 18+ projected minutes, and a price at least 10% over fair.
+ */
+export function mainPlayAbsenceException(leg: PickLeg): boolean {
+  const play = playbookPlayFromLeg(leg);
+  if (!play || !ABSENCE_MAIN_PLAYS.has(play)) return false;
+  if ((leg.projectedMinutes ?? 0) < 18) return false;
+  if (leg.bestPrice == null || !(leg.fairPrice > 1)) return false;
+  return leg.bestPrice + 1e-9 >= leg.fairPrice * 1.1;
+}
+
+function mainPlayStarterOrAbsence(leg: PickLeg): boolean {
+  if (leg.starter === true && leg.starterEligible === true) return true;
+  return mainPlayAbsenceException(leg);
+}
 
 export function isMainPlayCoreMarket(market: string): boolean {
   return market === "pts" || market === "reb" || market === "ast" || market === "3pm";
@@ -42,7 +62,7 @@ export function gateLineViolation(
   opts?: { mainPlay?: boolean }
 ): string | null {
   if (opts?.mainPlay) {
-    if (leg.starter !== true || leg.starterEligible !== true) {
+    if (!mainPlayStarterOrAbsence(leg)) {
       if (leg.starter === undefined || leg.starterEligible === undefined) {
         return `${leg.playerName}: starter unknown (fail closed)`;
       }
@@ -77,8 +97,7 @@ export function gateLineViolation(
 
 export function mainPlayStructuralOk(leg: PickLeg): boolean {
   return (
-    leg.starter === true &&
-    leg.starterEligible === true &&
+    mainPlayStarterOrAbsence(leg) &&
     isMainPlayStatLine(leg.market, leg.line) &&
     isMainPlayCoreMarket(leg.market) &&
     !leg.ageB2B &&
