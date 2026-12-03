@@ -841,6 +841,117 @@
     "legTier": "bronze"
   },
   {
+    "id": "5239590-pts-5",
+    "gameId": "401910078",
+    "team": "Charlotte Hornets",
+    "opponent": "Boston Celtics",
+    "playerId": "5239590",
+    "playerName": "Liam McNeeley",
+    "headshotUrl": "headshots/5239590.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.246,
+    "modelProbability": 0.246,
+    "preBlendModelProbability": 0.246,
+    "probabilityMatchupShadow": 0.246,
+    "fairPrice": 4.06,
+    "takeAt": 4.38,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "h2h",
+        "text": "Best this season: 8 vs Celtics"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      2,
+      0,
+      0,
+      8,
+      8,
+      3,
+      0,
+      4,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "MEM",
+      "@ATL",
+      "@LAL",
+      "@LAC",
+      "CLE",
+      "BOS",
+      "DET",
+      "@WAS",
+      "ATL",
+      "@BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-24T00:00:00.000+00:00",
+      "2026-11-21T00:00:00.000+00:00",
+      "2026-11-18T04:00:00.000+00:00",
+      "2026-11-15T21:30:00.000+00:00",
+      "2026-11-10T00:00:00.000+00:00",
+      "2026-11-07T00:00:00.000+00:00",
+      "2026-11-03T00:30:00.000+00:00",
+      "2026-10-30",
+      "2026-10-23",
+      "2026-10-21"
+    ],
+    "questionable": false,
+    "boardsShared": true,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 9.305999999999997,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
+    },
+    "lastFiveAvg": {
+      "pts": 4.8,
+      "reb": 1.2,
+      "ast": 1,
+      "threes": 0.8
+    },
+    "reasonLine": "Best this season: 8 vs Celtics",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Best this season: 8 vs Celtics"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "5281370-pts-5",
     "gameId": "401910078",
     "team": "Charlotte Hornets",
@@ -1280,27 +1391,297 @@
     ]
   },
   {
-    "id": "5239590-pts-5",
-    "gameId": "401910078",
-    "team": "Charlotte Hornets",
-    "opponent": "Boston Celtics",
-    "playerId": "5239590",
-    "playerName": "Liam McNeeley",
-    "headshotUrl": "headshots/5239590.png",
+    "id": "3138160-pts-5",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
     "market": "pts",
     "line": 5,
-    "probability": 0.246,
-    "modelProbability": 0.246,
-    "preBlendModelProbability": 0.246,
-    "probabilityMatchupShadow": 0.246,
-    "fairPrice": 4.06,
-    "takeAt": 4.38,
+    "probability": 0.607,
+    "modelProbability": 0.663,
+    "preBlendModelProbability": 0.663,
+    "probabilityMatchupShadow": 0.663,
+    "marketProbability": 0.524,
+    "fairPrice": 1.65,
+    "takeAt": 1.78,
+    "bestPrice": 1.91,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 1.91
+    },
     "oddsPulledAt": "2026-12-02T12:49:05.931Z",
-    "tags": [],
+    "tags": [
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
     "reasons": [
       {
-        "type": "h2h",
-        "text": "Best this season: 8 vs Celtics"
+        "type": "matchup",
+        "text": "Magic rank #2 in allowing pts to forwards (avg. 20.0)"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 7.5 pts, 7th of 20 forwards"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      13,
+      13,
+      0,
+      8,
+      12,
+      15,
+      7,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #2 in allowing pts to forwards (avg. 20.0) · 7/10 at this line · Averages 7.5 pts, 7th of 20 forwards",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.64,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #2 in allowing pts to forwards (avg. 20.0) · 7/10 at this line · Averages 7.5 pts, 7th of 20 forwards"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-pts-10",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.253,
+    "modelProbability": 0.307,
+    "preBlendModelProbability": 0.307,
+    "probabilityMatchupShadow": 0.307,
+    "marketProbability": 0.172,
+    "fairPrice": 3.95,
+    "takeAt": 4.27,
+    "bestPrice": 5.8,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 5.8
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #2 in allowing pts to forwards (avg. 20.0)"
+      },
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 14pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      13,
+      13,
+      0,
+      8,
+      12,
+      15,
+      7,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #2 in allowing pts to forwards (avg. 20.0) · 4/10 at this line · Bookie disagreement: model higher by 14pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.262,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #2 in allowing pts to forwards (avg. 20.0) · 4/10 at this line · Bookie disagreement: model higher by 14pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-pts-15",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "pts",
+    "line": 15,
+    "probability": 0.077,
+    "modelProbability": 0.077,
+    "preBlendModelProbability": 0.077,
+    "probabilityMatchupShadow": 0.077,
+    "marketProbability": 0.077,
+    "fairPrice": 13.04,
+    "takeAt": 14.08,
+    "bestPrice": 13,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 13
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #2 in allowing pts to forwards (avg. 20.0)"
       }
     ],
     "recentVsLine": [
@@ -1308,12 +1689,794 @@
       "miss",
       "miss",
       "miss",
-      "hit"
+      "miss"
     ],
     "recentTenVsLine": [
       "miss",
       "miss",
       "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      13,
+      13,
+      0,
+      8,
+      12,
+      15,
+      7,
+      0,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #2 in allowing pts to forwards (avg. 20.0)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.052,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #2 in allowing pts to forwards (avg. 20.0)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-reb-3",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.627,
+    "modelProbability": 0.72,
+    "preBlendModelProbability": 0.72,
+    "probabilityMatchupShadow": 0.72,
+    "marketProbability": 0.488,
+    "fairPrice": 1.6,
+    "takeAt": 1.73,
+    "bestPrice": 2.05,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 2.05
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "8/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 4.2 reb, 8th of 20 forwards"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 23pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      4,
+      6,
+      4,
+      5,
+      5,
+      8,
+      2,
+      3,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "8/10 at this line · Averages 4.2 reb, 8th of 20 forwards · Bookie disagreement: model higher by 23pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.646,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "8/10 at this line · Averages 4.2 reb, 8th of 20 forwards · Bookie disagreement: model higher by 23pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-reb-5",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.318,
+    "modelProbability": 0.402,
+    "preBlendModelProbability": 0.402,
+    "probabilityMatchupShadow": 0.402,
+    "marketProbability": 0.192,
+    "fairPrice": 3.14,
+    "takeAt": 3.39,
+    "bestPrice": 5.2,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 5.2
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check prices",
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 21pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      3,
+      4,
+      6,
+      4,
+      5,
+      5,
+      8,
+      2,
+      3,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 21pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.323,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "4/10 at this line · Bookie disagreement: model higher by 21pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-ast-3",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.473,
+    "modelProbability": 0.592,
+    "preBlendModelProbability": 0.592,
+    "probabilityMatchupShadow": 0.592,
+    "marketProbability": 0.294,
+    "fairPrice": 2.11,
+    "takeAt": 2.28,
+    "bestPrice": 3.4,
+    "bestBookie": "TABtouch",
+    "bookiePrices": {
+      "TABtouch": 3.4
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check prices",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 3.8 ast, 3rd of 20 forwards"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 30pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      4,
+      4,
+      4,
+      3,
+      3,
+      5,
+      3,
+      5,
+      5,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "9/10 at this line · Averages 3.8 ast, 3rd of 20 forwards · Bookie disagreement: model higher by 30pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.581,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "9/10 at this line · Averages 3.8 ast, 3rd of 20 forwards · Bookie disagreement: model higher by 30pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-ast-5",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.203,
+    "modelProbability": 0.272,
+    "preBlendModelProbability": 0.272,
+    "probabilityMatchupShadow": 0.272,
+    "marketProbability": 0.1,
+    "fairPrice": 4.91,
+    "takeAt": 5.3,
+    "bestPrice": 10,
+    "bestBookie": "Ladbrokes",
+    "bookiePrices": {
+      "Ladbrokes": 10
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check prices",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: model higher by 17pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      4,
+      4,
+      4,
+      3,
+      3,
+      5,
+      3,
+      5,
+      5,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 17pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.263,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3/10 at this line · Bookie disagreement: model higher by 17pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-3pm-1",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.43,
+    "modelProbability": 0.581,
+    "preBlendModelProbability": 0.581,
+    "probabilityMatchupShadow": 0.581,
+    "marketProbability": 0.204,
+    "fairPrice": 2.32,
+    "takeAt": 2.51,
+    "bestPrice": 4.9,
+    "bestBookie": "SportsBet",
+    "bookiePrices": {
+      "SportsBet": 4.9
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check prices",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #9 in allowing 3s to forwards (avg. 2.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.2 3PA last 5 (2.6 season)"
+      },
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      2,
+      4,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 7/10 at this line",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.556,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 7/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-3pm-2",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.244,
+    "modelProbability": 0.333,
+    "preBlendModelProbability": 0.333,
+    "probabilityMatchupShadow": 0.333,
+    "marketProbability": 0.111,
+    "fairPrice": 4.09,
+    "takeAt": 4.42,
+    "bestPrice": 9,
+    "bestBookie": "TABtouch",
+    "bookiePrices": {
+      "TABtouch": 9
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check prices",
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #9 in allowing 3s to forwards (avg. 2.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.2 3PA last 5 (2.6 season)"
+      },
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
       "miss",
       "hit",
       "hit",
@@ -1323,70 +2486,444 @@
       "miss"
     ],
     "lastTenStatValues": [
+      1,
       3,
+      3,
+      0,
       2,
-      0,
-      0,
-      8,
-      8,
-      3,
-      0,
       4,
+      1,
+      1,
+      0,
       0
     ],
     "lastTenOpponentAbbrevs": [
-      "MEM",
-      "@ATL",
-      "@LAL",
-      "@LAC",
-      "CLE",
-      "BOS",
-      "DET",
-      "@WAS",
-      "ATL",
-      "@BKN"
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
     ],
     "lastTenGameDates": [
-      "2026-11-24T00:00:00.000+00:00",
-      "2026-11-21T00:00:00.000+00:00",
-      "2026-11-18T04:00:00.000+00:00",
-      "2026-11-15T21:30:00.000+00:00",
-      "2026-11-10T00:00:00.000+00:00",
-      "2026-11-07T00:00:00.000+00:00",
-      "2026-11-03T00:30:00.000+00:00",
-      "2026-10-30",
-      "2026-10-23",
-      "2026-10-21"
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
     ],
-    "questionable": false,
-    "boardsShared": true,
+    "questionable": true,
+    "boardsShared": false,
     "b2b": false,
-    "blowoutRisk": true,
+    "blowoutRisk": false,
     "ageB2B": false,
-    "projectedMinutes": 9.305999999999997,
+    "projectedMinutes": 23.059063546541914,
     "starter": false,
     "starterEligible": false,
     "seasonAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
     },
     "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.2,
-      "ast": 1,
-      "threes": 0.8
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
     },
-    "reasonLine": "Best this season: 8 vs Celtics",
+    "reasonLine": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 4/10 at this line",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.311,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Best this season: 8 vs Celtics"
+        "strengthReasons": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 4/10 at this line"
       }
     },
     "adminNotes": [
-      "Pecking order: 4th scorer (White, Miller playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-3pm-3",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.161,
+    "modelProbability": 0.19,
+    "preBlendModelProbability": 0.19,
+    "probabilityMatchupShadow": 0.19,
+    "marketProbability": 0.118,
+    "fairPrice": 6.2,
+    "takeAt": 6.7,
+    "bestPrice": 8.5,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 8.5
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #9 in allowing 3s to forwards (avg. 2.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.2 3PA last 5 (2.6 season)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      2,
+      4,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 3/10 at this line",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.175,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season) · 3/10 at this line"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-3pm-4",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "3pm",
+    "line": 4,
+    "probability": 0.096,
+    "modelProbability": 0.108,
+    "preBlendModelProbability": 0.108,
+    "probabilityMatchupShadow": 0.108,
+    "marketProbability": 0.078,
+    "fairPrice": 10.41,
+    "takeAt": 11.24,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #9 in allowing 3s to forwards (avg. 2.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.2 3PA last 5 (2.6 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      2,
+      4,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.098,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "3138160-3pm-5",
+    "gameId": "401910079",
+    "team": "Dallas Mavericks",
+    "opponent": "Orlando Magic",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "headshotUrl": "headshots/3138160.png",
+    "market": "3pm",
+    "line": 5,
+    "probability": 0.057,
+    "modelProbability": 0.062,
+    "preBlendModelProbability": 0.062,
+    "probabilityMatchupShadow": 0.062,
+    "marketProbability": 0.05,
+    "fairPrice": 17.57,
+    "takeAt": 18.98,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Magic rank #9 in allowing 3s to forwards (avg. 2.2)"
+      },
+      {
+        "type": "tracking",
+        "text": "More 3s: 4.2 3PA last 5 (2.6 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      1,
+      3,
+      3,
+      0,
+      2,
+      4,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@PHX",
+      "@DEN",
+      "@UTA",
+      "LAC",
+      "GSW",
+      "@BOS",
+      "@CLE",
+      "@MIN",
+      "IND",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-28T02:00:00.000+00:00",
+      "2026-11-25T03:00:00.000+00:00",
+      "2026-11-23T00:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-15T23:00:00.000+00:00",
+      "2026-11-15T00:30:00.000+00:00",
+      "2026-11-13T01:00:00.000+00:00",
+      "2026-11-10T01:00:00.000+00:00",
+      "2026-11-09T00:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 23.059063546541914,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 6.666666666666667,
+      "reb": 4.25,
+      "ast": 3.3333333333333335,
+      "threes": 1.3333333333333333
+    },
+    "lastFiveAvg": {
+      "pts": 7.8,
+      "reb": 4.4,
+      "ast": 3.6,
+      "threes": 1.8
+    },
+    "reasonLine": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 12,
+    "preAbsenceProbability": 0.055,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Magic rank #9 in allowing 3s to forwards (avg. 2.2) · More 3s: 4.2 3PA last 5 (2.6 season)"
+      }
+    },
+    "adminNotes": [
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -5423,6 +6960,1678 @@
     "legTier": "bronze"
   },
   {
+    "id": "4277813-pts-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.706,
+    "modelProbability": 0.706,
+    "preBlendModelProbability": 0.706,
+    "probabilityMatchupShadow": 0.706,
+    "fairPrice": 1.42,
+    "takeAt": 1.53,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 6.9 pts, 8th of 20 forwards"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      7,
+      7,
+      2,
+      14,
+      9,
+      8,
+      10,
+      8,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "7/10 at this line · Averages 6.9 pts, 8th of 20 forwards · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "7/10 at this line · Averages 6.9 pts, 8th of 20 forwards · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th scorer (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-pts-10",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.258,
+    "modelProbability": 0.258,
+    "preBlendModelProbability": 0.258,
+    "probabilityMatchupShadow": 0.258,
+    "fairPrice": 3.87,
+    "takeAt": 4.18,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      7,
+      7,
+      2,
+      14,
+      9,
+      8,
+      10,
+      8,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th scorer (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-reb-3",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.611,
+    "modelProbability": 0.611,
+    "preBlendModelProbability": 0.611,
+    "probabilityMatchupShadow": 0.611,
+    "fairPrice": 1.64,
+    "takeAt": 1.77,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      6,
+      3,
+      4,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-reb-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.284,
+    "modelProbability": 0.284,
+    "preBlendModelProbability": 0.284,
+    "probabilityMatchupShadow": 0.284,
+    "fairPrice": 3.53,
+    "takeAt": 3.81,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      6,
+      3,
+      4,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-reb-7",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.103,
+    "modelProbability": 0.103,
+    "preBlendModelProbability": 0.103,
+    "probabilityMatchupShadow": 0.103,
+    "fairPrice": 9.66,
+    "takeAt": 10.43,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      6,
+      3,
+      4,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-ast-3",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.487,
+    "modelProbability": 0.487,
+    "preBlendModelProbability": 0.487,
+    "probabilityMatchupShadow": 0.487,
+    "fairPrice": 2.05,
+    "takeAt": 2.21,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "7/10 at this line · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "7/10 at this line · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-ast-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.186,
+    "modelProbability": 0.186,
+    "preBlendModelProbability": 0.186,
+    "probabilityMatchupShadow": 0.186,
+    "fairPrice": 5.37,
+    "takeAt": 5.8,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-ast-7",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "ast",
+    "line": 7,
+    "probability": 0.057,
+    "modelProbability": 0.057,
+    "preBlendModelProbability": 0.057,
+    "probabilityMatchupShadow": 0.057,
+    "fairPrice": 17.63,
+    "takeAt": 19.04,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      2,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd creator (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-3pm-1",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.539,
+    "modelProbability": 0.539,
+    "preBlendModelProbability": 0.539,
+    "probabilityMatchupShadow": 0.539,
+    "fairPrice": 1.86,
+    "takeAt": 2.01,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2)"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 1.3 3pm last 10 (season 1.2)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1,
+      0,
+      4,
+      3,
+      2,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · 6/10 at this line · Avg 1.3 3pm last 10 (season 1.2)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · 6/10 at this line · Avg 1.3 3pm last 10 (season 1.2)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-3pm-2",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.304,
+    "modelProbability": 0.304,
+    "preBlendModelProbability": 0.304,
+    "probabilityMatchupShadow": 0.304,
+    "fairPrice": 3.29,
+    "takeAt": 3.55,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1,
+      0,
+      4,
+      3,
+      2,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-3pm-3",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.174,
+    "modelProbability": 0.174,
+    "preBlendModelProbability": 0.174,
+    "probabilityMatchupShadow": 0.174,
+    "fairPrice": 5.74,
+    "takeAt": 6.2,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1,
+      0,
+      4,
+      3,
+      2,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-3pm-4",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "3pm",
+    "line": 4,
+    "probability": 0.101,
+    "modelProbability": 0.101,
+    "preBlendModelProbability": 0.101,
+    "probabilityMatchupShadow": 0.101,
+    "fairPrice": 9.94,
+    "takeAt": 10.74,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1,
+      0,
+      4,
+      3,
+      2,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-3pm-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "3pm",
+    "line": 5,
+    "probability": 0.058,
+    "modelProbability": 0.058,
+    "preBlendModelProbability": 0.058,
+    "probabilityMatchupShadow": 0.058,
+    "fairPrice": 17.13,
+    "takeAt": 18.5,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "matchup",
+        "text": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2)"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 29 min last 5 (25 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1,
+      0,
+      4,
+      3,
+      2,
+      2,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)",
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Lakers rank #1 in allowing 3s to forwards (avg. 4.2) · Fast game: both teams top-10 pace · Playing more: 29 min last 5 (25 season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd shooter (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4277813-q1reb-1",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4277813",
+    "playerName": "Herbert Jones",
+    "headshotUrl": "headshots/4277813.png",
+    "market": "q1reb",
+    "line": 1,
+    "probability": 0.524,
+    "modelProbability": 0.524,
+    "preBlendModelProbability": 0.524,
+    "probabilityMatchupShadow": 0.524,
+    "fairPrice": 1.91,
+    "takeAt": 2.06,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "13/21 Q1 at line"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@POR",
+      "@LAC",
+      "PHX",
+      "@SAS",
+      "@OKC",
+      "DET",
+      "GSW",
+      "DEN",
+      "MEM",
+      "BKN"
+    ],
+    "lastTenGameDates": [
+      "2026-11-29T23:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-24T01:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-21T01:00:00.000+00:00",
+      "2026-11-19T01:00:00.000+00:00",
+      "2026-11-17T01:00:00.000+00:00",
+      "2026-11-15T00:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-12T01:00:00.000+00:00"
+    ],
+    "q1Last10HitRate": 0.6,
+    "q1SeasonHitAtLine": {
+      "hits": 13,
+      "total": 21
+    },
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 30.56,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 6.266666666666667,
+      "reb": 3.2,
+      "ast": 2.2,
+      "threes": 1.2
+    },
+    "lastFiveAvg": {
+      "pts": 6.4,
+      "reb": 4,
+      "ast": 2.8,
+      "threes": 1.2
+    },
+    "reasonLine": "13/21 Q1 at line",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "13/21 Q1 at line"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th rebounder (Jordan, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "4997538-pts-5",
     "gameId": "401910081",
     "team": "New Orleans Pelicans",
@@ -5999,6 +9208,236 @@
       }
     },
     "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683634-pts-5",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4683634",
+    "playerName": "Bennedict Mathurin",
+    "headshotUrl": "headshots/4683634.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.305,
+    "modelProbability": 0.305,
+    "preBlendModelProbability": 0.305,
+    "probabilityMatchupShadow": 0.305,
+    "fairPrice": 3.28,
+    "takeAt": 3.54,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      6,
+      6,
+      2,
+      2,
+      4,
+      7,
+      10,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@SAC",
+      "MEM",
+      "@GSW",
+      "@LAC",
+      "MIN",
+      "UTA",
+      "@MEM",
+      "ATL",
+      "SAC",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T03:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-10T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:00:00.000+00:00",
+      "2026-10-31",
+      "2026-10-30",
+      "2026-10-29"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.18,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "reasonLine": "Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 3rd scorer (Pierre, Matkovic playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4683634-reb-3",
+    "gameId": "401910081",
+    "team": "New Orleans Pelicans",
+    "opponent": "Los Angeles Lakers",
+    "playerId": "4683634",
+    "playerName": "Bennedict Mathurin",
+    "headshotUrl": "headshots/4683634.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.063,
+    "modelProbability": 0.063,
+    "preBlendModelProbability": 0.063,
+    "probabilityMatchupShadow": 0.063,
+    "fairPrice": 15.93,
+    "takeAt": 17.2,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "2/10 at this line"
+      },
+      {
+        "type": "pace",
+        "text": "Fast game: both teams top-10 pace"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      5,
+      0,
+      1,
+      3,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@SAC",
+      "MEM",
+      "@GSW",
+      "@LAC",
+      "MIN",
+      "UTA",
+      "@MEM",
+      "ATL",
+      "SAC",
+      "DEN"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T03:00:00.000+00:00",
+      "2026-11-14T01:00:00.000+00:00",
+      "2026-11-10T03:00:00.000+00:00",
+      "2026-11-09T02:00:00.000+00:00",
+      "2026-11-07T01:00:00.000+00:00",
+      "2026-11-05T01:00:00.000+00:00",
+      "2026-11-03T01:00:00.000+00:00",
+      "2026-10-31",
+      "2026-10-30",
+      "2026-10-29"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 13.18,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "lastFiveAvg": {
+      "pts": 4,
+      "reb": 1.4,
+      "ast": 0.4,
+      "threes": 0
+    },
+    "reasonLine": "2/10 at this line · Fast game: both teams top-10 pace",
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "2/10 at this line · Fast game: both teams top-10 pace"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th rebounder (Jordan, Matkovic playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -9221,6 +12660,2556 @@
       "context": {
         "angleStrength": "0",
         "strengthReasons": "Hawks rank #10 in allowing 3s to forwards (avg. 2.1)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-pts-10",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.916,
+    "modelProbability": 0.916,
+    "preBlendModelProbability": 0.916,
+    "probabilityMatchupShadow": 0.916,
+    "marketProbability": 0.99,
+    "fairPrice": 1.06,
+    "takeAt": 1.14,
+    "bestPrice": 1.01,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.01
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "10/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 22.0 pts, 4th of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      27,
+      17,
+      26,
+      20,
+      28,
+      19,
+      21,
+      10,
+      20,
+      32
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "10/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.935,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "10/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-pts-15",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "pts",
+    "line": 15,
+    "probability": 0.753,
+    "modelProbability": 0.753,
+    "preBlendModelProbability": 0.753,
+    "probabilityMatchupShadow": 0.753,
+    "marketProbability": 0.833,
+    "fairPrice": 1.27,
+    "takeAt": 1.37,
+    "bestPrice": 1.2,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.2
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 22.0 pts, 4th of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      27,
+      17,
+      26,
+      20,
+      28,
+      19,
+      21,
+      10,
+      20,
+      32
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "9/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.813,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "9/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-pts-20",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "pts",
+    "line": 20,
+    "probability": 0.497,
+    "modelProbability": 0.497,
+    "preBlendModelProbability": 0.497,
+    "probabilityMatchupShadow": 0.497,
+    "marketProbability": 0.599,
+    "fairPrice": 1.86,
+    "takeAt": 2.01,
+    "bestPrice": 1.67,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.67
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "7/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 22.0 pts, 4th of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      27,
+      17,
+      26,
+      20,
+      28,
+      19,
+      21,
+      10,
+      20,
+      32
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "7/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.605,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "7/10 at this line · Averages 22.0 pts, 4th of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-pts-25",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "pts",
+    "line": 25,
+    "probability": 0.241,
+    "modelProbability": 0.241,
+    "preBlendModelProbability": 0.241,
+    "probabilityMatchupShadow": 0.241,
+    "marketProbability": 0.351,
+    "fairPrice": 3.51,
+    "takeAt": 3.79,
+    "bestPrice": 2.85,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 2.85
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "4/10 at this line"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 11pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      27,
+      17,
+      26,
+      20,
+      28,
+      19,
+      21,
+      10,
+      20,
+      32
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "4/10 at this line · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 11pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.361,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "4/10 at this line · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 11pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-pts-30",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "pts",
+    "line": 30,
+    "probability": 0.082,
+    "modelProbability": 0.082,
+    "preBlendModelProbability": 0.082,
+    "probabilityMatchupShadow": 0.082,
+    "marketProbability": 0.161,
+    "fairPrice": 8.81,
+    "takeAt": 9.51,
+    "bestPrice": 6.2,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 6.2
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      27,
+      17,
+      26,
+      20,
+      28,
+      19,
+      21,
+      10,
+      20,
+      32
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.164,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-reb-3",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.82,
+    "modelProbability": 0.82,
+    "preBlendModelProbability": 0.82,
+    "probabilityMatchupShadow": 0.82,
+    "marketProbability": 0.926,
+    "fairPrice": 1.16,
+    "takeAt": 1.25,
+    "bestPrice": 1.08,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.08
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "rank",
+        "text": "Averages 5.3 reb, 2nd of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 11pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      11,
+      4,
+      4,
+      6,
+      8,
+      3,
+      6,
+      2,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Averages 5.3 reb, 2nd of 61 guards · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 11pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.832,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Averages 5.3 reb, 2nd of 61 guards · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 11pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-reb-5",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.561,
+    "modelProbability": 0.561,
+    "preBlendModelProbability": 0.561,
+    "probabilityMatchupShadow": 0.561,
+    "marketProbability": 0.645,
+    "fairPrice": 1.68,
+    "takeAt": 1.81,
+    "bestPrice": 1.55,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.55
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "rank",
+        "text": "Averages 5.3 reb, 2nd of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 8pp"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      11,
+      4,
+      4,
+      6,
+      8,
+      3,
+      6,
+      2,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Averages 5.3 reb, 2nd of 61 guards · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 8pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.579,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Averages 5.3 reb, 2nd of 61 guards · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 8pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-reb-7",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.322,
+    "modelProbability": 0.322,
+    "preBlendModelProbability": 0.322,
+    "probabilityMatchupShadow": 0.322,
+    "marketProbability": 0.385,
+    "fairPrice": 2.88,
+    "takeAt": 3.11,
+    "bestPrice": 2.6,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 2.6
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      11,
+      4,
+      4,
+      6,
+      8,
+      3,
+      6,
+      2,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.339,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-reb-10",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "reb",
+    "line": 10,
+    "probability": 0.11,
+    "modelProbability": 0.11,
+    "preBlendModelProbability": 0.11,
+    "probabilityMatchupShadow": 0.11,
+    "marketProbability": 0.133,
+    "fairPrice": 8.38,
+    "takeAt": 9.05,
+    "bestPrice": 7.5,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 7.5
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      11,
+      4,
+      4,
+      6,
+      8,
+      3,
+      6,
+      2,
+      4,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.119,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-ast-3",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.931,
+    "modelProbability": 0.931,
+    "preBlendModelProbability": 0.931,
+    "probabilityMatchupShadow": 0.931,
+    "marketProbability": 0.99,
+    "fairPrice": 1.05,
+    "takeAt": 1.13,
+    "bestPrice": 1.01,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.01
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "10/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 8.6 ast, 3rd of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      8,
+      9,
+      9,
+      9,
+      11,
+      6,
+      12,
+      7,
+      9,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "10/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "10/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-ast-5",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.766,
+    "modelProbability": 0.766,
+    "preBlendModelProbability": 0.766,
+    "probabilityMatchupShadow": 0.766,
+    "marketProbability": 0.952,
+    "fairPrice": 1.19,
+    "takeAt": 1.29,
+    "bestPrice": 1.05,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.05
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "10/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 8.6 ast, 3rd of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      8,
+      9,
+      9,
+      9,
+      11,
+      6,
+      12,
+      7,
+      9,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "10/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.848,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "10/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-ast-7",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "ast",
+    "line": 7,
+    "probability": 0.546,
+    "modelProbability": 0.546,
+    "preBlendModelProbability": 0.546,
+    "probabilityMatchupShadow": 0.546,
+    "marketProbability": 0.741,
+    "fairPrice": 1.6,
+    "takeAt": 1.73,
+    "bestPrice": 1.35,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.35
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "8/10 at this line"
+      },
+      {
+        "type": "rank",
+        "text": "Averages 8.6 ast, 3rd of 61 guards"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      8,
+      9,
+      9,
+      9,
+      11,
+      6,
+      12,
+      7,
+      9,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "8/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.663,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "8/10 at this line · Averages 8.6 ast, 3rd of 61 guards · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-ast-10",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "ast",
+    "line": 10,
+    "probability": 0.257,
+    "modelProbability": 0.257,
+    "preBlendModelProbability": 0.257,
+    "probabilityMatchupShadow": 0.257,
+    "marketProbability": 0.408,
+    "fairPrice": 3.15,
+    "takeAt": 3.4,
+    "bestPrice": 2.45,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 2.45
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      },
+      {
+        "type": "price",
+        "text": "Bookie disagreement: bookie higher by 15pp"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      8,
+      9,
+      9,
+      9,
+      11,
+      6,
+      12,
+      7,
+      9,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 15pp",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.365,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 15pp"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-ast-13",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "ast",
+    "line": 13,
+    "probability": 0.096,
+    "modelProbability": 0.096,
+    "preBlendModelProbability": 0.096,
+    "probabilityMatchupShadow": 0.096,
+    "marketProbability": 0.154,
+    "fairPrice": 8.37,
+    "takeAt": 9.04,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      8,
+      9,
+      9,
+      9,
+      11,
+      6,
+      12,
+      7,
+      9,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.159,
+    "formGuardExcluded": true,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-3pm-1",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.832,
+    "modelProbability": 0.832,
+    "preBlendModelProbability": 0.832,
+    "probabilityMatchupShadow": 0.832,
+    "marketProbability": 0.909,
+    "fairPrice": 1.16,
+    "takeAt": 1.25,
+    "bestPrice": 1.1,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.1
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "tracking",
+        "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      5,
+      2,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · Avg 3.2 3pm last 10 (season 2.5)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.881,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "More 3s: 8.2 3PA last 5 (6.1 season) · Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-3pm-2",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.618,
+    "modelProbability": 0.618,
+    "preBlendModelProbability": 0.618,
+    "probabilityMatchupShadow": 0.618,
+    "marketProbability": 0.625,
+    "fairPrice": 1.61,
+    "takeAt": 1.74,
+    "bestPrice": 1.6,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 1.6
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "tracking",
+        "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "9/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      5,
+      2,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · 9/10 at this line · Avg 3.2 3pm last 10 (season 2.5)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.7,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "More 3s: 8.2 3PA last 5 (6.1 season) · 9/10 at this line · Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-3pm-3",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "3pm",
+    "line": 3,
+    "probability": 0.407,
+    "modelProbability": 0.427,
+    "preBlendModelProbability": 0.427,
+    "probabilityMatchupShadow": 0.427,
+    "marketProbability": 0.377,
+    "fairPrice": 2.45,
+    "takeAt": 2.65,
+    "bestPrice": 2.65,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 2.65
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "tracking",
+        "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "6/10 at this line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      5,
+      2,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · 6/10 at this line · Avg 3.2 3pm last 10 (season 2.5)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.517,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "More 3s: 8.2 3PA last 5 (6.1 season) · 6/10 at this line · Avg 3.2 3pm last 10 (season 2.5)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-3pm-4",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "3pm",
+    "line": 4,
+    "probability": 0.249,
+    "modelProbability": 0.281,
+    "preBlendModelProbability": 0.281,
+    "probabilityMatchupShadow": 0.281,
+    "marketProbability": 0.2,
+    "fairPrice": 4.02,
+    "takeAt": 4.34,
+    "bestPrice": 5,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 5
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "tracking",
+        "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "5/10 at this line"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      5,
+      2,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · 5/10 at this line · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.361,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "More 3s: 8.2 3PA last 5 (6.1 season) · 5/10 at this line · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-3pm-5",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "3pm",
+    "line": 5,
+    "probability": 0.145,
+    "modelProbability": 0.179,
+    "preBlendModelProbability": 0.179,
+    "probabilityMatchupShadow": 0.179,
+    "marketProbability": 0.095,
+    "fairPrice": 6.88,
+    "takeAt": 7.43,
+    "bestPrice": 10.5,
+    "bestBookie": "Neds",
+    "bookiePrices": {
+      "Neds": 10.5
+    },
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "Value",
+      "Check news",
+      "Bookie disagreement"
+    ],
+    "reasons": [
+      {
+        "type": "tracking",
+        "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+      },
+      {
+        "type": "form",
+        "text": "3/10 at this line"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 35 min last 5 (31 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      5,
+      2,
+      2,
+      0,
+      5
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · 3/10 at this line · Playing more: 35 min last 5 (31 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.242,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "More 3s: 8.2 3PA last 5 (6.1 season) · 3/10 at this line · Playing more: 35 min last 5 (31 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4845367-q1reb-1",
+    "gameId": "401910088",
+    "team": "San Antonio Spurs",
+    "opponent": "Toronto Raptors",
+    "playerId": "4845367",
+    "playerName": "Stephon Castle",
+    "headshotUrl": "headshots/4845367.png",
+    "market": "q1reb",
+    "line": 1,
+    "probability": 0.825,
+    "modelProbability": 0.825,
+    "preBlendModelProbability": 0.825,
+    "probabilityMatchupShadow": 0.825,
+    "fairPrice": 1.21,
+    "takeAt": 1.31,
+    "oddsPulledAt": "2026-12-02T12:49:05.931Z",
+    "tags": [
+      "High probability",
+      "Check news"
+    ],
+    "reasons": [
+      {
+        "type": "form",
+        "text": "19/21 Q1 at line"
+      },
+      {
+        "type": "avg",
+        "text": "Avg 1.9 Q1 reb last 10"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      3,
+      2,
+      2,
+      3,
+      2,
+      0,
+      3,
+      1,
+      2,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "@MIL",
+      "BOS",
+      "LAL",
+      "@POR",
+      "@SAC",
+      "NOP",
+      "LAC",
+      "DET",
+      "@UTA",
+      "GSW"
+    ],
+    "lastTenGameDates": [
+      "2026-12-01T01:00:00.000+00:00",
+      "2026-11-29T21:00:00.000+00:00",
+      "2026-11-28T02:30:00.000+00:00",
+      "2026-11-26T03:00:00.000+00:00",
+      "2026-11-24T03:00:00.000+00:00",
+      "2026-11-22T01:00:00.000+00:00",
+      "2026-11-20T01:00:00.000+00:00",
+      "2026-11-18T01:00:00.000+00:00",
+      "2026-11-15T22:00:00.000+00:00",
+      "2026-11-14T02:30:00.000+00:00"
+    ],
+    "q1Last10HitRate": 0.9,
+    "q1SeasonHitAtLine": {
+      "hits": 19,
+      "total": 21
+    },
+    "questionable": true,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": true,
+    "ageB2B": false,
+    "projectedMinutes": 31.4461875,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 18.8125,
+      "reb": 5.375,
+      "ast": 7.1875,
+      "threes": 2.5
+    },
+    "lastFiveAvg": {
+      "pts": 23.6,
+      "reb": 6.6,
+      "ast": 9.2,
+      "threes": 3.6
+    },
+    "reasonLine": "19/21 Q1 at line · Avg 1.9 Q1 reb last 10",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.721,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "19/21 Q1 at line · Avg 1.9 Q1 reb last 10"
       }
     },
     "adminNotes": [
