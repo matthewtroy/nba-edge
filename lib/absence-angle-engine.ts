@@ -445,7 +445,7 @@ export function playsForLifts(
 function playsFromHeadline(headline: string): PlaybookPlayId[] {
   if (/\d+\.\d+ ast,/.test(headline)) return ["R4"];
   if (/\d+\.\d+ reb,/.test(headline)) return ["R2"];
-  if (/\d+\.\d+ pts,/.test(headline)) return ["R1"];
+  if (/\d+\.\d+ pts,/.test(headline)) return ["R3"];
   return [];
 }
 

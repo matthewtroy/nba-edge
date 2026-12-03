@@ -508,6 +508,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     );
     writeClvStore(dataRoot, clvStore);
   }
+  const playbookTagged = picksOut.filter((p) =>
+    (p.tags ?? []).some((t) => t.startsWith("playbook:"))
+  ).length;
+  if (input.slate.length >= 3 && playbookTagged === 0) {
+    const line = `::error::angle engine produced 0 tags for ${tipDate}`;
+    console.error(line);
+    throw new Error(line);
+  }
   fs.writeFileSync(path.join(outDir, "picks.json"), JSON.stringify(picksOut, null, 2));
   fs.writeFileSync(
     path.join(outDir, "multis.json"),

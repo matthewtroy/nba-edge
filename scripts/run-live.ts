@@ -60,7 +60,6 @@ import {
 } from "./odds-schedule.js";
 import { pullBudgetedOddsForSlate, pullMissingPropGames } from "./budgeted-odds-pull.js";
 import {
-  confirmedOut,
   playersFromLogsWhenRosterMisses,
   resolveSlateTeamId,
   type PricedPlayerDrop,
@@ -283,6 +282,7 @@ export async function runLivePipeline(
   }
   console.log(`runtime experimentalCard=${experimentalCardEnabled()} (file=${runtimeCfg?.experimentalCard ?? false})`);
   const now = new Date();
+  const cacheOnly = process.env.NBA_EDGE_CACHE_ONLY === "1";
   const priorIndex = loadDataIndexFile(outDir);
   const sources: Record<string, string> = {
     espn: "ok",
@@ -296,7 +296,14 @@ export async function runLivePipeline(
   let scoreboardMerged: SlateGame[] = [];
   const scoreboardRaws: unknown[] = [];
   let teamSeasonPpgByTeamId = new Map<string, number>();
-  try {
+  if (cacheOnly) {
+    const plan = mergePlanWithPersisted({ today: [], tomorrow: [] }, outDir, now);
+    slatesToPublish = slatesToPublishFromPlan(plan.today, plan.tomorrow);
+    unionSlate = dedupeGames(slatesToPublish.flat());
+    console.log(
+      `dual-slate: cache-only today=${plan.today.length} tomorrow=${plan.tomorrow.length}`
+    );
+  } else try {
     const b2b = createB2bScoreboardParser(fetchScoreboard);
     const todayEt = formatYyyymmddInZone(now, ET);
     const yEt = previousEtYyyymmdd(todayEt);
@@ -397,7 +404,20 @@ export async function runLivePipeline(
   }
 
   let injuries: InjuryEntry[] = [];
-  try {
+  if (cacheOnly) {
+    injuries = loadPreviousInjuries(outDir);
+    const tip = slateTipDateFromGames(unionSlate);
+    if (tip) {
+      const dated = path.join(outDir, tip, "injuries.json");
+      if (fs.existsSync(dated)) {
+        try {
+          injuries = JSON.parse(fs.readFileSync(dated, "utf8")) as InjuryEntry[];
+        } catch {
+          /* keep root injuries */
+        }
+      }
+    }
+  } else try {
     const rawInj = await fetchLeagueInjuries();
     injuries = parseEspnLeagueInjuries(rawInj, slateByTeam);
   } catch {
@@ -435,8 +455,36 @@ export async function runLivePipeline(
   };
   let espnRosterFetch: { tid: string; raw: EspnRosterRaw }[] = [];
   let rostersFileForSlate: RostersFile | null = null;
+  if (cacheOnly) {
+    const stored = readRostersFile(outDir);
+    const byTeam = new Map<string, EspnRosterRaw>();
+    for (const p of stored?.players ?? []) {
+      if (!teamIds.includes(p.teamId)) continue;
+      const raw = byTeam.get(p.teamId) ?? {
+        team: { displayName: p.teamName },
+        athletes: [],
+      };
+      raw.athletes = raw.athletes ?? [];
+      raw.athletes.push({
+        id: p.playerId,
+        displayName: p.name,
+        fullName: p.name,
+        position: { abbreviation: p.position },
+      });
+      byTeam.set(p.teamId, raw);
+      playerTeamLookup.set(normalizePlayerName(p.name), {
+        teamId: p.teamId,
+        teamName: p.teamName,
+        playerId: p.playerId,
+      });
+    }
+    espnRosterFetch = [...byTeam.entries()].map(([tid, raw]) => ({ tid, raw }));
+    rostersFileForSlate = stored;
+  }
   try {
-    espnRosterFetch = await mapPool(teamIds, 4, async (tid) => {
+    if (cacheOnly) {
+      /* roster already loaded from rosters.json */
+    } else espnRosterFetch = await mapPool(teamIds, 4, async (tid) => {
       const raw = (await fetchRoster(tid)) as EspnRosterRaw;
       return { tid, raw };
     });
@@ -463,7 +511,7 @@ export async function runLivePipeline(
   let baseOfficialReport:
     | import("../lib/types.js").OfficialReportMeta
     | undefined;
-  try {
+  if (!cacheOnly) try {
     const pdfOutcome = await fetchLatestInjuryPdf(now, {
       slateEtYmds: slateUsEtGameDates(slate),
     });
@@ -499,6 +547,7 @@ export async function runLivePipeline(
     console.warn("nbaOfficial PDF error:", e instanceof Error ? e.message : e);
     sources.nbaOfficial = "stale";
   }
+  if (cacheOnly) sources.nbaOfficial = "stale";
 
   const players: ModelPlayer[] = [];
   const rosterIds = new Set<string>();
@@ -567,8 +616,18 @@ export async function runLivePipeline(
       try {
         const headshotHref = task.meta.headshot?.href ?? "";
         let logs = getCachedLogs(gameLogCache, task.athleteId, now);
+        if (!logs && cacheOnly) {
+          const row = gameLogCache[task.athleteId];
+          if (row?.logs?.length) logs = normalizeLogsForPlayer(row.logs);
+        }
         if (logs) {
           cacheHits += 1;
+        } else if (cacheOnly) {
+          playerSkips.push({
+            name: task.meta.displayName ?? task.meta.fullName ?? task.athleteId,
+            reason: "log fetch failed",
+          });
+          return;
         } else {
           const logRaw = await fetchPlayerGameLog(task.athleteId);
           const headshot = espnHeadshotUrl(task.athleteId, headshotHref);
@@ -594,16 +653,6 @@ export async function runLivePipeline(
           slateTeamIds,
         });
         const teamId = resolved.teamId;
-        if (
-          confirmedOut(injuries, {
-            id: task.athleteId,
-            name: playerName,
-            teamId,
-          })
-        ) {
-          playerSkips.push({ name: playerName, reason: "confirmed Out" });
-          return;
-        }
         const rateLogs = logsForModelRates(logs);
         if (rateLogs.length < 3) {
           playerSkips.push({ name: playerName, reason: "no projection" });
@@ -616,7 +665,7 @@ export async function runLivePipeline(
           return;
         }
 
-        const recentIds = logs.slice(0, 5).map((g) => g.gameId);
+        const recentIds = cacheOnly ? [] : logs.slice(0, 5).map((g) => g.gameId);
         for (const gid of recentIds) {
           try {
             const sum = await getSummary(gid);
@@ -665,18 +714,22 @@ export async function runLivePipeline(
       athleteId: t.athleteId,
       teamId: t.teamId,
     }));
-    const backfill = await backfillRosterLogsOnce(gameLogCache, backfillTasks, now, {
-      concurrency: 3,
-    });
-    const prunedRows = pruneGameLogCacheBeforeSeason(gameLogCache);
-    if (prunedRows > 0) {
-      console.log(`league backfill: pruned ${prunedRows} pre-season log rows from cache`);
+    const backfill = cacheOnly
+      ? { refreshed: 0 }
+      : await backfillRosterLogsOnce(gameLogCache, backfillTasks, now, {
+          concurrency: 3,
+        });
+    if (!cacheOnly) {
+      const prunedRows = pruneGameLogCacheBeforeSeason(gameLogCache);
+      if (prunedRows > 0) {
+        console.log(`league backfill: pruned ${prunedRows} pre-season log rows from cache`);
+      }
+      leagueBackfillReport = await runLeagueSeasonBackfill(outDir, gameLogCache, {
+        maxGames: Number(process.env.LEAGUE_BACKFILL_MAX_GAMES ?? 400),
+        concurrency: 2,
+        until: now,
+      });
     }
-    leagueBackfillReport = await runLeagueSeasonBackfill(outDir, gameLogCache, {
-      maxGames: Number(process.env.LEAGUE_BACKFILL_MAX_GAMES ?? 400),
-      concurrency: 2,
-      until: now,
-    });
     const tipForRosters = slateTipDateFromGames(unionSlate) ?? slateTipDateFromGames(slate);
     const rostersBuilt: RostersFile = {
       updatedAt: now.toISOString(),
@@ -1294,7 +1347,7 @@ export async function runLivePipeline(
   const pulledOddsExpanded = expandOddsMapForPlayers(oddsMap, playerNames);
   const extractedKeyList = [...oddsMap.keys()];
 
-  if (nextSlateTip) {
+  if (nextSlateTip && !cacheOnly) {
     const slatePlayers = filterPlayersForSlate(players, nextSlateGames);
     try {
       await ensurePlayerTracking(rootDir, nextSlateTip, slatePlayers);
@@ -1303,7 +1356,7 @@ export async function runLivePipeline(
     }
   }
 
-  try {
+  if (!cacheOnly) try {
     const byId = new Map(players.map((p) => [p.id, p]));
     let h2hReady = 0;
     const h2hSeasonCache = structuredClone(baselineH2hSeasonCache);
@@ -1370,7 +1423,7 @@ export async function runLivePipeline(
     if (tip && !slateBest.size) {
       console.log(`odds: slate ${tip} · no prices yet (model legs only, no odds credits spent)`);
     }
-    if (tip) {
+    if (tip && !cacheOnly) {
       try {
         await refreshLineupsForSlate({
           rootDir,
@@ -1505,6 +1558,11 @@ export async function runLivePipeline(
         todayMultis = multisRaw.bets;
       }
     }
+  }
+
+  if (cacheOnly) {
+    console.log("cache-only: wrote slate bundles, skipping index and remote sync");
+    return;
   }
 
   if (fromLive && usedLiveOddsPull && sources.odds.startsWith("ok") && todayPicks.length) {
