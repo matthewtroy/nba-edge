@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T05:03:45.204Z",
+  "lastUpdated": "2026-12-04T05:18:50.608Z",
   "oddsLastPulled": "2026-12-03T23:14:46.945Z",
   "sources": {
     "espn": "ok",
@@ -21,53 +21,66 @@
     "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
-    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
     "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 6,
-  "modelSanityFailures": 3,
-  "formGuardExcludedCount": 25,
+  "q1ExclusionLog": [
+    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 29%",
+    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 24%"
+  ],
+  "modelSanityChecked": 60,
+  "modelSanityFailures": 15,
+  "formGuardExcludedCount": 182,
   "gameOddsPriceAge": {
     "401910086": "Prices from 10:14 am",
     "401910087": "Prices from 10:14 am",
     "401910089": "Prices from 10:14 am"
   },
   "slateTipDate": "2026-12-04",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_00AM.pdf",
+  "whatChanged": [
+    "Lauri Markkanen out → Jaxson Hayes boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_00AM.pdf",
-    "reportTime": "2026-12-04T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_15AM.pdf",
+    "reportTime": "2026-12-04T05:15:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 13,
+      "total": 186,
       "priced": 2
     },
-    "3pm": {
-      "total": 16,
-      "priced": 0
-    },
     "reb": {
-      "total": 10,
+      "total": 191,
       "priced": 2
     },
     "ast": {
-      "total": 13,
+      "total": 119,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 139,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 28,
       "priced": 0
     },
     "dd": {
-      "total": 1,
+      "total": 21,
+      "priced": 0
+    },
+    "td": {
+      "total": 2,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-04T05:03:45.240Z",
+    "ranAt": "2026-12-04T05:18:50.670Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -101,7 +114,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "12 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
