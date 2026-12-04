@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:33:33.948Z",
+  "generatedAt": "2026-12-04T05:49:16.733Z",
   "today": "2026-12-04",
   "windows": [
     {
@@ -8,7 +8,7 @@
       "rows": [
         {
           "type": "Alert",
-          "bets": 117,
+          "bets": 120,
           "wins": 0,
           "units": 0,
           "pnl": 0,
@@ -190,7 +190,7 @@
         },
         {
           "type": "Overall",
-          "bets": 145,
+          "bets": 148,
           "wins": 3,
           "units": 13.55,
           "pnl": -7.13,
@@ -210,7 +210,7 @@
       "rows": [
         {
           "type": "Alert",
-          "bets": 117,
+          "bets": 120,
           "wins": 0,
           "units": 0,
           "pnl": 0,
@@ -392,7 +392,7 @@
         },
         {
           "type": "Overall",
-          "bets": 151,
+          "bets": 154,
           "wins": 3,
           "units": 15.8,
           "pnl": -9.379999999999999,
@@ -412,7 +412,7 @@
       "rows": [
         {
           "type": "Alert",
-          "bets": 117,
+          "bets": 120,
           "wins": 0,
           "units": 0,
           "pnl": 0,
@@ -594,7 +594,7 @@
         },
         {
           "type": "Overall",
-          "bets": 151,
+          "bets": 154,
           "wins": 3,
           "units": 15.8,
           "pnl": -9.379999999999999,
@@ -674,7 +674,7 @@
       ]
     }
   ],
-  "bets": 151,
+  "bets": 154,
   "draftBets": 5,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
