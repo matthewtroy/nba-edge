@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T19:18:54.458Z",
+  "lastUpdated": "2026-12-04T19:35:13.474Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,79 +13,78 @@
     "Ebuka Okorie (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
     "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs"
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
     "Ja Morant q1ast 1+: last-10 Q1 0% vs model 22%"
   ],
-  "modelSanityChecked": 9,
-  "modelSanityFailures": 2,
-  "formGuardExcludedCount": 32,
+  "modelSanityChecked": 41,
+  "modelSanityFailures": 15,
+  "formGuardExcludedCount": 131,
   "gameOddsPriceAge": {
     "401909452": "Prices from 10:48 pm",
     "401909453": "Prices from 10:48 pm"
   },
   "slateTipDate": "2026-12-06",
   "whatChanged": [
+    "Cameron Boozer out → Ty Jerome boards",
+    "Jerami Grant out → Jahmai Mashack boards",
     "Damian Lillard out → Sidy Cissoko boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_02_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_02_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_02_15PM.pdf",
-    "reportTime": "2026-12-04T19:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_02_30PM.pdf",
+    "reportTime": "2026-12-04T19:30:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
-    "3pm": {
-      "total": 31,
-      "priced": 0
-    },
     "pts": {
-      "total": 35,
+      "total": 120,
       "priced": 0
     },
     "reb": {
-      "total": 29,
+      "total": 116,
       "priced": 0
     },
     "ast": {
-      "total": 18,
+      "total": 71,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 94,
       "priced": 0
     },
     "q1reb": {
-      "total": 5,
+      "total": 19,
       "priced": 0
     },
     "dd": {
-      "total": 6,
+      "total": 16,
       "priced": 0
     },
     "td": {
-      "total": 1,
+      "total": 3,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-04T19:18:54.473Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-04T19:35:13.491Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "no Pistons/ORL big reb legs"
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.4 fc=32"
       },
       "lac_beal": {
         "pass": false,
@@ -100,8 +99,8 @@
         "why": "no Quentin Grimes ast leg"
       },
       "coward_edey_boozer": {
-        "pass": false,
-        "why": "no Coward reb leg"
+        "pass": true,
+        "why": "pool=true Δ=5.7 p=0.87 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
