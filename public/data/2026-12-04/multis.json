@@ -59,14 +59,29 @@
   ],
   "notBuilt": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Only 0 legs meet Main Play rules (need 3; angle, $1.50+, strength then price vs fair)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Sportsbet); Darryn Peterson Over 4.5 reb @ Sportsbet: no higher rung; Matas Buzelis Over 19.5 pts @ Sportsbet: next rung offered (1); Jalen Smith Over 3.5 3PM @ Sportsbet: next rung offered (1))"
+      "reason": "Needs a Main Play first"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool Ladbrokes=2; missing @ Ladbrokes: WAS @ MIA)"
+      "reason": "No cross-game SGM (fewer than 3 games @ one bookie; pool =0; missing @ Sportsbet: WAS @ MIA, CLE @ CHI, UTA @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
     },
     {
       "type": "longshot",
@@ -74,18 +89,9 @@
       "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
     },
     {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "Gate: Jusuf Nurkic projected 19 min (<24) (legs: Darryn Peterson Over 4.5 reb, Jusuf Nurkic Over 6.5 ast)",
-      "players": [
-        "Darryn Peterson",
-        "Jusuf Nurkic"
-      ]
-    },
-    {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 2 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
     }
   ]
 }
