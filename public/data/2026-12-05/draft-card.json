@@ -1,0 +1,1787 @@
+{
+  "lockedAt": "2026-12-04T06:03:11.774Z",
+  "slateDate": "2026-12-05",
+  "bookie": "Ladbrokes",
+  "legSnapshots": {
+    "5041939-reb-7": {
+      "id": "5041939-reb-7",
+      "playerId": "5041939",
+      "playerName": "Cooper Flagg",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+      "gameId": "401909451",
+      "team": "Dallas Mavericks",
+      "opponent": "San Antonio Spurs",
+      "market": "reb",
+      "line": 7,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 1.82,
+      "fairPrice": 2.02,
+      "takeAt": 2.18,
+      "probability": 0.436,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "hit",
+        "miss",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        8,
+        7,
+        7,
+        6,
+        3,
+        6,
+        5,
+        8,
+        3,
+        7
+      ],
+      "bookiePrices": {
+        "SportsBet": 1.72,
+        "PointsBet (AU)": 1.74,
+        "TABtouch": 1.77,
+        "Unibet": 1.74,
+        "Neds": 1.82,
+        "Ladbrokes": 1.82,
+        "Bet Right": 1.7,
+        "Picklebet (AU)": 1.73,
+        "Betr": 1.71
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Value",
+        "Opponent size",
+        "Bookie disagreement",
+        "playbook:R2",
+        "absence-freshness:NEW",
+        "before-the-news"
+      ],
+      "legTier": "none"
+    },
+    "4278078-pts-20": {
+      "id": "4278078-pts-20",
+      "playerId": "4278078",
+      "playerName": "P.J. Washington",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4278078.png",
+      "gameId": "401909451",
+      "team": "Dallas Mavericks",
+      "opponent": "San Antonio Spurs",
+      "market": "pts",
+      "line": 20,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 7,
+      "fairPrice": 4.42,
+      "takeAt": 4.77,
+      "probability": 0.226,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 21 vs Spurs"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)",
+      "recentVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "hit",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        19,
+        11,
+        7,
+        14,
+        21,
+        10,
+        8,
+        10,
+        13,
+        6
+      ],
+      "bookiePrices": {
+        "SportsBet": 5.5,
+        "PointsBet (AU)": 6,
+        "TAB": 6,
+        "TABtouch": 5.75,
+        "Unibet": 5.75,
+        "Neds": 7,
+        "Ladbrokes": 7,
+        "Dabble AU": 5.25
+      },
+      "questionable": false,
+      "tags": [
+        "Check prices",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:NEW"
+      ],
+      "legTier": "none"
+    },
+    "3059318-ast-5": {
+      "id": "3059318-ast-5",
+      "playerId": "3059318",
+      "playerName": "Joel Embiid",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
+      "gameId": "401909450",
+      "team": "Philadelphia 76ers",
+      "opponent": "Atlanta Hawks",
+      "market": "ast",
+      "line": 5,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 1.88,
+      "fairPrice": 1.83,
+      "takeAt": 1.98,
+      "probability": 0.546,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Embiid 7.0 ast, 33 min in 5 games without him (season 2.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing ast to centers (avg. 3.7)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Brown out: Embiid 7.0 ast, 33 min in 5 games without him (season 2.9)",
+      "recentVsLine": [
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "miss",
+        "miss",
+        "hit",
+        "miss",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        9,
+        3,
+        9,
+        7,
+        1,
+        3,
+        1,
+        5,
+        1,
+        2
+      ],
+      "bookiePrices": {
+        "SportsBet": 1.72,
+        "PointsBet (AU)": 1.77,
+        "Unibet": 1.82,
+        "TABtouch": 1.83,
+        "Ladbrokes": 1.88,
+        "Neds": 1.88,
+        "Bet Right": 1.73,
+        "Picklebet (AU)": 1.78,
+        "Betr": 1.74
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R4",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "none"
+    },
+    "1966-pts-20": {
+      "id": "1966-pts-20",
+      "playerId": "1966",
+      "playerName": "LeBron James",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
+      "gameId": "401909450",
+      "team": "Philadelphia 76ers",
+      "opponent": "Atlanta Hawks",
+      "market": "pts",
+      "line": 20,
+      "publishedBookie": "PointsBet",
+      "publishedPrice": 2.15,
+      "fairPrice": 2.04,
+      "takeAt": 2.2,
+      "probability": 0.49,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        20,
+        21,
+        25,
+        23,
+        21,
+        22,
+        15,
+        11,
+        22,
+        8
+      ],
+      "bookiePrices": {
+        "SportsBet": 2.12,
+        "PointsBet (AU)": 2.15,
+        "TAB": 1.75,
+        "Unibet": 2.07,
+        "TABtouch": 2.1,
+        "Ladbrokes": 2.02,
+        "Neds": 2.02,
+        "Bet Right": 2.1,
+        "Dabble AU": 1.88,
+        "Picklebet (AU)": 2.1,
+        "Betr": 2.1
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "bronze"
+    }
+  },
+  "multis": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "5041939-reb-7",
+        "4278078-pts-20",
+        "3059318-ast-5"
+      ],
+      "combinedProbability": 0.053800656,
+      "combinedFairPrice": 18.59,
+      "combinedTakeAt": 20.08,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 23.95,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 23.95,
+      "bookieTotals": {
+        "Sportsbet": 16.27,
+        "TABtouch": 18.62,
+        "Ladbrokes": 23.95,
+        "Neds": 23.95,
+        "PointsBet": 18.48,
+        "Unibet": 18.21
+      },
+      "summary": "3 starter main lines",
+      "stakeUnits": 0.5
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "1966-pts-20"
+      ],
+      "combinedProbability": 0.49,
+      "combinedFairPrice": 2.04,
+      "combinedTakeAt": 2.2,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.15,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.15,
+      "bookieTotals": {
+        "Sportsbet": 2.12,
+        "TAB": 1.75,
+        "TABtouch": 2.1,
+        "Ladbrokes": 2.02,
+        "Neds": 2.02,
+        "PointsBet": 2.15,
+        "Unibet": 2.07,
+        "Betr": 2.1,
+        "Picklebet": 2.1,
+        "Bet Right": 2.1
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "stakeUnits": 1,
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Ladbrokes); Cooper Flagg Over 6.5 reb @ Ladbrokes: no higher rung; P.J. Washington Over 19.5 pts @ Ladbrokes: no higher rung; Joel Embiid Over 4.5 ast @ Ladbrokes: next rung offered (1))"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Gate: 2 games covered (need 4+) (legs: LeBron James Over 14.5 pts, P.J. Washington Over 9.5 pts)",
+      "players": [
+        "LeBron James",
+        "P.J. Washington"
+      ]
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
+    }
+  ],
+  "whatChanged": [
+    "Caleb Martin out → Cooper Flagg boards",
+    "Jaylen Brown out → Adem Bona boards"
+  ],
+  "injuries": [
+    {
+      "playerId": "4873201",
+      "playerName": "Asa Newell",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "2490149",
+      "playerName": "CJ McCollum",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:08Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4712863",
+      "playerName": "Mouhamed Gueye",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "5105571",
+      "playerName": "Henri Veesaar",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "4432107",
+      "playerName": "Marcus Sasser",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Doubtful",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "3138160",
+      "playerName": "Caleb Martin",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Doubtful",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "5041939",
+          "playerName": "Cooper Flagg",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4896372",
+          "playerName": "Walter Clayton Jr.",
+          "stat": "pts",
+          "delta": 0.9
+        },
+        {
+          "playerId": "4278594",
+          "playerName": "Naji Marshall",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "4432582",
+          "playerName": "Max Christie",
+          "stat": "pts",
+          "delta": 0.6
+        }
+      ]
+    },
+    {
+      "playerId": "5106040",
+      "playerName": "Tobi Lawal",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "5148538",
+      "playerName": "Tarik Biberovic",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "4683688",
+      "playerName": "Dereck Lively II",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T22:57Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5279129",
+      "playerName": "Sergio de Larrea",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-26T23:59Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3912848",
+      "playerName": "Dean Wade",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "3917376",
+      "playerName": "Jaylen Brown",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "4871141",
+      "playerName": "Ariel Hukporti",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "5101845",
+      "playerName": "Jayden Quaintance",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "6440",
+      "playerName": "Tobias Harris",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "4684443",
+      "playerName": "Rafael Castro",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "playerId": "4431714",
+      "playerName": "Jalen Wilson",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-04T06:00:00.000Z",
+      "reportTime": "2026-12-04T06:00:00.000Z"
+    }
+  ],
+  "oddsLastPulled": "2026-12-04T06:03:11.774Z",
+  "gamesSgms": {
+    "bets": [
+      {
+        "gameId": "401909450",
+        "game": "PHI @ ATL",
+        "filter": "1.5–4",
+        "legs": [
+          "5149077-pts-10",
+          "1966-pts-15"
+        ],
+        "bookie": "Ladbrokes",
+        "total": 3.325,
+        "fair": 2.93,
+        "takeAt": 3.16,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909450",
+        "game": "PHI @ ATL",
+        "filter": "50+",
+        "legs": [
+          "3059318-reb-15",
+          "5124612-ast-7",
+          "5149077-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 103.125,
+        "fair": 84.12,
+        "takeAt": 90.85,
+        "stakeUnits": 0.1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "1.5–4",
+        "legs": [
+          "4845367-ast-7",
+          "4395630-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 3.8710000000000004,
+        "fair": 2.72,
+        "takeAt": 2.94,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "3–6",
+        "legs": [
+          "4845367-ast-7",
+          "4395630-pts-10",
+          "4845367-pts-15"
+        ],
+        "bookie": "Sportsbet",
+        "total": 5.729080000000001,
+        "fair": 3.8,
+        "takeAt": 4.1,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "4–10",
+        "legs": [
+          "4845367-pts-20",
+          "4845367-ast-7",
+          "4395630-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 10.993640000000001,
+        "fair": 5.98,
+        "takeAt": 6.46,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "10–20",
+        "legs": [
+          "5104157-ast-5",
+          "4845367-pts-20",
+          "4395630-pts-10"
+        ],
+        "bookie": "Betr",
+        "total": 18.7726,
+        "fair": 10.14,
+        "takeAt": 10.95,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "20–50",
+        "legs": [
+          "5104157-ast-5",
+          "4845367-ast-7",
+          "4395630-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 20.129200000000004,
+        "fair": 9.22,
+        "takeAt": 9.96,
+        "stakeUnits": 0.5,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909451",
+        "game": "SAS @ DAL",
+        "filter": "50+",
+        "legs": [
+          "4845367-3pm-4",
+          "4395630-pts-15",
+          "4845367-ast-7"
+        ],
+        "bookie": "Sportsbet",
+        "total": 50.71500000000001,
+        "fair": 19.62,
+        "takeAt": 21.19,
+        "stakeUnits": 0.25,
+        "style": "value",
+        "cardTier": "bronze"
+      }
+    ],
+    "notBuilt": [
+      {
+        "gameId": "401909450",
+        "filter": "1.5–4",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "3–6",
+        "reason": "76ers @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "3–6",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "4–10",
+        "reason": "76ers @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "4–10",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "10–20",
+        "reason": "76ers @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "10–20",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "20–50",
+        "reason": "76ers @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "20–50",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909450",
+        "filter": "50+",
+        "reason": "76ers @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "1.5–4",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "3–6",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "4–10",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "10–20",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "20–50",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909451",
+        "filter": "50+",
+        "reason": "Spurs @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      }
+    ],
+    "legSnapshots": {
+      "5149077-pts-10": {
+        "id": "5149077-pts-10",
+        "playerId": "5149077",
+        "playerName": "Kingston Flemings",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png",
+        "gameId": "401909450",
+        "team": "Atlanta Hawks",
+        "opponent": "Philadelphia 76ers",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 2.5,
+        "fairPrice": 2.24,
+        "takeAt": 2.42,
+        "probability": 0.447,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "5/10 at this line"
+          }
+        ],
+        "reasonLine": "5/10 at this line",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          11,
+          2,
+          4,
+          2,
+          10,
+          0,
+          8,
+          10,
+          11,
+          14
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.5,
+          "PointsBet (AU)": 2.5,
+          "TAB": 2.5,
+          "Unibet": 2.75,
+          "TABtouch": 2.75,
+          "Ladbrokes": 2.5,
+          "Neds": 2.5,
+          "Bet Right": 2.75,
+          "Dabble AU": 2.4,
+          "Picklebet (AU)": 2.75,
+          "Betr": 2.45
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter"
+        ],
+        "legTier": "none"
+      },
+      "1966-pts-15": {
+        "id": "1966-pts-15",
+        "playerId": "1966",
+        "playerName": "LeBron James",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
+        "gameId": "401909450",
+        "team": "Philadelphia 76ers",
+        "opponent": "Atlanta Hawks",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 1.33,
+        "fairPrice": 1.31,
+        "takeAt": 1.41,
+        "probability": 0.764,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+          },
+          {
+            "type": "form",
+            "text": "8/10 at this line"
+          },
+          {
+            "type": "rank",
+            "text": "Averages 18.8 pts, 8th of 42 forwards"
+          }
+        ],
+        "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          20,
+          21,
+          25,
+          23,
+          21,
+          22,
+          15,
+          11,
+          22,
+          8
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.3,
+          "PointsBet (AU)": 1.33,
+          "TAB": 1.2,
+          "Ladbrokes": 1.33,
+          "Neds": 1.33,
+          "Bet Right": 1.29,
+          "Dabble AU": 1.2,
+          "Picklebet (AU)": 1.29,
+          "Betr": 1.29
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "bronze"
+      },
+      "3059318-reb-15": {
+        "id": "3059318-reb-15",
+        "playerId": "3059318",
+        "playerName": "Joel Embiid",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
+        "gameId": "401909450",
+        "team": "Philadelphia 76ers",
+        "opponent": "Atlanta Hawks",
+        "market": "reb",
+        "line": 15,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 7.5,
+        "fairPrice": 4.46,
+        "takeAt": 4.82,
+        "probability": 0.122,
+        "reasons": [
+          {
+            "type": "context",
+            "text": "Opponent still has size (Johnson)"
+          },
+          {
+            "type": "context",
+            "text": "Pecking order: 4th rebounder (Barlow, Bona playing) — discounted"
+          },
+          {
+            "type": "matchup",
+            "text": "Hawks rank #10 in allowing reb to centers (avg. 11.9)"
+          }
+        ],
+        "reasonLine": "Opponent still has size (Johnson) · Pecking order: 4th rebounder (Barlow, Bona playing) — discounted · Hawks rank #10 in allowing reb to centers (avg. 11.9)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          11,
+          11,
+          17,
+          6,
+          5,
+          4,
+          6,
+          10,
+          7,
+          15
+        ],
+        "bookiePrices": {
+          "SportsBet": 7.5,
+          "Unibet": 5.8,
+          "TABtouch": 5.8,
+          "Bet Right": 6.75,
+          "Picklebet (AU)": 7.5,
+          "Betr": 6.75
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "boards shared",
+          "Opponent size",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "5124612-ast-7": {
+        "id": "5124612-ast-7",
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png",
+        "gameId": "401909450",
+        "team": "Philadelphia 76ers",
+        "opponent": "Atlanta Hawks",
+        "market": "ast",
+        "line": 7,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 5.5,
+        "fairPrice": 4.59,
+        "takeAt": 4.96,
+        "probability": 0.218,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 13pp"
+          }
+        ],
+        "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 13pp",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          4,
+          6,
+          7,
+          7,
+          5,
+          7,
+          6,
+          6,
+          4,
+          6
+        ],
+        "bookiePrices": {
+          "SportsBet": 5.5,
+          "Unibet": 4.5,
+          "TABtouch": 4.5,
+          "Ladbrokes": 4,
+          "Neds": 4,
+          "Bet Right": 5,
+          "Picklebet (AU)": 5.5,
+          "Betr": 5.1
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4845367-ast-7": {
+        "id": "4845367-ast-7",
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "ast",
+        "line": 7,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2.45,
+        "fairPrice": 1.68,
+        "takeAt": 1.81,
+        "probability": 0.5,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "8/10 at this line"
+          },
+          {
+            "type": "rank",
+            "text": "Averages 8.6 ast, 7th of 344 guards"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: bookie higher by 24pp"
+          }
+        ],
+        "reasonLine": "8/10 at this line · Averages 8.6 ast, 7th of 344 guards · Bookie disagreement: bookie higher by 24pp",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          8,
+          9,
+          9,
+          9,
+          11,
+          6,
+          12,
+          7,
+          9,
+          6
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.45,
+          "TABtouch": 2.23,
+          "Unibet": 2.2,
+          "Neds": 2.15,
+          "Ladbrokes": 2.15,
+          "Bet Right": 2.3,
+          "Picklebet (AU)": 2.4,
+          "Betr": 2.3
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4395630-pts-10": {
+        "id": "4395630-pts-10",
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 1.58,
+        "fairPrice": 1.33,
+        "takeAt": 1.44,
+        "probability": 0.735,
+        "reasons": [
+          {
+            "type": "avg",
+            "text": "Avg 12.4 pts last 10 (season 12.2)"
+          }
+        ],
+        "reasonLine": "Avg 12.4 pts last 10 (season 12.2)",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          17,
+          17,
+          8,
+          5,
+          18,
+          16,
+          10,
+          15,
+          12,
+          6
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.58,
+          "PointsBet (AU)": 1.5,
+          "TAB": 1.52,
+          "TABtouch": 1.71,
+          "Unibet": 1.68,
+          "Neds": 1.62,
+          "Ladbrokes": 1.62,
+          "Bet Right": 1.62,
+          "Dabble AU": 1.46,
+          "Picklebet (AU)": 1.62,
+          "Betr": 1.61
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability"
+        ],
+        "legTier": "none"
+      },
+      "4845367-pts-15": {
+        "id": "4845367-pts-15",
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 1.48,
+        "fairPrice": 1.31,
+        "takeAt": 1.41,
+        "probability": 0.717,
+        "reasons": [
+          {
+            "type": "tracking",
+            "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+          },
+          {
+            "type": "form",
+            "text": "9/10 at this line"
+          },
+          {
+            "type": "avg",
+            "text": "Avg 22.0 pts last 10 (season 18.8)"
+          }
+        ],
+        "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 9/10 at this line · Avg 22.0 pts last 10 (season 18.8)",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          27,
+          17,
+          26,
+          20,
+          28,
+          19,
+          21,
+          10,
+          20,
+          32
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.48,
+          "PointsBet (AU)": 1.53,
+          "TAB": 1.35,
+          "Neds": 1.5,
+          "Ladbrokes": 1.5,
+          "Bet Right": 1.45,
+          "Dabble AU": 1.4,
+          "Picklebet (AU)": 1.45,
+          "Betr": 1.45
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4845367-pts-20": {
+        "id": "4845367-pts-20",
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "pts",
+        "line": 20,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2.84,
+        "fairPrice": 1.95,
+        "takeAt": 2.11,
+        "probability": 0.455,
+        "reasons": [
+          {
+            "type": "tracking",
+            "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+          },
+          {
+            "type": "form",
+            "text": "7/10 at this line"
+          },
+          {
+            "type": "avg",
+            "text": "Avg 22.0 pts last 10 (season 18.8)"
+          }
+        ],
+        "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 7/10 at this line · Avg 22.0 pts last 10 (season 18.8)",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          27,
+          17,
+          26,
+          20,
+          28,
+          19,
+          21,
+          10,
+          20,
+          32
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.84,
+          "PointsBet (AU)": 2.7,
+          "TAB": 2.25,
+          "TABtouch": 2.85,
+          "Unibet": 2.8,
+          "Neds": 2.55,
+          "Ladbrokes": 2.55,
+          "Bet Right": 2.63,
+          "Dabble AU": 2.35,
+          "Picklebet (AU)": 2.63,
+          "Betr": 2.65
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "5104157-ast-5": {
+        "id": "5104157-ast-5",
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "ast",
+        "line": 5,
+        "publishedBookie": "Betr",
+        "publishedPrice": 4.4,
+        "fairPrice": 3.39,
+        "takeAt": 3.66,
+        "probability": 0.295,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          }
+        ],
+        "reasonLine": "3/10 at this line",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          5,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          6,
+          6,
+          1
+        ],
+        "bookiePrices": {
+          "SportsBet": 5.2,
+          "TABtouch": 4.1,
+          "Unibet": 4.1,
+          "Neds": 3.7,
+          "Ladbrokes": 3.7,
+          "Bet Right": 4.33,
+          "Picklebet (AU)": 4.75,
+          "Betr": 4.4
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value"
+        ],
+        "legTier": "none"
+      },
+      "4845367-3pm-4": {
+        "id": "4845367-3pm-4",
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "3pm",
+        "line": 4,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 6,
+        "fairPrice": 3.72,
+        "takeAt": 4.02,
+        "probability": 0.269,
+        "reasons": [
+          {
+            "type": "tracking",
+            "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+          },
+          {
+            "type": "form",
+            "text": "5/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 35 min last 5 (31 season)"
+          }
+        ],
+        "reasonLine": "More 3s: 8.2 3PA last 5 (6.1 season) · 5/10 at this line · Playing more: 35 min last 5 (31 season)",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          5,
+          3,
+          4,
+          2,
+          4,
+          5,
+          2,
+          2,
+          0,
+          5
+        ],
+        "bookiePrices": {
+          "SportsBet": 6,
+          "PointsBet (AU)": 4.75,
+          "TAB": 4.5,
+          "TABtouch": 4.6,
+          "Unibet": 4.6,
+          "Neds": 5,
+          "Ladbrokes": 5,
+          "Dabble AU": 4.5
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4395630-pts-15": {
+        "id": "4395630-pts-15",
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png",
+        "gameId": "401909451",
+        "team": "San Antonio Spurs",
+        "opponent": "Dallas Mavericks",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 3.45,
+        "fairPrice": 2.37,
+        "takeAt": 2.56,
+        "probability": 0.379,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "5/10 at this line"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: bookie higher by 11pp"
+          }
+        ],
+        "reasonLine": "5/10 at this line · Bookie disagreement: bookie higher by 11pp",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          17,
+          17,
+          8,
+          5,
+          18,
+          16,
+          10,
+          15,
+          12,
+          6
+        ],
+        "bookiePrices": {
+          "SportsBet": 3.45,
+          "PointsBet (AU)": 2.85,
+          "TAB": 2.7,
+          "Neds": 3.4,
+          "Ladbrokes": 3.4,
+          "Bet Right": 3.8,
+          "Dabble AU": 2.75,
+          "Picklebet (AU)": 3.8,
+          "Betr": 3.7
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      }
+    }
+  },
+  "valueSingles": [
+    {
+      "id": "3059318-ast-7",
+      "playerId": "3059318",
+      "playerName": "Joel Embiid",
+      "gameId": "401909450",
+      "market": "ast",
+      "line": 7,
+      "price": 3.8,
+      "bookie": "SportsBet",
+      "fairPrice": 3,
+      "probability": 0.334,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4351851-pts-15",
+      "playerId": "4351851",
+      "playerName": "Anfernee Simons",
+      "gameId": "401909450",
+      "market": "pts",
+      "line": 15,
+      "price": 5.8,
+      "bookie": "Ladbrokes",
+      "fairPrice": 2.52,
+      "probability": 0.396,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4351851-pts-10",
+      "playerId": "4351851",
+      "playerName": "Anfernee Simons",
+      "gameId": "401909450",
+      "market": "pts",
+      "line": 10,
+      "price": 2.16,
+      "bookie": "SportsBet",
+      "fairPrice": 1.57,
+      "probability": 0.639,
+      "legTier": "bronze"
+    },
+    {
+      "id": "2581018-pts-5",
+      "playerId": "2581018",
+      "playerName": "Kentavious Caldwell-Pope",
+      "gameId": "401909450",
+      "market": "pts",
+      "line": 5,
+      "price": 1.83,
+      "bookie": "SportsBet",
+      "fairPrice": 1.34,
+      "probability": 0.746,
+      "legTier": "bronze"
+    }
+  ],
+  "draft": true,
+  "scoutedAt": "2026-12-04T06:03:11.774Z"
+}

@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-04T05:48:59.441Z",
+  "lastUpdated": "2026-12-04T06:04:15.035Z",
+  "oddsLastPulled": "2026-12-04T06:03:11.774Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -23,55 +24,59 @@
   ],
   "modelSanityChecked": 39,
   "modelSanityFailures": 9,
-  "formGuardExcludedCount": 116,
+  "formGuardExcludedCount": 131,
   "gameOddsPriceAge": {
-    "401909450": "Prices from 9:42 am",
-    "401909451": "Prices from 9:42 am"
+    "401909450": "Prices from 5:03 pm",
+    "401909451": "Prices from 5:03 pm"
   },
   "slateTipDate": "2026-12-05",
   "whatChanged": [
     "Caleb Martin out → Cooper Flagg boards",
     "Jaylen Brown out → Adem Bona boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_01_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_45AM.pdf",
-    "reportTime": "2026-12-04T05:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_01_00AM.pdf",
+    "reportTime": "2026-12-04T06:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 14
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 137,
-      "priced": 0
+      "total": 142,
+      "priced": 102
     },
     "reb": {
-      "total": 106,
-      "priced": 0
+      "total": 109,
+      "priced": 79
     },
     "ast": {
-      "total": 62,
-      "priced": 0
+      "total": 69,
+      "priced": 50
     },
     "3pm": {
-      "total": 123,
-      "priced": 0
+      "total": 124,
+      "priced": 91
+    },
+    "dd": {
+      "total": 25,
+      "priced": 24
     },
     "q1reb": {
       "total": 25,
       "priced": 0
     },
-    "dd": {
-      "total": 12,
-      "priced": 0
-    },
     "td": {
-      "total": 4,
-      "priced": 0
+      "total": 9,
+      "priced": 9
     }
   },
+  "gateViolations": [
+    "Cross-Game: 2 games covered (need 4+)",
+    "Cross-Game: 2 games covered (need 4+)"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-04T05:48:59.465Z",
+    "ranAt": "2026-12-04T06:04:15.072Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -108,6 +113,11 @@
         "why": "not in feed and no missed-angles entry"
       }
     }
+  },
+  "draftCard": {
+    "slateDate": "2026-12-05",
+    "scoutedAt": "2026-12-04T06:03:11.774Z",
+    "draft": true
   },
   "slatePublicationStatus": "draft",
   "slateStatusLabel": "Draft · updates until 9:50pm",
