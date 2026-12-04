@@ -4,12 +4,12 @@
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Only 0 legs meet Main Play rules (need 3; angle, $1.50+, strength then price vs fair)"
+      "reason": "Fewer than 3 Main Play legs at any bookie (best =0; each leg $1.50+)"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+      "reason": "No Double Up legs at builder strength (best =0)"
     },
     {
       "type": "booster",
