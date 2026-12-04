@@ -55717,10 +55717,9 @@
       "legId": "1966-pts-20",
       "gameId": "401909450",
       "slateDate": "2026-12-05",
-      "publishedPrice": 2.15,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 2.15,
-      "tier": "bronze",
+      "publishedPrice": 2.11,
+      "publishedBookie": "Sportsbet",
+      "openPrice": 2.11,
       "market": "pts",
       "probability": 0.49,
       "officialBet": true,
@@ -55733,7 +55732,14 @@
         "Projected starter",
         "playbook:R3",
         "absence-freshness:ESTABLISHED"
-      ]
+      ],
+      "closingPrice": 2.26,
+      "closingBestPrice": 2.26,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-04T22:46:09.007Z",
+      "closeSource": "early",
+      "clvSameBook": -0.0663716814159292,
+      "clvVsBestClose": -0.0663716814159292
     },
     "1966-reb-5": {
       "legId": "1966-reb-5",
@@ -66306,9 +66312,9 @@
       "legId": "3059318-ast-5",
       "gameId": "401909450",
       "slateDate": "2026-12-05",
-      "publishedPrice": 2.45,
-      "publishedBookie": "Betr",
-      "openPrice": 2.45,
+      "publishedPrice": 1.88,
+      "publishedBookie": "Ladbrokes",
+      "openPrice": 1.88,
       "tags": [
         "Projected starter",
         "Value",
@@ -66316,7 +66322,6 @@
         "playbook:R4",
         "absence-freshness:ESTABLISHED"
       ],
-      "tier": "none",
       "market": "ast",
       "probability": 0.546,
       "officialBet": true,
@@ -66325,7 +66330,14 @@
         "officialCard",
         "value",
         "playbook"
-      ]
+      ],
+      "closingPrice": 1.87,
+      "closingBestPrice": 1.91,
+      "closingBestBookie": "Bet Right",
+      "closingAt": "2026-12-04T22:46:09.007Z",
+      "closeSource": "early",
+      "clvSameBook": 0.0053475935828875,
+      "clvVsBestClose": -0.015706806282722474
     },
     "3059318-ast-10": {
       "legId": "3059318-ast-10",
@@ -67784,5 +67796,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-04T21:48:43.926Z"
+  "updatedAt": "2026-12-04T22:46:50.966Z"
 }
