@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-04T10:58:16.174Z",
-  "oddsLastPulled": "2026-12-04T10:57:28.309Z",
+  "lastUpdated": "2026-12-04T11:05:38.503Z",
+  "oddsLastPulled": "2026-12-04T11:05:06.419Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -14,74 +14,69 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
     "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
     "Marcus Sasser (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Caleb Martin (Dallas Mavericks): no redistribution reasons on slate legs",
     "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
     "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs",
     "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 39,
-  "modelSanityFailures": 9,
-  "formGuardExcludedCount": 131,
+  "modelSanityChecked": 1,
+  "modelSanityFailures": 0,
+  "formGuardExcludedCount": 3,
   "gameOddsPriceAge": {
-    "401909450": "Prices from 9:57 pm",
-    "401909451": "Prices from 9:57 pm"
+    "401909450": "Prices from 10:05 pm",
+    "401909451": "Prices from 10:05 pm"
   },
   "slateTipDate": "2026-12-05",
-  "whatChanged": [
-    "Caleb Martin out → Cooper Flagg boards",
-    "Jaylen Brown out → Adem Bona boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_05_45AM.pdf",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_05_45AM.pdf",
-    "reportTime": "2026-12-04T10:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_00AM.pdf",
+    "reportTime": "2026-12-04T11:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 14
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 142,
-      "priced": 102
+      "total": 6,
+      "priced": 5
     },
     "reb": {
-      "total": 109,
-      "priced": 79
+      "total": 4,
+      "priced": 4
     },
     "ast": {
-      "total": 69,
-      "priced": 50
+      "total": 5,
+      "priced": 4
     },
     "3pm": {
-      "total": 124,
-      "priced": 91
+      "total": 5,
+      "priced": 5
     },
     "q1reb": {
-      "total": 25,
+      "total": 1,
       "priced": 0
     },
     "dd": {
-      "total": 25,
-      "priced": 24
+      "total": 1,
+      "priced": 0
     },
     "td": {
-      "total": 9,
-      "priced": 9
+      "total": 1,
+      "priced": 0
     }
   },
-  "gateViolations": [
-    "Cross-Game: 2 games covered (need 4+)",
-    "Cross-Game: 2 games covered (need 4+)"
-  ],
   "q1MarketsEnabled": true,
   "q1MarketsBookies": [
     "SportsBet"
   ],
   "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-04T10:58:16.218Z",
+    "ranAt": "2026-12-04T11:05:38.541Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -111,7 +106,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=5.2 min, guard absence backing=true"
+        "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
         "pass": false,
