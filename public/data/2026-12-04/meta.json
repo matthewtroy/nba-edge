@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T11:05:37.284Z",
+  "lastUpdated": "2026-12-04T11:18:51.139Z",
   "oddsLastPulled": "2026-12-03T23:14:46.945Z",
   "sources": {
     "espn": "ok",
@@ -16,7 +16,6 @@
     "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
@@ -26,47 +25,61 @@
     "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 4,
-  "modelSanityFailures": 2,
-  "formGuardExcludedCount": 13,
+  "q1ExclusionLog": [
+    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
+    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 22%"
+  ],
+  "modelSanityChecked": 60,
+  "modelSanityFailures": 16,
+  "formGuardExcludedCount": 191,
   "gameOddsPriceAge": {
     "401910086": "Prices from 10:14 am",
     "401910087": "Prices from 10:14 am",
     "401910089": "Prices from 10:14 am"
   },
   "slateTipDate": "2026-12-04",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_00AM.pdf",
+  "whatChanged": [
+    "Damian Lillard out → Sidy Cissoko boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_00AM.pdf",
-    "reportTime": "2026-12-04T11:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_06_15AM.pdf",
+    "reportTime": "2026-12-04T11:15:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 7,
-      "priced": 1
+      "total": 195,
+      "priced": 2
     },
     "reb": {
-      "total": 9,
+      "total": 189,
       "priced": 2
     },
     "ast": {
-      "total": 7,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 13,
+      "total": 112,
       "priced": 0
     },
     "dd": {
-      "total": 1,
+      "total": 21,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 143,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 28,
+      "priced": 0
+    },
+    "td": {
+      "total": 2,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-04T11:05:37.318Z",
+    "ranAt": "2026-12-04T11:18:51.178Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -100,7 +113,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "12 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
