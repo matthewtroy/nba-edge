@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T17:04:28.546Z",
+  "lastUpdated": "2026-12-04T17:19:06.830Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -17,15 +17,13 @@
     "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
     "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
     "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs"
+    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs"
   ],
-  "q1ExclusionLog": [
-    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
-    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 22%"
-  ],
-  "modelSanityChecked": 41,
-  "modelSanityFailures": 15,
-  "formGuardExcludedCount": 131,
+  "modelSanityChecked": 33,
+  "modelSanityFailures": 13,
+  "formGuardExcludedCount": 135,
   "gameOddsPriceAge": {
     "401909452": "Prices from 10:48 pm",
     "401909453": "Prices from 10:48 pm"
@@ -33,48 +31,47 @@
   "slateTipDate": "2026-12-06",
   "whatChanged": [
     "Cameron Boozer out → Taylor Hendricks boards",
-    "Jerami Grant out → Jahmai Mashack boards",
-    "Damian Lillard out → Sidy Cissoko boards"
+    "Jerami Grant out → Jahmai Mashack boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_00PM.pdf",
-    "reportTime": "2026-12-04T17:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_12_15PM.pdf",
+    "reportTime": "2026-12-04T17:15:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 120,
+      "total": 98,
       "priced": 0
     },
     "reb": {
-      "total": 116,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 94,
-      "priced": 0
-    },
-    "dd": {
-      "total": 16,
+      "total": 101,
       "priced": 0
     },
     "ast": {
-      "total": 71,
+      "total": 60,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 87,
+      "priced": 0
+    },
+    "dd": {
+      "total": 13,
       "priced": 0
     },
     "q1reb": {
-      "total": 19,
+      "total": 14,
       "priced": 0
     },
     "td": {
-      "total": 3,
+      "total": 2,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-04T17:04:28.577Z",
+    "ranAt": "2026-12-04T17:19:06.869Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -100,7 +97,7 @@
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=5.7 p=0.87 reb line 3"
+        "why": "pool=true Δ=5.7 p=0.92 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
