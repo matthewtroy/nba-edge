@@ -1,0 +1,40 @@
+{
+  "bets": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Fewer than 3 Main Play legs at any bookie (best =0; each leg $1.50+)"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No Double Up legs at builder strength (best =0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool =0; missing @ Sportsbet: BOS @ DET, MEM @ POR)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 2 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+    }
+  ]
+}
