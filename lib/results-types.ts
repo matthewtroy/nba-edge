@@ -4,7 +4,6 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
-import type { TierResultsRow } from "./results-tier.js";
 import type { ClosingLineResults } from "./clv-aggregate.js";
 
 export interface StatRow {
@@ -34,6 +33,8 @@ export interface ResultsSlice {
     };
     byMarket: Record<string, StatRow & { legs: number }>;
     byEdgeBand: Record<string, StatRow & { legs: number }>;
+    byAngle: Record<string, StatRow & { legs: number }>;
+    byPriceBand: Record<string, StatRow & { legs: number }>;
     legs: ValueLegRow[];
   };
   model: {
@@ -45,9 +46,13 @@ export interface ResultsSlice {
   gradedLegs: GradedProjectionLeg[];
   /** Games-tab SGMs frozen at publish, settled per price filter. */
   gamesSgm?: { bets: GamesSgmBetRow[] };
-  /** Flat singles (by leg tier) and multis (by card tier); only rows with frozen tiers. */
-  byTier?: TierResultsRow[];
   closingLine?: ClosingLineResults;
+  recordStartSlate?: string;
+  mainPlayRecord?: {
+    earlierSystemBets: number;
+    recordedProfit: number;
+    exactLineProfit: number;
+  };
   impliedTeamTotalCorrelation?: { n: number; correlation: number | null };
 }
 

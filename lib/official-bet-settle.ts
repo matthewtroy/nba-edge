@@ -37,6 +37,8 @@ export interface OfficialBetRow {
   stakeUnits: number;
   publishedCombinedPrice?: number;
   cardTier?: import("./card-tier.js").CardTier;
+  /** Pre–record-start Main Play (incl. pre-app config rows). */
+  recordSystem?: "earlier-system";
 }
 
 function publishedLegPrice(snap: OfficialLegSnapshot): number | undefined {

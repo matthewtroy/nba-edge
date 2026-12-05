@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { BET_LABELS, profitUnitsForBet, type OfficialBetRow } from "./official-bet-settle.js";
+import { EARLIER_SYSTEM_RECORD } from "./results-record-window.js";
 
 /** Main Plays placed before the app published official cards. */
 export interface PreAppMainPlay {
@@ -50,5 +51,6 @@ export function preAppMainPlayRows(
       profitUnits: profitUnitsForBet(p.result, stake, p.price),
       stakeUnits: stake,
       publishedCombinedPrice: p.price,
+      recordSystem: EARLIER_SYSTEM_RECORD,
     }));
 }
