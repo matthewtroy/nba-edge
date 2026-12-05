@@ -1,6 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T07:34:03.449Z",
-  "oddsLastPulled": "2026-12-05T05:33:39.645Z",
+  "lastUpdated": "2026-12-05T07:48:20.283Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -9,81 +8,56 @@
   "slateSize": 2,
   "smallSlate": true,
   "injuryImpactLog": [
+    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs"
+    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Ugonna Onyenso (Detroit Pistons): no redistribution reasons on slate legs",
+    "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs"
   ],
-  "q1ExclusionLog": [
-    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
-    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 22%"
-  ],
-  "modelSanityChecked": 41,
-  "modelSanityFailures": 16,
-  "formGuardExcludedCount": 164,
+  "modelSanityChecked": 1,
+  "modelSanityFailures": 0,
+  "formGuardExcludedCount": 0,
   "gameOddsPriceAge": {
     "401909452": "Prices from 4:33 pm",
     "401909453": "Prices from 4:33 pm"
   },
   "slateTipDate": "2026-12-06",
-  "whatChanged": [
-    "Cade Cunningham out → Javonte Green boards",
-    "Cameron Boozer out → Taylor Hendricks boards",
-    "Jerami Grant out → Jahmai Mashack boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30AM.pdf",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30AM.pdf",
-    "reportTime": "2026-12-05T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
+    "reportTime": "2026-12-05T07:45:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
-    "pts": {
-      "total": 152,
-      "priced": 104
-    },
-    "reb": {
-      "total": 130,
-      "priced": 96
-    },
     "3pm": {
-      "total": 105,
-      "priced": 95
-    },
-    "q1reb": {
-      "total": 19,
+      "total": 2,
       "priced": 0
-    },
-    "dd": {
-      "total": 25,
-      "priced": 24
-    },
-    "ast": {
-      "total": 80,
-      "priced": 51
-    },
-    "td": {
-      "total": 7,
-      "priced": 7
     }
   },
-  "gateViolations": [
-    "Best Double Up: Ja Morant edge miss at Betr",
-    "Best SGM: Toumani Camara edge miss at Sportsbet"
-  ],
   "spotCheck": {
-    "ranAt": "2026-12-05T07:34:03.472Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-05T07:48:20.293Z",
+    "passCount": 1,
+    "failCount": 7,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.4 fc=32"
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
         "pass": false,
@@ -98,8 +72,8 @@
         "why": "no Quentin Grimes ast leg"
       },
       "coward_edey_boozer": {
-        "pass": true,
-        "why": "pool=true Δ=6.0 p=0.87 reb line 3"
+        "pass": false,
+        "why": "no Coward reb leg"
       },
       "daniels_no_spurious": {
         "pass": true,
