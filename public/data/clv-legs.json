@@ -10709,9 +10709,10 @@
       "tier": "none",
       "market": "pts",
       "probability": 0.621,
-      "officialBet": false,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "value",
         "gamesSgm"
       ],
@@ -16756,9 +16757,10 @@
       "openPrice": 1.68,
       "market": "pts",
       "probability": 0.563,
-      "officialBet": false,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "gamesSgm"
       ],
       "tags": [
@@ -25459,9 +25461,10 @@
       ],
       "market": "reb",
       "probability": 0.087,
-      "officialBet": false,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "playbook"
       ],
       "closingPrice": 6,
@@ -75150,5 +75153,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-05T20:20:41.575Z"
+  "updatedAt": "2026-12-05T20:33:44.873Z"
 }

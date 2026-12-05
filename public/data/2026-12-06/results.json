@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T15:49:14.226Z",
+  "updatedAt": "2026-12-05T20:34:22.483Z",
   "official": {
     "record": {
       "won": 0,
@@ -21,6 +21,33 @@
         "bets": 0
       },
       "Best Double Up": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Booster": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Best SGM": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Q1 Multi": {
         "won": 0,
         "lost": 0,
         "void": 0,
@@ -63,6 +90,49 @@
             "stakeUnits": 0,
             "publishedCombinedPrice": 2.1,
             "cardTier": "bronze"
+          },
+          {
+            "slateDate": "2026-12-06",
+            "betType": "booster",
+            "label": "Booster",
+            "bookie": "Ladbrokes",
+            "legIds": [
+              "4431736-3pm-4",
+              "5081727-reb-7",
+              "3908845-pts-10"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 35.15
+          },
+          {
+            "slateDate": "2026-12-06",
+            "betType": "boostSgm",
+            "label": "Best SGM",
+            "bookie": "Sportsbet",
+            "legIds": [
+              "4066372-pts-10",
+              "4397424-pts-10"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 4.34,
+            "cardTier": "radiant"
+          },
+          {
+            "slateDate": "2026-12-06",
+            "betType": "q1Multi",
+            "label": "Q1 Multi",
+            "legIds": [
+              "4065648-q1reb-3",
+              "4903027-q1reb-1"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "cardTier": "diamond"
           }
         ]
       }
@@ -97,6 +167,49 @@
         "stakeUnits": 0,
         "publishedCombinedPrice": 2.1,
         "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-06",
+        "betType": "booster",
+        "label": "Booster",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "4431736-3pm-4",
+          "5081727-reb-7",
+          "3908845-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 35.15
+      },
+      {
+        "slateDate": "2026-12-06",
+        "betType": "boostSgm",
+        "label": "Best SGM",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4066372-pts-10",
+          "4397424-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 4.34,
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-06",
+        "betType": "q1Multi",
+        "label": "Q1 Multi",
+        "legIds": [
+          "4065648-q1reb-3",
+          "4903027-q1reb-1"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "cardTier": "diamond"
       }
     ],
     "legs": [
@@ -162,7 +275,7 @@
           "absence-freshness:ESTABLISHED"
         ],
         "betType": "mainPlay",
-        "legTier": "bronze"
+        "legTier": "none"
       },
       {
         "id": "5105565-reb-13",
@@ -184,6 +297,93 @@
         ],
         "betType": "doubleUp",
         "legTier": "bronze"
+      },
+      {
+        "id": "5081727-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Sidy Cissoko",
+        "market": "reb",
+        "line": 7,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.087,
+        "bestBookie": "Ladbrokes",
+        "bestPrice": 6.2,
+        "tags": [
+          "Projected starter",
+          "boards shared",
+          "Opponent size",
+          "playbook:R2"
+        ],
+        "betType": "booster",
+        "legTier": "none"
+      },
+      {
+        "id": "4066372-pts-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Kevin Huerter",
+        "market": "pts",
+        "line": 10,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.563,
+        "bestBookie": "Bet Right",
+        "bestPrice": 2.25,
+        "tags": [
+          "Projected starter"
+        ],
+        "betType": "boostSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "4397424-pts-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Neemias Queta",
+        "market": "pts",
+        "line": 10,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.621,
+        "bestBookie": "SportsBet",
+        "bestPrice": 2,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement"
+        ],
+        "betType": "boostSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "4065648-q1reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Jayson Tatum",
+        "market": "q1reb",
+        "line": 3,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.602,
+        "tags": [
+          "Projected starter"
+        ],
+        "betType": "q1Multi",
+        "legTier": "none"
+      },
+      {
+        "id": "4903027-q1reb-1",
+        "slateDate": "2026-12-06",
+        "playerName": "Cedric Coward",
+        "market": "q1reb",
+        "line": 1,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.768,
+        "tags": [
+          "Projected starter",
+          "High probability"
+        ],
+        "betType": "q1Multi",
+        "legTier": "none"
       }
     ]
   },
