@@ -1,35 +1,79 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Fewer than 3 Main Play legs at any bookie (best =0; each leg $1.50+)"
+      "legs": [
+        "4683021-reb-7",
+        "4431736-3pm-4",
+        "3908845-pts-10"
+      ],
+      "combinedProbability": 0.09947328,
+      "combinedFairPrice": 10.05,
+      "combinedTakeAt": 10.85,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 10.22,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 10.22,
+      "bookieTotals": {
+        "Sportsbet": 10.22,
+        "TABtouch": 10.4,
+        "Ladbrokes": 8.96,
+        "Neds": 8.96,
+        "Unibet": 10.09,
+        "Betr": 8.43,
+        "Picklebet": 8.65,
+        "Bet Right": 8.54
+      },
+      "summary": "3 starter main lines · same-game SGM proxy",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
+      "legs": [
+        "5105565-reb-13"
+      ],
+      "combinedProbability": 0.34,
+      "combinedFairPrice": 2.94,
+      "combinedTakeAt": 3.18,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.1,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.1,
+      "bookieTotals": {
+        "Sportsbet": 2.1,
+        "TABtouch": 2.28,
+        "Unibet": 2.25
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "diamond"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster: need ≥1 stepped legs (0 leg-combos tried (shown Sportsbet); Deni Avdija Over 6.5 reb @ Sportsbet: no higher rung; Toumani Camara Over 3.5 3PM @ Sportsbet: no higher rung; John Collins Over 9.5 pts @ Sportsbet: next rung offered (1))"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool =0; missing @ Sportsbet: BOS @ DET, MEM @ POR)"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool Ladbrokes=1; missing @ Ladbrokes: BOS @ DET)"
     },
     {
       "type": "longshot",
       "label": "Longshot",
       "reason": "No longshot @ one bookie (combo ≥$8, $4.01–$5 per leg, angle legs)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Toumani Camara edge miss at Sportsbet; bookie total 1.90 below $2 (legs: Cedric Coward Over 14.5 pts, Toumani Camara Over 1.5 3PM)",
+      "players": [
+        "Cedric Coward",
+        "Toumani Camara"
+      ]
     },
     {
       "type": "q1Multi",

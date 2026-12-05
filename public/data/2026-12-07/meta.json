@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T13:03:55.480Z",
+  "lastUpdated": "2026-12-05T13:11:28.042Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -17,7 +17,6 @@
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
     "Kasparas Jakucionis (Milwaukee Bucks): no redistribution reasons on slate legs",
     "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
@@ -33,7 +32,6 @@
     "Noah Penda (Orlando Magic): no redistribution reasons on slate legs",
     "Dejounte Murray (Phoenix Suns): no redistribution reasons on slate legs",
     "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
-    "Zach LaVine (Sacramento Kings): no redistribution reasons on slate legs",
     "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
@@ -42,20 +40,26 @@
     "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 12,
-  "modelSanityFailures": 4,
-  "formGuardExcludedCount": 60,
+  "q1ExclusionLog": [
+    "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 29%"
+  ],
+  "modelSanityChecked": 141,
+  "modelSanityFailures": 31,
+  "formGuardExcludedCount": 452,
   "gameOddsPriceAge": {
-    "401937096": "Prices from 4:33 pm",
-    "401937097": "Prices from 4:33 pm",
-    "401937098": "Prices from 4:33 pm",
-    "401937099": "Prices from 4:33 pm",
-    "401937100": "Prices from 4:33 pm",
-    "401937101": "Prices from 4:33 pm",
-    "401937102": "Prices from 4:33 pm"
+    "401937096": "Prices from 12:10 am",
+    "401937097": "Prices from 12:10 am",
+    "401937098": "Prices from 12:10 am",
+    "401937099": "Prices from 12:10 am",
+    "401937100": "Prices from 12:10 am",
+    "401937101": "Prices from 12:10 am",
+    "401937102": "Prices from 12:10 am"
   },
   "slateTipDate": "2026-12-07",
-  "whatChanged": [],
+  "whatChanged": [
+    "LaMelo Ball out → Bones Hyland boards",
+    "Zach LaVine out → Leaky Black boards"
+  ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
   "officialReport": {
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
@@ -65,50 +69,58 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 35,
+      "total": 454,
       "priced": 0
     },
     "reb": {
-      "total": 19,
+      "total": 359,
       "priced": 0
     },
     "ast": {
-      "total": 18,
+      "total": 242,
       "priced": 0
     },
     "3pm": {
-      "total": 42,
+      "total": 398,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 79,
       "priced": 0
     },
     "dd": {
-      "total": 1,
+      "total": 47,
+      "priced": 0
+    },
+    "td": {
+      "total": 4,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T13:03:55.500Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-05T13:11:28.139Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "no Pistons/ORL big reb legs"
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.4 fc=40"
       },
       "lac_beal": {
         "pass": false,
-        "why": "no LAC ast leg (excl Beal)"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.7"
       },
       "nyk_hart": {
-        "pass": false,
-        "why": "no NYK guard leg (excl Hart)"
+        "pass": true,
+        "why": "NYK guards flat with Hart in: |Δ|<2"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "no Quentin Grimes ast leg"
+        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
@@ -120,7 +132,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },

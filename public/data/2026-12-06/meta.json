@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-05T13:03:54.854Z",
+  "lastUpdated": "2026-12-05T13:11:13.474Z",
+  "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -19,14 +20,14 @@
   ],
   "modelSanityChecked": 41,
   "modelSanityFailures": 16,
-  "formGuardExcludedCount": 142,
+  "formGuardExcludedCount": 156,
   "gameOddsPriceAge": {
-    "401909452": "Prices from 4:33 pm",
-    "401909453": "Prices from 4:33 pm"
+    "401909452": "Prices from 12:10 am",
+    "401909453": "Prices from 12:10 am"
   },
   "slateTipDate": "2026-12-06",
   "whatChanged": [
-    "Cade Cunningham out → Isaiah Joe boards",
+    "Cade Cunningham out → Javonte Green boards",
     "Cameron Boozer out → Taylor Hendricks boards",
     "Jerami Grant out → Jahmai Mashack boards"
   ],
@@ -39,36 +40,46 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 138,
-      "priced": 0
+      "total": 150,
+      "priced": 106
     },
     "reb": {
-      "total": 114,
-      "priced": 0
+      "total": 131,
+      "priced": 97
     },
     "ast": {
-      "total": 54,
-      "priced": 0
+      "total": 64,
+      "priced": 47
     },
     "3pm": {
-      "total": 108,
-      "priced": 0
+      "total": 105,
+      "priced": 96
     },
     "q1reb": {
       "total": 19,
       "priced": 0
     },
     "dd": {
-      "total": 16,
-      "priced": 0
+      "total": 28,
+      "priced": 28
     },
     "td": {
-      "total": 3,
-      "priced": 0
+      "total": 8,
+      "priced": 8
     }
   },
+  "gateViolations": [
+    "Best Double Up: Ja Morant edge miss at PointsBet",
+    "Best SGM: Toumani Camara edge miss at Sportsbet",
+    "Best SGM: bookie total 1.90 below $2"
+  ],
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-05T13:03:54.892Z",
+    "ranAt": "2026-12-05T13:11:13.560Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -106,7 +117,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "officialCard": {
+    "lockedAt": "2026-12-05T13:10:04.610Z",
+    "publishedAt": "2026-12-05T13:10:04.610Z",
+    "slateDate": "2026-12-06",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 12:10am",
   "injuriesAtTip": []
 }
