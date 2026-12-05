@@ -1,73 +1,30 @@
 {
-  "bets": [
+  "bets": [],
+  "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "legs": [
-        "5041955-pts-15",
-        "3102530-ast-7",
-        "3155942-pts-15"
-      ],
-      "combinedProbability": 0.22074351600000003,
-      "combinedFairPrice": 4.53,
-      "combinedTakeAt": 4.89,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 5.11,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 5.11,
-      "bookieTotals": {
-        "Neds": 5.11
-      },
-      "summary": "3 starter main lines · same-game SGM proxy"
+      "reason": "Main Play not built: only 0 of 3 legs qualify (need a named angle and $1.50+ at one bookie)."
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "legs": [
-        "3155942-pts-15"
-      ],
-      "combinedProbability": 0.537,
-      "combinedFairPrice": 1.86,
-      "combinedTakeAt": 2.01,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 1.82,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 1.82,
-      "bookieTotals": {
-        "Neds": 1.82
-      },
-      "summary": "1 leg · aim ~$2 @ one bookie"
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
     },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "legs": [
-        "4433247-pts-15",
-        "4432847-3pm-2"
-      ],
-      "combinedProbability": 0.24821599999999996,
-      "combinedFairPrice": 4.03,
-      "combinedTakeAt": 4.35,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 4.61,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 4.61,
-      "bookieTotals": {
-        "PointsBet": 4.61
-      },
-      "summary": "Clippers @ Timberwolves · angle legs · bookie total $4–8"
-    }
-  ],
-  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster not built: need 2+ higher rungs on Main Play legs at Neds."
+      "reason": "Needs a Main Play first"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Neds: PHX @ HOU, ORL @ CLE, WAS @ NYK, LAL @ OKC"
+      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Sportsbet: PHX @ HOU, MIL @ UTA, ORL @ CLE, WAS @ NYK, LAC @ MIN, LAL @ OKC, SAC @ DEN"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 7 games, 0 built)"
     },
     {
       "type": "longshot",
@@ -77,7 +34,7 @@
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
     }
   ]
 }
