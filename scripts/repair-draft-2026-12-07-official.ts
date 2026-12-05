@@ -3,7 +3,9 @@
  * Removes official-card.json and draft-only meta/index status; keeps scout, picks, multis, prices.
  *
  * Run from repo root after restore-data: npx tsx scripts/repair-draft-2026-12-07-official.ts
- * Then: bash scripts/persist-data-branch.sh
+ * Then remove the file on `data` (persist copy does not delete orphans):
+ *   git worktree + `git rm public/data/2026-12-07/official-card.json` + push origin data,
+ *   or re-run this script and copy staging with an explicit rm before `git add -u`.
  */
 import fs from "fs";
 import path from "path";
