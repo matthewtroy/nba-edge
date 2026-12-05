@@ -238,7 +238,8 @@ describe("usage redistribution beneficiaries", () => {
     expect(html).toContain("Ivey:");
     expect(html).toContain("min");
     expect(html).toContain("•");
-    expect(html).toContain("text-price-green/65");
+    expect(html).toContain("text-price-green leading-snug");
+    expect(html).not.toContain("text-price-green/65");
     expect(html).not.toMatch(/NEW|ESTABLISHED|MISSED|PLAYED|::warning::/);
     expect(html).not.toContain("End Bench");
     expect(html).not.toContain("Rotation player");

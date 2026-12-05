@@ -77,3 +77,8 @@ export function injuryBadgeTone(status: InjuryStatus): InjuryBadgeTone {
   if (status === "Questionable") return "orange";
   return "red";
 }
+
+/** Uncertain game status: beneficiary lines are projected as if the player sits. */
+export function injuryShowsIfOutScenarioLabel(status?: InjuryStatus): boolean {
+  return status === "Questionable" || status === "Doubtful";
+}

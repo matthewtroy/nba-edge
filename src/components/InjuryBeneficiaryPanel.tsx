@@ -44,7 +44,6 @@ export function InjuryBeneficiaryPanel(props: Props) {
   }
 
   const { injury, onLegId } = props;
-  const muted = injury.status === "Out";
 
   return (
     <div className="mt-1.5" data-testid={`injury-beneficiary-${injury.playerId}`}>
@@ -54,7 +53,6 @@ export function InjuryBeneficiaryPanel(props: Props) {
           line={item.line}
           legId={item.legId}
           riskLine={item.riskLine}
-          muted={muted}
           onLegId={onLegId}
         />
       ))}
@@ -252,20 +250,17 @@ function CompactBeneficiaryLine({
   line,
   legId,
   riskLine,
-  muted,
   onLegId,
 }: {
   line: string;
   legId?: string;
   riskLine?: string;
-  muted?: boolean;
   onLegId?: (legId: string) => void;
 }) {
-  const color = muted ? "text-price-green/65" : "text-price-green";
   const inner = (
     <>
       <p
-        className={`text-[11px] ${color} leading-snug break-words`}
+        className="text-[11px] text-price-green leading-snug break-words"
         data-testid="beneficiary-line"
       >
         <span className="mr-1 select-none" aria-hidden>

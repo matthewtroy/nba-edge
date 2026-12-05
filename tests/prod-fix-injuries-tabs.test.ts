@@ -14,6 +14,77 @@ import {
   topTeammateInjuryEffects,
 } from "../lib/injury-beneficiaries";
 import { InjuriesScreen } from "../src/screens/InjuriesScreen";
+import { injuryShowsIfOutScenarioLabel } from "../lib/injury-display";
+
+describe("injuries if-out scenario label", () => {
+  it("shows muted if out on Questionable and Doubtful only", () => {
+    expect(injuryShowsIfOutScenarioLabel("Questionable")).toBe(true);
+    expect(injuryShowsIfOutScenarioLabel("Doubtful")).toBe(true);
+    expect(injuryShowsIfOutScenarioLabel("Out")).toBe(false);
+    expect(injuryShowsIfOutScenarioLabel("Probable")).toBe(false);
+  });
+
+  it("InjuriesScreen renders if out label for Questionable not Out", () => {
+    const slateGame = {
+      id: "g",
+      startTime: "2026-11-28T00:00:00.000Z",
+      startTimeSydney: "11:00 am",
+      homeTeam: "Golden State Warriors",
+      awayTeam: "Orlando Magic",
+      homeTeamId: "9",
+      awayTeamId: "19",
+      homeB2B: false,
+      awayB2B: false,
+      status: "scheduled" as const,
+    };
+    const dataShell = {
+      index: null,
+      selectedDate: "2026-11-28",
+      slate: [slateGame],
+      picks: [],
+      multis: [],
+      multisNotBuilt: [],
+      officialCard: null,
+      meta: { lastUpdated: "", sources: {}, slateSize: 1 },
+      history: { legs: [], multis: [], calibration: [] },
+      results: null,
+      gameLogCache: null,
+      loading: false,
+    };
+    const base = {
+      teamId: "9",
+      teamName: "Golden State Warriors",
+      gameId: "g",
+      source: "test",
+      updatedAt: "2026-11-28T00:00:00.000Z",
+    };
+    const questionableHtml = renderToStaticMarkup(
+      createElement(InjuriesScreen, {
+        todayDate: "2026-11-28",
+        tomorrowDate: null,
+        data: {
+          ...dataShell,
+          injuries: [
+            { ...base, playerId: "q", playerName: "Zara Questionable", status: "Questionable" },
+          ],
+        },
+      })
+    );
+    const outHtml = renderToStaticMarkup(
+      createElement(InjuriesScreen, {
+        todayDate: "2026-11-28",
+        tomorrowDate: null,
+        data: {
+          ...dataShell,
+          injuries: [{ ...base, playerId: "o", playerName: "Zara Out", status: "Out" }],
+        },
+      })
+    );
+    expect(questionableHtml).toContain('data-testid="injury-if-out-label"');
+    expect(questionableHtml).toContain("if out");
+    expect(outHtml).not.toContain('data-testid="injury-if-out-label"');
+  });
+});
 
 describe("prod fix injuries tabs — item 1 Out badge", () => {
   it("Out status renders red Out badge", () => {

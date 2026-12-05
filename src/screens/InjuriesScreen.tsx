@@ -8,6 +8,7 @@ import {
   standaloneInjuryBlocks,
 } from "@lib/injuries-standalone";
 import { filterInjuryBlocks } from "@lib/injuries-search";
+import { injuryShowsIfOutScenarioLabel } from "@lib/injury-display";
 import { InjuryStatusTransition } from "../components/InjuryStatusTransition";
 import {
   InjuryBeneficiaryPanel,
@@ -156,7 +157,17 @@ export function InjuriesScreen({
                     data-unseen={unseen ? "1" : undefined}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium truncate">{inj.playerName}</span>
+                      <span className="flex items-baseline gap-1.5 min-w-0">
+                        <span className="text-sm font-medium truncate">{inj.playerName}</span>
+                        {injuryShowsIfOutScenarioLabel(inj.status) ? (
+                          <span
+                            className="text-[10px] text-white/40 shrink-0 font-normal"
+                            data-testid="injury-if-out-label"
+                          >
+                            if out
+                          </span>
+                        ) : null}
+                      </span>
                       <span className="shrink-0 inline-flex items-center gap-1">
                         {unseen ? (
                           <>
