@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T21:20:38.601Z",
+  "lastUpdated": "2026-12-05T21:34:42.402Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -34,6 +34,7 @@
     "Dejounte Murray (Phoenix Suns): no redistribution reasons on slate legs",
     "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
     "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
+    "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
@@ -46,9 +47,9 @@
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 29%"
   ],
-  "modelSanityChecked": 140,
-  "modelSanityFailures": 31,
-  "formGuardExcludedCount": 484,
+  "modelSanityChecked": 139,
+  "modelSanityFailures": 30,
+  "formGuardExcludedCount": 481,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -60,40 +61,40 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
+    "LaMelo Ball out → Bones Hyland boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_15PM.pdf",
-    "reportTime": "2026-12-05T21:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
+    "reportTime": "2026-12-05T21:30:00.000Z",
     "rowsParsed": 23,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 477,
-      "priced": 352
+      "total": 476,
+      "priced": 351
     },
     "reb": {
-      "total": 369,
-      "priced": 262
+      "total": 366,
+      "priced": 260
+    },
+    "3pm": {
+      "total": 410,
+      "priced": 305
+    },
+    "dd": {
+      "total": 86,
+      "priced": 85
     },
     "ast": {
       "total": 255,
       "priced": 168
     },
-    "3pm": {
-      "total": 414,
-      "priced": 309
-    },
     "q1reb": {
-      "total": 79,
+      "total": 82,
       "priced": 0
-    },
-    "dd": {
-      "total": 86,
-      "priced": 85
     },
     "td": {
       "total": 24,
@@ -101,7 +102,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T21:20:38.760Z",
+    "ranAt": "2026-12-05T21:34:42.573Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -123,7 +124,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
