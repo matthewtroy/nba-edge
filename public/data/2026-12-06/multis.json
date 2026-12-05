@@ -4,7 +4,7 @@
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Fewer than 3 Main Play legs at any bookie (best =0; each leg $1.50+)"
+      "reason": "Main Play not built: fewer than 3 qualifying legs at any bookie (most at : 0)."
     },
     {
       "type": "doubleUp",
@@ -19,7 +19,7 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool =0; missing @ Sportsbet: BOS @ DET, MEM @ POR)"
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Sportsbet: BOS @ DET, MEM @ POR"
     },
     {
       "type": "boostSgm",
@@ -29,7 +29,7 @@
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot @ one bookie (combo ≥$8, $4.01–$5 per leg, angle legs)"
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
     },
     {
       "type": "q1Multi",
