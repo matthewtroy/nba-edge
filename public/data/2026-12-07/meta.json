@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T19:05:44.976Z",
+  "lastUpdated": "2026-12-05T19:18:43.104Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -18,7 +18,6 @@
     "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
     "Kasparas Jakucionis (Milwaukee Bucks): no redistribution reasons on slate legs",
     "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
-    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
@@ -34,7 +33,6 @@
     "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
     "Dejounte Murray (Phoenix Suns): no redistribution reasons on slate legs",
     "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
-    "Zach LaVine (Sacramento Kings): no redistribution reasons on slate legs",
     "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
     "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
@@ -45,9 +43,12 @@
     "Colin Castleton (Orlando Magic): no redistribution reasons on slate legs",
     "Alex Morales (Orlando Magic): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 11,
-  "modelSanityFailures": 4,
-  "formGuardExcludedCount": 51,
+  "q1ExclusionLog": [
+    "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 29%"
+  ],
+  "modelSanityChecked": 140,
+  "modelSanityFailures": 31,
+  "formGuardExcludedCount": 481,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -58,60 +59,71 @@
     "401937102": "Prices from 12:10 am"
   },
   "slateTipDate": "2026-12-07",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_00PM.pdf",
+  "whatChanged": [
+    "LaMelo Ball out → Joan Beringer boards",
+    "Zach LaVine out → Leaky Black boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_00PM.pdf",
-    "reportTime": "2026-12-05T19:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_15PM.pdf",
+    "reportTime": "2026-12-05T19:15:00.000Z",
     "rowsParsed": 23,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 31,
-      "priced": 5
+      "total": 475,
+      "priced": 350
     },
     "reb": {
-      "total": 19,
-      "priced": 4
+      "total": 368,
+      "priced": 262
     },
     "ast": {
-      "total": 15,
-      "priced": 2
+      "total": 255,
+      "priced": 168
     },
     "3pm": {
-      "total": 38,
-      "priced": 5
+      "total": 413,
+      "priced": 309
+    },
+    "q1reb": {
+      "total": 78,
+      "priced": 0
     },
     "dd": {
-      "total": 2,
-      "priced": 1
+      "total": 86,
+      "priced": 85
+    },
+    "td": {
+      "total": 24,
+      "priced": 24
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T19:05:45.047Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-05T19:18:43.162Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "no Pistons/ORL big reb legs"
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.7 fc=40"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "no LAC ast leg (excl Beal)"
+        "pass": true,
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
-        "pass": false,
-        "why": "no NYK guard leg (excl Hart)"
+        "pass": true,
+        "why": "NYK guards flat with Hart in: |Δ|<2"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "no Quentin Grimes ast leg"
+        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
@@ -123,7 +135,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "not in feed and no missed-angles entry"
+        "why": "13 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
