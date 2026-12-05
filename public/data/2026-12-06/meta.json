@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T06:18:44.944Z",
+  "lastUpdated": "2026-12-05T06:34:11.269Z",
   "oddsLastPulled": "2026-12-05T05:33:39.645Z",
   "sources": {
     "espn": "ok",
@@ -9,15 +9,10 @@
   "slateSize": 2,
   "smallSlate": true,
   "injuryImpactLog": [
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs"
+    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
@@ -32,14 +27,14 @@
   },
   "slateTipDate": "2026-12-06",
   "whatChanged": [
-    "Cameron Boozer out → Ty Jerome boards",
-    "Jerami Grant out → Jahmai Mashack boards",
-    "Damian Lillard out → Sidy Cissoko boards"
+    "Cade Cunningham out → Javonte Green boards",
+    "Cameron Boozer out → Taylor Hendricks boards",
+    "Jerami Grant out → Jahmai Mashack boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_15AM.pdf",
-    "reportTime": "2026-12-05T06:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_30AM.pdf",
+    "reportTime": "2026-12-05T06:30:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 15
   },
@@ -60,13 +55,13 @@
       "total": 105,
       "priced": 95
     },
-    "dd": {
-      "total": 25,
-      "priced": 24
-    },
     "q1reb": {
       "total": 19,
       "priced": 0
+    },
+    "dd": {
+      "total": 25,
+      "priced": 24
     },
     "td": {
       "total": 7,
@@ -74,11 +69,11 @@
     }
   },
   "gateViolations": [
-    "Best SGM: Toumani Camara edge miss at TABtouch",
-    "Best SGM: bookie total 1.97 below $2"
+    "Best Double Up: Ja Morant edge miss at Betr",
+    "Best SGM: Toumani Camara edge miss at Sportsbet"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-05T06:18:44.976Z",
+    "ranAt": "2026-12-05T06:34:11.308Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
