@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T18:04:18.407Z",
+  "lastUpdated": "2026-12-05T18:19:58.246Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -60,13 +60,13 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
+    "LaMelo Ball out → Bones Hyland boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_00PM.pdf",
-    "reportTime": "2026-12-05T18:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_01_15PM.pdf",
+    "reportTime": "2026-12-05T18:15:00.000Z",
     "rowsParsed": 23,
     "rowsMatchedToSlate": 6
   },
@@ -101,9 +101,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T18:04:18.542Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-05T18:19:58.421Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -114,8 +114,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.7 fc=40"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.7"
+        "pass": true,
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
