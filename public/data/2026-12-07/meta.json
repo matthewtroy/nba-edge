@@ -1,0 +1,130 @@
+{
+  "lastUpdated": "2026-12-05T13:03:55.480Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 7,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
+    "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
+    "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
+    "Kasparas Jakucionis (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Andre Drummond (New York Knicks): no redistribution reasons on slate legs",
+    "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Jalen Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Cason Wallace (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Chet Holmgren (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
+    "Izaiyah Nelson (Orlando Magic): no redistribution reasons on slate legs",
+    "Jonathan Isaac (Orlando Magic): no redistribution reasons on slate legs",
+    "Noah Penda (Orlando Magic): no redistribution reasons on slate legs",
+    "Dejounte Murray (Phoenix Suns): no redistribution reasons on slate legs",
+    "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
+    "Zach LaVine (Sacramento Kings): no redistribution reasons on slate legs",
+    "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
+    "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
+    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
+    "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
+    "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
+    "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
+    "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 12,
+  "modelSanityFailures": 4,
+  "formGuardExcludedCount": 60,
+  "gameOddsPriceAge": {
+    "401937096": "Prices from 4:33 pm",
+    "401937097": "Prices from 4:33 pm",
+    "401937098": "Prices from 4:33 pm",
+    "401937099": "Prices from 4:33 pm",
+    "401937100": "Prices from 4:33 pm",
+    "401937101": "Prices from 4:33 pm",
+    "401937102": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-07",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
+    "reportTime": "2026-12-05T13:00:00.000Z",
+    "rowsParsed": 17,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 35,
+      "priced": 0
+    },
+    "reb": {
+      "total": 19,
+      "priced": 0
+    },
+    "ast": {
+      "total": 18,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 42,
+      "priced": 0
+    },
+    "dd": {
+      "total": 1,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-05T13:03:55.500Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "injuriesAtTip": []
+}
