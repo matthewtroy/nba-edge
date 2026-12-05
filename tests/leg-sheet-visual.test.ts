@@ -125,12 +125,74 @@ describe("leg sheet visual (jsdom)", () => {
     document.querySelectorAll("[data-testid='leg-sheet']").forEach((n) => n.remove());
   }
 
-  it("renders headline from bookie market label", async () => {
+  /**
+   * @vitest-environment jsdom
+   */
+  it("hero headline uses bookie over label", async () => {
     const leg = sampleLeg();
-    mount(leg);
+    const h = mount(leg);
     await act(async () => {});
-    const headline = document.querySelector('[data-testid="leg-sheet-headline"]');
-    expect(headline?.textContent).toContain(bookieMarketLabel(leg.market, leg.line));
+    const headline = h.querySelector("[data-testid='leg-sheet-headline']");
+    expect(headline?.textContent ?? "").toContain(bookieMarketLabel(leg.market, leg.line));
+    unmountSheet();
+  });
+
+  /**
+   * @vitest-environment jsdom
+   */
+  it("shows progress for live and settled legs", async () => {
+    const leg = sampleLeg();
+    const live: LiveLegView = { state: "live", actual: 10, line: 15, progress: 0.4 };
+    const h = mount(leg, { liveView: live });
+    await act(async () => {});
+    expect(h.querySelector("[data-testid='leg-progress']")).not.toBeNull();
+    unmountSheet();
+
+    const settled: LiveLegView = { state: "won", actual: 18, line: 15, progress: 1 };
+    const h2 = mount(leg, { liveView: settled });
+    await act(async () => {});
+    expect(h2.querySelector("[data-testid='leg-progress'][data-state='won']")).not.toBeNull();
+    unmountSheet();
+  });
+
+  /**
+   * @vitest-environment jsdom
+   */
+  it("updates hero headline when rung changes", async () => {
+    const picks: PickLeg[] = [
+      sampleLeg({ id: "a", line: 14 }),
+      sampleLeg({ id: "b", line: 15 }),
+      sampleLeg({ id: "c", line: 16 }),
+    ];
+    let current = picks[1]!;
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    const rerender = (leg: PickLeg) => {
+      root.render(
+        createElement(LegSheet, {
+          leg,
+          picks,
+          onClose: () => {},
+          onSelectLeg: (l) => {
+            current = l;
+            rerender(l);
+          },
+        })
+      );
+    };
+    rerender(current);
+    await act(async () => {});
+    const sheet = sheetRoot();
+    expect(sheet.querySelector("[data-testid='leg-sheet-headline']")?.textContent ?? "").toContain(
+      "Over 14.5"
+    );
+    const next = sheet.querySelector("[data-testid='leg-rung-next']") as HTMLButtonElement;
+    next?.click();
+    await act(async () => {});
+    expect(sheet.querySelector("[data-testid='leg-sheet-headline']")?.textContent ?? "").toContain(
+      "Over 15.5"
+    );
     unmountSheet();
   });
 });
