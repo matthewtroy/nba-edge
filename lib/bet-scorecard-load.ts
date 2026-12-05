@@ -15,6 +15,7 @@ import {
   type ScorecardLegResult,
 } from "./bet-scorecard.js";
 import type { BreakingAngle } from "./breaking-angles.js";
+import { slateOnOfficialRecord } from "./record-start-slate.js";
 
 const DATE_DIR = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -116,7 +117,10 @@ function betsFromCard(
     if (bet.slateDate !== slateDate) continue;
     settledByLegs.set([...bet.legIds].sort().join("|"), bet);
   }
-  return (card.multis ?? []).map((multi) => {
+  const multis = (card.multis ?? []).filter(
+    (multi) => slateOnOfficialRecord(slateDate) || multi.type === "mainPlay"
+  );
+  return multis.map((multi) => {
     const bookie = multi.bestBookie ?? multi.buildBookie ?? "";
     const shown = multi.bestBookieTotal ?? multi.combinedBestPrice ?? 0;
     const legs = multi.legs.map((id) =>
@@ -199,6 +203,7 @@ export function loadScorecardBets(dataRoot: string): ScorecardBet[] {
         bets.push(...betsFromCard(slateDate, synthetic, "draft", track, clv, slateResults));
       }
     }
+    if (!slateOnOfficialRecord(slateDate)) continue;
     const angles = readJson<BreakingAngle[]>(path.join(dir, "breaking-angles.json")) ?? [];
     for (const angle of angles) {
       bets.push(

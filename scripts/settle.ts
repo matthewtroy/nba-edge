@@ -23,6 +23,8 @@ import {
   loadExtraOfficialBets,
 } from "../lib/extra-official-bets.js";
 import { loadPreAppMainPlays, preAppMainPlayRows } from "../lib/pre-app-main-plays.js";
+import { applyOfficialRecordWindow } from "../lib/results-record-window.js";
+import { summarizeMainPlayExactLine } from "../lib/main-play-exact-line-profit.js";
 import { settleGamesSgms, type GamesSgmBetRow } from "../lib/games-sgm-freeze.js";
 import { valueLegRowsFromSingles } from "../lib/value-leg-track.js";
 import { valueLegRowsFromExtraSingleLegBets } from "../lib/extra-single-value-legs.js";
@@ -317,9 +319,24 @@ async function main() {
   const cardDates = new Set(slateDates.filter((d) => loadOfficialCard(d) != null));
   const preAppBets = preAppMainPlayRows(loadPreAppMainPlays(rootDir), cardDates);
 
+  const cardByDate = new Map<string, OfficialCardFile | null>();
+  const picksByDate = new Map<string, PickLeg[]>();
+  for (const slateDate of slateDates) {
+    cardByDate.set(slateDate, loadOfficialCard(slateDate));
+    picksByDate.set(slateDate, loadPicks(slateDate));
+  }
+
+  const windowed = applyOfficialRecordWindow({
+    officialLegs: allOfficialLegs,
+    officialBets: [...preAppBets, ...allOfficialBets],
+    valueLegRows: allValue,
+    gradedLegs: allGraded,
+    gamesSgmBets: allGamesSgmBets,
+  });
+
   const clvStore = loadClvStore(outDir);
   const legsById = new Map(
-    allOfficialLegs.map((row) => [
+    windowed.officialLegs.map((row) => [
       row.id,
       {
         id: row.id,
@@ -341,16 +358,23 @@ async function main() {
   const closingLine = aggregateClosingLine(
     clvStore.legs,
     legsById,
-    [...preAppBets, ...allOfficialBets]
+    windowed.officialBets
+  );
+
+  const mainPlayRecord = summarizeMainPlayExactLine(
+    windowed.officialBets,
+    (ymd) => cardByDate.get(ymd) ?? null,
+    (ymd) => picksByDate.get(ymd) ?? []
   );
 
   const aggregate = buildResultsSlice({
-    officialLegs: allOfficialLegs,
-    officialBets: [...preAppBets, ...allOfficialBets],
-    valueLegRows: allValue,
-    gradedLegs: allGraded,
-    gamesSgmBets: allGamesSgmBets,
+    officialLegs: windowed.officialLegs,
+    officialBets: windowed.officialBets,
+    valueLegRows: windowed.valueLegRows,
+    gradedLegs: windowed.gradedLegs,
+    gamesSgmBets: windowed.gamesSgmBets,
     closingLine,
+    mainPlayRecord,
     now,
   });
 

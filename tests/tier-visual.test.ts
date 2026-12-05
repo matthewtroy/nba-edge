@@ -517,11 +517,12 @@ describe("tier styles admin sheet", () => {
     sheet?.remove();
   });
 
-  it("Results screen exports tier styles link only for admin viewers", () => {
+  it("Results screen has no tier breakdown or tier styles entry", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/screens/ResultsScreen.tsx"), "utf8");
     expect(src).toMatch(/useAdminMode\(accountEmail\)/);
     expect(src).not.toMatch(/isAdminDevice/);
-    expect(src).toMatch(/tier-styles-link/);
-    expect(src).toMatch(/TierStylesSheet/);
+    expect(src).not.toMatch(/tier-styles-link/);
+    expect(src).not.toMatch(/TierStylesSheet/);
+    expect(src).not.toMatch(/data-results="by-tier"/);
   });
 });

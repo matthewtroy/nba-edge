@@ -3,8 +3,9 @@ import type { ClvLegRecord } from "./clv-store.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { PickLeg } from "./types.js";
 import { normalizeLegMarket } from "./odds.js";
-import { normalizeLegTier, type LegTier } from "./leg-tier.js";
 import { CLV_TRACK_GROUPS, type ClvTrackGroup } from "./clv-groups.js";
+import { resultsAngleLabel } from "./results-angle-label.js";
+import { resultsPriceBandLabel } from "./results-price-band.js";
 
 export const CLV_MIN_LEGS_FOR_JUDGMENT = 100;
 
@@ -41,7 +42,8 @@ export interface ClosingLineResults {
   valueLegs?: ClvSummarySlice;
   highProbability?: ClvSummarySlice;
   officialBetLegs?: ClvSummarySlice;
-  byTier?: ClvSummarySlice[];
+  byAngle?: ClvMarketRow[];
+  byPriceBand?: ClvMarketRow[];
   byGroup?: ClvSummarySlice[];
 }
 
@@ -225,17 +227,41 @@ export function aggregateClosingLine(
     "Official bet legs",
     sliceForRecords(clvLegs, (r) => r.officialBet === true || Boolean(r.groups?.includes("officialCard")))
   );
-  const tierBuckets = new Map<LegTier, ClvLegRecord[]>();
+  const angleBuckets = new Map<string, ClvLegRecord[]>();
+  const priceBuckets = new Map<string, ClvLegRecord[]>();
   for (const rec of Object.values(clvLegs)) {
-    const t = normalizeLegTier(rec.tier);
-    if (t === "none") continue;
-    const arr = tierBuckets.get(t) ?? [];
-    arr.push(rec);
-    tierBuckets.set(t, arr);
+    const leg = legsById.get(rec.legId);
+    const angle = resultsAngleLabel(leg?.tags ?? rec.tags);
+    const pb = resultsPriceBandLabel(rec.publishedPrice);
+    const aArr = angleBuckets.get(angle) ?? [];
+    aArr.push(rec);
+    angleBuckets.set(angle, aArr);
+    const pArr = priceBuckets.get(pb) ?? [];
+    pArr.push(rec);
+    priceBuckets.set(pb, pArr);
   }
-  const byTier = [...tierBuckets.entries()]
-    .map(([tier, recs]) => clvSummarySlice(tier, recs))
-    .filter((s): s is ClvSummarySlice => s != null);
+  const marketRowFromRecs = (key: string, recs: ClvLegRecord[]): ClvMarketRow => {
+    const vals: number[] = [];
+    let beatM = 0;
+    let n = 0;
+    for (const rec of recs) {
+      const same = sameBookClvForRecord(rec);
+      const clv = same ?? vsBestClvForRecord(rec);
+      if (clv == null) continue;
+      n += 1;
+      vals.push(clv);
+      const c = rec.closingPrice ?? rec.closingBestPrice;
+      if (c != null && legBeatClose(rec.publishedPrice, c)) beatM += 1;
+    }
+    return {
+      market: key,
+      legs: n,
+      beatClosePct: n ? beatM / n : null,
+      avgClv: avg(vals),
+    };
+  };
+  const byAngle = [...angleBuckets.entries()].map(([k, recs]) => marketRowFromRecs(k, recs));
+  const byPriceBand = [...priceBuckets.entries()].map(([k, recs]) => marketRowFromRecs(k, recs));
 
   const byGroup = CLV_TRACK_GROUPS.map((g) =>
     clvSummarySlice(GROUP_LABELS[g], sliceForRecords(clvLegs, (r) => Boolean(r.groups?.includes(g))))
@@ -251,7 +277,8 @@ export function aggregateClosingLine(
     ...(valueLegs ? { valueLegs } : {}),
     ...(highProbability ? { highProbability } : {}),
     ...(officialBetLegs ? { officialBetLegs } : {}),
-    ...(byTier.length ? { byTier } : {}),
+    ...(byAngle.some((r) => r.legs > 0) ? { byAngle } : {}),
+    ...(byPriceBand.some((r) => r.legs > 0) ? { byPriceBand } : {}),
     ...(byGroup.length ? { byGroup } : {}),
   };
 }

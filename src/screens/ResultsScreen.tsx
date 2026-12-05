@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { EvidenceSummaryFile } from "@lib/evidence-file";
 import type { DataBundle } from "../hooks/useData";
 import { useAdminMode } from "../hooks/useAdminMode";
-import { TierStylesSheet } from "../components/TierStylesSheet";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { AccountMenu } from "../components/AccountMenu";
 import { BetScorecardSection } from "../components/BetScorecardSection";
@@ -27,7 +26,15 @@ import {
 
 type DisplayBet = Pick<
   OfficialBetRow,
-  "slateDate" | "bookie" | "publishedCombinedPrice" | "stakeUnits" | "result" | "profitUnits" | "legIds" | "legLabels"
+  | "slateDate"
+  | "bookie"
+  | "publishedCombinedPrice"
+  | "stakeUnits"
+  | "result"
+  | "profitUnits"
+  | "legIds"
+  | "legLabels"
+  | "recordSystem"
 > & { game?: string; settledPrice?: number };
 
 interface TableRow {
@@ -118,6 +125,9 @@ function BetRow({ bet, results }: { bet: DisplayBet; results: ResultsSlice }) {
           {bet.stakeUnits > 0 ? (
             <span className="text-white/50 tabular-nums"> · {units(bet.stakeUnits)}</span>
           ) : null}
+          {bet.recordSystem === "earlier-system" ? (
+            <span className="text-amber-400/80"> · Earlier system</span>
+          ) : null}
         </span>
         <span
           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase ${RESULT_CHIP[bet.result] ?? RESULT_CHIP.pending}`}
@@ -158,12 +168,19 @@ function BetList({ bets, results }: { bets: DisplayBet[]; results: ResultsSlice 
 
 function MainPlaySection({ summary, results }: { summary: BetTypeSummary; results: ResultsSlice }) {
   const [open, setOpen] = useState(false);
+  const meta = results.mainPlayRecord;
   return (
     <section className="bg-card rounded-xl p-4" data-results="main-play">
       <div className="flex items-baseline justify-between">
         <h2 className="text-sm font-semibold">Main Play</h2>
         <p className="text-2xl font-bold tabular-nums">{wl(summary)}</p>
       </div>
+      {meta ? (
+        <p className="text-[11px] text-white/45 mt-1 tabular-nums" data-testid="main-play-exact-line">
+          All-time · exact-line {units(meta.exactLineProfit, true)}
+          {meta.earlierSystemBets ? ` · ${meta.earlierSystemBets} earlier-system` : ""}
+        </p>
+      ) : null}
       <div className="mt-3 grid grid-cols-4 gap-2">
         <Stat label="Hit" value={pct(summary.hitRate)} />
         <Stat label="Avg odds" value={summary.avgOdds != null ? `$${summary.avgOdds.toFixed(2)}` : "—"} />
@@ -255,6 +272,53 @@ function BetsTable({
   );
 }
 
+function StatBreakdownSection({
+  title,
+  testId,
+  rows,
+}: {
+  title: string;
+  testId: string;
+  rows: [string, ResultsSlice["valueLegs"]["byMarket"][string]][];
+}) {
+  if (!rows.length) return null;
+  return (
+    <section className="bg-card rounded-xl p-4" data-results={testId}>
+      <h2 className="text-sm font-semibold mb-2">{title}</h2>
+      <ul className="space-y-1 text-xs text-white/65 tabular-nums">
+        {rows.map(([key, row]) => (
+          <li key={key} className="flex justify-between gap-3">
+            <span className="text-white/80">{key}</span>
+            <span>
+              {wl(row)} · {units(row.profit, true)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function OfficialByBetTypeSection({ byBetType }: { byBetType: ResultsSlice["official"]["byBetType"] }) {
+  const rows = Object.entries(byBetType).filter(([label]) => label !== "Main Play");
+  if (!rows.length) return null;
+  return (
+    <section className="bg-card rounded-xl p-4" data-results="by-bet-type">
+      <h2 className="text-sm font-semibold mb-2">By bet type</h2>
+      <ul className="space-y-1 text-xs text-white/65 tabular-nums">
+        {rows.map(([label, row]) => (
+          <li key={label} className="flex justify-between gap-3">
+            <span className="text-white/80">{label}</span>
+            <span>
+              {row.bets} bets · {wl(row)} · {units(row.profit, true)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function ByMarketSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
   const rows = sortedByMarketEntries(valueLegs.byMarket);
   if (!rows.length) return null;
@@ -337,14 +401,27 @@ function ClosingLineSection({ closing }: { closing: NonNullable<ResultsSlice["cl
           <p className="text-sm tabular-nums text-white/85">{formatClvSlice(row!)}</p>
         </div>
       ))}
-      {closing.byTier?.length ? (
-        <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2">
-          {closing.byTier.map((row) => (
-            <li key={row.label} className="flex justify-between gap-2 tabular-nums">
-              <span className="truncate capitalize">{row.label}</span>
+      {closing.byAngle?.length ? (
+        <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2" data-results="clv-by-angle">
+          {closing.byAngle.map((row) => (
+            <li key={row.market} className="flex justify-between gap-2 tabular-nums">
+              <span className="truncate">{row.market}</span>
               <span>
                 {row.legs} legs · {pct(row.beatClosePct)} ·{" "}
-                {row.avgLegClv != null ? `${(row.avgLegClv * 100).toFixed(1)}%` : "—"}
+                {row.avgClv != null ? `${(row.avgClv * 100).toFixed(1)}%` : "—"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {closing.byPriceBand?.length ? (
+        <ul className="text-xs text-white/65 space-y-1 border-t border-white/5 pt-2" data-results="clv-by-price-band">
+          {closing.byPriceBand.map((row) => (
+            <li key={row.market} className="flex justify-between gap-2 tabular-nums">
+              <span className="truncate">{row.market}</span>
+              <span>
+                {row.legs} legs · {pct(row.beatClosePct)} ·{" "}
+                {row.avgClv != null ? `${(row.avgClv * 100).toFixed(1)}%` : "—"}
               </span>
             </li>
           ))}
@@ -623,8 +700,6 @@ function AdminSection({
 export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }: Props) {
   const results = data.results;
   const admin = useAdminMode(accountEmail);
-  const tierStylesAdmin = admin;
-  const [tierStylesOpen, setTierStylesOpen] = useState(false);
 
   const accountFooter =
     accountEmail && onSignOut ? (
@@ -689,33 +764,20 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
+      <OfficialByBetTypeSection byBetType={results.official.byBetType} />
       <ByMarketSection valueLegs={results.valueLegs} />
+      <StatBreakdownSection
+        title="By angle"
+        testId="by-angle"
+        rows={Object.entries(results.valueLegs.byAngle ?? {}).sort((a, b) => a[0].localeCompare(b[0]))}
+      />
+      <StatBreakdownSection
+        title="By price band"
+        testId="by-price-band"
+        rows={Object.entries(results.valueLegs.byPriceBand ?? {}).sort((a, b) => a[0].localeCompare(b[0]))}
+      />
       {admin ? <BetScorecardSection card={data.betScorecard} /> : null}
       {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
-      {results.byTier?.length ? (
-        <section className="bg-card rounded-xl p-4 space-y-3" data-results="by-tier">
-          <h2 className="text-sm font-semibold">By tier</h2>
-          <ul className="space-y-2 text-xs">
-            {results.byTier.map((row) => (
-              <li key={row.tier} className="border-t border-white/5 pt-2 first:border-t-0 first:pt-0">
-                <p className="font-medium text-white/85 mb-1">{row.label}</p>
-                <div className="grid grid-cols-2 gap-2 text-white/60">
-                  <span>
-                    Singles {row.singles.won}–{row.singles.lost}
-                    {row.singles.legs ? ` · ${pct(row.singles.hitRate)}` : ""}
-                    {row.singles.legs ? ` · ${units(row.singles.profit, true)} flat` : ""}
-                  </span>
-                  <span>
-                    Bets {row.bets.won}–{row.bets.lost}
-                    {row.bets.bets ? ` · ${pct(row.bets.hitRate)}` : ""}
-                    {row.bets.bets ? ` · ${units(row.bets.profit, true)}` : ""}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
       {admin ? (
         <>
           <EvidencePanel admin={admin} />
@@ -723,19 +785,6 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
           <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} />
         </>
       ) : null}
-      {tierStylesAdmin ? (
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <button
-            type="button"
-            className="text-accent-high underline-offset-2 hover:underline"
-            data-testid="tier-styles-link"
-            onClick={() => setTierStylesOpen(true)}
-          >
-            Tier styles
-          </button>
-        </div>
-      ) : null}
-      <TierStylesSheet open={tierStylesOpen && tierStylesAdmin} onClose={() => setTierStylesOpen(false)} />
       {accountFooter}
     </div>
   );

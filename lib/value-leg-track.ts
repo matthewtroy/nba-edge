@@ -10,6 +10,7 @@ import { DD_ANGLE_TAG, TD_ANGLE_TAG } from "./dd-td-angle.js";
 import { R1_RATE_TAG } from "./r1-rate.js";
 import type { CardLegResult } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
+import { resultsAngleLabel } from "./results-angle-label.js";
 
 const Q1_MARKETS = new Set(["q1pts", "q1reb", "q1ast"]);
 
@@ -139,6 +140,7 @@ export interface ValueLegRow {
   edgeVsFair: number;
   probability: number;
   legTier?: LegTier;
+  angle?: string;
   /** Defaults to 1u flat single; official extras can use published stake (e.g. 0.2u longshot). */
   stakeUnits?: number;
 }
@@ -166,6 +168,7 @@ export function valueLegRowsFromSingles(
       edgeVsFair: s.price / s.fairPrice - 1,
       probability: s.probability,
       ...(s.legTier ? { legTier: s.legTier } : {}),
+      angle: resultsAngleLabel(g.tags),
     });
   }
   return rows;

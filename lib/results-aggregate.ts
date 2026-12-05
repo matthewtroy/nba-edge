@@ -8,9 +8,12 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
 import { edgeBand } from "./value-leg-track.js";
-import { summarizeResultsByTier } from "./results-tier.js";
 import { normalizeResultsMarketKey } from "./extra-single-value-legs.js";
 import type { ClosingLineResults } from "./clv-aggregate.js";
+import { resultsAngleLabel } from "./results-angle-label.js";
+import { resultsPriceBandLabel } from "./results-price-band.js";
+import { RECORD_START_SLATE } from "./record-start-slate.js";
+import type { MainPlayRecordMeta } from "./main-play-exact-line-profit.js";
 
 function emptyStat(): StatRow {
   return { won: 0, lost: 0, void: 0, staked: 0, profit: 0, roi: null };
@@ -54,6 +57,8 @@ function aggregateValueStats(legs: ValueLegRow[]): ResultsSlice["valueLegs"] {
   };
   const byMarket: ResultsSlice["valueLegs"]["byMarket"] = {};
   const byEdgeBand: ResultsSlice["valueLegs"]["byEdgeBand"] = {};
+  const byAngle: ResultsSlice["valueLegs"]["byAngle"] = {};
+  const byPriceBand: ResultsSlice["valueLegs"]["byPriceBand"] = {};
 
   let impliedSum = 0;
   let wins = 0;
@@ -105,6 +110,36 @@ function aggregateValueStats(legs: ValueLegRow[]): ResultsSlice["valueLegs"] {
     }
     finishRoi(bRow);
     byEdgeBand[band] = bRow;
+
+    const angle = leg.angle ?? resultsAngleLabel([]);
+    const aRow = byAngle[angle] ?? { ...emptyStat(), legs: 0 };
+    aRow.legs += 1;
+    if (leg.result === "won") {
+      aRow.won += 1;
+      aRow.staked += stake;
+      aRow.profit += stake * (leg.price - 1);
+    } else if (leg.result === "lost") {
+      aRow.lost += 1;
+      aRow.staked += stake;
+      aRow.profit -= stake;
+    }
+    finishRoi(aRow);
+    byAngle[angle] = aRow;
+
+    const pb = resultsPriceBandLabel(leg.price);
+    const pRow = byPriceBand[pb] ?? { ...emptyStat(), legs: 0 };
+    pRow.legs += 1;
+    if (leg.result === "won") {
+      pRow.won += 1;
+      pRow.staked += stake;
+      pRow.profit += stake * (leg.price - 1);
+    } else if (leg.result === "lost") {
+      pRow.lost += 1;
+      pRow.staked += stake;
+      pRow.profit -= stake;
+    }
+    finishRoi(pRow);
+    byPriceBand[pb] = pRow;
   }
 
   finishRoi(record);
@@ -115,7 +150,7 @@ function aggregateValueStats(legs: ValueLegRow[]): ResultsSlice["valueLegs"] {
   record.beatMarket =
     avgImplied != null && record.hitRate != null ? record.hitRate - avgImplied : null;
 
-  return { record, byMarket, byEdgeBand, legs };
+  return { record, byMarket, byEdgeBand, byAngle, byPriceBand, legs };
 }
 
 function modelBlock(graded: GradedProjectionLeg[]): ResultsSlice["model"] {
@@ -171,6 +206,7 @@ export function buildResultsSlice(input: {
   gamesSgmBets?: GamesSgmBetRow[];
   closingLine?: ClosingLineResults;
   impliedTeamTotalCorrelation?: ResultsSlice["impliedTeamTotalCorrelation"];
+  mainPlayRecord?: MainPlayRecordMeta;
   now?: Date;
 }): ResultsSlice {
   const now = input.now ?? new Date();
@@ -200,12 +236,18 @@ export function buildResultsSlice(input: {
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([date, bets]) => ({ date, bets }));
 
-  const byTier = summarizeResultsByTier({
-    officialBets: input.officialBets,
-    valueSingles: input.valueLegRows,
-    gamesSgms: input.gamesSgmBets ?? [],
-  });
-  const hasTierRows = byTier.some((r) => r.singles.legs > 0 || r.bets.bets > 0);
+  const mainPlayBets = input.officialBets.filter(
+    (b) => b.betType === "mainPlay" && b.result !== "pending" && b.profitUnits != null
+  );
+  const mainPlayRecord =
+    input.mainPlayRecord ??
+    (mainPlayBets.length
+      ? {
+          earlierSystemBets: mainPlayBets.filter((b) => b.recordSystem === "earlier-system").length,
+          recordedProfit: mainPlayBets.reduce((s, b) => s + (b.profitUnits ?? 0), 0),
+          exactLineProfit: mainPlayBets.reduce((s, b) => s + (b.profitUnits ?? 0), 0),
+        }
+      : undefined);
 
   return {
     updatedAt: now.toISOString(),
@@ -220,7 +262,16 @@ export function buildResultsSlice(input: {
     model: modelBlock(input.gradedLegs),
     gradedLegs: input.gradedLegs,
     ...(input.gamesSgmBets?.length ? { gamesSgm: { bets: input.gamesSgmBets } } : {}),
-    ...(hasTierRows ? { byTier } : {}),
+    recordStartSlate: RECORD_START_SLATE,
+    ...(mainPlayRecord
+      ? {
+          mainPlayRecord: {
+            earlierSystemBets: mainPlayRecord.earlierSystemBets,
+            recordedProfit: roundUnits(mainPlayRecord.recordedProfit),
+            exactLineProfit: roundUnits(mainPlayRecord.exactLineProfit),
+          },
+        }
+      : {}),
     ...(input.closingLine ? { closingLine: input.closingLine } : {}),
     ...(input.impliedTeamTotalCorrelation
       ? { impliedTeamTotalCorrelation: input.impliedTeamTotalCorrelation }
