@@ -17,7 +17,6 @@ import { injuriesForBadges } from "@lib/injury-display";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { PRICES_PENDING_LABEL, slateAwaitingPrices } from "@lib/slate-odds-ui";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
-import { BeforeTheNews } from "../components/BeforeTheNews";
 import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
 import { buildAngleFirstContext } from "@lib/angle-first-official";
@@ -188,7 +187,6 @@ export function PicksScreen({
       <header className="mb-3">
         <h1 className="text-xl font-bold text-white theme-adaptive-title">Picks</h1>
       </header>
-      <BeforeTheNews rows={data.beforeTheNews ?? []} />
 
       <div
         data-testid="picks-filters"

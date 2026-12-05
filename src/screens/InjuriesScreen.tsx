@@ -17,12 +17,14 @@ import {
   positionsByPlayerFromCache,
   teamPlayerIdsByTeamFromCache,
 } from "@lib/game-log-cache-ui";
+import { injuryRowKey, type UnseenInjuryHighlight } from "@lib/injuries-tab-seen";
 
 interface Props {
   data: DataBundle;
   todayDate: string;
   tomorrowDate: string | null;
   viewerEmail?: string | null;
+  unseenByKey?: Map<string, UnseenInjuryHighlight>;
 }
 
 function teamAbbr(name: string): string {
@@ -35,6 +37,7 @@ export function InjuriesScreen({
   todayDate,
   tomorrowDate,
   viewerEmail,
+  unseenByKey,
 }: Props) {
   useEffect(() => {
     clearQuestionableAsOutStorage();
@@ -139,18 +142,38 @@ export function InjuriesScreen({
                 </span>
               </div>
               <ul className="divide-y divide-white/[0.06]">
-                {block.injuries.map((inj) => (
-                  <li key={`${inj.playerId ?? inj.playerName}:${inj.status}`} className="py-2 first:pt-0 last:pb-0">
+                {block.injuries.map((inj) => {
+                  const unseen = unseenByKey?.get(injuryRowKey(inj));
+                  return (
+                  <li
+                    key={`${inj.playerId ?? inj.playerName}:${inj.status}`}
+                    className={`py-2 first:pt-0 last:pb-0 rounded-lg -mx-1 px-1 ${
+                      unseen ? "bg-accent-high/15" : ""
+                    }`}
+                    data-unseen={unseen ? "1" : undefined}
+                  >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-medium truncate">{inj.playerName}</span>
-                      <InjuryStatusTransition
-                        playerId={inj.playerId}
-                        gameId={inj.gameId}
-                        status={inj.status}
-                        statusChangedAt={inj.statusChangedAt}
-                        history={data.injuryStatusHistory}
-                        now={now}
-                      />
+                      <span className="shrink-0 inline-flex items-center gap-1">
+                        {unseen ? (
+                          <>
+                            <span className="rounded-full bg-accent-high/35 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                              NEW
+                            </span>
+                            <span className="text-[10px] text-white/55 tabular-nums">
+                              {viewerTimeFromIso(new Date(unseen.atMs).toISOString())}
+                            </span>
+                          </>
+                        ) : null}
+                        <InjuryStatusTransition
+                          playerId={inj.playerId}
+                          gameId={inj.gameId}
+                          status={inj.status}
+                          statusChangedAt={inj.statusChangedAt}
+                          history={data.injuryStatusHistory}
+                          now={now}
+                        />
+                      </span>
                     </div>
                     <p className="text-[11px] text-white/45 mt-0.5">
                       Latest update:{" "}
@@ -169,7 +192,8 @@ export function InjuriesScreen({
                       positionByPlayer={positionByPlayer}
                     />
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           );

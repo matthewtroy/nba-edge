@@ -25,6 +25,7 @@ import { OfficialDropCountdown } from "./components/OfficialDropCountdown";
 import { injuriesForBadges } from "@lib/injury-display";
 import { useLiveTracking } from "./hooks/useLiveTracking";
 import { officialLiveTrackingInputs } from "@lib/official-live-tracking";
+import { useInjuriesTabUnseen } from "./hooks/useInjuriesTabUnseen";
 
 type Tab = "today" | "picks" | "games" | "injuries" | "results";
 
@@ -53,6 +54,7 @@ export default function App() {
   const accountEmail = auth.user?.email ?? auth.profile?.email ?? "";
   const isAdmin = useAdminMode(accountEmail || null);
   const data = useData(slateDate, isAdmin);
+  const nextInjuriesData = useData(segment.tomorrow ?? segment.today, isAdmin);
   const multisForLive =
     data.officialCard &&
     data.officialCard.slateDate === (data.meta.slateTipDate ?? data.officialCard.slateDate)
@@ -83,6 +85,14 @@ export default function App() {
   );
   const { settings, setSettings } = useSettings();
   const [tab, setTab] = useState<Tab>("today");
+  const { count: injuriesUnseenCount, highlightByKey: injuriesUnseenByKey } =
+    useInjuriesTabUnseen({
+      today: data,
+      next: nextInjuriesData,
+      todayDate: segment.today,
+      tomorrowDate: segment.tomorrow,
+      injuriesTabOpen: tab === "injuries",
+    });
   const [leg, setLeg] = useState<PickLeg | null>(null);
   const [legOpenContext, setLegOpenContext] = useState<LegSheetOpenContext | undefined>();
   const openLeg: LegTapHandler = (next, ctx) => {
@@ -245,6 +255,7 @@ export default function App() {
             todayDate={segment.today}
             tomorrowDate={segment.tomorrow}
             viewerEmail={accountEmail || null}
+            unseenByKey={injuriesUnseenByKey}
           />
         </ErrorBoundary>
       )}
@@ -258,7 +269,11 @@ export default function App() {
           />
         </ErrorBoundary>
       )}
-      <TabBar active={tab} onChange={setTab} />
+      <TabBar
+        active={tab}
+        onChange={setTab}
+        injuriesUnseenCount={injuriesUnseenCount}
+      />
       <SettingsSheet
         open={settingsOpen}
         settings={settings}

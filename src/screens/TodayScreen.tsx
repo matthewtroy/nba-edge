@@ -18,8 +18,6 @@ import { DraftPreviewBanner } from "../components/DraftPreviewBanner";
 import { useAdminMode } from "../hooks/useAdminMode";
 import { AdminOpsStrip } from "../components/AdminOpsStrip";
 import { BreakingAnglesPanel } from "../components/BreakingAnglesPanel";
-import { BeforeTheNews } from "../components/BeforeTheNews";
-
 const ORDER = [
   "mainPlay",
   "doubleUp",
@@ -157,7 +155,6 @@ export function TodayScreen({
       ) : null}
 
       {isAdmin ? <BreakingAnglesPanel angles={data.breakingAngles ?? []} /> : null}
-      <BeforeTheNews rows={data.beforeTheNews ?? []} />
       {isAdmin ? <AdminOpsStrip data={data} /> : null}
 
       {building && !adminDraftPreview ? (
