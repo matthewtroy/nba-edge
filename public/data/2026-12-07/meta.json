@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T13:49:02.021Z",
+  "lastUpdated": "2026-12-05T14:04:37.968Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -46,7 +46,7 @@
   ],
   "modelSanityChecked": 141,
   "modelSanityFailures": 31,
-  "formGuardExcludedCount": 498,
+  "formGuardExcludedCount": 493,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -59,38 +59,38 @@
   "slateTipDate": "2026-12-07",
   "whatChanged": [
     "LaMelo Ball out → Joan Beringer boards",
-    "Zach LaVine out → Leaky Black boards"
+    "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_09_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_45AM.pdf",
-    "reportTime": "2026-12-05T13:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_09_00AM.pdf",
+    "reportTime": "2026-12-05T14:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 489,
-      "priced": 358
+      "total": 482,
+      "priced": 353
     },
     "reb": {
-      "total": 379,
-      "priced": 270
+      "total": 369,
+      "priced": 262
     },
     "ast": {
-      "total": 252,
-      "priced": 166
+      "total": 258,
+      "priced": 168
     },
     "3pm": {
-      "total": 406,
-      "priced": 314
+      "total": 418,
+      "priced": 309
     },
     "q1reb": {
       "total": 79,
       "priced": 0
     },
     "dd": {
-      "total": 87,
+      "total": 86,
       "priced": 85
     },
     "td": {
@@ -99,7 +99,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T13:49:02.139Z",
+    "ranAt": "2026-12-05T14:04:38.096Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -113,7 +113,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Brandon Ingram) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
@@ -121,7 +121,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,

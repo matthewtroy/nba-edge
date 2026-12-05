@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:49:21.286Z",
+  "updatedAt": "2026-12-05T14:04:54.698Z",
   "official": {
     "record": {
       "won": 0,
@@ -239,6 +239,28 @@
   },
   "gradedLegs": [
     {
+      "id": "3908845-pts-10",
+      "slateDate": "2026-12-06",
+      "playerId": "3908845",
+      "playerName": "John Collins",
+      "gameId": "401909452",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.618,
+      "fairPrice": 1.62,
+      "bestPrice": 1.68,
+      "bestBookie": "Sportsbet",
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ]
+    },
+    {
       "id": "4683021-reb-7",
       "slateDate": "2026-12-06",
       "playerId": "4683021",
@@ -258,6 +280,28 @@
         "playbook:R2",
         "absence-freshness:ESTABLISHED",
         "before-the-news"
+      ]
+    },
+    {
+      "id": "5105565-reb-13",
+      "slateDate": "2026-12-06",
+      "playerId": "5105565",
+      "playerName": "Donovan Clingan",
+      "gameId": "401909453",
+      "market": "reb",
+      "line": 13,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.34,
+      "fairPrice": 2.07,
+      "bestPrice": 2.1,
+      "bestBookie": "Sportsbet",
+      "tags": [
+        "Projected starter",
+        "Opponent size",
+        "Bookie disagreement",
+        "playbook:R2",
+        "absence-freshness:ESTABLISHED"
       ]
     },
     {
@@ -281,50 +325,6 @@
         "playbook:R3",
         "absence-freshness:ESTABLISHED",
         "before-the-news"
-      ]
-    },
-    {
-      "id": "3908845-pts-10",
-      "slateDate": "2026-12-06",
-      "playerId": "3908845",
-      "playerName": "John Collins",
-      "gameId": "401909452",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.618,
-      "fairPrice": 1.62,
-      "bestPrice": 1.68,
-      "bestBookie": "Sportsbet",
-      "tags": [
-        "Projected starter",
-        "Value",
-        "Bookie disagreement",
-        "playbook:R3",
-        "absence-freshness:ESTABLISHED"
-      ]
-    },
-    {
-      "id": "5105565-reb-13",
-      "slateDate": "2026-12-06",
-      "playerId": "5105565",
-      "playerName": "Donovan Clingan",
-      "gameId": "401909453",
-      "market": "reb",
-      "line": 13,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.34,
-      "fairPrice": 2.07,
-      "bestPrice": 2.1,
-      "bestBookie": "Sportsbet",
-      "tags": [
-        "Projected starter",
-        "Opponent size",
-        "Bookie disagreement",
-        "playbook:R2",
-        "absence-freshness:ESTABLISHED"
       ]
     }
   ],
