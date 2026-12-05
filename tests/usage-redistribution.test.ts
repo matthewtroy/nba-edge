@@ -9,7 +9,11 @@ import {
   plainCountingLiftLine,
   usageRedistributionForInjury,
 } from "../lib/absence-angle-engine";
-import { InjuryBeneficiaryPanel } from "../src/components/InjuryBeneficiaryPanel";
+import {
+  compactBeneficiaryOneLiner,
+  compactLiftSegments,
+  InjuryBeneficiaryPanel,
+} from "../src/components/InjuryBeneficiaryPanel";
 
 function game(
   id: string,
@@ -218,7 +222,7 @@ describe("usage redistribution beneficiaries", () => {
     ).toBe("");
   });
 
-  it("renders plain lines and no freshness tags", () => {
+  it("renders compact green lines with bullets and no freshness tags", () => {
     const star = injury("star", "Cade Cunningham");
     const html = renderToStaticMarkup(
       createElement(InjuryBeneficiaryPanel, {
@@ -233,9 +237,55 @@ describe("usage redistribution beneficiaries", () => {
     );
     expect(html).toContain("Ivey:");
     expect(html).toContain("min");
-    expect(html).toContain("text-price-green");
+    expect(html).toContain("•");
+    expect(html).toContain("text-price-green/65");
     expect(html).not.toMatch(/NEW|ESTABLISHED|MISSED|PLAYED|::warning::/);
     expect(html).not.toContain("End Bench");
+    expect(html).not.toContain("Rotation player");
+  });
+
+  it("uses brighter green for Questionable and hides rotation placeholder when lines exist", () => {
+    const logs = roster(0);
+    const highMinStar = season({ ...STAR, minutes: 34 });
+    logs.set("star", highMinStar);
+    const star = injury("star", "Cade Cunningham", "Questionable");
+    const html = renderToStaticMarkup(
+      createElement(InjuryBeneficiaryPanel, {
+        injury: star,
+        injuries: [star],
+        picks: [],
+        logsByPlayer: logs,
+        teamPlayerIdsByTeam: new Map([["8", ["star", "guard", "wing", "big"]]]),
+        namesByPlayer: names,
+        positionByPlayer: positions,
+      })
+    );
+    expect(html).toContain("Ivey:");
+    expect(html).toContain('class="text-[11px] text-price-green leading-snug');
+    expect(html).not.toContain("If Cunningham sits");
+    expect(html).not.toContain("beneficiary-rotation-placeholder");
+    expect(html).not.toContain("Rotation player");
+  });
+
+  it("caps stat segments at three with no ellipsis", () => {
+    const segments = compactLiftSegments({
+      minutes: 5,
+      pts: 8,
+      reb: 2,
+      ast: 3,
+      usage: 4,
+    });
+    expect(segments).toHaveLength(3);
+    expect(segments.join(", ")).not.toContain("…");
+    const line = compactBeneficiaryOneLiner("Test Player", {
+      minutes: 5,
+      pts: 8,
+      reb: 2,
+      ast: 3,
+      usage: 4,
+    }, "(2 games)");
+    expect(line).toBe("Player: +5 min, +8 pts, +2 reb (2 games)");
+    expect(line).not.toContain("…");
   });
 
   it("renders the plain warning when nobody qualifies", () => {

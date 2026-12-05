@@ -9,7 +9,10 @@ import {
 } from "@lib/injuries-standalone";
 import { filterInjuryBlocks } from "@lib/injuries-search";
 import { InjuryStatusTransition } from "../components/InjuryStatusTransition";
-import { InjuryBeneficiaryPanel } from "../components/InjuryBeneficiaryPanel";
+import {
+  InjuryBeneficiaryPanel,
+  injuryHasBeneficiaryEvidence,
+} from "../components/InjuryBeneficiaryPanel";
 import { useAdminMode } from "../hooks/useAdminMode";
 import {
   logsByPlayerFromCache,
@@ -172,7 +175,18 @@ export function InjuriesScreen({
                           statusChangedAt={inj.statusChangedAt}
                           history={data.injuryStatusHistory}
                           now={now}
-                          hasBeneficiaryEvidence={(inj.teammateEffects?.length ?? 0) > 0}
+                          hasBeneficiaryEvidence={
+                            (inj.teammateEffects?.length ?? 0) > 0 ||
+                            injuryHasBeneficiaryEvidence({
+                              injury: inj,
+                              injuries: allInjuries,
+                              picks: [...data.picks, ...nextBundle.picks],
+                              logsByPlayer,
+                              teamPlayerIdsByTeam,
+                              namesByPlayer,
+                              positionByPlayer,
+                            })
+                          }
                         />
                       </span>
                     </div>
