@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T01:43:36.254Z",
+  "lastUpdated": "2026-12-05T05:03:29.360Z",
   "oddsLastPulled": "2026-12-04T11:48:30.234Z",
   "sources": {
     "espn": "ok",
@@ -9,6 +9,7 @@
   "slateSize": 2,
   "smallSlate": true,
   "injuryImpactLog": [
+    "Luguentz Dort (Atlanta Hawks): no redistribution reasons on slate legs",
     "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
     "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
@@ -19,61 +20,60 @@
     "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
     "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
-    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Rafael Castro (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Jalen Wilson (Atlanta Hawks): no redistribution reasons on slate legs"
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 1,
-  "modelSanityFailures": 0,
-  "formGuardExcludedCount": 3,
+  "modelSanityChecked": 38,
+  "modelSanityFailures": 8,
+  "formGuardExcludedCount": 97,
   "gameOddsPriceAge": {
     "401909450": "Prices from 10:48 pm",
     "401909451": "Prices from 10:48 pm"
   },
   "slateTipDate": "2026-12-05",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_30PM.pdf",
+  "whatChanged": [
+    "Jaylen Brown out → Adem Bona boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_30PM.pdf",
-    "reportTime": "2026-12-05T01:30:00.000Z",
-    "rowsParsed": 34,
-    "rowsMatchedToSlate": 14
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_12_00AM.pdf",
+    "reportTime": "2026-12-05T05:00:00.000Z",
+    "rowsParsed": 17,
+    "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 6,
+      "total": 117,
       "priced": 5
     },
     "reb": {
-      "total": 4,
+      "total": 110,
       "priced": 4
     },
     "ast": {
-      "total": 5,
+      "total": 58,
       "priced": 4
     },
     "3pm": {
-      "total": 5,
+      "total": 105,
       "priced": 5
     },
     "q1reb": {
-      "total": 1,
+      "total": 25,
       "priced": 0
     },
     "dd": {
-      "total": 1,
+      "total": 10,
       "priced": 0
     },
     "td": {
-      "total": 1,
+      "total": 5,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T01:43:36.271Z",
+    "ranAt": "2026-12-05T05:03:29.383Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -103,7 +103,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=5.2 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -117,8 +117,8 @@
     "slateDate": "2026-12-05",
     "bookie": "Ladbrokes"
   },
-  "slatePublicationStatus": "official",
-  "slateStatusLabel": "Official · published 9:03pm",
+  "slatePublicationStatus": "locked_at_tip",
+  "slateStatusLabel": "Locked at tip",
   "injuriesAtTip": [
     {
       "playerId": "2490149",
@@ -129,6 +129,207 @@
       "status": "Out",
       "source": "ESPN",
       "updatedAt": "2026-11-17T21:08Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4873201",
+      "playerName": "Asa Newell",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:16Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4712863",
+      "playerName": "Mouhamed Gueye",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-13T00:06Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5105571",
+      "playerName": "Henri Veesaar",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-09-21T19:50Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3912848",
+      "playerName": "Dean Wade",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-03T22:07Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3917376",
+      "playerName": "Jaylen Brown",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-03T22:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4871141",
+      "playerName": "Ariel Hukporti",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-06T19:17Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4432107",
+      "playerName": "Marcus Sasser",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:44Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3138160",
+      "playerName": "Caleb Martin",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:43Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "5041939",
+          "playerName": "Cooper Flagg",
+          "stat": "pts",
+          "delta": 1.3
+        },
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4278078",
+          "playerName": "P.J. Washington",
+          "stat": "pts",
+          "delta": 0.7
+        },
+        {
+          "playerId": "4278594",
+          "playerName": "Naji Marshall",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "5211175",
+          "playerName": "Zaccharie Risacher",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "5148538",
+      "playerName": "Tarik Biberovic",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T23:22Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4683688",
+      "playerName": "Dereck Lively II",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-29T22:57Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5279129",
+      "playerName": "Sergio de Larrea",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-26T23:59Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "6440",
+      "playerName": "Tobias Harris",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-04T15:06Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5101845",
+      "playerName": "Jayden Quaintance",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909451",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-03T23:20Z",
       "adminFlags": [
         "Awaiting official report"
       ]
@@ -3752,6 +3953,3351 @@
         }
       ],
       "reasonLine": "Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "4896372-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 10 (season 7.2)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 7.1 pts last 10 (season 7.2)"
+    },
+    {
+      "id": "4896372-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 6 vs Spurs"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · Best this season: 6 vs Spurs"
+    },
+    {
+      "id": "4896372-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4896372-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.2)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 1.1 3pm last 10 (season 1.2)"
+    },
+    {
+      "id": "5041939-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "5041939-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "5041939-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "5041939-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "5041939-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.0 reb, 11th of 38 forwards"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        }
+      ],
+      "reasonLine": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)"
+    },
+    {
+      "id": "5041939-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.0 reb, 11th of 38 forwards"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        }
+      ],
+      "reasonLine": "Martin out: Flagg 6.8 reb, 32 min in 6 games without him (season 6.3)"
+    },
+    {
+      "id": "5041939-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.8 ast, 1st of 38 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 6.8 ast, 1st of 38 forwards"
+    },
+    {
+      "id": "5041939-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.8 ast, 1st of 38 forwards"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 6.8 ast, 1st of 38 forwards"
+    },
+    {
+      "id": "5041939-ast-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "5041939-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 1.6)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 1.7 3pm last 10 (season 1.6)"
+    },
+    {
+      "id": "5041939-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "5041939-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "18/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "18/20 Q1 at line · Avg 1.8 Q1 reb last 10"
+    },
+    {
+      "id": "5041939-q1reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/20 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/20 Q1 at line"
+    },
+    {
+      "id": "5041939-dd-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "5041939-td-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 23.3 pts, 4th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Averages 23.3 pts, 4th of 38 forwards"
+    },
+    {
+      "id": "4278594-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.1 pts last 10 (season 10.6)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 10.1 pts last 10 (season 10.6)"
+    },
+    {
+      "id": "4278594-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.1 pts last 10 (season 10.6)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 10.1 pts last 10 (season 10.6)"
+    },
+    {
+      "id": "4278594-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 22 vs Spurs"
+        }
+      ],
+      "reasonLine": "Best this season: 22 vs Spurs"
+    },
+    {
+      "id": "4278594-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 5 vs Spurs"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · Best this season: 5 vs Spurs"
+    },
+    {
+      "id": "4278594-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4278594-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Spurs"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Spurs · 3/10 at this line"
+    },
+    {
+      "id": "4278594-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Spurs"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Spurs"
+    },
+    {
+      "id": "4432582-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Christie 8.7 pts, 24 min in 7 games without him (season 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 10 (season 6.7)"
+        }
+      ],
+      "reasonLine": "Martin out: Christie 8.7 pts, 24 min in 7 games without him (season 5.5)"
+    },
+    {
+      "id": "4432582-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.5 3pm last 10 (season 1.4)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 1.5 3pm last 10 (season 1.4)"
+    },
+    {
+      "id": "5211175-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.5 pts last 10 (season 8.7)"
+        }
+      ],
+      "reasonLine": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+    },
+    {
+      "id": "5211175-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.5 pts last 10 (season 8.7)"
+        }
+      ],
+      "reasonLine": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+    },
+    {
+      "id": "5211175-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Martin out: Risacher 6.4 pts, 27 min in 7 games without him (season 9.9)"
+    },
+    {
+      "id": "5211175-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.7 reb last 10 (season 4.8)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · 7/10 at this line · Avg 4.7 reb last 10 (season 4.8)"
+    },
+    {
+      "id": "5211175-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · 6/10 at this line"
+    },
+    {
+      "id": "5211175-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.0)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 1.1 3pm last 10 (season 1.0)"
+    },
+    {
+      "id": "5211175-q1reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/21 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/21 Q1 at line"
+    },
+    {
+      "id": "4593125-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.5 pts last 10 (season 7.5)"
+        }
+      ],
+      "reasonLine": "Avg 5.5 pts last 10 (season 7.5)"
+    },
+    {
+      "id": "4593125-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "4278049-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.0 pts last 10 (season 8.4)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 7.0 pts last 10 (season 8.4)"
+    },
+    {
+      "id": "4278049-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.3 reb, 13th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · 9/10 at this line · Averages 5.3 reb, 13th of 38 forwards"
+    },
+    {
+      "id": "4278049-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.3 reb, 13th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · Averages 5.3 reb, 13th of 38 forwards"
+    },
+    {
+      "id": "4278049-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "15/21 Q1 at line · Avg 1.1 Q1 reb last 10"
+    },
+    {
+      "id": "4278049-q1reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/21 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/21 Q1 at line"
+    },
+    {
+      "id": "4873153-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.6 pts last 10 (season 6.6)"
+        }
+      ],
+      "reasonLine": "Avg 5.6 pts last 10 (season 6.6)"
+    },
+    {
+      "id": "4873153-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.5 reb last 10 (season 4.8)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · 7/10 at this line · Avg 4.5 reb last 10 (season 4.8)"
+    },
+    {
+      "id": "6442-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.9 pts last 10 (season 20.5)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 19.9 pts last 10 (season 20.5)"
+    },
+    {
+      "id": "6442-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.9 pts last 10 (season 20.5)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 19.9 pts last 10 (season 20.5)"
+    },
+    {
+      "id": "6442-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.9 pts last 10 (season 20.5)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 19.9 pts last 10 (season 20.5)"
+    },
+    {
+      "id": "6442-pts-30",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "6442-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 reb last 10"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · 7/10 at this line · Avg 3.7 reb last 10"
+    },
+    {
+      "id": "6442-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 7 vs Spurs"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Wembanyama) · Best this season: 7 vs Spurs"
+    },
+    {
+      "id": "6442-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.0 ast last 10 (season 4.8)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 5.0 ast last 10 (season 4.8)"
+    },
+    {
+      "id": "6442-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.0 ast last 10 (season 4.8)"
+        }
+      ],
+      "reasonLine": "Avg 5.0 ast last 10 (season 4.8)"
+    },
+    {
+      "id": "6442-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.8 3pm last 10 (season 2.9)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.8 3pm last 10 (season 2.9)"
+    },
+    {
+      "id": "6442-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.8 3pm last 10 (season 2.9)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 2.8 3pm last 10 (season 2.9)"
+    },
+    {
+      "id": "6442-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 5 vs Spurs"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 5 vs Spurs · 3/10 at this line"
+    },
+    {
+      "id": "6442-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 5 vs Spurs"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Best this season: 5 vs Spurs · 2/10 at this line"
+    },
+    {
+      "id": "6442-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "8/10 Q1 at line · Avg 1.1 Q1 reb last 10"
+    },
+    {
+      "id": "4278078-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.9 pts last 10 (season 13.7)"
+        }
+      ],
+      "reasonLine": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)"
+    },
+    {
+      "id": "4278078-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.9 pts last 10 (season 13.7)"
+        }
+      ],
+      "reasonLine": "Martin out: Washington 16.9 pts, 34 min in 7 games without him (season 11.9)"
+    },
+    {
+      "id": "4278078-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.7 reb, 12th of 38 forwards"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        }
+      ],
+      "reasonLine": "Martin out: Washington 7.3 reb, 34 min in 7 games without him (season 6.3)"
+    },
+    {
+      "id": "4278078-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.7 reb, 12th of 38 forwards"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Wembanyama)"
+        }
+      ],
+      "reasonLine": "Martin out: Washington 7.3 reb, 34 min in 7 games without him (season 6.3)"
+    },
+    {
+      "id": "4278078-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Best this season: 3 vs Spurs"
+        }
+      ],
+      "reasonLine": "Best this season: 3 vs Spurs"
+    },
+    {
+      "id": "4278078-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.9 3pm last 10 (season 2.2)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 1.9 3pm last 10 (season 2.2)"
+    },
+    {
+      "id": "6578-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "6578-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "6578-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "6578-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "6578-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 3/10 at this line"
+    },
+    {
+      "id": "6578-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "6578-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "6578-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "6578-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "6578-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "6578-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "6578-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "6578-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4592479-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.8 pts last 10 (season 11.4)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · 8/10 at this line · Avg 12.8 pts last 10 (season 11.4)"
+    },
+    {
+      "id": "4592479-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.8 pts last 10 (season 11.4)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · 6/10 at this line · Avg 12.8 pts last 10 (season 11.4)"
+    },
+    {
+      "id": "4592479-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · 3/10 at this line · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 10/10 at this line"
+    },
+    {
+      "id": "4592479-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 6/10 at this line"
+    },
+    {
+      "id": "4592479-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 5th rebounder (Wembanyama, Kornet playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Pecking order: 5th rebounder (Wembanyama, Kornet playing) — discounted · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "4592479-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6) · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6) · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 9/10 at this line · Avg 2.9 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "4592479-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 3pm last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 6/10 at this line · Avg 2.9 3pm last 10 (season 2.8)"
+    },
+    {
+      "id": "4592479-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 4/10 at this line · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 32 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 2/10 at this line · Playing more: 32 min last 5 (28 season)"
+    },
+    {
+      "id": "4592479-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/22 Q1 at line"
+        }
+      ],
+      "reasonLine": "15/22 Q1 at line"
+    },
+    {
+      "id": "4592479-q1reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/22 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/22 Q1 at line"
+    },
+    {
+      "id": "4592479-dd-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.8 pts, 13th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · Averages 12.8 pts, 13th of 38 forwards"
+    },
+    {
+      "id": "4395630-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.4 pts last 10 (season 12.2)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 12.4 pts last 10 (season 12.2)"
+    },
+    {
+      "id": "4395630-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.4 pts last 10 (season 12.2)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 12.4 pts last 10 (season 12.2)"
+    },
+    {
+      "id": "4395630-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · 9/10 at this line"
+    },
+    {
+      "id": "4395630-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "4395630-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "h2h",
+          "text": "Best this season: 7 vs Mavericks"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · Best this season: 7 vs Mavericks"
+    },
+    {
+      "id": "4395630-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 9th rebounder (Wembanyama, Kornet playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Pecking order: 9th rebounder (Wembanyama, Kornet playing) — discounted · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "4395630-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 ast last 10"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 3.2 ast last 10"
+    },
+    {
+      "id": "4395630-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 1.9)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 9/10 at this line · Avg 2.2 3pm last 10 (season 1.9)"
+    },
+    {
+      "id": "4395630-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 1.9)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 7/10 at this line · Avg 2.2 3pm last 10 (season 1.9)"
+    },
+    {
+      "id": "4395630-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4395630-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 2/10 at this line"
+    },
+    {
+      "id": "4395630-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4395630-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "14/20 Q1 at line · Avg 1.1 Q1 reb last 10"
+    },
+    {
+      "id": "4395630-q1reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/20 Q1 at line"
+        }
+      ],
+      "reasonLine": "2/20 Q1 at line"
+    },
+    {
+      "id": "4395723-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.0 pts last 10 (season 8.4)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · 6/10 at this line · Avg 8.0 pts last 10 (season 8.4)"
+    },
+    {
+      "id": "4395723-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "4395723-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+    },
+    {
+      "id": "4395723-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 8/10 at this line"
+    },
+    {
+      "id": "4395723-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "4395723-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 2/10 at this line"
+    },
+    {
+      "id": "4395723-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 3rd rebounder (Wembanyama, Kornet playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Pecking order: 3rd rebounder (Wembanyama, Kornet playing) — discounted · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "4395723-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "4395723-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "4395723-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "4395723-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 2/10 at this line"
+    },
+    {
+      "id": "4395723-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "5061568-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.9 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 4.6 FGA last 5 (3.9 season) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.9 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 4.6 FGA last 5 (3.9 season) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.9 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 4.6 FGA last 5 (3.9 season) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.6 FGA last 5 (3.9 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 4.6 FGA last 5 (3.9 season) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 7/10 at this line"
+    },
+    {
+      "id": "5061568-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 2/10 at this line"
+    },
+    {
+      "id": "5061568-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.3)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 6/10 at this line · Avg 1.1 3pm last 10 (season 1.3)"
+    },
+    {
+      "id": "5061568-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "5061568-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 20 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · Playing more: 20 min last 5 (14 season)"
+    },
+    {
+      "id": "3064560-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 3.1 reb, 10th of 11 centers"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Averages 3.1 reb, 10th of 11 centers"
+    },
+    {
+      "id": "3064560-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing ast to centers (avg. 4.1)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing ast to centers (avg. 4.1) · 4/10 at this line"
+    },
+    {
+      "id": "3064560-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing ast to centers (avg. 4.1)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing ast to centers (avg. 4.1)"
+    },
+    {
+      "id": "4066259-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 5+ in all 4 vs Mavericks (avg 18.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 10 (season 12.3)"
+        }
+      ],
+      "reasonLine": "Hit 5+ in all 4 vs Mavericks (avg 18.5) · 9/10 at this line · Avg 11.0 pts last 10 (season 12.3)"
+    },
+    {
+      "id": "4066259-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 10+ in all 4 vs Mavericks (avg 18.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 10 (season 12.3)"
+        }
+      ],
+      "reasonLine": "Hit 10+ in all 4 vs Mavericks (avg 18.5) · 6/10 at this line · Avg 11.0 pts last 10 (season 12.3)"
+    },
+    {
+      "id": "4066259-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 18.5 pts vs Mavericks (4 meetings)"
+        }
+      ],
+      "reasonLine": "Meeting avg 18.5 pts vs Mavericks (4 meetings)"
+    },
+    {
+      "id": "4066259-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Meeting avg 18.5 pts vs Mavericks (4 meetings)"
+        }
+      ],
+      "reasonLine": "Meeting avg 18.5 pts vs Mavericks (4 meetings)"
+    },
+    {
+      "id": "4066259-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "h2h",
+          "text": "3 of 4 reb 3+ vs Mavericks"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · 3 of 4 reb 3+ vs Mavericks"
+    },
+    {
+      "id": "4066259-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "h2h",
+          "text": "Meeting avg 4.3 reb vs Mavericks (4 meetings)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · Meeting avg 4.3 reb vs Mavericks (4 meetings)"
+    },
+    {
+      "id": "4066259-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "4066259-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "Hit 3+ in all 4 vs Mavericks (avg 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.8 ast last 10 (season 5.3)"
+        }
+      ],
+      "reasonLine": "Hit 3+ in all 4 vs Mavericks (avg 8.3) · 7/10 at this line · Avg 4.8 ast last 10 (season 5.3)"
+    },
+    {
+      "id": "4066259-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "3 of 4 ast 5+ vs Mavericks"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "3 of 4 ast 5+ vs Mavericks · 6/10 at this line"
+    },
+    {
+      "id": "4066259-ast-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "h2h",
+          "text": "3 of 4 ast 7+ vs Mavericks"
+        }
+      ],
+      "reasonLine": "3 of 4 ast 7+ vs Mavericks"
+    },
+    {
+      "id": "4066259-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "h2h",
+          "text": "3 of 4 3pm 1+ vs Mavericks"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 3 of 4 3pm 1+ vs Mavericks"
+    },
+    {
+      "id": "4066259-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 3/10 at this line"
+    },
+    {
+      "id": "4066259-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4066259-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4066259-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 1.1 Q1 reb last 10"
+    },
+    {
+      "id": "5104157-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 10/10 at this line"
+    },
+    {
+      "id": "5104157-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 10/10 at this line"
+    },
+    {
+      "id": "5104157-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 9/10 at this line"
+    },
+    {
+      "id": "5104157-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 9/10 at this line"
+    },
+    {
+      "id": "5104157-pts-25",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 9/10 at this line"
+    },
+    {
+      "id": "5104157-pts-30",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 6/10 at this line"
+    },
+    {
+      "id": "5104157-pts-35",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season)"
+    },
+    {
+      "id": "5104157-pts-40",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season) · 3/10 at this line"
+    },
+    {
+      "id": "5104157-pts-45",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season)"
+    },
+    {
+      "id": "5104157-pts-50",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 25.2 FGA last 5 (21.9 season)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · More shots: 25.2 FGA last 5 (21.9 season)"
+    },
+    {
+      "id": "5104157-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 10/10 at this line"
+    },
+    {
+      "id": "5104157-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 10/10 at this line"
+    },
+    {
+      "id": "5104157-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 10/10 at this line"
+    },
+    {
+      "id": "5104157-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · 9/10 at this line"
+    },
+    {
+      "id": "5104157-reb-13",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 13.1 reb, 1st of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6) · Averages 13.1 reb, 1st of 38 forwards"
+    },
+    {
+      "id": "5104157-reb-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #1 in allowing reb to forwards (avg. 10.6)"
+    },
+    {
+      "id": "5104157-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.4 ast last 10 (season 3.2)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6) · 7/10 at this line · Avg 3.4 ast last 10 (season 3.2)"
+    },
+    {
+      "id": "5104157-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "5104157-ast-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing ast to forwards (avg. 5.6)"
+    },
+    {
+      "id": "5104157-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.2)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 9/10 at this line · Avg 2.3 3pm last 10 (season 2.2)"
+    },
+    {
+      "id": "5104157-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.2)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5) · 7/10 at this line · Avg 2.3 3pm last 10 (season 2.2)"
+    },
+    {
+      "id": "5104157-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "5104157-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "5104157-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #7 in allowing 3s to forwards (avg. 2.5)"
+    },
+    {
+      "id": "5104157-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "19/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.9 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "19/20 Q1 at line · Avg 2.9 Q1 reb last 10"
+    },
+    {
+      "id": "5104157-q1reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "13/20 Q1 at line"
+        }
+      ],
+      "reasonLine": "13/20 Q1 at line"
+    },
+    {
+      "id": "5104157-dd-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3)"
+        },
+        {
+          "type": "form",
+          "text": "5/5 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #1 in allowing pts to forwards (avg. 24.3) · 5/5 at this line"
+    },
+    {
+      "id": "5037871-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 16.4 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.3 pts last 10 (season 19.1)"
+        }
+      ],
+      "reasonLine": "More shots: 16.4 FGA last 5 (14.1 season) · 10/10 at this line · Avg 19.3 pts last 10 (season 19.1)"
+    },
+    {
+      "id": "5037871-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 16.4 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.3 pts last 10 (season 19.1)"
+        }
+      ],
+      "reasonLine": "More shots: 16.4 FGA last 5 (14.1 season) · 9/10 at this line · Avg 19.3 pts last 10 (season 19.1)"
+    },
+    {
+      "id": "5037871-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 16.4 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 19.3 pts last 10 (season 19.1)"
+        }
+      ],
+      "reasonLine": "More shots: 16.4 FGA last 5 (14.1 season) · 7/10 at this line · Avg 19.3 pts last 10 (season 19.1)"
+    },
+    {
+      "id": "5037871-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 16.4 FGA last 5 (14.1 season)"
+        }
+      ],
+      "reasonLine": "More shots: 16.4 FGA last 5 (14.1 season)"
+    },
+    {
+      "id": "5037871-pts-25",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 16.4 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "More shots: 16.4 FGA last 5 (14.1 season) · 2/10 at this line"
+    },
+    {
+      "id": "5037871-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · 9/10 at this line"
+    },
+    {
+      "id": "5037871-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "5037871-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "5037871-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 7th rebounder (Wembanyama, Kornet playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Pecking order: 7th rebounder (Wembanyama, Kornet playing) — discounted · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "5037871-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.4 ast last 10 (season 4.5)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 4.4 ast last 10 (season 4.5)"
+    },
+    {
+      "id": "5037871-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · 6/10 at this line"
+    },
+    {
+      "id": "5037871-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5037871-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "5037871-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+    },
+    {
+      "id": "4845367-pts-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 22.0 pts last 10 (season 18.8)"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 10/10 at this line · Avg 22.0 pts last 10 (season 18.8)"
+    },
+    {
+      "id": "4845367-pts-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 22.0 pts last 10 (season 18.8)"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 10/10 at this line · Avg 22.0 pts last 10 (season 18.8)"
+    },
+    {
+      "id": "4845367-pts-15",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 22.0 pts last 10 (season 18.8)"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 9/10 at this line · Avg 22.0 pts last 10 (season 18.8)"
+    },
+    {
+      "id": "4845367-pts-20",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 22.0 pts last 10 (season 18.8)"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 7/10 at this line · Avg 22.0 pts last 10 (season 18.8)"
+    },
+    {
+      "id": "4845367-pts-25",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · 4/10 at this line · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4845367-pts-30",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 17.8 FGA last 5 (14.1 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 8pp"
+        }
+      ],
+      "reasonLine": "More shots: 17.8 FGA last 5 (14.1 season) · Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 8pp"
+    },
+    {
+      "id": "4845367-reb-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · Avg 5.3 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "4845367-reb-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 10 (season 5.4)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · Avg 5.3 reb last 10 (season 5.4)"
+    },
+    {
+      "id": "4845367-reb-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Mavericks rank #3 in allowing reb to guards (avg. 5.9) · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4845367-reb-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Jr.)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 6th rebounder (Wembanyama, Kornet playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Jr.) · Pecking order: 6th rebounder (Wembanyama, Kornet playing) — discounted · Mavericks rank #3 in allowing reb to guards (avg. 5.9)"
+    },
+    {
+      "id": "4845367-ast-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.6 ast, 7th of 353 guards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 8.6 ast, 7th of 353 guards · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4845367-ast-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.6 ast, 7th of 353 guards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 8.6 ast, 7th of 353 guards · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "4845367-ast-7",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.6 ast, 7th of 353 guards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 8.6 ast, 7th of 353 guards · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "4845367-ast-10",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 17pp"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season) · Bookie disagreement: bookie higher by 17pp"
+    },
+    {
+      "id": "4845367-ast-13",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4845367-3pm-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 2.5)"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · More 3s: 8.2 3PA last 5 (6.1 season) · Avg 3.2 3pm last 10 (season 2.5)"
+    },
+    {
+      "id": "4845367-3pm-2",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · More 3s: 8.2 3PA last 5 (6.1 season) · 9/10 at this line"
+    },
+    {
+      "id": "4845367-3pm-3",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · More 3s: 8.2 3PA last 5 (6.1 season) · 6/10 at this line"
+    },
+    {
+      "id": "4845367-3pm-4",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · More 3s: 8.2 3PA last 5 (6.1 season) · 5/10 at this line"
+    },
+    {
+      "id": "4845367-3pm-5",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7)"
+        },
+        {
+          "type": "tracking",
+          "text": "More 3s: 8.2 3PA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Mavericks rank #6 in allowing 3s to guards (avg. 2.7) · More 3s: 8.2 3PA last 5 (6.1 season) · 3/10 at this line"
+    },
+    {
+      "id": "4845367-q1reb-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "19/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.9 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "19/21 Q1 at line · Avg 1.9 Q1 reb last 10"
+    },
+    {
+      "id": "4845367-dd-1",
+      "gameId": "401909451",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
     }
   ],
   "reasonsFrozenFrom": {

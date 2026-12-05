@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-05T01:43:59.126Z",
+  "updatedAt": "2026-12-05T05:03:56.632Z",
   "official": {
     "record": {
-      "won": 11,
+      "won": 12,
       "lost": 33,
       "void": 0,
-      "staked": 32.95,
-      "profit": 43.835,
-      "roi": 1.3303490136570562,
-      "bets": 44
+      "staked": 33.95,
+      "profit": 44.945,
+      "roi": 1.323858615611193,
+      "bets": 45
     },
     "byBetType": {
       "Main Play": {
@@ -66,13 +66,13 @@
         "bets": 3
       },
       "Best Double Up": {
-        "won": 2,
+        "won": 3,
         "lost": 3,
         "void": 0,
-        "staked": 5,
-        "profit": -1.14,
-        "roi": -0.22799999999999998,
-        "bets": 5
+        "staked": 6,
+        "profit": -0.03,
+        "roi": -0.005,
+        "bets": 6
       }
     },
     "last14d": [
@@ -102,9 +102,9 @@
             "legIds": [
               "1966-pts-20"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "won",
+            "profitUnits": 1.1099999999999999,
+            "stakeUnits": 1,
             "publishedCombinedPrice": 2.11,
             "cardTier": "bronze"
           }
@@ -1360,9 +1360,9 @@
         "legIds": [
           "1966-pts-20"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "won",
+        "profitUnits": 1.1099999999999999,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 2.11,
         "cardTier": "bronze"
       }
@@ -2835,8 +2835,8 @@
         "playerName": "Joel Embiid",
         "market": "ast",
         "line": 5,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 9,
         "probability": 0.546,
         "bestBookie": "Ladbrokes",
         "bestPrice": 1.88,
@@ -2856,8 +2856,8 @@
         "playerName": "LeBron James",
         "market": "pts",
         "line": 20,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 28,
         "probability": 0.49,
         "bestBookie": "SportsBet",
         "bestPrice": 2.11,
@@ -2873,16 +2873,16 @@
   },
   "valueLegs": {
     "record": {
-      "won": 586,
+      "won": 587,
       "lost": 1175,
       "void": 0,
-      "staked": 1761,
-      "profit": -52.3,
-      "roi": -0.029699034639409424,
-      "legs": 1761,
-      "hitRate": 0.3327654741624077,
-      "avgPrice": 5.939630891538901,
-      "beatMarket": 0.012562204506924801
+      "staked": 1762,
+      "profit": -51.19,
+      "roi": -0.0290522133938706,
+      "legs": 1762,
+      "hitRate": 0.33314415437003403,
+      "avgPrice": 5.93745743473326,
+      "beatMarket": 0.012853637053011069
     },
     "byMarket": {
       "reb": {
@@ -2913,13 +2913,13 @@
         "legs": 424
       },
       "pts": {
-        "won": 229,
+        "won": 230,
         "lost": 420,
         "void": 0,
-        "staked": 649,
-        "profit": -72.12,
-        "roi": -0.11112480739599384,
-        "legs": 649
+        "staked": 650,
+        "profit": -71.01,
+        "roi": -0.10924615384615385,
+        "legs": 650
       },
       "td": {
         "won": 0,
@@ -2951,13 +2951,13 @@
         "legs": 1308
       },
       "5–10%": {
-        "won": 83,
+        "won": 84,
         "lost": 71,
         "void": 0,
-        "staked": 154,
-        "profit": 7.03,
-        "roi": 0.04564935064935065,
-        "legs": 154
+        "staked": 155,
+        "profit": 8.14,
+        "roi": 0.052516129032258066,
+        "legs": 155
       },
       "10–15%": {
         "won": 126,
@@ -26795,6 +26795,20 @@
         "fairPrice": 1.77,
         "edgeVsFair": 0.12994350282485878,
         "probability": 0.522,
+        "stakeUnits": 1
+      },
+      {
+        "id": "1966-pts-20",
+        "slateDate": "2026-12-05",
+        "playerName": "LeBron James",
+        "market": "pts",
+        "line": 20,
+        "result": "won",
+        "price": 2.11,
+        "bookie": "Sportsbet",
+        "fairPrice": 1.97,
+        "edgeVsFair": 0.07106598984771573,
+        "probability": 0.507,
         "stakeUnits": 1
       }
     ]
@@ -160944,13 +160958,15 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.914,
+      "probability": 0.902,
       "probabilityMatchupShadow": 0.938,
       "fairPrice": 1.09,
       "bestPrice": 1.01,
       "bestBookie": "Neds",
       "tags": [
-        "High probability"
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
       ]
     },
     {
@@ -160963,13 +160979,15 @@
       "line": 15,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.754,
+      "probability": 0.717,
       "probabilityMatchupShadow": 0.822,
-      "fairPrice": 1.27,
+      "fairPrice": 1.31,
       "bestPrice": 1.2,
       "bestBookie": "Neds",
       "tags": [
-        "High probability"
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
       ]
     },
     {
@@ -160982,12 +161000,15 @@
       "line": 20,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.525,
+      "probability": 0.455,
       "probabilityMatchupShadow": 0.623,
-      "fairPrice": 1.8,
+      "fairPrice": 1.95,
       "bestPrice": 1.67,
       "bestBookie": "Neds",
-      "tags": []
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
     },
     {
       "id": "4845367-pts-25",
@@ -160999,12 +161020,15 @@
       "line": 25,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.303,
+      "probability": 0.221,
       "probabilityMatchupShadow": 0.384,
-      "fairPrice": 3.1,
+      "fairPrice": 3.66,
       "bestPrice": 2.85,
       "bestBookie": "Neds",
-      "tags": []
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
     },
     {
       "id": "4845367-pts-30",
@@ -161016,12 +161040,15 @@
       "line": 30,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.14,
+      "probability": 0.08,
       "probabilityMatchupShadow": 0.183,
-      "fairPrice": 6.73,
+      "fairPrice": 8.89,
       "bestPrice": 6.2,
       "bestBookie": "Neds",
-      "tags": []
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
     },
     {
       "id": "4845367-reb-3",
@@ -161033,13 +161060,16 @@
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.766,
+      "probability": 0.692,
       "probabilityMatchupShadow": 0.837,
-      "fairPrice": 1.2,
+      "fairPrice": 1.23,
       "bestPrice": 1.08,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "High probability",
+        "boards shared",
+        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161053,12 +161083,15 @@
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.506,
+      "probability": 0.42,
       "probabilityMatchupShadow": 0.586,
-      "fairPrice": 1.78,
+      "fairPrice": 1.85,
       "bestPrice": 1.55,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
+        "boards shared",
+        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161072,12 +161105,15 @@
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.287,
+      "probability": 0.184,
       "probabilityMatchupShadow": 0.346,
-      "fairPrice": 3.07,
+      "fairPrice": 3.26,
       "bestPrice": 2.6,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
+        "boards shared",
+        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161091,12 +161127,17 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.098,
+      "probability": 0.03,
       "probabilityMatchupShadow": 0.123,
-      "fairPrice": 8.9,
+      "fairPrice": 9.8,
       "bestPrice": 7.5,
       "bestBookie": "Neds",
-      "tags": []
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Opponent size",
+        "Bookie disagreement"
+      ]
     },
     {
       "id": "4845367-ast-3",
@@ -161108,12 +161149,13 @@
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.908,
+      "probability": 0.892,
       "probabilityMatchupShadow": 0.964,
       "fairPrice": 1.09,
       "bestPrice": 1.01,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "High probability",
         "Bookie disagreement"
       ]
@@ -161128,12 +161170,13 @@
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.754,
+      "probability": 0.711,
       "probabilityMatchupShadow": 0.853,
-      "fairPrice": 1.2,
+      "fairPrice": 1.24,
       "bestPrice": 1.05,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "High probability",
         "Bookie disagreement"
       ]
@@ -161148,12 +161191,13 @@
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.563,
+      "probability": 0.5,
       "probabilityMatchupShadow": 0.671,
-      "fairPrice": 1.58,
+      "fairPrice": 1.68,
       "bestPrice": 1.35,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "Bookie disagreement"
       ]
     },
@@ -161167,12 +161211,13 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.299,
+      "probability": 0.238,
       "probabilityMatchupShadow": 0.373,
-      "fairPrice": 2.92,
+      "fairPrice": 3.27,
       "bestPrice": 2.45,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "Bookie disagreement"
       ]
     },
@@ -161192,6 +161237,7 @@
       "bestPrice": 1.1,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "High probability"
       ]
     },
@@ -161210,7 +161256,9 @@
       "fairPrice": 1.58,
       "bestPrice": 1.6,
       "bestBookie": "Neds",
-      "tags": []
+      "tags": [
+        "Projected starter"
+      ]
     },
     {
       "id": "4845367-3pm-3",
@@ -161228,6 +161276,7 @@
       "bestPrice": 2.65,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "Value",
         "Bookie disagreement"
       ]
@@ -161248,6 +161297,7 @@
       "bestPrice": 5,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "Value",
         "Bookie disagreement"
       ]
@@ -161268,6 +161318,7 @@
       "bestPrice": 10.5,
       "bestBookie": "Neds",
       "tags": [
+        "Projected starter",
         "Check prices",
         "Value",
         "Bookie disagreement"
@@ -161283,10 +161334,12 @@
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.435,
+      "probability": 0.334,
       "probabilityMatchupShadow": 0.435,
-      "fairPrice": 2.3,
-      "tags": []
+      "fairPrice": 2.99,
+      "tags": [
+        "Projected starter"
+      ]
     },
     {
       "id": "4845367-td-1",
@@ -164227,28 +164280,28 @@
         "hitRate": 0.2608695652173913
       },
       "bets": {
-        "won": 4,
+        "won": 5,
         "lost": 34,
         "void": 0,
-        "staked": 26.5,
-        "profit": -20.72,
-        "roi": -0.7818867924528301,
-        "bets": 38,
-        "hitRate": 0.10526315789473684
+        "staked": 27.5,
+        "profit": -19.61,
+        "roi": -0.7130909090909091,
+        "bets": 39,
+        "hitRate": 0.1282051282051282
       }
     },
     {
       "tier": "none",
       "label": "No tier",
       "singles": {
-        "won": 481,
+        "won": 482,
         "lost": 937,
         "void": 0,
-        "staked": 1418,
-        "profit": -25.95,
-        "roi": -0.01830042313117066,
-        "legs": 1418,
-        "hitRate": 0.3392101551480959
+        "staked": 1419,
+        "profit": -24.84,
+        "roi": -0.017505285412262157,
+        "legs": 1419,
+        "hitRate": 0.33967582804792107
       },
       "bets": {
         "won": 38,
@@ -164298,9 +164351,9 @@
       },
       {
         "betType": "Best Double Up",
-        "bets": 4,
-        "beatClosePct": 0.5,
-        "avgClv": 0.00827115431152703
+        "bets": 5,
+        "beatClosePct": 0.4,
+        "avgClv": -0.007479992850337869
       }
     ],
     "byMarket": [
@@ -164384,7 +164437,7 @@
       "legs": 1431,
       "beatClosePct": 0.5639412997903563,
       "avgLegClv": 0.16174352270294087,
-      "avgBestLineClv": 0.11481149684675021,
+      "avgBestLineClv": 0.1147677531786757,
       "tooSmallToJudge": false
     },
     "valueLegs": {
@@ -164392,7 +164445,7 @@
       "legs": 363,
       "beatClosePct": 0.7878787878787878,
       "avgLegClv": 0.372889677660117,
-      "avgBestLineClv": 0.3106232610160442,
+      "avgBestLineClv": 0.31052983772135695,
       "tooSmallToJudge": false
     },
     "highProbability": {
@@ -164443,7 +164496,7 @@
         "legs": 1431,
         "beatClosePct": 0.5639412997903563,
         "avgLegClv": 0.16174352270294087,
-        "avgBestLineClv": 0.11481149684675021,
+        "avgBestLineClv": 0.1147677531786757,
         "tooSmallToJudge": false
       },
       {
@@ -164459,7 +164512,7 @@
         "legs": 363,
         "beatClosePct": 0.7878787878787878,
         "avgLegClv": 0.372889677660117,
-        "avgBestLineClv": 0.3106232610160442,
+        "avgBestLineClv": 0.31052983772135695,
         "tooSmallToJudge": false
       },
       {
@@ -164475,7 +164528,7 @@
         "legs": 24,
         "beatClosePct": 0.3333333333333333,
         "avgLegClv": -0.05939476384064665,
-        "avgBestLineClv": -0.10149023153440273,
+        "avgBestLineClv": -0.10041165251243249,
         "tooSmallToJudge": true
       },
       {
