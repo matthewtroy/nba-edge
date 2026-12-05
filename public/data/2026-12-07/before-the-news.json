@@ -13,13 +13,17 @@
         "playerId": "5105839",
         "playerName": "Brice Sensabaugh",
         "rung": "pts 5+",
-        "fair": 1.16,
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.06,
+        "fair": 1.12,
         "evidence": "Green out: Sensabaugh 3PA 2.3 (season 0.0), 21 min in 6 games without him"
       },
       {
         "playerId": "4873138",
         "playerName": "Ace Bailey",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.09,
         "evidence": "Green out: Bailey 3PA 2.0 (season 0.0), 31 min in 6 games without him"
       }
@@ -46,6 +50,8 @@
         "playerId": "3934719",
         "playerName": "OG Anunoby",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.09,
         "evidence": "If Towns sits: OG Anunoby 16.5 pts/game, 34 min"
       },
@@ -86,41 +92,10 @@
         "playerId": "4433247",
         "playerName": "Jonathan Kuminga",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.09,
         "evidence": "If Gobert sits: Jonathan Kuminga 13.8 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3913176",
-    "playerName": "Brandon Ingram",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4396907",
-        "playerName": "Darius Garland",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Ingram sits: Darius Garland 19.9 pts/game, 32 min"
-      },
-      {
-        "playerId": "4066648",
-        "playerName": "Rui Hachimura",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Ingram sits: Rui Hachimura 14.7 pts/game, 30 min"
-      },
-      {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Ingram sits: Brook Lopez 14.7 pts/game, 24 min"
       }
     ]
   },
@@ -145,6 +120,8 @@
         "playerId": "4066648",
         "playerName": "Rui Hachimura",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.01,
         "fair": 1.09,
         "evidence": "If Garland sits: Rui Hachimura 14.7 pts/game, 30 min"
       },
@@ -152,6 +129,8 @@
         "playerId": "3448",
         "playerName": "Brook Lopez",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
         "fair": 1.09,
         "evidence": "If Garland sits: Brook Lopez 14.7 pts/game, 24 min"
       }
@@ -171,15 +150,56 @@
         "playerId": "5254165",
         "playerName": "Keaton Wagler",
         "rung": "pts 5+",
-        "fair": 1.14,
+        "bookie": "TAB",
+        "price": 1.11,
+        "fair": 1.13,
         "evidence": "Hachimura out: Wagler 2.3 3pm, 27 min in 3 games without him (season 1.2)"
       },
       {
         "playerId": "3448",
         "playerName": "Brook Lopez",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
         "fair": 1.09,
         "evidence": "Hachimura out: Lopez 3PA 2.3 (season 0.2), 24 min in 3 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "3913176",
+    "playerName": "Brandon Ingram",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4396907",
+        "playerName": "Darius Garland",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Ingram sits: Darius Garland 19.9 pts/game, 32 min"
+      },
+      {
+        "playerId": "4066648",
+        "playerName": "Rui Hachimura",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Ingram sits: Rui Hachimura 14.7 pts/game, 30 min"
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
+        "fair": 1.09,
+        "evidence": "If Ingram sits: Brook Lopez 14.7 pts/game, 24 min"
       }
     ]
   },
@@ -204,6 +224,8 @@
         "playerId": "4683778",
         "playerName": "Jared McCain",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.09,
         "evidence": "If Mitchell sits: Jared McCain 13.6 pts/game, 28 min"
       },
@@ -211,7 +233,9 @@
         "playerId": "5174983",
         "playerName": "Aday Mara",
         "rung": "pts 5+",
-        "fair": 1.09,
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.22,
+        "fair": 1.14,
         "evidence": "If Mitchell sits: Aday Mara 10.3 pts/game, 23 min"
       }
     ]
@@ -244,6 +268,8 @@
         "playerId": "4433136",
         "playerName": "Walker Kessler",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
         "fair": 1.09,
         "evidence": "If Thybulle sits: Walker Kessler 13.3 pts/game, 32 min"
       }

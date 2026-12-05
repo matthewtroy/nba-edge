@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-05T13:11:28.042Z",
+  "lastUpdated": "2026-12-05T13:19:11.599Z",
+  "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -45,7 +46,7 @@
   ],
   "modelSanityChecked": 141,
   "modelSanityFailures": 31,
-  "formGuardExcludedCount": 452,
+  "formGuardExcludedCount": 493,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -57,48 +58,48 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Bones Hyland boards",
-    "Zach LaVine out → Leaky Black boards"
+    "LaMelo Ball out → Joan Beringer boards",
+    "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_00AM.pdf",
-    "reportTime": "2026-12-05T13:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_08_15AM.pdf",
+    "reportTime": "2026-12-05T13:15:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 454,
-      "priced": 0
+      "total": 482,
+      "priced": 353
     },
     "reb": {
-      "total": 359,
-      "priced": 0
+      "total": 369,
+      "priced": 262
     },
     "ast": {
-      "total": 242,
-      "priced": 0
+      "total": 258,
+      "priced": 168
     },
     "3pm": {
-      "total": 398,
-      "priced": 0
+      "total": 418,
+      "priced": 309
     },
     "q1reb": {
       "total": 79,
       "priced": 0
     },
     "dd": {
-      "total": 47,
-      "priced": 0
+      "total": 86,
+      "priced": 85
     },
     "td": {
-      "total": 4,
-      "priced": 0
+      "total": 24,
+      "priced": 24
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T13:11:28.139Z",
+    "ranAt": "2026-12-05T13:19:11.714Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -112,7 +113,7 @@
       },
       "lac_beal": {
         "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.7"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brook Lopez Δ=6.1"
       },
       "nyk_hart": {
         "pass": true,
@@ -120,7 +121,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
@@ -132,11 +133,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "13 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "officialCard": {
+    "lockedAt": "2026-12-05T13:17:55.334Z",
+    "publishedAt": "2026-12-05T13:17:55.334Z",
+    "slateDate": "2026-12-07",
+    "bookie": "Neds"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 12:17am",
   "injuriesAtTip": []
 }

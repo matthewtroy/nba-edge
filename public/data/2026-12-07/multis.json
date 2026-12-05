@@ -1,30 +1,73 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Fewer than 3 Main Play legs at any bookie (best =0; each leg $1.50+)"
+      "legs": [
+        "5041955-pts-15",
+        "3102530-ast-7",
+        "3155942-pts-15"
+      ],
+      "combinedProbability": 0.22074351600000003,
+      "combinedFairPrice": 4.53,
+      "combinedTakeAt": 4.89,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 5.11,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 5.11,
+      "bookieTotals": {
+        "Neds": 5.11
+      },
+      "summary": "3 starter main lines · same-game SGM proxy"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool =0; missing @ Sportsbet: PHX @ HOU, MIL @ UTA, ORL @ CLE, WAS @ NYK, LAC @ MIN, LAL @ OKC, SAC @ DEN)"
+      "legs": [
+        "3155942-pts-15"
+      ],
+      "combinedProbability": 0.537,
+      "combinedFairPrice": 1.86,
+      "combinedTakeAt": 2.01,
+      "buildBookie": "Neds",
+      "buildBookieTotal": 1.82,
+      "bestBookie": "Neds",
+      "bestBookieTotal": 1.82,
+      "bookieTotals": {
+        "Neds": 1.82
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 7 games, 0 built)"
+      "legs": [
+        "4433247-pts-15",
+        "4432847-3pm-2"
+      ],
+      "combinedProbability": 0.24821599999999996,
+      "combinedFairPrice": 4.03,
+      "combinedTakeAt": 4.35,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 4.61,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 4.61,
+      "bookieTotals": {
+        "PointsBet": 4.61
+      },
+      "summary": "Clippers @ Timberwolves · angle legs · bookie total $4–8"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster: need ≥2 stepped legs (0 leg-combos tried (shown Neds); Darryn Peterson Over 14.5 pts @ Neds: 1 higher rung(s), none priced; Jusuf Nurkic Over 6.5 ast @ Neds: 1 higher rung(s), none priced; Domantas Sabonis Over 14.5 pts @ Neds: 2 higher rung(s), none priced)"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 4 games @ one bookie; pool Neds=3; missing @ Neds: PHX @ HOU, ORL @ CLE, WAS @ NYK, LAL @ OKC)"
     },
     {
       "type": "longshot",
