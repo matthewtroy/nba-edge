@@ -100,43 +100,6 @@
     ]
   },
   {
-    "playerId": "4396907",
-    "playerName": "Darius Garland",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3913176",
-        "playerName": "Brandon Ingram",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Garland sits: Brandon Ingram 15.0 pts/game, 30 min"
-      },
-      {
-        "playerId": "4066648",
-        "playerName": "Rui Hachimura",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.01,
-        "fair": 1.09,
-        "evidence": "If Garland sits: Rui Hachimura 14.7 pts/game, 30 min"
-      },
-      {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.03,
-        "fair": 1.09,
-        "evidence": "If Garland sits: Brook Lopez 14.7 pts/game, 24 min"
-      }
-    ]
-  },
-  {
     "playerId": "4066648",
     "playerName": "Rui Hachimura",
     "teamId": "12",
@@ -200,6 +163,43 @@
         "price": 1.03,
         "fair": 1.09,
         "evidence": "If Ingram sits: Brook Lopez 14.7 pts/game, 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4396907",
+    "playerName": "Darius Garland",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3913176",
+        "playerName": "Brandon Ingram",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Garland sits: Brandon Ingram 15.0 pts/game, 30 min"
+      },
+      {
+        "playerId": "4066648",
+        "playerName": "Rui Hachimura",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Garland sits: Rui Hachimura 14.7 pts/game, 30 min"
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
+        "fair": 1.09,
+        "evidence": "If Garland sits: Brook Lopez 14.7 pts/game, 24 min"
       }
     ]
   },
