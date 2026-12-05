@@ -203,8 +203,7 @@ function checkTypeRules(
   shownBookie: string,
   shownTotal: number | null,
   buildTotal: number | null,
-  catalog?: PickLeg[],
-  slateGameCount?: number
+  catalog?: PickLeg[]
 ): string[] {
   const issues: string[] = [];
   const fair = Math.round((1 / legs.reduce((a, l) => a * l.probability, 1)) * 100) / 100;
@@ -220,24 +219,23 @@ function checkTypeRules(
       arr.push(leg);
       perGame.set(leg.gameId, arr);
     }
-    const pairShape =
-      legs.length === 4 &&
-      perGame.size === 2 &&
-      [...perGame.values()].every(
-        (group) => group.length === 2 && !sameGameLegsCompete(group[0]!, group[1]!)
-      );
-    const shortSlate =
-      slateGameCount != null && slateGameCount > 0 && slateGameCount <= 4;
-    const spreadShape =
-      !shortSlate &&
-      legs.length === PLAYBOOK_MAIN_LEGS_MIN &&
-      perGame.size === legs.length;
-    if (!pairShape && !spreadShape) {
+    if (legs.length < PLAYBOOK_MAIN_LEGS_MIN) {
       issues.push(
-        shortSlate
-          ? `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate)`
-          : `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate, or ${PLAYBOOK_MAIN_LEGS_MIN} across games)`
+        `Main Play: ${legs.length} legs (need at least ${PLAYBOOK_MAIN_LEGS_MIN})`
       );
+    }
+    for (const group of perGame.values()) {
+      if (group.length > 2) {
+        issues.push(`Main Play: more than 2 legs from one game`);
+        break;
+      }
+      for (let i = 0; i < group.length; i++) {
+        for (let j = i + 1; j < group.length; j++) {
+          if (sameGameLegsCompete(group[i]!, group[j]!)) {
+            issues.push(`Main Play: competing same-game legs`);
+          }
+        }
+      }
     }
     const band = bandGateIssue(
       "Main Play",
@@ -413,8 +411,7 @@ export function gateMulti(
   legs: PickLeg[],
   mainPlay?: MultiBet,
   picksById?: Map<string, PickLeg>,
-  rungCache?: MarketRungCache,
-  slateGameCount?: number
+  rungCache?: MarketRungCache
 ): GateResult {
   const violations: string[] = [];
   const label = multi.variant ? `${multi.label} (${multi.variant})` : multi.label;
@@ -493,8 +490,7 @@ export function gateMulti(
       shownBookie,
       shownTotal,
       buildTotal,
-      catalog,
-      slateGameCount
+      catalog
     )
   );
 

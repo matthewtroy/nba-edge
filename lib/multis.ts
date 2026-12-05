@@ -461,7 +461,7 @@ export function buildMultis(
   ): boolean => {
     const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
     if (legs.length !== cand.legs.length) return false;
-    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache, slateSize);
+    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache);
     gateViolations.push(...result.violations);
     return result.ok;
   };
@@ -494,7 +494,7 @@ export function buildMultis(
       }
       if (tryGateCandidate(cand, mainPlayForGate)) return cand;
       rejections.push(
-        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache, slateSize).violations
+        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache).violations
       );
     }
     const sample = current ?? candidates[0];
@@ -585,33 +585,18 @@ function crossGameMinCovered(slateLength: number): number {
   return CROSS_SGM_MIN_GAMES;
 }
 
-function mainPlayLegNeed(slateSize: number): { min: number; max: number } {
-  if (slateSize > 0 && slateSize <= 4) return { min: 4, max: 4 };
+function mainPlayLegNeed(): { min: number; max: number } {
   return { min: PLAYBOOK_MAIN_LEGS_MIN, max: PLAYBOOK_MAIN_LEGS_MAX };
 }
 
-/** Two games, two non-competing legs each. */
-function smallSlateMainShape(chosen: PickLeg[]): boolean {
-  const counts = new Map<string, number>();
-  for (const leg of chosen) counts.set(leg.gameId, (counts.get(leg.gameId) ?? 0) + 1);
-  if (counts.size !== 2) return false;
-  for (const n of counts.values()) if (n !== 2) return false;
-  for (let i = 0; i < chosen.length; i++) {
-    for (let j = i + 1; j < chosen.length; j++) {
-      if (chosen[i]!.gameId === chosen[j]!.gameId && sameGameLegsCompete(chosen[i]!, chosen[j]!)) {
-        return false;
-      }
-    }
+/** Main Play: at most two non-competing legs from the same game. */
+function canAddToGame(chosen: PickLeg[], leg: PickLeg): boolean {
+  const mates = chosen.filter((p) => p.gameId === leg.gameId);
+  if (mates.length >= 2) return false;
+  for (const mate of mates) {
+    if (sameGameLegsCompete(mate, leg)) return false;
   }
   return true;
-}
-
-function canAddToGame(chosen: PickLeg[], leg: PickLeg, slateSize: number): boolean {
-  const n = countPerGame(chosen, leg.gameId);
-  if (n === 0) return true;
-  if (slateSize > 4 || n >= 2) return false;
-  const mate = chosen.find((picked) => picked.gameId === leg.gameId);
-  return mate != null && !sameGameLegsCompete(mate, leg);
 }
 
 function hasQuestionableAnchor(legs: PickLeg[]): boolean {
@@ -835,7 +820,7 @@ function buildMainPlay(
       playbookOfficial?: boolean;
     }
   ): { bet: MultiBet | null; reason: string } => {
-  const needLegs = search.minLegs ?? mainPlayLegNeed(slateSize).min;
+  const needLegs = search.minLegs ?? mainPlayLegNeed().min;
   if (eligible.length < needLegs) {
     const reason = `Only ${eligible.length} legs meet Main Play rules (need ${needLegs}; named angle, $1.50+, strength then price vs fair)`;
     pushMultiBuildTrace({
@@ -934,7 +919,7 @@ function buildMainPlay(
   };
 
   const structural = picks.filter((l) => qualifiesPlaybookMainStructural(l));
-  const legNeed = mainPlayLegNeed(slateSize);
+  const legNeed = mainPlayLegNeed();
   const playbookSearch = {
     minLegs: legNeed.min,
     maxLegs: legNeed.max,
@@ -954,11 +939,11 @@ function buildMainPlay(
       ...(opts?.minLegs != null ? { minLegs: opts.minLegs } : {}),
     });
 
-  const four = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
+  const built = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
     minLegs: legNeed.min,
     maxLegs: legNeed.max,
   });
-  return { ...four, confluenceRelaxed: false };
+  return { ...built, confluenceRelaxed: false };
 }
 
 function findMainPlaySubset(
@@ -1014,7 +999,6 @@ function findMainPlaySubset(
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
     if (depth < minLegs || depth > maxLegs) return;
-    if (minLegs >= 4 && slateSize > 0 && slateSize <= 4 && !smallSlateMainShape(chosen)) return;
     const combo = comboProduct(chosen, bookie);
     const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
     const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
@@ -1076,8 +1060,7 @@ function findMainPlaySubset(
     if (depth >= maxLegs) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
-        const addSlate = minLegs >= 4 ? slateSize : Math.max(slateSize, 5);
-        if (!canAddToGame(chosen, leg, addSlate)) continue;
+        if (!canAddToGame(chosen, leg)) continue;
         const next = [...chosen, leg];
         if (threesCount(next) > 1) continue;
         if (multiHasClash(next)) continue;

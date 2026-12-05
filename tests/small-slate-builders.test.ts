@@ -48,7 +48,7 @@ function slate(ids: string[]): SlateGame[] {
 }
 
 describe("small slate builders", () => {
-  it("builds a 2+2 Main Play on a 2-game slate from non-competing pairs", () => {
+  it("builds a 3-leg Main Play on a 2-game slate (max 2 per game, angle-ranked)", () => {
     const picks = [
       leg({ id: "a", gameId: "g1", team: "Hawks", playerId: "p1", playerName: "Scorer", market: "pts", line: 20, bestPrice: 1.8, bookiePrices: { Sportsbet: 1.8, TAB: 1.8 } }),
       leg({ id: "b", gameId: "g1", team: "Hawks", playerId: "p2", playerName: "Passer", market: "ast", line: 8, bestPrice: 1.7, bookiePrices: { Sportsbet: 1.7, TAB: 1.7 } }),
@@ -71,11 +71,14 @@ describe("small slate builders", () => {
     expect(sameGameLegsCompete(picks[0]!, picks[1]!)).toBe(false);
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1", "g2"]));
     const main = bets.find((bet) => bet.type === "mainPlay");
-    expect(main?.legs).toEqual(expect.arrayContaining(["a", "b", "c", "d"]));
-    expect(main?.legs).toHaveLength(4);
+    expect(main?.legs).toHaveLength(3);
+    const byGame = new Map<string, number>();
+    for (const id of main!.legs) {
+      const g = picks.find((p) => p.id === id)!.gameId;
+      byGame.set(g, (byGame.get(g) ?? 0) + 1);
+    }
+    expect([...byGame.values()].every((n) => n <= 2)).toBe(true);
     expect(main?.legs).not.toContain("more");
-    expect(main?.summary).toMatch(/same-game SGM proxy/);
-    expect(main?.bookieTotals?.TAB).toBeCloseTo(1.8 * 1.7 * 1.6 * 1.55, 2);
   });
 
   it("rejects a competing same-game pair", () => {

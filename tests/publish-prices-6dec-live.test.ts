@@ -97,7 +97,7 @@ describe("6 Dec publish + prices regression", () => {
     expect(expanded.size).toBeGreaterThan(0);
   });
 
-  it("builds 2+2 Main Play on a 2-game slate", () => {
+  it("builds 3-leg Main Play on a 2-game slate (max 2 per game)", () => {
     const leg = (
       partial: Partial<PickLeg> & Pick<PickLeg, "id" | "gameId" | "playerId" | "playerName" | "market" | "line">
     ) => pricedLeg(partial);
@@ -141,7 +141,13 @@ describe("6 Dec publish + prices regression", () => {
     ];
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate);
     const main = bets.find((m) => m.type === "mainPlay");
-    expect(main?.legs).toHaveLength(4);
+    expect(main?.legs).toHaveLength(3);
+    const perGame = new Map<string, number>();
+    for (const id of main!.legs) {
+      const g = picks.find((p) => p.id === id)!.gameId;
+      perGame.set(g, (perGame.get(g) ?? 0) + 1);
+    }
+    expect([...perGame.values()].every((n) => n <= 2)).toBe(true);
   });
 
   it("would publish when scheduled_950 and AU prices exist", () => {

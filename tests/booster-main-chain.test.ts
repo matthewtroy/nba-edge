@@ -60,12 +60,8 @@ describe("Booster chains from Main Play", () => {
     const slate = new Set(picks.map((p) => p.gameId)).size;
     const { bets, notBuilt } = buildMultis(picks, slate);
     const main = bets.find((b) => b.type === "mainPlay");
-    if (slate <= 4 && !main) {
-      expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/4-leg|2\+2/);
-      return;
-    }
     expect(main?.bestBookie).toBeTruthy();
-    expect(main?.legs.length).toBe(slate <= 4 ? 4 : 3);
+    expect(main?.legs.length).toBe(3);
     expect(main?.buildBookieTotal ?? 0).toBeLessThanOrEqual(25);
     expect(main?.buildBookieTotal ?? 0).toBeGreaterThan(1);
 
@@ -142,7 +138,7 @@ describe("Booster chains from Main Play", () => {
     ];
     const { bets, notBuilt } = buildMultis(picks, 2);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
-    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/4/);
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/3/);
     expect(notBuilt.find((n) => n.type === "booster")?.reason).toMatch(/Main Play/);
   });
 });
