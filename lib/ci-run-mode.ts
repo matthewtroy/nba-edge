@@ -330,6 +330,9 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
     if (boolish(i.publish_now)) {
       base.publish_now = TRUE;
       base.skip_odds = FALSE;
+      if (boolish(i.force_odds)) {
+        base.force_odds = TRUE;
+      }
       return base;
     }
     if (boolish(i.republish_card)) {

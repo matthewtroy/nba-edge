@@ -854,6 +854,7 @@ export async function runLivePipeline(
     publishNow,
     scheduled950,
     missedPublishSafety,
+    forceOdds,
   });
   if (!publishCacheOnly && publishNow && nextSlateGamesEarly.length && apiKey) {
     const probe = await runPublishNowProbe(apiKey, nextSlateGamesEarly);
@@ -1549,7 +1550,7 @@ export async function runLivePipeline(
             publishCheckedAt: publishVisibility.publishCheckedAt,
           }
         : {}),
-      speedAtPublish: scheduled950,
+      speedAtPublish: scheduled950 || (publishNow && !publishNowProbeOnly && tip === nextSlateTip),
       speedScoutPull: scoutMode && (pullTrigger === "scout" || lastPullTrigger === "scout"),
       defense: defenseBundle,
       matchupSignalsEnabled,

@@ -37,6 +37,17 @@ describe("ci run mode", () => {
     });
     expect(m.publish_now).toBe("1");
     expect(m.skip_odds).toBe("0");
+    expect(m.force_odds).toBe("0");
+  });
+
+  it("workflow_dispatch publish_now with force_odds sets both flags", () => {
+    const m = resolveCiRunMode({
+      event_name: "workflow_dispatch",
+      inputs: { publish_now: true, force_odds: true },
+    });
+    expect(m.publish_now).toBe("1");
+    expect(m.force_odds).toBe("1");
+    expect(m.skip_odds).toBe("0");
   });
 
   it("workflow_dispatch history_probe_date skips pipeline", () => {

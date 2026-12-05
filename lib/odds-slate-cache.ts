@@ -79,9 +79,9 @@ export function resolveSlateOddsMaps(
     snap != null && (!snap.oddsMap || !Object.keys(snap.oddsMap).length);
   const allowGlobal =
     opts?.allowGlobalFallback === true || legacyCache || snapEmpty;
-  if (!merged.size && allowGlobal && cache.oddsMap) {
+  if (allowGlobal && cache.oddsMap) {
     for (const [k, v] of Object.entries(filterOddsMapToPlayers(cache.oddsMap, players))) {
-      merged.set(k, v);
+      if (!merged.has(k)) merged.set(k, v);
     }
   }
 

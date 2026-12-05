@@ -538,16 +538,18 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   const officialPublished = Boolean(
     metaOut.officialCard?.publishedAt ?? metaOut.officialCard?.lockedAt
   );
+  const publishIntent = input.speedAtPublish === true || input.publishNow === true;
   for (const line of publishSlateAlertLines({
     now: input.now,
     tipDate,
     slateGameCount: slateOut.length,
     picks: picksOut,
     meta: metaOut,
-    oddsLastPulled: metaOut.oddsLastPulled ?? input.oddsPulledAt,
+    oddsLastPulled:
+      metaOut.oddsLastPulled ?? input.oddsPulledAt ?? input.cache.lastPulled,
     pricedLegCounts: metaOut.pricedLegCounts,
     officialPublished,
-    publishTick: input.speedAtPublish === true,
+    publishTick: publishIntent,
   })) {
     console.error(line);
     throw new Error(line);

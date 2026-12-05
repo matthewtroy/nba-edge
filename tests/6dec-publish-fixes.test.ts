@@ -245,6 +245,9 @@ describe("6 Dec publish fixes", () => {
     expect(
       publishReadsCacheOnly({ publishNow: true, scheduled950: false, missedPublishSafety: false })
     ).toBe(true);
+    expect(
+      publishReadsCacheOnly({ publishNow: true, forceOdds: true })
+    ).toBe(false);
     expect(publishReadsCacheOnly({ scheduled950: true })).toBe(true);
     expect(publishReadsCacheOnly({})).toBe(false);
   });

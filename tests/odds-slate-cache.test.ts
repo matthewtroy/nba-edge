@@ -24,6 +24,53 @@ const slate: SlateGame[] = [
 ];
 
 describe("odds slate cache", () => {
+  it("merges global odds when slate snapshot only covers a subset of players", () => {
+    const cache: OddsCacheFile = {
+      lastPulled: "2026-12-05T05:33:39.645Z",
+      oddsMap: {
+        "derrick white|pts|15": { price: 1.88, bookie: "Sportsbet" },
+        "cade cunningham|pts|22": { price: 1.92, bookie: "TAB" },
+      },
+      bySlateDate: {
+        "2026-12-06": {
+          lastPulled: "2026-12-05T05:33:39.645Z",
+          oddsMap: {
+            "cade cunningham|pts|22": { price: 1.95, bookie: "Neds" },
+            "damian lillard|pts|20": { price: 2.1, bookie: "Sportsbet" },
+          },
+        },
+      },
+    };
+    const detMem: SlateGame[] = [
+      {
+        id: "g1",
+        startTime: "2026-12-06T00:30:00Z",
+        startTimeSydney: "",
+        homeTeam: "Detroit Pistons",
+        awayTeam: "Boston Celtics",
+        homeTeamId: "8",
+        awayTeamId: "2",
+        homeB2B: false,
+        awayB2B: false,
+        status: "scheduled",
+      },
+    ];
+    const maps = resolveSlateOddsMaps(
+      cache,
+      "2026-12-06",
+      detMem,
+      ["Cade Cunningham", "Derrick White"],
+      new Map([
+        ["cade cunningham", "8"],
+        ["derrick white", "2"],
+      ]),
+      { allowGlobalFallback: true }
+    );
+    expect(maps.best.get("cade cunningham|pts|22")?.price).toBe(1.95);
+    expect(maps.best.get("derrick white|pts|15")?.price).toBe(1.88);
+    expect(maps.best.has("damian lillard|pts|20")).toBe(false);
+  });
+
   it("falls back to global odds when per-slate snapshot is missing", () => {
     const cache: OddsCacheFile = {
       lastPulled: "2026-12-05T05:33:39.645Z",

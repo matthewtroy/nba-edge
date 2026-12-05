@@ -75,6 +75,46 @@ describe("6 Dec publish + prices regression", () => {
     expect(publishReadsCacheOnly({ scheduled950: true })).toBe(true);
   });
 
+  it("6 Dec regression: stale partial slate snapshot still prices full slate from global cache", () => {
+    const cache: OddsCacheFile = {
+      lastPulled: "2026-12-05T05:33:39.645Z",
+      oddsMap: {
+        "derrick white|pts|15": { price: 1.88, bookie: "Sportsbet" },
+        "deni avdija|pts|18": { price: 1.9, bookie: "Sportsbet" },
+        "cade cunningham|pts|22": { price: 1.92, bookie: "TAB" },
+      },
+      bySlateDate: {
+        "2026-12-06": {
+          lastPulled: "2026-12-05T05:33:39.645Z",
+          oddsMap: {
+            "cade cunningham|pts|22": { price: 1.95, bookie: "Neds" },
+            "damian lillard|pts|20": { price: 2.1, bookie: "Sportsbet" },
+          },
+        },
+      },
+    };
+    const maps = resolveSlateOddsMaps(
+      cache,
+      "2026-12-06",
+      slate,
+      ["Cade Cunningham", "Derrick White", "Deni Avdija"],
+      new Map([
+        ["cade cunningham", "8"],
+        ["derrick white", "2"],
+        ["deni avdija", "22"],
+      ]),
+      { allowGlobalFallback: true }
+    );
+    expect(maps.best.size).toBeGreaterThanOrEqual(3);
+    expect(maps.best.get("cade cunningham|pts|22")?.bookie).toBe("Neds");
+    const pricing = expandOddsMapForPlayers(maps.best, [
+      "Derrick White",
+      "Deni Avdija",
+    ]);
+    expect(pricing.has("Derrick White|pts|15")).toBe(true);
+    expect(pricing.has("Deni Avdija|pts|18")).toBe(true);
+  });
+
   it("attaches cache pull to legs when only global odds map exists", () => {
     const cache: OddsCacheFile = {
       lastPulled: "2026-12-05T05:33:39.645Z",
