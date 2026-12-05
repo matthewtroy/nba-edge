@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T21:34:42.402Z",
+  "lastUpdated": "2026-12-05T21:48:39.072Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -39,17 +39,19 @@
     "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
     "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
     "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
+    "Felix Okpara (Washington Wizards): no redistribution reasons on slate legs",
     "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
     "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs",
     "Colin Castleton (Orlando Magic): no redistribution reasons on slate legs",
-    "Alex Morales (Orlando Magic): no redistribution reasons on slate legs"
+    "Alex Morales (Orlando Magic): no redistribution reasons on slate legs",
+    "Reece Beekman (Washington Wizards): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 29%"
   ],
   "modelSanityChecked": 139,
   "modelSanityFailures": 30,
-  "formGuardExcludedCount": 481,
+  "formGuardExcludedCount": 484,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -64,37 +66,37 @@
     "LaMelo Ball out → Bones Hyland boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
-    "reportTime": "2026-12-05T21:30:00.000Z",
-    "rowsParsed": 23,
-    "rowsMatchedToSlate": 6
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_45PM.pdf",
+    "reportTime": "2026-12-05T21:45:00.000Z",
+    "rowsParsed": 29,
+    "rowsMatchedToSlate": 12
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 476,
-      "priced": 351
+      "total": 477,
+      "priced": 352
     },
     "reb": {
-      "total": 366,
-      "priced": 260
-    },
-    "3pm": {
-      "total": 410,
-      "priced": 305
-    },
-    "dd": {
-      "total": 86,
-      "priced": 85
+      "total": 367,
+      "priced": 261
     },
     "ast": {
       "total": 255,
       "priced": 168
     },
+    "3pm": {
+      "total": 410,
+      "priced": 305
+    },
     "q1reb": {
-      "total": 82,
+      "total": 85,
       "priced": 0
+    },
+    "dd": {
+      "total": 86,
+      "priced": 85
     },
     "td": {
       "total": 24,
@@ -102,7 +104,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T21:34:42.573Z",
+    "ranAt": "2026-12-05T21:48:39.192Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -124,7 +126,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
