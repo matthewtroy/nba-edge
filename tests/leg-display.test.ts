@@ -85,14 +85,14 @@ describe("buildShortLegReason", () => {
   it("uses L10 avg fallback when form below 7/10", () => {
     const leg = { ...base, reasons: [] };
     expect(buildShortLegReason(leg, logs([3, 3, 3, 3, 3, 8, 8, 8, 8, 8]))).toMatch(
-      /Avg [\d.]+ reb last|\/\d+ at this line/
+      /Last \d+: [\d.]+ reb avg|Hit this line in \d+ of last/
     );
   });
 
   it("shows form at 7/10", () => {
     const leg = { ...base, reasons: [] };
     expect(buildShortLegReason(leg, logs([8, 8, 8, 8, 8, 8, 8, 3, 3, 3]))).toMatch(
-      /7\/10 at this line/
+      /Hit this line in 7 of last 10/
     );
   });
 });

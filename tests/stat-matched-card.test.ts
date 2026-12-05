@@ -98,7 +98,7 @@ describe("stat-matched card", () => {
       beneficiaryName: "Darryn Peterson",
     });
     expect(angles.map((a) => a.market)).toEqual(["pts"]);
-    expect(angles[0]?.headline).toMatch(/23\.0 pts,/);
+    expect(angles[0]?.headline).toMatch(/23\.0 pts/);
     expect(angles[0]?.headline).not.toMatch(/reb,/);
     const situations: PlaybookSituation[] = angles.map((a) => ({
       play: a.play,

@@ -112,7 +112,7 @@ describe("pass 7c reason copy", () => {
       logs: logsWithAvg(24, 8),
     });
     const avg = reasons.find((r) => r.type === "avg");
-    expect(avg?.text).toMatch(/Avg 24\.0 pts last 8/);
+    expect(avg?.text).toMatch(/Last 8: 24\.0 pts avg/);
     expect(avg?.text).not.toMatch(/last 10/);
   });
 

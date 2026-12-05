@@ -125,12 +125,15 @@ export function buildLegsForPlayer(
   const legs: PickLeg[] = [];
   const means = ctx.stats;
   const injurySeeds = normalizeLegReasons(
-    ctx.reasons.map((text) => {
-      if (isInjuryRedistributionReason(text)) return { type: "injury" as const, text };
-      if (/^role risk:|back:\s*fewer shots/i.test(text))
-        return { type: "roleRisk" as const, text };
-      return { type: "other" as const, text };
-    })
+    ctx.reasons
+      .filter(
+        (text) =>
+          !/^role risk:/i.test(text) && !/back:\s*fewer/i.test(text)
+      )
+      .map((text) => {
+        if (isInjuryRedistributionReason(text)) return { type: "injury" as const, text };
+        return { type: "other" as const, text };
+      })
   );
   const returningGameIds = ctx.returnContext?.returningPlayedGameIds ?? [];
   const rateLogs =

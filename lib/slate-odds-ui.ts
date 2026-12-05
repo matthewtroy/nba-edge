@@ -10,7 +10,7 @@ export function slateHasFeedOdds(picks: PickLeg[]): boolean {
   return picks.some(legHasFeedPrice);
 }
 
-export const PRICES_PENDING_LABEL = "Prices at 9pm";
+export const PRICES_PENDING_LABEL = "Prices not out yet";
 
 /** Next slate built from the model before its 9pm odds pull: legs show fair/prob, no bookie. */
 export function slateAwaitingPrices(opts: {
@@ -31,7 +31,7 @@ export function slateOddsAvailabilityNote(
 ): string | undefined {
   if (slateHasFeedOdds(picks)) return undefined;
   if (meta.slatePublicationStatus === "draft" || !meta.slatePublicationStatus) {
-    return "Prices from 9pm";
+    return "Prices not out yet";
   }
   return "Fair model only — no bookmaker feed yet";
 }

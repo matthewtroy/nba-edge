@@ -27,11 +27,11 @@ export function formReasonFromLeg(leg: PickLeg): string | undefined {
   if (market.startsWith("q1")) {
     const hit = leg.q1SeasonHitAtLine;
     if (hit && hit.total >= 1) {
-      return `${hit.hits}/${hit.total} Q1 at line`;
+      return `Hit Q1 line in ${hit.hits} of last ${hit.total}`;
     }
     const rate = leg.q1Last10HitRate;
     if (rate != null) {
-      return `${Math.round(rate * 10)}/10 Q1 at line`;
+      return `Hit Q1 line in ${Math.round(rate * 10)} of last 10`;
     }
     return undefined;
   }
@@ -41,7 +41,7 @@ export function formReasonFromLeg(leg: PickLeg): string | undefined {
   if (rows.length < 2) return undefined;
   const hits = rows.filter((t) => t === "hit").length;
   const denom = Math.min(10, rows.length);
-  return `${hits}/${denom} at this line`;
+  return `Hit this line in ${hits} of last ${denom}`;
 }
 
 /** Avg line from leg snapshot (no line gate). */
@@ -55,12 +55,12 @@ export function avgReasonFromLeg(leg: PickLeg): string | undefined {
     const n = Math.min(10, values.length);
     const avg = values.slice(0, n).reduce((s, v) => s + v, 0) / n;
     const seasonVal = seasonStat(leg, stat);
-    const lastLabel = n === 10 ? "last 10" : `last ${n}`;
+    const lastLabel = n === 10 ? "10" : `${n}`;
     const suffix =
       seasonVal != null && seasonVal.toFixed(1) !== avg.toFixed(1)
         ? ` (season ${seasonVal.toFixed(1)})`
         : "";
-    return `Avg ${avg.toFixed(1)} ${word} ${lastLabel}${suffix}`;
+    return `Last ${lastLabel}: ${avg.toFixed(1)} ${word} avg${suffix}`;
   }
   const lastFive = leg.lastFiveAvg;
   const season = leg.seasonAvg;
@@ -73,8 +73,8 @@ export function avgReasonFromLeg(leg: PickLeg): string | undefined {
       : "";
   const n = values.length;
   if (n < 3) return undefined;
-  const lastLabel = n === 10 ? "last 10" : `last ${n}`;
-  return `Avg ${pick.toFixed(1)} ${word} ${lastLabel}${suffix}`;
+  const lastLabel = n === 10 ? "10" : `${n}`;
+  return `Last ${lastLabel}: ${pick.toFixed(1)} ${word} avg${suffix}`;
 }
 
 function seasonStat(

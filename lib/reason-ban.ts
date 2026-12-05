@@ -38,7 +38,9 @@ export function reasonTextHasBannedPhrase(text: string): string | null {
 export function legReasonTextsShareDuplicateNumber(texts: string[]): boolean {
   const counts = new Map<string, number>();
   for (const text of texts) {
-    const scrubbed = text.replace(/\d+\s*\/\s*\d+/g, " ");
+    const scrubbed = text
+      .replace(/\d+\s*\/\s*\d+/g, " ")
+      .replace(/(\d+) of last \1\b/gi, " ");
     for (const m of scrubbed.matchAll(/\b(\d+\.\d+|\d+)\b/g)) {
       const key = Number(m[1]).toFixed(1);
       counts.set(key, (counts.get(key) ?? 0) + 1);

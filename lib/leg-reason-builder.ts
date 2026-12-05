@@ -123,11 +123,16 @@ function pacePhrase(
 
 function formPhrase(logs: PlayerGameLog[], market: Market, line: number): string | undefined {
   const hit = hitCountL10(logs, market, line);
+  if (hit != null && hit.hits === hit.total) {
+    return hit.total === 10
+      ? "Hit this line in all 10 recent games"
+      : `Hit this line every time (${hit.hits} games)`;
+  }
   if (hit != null && hit.hits / hit.total >= 0.6) {
-    return `${hit.hits}/${hit.total} at this line`;
+    return `Hit this line in ${hit.hits} of last ${hit.total}`;
   }
   const l5 = lastFiveVsLine(logs, market, line).filter((t) => t !== "na");
-  if (l5.length === 5 && l5.every((t) => t === "hit")) return "5/5 at this line";
+  if (l5.length === 5 && l5.every((t) => t === "hit")) return "Hit this line in all 5 recent games";
   return undefined;
 }
 
@@ -177,12 +182,12 @@ function avgPhrase(
           : market === "ast"
             ? seasonAvg?.ast
             : seasonAvg?.pts;
-  const lastLabel = n === 10 ? "last 10" : `last ${n}`;
+  const lastLabel = n === 10 ? "10" : `${n}`;
   const seasonSuffix =
     seasonStat != null && seasonStat.toFixed(1) !== avg.toFixed(1)
       ? ` (season ${seasonStat.toFixed(1)})`
       : "";
-  return `Avg ${avg.toFixed(1)} ${statLabel} ${lastLabel}${seasonSuffix}`;
+  return `Last ${lastLabel}: ${avg.toFixed(1)} ${statLabel} avg${seasonSuffix}`;
 }
 
 function minutesPhrase(logs: PlayerGameLog[]): string | undefined {

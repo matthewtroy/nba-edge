@@ -110,7 +110,7 @@ describe("leg sheet stats lib", () => {
       reasons: [
         {
           type: "injury",
-          text: "Lillard out: Camara 5.2 ast, 31 min in 4 games without him (season 3.1)",
+          text: "With Lillard out, Camara averages 5.2 ast and 31 min over 4 games (season 3.1)",
         },
       ],
     });
@@ -123,7 +123,7 @@ describe("leg sheet stats lib", () => {
       reasons: [
         {
           type: "injury",
-          text: "X out: Test 19.0 pts, 30 min in 3 games without him (season 18.0)",
+          text: "With X out, Test averages 19.0 pts and 30 min over 3 games (season 18.0)",
         },
       ],
     });

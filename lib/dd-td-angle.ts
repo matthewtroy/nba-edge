@@ -34,7 +34,11 @@ export function formatMilestoneAbsenceEvidence(input: {
   const mins = meanOf(input.without, "minutes");
   const pts = meanOf(input.without, "pts");
   const reb = meanOf(input.without, "reb");
-  return `${input.absentName} out: ${input.beneficiaryName} ${mins.toFixed(0)} min, ${pts.toFixed(1)} pts, ${reb.toFixed(1)} reb without him (season ${input.seasonPts.toFixed(1)} / ${input.seasonReb.toFixed(1)})`;
+  const absent = input.absentName.split(" ").pop() ?? input.absentName;
+  const ben = input.beneficiaryName.split(" ").pop() ?? input.beneficiaryName;
+  const games =
+    input.without.length === 1 ? "1 game" : `${input.without.length} games`;
+  return `With ${absent} out, ${ben} averaged ${mins.toFixed(0)} min, ${pts.toFixed(1)} pts and ${reb.toFixed(1)} reb over ${games} (season ${input.seasonPts.toFixed(1)} / ${input.seasonReb.toFixed(1)})`;
 }
 
 export const TD_ANGLE_TAG = "td-angle";

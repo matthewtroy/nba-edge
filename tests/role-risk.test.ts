@@ -172,7 +172,7 @@ describe("role risk EV", () => {
     expect(isSupportiveReason(legNeg.reasons[0], legNeg)).toBe(false);
     expect(legHasNegativeRoleRisk(legNeg)).toBe(true);
     expect(inferReasonType("Role risk: Harper questionable")).toBe("roleRisk");
-    expect(legReasonLineUi("Role risk: Harper questionable").className).toMatch(/amber/);
+    expect(legReasonLineUi("Role risk: Harper questionable").tone).toBe("risk");
 
     const legPos: PickLeg = {
       ...legNeg,

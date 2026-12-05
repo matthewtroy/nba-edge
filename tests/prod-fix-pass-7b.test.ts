@@ -97,8 +97,8 @@ describe("pass 7b reason copy", () => {
       leg: baseLeg,
       logs: logsWithAvg(24, 8),
     });
-    const form = reasons.find((r) => r.type === "form");
-    expect(form?.text).toMatch(/8\/8 at this line/);
+    const fact = reasons.find((r) => r.type === "form" || r.type === "avg");
+    expect(fact?.text).toMatch(/Last 8: 24\.0 pts avg|every time \(8 games\)/);
   });
 
   it("exact matchup rank 7 short string", () => {
@@ -142,16 +142,13 @@ describe("pass 7b reason copy", () => {
       ...baseLeg,
       market: "q1reb",
       line: 2,
-      reasons: [
-        { type: "avg", text: "Avg 4.0 reb last 10 (season 4.2)" },
-        { type: "form", text: "7/10 at this line" },
-      ],
+      reasons: [{ type: "form", text: "Hit Q1 line in 7 of last 10" }],
       q1Last10HitRate: 0.7,
       lastTenStatValues: [1, 2, 3, 2, 1, 2, 3, 2, 1, 2],
       recentTenVsLine: ["hit", "hit", "miss", "hit", "hit"],
     };
     const out = legRowReasonLines(leg);
-    expect(out.every((r) => !/^(Avg|.*reb last 10)/i.test(r.text) || /Q1/i.test(r.text))).toBe(
+    expect(out.every((r) => !/^(Avg|Last 10:|.*reb last 10)/i.test(r.text) || /Q1/i.test(r.text))).toBe(
       true
     );
     expect(out.some((r) => /Q1/i.test(r.text))).toBe(true);

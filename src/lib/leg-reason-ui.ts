@@ -1,25 +1,47 @@
+import { isNegativeCardReason } from "@lib/reason-render-filter";
+
+export type LegReasonTone = "help" | "risk" | "neutral";
+
+export function legReasonTone(reasonLine: string): LegReasonTone {
+  const t = reasonLine.trim();
+  if (isNegativeCardReason(t) || /^role risk:/i.test(t) || /back:\s*fewer/i.test(t)) {
+    return "risk";
+  }
+  if (
+    /with .+ out| out\s*[-—]|without .+ →|→ \+|questionable →|doubtful →|probable →|steps into the starting role/i.test(
+      t
+    )
+  ) {
+    return "help";
+  }
+  return "neutral";
+}
+
 /** Injury vs matchup / form copy (UI only). */
 export function legReasonLineUi(reasonLine: string): {
   className: string;
   prefix: string;
+  tone: LegReasonTone;
 } {
-  if (/^role risk:/i.test(reasonLine)) {
+  const tone = legReasonTone(reasonLine);
+  const base = "text-xs font-medium leading-snug break-words";
+  if (tone === "help") {
     return {
-      className:
-        "text-xs text-amber-400/70 font-medium leading-snug break-words",
+      tone,
+      className: `${base} text-price-green/90`,
       prefix: "",
     };
   }
-  const injury = /out →|only big left|without .+ →|missing \d+ big/i.test(
-    reasonLine
-  );
-  return injury
-    ? {
-        className: "text-xs text-reason-injury font-medium leading-snug break-words",
-        prefix: "⚡ ",
-      }
-    : {
-        className: "text-xs text-reason-matchup font-medium leading-snug break-words",
-        prefix: "▸ ",
-      };
+  if (tone === "risk") {
+    return {
+      tone,
+      className: `${base} text-red-400/80`,
+      prefix: "",
+    };
+  }
+  return {
+    tone,
+    className: `${base} text-white/55`,
+    prefix: "",
+  };
 }

@@ -58,7 +58,9 @@ describe("slate reason copy", () => {
       logs: logsWithAvg(24),
     });
     const fact = reasons.find((r) => r.type === "avg" || r.type === "form");
-    expect(fact?.text).toMatch(/Avg 24\.0 pts last (8|10)|10\/10 at this line/);
+    expect(fact?.text).toMatch(
+      /Last (8|10): 24\.0 pts avg|Hit this line in (8|10) of last (8|10)/
+    );
     expect(reasonTextHasBannedPhrase(fact?.text ?? "")).toBeNull();
   });
 

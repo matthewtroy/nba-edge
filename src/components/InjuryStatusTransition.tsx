@@ -3,6 +3,19 @@ import type { InjuryStatusHistoryFile } from "@lib/injury-status-history-ui";
 import { statusTransitionOnLatestReport } from "@lib/injury-status-history-ui";
 import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 
+function plainStatus(status: InjuryStatus): string {
+  return status;
+}
+
+function transitionColor(
+  to: InjuryStatus,
+  hasBeneficiaryEvidence: boolean
+): string {
+  if (hasBeneficiaryEvidence) return "text-price-green/90";
+  if (to === "Out" || to === "Doubtful") return "text-red-400/75";
+  return "text-white/50";
+}
+
 export function InjuryStatusTransition({
   playerId,
   gameId,
@@ -10,6 +23,7 @@ export function InjuryStatusTransition({
   statusChangedAt,
   history,
   now,
+  hasBeneficiaryEvidence = false,
 }: {
   playerId: string;
   gameId?: string;
@@ -17,6 +31,7 @@ export function InjuryStatusTransition({
   statusChangedAt?: string;
   history?: InjuryStatusHistoryFile | null;
   now: Date;
+  hasBeneficiaryEvidence?: boolean;
 }) {
   const transition = statusTransitionOnLatestReport(
     history,
@@ -25,13 +40,16 @@ export function InjuryStatusTransition({
   );
   const current = status ?? transition?.toStatus;
   if (transition && current) {
+    const label = `${plainStatus(transition.fromStatus)} → ${plainStatus(current)}`;
     return (
-      <span className="inline-flex items-center gap-1 shrink-0">
-        <InjuryStatusBadge status={transition.fromStatus} />
-        <span className="text-white/35 text-[10px]" aria-hidden>
-          →
-        </span>
-        <InjuryStatusBadge status={current} />
+      <span
+        className={`text-[11px] font-medium shrink-0 ${transitionColor(
+          current,
+          hasBeneficiaryEvidence
+        )}`}
+        data-testid="injury-status-transition"
+      >
+        {label}
       </span>
     );
   }

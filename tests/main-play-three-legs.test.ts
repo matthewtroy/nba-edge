@@ -63,6 +63,6 @@ describe("Main Play is three legs with no combined floor", () => {
     const { bets, notBuilt } = buildMultis(picks, 8);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
     const reason = notBuilt.find((n) => n.type === "mainPlay")?.reason ?? "";
-    expect(reason).toMatch(/\$1\.50|Fewer than 3/);
+    expect(reason).toMatch(/\$1\.50|fewer than 3/i);
   });
 });

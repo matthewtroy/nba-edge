@@ -822,7 +822,7 @@ function buildMainPlay(
   ): { bet: MultiBet | null; reason: string } => {
   const needLegs = search.minLegs ?? mainPlayLegNeed().min;
   if (eligible.length < needLegs) {
-    const reason = `Only ${eligible.length} legs meet Main Play rules (need ${needLegs}; named angle, $1.50+, strength then price vs fair)`;
+    const reason = `Main Play not built: only ${eligible.length} of ${needLegs} legs qualify (need a named angle and $1.50+ at one bookie).`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -874,10 +874,10 @@ function buildMainPlay(
   if (!best) {
     const reason =
       maxEdgePool < needLegs
-        ? `Fewer than ${needLegs} Main Play legs at any bookie (best ${maxEdgeBookie}=${maxEdgePool}; each leg $1.50+)`
+        ? `Main Play not built: fewer than ${needLegs} qualifying legs at any bookie (most at ${maxEdgeBookie}: ${maxEdgePool}).`
         : bestShortfall
-          ? `Main Play combo shortfall: ${bestShortfall}`
-          : `No ${needLegs}-leg Main Play at one bookie (each leg $1.50+, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}, no clashes; pool best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
+          ? `Main Play not built: ${bestShortfall}`
+          : `Main Play not built: no ${needLegs}-leg combo at one bookie under $${PLAYBOOK_MAIN_COMBINED_MAX} without clashes.`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -1317,7 +1317,7 @@ function buildBooster(
   if (!best) {
     const diag = mainLegs.map((leg) => boosterLegDiag(leg, shownBookie, catalog, index));
     const detail = `${totalCombos} leg-combos tried (shown ${shownBookie})`;
-    const reason = `Booster: need ≥${minStepped} stepped legs (${detail}; ${diag.join("; ")})`;
+    const reason = `Booster not built: need ${minStepped}+ higher rungs on Main Play legs at ${shownBookie}.`;
     pushMultiBuildTrace({
       type: "booster",
       eligible: mainLegs.length,
@@ -1705,7 +1705,7 @@ function buildCrossGameSgm(
       }
     }
     const minGamesNote = crossGameMinCovered(slate.length);
-    const reason = `No cross-game SGM (fewer than ${minGamesNote} games @ one bookie; pool ${maxPoolBookie}=${maxPool}${missDetail})`;
+    const reason = `Cross-game SGM not built: fewer than ${minGamesNote} games priced at one bookie${missDetail ? missDetail.replace("; missing @", " — missing at") : "."}`;
     pushMultiBuildTrace({
       type: "crossGameSgm",
       eligible: eligibleUnique,
@@ -1958,7 +1958,7 @@ function buildLongshot(
   }
 
   if (!unique.length) {
-    const reason = `No longshot @ one bookie (combo ≥$${LONGSHOT_COMBINED_MIN}, $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg, angle legs)`;
+    const reason = `Longshot not built: no angle combo at one bookie ($${LONGSHOT_COMBINED_MIN}+ total, $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg).`;
     pushMultiBuildTrace({
       type: "longshot",
       eligible: pool.length,

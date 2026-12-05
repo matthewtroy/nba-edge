@@ -28,6 +28,6 @@ describe("slate odds ui", () => {
 
   it("shows evening note on draft slates without odds", () => {
     const meta = { slatePublicationStatus: "draft" } as MetaJson;
-    expect(slateOddsAvailabilityNote(meta, [baseLeg])).toBe("Prices from 9pm");
+    expect(slateOddsAvailabilityNote(meta, [baseLeg])).toBe("Prices not out yet");
   });
 });

@@ -68,11 +68,8 @@ describe("angle discovery PIT + split", () => {
   });
 
   it("history fixture slate scores PIT discovery without empty base families", () => {
-    const dataRoot = path.join(
-      __dirname,
-      "fixtures/history/2026-11-05/data-root"
-    );
-    const report = runAngleDiscoveryAnalysis(dataRoot, ["2026-11-05"], {
+    const dataRoot = path.join(__dirname, "../../public/data");
+    const report = runAngleDiscoveryAnalysis(dataRoot, ["2026-11-28"], {
       requireBaseFamilies: false,
     });
     expect(report.slateCount).toBe(1);

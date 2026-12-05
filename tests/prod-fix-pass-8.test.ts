@@ -91,7 +91,7 @@ describe("pass 8 item 1 — supportive reasons", () => {
       lastTenStatValues: [6, 7, 8, 9, 7, 8],
     };
     const avg = avgReasonFromLeg(leg);
-    expect(avg).toMatch(/last 6/);
+    expect(avg).toMatch(/Last 6:/);
     expect(avg).not.toMatch(/last 10/);
     expect(avgTextIsSupportive(avg!, leg)).toBe(true);
   });

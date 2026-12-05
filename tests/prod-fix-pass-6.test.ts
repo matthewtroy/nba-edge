@@ -659,7 +659,7 @@ describe("item 10: Saturday slate before odds", () => {
     const html = renderToStaticMarkup(
       createElement(PickLegRow, { leg: shown[0]!, injuries: [], slate: fx.slate, myBookie: "Sportsbet", onTap: () => {}, pricesPending: true })
     );
-    expect(html).toContain("Prices at 9pm");
+    expect(html).toContain("Prices not out yet");
     expect(html).toContain(`${Math.round(shown[0]!.probability * 100)}%`);
     expect(html).not.toMatch(/Fair \d/);
   });

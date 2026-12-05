@@ -82,7 +82,7 @@ describe("Main Play requiredEdge curve", () => {
   it("wires shortfall copy into Main Play notBuilt path", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "lib/multis.ts"), "utf8");
     expect(src).toMatch(/formatEdgeShortfall/);
-    expect(src).toMatch(/Main Play combo shortfall/);
+    expect(src).toMatch(/Main Play not built: \$\{bestShortfall\}/);
     expect(src).toMatch(/edgeSurplus/);
   });
 

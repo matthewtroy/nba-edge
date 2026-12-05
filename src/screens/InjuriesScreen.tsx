@@ -172,6 +172,7 @@ export function InjuriesScreen({
                           statusChangedAt={inj.statusChangedAt}
                           history={data.injuryStatusHistory}
                           now={now}
+                          hasBeneficiaryEvidence={(inj.teammateEffects?.length ?? 0) > 0}
                         />
                       </span>
                     </div>

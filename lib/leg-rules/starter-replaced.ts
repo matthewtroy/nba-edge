@@ -160,8 +160,8 @@ export function applyStarterReplacedRules(input: {
     const injLast = inj.playerName.split(" ").pop() ?? inj.playerName;
     const backLast = backup.name.split(" ").pop() ?? backup.name;
     const reason = cite
-      ? `${injLast} out → ${backLast} steps in (toward ${Math.round(injMins)} min) · cite ${cite}`
-      : `${injLast} out → ${backLast} steps in (toward ${Math.round(injMins)} min)`;
+      ? `${injLast} out — ${backLast} steps into the starting role (~${Math.round(injMins)} min), e.g. ${cite}`
+      : `${injLast} out — ${backLast} steps into the starting role (~${Math.round(injMins)} min)`;
 
     const scale =
       injMins > 0 && backup.mins > 0
@@ -184,11 +184,11 @@ export function applyStarterReplacedRules(input: {
         (positionGroup(backup.pos) === "guard" && leg.market === "pts" && leg.line >= 10);
       if (!tagWorthy) continue;
       if (!leg.tags.includes(STARTER_REPLACED_TAG)) leg.tags.push(STARTER_REPLACED_TAG);
-      const hasReason = leg.reasons?.some((r) => /steps in/i.test(r.text));
+      const hasReason = leg.reasons?.some((r) => /steps into the starting role/i.test(r.text));
       if (!hasReason) {
         leg.reasons = [{ type: "angle", text: reason }, ...(leg.reasons ?? [])];
       }
-      if (!leg.reasonLine?.includes("steps in")) {
+      if (!leg.reasonLine?.includes("steps into")) {
         leg.reasonLine = leg.reasonLine ? `${reason} · ${leg.reasonLine}` : reason;
       }
     }

@@ -301,7 +301,9 @@ export function formatHeadlineAbsence(input: {
   const avg = meanStat(input.without, field);
   const mins = meanStat(input.without, "minutes");
   const season = meanStat(input.baseline, field);
-  return `${absent} out: ${ben} ${avg.toFixed(1)} ${label}, ${mins.toFixed(0)} min in ${input.without.length} games without him (season ${season.toFixed(1)})`;
+  const games =
+    input.without.length === 1 ? "1 game" : `${input.without.length} games`;
+  return `With ${absent} out, ${ben} averages ${avg.toFixed(1)} ${label} and ${mins.toFixed(0)} min over ${games} (season ${season.toFixed(1)})`;
 }
 
 function meanUsage(games: PlayerGameLog[]): number {
@@ -321,9 +323,13 @@ function numbersLift(withoutAvg: number, baseAvg: number): boolean {
 
 export function absenceHeadlineIsFlat(snippet: string): boolean {
   const match = snippet.match(
+    /averages (\d+\.\d+) (?:pts|reb|ast|3pm)[\s\S]*\(season (\d+\.\d+)\)/
+  );
+  if (match && match[1] === match[2]) return true;
+  const legacy = snippet.match(
     /(\d+\.\d+) (?:pts|reb|ast|3pm),[\s\S]*\(season (\d+\.\d+)\)/
   );
-  return !!match && match[1] === match[2];
+  return !!legacy && legacy[1] === legacy[2];
 }
 
 function teammateLogsFor(
@@ -998,6 +1004,15 @@ export function enrichAbsencePlaybookReasons(
 
 /** Stat the ranked headline quotes, so the sentence lands on that market. */
 export function headlineAbsenceMarket(snippet: string): HeadlineStat | null {
+  const plain = snippet.match(/averages \d+\.\d+ (pts|reb|ast|3pm)/);
+  if (
+    plain?.[1] === "pts" ||
+    plain?.[1] === "reb" ||
+    plain?.[1] === "ast" ||
+    plain?.[1] === "3pm"
+  ) {
+    return plain[1];
+  }
   const match = snippet.match(/\d+\.\d+ (pts|reb|ast|3pm),/);
   if (match?.[1] === "pts" || match?.[1] === "reb" || match?.[1] === "ast" || match?.[1] === "3pm") {
     return match[1];

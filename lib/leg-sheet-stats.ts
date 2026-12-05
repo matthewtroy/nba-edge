@@ -155,7 +155,7 @@ function seasonStatFromLeg(leg: PickLeg, market: Market): number | null {
   return null;
 }
 
-/** Parse `Name out: … Y.Y pts … in N games without him (season Z.Z)`. */
+/** Parse absence headline (`With X out, … averages Y.Y pts over N games (season Z.Z)`). */
 export function absenceWithoutStatFromLeg(leg: PickLeg): {
   value: number;
   sample?: number;
@@ -173,14 +173,19 @@ export function absenceWithoutStatFromLeg(leg: PickLeg): {
           : market === "q1ast"
             ? "q1 ast"
             : market;
+  const escaped = statWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(
-    `([\\d.]+)\\s+${statWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^()]*in\\s+(\\d+)\\s+games without`,
+    `averages\\s+([\\d.]+)\\s+${escaped}[^()]*over\\s+(\\d+)\\s+games`,
+    "i"
+  );
+  const legacyPattern = new RegExp(
+    `([\\d.]+)\\s+${escaped}[^()]*in\\s+(\\d+)\\s+games without`,
     "i"
   );
   const seasonPattern = /\(season\s+([\d.]+)\)/i;
   for (const r of leg.reasons ?? []) {
     const text = typeof r === "string" ? r : r.text;
-    const m = text.match(pattern);
+    const m = text.match(pattern) ?? text.match(legacyPattern);
     if (!m) continue;
     const value = Number(m[1]);
     const sample = Number(m[2]);

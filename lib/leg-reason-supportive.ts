@@ -6,12 +6,24 @@ import { formReasonFromLeg, avgReasonFromLeg } from "./leg-reason-minimum.js";
 const LONG_SHOT_P = 0.25;
 
 function parseFormHits(text: string): { hits: number; total: number } | null {
+  const plain = text.match(/hit(?: this)? q1 line in (\d+) of last (\d+)/i);
+  if (plain) return { hits: Number(plain[1]), total: Number(plain[2]) };
+  const plain2 = text.match(/hit this line in (\d+) of last (\d+)/i);
+  if (plain2) return { hits: Number(plain2[1]), total: Number(plain2[2]) };
+  if (plain) return { hits: Number(plain[1]), total: Number(plain[2]) };
+  const allFive = /hit this line in all 5 recent games/i.test(text);
+  if (allFive) return { hits: 5, total: 5 };
   const m = text.match(/\b(\d+)\s*\/\s*(\d+)\s*(?:at this line|Q1 at line)/i);
   if (!m) return null;
   return { hits: Number(m[1]), total: Number(m[2]) };
 }
 
 function parseAvgLine(text: string): number | null {
+  const lastN = text.match(/^last \d+:\s*([\d.]+)/i);
+  if (lastN) {
+    const v = Number(lastN[1]);
+    return Number.isFinite(v) ? v : null;
+  }
   const m = text.match(/^avg ([\d.]+)/i);
   if (!m) return null;
   const v = Number(m[1]);
@@ -72,7 +84,7 @@ export function avgTextIsSupportive(text: string, leg: PickLeg): boolean {
   const avg = parseAvgLine(text);
   if (avg == null || avg < leg.line) return false;
   const logged = (leg.lastTenStatValues ?? []).filter((v) => v != null).length;
-  if (/last 10/i.test(text) && logged > 0 && logged < 10) {
+  if (/^last 10:/i.test(text) && logged > 0 && logged < 10) {
     return false;
   }
   return true;

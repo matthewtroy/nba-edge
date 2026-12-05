@@ -7,7 +7,7 @@ export function isProjectedTeamScoreReason(text: string): boolean {
 }
 
 const INTERNAL_REASON =
-  /backtest weight|priced-in check|price vs fair at|playbook r\d|^\s*r[1-7]\b|\bestablished\b.*priced|role risk:/i;
+  /backtest weight|priced-in check|price vs fair at|bookie disagreement|% vs fair|playbook r\d|^\s*r[1-7]\b|\bestablished\b.*priced|role risk:/i;
 
 /** Negative matchup copy belongs in leg-sheet Risks, not card Why rows. */
 const NEGATIVE_CARD_REASON =

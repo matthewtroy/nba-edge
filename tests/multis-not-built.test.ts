@@ -26,6 +26,6 @@ describe("multis not built reasons", () => {
     const { bets, notBuilt } = buildMultis(picks, 1);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
     const main = notBuilt.find((n) => n.type === "mainPlay");
-    expect(main?.reason).toMatch(/Only \d legs/);
+    expect(main?.reason).toMatch(/Main Play not built/i);
   });
 });

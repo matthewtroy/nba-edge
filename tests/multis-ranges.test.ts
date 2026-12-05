@@ -54,6 +54,6 @@ describe("multis price floors", () => {
   it("not built when main cannot form", () => {
     const picks = [leg("only", "g1", "p1", 1.5, 1.62, 0.67)];
     const { notBuilt } = buildMultis(picks, 1);
-    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/Only/);
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/Main Play not built/i);
   });
 });

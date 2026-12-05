@@ -122,7 +122,7 @@ describe("dd/td picks", () => {
     ).toBe(true);
     expect(leg.tags).toContain(DD_ANGLE_TAG);
     expect(leg.reasonLine).toMatch(
-      /Gobert out: McDaniels .+ min, .+ pts, .+ reb without him \(season 18\.2 \/ 6\.3\)/
+      /With Gobert out, McDaniels averaged .+ min, .+ pts and .+ reb over \d+ games \(season 18\.2 \/ 6\.3\)/
     );
   });
 

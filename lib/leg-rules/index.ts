@@ -7,7 +7,10 @@ import { applyOpponentSizeRules } from "./opponent-size.js";
 import { applyBookieDisagreementRules } from "./bookie-disagreement.js";
 import { applyNarrativeRules } from "./narratives.js";
 import { applyPeckingDiscountRules } from "./pecking-discount.js";
-import { scrubNegativeRuleReasons } from "./negative-exclusions.js";
+import {
+  applyReturningTeammateExclusions,
+  scrubNegativeRuleReasons,
+} from "./negative-exclusions.js";
 import { PLAYBOOK_TAG_PREFIX, playbookPlayFromLeg } from "../playbook/apply.js";
 import { absenceAngleEngineEnabled } from "../absence-angle-config.js";
 import { STARTER_REPLACED_TAG } from "./starter-replaced.js";
@@ -31,11 +34,12 @@ export function applyLegRules(input: LegRulesInput): void {
   applyNarrativeRules(input.picks, input.slateDate);
   applyPeckingDiscountRules(input);
   applyBookieDisagreementRules(input.picks);
-  scrubNegativeRuleReasons(input.picks);
+  applyReturningTeammateExclusions(input.picks);
   enforceMonotonicModelProbabilities(input.picks);
 }
 
 export {
+  applyReturningTeammateExclusions,
   legPassesPicksNegativeGate,
   markLegNegativeRuleExcluded,
   scrubNegativeRuleReasons,
