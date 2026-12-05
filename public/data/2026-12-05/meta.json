@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T07:48:20.038Z",
+  "lastUpdated": "2026-12-05T08:03:33.594Z",
   "oddsLastPulled": "2026-12-04T11:48:30.234Z",
   "sources": {
     "espn": "ok",
@@ -24,42 +24,72 @@
     "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
     "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 0,
-  "modelSanityFailures": 0,
-  "formGuardExcludedCount": 15,
+  "q1ExclusionLog": [
+    "Nickeil Alexander-Walker q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Nickeil Alexander-Walker q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Nickeil Alexander-Walker q1ast 1+: last-10 Q1 0% vs model 40%",
+    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 36%",
+    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 25%",
+    "Dyson Daniels q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Dyson Daniels q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Dyson Daniels q1ast 1+: last-10 Q1 0% vs model 40%",
+    "Jalen Johnson q1pts 3+: last-10 Q1 0% vs model 36%",
+    "Jalen Johnson q1ast 1+: last-10 Q1 0% vs model 25%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 40%",
+    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 39%",
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 40%"
+  ],
+  "modelSanityChecked": 24,
+  "modelSanityFailures": 2,
+  "formGuardExcludedCount": 117,
   "gameOddsPriceAge": {
     "401909450": "Prices from 10:48 pm",
     "401909451": "Prices from 10:48 pm"
   },
   "slateTipDate": "2026-12-05",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
-    "reportTime": "2026-12-05T07:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_00AM.pdf",
+    "reportTime": "2026-12-05T08:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 32,
+      "total": 138,
       "priced": 2
     },
     "reb": {
-      "total": 37,
+      "total": 107,
       "priced": 1
     },
     "ast": {
-      "total": 37,
+      "total": 87,
       "priced": 1
     },
     "3pm": {
-      "total": 14,
+      "total": 122,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 31,
+      "priced": 0
+    },
+    "dd": {
+      "total": 13,
+      "priced": 0
+    },
+    "td": {
+      "total": 4,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T07:48:20.057Z",
+    "ranAt": "2026-12-05T08:03:33.625Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {

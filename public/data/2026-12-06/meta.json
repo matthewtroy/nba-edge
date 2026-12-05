@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T07:48:20.283Z",
+  "lastUpdated": "2026-12-05T08:03:36.075Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,56 +8,77 @@
   "slateSize": 2,
   "smallSlate": true,
   "injuryImpactLog": [
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "Yang Hansen (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Robert Williams III (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
-    "Ugonna Onyenso (Detroit Pistons): no redistribution reasons on slate legs",
-    "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs"
+    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 1,
-  "modelSanityFailures": 0,
-  "formGuardExcludedCount": 0,
+  "q1ExclusionLog": [
+    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 26%",
+    "Ja Morant q1ast 1+: last-10 Q1 0% vs model 22%"
+  ],
+  "modelSanityChecked": 41,
+  "modelSanityFailures": 16,
+  "formGuardExcludedCount": 154,
   "gameOddsPriceAge": {
     "401909452": "Prices from 4:33 pm",
     "401909453": "Prices from 4:33 pm"
   },
   "slateTipDate": "2026-12-06",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
+  "whatChanged": [
+    "Cade Cunningham out → Isaiah Joe boards",
+    "Cameron Boozer out → Taylor Hendricks boards",
+    "Jerami Grant out → Jahmai Mashack boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45AM.pdf",
-    "reportTime": "2026-12-05T07:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_00AM.pdf",
+    "reportTime": "2026-12-05T08:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
+    "pts": {
+      "total": 144,
+      "priced": 0
+    },
+    "reb": {
+      "total": 123,
+      "priced": 0
+    },
     "3pm": {
-      "total": 2,
+      "total": 94,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 19,
+      "priced": 0
+    },
+    "dd": {
+      "total": 16,
+      "priced": 0
+    },
+    "ast": {
+      "total": 71,
+      "priced": 0
+    },
+    "td": {
+      "total": 3,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T07:48:20.293Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-05T08:03:36.092Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "no Pistons/ORL big reb legs"
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.4 fc=32"
       },
       "lac_beal": {
         "pass": false,
@@ -72,8 +93,8 @@
         "why": "no Quentin Grimes ast leg"
       },
       "coward_edey_boozer": {
-        "pass": false,
-        "why": "no Coward reb leg"
+        "pass": true,
+        "why": "pool=true Δ=6.0 p=0.87 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
