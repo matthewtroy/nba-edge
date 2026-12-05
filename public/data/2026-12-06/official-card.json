@@ -228,8 +228,8 @@
       "opponent": "Memphis Grizzlies",
       "market": "3pm",
       "line": 4,
-      "publishedBookie": "Sportsbet",
-      "publishedPrice": 3.9,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 3.5,
       "fairPrice": 3.12,
       "takeAt": 3.37,
       "probability": 0.32,
@@ -445,8 +445,8 @@
       "opponent": "Boston Celtics",
       "market": "pts",
       "line": 10,
-      "publishedBookie": "Sportsbet",
-      "publishedPrice": 1.68,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 1.62,
       "fairPrice": 1.62,
       "takeAt": 1.75,
       "probability": 0.618,
@@ -653,7 +653,7 @@
         "playbook:R3",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "bronze"
+      "legTier": "none"
     },
     "5105565-reb-13": {
       "id": "5105565-reb-13",
@@ -866,6 +866,1019 @@
         "absence-freshness:ESTABLISHED"
       ],
       "legTier": "bronze"
+    },
+    "5081727-reb-7": {
+      "id": "5081727-reb-7",
+      "playerId": "5081727",
+      "playerName": "Sidy Cissoko",
+      "headshotUrl": "headshots/5081727.png",
+      "gameId": "401909453",
+      "team": "Portland Trail Blazers",
+      "opponent": "Memphis Grizzlies",
+      "market": "reb",
+      "line": 7,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 6.2,
+      "fairPrice": 6.51,
+      "takeAt": 7.03,
+      "probability": 0.087,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)",
+      "recentVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        4,
+        3,
+        6,
+        3,
+        4,
+        4,
+        2,
+        5,
+        5,
+        4
+      ],
+      "lastTenBoxScores": [
+        {
+          "date": "2026-12-04T03:00:00.000+00:00",
+          "opp": "UTA",
+          "minutes": 28,
+          "pts": 2,
+          "reb": 4,
+          "ast": 2,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-12-02T04:00:00.000+00:00",
+          "opp": "MIN",
+          "minutes": 25,
+          "pts": 4,
+          "reb": 3,
+          "ast": 1,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-29",
+          "opp": "NOP",
+          "minutes": 36,
+          "pts": 18,
+          "reb": 6,
+          "ast": 0,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-28",
+          "opp": "GSW",
+          "minutes": 30,
+          "pts": 4,
+          "reb": 3,
+          "ast": 2,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-26",
+          "opp": "SAS",
+          "minutes": 30,
+          "pts": 16,
+          "reb": 4,
+          "ast": 2,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-24",
+          "opp": "@PHI",
+          "minutes": 24,
+          "pts": 5,
+          "reb": 4,
+          "ast": 0,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-22",
+          "opp": "@NYK",
+          "minutes": 23,
+          "pts": 11,
+          "reb": 2,
+          "ast": 1,
+          "threes": 3,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-20",
+          "opp": "@MIL",
+          "minutes": 31,
+          "pts": 13,
+          "reb": 5,
+          "ast": 3,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-18",
+          "opp": "@MIN",
+          "minutes": 32,
+          "pts": 6,
+          "reb": 5,
+          "ast": 1,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-17",
+          "opp": "@MIN",
+          "minutes": 28,
+          "pts": 5,
+          "reb": 4,
+          "ast": 3,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": false
+        }
+      ],
+      "bookiePrices": {
+        "Ladbrokes": 6.2,
+        "Neds": 6.2
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Opponent size",
+        "playbook:R2"
+      ],
+      "legTier": "none"
+    },
+    "4066372-pts-10": {
+      "id": "4066372-pts-10",
+      "playerId": "4066372",
+      "playerName": "Kevin Huerter",
+      "headshotUrl": "headshots/4066372.png",
+      "gameId": "401909452",
+      "team": "Detroit Pistons",
+      "opponent": "Boston Celtics",
+      "market": "pts",
+      "line": 10,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 2.17,
+      "fairPrice": 1.74,
+      "takeAt": 1.88,
+      "probability": 0.563,
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 10 (season 10.3)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 11.0 pts last 10 (season 10.3)",
+      "recentVsLine": [
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        6,
+        12,
+        6,
+        13,
+        2,
+        20,
+        11,
+        9,
+        20,
+        11
+      ],
+      "lastTenBoxScores": [
+        {
+          "date": "2026-12-03T00:00:00.000+00:00",
+          "opp": "MEM",
+          "minutes": 26,
+          "pts": 6,
+          "reb": 8,
+          "ast": 5,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-29",
+          "opp": "ORL",
+          "minutes": 27,
+          "pts": 12,
+          "reb": 2,
+          "ast": 3,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-28",
+          "opp": "MIL",
+          "minutes": 24,
+          "pts": 6,
+          "reb": 2,
+          "ast": 5,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-25",
+          "opp": "@ORL",
+          "minutes": 32,
+          "pts": 13,
+          "reb": 6,
+          "ast": 5,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-22",
+          "opp": "@ATL",
+          "minutes": 30,
+          "pts": 2,
+          "reb": 3,
+          "ast": 1,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-21",
+          "opp": "TOR",
+          "minutes": 36,
+          "pts": 20,
+          "reb": 3,
+          "ast": 3,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-19",
+          "opp": "@NOP",
+          "minutes": 36,
+          "pts": 11,
+          "reb": 1,
+          "ast": 7,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-18",
+          "opp": "@SAS",
+          "minutes": 36,
+          "pts": 9,
+          "reb": 7,
+          "ast": 1,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-15",
+          "opp": "@MIA",
+          "minutes": 38,
+          "pts": 20,
+          "reb": 4,
+          "ast": 7,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-13",
+          "opp": "@WAS",
+          "minutes": 24,
+          "pts": 11,
+          "reb": 1,
+          "ast": 0,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": false
+        }
+      ],
+      "bookiePrices": {
+        "SportsBet": 2.17,
+        "PointsBet (AU)": 2.15,
+        "TAB": 1.9,
+        "TABtouch": 2.05,
+        "Unibet": 2.02,
+        "Neds": 2.05,
+        "Ladbrokes": 2.05,
+        "Dabble AU": 1.92,
+        "Bet Right": 2.25,
+        "Picklebet (AU)": 2.25,
+        "Betr": 2.25
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter"
+      ],
+      "legTier": "none"
+    },
+    "4397424-pts-10": {
+      "id": "4397424-pts-10",
+      "playerId": "4397424",
+      "playerName": "Neemias Queta",
+      "headshotUrl": "headshots/4397424.png",
+      "gameId": "401909452",
+      "team": "Boston Celtics",
+      "opponent": "Detroit Pistons",
+      "market": "pts",
+      "line": 10,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 2,
+      "fairPrice": 1.61,
+      "takeAt": 1.74,
+      "probability": 0.621,
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.5 pts, 9th of 35 centers"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (7.0 season) · 8/10 at this line · Averages 12.5 pts, 9th of 35 centers",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        12,
+        12,
+        12,
+        11,
+        21,
+        6,
+        15,
+        17,
+        8,
+        11
+      ],
+      "lastTenBoxScores": [
+        {
+          "date": "2026-12-03T00:30:00.000+00:00",
+          "opp": "CHA",
+          "minutes": 24,
+          "pts": 12,
+          "reb": 5,
+          "ast": 0,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-12-01",
+          "opp": "@DAL",
+          "minutes": 21,
+          "pts": 12,
+          "reb": 4,
+          "ast": 2,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-29",
+          "opp": "@SAS",
+          "minutes": 21,
+          "pts": 12,
+          "reb": 6,
+          "ast": 0,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-28",
+          "opp": "ATL",
+          "minutes": 33,
+          "pts": 11,
+          "reb": 22,
+          "ast": 3,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 5,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-25",
+          "opp": "@WAS",
+          "minutes": 25,
+          "pts": 21,
+          "reb": 5,
+          "ast": 2,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-23",
+          "opp": "@GSW",
+          "minutes": 30,
+          "pts": 6,
+          "reb": 10,
+          "ast": 4,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-22",
+          "opp": "@SAC",
+          "minutes": 30,
+          "pts": 15,
+          "reb": 7,
+          "ast": 1,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-19",
+          "opp": "@DEN",
+          "minutes": 27,
+          "pts": 17,
+          "reb": 10,
+          "ast": 3,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-15",
+          "opp": "DAL",
+          "minutes": 15,
+          "pts": 8,
+          "reb": 6,
+          "ast": 2,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-12",
+          "opp": "@TOR",
+          "minutes": 31,
+          "pts": 11,
+          "reb": 13,
+          "ast": 3,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        }
+      ],
+      "bookiePrices": {
+        "SportsBet": 2,
+        "PointsBet (AU)": 1.87,
+        "TAB": 1.8,
+        "TABtouch": 1.95,
+        "Unibet": 1.93,
+        "Neds": 1.92,
+        "Ladbrokes": 1.92,
+        "Dabble AU": 1.82,
+        "Bet Right": 1.88,
+        "Picklebet (AU)": 1.88,
+        "Betr": 1.87
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement"
+      ],
+      "legTier": "none"
+    },
+    "4065648-q1reb-3": {
+      "id": "4065648-q1reb-3",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "headshotUrl": "headshots/4065648.png",
+      "gameId": "401909452",
+      "team": "Boston Celtics",
+      "opponent": "Detroit Pistons",
+      "market": "q1reb",
+      "line": 3,
+      "publishedBookie": "",
+      "fairPrice": 1.66,
+      "takeAt": 1.79,
+      "probability": 0.602,
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/19 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "15/19 Q1 at line · Avg 3.5 Q1 reb last 10",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        4,
+        4,
+        5,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "lastTenBoxScores": [
+        {
+          "date": "2026-12-03T00:30:00.000+00:00",
+          "opp": "CHA",
+          "minutes": 38,
+          "pts": 17,
+          "reb": 11,
+          "ast": 7,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-12-01",
+          "opp": "@DAL",
+          "minutes": 33,
+          "pts": 22,
+          "reb": 7,
+          "ast": 10,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-29",
+          "opp": "@SAS",
+          "minutes": 31,
+          "pts": 23,
+          "reb": 7,
+          "ast": 7,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 5,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-28",
+          "opp": "ATL",
+          "minutes": 38,
+          "pts": 20,
+          "reb": 9,
+          "ast": 5,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-25",
+          "opp": "@WAS",
+          "minutes": 37,
+          "pts": 41,
+          "reb": 6,
+          "ast": 8,
+          "threes": 6,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-23",
+          "opp": "@GSW",
+          "minutes": 38,
+          "pts": 27,
+          "reb": 10,
+          "ast": 6,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-19",
+          "opp": "@DEN",
+          "minutes": 37,
+          "pts": 24,
+          "reb": 8,
+          "ast": 3,
+          "threes": 3,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-17",
+          "opp": "ORL",
+          "minutes": 36,
+          "pts": 24,
+          "reb": 12,
+          "ast": 4,
+          "threes": 3,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-15",
+          "opp": "DAL",
+          "minutes": 30,
+          "pts": 32,
+          "reb": 6,
+          "ast": 6,
+          "threes": 5,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-12",
+          "opp": "@TOR",
+          "minutes": 38,
+          "pts": 24,
+          "reb": 7,
+          "ast": 8,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": false
+        }
+      ],
+      "questionable": false,
+      "tags": [
+        "Projected starter"
+      ],
+      "legTier": "none"
+    },
+    "4903027-q1reb-1": {
+      "id": "4903027-q1reb-1",
+      "playerId": "4903027",
+      "playerName": "Cedric Coward",
+      "headshotUrl": "headshots/4903027.png",
+      "gameId": "401909453",
+      "team": "Memphis Grizzlies",
+      "opponent": "Portland Trail Blazers",
+      "market": "q1reb",
+      "line": 1,
+      "publishedBookie": "",
+      "fairPrice": 1.3,
+      "takeAt": 1.4,
+      "probability": 0.768,
+      "reasons": [
+        {
+          "type": "form",
+          "text": "20/22 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "20/22 Q1 at line · Avg 1.8 Q1 reb last 10",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        4,
+        2,
+        1,
+        0,
+        3,
+        1,
+        4,
+        1,
+        0,
+        2
+      ],
+      "lastTenBoxScores": [
+        {
+          "date": "2026-12-03T00:00:00.000+00:00",
+          "opp": "@DET",
+          "minutes": 32,
+          "pts": 12,
+          "reb": 10,
+          "ast": 3,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-12-02T00:00:00.000+00:00",
+          "opp": "@PHI",
+          "minutes": 29,
+          "pts": 24,
+          "reb": 3,
+          "ast": 4,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-29",
+          "opp": "LAL",
+          "minutes": 31,
+          "pts": 16,
+          "reb": 13,
+          "ast": 4,
+          "threes": 1,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-28",
+          "opp": "@MIN",
+          "minutes": 28,
+          "pts": 22,
+          "reb": 3,
+          "ast": 3,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-26",
+          "opp": "LAC",
+          "minutes": 26,
+          "pts": 14,
+          "reb": 10,
+          "ast": 1,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 3,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-24",
+          "opp": "@CHA",
+          "minutes": 30,
+          "pts": 16,
+          "reb": 9,
+          "ast": 3,
+          "threes": 0,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-22",
+          "opp": "@MIN",
+          "minutes": 30,
+          "pts": 23,
+          "reb": 7,
+          "ast": 2,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 4,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-20",
+          "opp": "GSW",
+          "minutes": 25,
+          "pts": 19,
+          "reb": 4,
+          "ast": 4,
+          "threes": 5,
+          "q1Pts": 0,
+          "q1Reb": 1,
+          "q1Ast": 0,
+          "isHome": true
+        },
+        {
+          "date": "2026-11-19",
+          "opp": "@CLE",
+          "minutes": 33,
+          "pts": 20,
+          "reb": 3,
+          "ast": 5,
+          "threes": 4,
+          "q1Pts": 0,
+          "q1Reb": 0,
+          "q1Ast": 0,
+          "isHome": false
+        },
+        {
+          "date": "2026-11-17",
+          "opp": "@WAS",
+          "minutes": 27,
+          "pts": 18,
+          "reb": 8,
+          "ast": 6,
+          "threes": 2,
+          "q1Pts": 0,
+          "q1Reb": 2,
+          "q1Ast": 0,
+          "isHome": false
+        }
+      ],
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "High probability"
+      ],
+      "legTier": "none"
     }
   },
   "multis": [
@@ -919,14 +1932,76 @@
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "bronze",
       "stakeUnits": 1
-    }
-  ],
-  "notBuilt": [
+    },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster: need ≥1 stepped legs (0 leg-combos tried (shown Sportsbet); Deni Avdija Over 6.5 reb @ Sportsbet: no higher rung; Toumani Camara Over 3.5 3PM @ Sportsbet: no higher rung; John Collins Over 9.5 pts @ Sportsbet: next rung offered (1))"
+      "legs": [
+        "4431736-3pm-4",
+        "5081727-reb-7",
+        "3908845-pts-10"
+      ],
+      "combinedProbability": 0.01720512,
+      "combinedFairPrice": 58.12,
+      "combinedTakeAt": 62.77,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 35.15,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 35.15,
+      "bookieTotals": {
+        "Ladbrokes": 35.15,
+        "Neds": 35.15
+      },
+      "stakeUnits": 0.1,
+      "summary": "Main Play chain: +1 rung where offered (1 stepped @ Ladbrokes)"
     },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "legs": [
+        "4066372-pts-10",
+        "4397424-pts-10"
+      ],
+      "combinedProbability": 0.34962299999999996,
+      "combinedFairPrice": 2.86,
+      "combinedTakeAt": 3.09,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.34,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.34,
+      "bookieTotals": {
+        "Sportsbet": 4.34,
+        "TAB": 3.42,
+        "TABtouch": 4,
+        "Ladbrokes": 3.94,
+        "Neds": 3.94,
+        "PointsBet": 4.02,
+        "Unibet": 3.9,
+        "Betr": 4.21,
+        "Picklebet": 4.23,
+        "Bet Right": 4.23
+      },
+      "cardTier": "radiant",
+      "summary": "Celtics @ Pistons · Value · bookie total $1.5–4",
+      "stakeUnits": 1
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "4065648-q1reb-3",
+        "4903027-q1reb-1"
+      ],
+      "combinedProbability": 0.46233599999999997,
+      "combinedFairPrice": 2.16,
+      "combinedTakeAt": 2.33,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "stakeUnits": 1,
+      "cardTier": "diamond"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
@@ -938,18 +2013,14 @@
       "reason": "No longshot @ one bookie (combo ≥$8, $4.01–$5 per leg, angle legs)"
     },
     {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "Gate: Toumani Camara edge miss at Sportsbet; bookie total 1.90 below $2 (legs: Cedric Coward Over 14.5 pts, Toumani Camara Over 1.5 3PM)",
-      "players": [
-        "Cedric Coward",
-        "Toumani Camara"
-      ]
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: BOS @ DET"
     },
     {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 2 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
     }
   ],
   "whatChanged": [
@@ -998,7 +2069,6 @@
       "firstObservedAt": "2026-12-04T22:15:00.000Z"
     },
     {
-      "playerId": "4431785",
       "playerName": "Scotty Pippen Jr.",
       "teamId": "29",
       "teamName": "Memphis Grizzlies",
@@ -1065,7 +2135,6 @@
       "firstObservedAt": "2026-12-05T01:15:00.000Z"
     },
     {
-      "playerId": "5217746",
       "playerName": "Yang Hansen",
       "teamId": "22",
       "teamName": "Portland Trail Blazers",
@@ -1080,7 +2149,6 @@
       "statusChangedAt": "2026-12-05T01:11:00.000Z"
     },
     {
-      "playerId": "4066211",
       "playerName": "Robert Williams III",
       "teamId": "22",
       "teamName": "Portland Trail Blazers",
@@ -4146,5 +5214,6 @@
       "probability": 0.384,
       "legTier": "bronze"
     }
-  ]
+  ],
+  "filledAt": "2026-12-05T20:28:14.398Z"
 }
