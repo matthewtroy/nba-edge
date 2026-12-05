@@ -17,8 +17,8 @@ import { injuriesForBadges } from "@lib/injury-display";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { PRICES_PENDING_LABEL, slateAwaitingPrices } from "@lib/slate-odds-ui";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
-import { AngleBoard } from "../components/AngleBoard";
 import { BeforeTheNews } from "../components/BeforeTheNews";
+import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
 import { buildAngleFirstContext } from "@lib/angle-first-official";
 
@@ -115,6 +115,17 @@ export function PicksScreen({
     officialSlateDate: data.officialCard?.slateDate,
   });
 
+  const building = shouldShowSlateBuildingScreen({
+    index: data.index,
+    slateDate,
+    todayDate,
+    slateEmpty: !data.picks.length && !data.slate.length,
+    officialCard: data.officialCard,
+    officialInUse: useOfficial,
+    previewSlate: data.previewSlate,
+    nextSlateDate: tomorrowDate,
+  });
+
   const boardData = useMemo(() => {
     const picks = structuredClone(data.picks);
     const ctx = buildAngleFirstContext({ picks, injuries: data.injuries });
@@ -154,33 +165,30 @@ export function PicksScreen({
         firstTabLabel={settledTabLabel}
         className="mb-3"
       />
-      <TomorrowSlateTease
-        index={data.index}
-        slateDate={slateDate}
-        todayDate={todayDate}
-        viewerTodayYmd={viewerTodayYmd}
-        viewerTimeZone={viewerTimeZone}
-        slateEmpty={!data.picks.length && !data.slate.length}
-        slate={data.slate}
-        officialCard={data.officialCard}
-        officialInUse={useOfficial}
-        awaitingPrices={awaitingPrices}
-        onIndexRefreshed={onIndexRefreshed}
-      />
+      {building ? (
+        <TomorrowSlateTease
+          index={data.index}
+          slateDate={slateDate}
+          todayDate={todayDate}
+          viewerTodayYmd={viewerTodayYmd}
+          viewerTimeZone={viewerTimeZone}
+          slateEmpty={!data.picks.length && !data.slate.length}
+          slate={data.slate}
+          officialCard={data.officialCard}
+          officialInUse={useOfficial}
+          previewSlate={data.previewSlate}
+          nextSlateDate={tomorrowDate}
+          awaitingPrices={awaitingPrices}
+          onIndexRefreshed={onIndexRefreshed}
+        />
+      ) : null}
+
+      {!building ? (
+        <>
       <header className="mb-3">
         <h1 className="text-xl font-bold text-white theme-adaptive-title">Picks</h1>
       </header>
       <BeforeTheNews rows={data.beforeTheNews ?? []} />
-
-      <AngleBoard
-        data={boardData}
-        slateDate={slateDate}
-        myBookie={myBookie}
-        onLegTap={onLegTap}
-        reasonsAtTip={reasonsAtTip}
-        pricesPending={awaitingPrices}
-        liveTracking={liveTracking}
-      />
 
       <div
         data-testid="picks-filters"
@@ -293,6 +301,8 @@ export function PicksScreen({
           })}
         </section>
       )}
+        </>
+      ) : null}
     </div>
   );
 }

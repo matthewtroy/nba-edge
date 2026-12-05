@@ -138,6 +138,8 @@ export interface PickLeg {
   probabilityMatchupShadow?: number;
   matchupDeltaPp?: number;
   formGuardExcluded?: boolean;
+  /** Opponent size, pecking discount, etc. — hidden from Picks list, no card reason copy. */
+  negativeRuleExcluded?: boolean;
   seasonAvg?: { pts: number; reb: number; ast: number; threes: number };
   lastFiveAvg?: { pts: number; reb: number; ast: number; threes: number };
   /** Frozen at publish; recompute live only when absent. */

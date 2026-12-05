@@ -2,6 +2,7 @@ import type { Market, MultiBet, PickLeg, SlateGame } from "@lib/types";
 import { filterPicksWithSupportiveReasons } from "@lib/picks-supportive-filter";
 import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { legPriceAtBookie } from "@lib/single-bookie";
+import { legPassesPicksNegativeGate } from "@lib/leg-rules/negative-exclusions";
 import type {
   PicksFilterState,
   PicksSortKey,
@@ -25,6 +26,14 @@ function tipStartMs(leg: PickLeg, slate: SlateGame[]): number {
   const game = slate.find((g) => g.id === leg.gameId);
   if (!game?.startTime) return 0;
   return Date.parse(game.startTime);
+}
+
+function pickLegSortTie(a: PickLeg, b: PickLeg): number {
+  const byName = a.playerName.localeCompare(b.playerName);
+  if (byName) return byName;
+  const byMarket = a.market.localeCompare(b.market);
+  if (byMarket) return byMarket;
+  return a.line - b.line;
 }
 
 export function marketsOnSlate(picks: PickLeg[]): Market[] {
@@ -52,7 +61,11 @@ export function filterAndSortPicks(input: {
 }): PickLeg[] {
   const { picks, slate, multis, myBookie, filters, pricesPending = false } = input;
   const inMulti = multiLegIdSet(multis);
-  let list = [...filterPicksWithSupportiveReasons(picks)];
+  let list = [...filterPicksWithSupportiveReasons(picks)].filter(legPassesPicksNegativeGate);
+
+  if (!pricesPending) {
+    list = list.filter((l) => legPriceAtBookie(l, myBookie) != null);
+  }
 
   if (filters.multi === "inMulti") {
     list = list.filter((l) => inMulti.has(l.id));
@@ -70,22 +83,29 @@ export function filterAndSortPicks(input: {
   const sortKey: PicksSortKey =
     pricesPending && (filters.sort === "edge" || filters.sort === "price") ? "prob" : filters.sort;
   list.sort((a, b) => {
+    let primary = 0;
     switch (sortKey) {
       case "prob":
-        return dir * (a.probability - b.probability);
+        primary = dir * (a.probability - b.probability);
+        break;
       case "price": {
         const pa = legPriceAtBookie(a, myBookie) ?? a.bestPrice ?? 0;
         const pb = legPriceAtBookie(b, myBookie) ?? b.bestPrice ?? 0;
-        return dir * (pa - pb);
+        primary = dir * (pa - pb);
+        break;
       }
       case "l5":
-        return dir * (l5HitRate(a) - l5HitRate(b));
+        primary = dir * (l5HitRate(a) - l5HitRate(b));
+        break;
       case "tip":
-        return dir * (tipStartMs(a, slate) - tipStartMs(b, slate));
+        primary = dir * (tipStartMs(a, slate) - tipStartMs(b, slate));
+        break;
       case "edge":
       default:
-        return dir * (edgeAtBookie(a, myBookie) - edgeAtBookie(b, myBookie));
+        primary = dir * (edgeAtBookie(a, myBookie) - edgeAtBookie(b, myBookie));
     }
+    if (primary !== 0) return primary;
+    return pickLegSortTie(a, b);
   });
   return list;
 }

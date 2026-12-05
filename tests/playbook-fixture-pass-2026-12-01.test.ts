@@ -68,7 +68,9 @@ describe("playbook fixture pass 2026-12-01", () => {
   it("d · Walker Kessler — R7 opponent size (Sengun); reb clash", () => {
     const k = legs(picks, "Walker Kessler", "reb", 10)[0]!;
     const s = legs(picks, "Alperen Sengun", "reb", 7)[0]!;
-    expect(k.reasons?.some((r) => /Sengun|opponent still has size/i.test(r.text))).toBe(true);
+    expect(k.negativeRuleExcluded).toBe(true);
+    expect(k.tags).toContain("Opponent size");
+    expect(k.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
     expect(legsClash(k, s)).toBe(true);
     expect(playbookPlayFromLeg(k)).toBeNull();
   });
@@ -116,7 +118,8 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(leg.tags).toContain("Bookie disagreement");
     expect(leg.tags).toContain("Opponent size");
     expect(legRuleChipFromLeg(leg)).toMatch(/Bookie disagreement/);
-    expect(leg.reasons?.some((r) => /opponent still has size/i.test(r.text))).toBe(true);
+    expect(leg.negativeRuleExcluded).toBe(true);
+    expect(leg.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
   });
 
   it("k · OKC SGM — Best SGM legs no clash", () => {
@@ -179,9 +182,8 @@ describe("playbook fixture pass earlier slates (l)", () => {
     }
     const anyDaniels = picks.filter((p) => p.playerName === "Dyson Daniels" && p.market === "reb");
     for (const leg of anyDaniels.filter((p) => p.line >= 10)) {
-      expect(leg.reasons?.some((r) => /pecking order|discounted/i.test(r.text)) ?? leg.probability < 0.25).toBe(
-        true
-      );
+      expect(leg.negativeRuleExcluded === true || leg.probability < 0.25).toBe(true);
+      expect(leg.reasons?.some((r) => /pecking order|discounted/i.test(r.text))).not.toBe(true);
     }
   });
 

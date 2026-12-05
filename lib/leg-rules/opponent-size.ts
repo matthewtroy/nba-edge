@@ -2,6 +2,7 @@ import type { PickLeg, SlateGame } from "../types.js";
 import { logsForModelRates, projectedMinutes } from "../baseline.js";
 import type { PlayerGameLog } from "../types.js";
 import { positionGroup } from "../minutes-position.js";
+import { markLegNegativeRuleExcluded } from "./negative-exclusions.js";
 
 export const OPPONENT_SIZE_TAG = "Opponent size";
 
@@ -51,7 +52,6 @@ export function applyOpponentSizeRules(input: {
         }
       }
       if (!anchor) continue;
-      const reason = `Opponent still has size (${anchor.name})`;
       for (const leg of legs) {
         if (leg.team !== team || leg.market !== "reb") continue;
         if (leg.line < 3) continue;
@@ -60,9 +60,7 @@ export function applyOpponentSizeRules(input: {
         leg.modelProbability = Math.max(0.03, base - discount);
         leg.probability = Math.max(0.03, (leg.probability ?? base) - discount * 0.85);
         if (!leg.tags.includes(OPPONENT_SIZE_TAG)) leg.tags.push(OPPONENT_SIZE_TAG);
-        if (!leg.reasons?.some((r) => /opponent still has size/i.test(r.text))) {
-          leg.reasons = [...(leg.reasons ?? []), { type: "context", text: reason }];
-        }
+        markLegNegativeRuleExcluded(leg);
       }
     }
   }

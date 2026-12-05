@@ -28,6 +28,8 @@ export function shouldShowSlateBuildingScreen(opts: {
   officialInUse: boolean;
   noGamesToday?: boolean;
   previewSlate?: boolean;
+  /** Date on the viewer’s “next” tab (usually tomorrow’s folder). */
+  nextSlateDate?: string | null;
 }): boolean {
   const {
     index,
@@ -38,11 +40,20 @@ export function shouldShowSlateBuildingScreen(opts: {
     officialInUse,
     noGamesToday,
     previewSlate,
+    nextSlateDate,
   } = opts;
   if (!index) return false;
 
   if (indexSlatePublished(index, slateDate)) {
     return false;
+  }
+
+  if (
+    nextSlateDate &&
+    slateDate === nextSlateDate &&
+    !officialInUse
+  ) {
+    return true;
   }
 
   if (

@@ -124,6 +124,7 @@ export function TodayScreen({
     officialInUse: useOfficial,
     noGamesToday,
     previewSlate: data.previewSlate,
+    nextSlateDate: tomorrowDate,
   });
   const isAdmin = useAdminMode(viewerEmail);
   const adminDraftPreview = adminDraftPreviewActive({
@@ -172,6 +173,7 @@ export function TodayScreen({
           officialInUse={useOfficial}
           noGamesToday={noGamesToday}
           previewSlate={data.previewSlate}
+          nextSlateDate={tomorrowDate}
           onIndexRefreshed={onIndexRefreshed}
         />
       ) : (

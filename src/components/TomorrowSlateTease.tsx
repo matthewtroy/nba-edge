@@ -17,6 +17,7 @@ interface Props {
   officialInUse?: boolean;
   noGamesToday?: boolean;
   previewSlate?: boolean;
+  nextSlateDate?: string | null;
   /** Model legs exist for this slate before its odds: show only the countdown above them. */
   awaitingPrices?: boolean;
   onIndexRefreshed?: (index: DataIndexFile) => void;
@@ -35,6 +36,7 @@ export function TomorrowSlateTease({
   officialInUse = false,
   noGamesToday,
   previewSlate,
+  nextSlateDate,
   awaitingPrices = false,
   onIndexRefreshed,
 }: Props) {
@@ -47,6 +49,7 @@ export function TomorrowSlateTease({
     officialInUse,
     noGamesToday,
     previewSlate,
+    nextSlateDate,
   });
 
   if (!show) return null;

@@ -161,6 +161,7 @@ export function GamesScreen({
     officialCard: data.officialCard,
     officialInUse: useOfficial,
     previewSlate: data.previewSlate,
+    nextSlateDate: tomorrowDate,
   });
   const isAdmin = useAdminMode(viewerEmail);
   const adminDraftPreview = adminDraftPreviewActive({
@@ -207,6 +208,7 @@ export function GamesScreen({
           officialCard={data.officialCard}
           officialInUse={useOfficial}
           previewSlate={data.previewSlate}
+          nextSlateDate={tomorrowDate}
           awaitingPrices={awaitingPrices}
           onIndexRefreshed={onIndexRefreshed}
         />
