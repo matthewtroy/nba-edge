@@ -57,6 +57,10 @@ import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
 import { writeDraftCardBundle } from "../lib/draft-card-write.js";
 import { summarizePricedCoverage, type PricedPlayerDrop } from "../lib/priced-player-coverage.js";
 import { publishSlateAlertLines } from "../lib/publish-slate-alerts.js";
+import {
+  refreshFrozenPickPrices,
+  shouldFreezeOfficialSlatePicks,
+} from "../lib/official-slate-freeze.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -151,12 +155,85 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
 
   ensureTrackingCacheLoaded(input.rootDir, tipDate, players);
 
+  const preOfficialCard = loadOfficialCard(outDir);
+  const freezeOfficialPicks = shouldFreezeOfficialSlatePicks({
+    card: preOfficialCard,
+    tipDate,
+    scoutDraft: input.scoutDraft,
+    publishNow: input.publishNow,
+    speedAtPublish: input.speedAtPublish,
+  });
+
   const priorForNewsPath = path.join(outDir, "injuries.json");
   const hadPriorInjuries = fs.existsSync(priorForNewsPath);
   const priorForNews = hadPriorInjuries
     ? (JSON.parse(fs.readFileSync(priorForNewsPath, "utf8")) as InjuryEntry[])
     : [];
-  const modelRun = runModel({
+  const picksPathEarly = path.join(outDir, "picks.json");
+  const multisPathEarly = path.join(outDir, "multis.json");
+  const priorMetaPath = path.join(outDir, "meta.json");
+  const priorPricedLegs = fs.existsSync(picksPathEarly)
+    ? countPricedPickLegs(
+        JSON.parse(fs.readFileSync(picksPathEarly, "utf8")) as PickLeg[]
+      )
+    : 0;
+
+  let modelRun: ReturnType<typeof runModel>;
+  if (
+    freezeOfficialPicks &&
+    fs.existsSync(picksPathEarly) &&
+    fs.existsSync(multisPathEarly)
+  ) {
+    const frozenPicks = JSON.parse(
+      fs.readFileSync(picksPathEarly, "utf8")
+    ) as PickLeg[];
+    const frozenMultisRaw = JSON.parse(
+      fs.readFileSync(multisPathEarly, "utf8")
+    ) as { bets?: MultiBet[]; notBuilt?: MultiNotBuilt[] };
+    const pricedPicks = refreshFrozenPickPrices(
+      frozenPicks,
+      input.oddsMap,
+      input.allOddsMap,
+      input.oddsPulledAt
+    );
+    const priorMeta = fs.existsSync(priorMetaPath)
+      ? (JSON.parse(fs.readFileSync(priorMetaPath, "utf8")) as MetaJson)
+      : undefined;
+    console.log(
+      `slate bundle: official freeze ${tipDate} — price refresh only (${pricedPicks.length} legs, ${countPricedPickLegs(pricedPicks)} priced)`
+    );
+    modelRun = {
+      picks: pricedPicks,
+      multis: frozenMultisRaw.bets ?? [],
+      multisPayload: {
+        bets: frozenMultisRaw.bets ?? [],
+        notBuilt: frozenMultisRaw.notBuilt ?? [],
+        gateViolations: [],
+      },
+      meta: {
+        lastUpdated: input.now.toISOString(),
+        sources: { ...input.sources },
+        whatChanged: priorMeta?.whatChanged ?? [],
+        oddsLastPulled: input.oddsPulledAt ?? input.cache.lastPulled,
+        slateSize: input.slate.length,
+      },
+      whatChanged: priorMeta?.whatChanged ?? [],
+      modelSanity: {
+        checked: 0,
+        failed: 0,
+        blockRepublish: false,
+        examples: [],
+      },
+      speed: {
+        newsEvents: [],
+        beneficiaries: [],
+        beforeTheNews: [],
+        rampSentences: [],
+        beforeTheNewsTick: false,
+      },
+    };
+  } else {
+    modelRun = runModel({
     rootDir: input.rootDir,
     slate: input.slate,
     injuries,
@@ -176,6 +253,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     teamSeasonPpgByTeamId: input.teamSeasonPpgByTeamId,
     now: input.now,
   });
+  }
 
   let { picks, multis, multisPayload, meta, whatChanged } = modelRun;
   const coverage = summarizePricedCoverage({
@@ -531,7 +609,9 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     JSON.stringify(oddsCoverage, null, 2)
   );
   fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(metaOut, null, 2));
-  writeSpeedFiles(outDir, input.now, modelRun.speed, picksOut);
+  if (!freezeOfficialPicks) {
+    writeSpeedFiles(outDir, input.now, modelRun.speed, picksOut);
+  }
 
   const priced = picksOut.filter(
     (p) =>
@@ -553,6 +633,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     pricedLegCounts: metaOut.pricedLegCounts,
     officialPublished,
     publishTick: publishIntent,
+    priorPricedLegs: freezeOfficialPicks ? priorPricedLegs : undefined,
   })) {
     console.error(line);
     throw new Error(line);

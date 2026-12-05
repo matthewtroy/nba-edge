@@ -1,4 +1,5 @@
 import { countPricedPickLegs } from "./odds-cache-guard.js";
+import { officialPricedLegHalvingLine } from "./official-slate-freeze.js";
 import { isScoutPastPublishCutoff } from "./scout-window.js";
 import type { MetaJson, PickLeg } from "./types.js";
 import type { PricedLegCounts } from "./odds-attach.js";
@@ -13,9 +14,17 @@ export function publishSlateAlertLines(input: {
   pricedLegCounts?: PricedLegCounts;
   officialPublished: boolean;
   publishTick: boolean;
+  priorPricedLegs?: number;
 }): string[] {
-  if (!input.publishTick || input.slateGameCount < 1) return [];
   const lines: string[] = [];
+  const halving = officialPricedLegHalvingLine({
+    tipDate: input.tipDate,
+    priorPriced: input.priorPricedLegs ?? 0,
+    nextPriced: countPricedPickLegs(input.picks),
+    officialPublished: input.officialPublished,
+  });
+  if (halving) lines.push(halving);
+  if (!input.publishTick || input.slateGameCount < 1) return lines;
   const publishDue = isScoutPastPublishCutoff(input.now);
   if (publishDue && !input.officialPublished && !input.meta.officialCard) {
     const draft = input.meta.draftCard?.draft === true;

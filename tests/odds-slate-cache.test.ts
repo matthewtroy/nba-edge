@@ -71,16 +71,16 @@ describe("odds slate cache", () => {
     expect(maps.best.has("damian lillard|pts|20")).toBe(false);
   });
 
-  it("falls back to global odds when per-slate snapshot is missing", () => {
+  it("falls back to global odds when per-slate snapshot is empty", () => {
     const cache: OddsCacheFile = {
       lastPulled: "2026-12-05T05:33:39.645Z",
       oddsMap: {
         "franz wagner|pts|20": { price: 1.9, bookie: "Sportsbet" },
       },
       bySlateDate: {
-        "2026-12-05": {
+        "2026-11-26": {
           lastPulled: "2026-12-04T00:00:00.000Z",
-          oddsMap: { "other|pts|10": { price: 2, bookie: "TAB" } },
+          oddsMap: {},
         },
       },
     };
@@ -89,11 +89,10 @@ describe("odds slate cache", () => {
       "2026-11-26",
       slate,
       ["Franz Wagner"],
-      new Map([["franz wagner", "t1"]]),
-      { allowGlobalFallback: true }
+      new Map([["franz wagner", "t1"]])
     );
     expect(maps.best.has("franz wagner|pts|20")).toBe(true);
-    expect(maps.lastPulled).toBe("2026-12-05T05:33:39.645Z");
+    expect(maps.lastPulled).toBe("2026-12-04T00:00:00.000Z");
   });
 
   it("skip-odds run merges global cache into slate map", () => {

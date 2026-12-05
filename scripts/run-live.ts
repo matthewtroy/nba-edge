@@ -1438,9 +1438,7 @@ export async function runLivePipeline(
   for (const oneSlate of slatesToPublish) {
     const tip = slateTipDateFromGames(oneSlate);
     const slateMaps = tip
-      ? resolveSlateOddsMaps(cache, tip, oneSlate, playerNames, playerTeamIds, {
-          allowGlobalFallback: publishCacheOnly,
-        })
+      ? resolveSlateOddsMaps(cache, tip, oneSlate, playerNames, playerTeamIds)
       : {
           best: pulledOddsExpanded,
           all: allOddsMap,

@@ -77,9 +77,11 @@ export function resolveSlateOddsMaps(
   }
   const snapEmpty =
     snap != null && (!snap.oddsMap || !Object.keys(snap.oddsMap).length);
-  const allowGlobal =
-    opts?.allowGlobalFallback === true || legacyCache || snapEmpty;
-  if (allowGlobal && cache.oddsMap) {
+  const snapHasKeys = snap != null && !snapEmpty;
+  const mergeGlobalGaps =
+    opts?.allowGlobalFallback !== false &&
+    (legacyCache || snapEmpty || snapHasKeys);
+  if (mergeGlobalGaps && cache.oddsMap) {
     for (const [k, v] of Object.entries(filterOddsMapToPlayers(cache.oddsMap, players))) {
       if (!merged.has(k)) merged.set(k, v);
     }
@@ -96,7 +98,7 @@ export function resolveSlateOddsMaps(
   }
 
   const lastPulled =
-    snap?.lastPulled ?? (merged.size && allowGlobal ? cache.lastPulled : undefined);
+    snap?.lastPulled ?? (merged.size && mergeGlobalGaps ? cache.lastPulled : undefined);
   return { best: merged, all, lastPulled };
 }
 
