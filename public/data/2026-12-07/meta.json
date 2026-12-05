@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T19:34:14.165Z",
+  "lastUpdated": "2026-12-05T19:49:19.975Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -48,7 +48,7 @@
   ],
   "modelSanityChecked": 140,
   "modelSanityFailures": 31,
-  "formGuardExcludedCount": 484,
+  "formGuardExcludedCount": 492,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -60,39 +60,39 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
+    "LaMelo Ball out → Jonathan Kuminga boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30PM.pdf",
-    "reportTime": "2026-12-05T19:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_45PM.pdf",
+    "reportTime": "2026-12-05T19:45:00.000Z",
     "rowsParsed": 23,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 477,
-      "priced": 352
+      "total": 484,
+      "priced": 357
     },
     "reb": {
-      "total": 369,
-      "priced": 262
+      "total": 379,
+      "priced": 270
     },
     "ast": {
-      "total": 255,
-      "priced": 168
+      "total": 252,
+      "priced": 166
     },
     "3pm": {
-      "total": 414,
-      "priced": 309
+      "total": 402,
+      "priced": 314
     },
     "q1reb": {
       "total": 79,
       "priced": 0
     },
     "dd": {
-      "total": 86,
+      "total": 87,
       "priced": 85
     },
     "td": {
@@ -101,9 +101,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T19:34:14.285Z",
-    "passCount": 4,
-    "failCount": 4,
+    "ranAt": "2026-12-05T19:49:20.131Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -114,8 +114,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.7 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.7"
       },
       "nyk_hart": {
         "pass": true,
@@ -123,7 +123,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
