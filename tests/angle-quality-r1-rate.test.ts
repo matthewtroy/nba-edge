@@ -58,7 +58,19 @@ describe("R1-rate", () => {
   ) as GameLogCacheFile;
   const peers = peersFromCache(cache);
 
-  it("tags Nurkic ast 7+ from a top centre rate on a ~20 minute cap with p under 70%", () => {
+  it("keeps a line below the quoted mean above 50%", () => {
+    const rate = 0.38;
+    const minutes = 21;
+    const mean = rate * minutes;
+    const ast7 = r1RateOverProbability("ast", 7, rate, minutes);
+    const ast10 = r1RateOverProbability("ast", 10, rate, minutes);
+    expect(mean).toBeGreaterThan(7);
+    expect(ast7).toBeGreaterThan(0.5);
+    expect(ast7).toBeLessThan(0.7);
+    expect(ast10).toBeLessThan(ast7);
+  });
+
+  it("tags Nurkic ast 7+ from a top centre rate on a ~20 minute cap", () => {
     const row = cache[NURKIC]!;
     const assessed = assessR1Rate({
       playerId: NURKIC,
@@ -75,8 +87,10 @@ describe("R1-rate", () => {
     expect(assessed!.projectedMinutes).toBeGreaterThan(18);
     expect(assessed!.projectedMinutes).toBeLessThan(22);
     expect(assessed!.gamesBack).toBe(4);
-    const p = r1RateOverProbability("ast", 7, ast!.shrunkRate, assessed!.projectedMinutes);
-    expect(p).toBeLessThan(0.7);
+    const mean = ast!.perMinute * assessed!.projectedMinutes;
+    const p = r1RateOverProbability("ast", 7, ast!.perMinute, assessed!.projectedMinutes);
+    expect(7).toBeLessThan(mean);
+    expect(p).toBeGreaterThan(0.5);
     expect(p).toBeLessThanOrEqual(0.92);
     const line = assessed!.evidence("ast");
     expect(line).toMatch(

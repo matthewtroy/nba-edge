@@ -597,7 +597,7 @@ export function runModel(input: ModelRunInput): {
       if (r1) {
         ctxAdj.minutes = r1.projectedMinutes;
         for (const stat of r1.stats) {
-          const mean = stat.shrunkRate * r1.projectedMinutes;
+          const mean = stat.perMinute * r1.projectedMinutes;
           if (stat.stat === "pts") ctxAdj.pts = mean;
           else if (stat.stat === "reb") ctxAdj.reb = mean;
           else if (stat.stat === "ast") ctxAdj.ast = mean;
@@ -681,7 +681,7 @@ export function runModel(input: ModelRunInput): {
         for (const leg of newLegs) {
           const stat = r1.stats.find((row) => row.stat === leg.market);
           if (!stat) continue;
-          const mixed = r1RateOverProbability(stat.stat, leg.line, stat.shrunkRate, r1.projectedMinutes);
+          const mixed = r1RateOverProbability(stat.stat, leg.line, stat.perMinute, r1.projectedMinutes);
           const rounded = Math.round(mixed * 1000) / 1000;
           leg.probability = rounded;
           leg.modelProbability = rounded;

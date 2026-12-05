@@ -61,7 +61,7 @@ describe("Q1 Multi 1/game", () => {
       q1Leg("g1b", "g1", "Away", "reb", 1.35),
       q1Leg("g2", "g2", "B", "pts", 1.35),
     ];
-    const { bets, notBuilt } = buildMultis(picks, 3);
+    const { bets, notBuilt } = buildMultis(picks, 8);
     expect(bets.some((b) => b.type === "q1Multi")).toBe(false);
     const row = notBuilt.find((n) => n.type === "q1Multi");
     expect(row?.reason).toMatch(/Only 2 games/);

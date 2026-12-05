@@ -25,7 +25,7 @@ import {
   crossGameExcludedReason,
 } from "./games-tab-sgm.js";
 import type { CrossGameSgmGroup, SlateGame } from "./types.js";
-import { crossGameMultiHasClash, legsClash, multiHasClash } from "./clash.js";
+import { crossGameMultiHasClash, legsClash, multiHasClash, sameGameLegsCompete } from "./clash.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import { clearsMinutesFloor } from "./capped-starter-minutes.js";
 import {
@@ -360,7 +360,7 @@ export function buildMultis(
 
   let boosterBoostedLegs: PickLeg[] | undefined;
   if (main.bet) {
-    const booster = buildBooster(main.bet, pool, catalog, catalogIndex, minEdgeFraction);
+    const booster = buildBooster(main.bet, pool, catalog, catalogIndex, minEdgeFraction, slateSize);
     boosterBoostedLegs = booster.boostedLegs;
     if (booster.bet) {
       multis.push(booster.bet);
@@ -371,7 +371,7 @@ export function buildMultis(
   }
   logHeap("after booster");
 
-  const q1Attempt = buildQ1Multi(byP, q1ExclusionNotes, logsByPlayer);
+  const q1Attempt = buildQ1Multi(byP, q1ExclusionNotes, logsByPlayer, slateSize);
   multis.push(...q1Attempt.bets);
   logHeap("after q1Multi");
 
@@ -394,7 +394,7 @@ export function buildMultis(
   } else notBuilt.push({ type: "boostSgm", label: LABELS.boostSgm, reason: boostSgm.reason });
   logHeap("after boostSgm");
 
-  const longshot = buildLongshot(byP, minEdgeFraction, catalog, catalogIndex);
+  const longshot = buildLongshot(byP, minEdgeFraction, catalog, catalogIndex, slateSize);
   fallbackByType.set("longshot", longshot.candidates);
   if (longshot.bets.length) multis.push(...longshot.bets);
   else notBuilt.push({ type: "longshot", label: LABELS.longshot, reason: longshot.reason });
@@ -569,11 +569,28 @@ function countPerGame(chosen: PickLeg[], gameId: string): number {
   return chosen.filter((l) => l.gameId === gameId).length;
 }
 
+function mainPlaySummary(legs: PickLeg[], bookie: string): string {
+  const sameGame = legs.some((leg, index) =>
+    legs.some((other, otherIndex) => otherIndex > index && other.gameId === leg.gameId)
+  );
+  const base =
+    angleFirstOfficialEnabled() && getAngleFirstContext()
+      ? `${legs.length} legs angle-ranked @ ${bookie}`
+      : `${legs.length} starter main lines`;
+  return sameGame ? `${base} · same-game SGM proxy` : base;
+}
+
+function crossGameMinCovered(slateLength: number): number {
+  if (slateLength > 0 && slateLength <= 4) return 2;
+  return CROSS_SGM_MIN_GAMES;
+}
+
 function canAddToGame(chosen: PickLeg[], leg: PickLeg, slateSize: number): boolean {
   const n = countPerGame(chosen, leg.gameId);
   if (n === 0) return true;
-  if (slateSize <= 3 && n === 1) return true;
-  return false;
+  if (slateSize > 4 || n >= 2) return false;
+  const mate = chosen.find((picked) => picked.gameId === leg.gameId);
+  return mate != null && !sameGameLegsCompete(mate, leg);
 }
 
 function hasQuestionableAnchor(legs: PickLeg[]): boolean {
@@ -888,10 +905,7 @@ function buildMainPlay(
       combinedFairPrice: fair,
       combinedTakeAt: takeAt,
       ...overlayForBookie(best.legs, best.bookie, catalog, index),
-      summary:
-        angleFirstOfficialEnabled() && getAngleFirstContext()
-          ? `${best.legs.length} legs angle-ranked @ ${best.bookie}`
-          : `${best.legs.length} starter main lines`,
+      summary: mainPlaySummary(best.legs, best.bookie),
     },
     reason: "",
   };
@@ -1173,7 +1187,8 @@ function pickBoosterAtBookie(
   choicesByLeg: BoosterLegChoice[][],
   bookie: string,
   shownBookie: string,
-  minEdgeFraction: number
+  minEdgeFraction: number,
+  minStepped: number
 ): { legs: PickLeg[]; stepped: number; combosTried: number } | null {
   let combosTried = 0;
   let best: BoosterComboPick | undefined;
@@ -1182,7 +1197,7 @@ function pickBoosterAtBookie(
     if (chosen.length > BOOSTER_MAX_LEGS) return;
     if (idx >= mainLegs.length) {
       const stepped = steppedFlags.filter(Boolean).length;
-      if (stepped < 2) return;
+      if (stepped < minStepped) return;
       if (multiHasClash(chosen)) return;
       const totalProbe = comboProduct(chosen, bookie);
       if (totalProbe > BOOSTER_COMBINED_MAX + 1e-9) return;
@@ -1214,7 +1229,8 @@ function buildBooster(
   picks: PickLeg[],
   catalog: PickLeg[],
   index: CatalogMarketIndex,
-  minEdgeFraction = DEFAULT_MIN_EDGE
+  minEdgeFraction = DEFAULT_MIN_EDGE,
+  slateSize = 8
 ): { bet: MultiBet | null; reason: string; boostedLegs?: PickLeg[] } {
   const shownBookie = main.buildBookie ?? main.bestBookie;
   if (!shownBookie) {
@@ -1231,6 +1247,7 @@ function buildBooster(
     return { bet: null, reason: "Booster: Main Play leg has Check news" };
   }
 
+  const stepFloors = slateSize <= 4 ? [2, 1] : [2];
   const bookieOrder = [
     shownBookie,
     ...bookiesByCoverage(mainLegs, CARD_FEED_BOOKIES).filter((b) => b !== shownBookie),
@@ -1240,46 +1257,58 @@ function buildBooster(
     | { legs: PickLeg[]; bookie: string; stepped: number; combosTried: number }
     | null = null;
   let totalCombos = 0;
+  let minStepped = stepFloors[stepFloors.length - 1]!;
 
-  for (const bookie of bookieOrder) {
-    const choicesByLeg = mainLegs.map((leg) =>
-      boosterLegChoices(leg, bookie, catalog, index).choices
-    );
-    if (choicesByLeg.some((c) => !c.length)) continue;
-    const picked = pickBoosterAtBookie(
-      mainLegs,
-      choicesByLeg,
-      bookie,
-      shownBookie,
-      minEdgeFraction
-    );
-    if (!picked) continue;
-    totalCombos += picked.combosTried;
-    const total = comboProduct(picked.legs, bookie);
-    const p = combinedProb(picked.legs);
-    const surplus = edgeSurplus(total, 1 / p);
-    if (
-      !best ||
-      betterBoosterCandidate(
-        { surplus, p, total },
-        {
-          surplus: edgeSurplus(
-            comboProduct(best.legs, best.bookie),
-            1 / combinedProb(best.legs)
-          ),
-          p: combinedProb(best.legs),
-          total: comboProduct(best.legs, best.bookie),
-        }
-      )
-    ) {
-      best = { legs: picked.legs, bookie, stepped: picked.stepped, combosTried: picked.combosTried };
+  for (const floor of stepFloors) {
+    minStepped = floor;
+    let roundBest:
+      | { legs: PickLeg[]; bookie: string; stepped: number; combosTried: number }
+      | null = null;
+    for (const bookie of bookieOrder) {
+      const choicesByLeg = mainLegs.map((leg) =>
+        boosterLegChoices(leg, bookie, catalog, index).choices
+      );
+      if (choicesByLeg.some((c) => !c.length)) continue;
+      const picked = pickBoosterAtBookie(
+        mainLegs,
+        choicesByLeg,
+        bookie,
+        shownBookie,
+        minEdgeFraction,
+        floor
+      );
+      if (!picked) continue;
+      totalCombos += picked.combosTried;
+      const total = comboProduct(picked.legs, bookie);
+      const p = combinedProb(picked.legs);
+      const surplus = edgeSurplus(total, 1 / p);
+      if (
+        !roundBest ||
+        betterBoosterCandidate(
+          { surplus, p, total },
+          {
+            surplus: edgeSurplus(
+              comboProduct(roundBest.legs, roundBest.bookie),
+              1 / combinedProb(roundBest.legs)
+            ),
+            p: combinedProb(roundBest.legs),
+            total: comboProduct(roundBest.legs, roundBest.bookie),
+          }
+        )
+      ) {
+        roundBest = { legs: picked.legs, bookie, stepped: picked.stepped, combosTried: picked.combosTried };
+      }
+    }
+    if (roundBest) {
+      best = roundBest;
+      break;
     }
   }
 
   if (!best) {
     const diag = mainLegs.map((leg) => boosterLegDiag(leg, shownBookie, catalog, index));
     const detail = `${totalCombos} leg-combos tried (shown ${shownBookie})`;
-    const reason = `Booster: need ≥2 stepped legs (${detail}; ${diag.join("; ")})`;
+    const reason = `Booster: need ≥${minStepped} stepped legs (${detail}; ${diag.join("; ")})`;
     pushMultiBuildTrace({
       type: "booster",
       eligible: mainLegs.length,
@@ -1454,9 +1483,10 @@ function bestQ1LegPerGame(
 }
 
 function selectQ1MultiLegs(
-  rankedGames: { leg: PickLeg; score: number }[]
+  rankedGames: { leg: PickLeg; score: number }[],
+  minLegs = 3
 ): PickLeg[] | null {
-  if (rankedGames.length < 3) return null;
+  if (rankedGames.length < minLegs) return null;
   const take = Math.min(6, rankedGames.length);
   return rankedGames.slice(0, take).map((r) => r.leg);
 }
@@ -1464,7 +1494,8 @@ function selectQ1MultiLegs(
 function buildQ1Multi(
   picks: PickLeg[],
   q1ExclusionNotes: string[] = [],
-  logsByPlayer?: Map<string, PlayerGameLog[]>
+  logsByPlayer?: Map<string, PlayerGameLog[]>,
+  slateSize = 8
 ): {
   bets: MultiBet[];
   coreNotBuiltReason: string;
@@ -1475,8 +1506,9 @@ function buildQ1Multi(
   );
   const exSuffix = q1ExclusionSuffix(q1ExclusionNotes);
   const coreRanked = bestQ1LegPerGame(q1Pool, MIN_LEG_FAIR, logsByPlayer);
-  const thinPool = `Only ${coreRanked.length} games with Q1 fair ≥${MIN_LEG_FAIR.toFixed(2)} (24+ min, −20pp, need 3–6)`;
-  if (coreRanked.length < 3) {
+  const minQ1Games = slateSize > 0 && slateSize <= 4 ? 2 : 3;
+  const thinPool = `Only ${coreRanked.length} games with Q1 fair ≥${MIN_LEG_FAIR.toFixed(2)} (24+ min, −20pp, need ${minQ1Games}–6)`;
+  if (coreRanked.length < minQ1Games) {
     return {
       bets: [],
       coreNotBuiltReason: thinPool + exSuffix,
@@ -1486,7 +1518,7 @@ function buildQ1Multi(
   const bets: MultiBet[] = [];
   let coreNotBuiltReason = `No Q1 Multi (blend p rank, 1/game, 3–6 legs)${exSuffix}`;
 
-  const core = selectQ1MultiLegs(coreRanked);
+  const core = selectQ1MultiLegs(coreRanked, minQ1Games);
   if (core) {
     bets.push(
       q1MultiFromLegs(
@@ -1584,7 +1616,7 @@ function buildCrossGameSgm(
       maxPoolBookie = bookie;
     }
 
-    const minGames = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
+    const minGames = crossGameMinCovered(slate.length);
     let gamesCovered = 0;
     for (const game of slate) {
       const pool = structural.filter((l) => l.gameId === game.id);
@@ -1663,7 +1695,7 @@ function buildCrossGameSgm(
         missDetail = `; missing @ ${tryBookie}: ${missing.join(", ")}`;
       }
     }
-    const minGamesNote = Math.min(CROSS_SGM_MIN_GAMES, slate.length);
+    const minGamesNote = crossGameMinCovered(slate.length);
     const reason = `No cross-game SGM (fewer than ${minGamesNote} games @ one bookie; pool ${maxPoolBookie}=${maxPool}${missDetail})`;
     pushMultiBuildTrace({
       type: "crossGameSgm",
@@ -1787,7 +1819,9 @@ function buildBoostSgm(
     rangeCandidates: slateGames.length,
     built: bet != null,
     detail: bet
-      ? `${picked!.card.legs.length} legs @ ${picked!.card.bestBookie} $${picked!.card.bestTotal.toFixed(2)} (${picked!.style})`
+      ? picked
+        ? `${picked.card.legs.length} legs @ ${picked.card.bestBookie} $${picked.card.bestTotal.toFixed(2)} (${picked.style})`
+        : `${bet.legs.length} angle legs @ ${bet.bestBookie} $${(bet.bestBookieTotal ?? 0).toFixed(2)}`
       : reason,
   });
   return { bet, reason };
@@ -1823,7 +1857,8 @@ function buildLongshot(
   picks: PickLeg[],
   minEdgeFraction: number,
   catalog: PickLeg[],
-  index: CatalogMarketIndex
+  index: CatalogMarketIndex,
+  slateSize = 8
 ): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
   const pool = picks.filter((l) => {
     if (hasCheckNews(l)) return false;
@@ -1852,7 +1887,8 @@ function buildLongshot(
       byGame.set(priced.gameId, arr);
     }
     const gameIds = [...byGame.keys()];
-    if (gameIds.length < 2) continue;
+    const smallSlate = slateSize > 0 && slateSize <= 4;
+    if (!smallSlate && gameIds.length < 2) continue;
 
     const dfs = (gi: number, chosen: PickLeg[], perGame: Map<string, number>) => {
       if (chosen.length >= 2 && chosen.length <= 4) {
@@ -1860,7 +1896,12 @@ function buildLongshot(
         const comboOk =
           combo >= LONGSHOT_COMBINED_MIN - 1e-9 &&
           combo <= LONGSHOT_LEG_PRICE_MAX ** 2 + 1e-9;
-        if (comboOk && !multiHasClash(chosen)) {
+        const compete = chosen.some((leg, index) =>
+          chosen.some(
+            (other, otherIndex) => otherIndex > index && sameGameLegsCompete(leg, other)
+          )
+        );
+        if (comboOk && !multiHasClash(chosen) && !compete) {
           candidates.push({
             legs: [...chosen],
             bookie,
@@ -1871,15 +1912,21 @@ function buildLongshot(
       }
       if (chosen.length >= 4) return;
       for (let i = gi; i < gameIds.length; i++) {
-        const gid = gameIds[i];
+        const gid = gameIds[i]!;
         if ((perGame.get(gid) ?? 0) >= 2) continue;
         const legs = (byGame.get(gid) ?? []).sort(
           (a, b) => longshotLegScore(b) - longshotLegScore(a)
         );
         for (const leg of legs.slice(0, 6)) {
+          if (chosen.some((picked) => picked.id === leg.id)) continue;
+          const next = [...chosen, leg];
+          if (next.some((item, index) => next.some((other, j) => j > index && sameGameLegsCompete(item, other)))) {
+            continue;
+          }
           const nextMap = new Map(perGame);
           nextMap.set(gid, (nextMap.get(gid) ?? 0) + 1);
-          dfs(i + 1, [...chosen, leg], nextMap);
+          if (smallSlate && (nextMap.get(gid) ?? 0) < 2) dfs(i, next, nextMap);
+          dfs(i + 1, next, nextMap);
         }
       }
     };

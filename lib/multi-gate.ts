@@ -301,6 +301,10 @@ function checkTypeRules(
       issues.push("Best SGM: leg fails starter/main-line eligibility");
     }
     for (const leg of legs) {
+      const angle =
+        (leg.tags ?? []).some((tag) => tag.startsWith("playbook:")) ||
+        (leg.tags ?? []).includes("R1-rate");
+      if (angle) continue;
       if (!clearsMinutesFloor(leg, 24)) {
         issues.push(`Best SGM: ${leg.playerName} projected ${(leg.projectedMinutes ?? 0).toFixed(0)} min (<24)`);
       }
@@ -357,8 +361,10 @@ function checkTypeRules(
             (g) => !g.excludedReason?.startsWith("Not offered")
           ).length
         : byGame.size;
-    if (covered < CROSS_SGM_MIN_GAMES) {
-      issues.push(`Cross-Game: ${covered} games covered (need ${CROSS_SGM_MIN_GAMES}+)`);
+    const slateGames = multi.crossGameGroups?.length ?? byGame.size;
+    const crossNeed = slateGames > 0 && slateGames <= 4 ? 2 : CROSS_SGM_MIN_GAMES;
+    if (covered < crossNeed) {
+      issues.push(`Cross-Game: ${covered} games covered (need ${crossNeed}+)`);
     }
     if (legs.length > CROSS_SGM_MAX_LEGS) {
       issues.push(`Cross-Game: ${legs.length} legs (max ${CROSS_SGM_MAX_LEGS})`);

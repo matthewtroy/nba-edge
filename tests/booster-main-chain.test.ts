@@ -124,7 +124,7 @@ describe("Booster chains from Main Play", () => {
     expect(main).toBeDefined();
     const nb = notBuilt.find((n) => n.type === "booster");
     expect(bets.some((b) => b.type === "booster")).toBe(false);
-    expect(nb?.reason).toMatch(/≥2 stepped legs/);
+    expect(nb?.reason).toMatch(/≥1 stepped legs/);
     expect(nb?.reason).toMatch(/no higher rung/);
     expect(nb?.reason).toMatch(/Ladbrokes/);
   });

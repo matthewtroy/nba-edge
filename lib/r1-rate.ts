@@ -20,7 +20,9 @@ export function duplicateCappedPlayer(legs: PickLeg[]): boolean {
 export const R1_RATE_PROB_CAP = 0.92;
 
 const STEP_PER_GAME = 1.5;
-const SHORT_NIGHT_WEIGHT = 0.4;
+/** Short night is a side draw, not a second copy of the projected minutes. */
+const SHORT_NIGHT_WEIGHT = 0.2;
+const SHORT_NIGHT_MINUTES = 10;
 const MIN_PEER_SAMPLE = 8;
 
 export type R1RateStat = "pts" | "reb" | "ast" | "3pm";
@@ -139,16 +141,19 @@ function overAtMean(stat: R1RateStat, line: number, mean: number): number {
   return probMarketOver(market, mean, line);
 }
 
-/** Cautious over-probability: median minutes, plus a real short-night draw, capped at 92%. */
+/**
+ * Over-probability at the quoted per-minute rate × minutes. A 20% draw at
+ * about 10 minutes is the short night. The rate is not shrunk again here.
+ */
 export function r1RateOverProbability(
   stat: R1RateStat,
   line: number,
-  shrunkRate: number,
+  perMinute: number,
   projectedMinutes: number
 ): number {
-  const shortMinutes = Math.max(8, projectedMinutes * 0.4);
-  const main = overAtMean(stat, line, shrunkRate * projectedMinutes);
-  const short = overAtMean(stat, line, shrunkRate * shortMinutes);
+  const shortMinutes = Math.min(SHORT_NIGHT_MINUTES, Math.max(8, projectedMinutes * 0.5));
+  const main = overAtMean(stat, line, perMinute * projectedMinutes);
+  const short = overAtMean(stat, line, perMinute * shortMinutes);
   const mixed = (1 - SHORT_NIGHT_WEIGHT) * main + SHORT_NIGHT_WEIGHT * short;
   return Math.min(R1_RATE_PROB_CAP, Math.max(0.001, mixed));
 }

@@ -20,9 +20,13 @@ import {
   combinedFairAndTakeAt,
   DEFAULT_MIN_EDGE,
 } from "./multi-combined.js";
-import { overlayForBookie } from "./bookie-edge-pool.js";
+import { asBookieLeg, overlayForBookie } from "./bookie-edge-pool.js";
+import { CARD_FEED_BOOKIES } from "./card-bookie.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
-import { multiHasClash } from "./clash.js";
+import { multiHasClash, sameGameLegsCompete } from "./clash.js";
+import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { R1_RATE_TAG } from "./r1-rate.js";
+import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
 
 /** Default Games tab band for Best SGM (matches preset default 1.5–4). */
 export const BEST_SGM_TAB_ODDS_MIN = GAMES_SGM_PRESETS[0]!.min;
@@ -151,6 +155,81 @@ export function gameSgmCardMatchesBestSgm(
   return card.legs.every((l) => want.has(l.id));
 }
 
+function angleLeg(leg: PickLeg): boolean {
+  return playbookPlayFromLeg(leg) != null || (leg.tags ?? []).includes(R1_RATE_TAG);
+}
+
+function angleComboCompetes(legs: PickLeg[]): boolean {
+  for (let i = 0; i < legs.length; i++) {
+    for (let j = i + 1; j < legs.length; j++) {
+      if (sameGameLegsCompete(legs[i]!, legs[j]!)) return true;
+    }
+  }
+  return multiHasClash(legs);
+}
+
+/** 2–3 non-competing angle legs in one game, priced at one bookie. */
+function angleBestSgm(
+  slate: SlateGame[],
+  picks: PickLeg[],
+  catalog: PickLeg[],
+  index: CatalogMarketIndex,
+  minEdgeFraction: number
+): { bet: MultiBet; reason: string; picked: BestSgmTabCandidate | null } | null {
+  let best: { legs: PickLeg[]; bookie: string; total: number; game: SlateGame } | null = null;
+  for (const game of slate) {
+    const pool = picks.filter((leg) => leg.gameId === game.id && angleLeg(leg));
+    for (const bookie of CARD_FEED_BOOKIES) {
+      const priced = pool
+        .filter((leg) => qualifiesCrossBoostLeg(leg, bookie))
+        .map((leg) => asBookieLeg(leg, bookie, catalog, index))
+        .filter((leg): leg is PickLeg => leg != null)
+        .slice(0, 8);
+      for (let i = 0; i < priced.length; i++) {
+        for (let j = i + 1; j < priced.length; j++) {
+          const sets: PickLeg[][] = [[priced[i]!, priced[j]!]];
+          for (let k = j + 1; k < priced.length; k++) {
+            sets.push([priced[i]!, priced[j]!, priced[k]!]);
+          }
+          for (const chosen of sets) {
+            if (angleComboCompetes(chosen)) continue;
+            const total = chosen.reduce((acc, leg) => acc * (leg.bestPrice ?? 1), 1);
+            if (total + 1e-9 < 2 || total > 15) continue;
+            if (!best || chosen.length > best.legs.length || (chosen.length === best.legs.length && total > best.total)) {
+              best = { legs: chosen, bookie, total, game };
+            }
+          }
+        }
+      }
+    }
+  }
+  if (!best) return null;
+  const p = best.legs.reduce((acc, leg) => acc * leg.probability, 1);
+  const { fair, takeAt } = combinedFairAndTakeAt(best.legs, minEdgeFraction);
+  const away = best.game.awayTeam.split(" ").pop();
+  const home = best.game.homeTeam.split(" ").pop();
+  const band =
+    best.total <= BEST_SGM_TAB_ODDS_MAX
+      ? `${BEST_SGM_TAB_ODDS_MIN}–${BEST_SGM_TAB_ODDS_MAX}`
+      : best.total <= 8
+        ? "$4–8"
+        : "$7–15";
+  return {
+    picked: null,
+    reason: "",
+    bet: {
+      type: "boostSgm",
+      label: "Best SGM",
+      legs: best.legs.map((leg) => leg.id),
+      combinedProbability: p,
+      combinedFairPrice: fair,
+      combinedTakeAt: takeAt,
+      ...overlayForBookie(best.legs, best.bookie, catalog, index),
+      summary: `${away} @ ${home} · angle legs · bookie total ${band}`,
+    },
+  };
+}
+
 export function buildBestSgmMultiFromTab(
   slate: SlateGame[],
   picks: PickLeg[],
@@ -159,6 +238,8 @@ export function buildBestSgmMultiFromTab(
   index: CatalogMarketIndex
 ): { bet: MultiBet | null; reason: string; picked: BestSgmTabCandidate | null } {
   const picked = pickBestSgmFromTab(slate, picks, minEdgeFraction, catalog);
+  const angleBet = picked ? null : angleBestSgm(slate, picks, catalog, index, minEdgeFraction);
+  if (angleBet) return angleBet;
   if (!picked) {
     const n = collectBestSgmTabCandidates(
       slate,

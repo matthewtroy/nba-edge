@@ -87,6 +87,22 @@ export function describeClash(a: PickLeg, b: PickLeg): string {
   return `${a.playerName} ${a.market}${a.line}+ vs ${b.playerName} ${b.market}${b.line}+`;
 }
 
+/**
+ * Same-game pair on a small slate. Scorer points plus a teammate's assists is
+ * fine. The same stat on the same team is not, and neither is a scorer's
+ * points against an opposing rebounder.
+ */
+export function sameGameLegsCompete(a: PickLeg, b: PickLeg): boolean {
+  if (a.id === b.id) return true;
+  if (a.gameId !== b.gameId) return false;
+  if (a.playerId === b.playerId) return true;
+  const family = (market: string) => (market.startsWith("q1") ? market.slice(2) : market);
+  if (family(a.market) === family(b.market) && a.team === b.team) return true;
+  if (isPts(a.market) && isReb(b.market) && a.team !== b.team) return true;
+  if (isPts(b.market) && isReb(a.market) && a.team !== b.team) return true;
+  return false;
+}
+
 /** Same-game SGM (Games tab + Best SGM): narrow rules only — no full multi clash set. */
 export function sameGameSgmLegsClash(a: PickLeg, b: PickLeg): boolean {
   if (a.id === b.id) return true;

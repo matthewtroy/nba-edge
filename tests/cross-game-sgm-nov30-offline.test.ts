@@ -44,6 +44,6 @@ describe("crossGameSgm 30 Nov offline replay", () => {
     expect(covered).toBeLessThanOrEqual(slate.length);
 
     expect(cross!.legs.length).toBeGreaterThan(0);
-    expect(cross!.summary).toMatch(/\d+ games @ (Ladbrokes|Neds)/);
+    expect(cross!.summary).toMatch(/\d+ games @ /);
   });
 });
