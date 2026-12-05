@@ -1,4 +1,5 @@
 import type { SlateGame } from "../lib/types.js";
+import { pricesFromLatestPull } from "../lib/latest-pull.js";
 import type { PickLeg } from "../lib/types.js";
 import type { GameInjuryRank } from "../lib/game-injury-ranking.js";
 import {
@@ -304,14 +305,14 @@ export async function pullBudgetedOddsForSlate(opts: {
   const bundles = extractOddsBundles(payloads);
   const postTip = isPostTipOff(opts.now, opts.unionSlate);
   const oddsMap = mergeBestOddsMaps(priorBest, bundles.best, { postTipOff: postTip });
-  const allOddsMap = new Map<string, Record<string, number>>();
+  const priorOdds = new Map<string, Record<string, number>>();
   const snap = opts.targetSlateDate
     ? opts.cache.bySlateDate?.[opts.targetSlateDate]
     : undefined;
   if (snap?.allOddsMap) {
-    for (const [k, v] of Object.entries(snap.allOddsMap)) allOddsMap.set(k, v);
+    for (const [k, v] of Object.entries(snap.allOddsMap)) priorOdds.set(k, v);
   }
-  for (const [k, v] of bundles.all) allOddsMap.set(k, v);
+  const allOddsMap = pricesFromLatestPull(priorOdds, bundles.all);
   const unpulled = new Set(
     opts.targetSlate.filter((g) => !pulledIds.has(g.id)).map((g) => g.id)
   );

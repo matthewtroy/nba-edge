@@ -8,6 +8,7 @@ import { normalizePlaybookPlayId } from "./play-ids.js";
 import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { freshnessTag, playbookAbsenceFreshnessForCauses } from "./new-absence.js";
 import { establishedAbsenceReasonSuffix } from "./established-absence-copy.js";
+import { R1_RATE_TAG } from "../r1-rate.js";
 
 export const PLAYBOOK_TAG_PREFIX = "playbook:";
 
@@ -119,7 +120,11 @@ export function applyPlaybookToPicks(input: {
 }
 
 export function filterPlaybookPool(picks: PickLeg[]): PickLeg[] {
-  return picks.filter((p) => (p.tags ?? []).some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX)));
+  return picks.filter(
+    (p) =>
+      (p.tags ?? []).some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX)) ||
+      (p.tags ?? []).includes(R1_RATE_TAG)
+  );
 }
 
 export function playbookPlayFromLeg(leg: PickLeg): PlaybookPlayId | null {

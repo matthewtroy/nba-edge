@@ -242,6 +242,7 @@ export async function runLivePipeline(
     republishCard?: boolean;
     forceRepublish?: boolean;
     publishNow?: boolean;
+    now?: Date;
   } = {}
 ): Promise<void> {
   const forceOdds = opts.forceOdds === true;
@@ -281,7 +282,7 @@ export async function runLivePipeline(
     setExperimentalCardRuntimeOverride(true);
   }
   console.log(`runtime experimentalCard=${experimentalCardEnabled()} (file=${runtimeCfg?.experimentalCard ?? false})`);
-  const now = new Date();
+  const now = opts.now ?? new Date();
   const cacheOnly = process.env.NBA_EDGE_CACHE_ONLY === "1";
   const priorIndex = loadDataIndexFile(outDir);
   const sources: Record<string, string> = {

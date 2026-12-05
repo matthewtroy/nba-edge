@@ -1,5 +1,6 @@
 import type { CardTier } from "@lib/card-tier";
 import { bookieShortDisplayName } from "@lib/bookie-display";
+import { formatPullTime } from "@lib/bettable-price";
 
 function formatUnits(units: number): string {
   return `${Number(units.toFixed(2))}u`;
@@ -12,15 +13,18 @@ export function MultiCardHeader({
   bookie,
   stakeUnits,
   cardTier,
+  pulledAt,
 }: {
   title: string;
   total?: number;
   bookie?: string;
   stakeUnits?: number;
   cardTier?: CardTier | null;
+  pulledAt?: string;
 }) {
   const amount =
     total != null && Number.isFinite(total) ? `$${total.toFixed(2)}` : undefined;
+  const pulled = formatPullTime(pulledAt);
 
   return (
     <header
@@ -41,6 +45,7 @@ export function MultiCardHeader({
             <span className="text-white/35 font-normal theme-adaptive-muted">·</span>
             <span className="text-sm text-white/55 theme-adaptive-muted">
               {bookieShortDisplayName(bookie)}
+              {pulled ? ` · ${pulled}` : ""}
             </span>
           </>
         ) : null}

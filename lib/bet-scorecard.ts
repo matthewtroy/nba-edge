@@ -268,6 +268,7 @@ function mean(values: number[]): number | null {
 const EXTRA_BET_LABELS: Record<string, string> = {
   alert: "Alert",
   "R1-ramp": "R1-ramp",
+  "R1-rate": "R1-rate",
 };
 
 function typeLabel(bet: ScorecardBet): string {
@@ -330,6 +331,7 @@ function rowFor(type: string, bets: ScorecardBet[]): ScorecardTypeRow {
 const TYPE_ORDER = [
   "alert",
   "R1-ramp",
+  "R1-rate",
   "mainPlay",
   "doubleUp",
   "booster",
@@ -372,6 +374,39 @@ export function alertScorecardBet(input: {
         ...(input.closePrice != null && input.closePrice > 1
           ? { finalClose: { price: input.closePrice, at: input.closeAt } }
           : {}),
+        result: "pending",
+      },
+    ],
+  };
+}
+
+/** Per-minute cap angles are their own scorecard rows. */
+export function r1RateScorecardBet(input: {
+  slateDate: string;
+  playerName: string;
+  sentence: string;
+  market: string;
+  line: number;
+  bookie: string;
+  price: number;
+  fair: number;
+}): ScorecardBet {
+  return {
+    slateDate: input.slateDate,
+    source: "official",
+    type: "R1-rate",
+    label: input.sentence,
+    bookie: input.bookie,
+    stake: 1,
+    shownPrice: input.price,
+    legs: [
+      {
+        id: `r1-rate-${input.playerName}-${input.market}-${input.line}`,
+        playerName: input.playerName,
+        market: input.market,
+        line: input.line,
+        fairAtPublish: input.fair,
+        publishPrice: input.price,
         result: "pending",
       },
     ],

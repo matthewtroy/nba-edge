@@ -325,6 +325,7 @@ export function MultiCard({
         title={displayTitle}
         total={headerTotal}
         bookie={headerBookie}
+        pulledAt={legs.find((leg) => leg.oddsPulledAt)?.oddsPulledAt}
         stakeUnits={stakeUnits}
         cardTier={displayCardTier}
       />

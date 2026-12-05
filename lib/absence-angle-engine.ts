@@ -17,9 +17,11 @@ import {
   passesAbsenceRotationGate,
   qualifiesStarter,
   seasonUsageShare,
+  type AbsenceRotationContext,
 } from "./starter-eligibility.js";
 import { teammateReturnProbability } from "./role-risk.js";
 import { ABSENCE_ANGLE_THRESHOLDS } from "./absence-angle-config.js";
+import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
 
 const T = ABSENCE_ANGLE_THRESHOLDS;
@@ -45,6 +47,8 @@ export type AbsenceProjectionPlayerMeta = {
   absentLabel: string;
   absentPlayerId?: string;
   reasonSnippet: string;
+  /** False when a low-usage absence did not earn a minutes-driven angle. */
+  quoteOnLegs?: boolean;
   preStats: ProjectedStats;
   engineScore?: number;
   volumeLine?: string;
@@ -481,6 +485,63 @@ export function playsForLifts(
   return [...new Set(out)];
 }
 
+/** Season usage from every played game, including boxscore backfill. */
+function playedUsageVolume(logs: PlayerGameLog[], teamId?: string): number {
+  let volume = 0;
+  for (const game of logs) {
+    if ((game.minutes ?? 0) < 1) continue;
+    const day = (game.date ?? "").slice(0, 10);
+    if (day && day < NBA_SEASON_OPENING_UTC) continue;
+    if (teamId && game.teamId !== teamId) continue;
+    const attempts = (game.fga ?? 0) + 0.44 * (game.fta ?? 0);
+    volume += attempts > 0 ? attempts : (game.pts ?? 0) * 0.45;
+  }
+  return volume;
+}
+
+/** Top 4 on the team, or at least 15% of team usage. */
+export function absentPlayerHighUsage(
+  logs: PlayerGameLog[],
+  ctx?: AbsenceRotationContext
+): boolean {
+  const onThisTeam = !ctx?.teamId || playedUsageVolume(logs, ctx.teamId) > 0;
+  if (!onThisTeam) return true;
+  const self = playedUsageVolume(logs, ctx?.teamId);
+  let team = self;
+  let ahead = 0;
+  for (const mate of ctx?.teammateLogs ?? []) {
+    const volume = playedUsageVolume(mate, ctx?.teamId);
+    team += volume;
+    if (volume > self + 1e-9) ahead += 1;
+  }
+  const share = team > 0 ? self / team : 0;
+  return ahead < 4 || share + 1e-9 >= 0.15;
+}
+
+/**
+ * A low-usage absentee only moves a teammate when minutes rise 4+, the
+ * per-minute rate holds, and the shrunk lift is +3 pts or +1 reb/ast.
+ */
+export function lowUsageMinutesAngle(
+  market: HeadlineStat,
+  without: PlayerGameLog[],
+  baseline: PlayerGameLog[]
+): boolean {
+  if (meanStat(without, "minutes") - meanStat(baseline, "minutes") + 1e-9 < 4) return false;
+  const field = market === "3pm" ? "threes" : market;
+  const rate = (rows: PlayerGameLog[]) => {
+    const mins = rows.reduce((sum, game) => sum + game.minutes, 0);
+    if (mins <= 0) return 0;
+    return rows.reduce((sum, game) => sum + (field === "threes" ? game.threes ?? 0 : game[field]), 0) / mins;
+  };
+  if (rate(without) + 1e-9 < rate(baseline)) return false;
+  const n = Math.min(without.length, baseline.length);
+  if (n <= 0) return false;
+  const shrunk = (meanStat(without, field) - meanStat(baseline, field)) * (n / (n + 5));
+  if (market === "pts") return shrunk + 1e-9 >= 3;
+  return shrunk + 1e-9 >= 1;
+}
+
 export type StatMatchedAngle = {
   play: PlaybookPlayId;
   market: HeadlineStat;
@@ -777,17 +838,33 @@ export function applyTeamAbsenceProjection(
     if (!ranked) continue;
     const primaryAbsentLabel = playerLastName(ranked.injury.playerName);
     const snippet = ranked.headline;
+    const quoteLogs = input.gameLogsByPlayer.get(ranked.injury.playerId) ?? [];
+    const highUsage = absentPlayerHighUsage(quoteLogs, {
+      teamId: p.teamId,
+      teammateLogs: teammateLogsFor(ranked.injury.playerId, p.teamId, input.gameLogsByPlayer),
+    });
+    const quotedStat = headlineAbsenceMarket(snippet);
+    const quoteBaseline =
+      ranked.withGames.length >= LIFT_SAMPLE_MIN
+        ? ranked.withGames
+        : logsForModelRates(tmLogs);
+    const quoteAbsence =
+      highUsage ||
+      (quotedStat != null && lowUsageMinutesAngle(quotedStat, ranked.without, quoteBaseline));
 
     if (!ranked.lifts) {
-      const arr = input.reasons.get(p.id) ?? [];
-      if (!arr.includes(snippet)) arr.unshift(snippet);
-      input.reasons.set(p.id, arr);
+      if (quoteAbsence) {
+        const arr = input.reasons.get(p.id) ?? [];
+        if (!arr.includes(snippet)) arr.unshift(snippet);
+        input.reasons.set(p.id, arr);
+      }
       meta.set(p.id, {
         absenceAdjusted: false,
         withoutSampleGames: ranked.without.length,
         absentLabel: primaryAbsentLabel,
         absentPlayerId: ranked.injury.playerId,
         reasonSnippet: snippet,
+        quoteOnLegs: quoteAbsence,
         preStats: { ...cur },
         volumeLine: snippet,
       });
@@ -852,15 +929,18 @@ export function applyTeamAbsenceProjection(
       Math.abs(projected.ast - preStats.ast) >= 0.4;
 
     if (!moved) {
-      const arr = input.reasons.get(p.id) ?? [];
-      if (!arr.includes(snippet)) arr.unshift(snippet);
-      input.reasons.set(p.id, arr);
+      if (quoteAbsence) {
+        const arr = input.reasons.get(p.id) ?? [];
+        if (!arr.includes(snippet)) arr.unshift(snippet);
+        input.reasons.set(p.id, arr);
+      }
       meta.set(p.id, {
         absenceAdjusted: false,
         withoutSampleGames: without.length,
         absentLabel: primaryAbsentLabel,
         absentPlayerId: ranked.injury.playerId,
         reasonSnippet: snippet,
+        quoteOnLegs: quoteAbsence,
         preStats,
         volumeLine: snippet,
       });
@@ -870,9 +950,11 @@ export function applyTeamAbsenceProjection(
     input.adjusted.set(p.id, projected);
     input.rates.set(p.id, blendedRates);
 
-    const arr = input.reasons.get(p.id) ?? [];
-    if (!arr.includes(snippet)) arr.unshift(snippet);
-    input.reasons.set(p.id, arr);
+    if (quoteAbsence) {
+      const arr = input.reasons.get(p.id) ?? [];
+      if (!arr.includes(snippet)) arr.unshift(snippet);
+      input.reasons.set(p.id, arr);
+    }
 
     meta.set(p.id, {
       absenceAdjusted: true,
@@ -880,6 +962,7 @@ export function applyTeamAbsenceProjection(
       absentLabel: primaryAbsentLabel,
       absentPlayerId: ranked.injury.playerId,
       reasonSnippet: snippet,
+      quoteOnLegs: quoteAbsence,
       preStats,
       engineScore: engineStrengthScore(ranked.lifts),
       volumeLine: snippet,
@@ -929,7 +1012,9 @@ export function applyRankedAbsenceHeadlines(
   metaByPlayer: Map<string, AbsenceProjectionPlayerMeta>
 ): void {
   for (const leg of picks) {
-    const snippet = metaByPlayer.get(leg.playerId)?.reasonSnippet;
+    const meta = metaByPlayer.get(leg.playerId);
+    if (meta?.quoteOnLegs === false) continue;
+    const snippet = meta?.reasonSnippet;
     if (!snippet || absenceHeadlineIsFlat(snippet)) continue;
     const stat = headlineAbsenceMarket(snippet);
     if (stat && leg.market !== stat) continue;
@@ -1021,6 +1106,10 @@ export function detectEngineAbsenceSituations(input: {
       const absentMins = projectedMinutes(logsForModelRates(absentLogs));
       const baseline =
         ranked.withGames.length >= LIFT_SAMPLE_MIN ? ranked.withGames : benLogs;
+      const highUsage = absentPlayerHighUsage(absentLogs, {
+        teamId,
+        teammateLogs: teammateLogsFor(ranked.injury.playerId, teamId, input.logsByPlayer),
+      });
       const angles = statMatchedAngles({
         lifts: ranked.lifts,
         headline: ranked.headline,
@@ -1031,7 +1120,9 @@ export function detectEngineAbsenceSituations(input: {
         absentRebPerMin: absentRates?.reb,
         absentMins,
         withSample: ranked.withGames.length,
-      });
+      }).filter((angle) =>
+        highUsage ? true : lowUsageMinutesAngle(angle.market, ranked.without, baseline)
+      );
       if (!angles.length) continue;
       const benPick = teamPicks.find((p) => p.playerId === benId);
       for (const angle of angles) {

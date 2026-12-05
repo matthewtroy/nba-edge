@@ -7,6 +7,7 @@ import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { bestExactLineAuPriceExBet365 } from "./best-line-bookie.js";
 import { legBestMyBookieQuote, myBookieFeedKeys } from "./my-bookies.js";
 import { DD_ANGLE_TAG, TD_ANGLE_TAG } from "./dd-td-angle.js";
+import { R1_RATE_TAG } from "./r1-rate.js";
 import type { CardLegResult } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
 
@@ -86,7 +87,9 @@ export function freezeValueSingles(picks: PickLeg[]): FrozenValueSingle[] {
   const ranked: { leg: PickLeg; quote: { price: number; bookie: string } }[] = [];
   for (const leg of picks) {
     if (Q1_MARKETS.has(leg.market) || !singlesSupportiveOk(leg)) continue;
-    if (!playbookPlayFromLeg(leg) || !milestoneComponentsOk(leg)) continue;
+    if ((!playbookPlayFromLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) || !milestoneComponentsOk(leg)) {
+      continue;
+    }
     const quote = valueSingleQuote(leg);
     if (!quote) continue;
     const key = `${leg.playerId}:${leg.market}:${leg.line}`;
@@ -101,7 +104,14 @@ export function freezeValueSingles(picks: PickLeg[]): FrozenValueSingle[] {
     const edgeB = b.quote.price / b.leg.fairPrice;
     return edgeB - edgeA;
   });
-  return ranked.slice(0, VALUE_SINGLE_MAX).map(({ leg, quote }) => ({
+  const cappedSeen = new Set<string>();
+  const cappedLimited = ranked.filter(({ leg }) => {
+    if (!(leg.tags ?? []).includes(R1_RATE_TAG)) return true;
+    if (cappedSeen.has(leg.playerId)) return false;
+    cappedSeen.add(leg.playerId);
+    return true;
+  });
+  return cappedLimited.slice(0, VALUE_SINGLE_MAX).map(({ leg, quote }) => ({
     id: leg.id,
     playerId: leg.playerId,
     playerName: leg.playerName,

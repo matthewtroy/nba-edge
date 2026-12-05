@@ -9,6 +9,7 @@ import type { ResultsSlice } from "./results-types.js";
 import {
   alertScorecardBet,
   rampScorecardBet,
+  r1RateScorecardBet,
   type ScorecardBet,
   type ScorecardLeg,
   type ScorecardLegResult,
@@ -219,6 +220,13 @@ export function loadScorecardBets(dataRoot: string): ScorecardBet[] {
       ) ?? [];
     for (const ramp of ramps) {
       bets.push(rampScorecardBet({ slateDate, ...ramp }));
+    }
+    const rates =
+      readJson<{ playerName: string; sentence: string; market: string; line: number; bookie: string; price: number; fair: number }[]>(
+        path.join(dir, "r1-rate-angles.json")
+      ) ?? [];
+    for (const rate of rates) {
+      bets.push(r1RateScorecardBet({ slateDate, ...rate }));
     }
   }
   return bets;

@@ -23,7 +23,7 @@ export function bestFeedMultiQuote(
 ): { bookie: string; total: number } | undefined {
   const pool = catalog ?? legs;
   let best: { bookie: string; total: number } | undefined;
-  for (const bookie of FEED_BOOKIES) {
+  for (const bookie of CARD_FEED_BOOKIES) {
     const total = combinedPriceForBookieWithCatalog(legs, bookie, pool);
     if (total == null) continue;
     if (!best || total > best.total) best = { bookie, total };

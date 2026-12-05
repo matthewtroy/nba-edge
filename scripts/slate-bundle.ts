@@ -617,5 +617,20 @@ function writeSpeedFiles(
     ];
   });
   fs.writeFileSync(path.join(outDir, "ramp-angles.json"), `${JSON.stringify(ramps, null, 2)}\n`);
+  const r1Rates = picks
+    .filter((leg) => leg.tags.includes("R1-rate") && (leg.reasonLine ?? "").includes("Per-minute:"))
+    .map((leg) => {
+      const quote = bestMyBookiePrice(leg);
+      return {
+        playerName: leg.playerName,
+        sentence: (leg.reasonLine ?? "").split(" · ")[0] ?? "",
+        market: leg.market,
+        line: leg.line,
+        bookie: quote?.bookie ?? leg.bestBookie ?? "",
+        price: quote?.price ?? leg.bestPrice ?? leg.fairPrice,
+        fair: leg.fairPrice,
+      };
+    });
+  fs.writeFileSync(path.join(outDir, "r1-rate-angles.json"), `${JSON.stringify(r1Rates, null, 2)}\n`);
   void notifyBreakingAngles(angles);
 }

@@ -22,6 +22,7 @@ import { legTitleShowsLiveDot } from "@lib/live-leg-ui";
 import { classifyLegTier, legTierExplanationLine, normalizeLegTier } from "@lib/leg-tier";
 import { tierLegTitleLineClass } from "@lib/tier-materials";
 import { bookieShortDisplayName } from "@lib/bookie-display";
+import { formatBettablePrice } from "@lib/bettable-price";
 import type { LiveGameBoard } from "@lib/live-source";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
 import type { OfficialLegSnapshot } from "@lib/official-card-time";
@@ -511,6 +512,11 @@ export function LegSheet({
                   >
                     ${displayPrice.toFixed(2)}
                   </p>
+                  {selectedLabel ? (
+                    <p className="text-[11px] text-white/55 mt-1" data-testid="leg-sheet-bettable-price">
+                      {formatBettablePrice(selectedLabel, displayPrice, modelLeg.oddsPulledAt)}
+                    </p>
+                  ) : null}
                   {selectedLabel ? (
                     <p className="text-[11px] text-white/50 mt-2 inline-flex px-2 py-0.5 rounded-full bg-white/[0.06]">
                       {selectedLabel}

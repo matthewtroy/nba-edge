@@ -41,7 +41,10 @@ describe("live angle tags", () => {
     process.env.NBA_EDGE_CACHE_ONLY = "1";
     process.env.SKIP_ODDS_PULL = "1";
     delete process.env.ODDS_API_KEY;
-    await runLivePipeline(REPO, outDir, { skipOfficialPublish: true });
+    await runLivePipeline(REPO, outDir, {
+      skipOfficialPublish: true,
+      now: new Date("2026-12-03T22:00:00.000Z"),
+    });
     const picks = JSON.parse(
       fs.readFileSync(path.join(outDir, "2026-12-04", "picks.json"), "utf8")
     ) as PickLeg[];

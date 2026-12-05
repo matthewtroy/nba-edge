@@ -21,6 +21,7 @@ import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { mainPlayReasonBeyondRankAvg } from "./leg-display.js";
 import { isPriorityAngleLeg } from "./priority-angles.js";
 import { cappedStarterProductionOk } from "./capped-starter-minutes.js";
+import { R1_RATE_TAG } from "./r1-rate.js";
 
 /** Playbook official single-leg decimal band (exact line at shown bookie). */
 export const PLAYBOOK_OFFICIAL_PRICE_MIN = 1.5;
@@ -93,6 +94,7 @@ export function qualifiesPlaybookMainStarterSlot(leg: PickLeg): boolean {
 }
 
 export function legHasPlaybookAngleReason(leg: PickLeg): boolean {
+  if ((leg.tags ?? []).includes(R1_RATE_TAG)) return true;
   if (isPriorityAngleLeg(leg)) return true;
   if (!playbookPlayFromLeg(leg)) return false;
   const reasons = supportiveReasons(normalizeLegReasons(leg.reasons ?? []), leg);
@@ -124,7 +126,9 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
 export function qualifiesPlaybookMainLeg(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
-  if (!playbookAbsencePlay(leg) && !isPriorityAngleLeg(leg)) return false;
+  if (!playbookAbsencePlay(leg) && !isPriorityAngleLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) {
+    return false;
+  }
   const cardOk =
     qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false }) ||
     (cappedStarterProductionOk(leg) &&

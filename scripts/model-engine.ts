@@ -21,7 +21,10 @@ import { logInjuryAngleLegs } from "../lib/injury-angle-log.js";
 import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
 import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
-import { buildLegsForPlayer } from "../lib/pricing.js";
+import { buildLegsForPlayer, fairAndTakeAt } from "../lib/pricing.js";
+import { loadGameLogCache } from "../lib/game-log-cache.js";
+import { assessR1Rate, r1RateOverProbability, R1_RATE_TAG, type R1RateAssessment } from "../lib/r1-rate.js";
+import { filterCardLegsToLatestPull } from "../lib/latest-pull.js";
 import { ensureOfferedBookieCacheLoaded } from "../lib/offered-bookie-lines-node.js";
 import { buildMultis, type MultiBuildResult } from "../lib/multis.js";
 import { logHeap } from "../lib/process-heap.js";
@@ -208,6 +211,28 @@ export function runModel(input: ModelRunInput): {
   }
   const clock = input.now ?? new Date();
   const rampSentenceByPlayer = new Map<string, { playerName: string; sentence: string }>();
+  const r1ByPlayer = new Map<string, R1RateAssessment>();
+  let r1Peers: { id: string; position?: string; teamId?: string; logs: PlayerGameLog[] }[] =
+    input.players.map((p) => ({
+      id: p.id,
+      position: p.position,
+      teamId: p.teamId,
+      logs: p.gameLogs,
+    }));
+  try {
+    const cache = loadGameLogCache(input.rootDir);
+    const fromCache = Object.entries(cache)
+      .filter(([, row]) => row.logs?.length)
+      .map(([id, row]) => ({
+        id,
+        position: row.position,
+        teamId: row.teamId,
+        logs: row.logs,
+      }));
+    if (fromCache.length) r1Peers = fromCache;
+  } catch {
+    /* slate logs still rank a player when the cache is missing */
+  }
   const logsByPlayerAll = new Map(input.players.map((p) => [p.id, p.gameLogs]));
   const teamOfPlayer = new Map(input.players.map((p) => [p.id, p.teamId]));
   const newsEvents = diffNewsEvents({
@@ -377,6 +402,21 @@ export function runModel(input: ModelRunInput): {
     );
     const confirmedStarterIds = useConfirmed ? new Set(storedFive) : null;
     if (confirmedStarterIds) confirmedByTeam.set(teamId, confirmedStarterIds);
+    for (const profile of profiles) {
+      const namedStarter =
+        projectedStarterIds.has(profile.id) || (confirmedStarterIds?.has(profile.id) ?? false);
+      if (!namedStarter) continue;
+      const assessed = assessR1Rate({
+        playerId: profile.id,
+        playerName: profile.name,
+        position: profile.position,
+        teamId: profile.teamId,
+        logs: profile.gameLogs,
+        projectedStarter: true,
+        peers: r1Peers,
+      });
+      if (assessed) r1ByPlayer.set(profile.id, assessed);
+    }
     const oppTeamId =
       teamGame?.homeTeamId === teamId ? teamGame.awayTeamId : teamGame?.homeTeamId;
     const oppProfiles: import("../lib/types.js").PlayerProfile[] | undefined = oppTeamId
@@ -553,6 +593,17 @@ export function runModel(input: ModelRunInput): {
         b2b,
         age: p.age,
       });
+      const r1 = r1ByPlayer.get(p.id);
+      if (r1) {
+        ctxAdj.minutes = r1.projectedMinutes;
+        for (const stat of r1.stats) {
+          const mean = stat.shrunkRate * r1.projectedMinutes;
+          if (stat.stat === "pts") ctxAdj.pts = mean;
+          else if (stat.stat === "reb") ctxAdj.reb = mean;
+          else if (stat.stat === "ast") ctxAdj.ast = mean;
+          else ctxAdj.threes = mean;
+        }
+      }
       projectedByPlayer.set(p.id, ctxAdj);
 
       const playerReasons = [...(reasons.get(p.id) ?? [])];
@@ -626,6 +677,21 @@ export function runModel(input: ModelRunInput): {
           teamSeasonPpg: input.teamSeasonPpgByTeamId?.get(teamId),
         });
       const absenceMeta = absenceMetaByPlayer.get(p.id);
+      if (r1) {
+        for (const leg of newLegs) {
+          const stat = r1.stats.find((row) => row.stat === leg.market);
+          if (!stat) continue;
+          const mixed = r1RateOverProbability(stat.stat, leg.line, stat.shrunkRate, r1.projectedMinutes);
+          const rounded = Math.round(mixed * 1000) / 1000;
+          leg.probability = rounded;
+          leg.modelProbability = rounded;
+          leg.preBlendModelProbability = rounded;
+          const priced = fairAndTakeAt(Math.max(0.001, rounded), minEdge);
+          leg.fairPrice = priced.fair;
+          leg.takeAt = priced.takeAt;
+          leg.projectedMinutes = r1.projectedMinutes;
+        }
+      }
       for (const leg of newLegs) {
         if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;
         if (retCtx?.effects?.length && retCtx.towardWithBlend > 0.3) {
@@ -770,6 +836,18 @@ export function runModel(input: ModelRunInput): {
     if (likelyBeneficiaryIds.has(leg.playerId) && !leg.tags.includes("before-the-news")) {
       leg.tags.push("before-the-news");
     }
+    const r1 = r1ByPlayer.get(leg.playerId);
+    const r1Stat = r1?.stats.find((row) => row.stat === leg.market);
+    if (r1 && r1Stat) {
+      if (!leg.tags.includes(R1_RATE_TAG)) leg.tags.push(R1_RATE_TAG);
+      const sentence = r1.evidence(r1Stat.stat);
+      if (sentence && !leg.reasonLine?.includes("Per-minute:")) {
+        leg.reasonLine = sentence;
+        if (!leg.reasons.some((reason) => reason.text.startsWith("Per-minute:"))) {
+          leg.reasons.unshift({ type: "min", text: sentence });
+        }
+      }
+    }
   }
   for (const leg of eligiblePicks) {
     if (leg.market !== "dd" && leg.market !== "td") continue;
@@ -799,6 +877,10 @@ export function runModel(input: ModelRunInput): {
   let multisPicks = playbookEngineEnabled()
     ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))
     : eligiblePicks.filter(passesFormGuard);
+  multisPicks = filterCardLegsToLatestPull(
+    multisPicks,
+    input.allOddsMap ? new Set(input.allOddsMap.keys()) : undefined
+  );
 
   logHeap("after model pricing");
 

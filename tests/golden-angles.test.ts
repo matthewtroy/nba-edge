@@ -44,10 +44,10 @@ describe("golden absence angle engine", () => {
       logsByPlayer: bundle.logsByPlayer,
     });
 
-    it("tags Ware reb10+ with R2", () => {
+    it("does not tag Ware reb10+ off a low-usage absence", () => {
       const leg = legTag(picks, "Kel'el Ware", "reb", 10);
       expect(leg).toBeTruthy();
-      expect(playbookPlayFromLeg(leg!)).toBe("R2");
+      expect(playbookPlayFromLeg(leg!)).toBeNull();
     });
 
     it("does not tag McCain off a thin or unsampled absence", () => {
@@ -62,21 +62,9 @@ describe("golden absence angle engine", () => {
       expect(playbookPlayFromLeg(leg!)).toBeNull();
     });
 
-    it("tagged legs reach high end of 0–100 strength scale", () => {
+    it("leaves this slate untagged once low-usage absences are dropped", () => {
       const tagged = picks.filter((p) => playbookPlayFromLeg(p));
-      let maxS = 0;
-      for (const leg of tagged) {
-        const s = computeLegStrength({
-          leg,
-          injuries: bundle.injuries,
-          logsByPlayer: bundle.logsByPlayer,
-          ctx,
-          slate: bundle.slate,
-          slateDate: "2026-12-03",
-        }).score;
-        maxS = Math.max(maxS, s);
-      }
-      expect(maxS).toBeGreaterThanOrEqual(50);
+      expect(tagged).toHaveLength(0);
     });
 
     it("Ware reb10+ strength above Burries reb5+", () => {
@@ -160,11 +148,10 @@ describe("golden absence angle engine", () => {
   describe("2026-12-02 Dosunmu pts20+", () => {
     const bundle = loadPlaybookFixture(FIX_1202, "2026-12-02");
     const picks = applyPlaybookFixture(bundle, FIX_1202);
-    it("tags Dosunmu pts20+", () => {
+    it("does not tag Dosunmu pts20+ off a flat line from a low-usage absence", () => {
       const leg = legTag(picks, "Ayo Dosunmu", "pts", 20);
       expect(leg).toBeTruthy();
-      const play = playbookPlayFromLeg(leg!);
-      expect(play === "R1" || play === "R2" || play === "R3" || play === "R4").toBe(true);
+      expect(playbookPlayFromLeg(leg!)).toBeNull();
     });
   });
 

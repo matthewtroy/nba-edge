@@ -2,6 +2,7 @@ import type { PickLeg } from "./types.js";
 import { canonBookiePrices } from "./bookie-totals.js";
 import { bookieShortDisplayName, bookieTieKey, bookieTieRank } from "./bookie-display.js";
 import { legBestMyBookieQuote } from "./my-bookies.js";
+import { formatBettablePrice } from "./bettable-price.js";
 import { AU_BOOKMAKERS } from "./types.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import {
@@ -95,11 +96,11 @@ export function legMeetsExactLineBookieEdge(
   return bookieHighProbMeetsFair(price, fair, leg.probability);
 }
 
-/** Picks row chip: best AU price only (no my-bookie suffix). */
+/** Picks row chip: my-bookie price and the pull time. */
 export function formatBestLineForPicks(leg: PickLeg): string | null {
-  const best = bestLineBookieChip(leg);
-  if (!best) return null;
-  return `Best: $${best.price.toFixed(2)} ${best.label}`;
+  const mine = legBestMyBookieQuote(leg.bookiePrices);
+  if (!mine) return null;
+  return formatBettablePrice(mine.bookie, mine.price, leg.oddsPulledAt);
 }
 
 /** User-facing label: best AU feed price vs best on viewer my-bookies. */

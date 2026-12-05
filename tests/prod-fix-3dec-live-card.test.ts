@@ -114,7 +114,7 @@ describe("3 Dec live card — pipeline proof", () => {
     expect(passesAbsenceRotationGate(fringe)).toBe(false);
     const ware = picks.find((p) => p.playerName === "Kel'el Ware" && p.market === "reb" && p.line === 10);
     expect(ware).toBeTruthy();
-    expect(playbookPlayFromLeg(ware!)).toBe("R2");
+    expect(playbookPlayFromLeg(ware!)).toBeNull();
   });
 
   it("Ware reb rungs share engine strength; pts20+ stars stay untagged", () => {

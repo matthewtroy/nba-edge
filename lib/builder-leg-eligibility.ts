@@ -1,5 +1,6 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "./types.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { R1_RATE_TAG } from "./r1-rate.js";
 import {
   LEG_TIER_STRENGTH_THRESHOLDS,
   legHasWeakAbsence,
@@ -93,7 +94,11 @@ export function qualifiesCardBuilderLeg(
   input?: BuilderLegStrengthContext,
   opts?: { priceVsFair?: boolean }
 ): boolean {
-  if (!playbookPlayFromLeg(leg)) return false;
+  if (!playbookPlayFromLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) return false;
+  if ((leg.tags ?? []).includes(R1_RATE_TAG)) {
+    if (builderLegHasAntiBet(leg)) return false;
+    return builderLegHasMyBookiePrice(leg, bookie);
+  }
   if (legHasWeakAbsence(leg)) return false;
   if (builderLegHasAntiBet(leg)) return false;
   if (!builderLegHasMyBookiePrice(leg, bookie)) return false;

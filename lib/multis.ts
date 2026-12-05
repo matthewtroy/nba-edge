@@ -43,6 +43,7 @@ import {
   playerNamesOnMulti,
 } from "./exposure.js";
 import { bestFeedMultiQuote, CARD_FEED_BOOKIES } from "./card-bookie.js";
+import { duplicateCappedPlayer } from "./r1-rate.js";
 import {
   asBookieLeg,
   asBookieLegOnDemand,
@@ -483,6 +484,7 @@ export function buildMultis(
     for (const cand of candidates) {
       const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
       if (legs.length !== cand.legs.length) continue;
+      if (duplicateCappedPlayer(legs)) continue;
       if (type !== "q1Multi") {
         const clashes =
           type === "crossGameSgm"

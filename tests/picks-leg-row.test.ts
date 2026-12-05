@@ -69,7 +69,7 @@ describe("PickLegRow picks UI", () => {
 
   it("formatBestLineForPicks omits Your best suffix", () => {
     const picksOnly = formatBestLineForPicks(sampleLeg);
-    expect(picksOnly).toMatch(/^Best: \$2\.10 TAB$/);
+    expect(picksOnly).toMatch(/^TAB \$2\.10$/);
     expect(picksOnly).not.toMatch(/Your best/);
   });
 
