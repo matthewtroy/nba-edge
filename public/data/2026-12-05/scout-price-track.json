@@ -2,36 +2,255 @@
   "version": 1,
   "slateDate": "2026-12-05",
   "legs": {
-    "3059318-ast-5": {
-      "legId": "3059318-ast-5",
-      "closePrice": 1.87,
-      "closeAt": "2026-12-04T23:46:07.642Z",
-      "finalClosePrice": 1.87,
-      "finalCloseAt": "2026-12-04T23:46:07.642Z",
+    "4845367-pts-10": {
+      "legId": "4845367-pts-10",
+      "closePrice": 1.09,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.09,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
       "otherBookieClosePrices": [
-        1.8,
-        1.87,
-        1.87,
-        1.8,
-        1.77
+        1.08,
+        1.09,
+        1.07,
+        1.09
+      ],
+      "closeLine": 10
+    },
+    "4845367-pts-15": {
+      "legId": "4845367-pts-15",
+      "closePrice": 1.44,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.44,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.44,
+        1.44,
+        1.35,
+        1.44,
+        1.4,
+        1.38
+      ],
+      "closeLine": 15
+    },
+    "4845367-pts-20": {
+      "legId": "4845367-pts-20",
+      "closePrice": 2.35,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 2.35,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        2.49,
+        2.35,
+        2.25,
+        2.4,
+        2.45,
+        2.35
+      ],
+      "closeLine": 20
+    },
+    "4845367-pts-25": {
+      "legId": "4845367-pts-25",
+      "closePrice": 5,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 5,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        5.2,
+        5,
+        4.5,
+        5,
+        5.75,
+        4.5
+      ],
+      "closeLine": 25
+    },
+    "4845367-pts-30": {
+      "legId": "4845367-pts-30",
+      "closePrice": 15,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 15,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        11,
+        15,
+        12,
+        8
+      ],
+      "closeLine": 30
+    },
+    "4845367-reb-3": {
+      "legId": "4845367-reb-3",
+      "closePrice": 1.08,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.08,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.08,
+        1.08,
+        1.07
+      ],
+      "closeLine": 3
+    },
+    "4845367-reb-5": {
+      "legId": "4845367-reb-5",
+      "closePrice": 1.53,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.53,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.5,
+        1.53,
+        1.45
       ],
       "closeLine": 5
     },
-    "1966-pts-20": {
-      "legId": "1966-pts-20",
-      "closePrice": 2.27,
-      "closeAt": "2026-12-04T23:46:07.642Z",
-      "finalClosePrice": 2.27,
-      "finalCloseAt": "2026-12-04T23:46:07.642Z",
+    "4845367-reb-7": {
+      "legId": "4845367-reb-7",
+      "closePrice": 2.55,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 2.55,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
       "otherBookieClosePrices": [
-        2.05,
-        1.75,
-        2.25,
-        2.35,
-        1.95
+        2.9,
+        2.55,
+        2.8
       ],
-      "closeLine": 20
+      "closeLine": 7
+    },
+    "4845367-reb-10": {
+      "legId": "4845367-reb-10",
+      "closePrice": 7.5,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 7.5,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        8.5,
+        7.5,
+        10,
+        6.5
+      ],
+      "closeLine": 10
+    },
+    "4845367-ast-5": {
+      "legId": "4845367-ast-5",
+      "closePrice": 1.25,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.25,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.22,
+        1.25,
+        1.2
+      ],
+      "closeLine": 5
+    },
+    "4845367-ast-7": {
+      "legId": "4845367-ast-7",
+      "closePrice": 1.94,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.94,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.9,
+        1.94,
+        1.9,
+        1.8
+      ],
+      "closeLine": 7
+    },
+    "4845367-ast-10": {
+      "legId": "4845367-ast-10",
+      "closePrice": 4.4,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 4.4,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        5.2,
+        4.4,
+        5.25,
+        5.25,
+        5.5,
+        5
+      ],
+      "closeLine": 10
+    },
+    "4845367-3pm-1": {
+      "legId": "4845367-3pm-1",
+      "closePrice": 1.09,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.09,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.08,
+        1.09,
+        1.05,
+        1.11,
+        1.11,
+        1.06
+      ],
+      "closeLine": 1
+    },
+    "4845367-3pm-2": {
+      "legId": "4845367-3pm-2",
+      "closePrice": 1.57,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 1.57,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        1.49,
+        1.57,
+        1.45,
+        1.53,
+        1.51,
+        1.48
+      ],
+      "closeLine": 2
+    },
+    "4845367-3pm-3": {
+      "legId": "4845367-3pm-3",
+      "closePrice": 2.55,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 2.55,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        2.5,
+        2.55,
+        2.4,
+        2.5,
+        2.5,
+        2.4
+      ],
+      "closeLine": 3
+    },
+    "4845367-3pm-4": {
+      "legId": "4845367-3pm-4",
+      "closePrice": 4.8,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 4.8,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        5,
+        4.8,
+        4.5,
+        4.75,
+        4.25
+      ],
+      "closeLine": 4
+    },
+    "4845367-3pm-5": {
+      "legId": "4845367-3pm-5",
+      "closePrice": 10,
+      "closeAt": "2026-12-05T01:16:18.178Z",
+      "earlyClosePrice": 10,
+      "earlyCloseAt": "2026-12-05T01:16:18.178Z",
+      "otherBookieClosePrices": [
+        10,
+        10,
+        10,
+        7
+      ],
+      "closeLine": 5
     }
   },
-  "updatedAt": "2026-12-04T23:46:07.642Z"
+  "updatedAt": "2026-12-05T01:16:18.178Z"
 }
