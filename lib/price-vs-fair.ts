@@ -10,13 +10,13 @@ export function priceVsFairTone(
   return "even";
 }
 
+/** Edge badge for rows and cards: `+n% vs fair` (no fair dollar amounts). */
 export function formatPriceVsFair(price: number, fair: number): string {
-  const shown = `$${price.toFixed(2)} · fair $${fair.toFixed(2)}`;
-  const tone = priceVsFairTone(price, fair);
-  if (tone === "even") return `${shown} · at fair`;
-  const pct = Math.round(Math.abs(price / fair - 1) * 100);
-  const side = tone === "over" ? "over fair" : "under fair";
-  return `${shown} · ${pct}% ${side}`;
+  if (!(price > 1) || !(fair > 1)) return "";
+  const pct = Math.round(((price / fair - 1) * 100) * 10) / 10;
+  if (Math.abs(pct) < 0.5) return "at fair";
+  const sign = pct > 0 ? "+" : "";
+  return `${sign}${pct}% vs fair`;
 }
 
 /** Green when the bookie price is over fair, amber when it is under. */

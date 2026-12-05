@@ -63,15 +63,14 @@ describe("leg sheet display helpers", () => {
 });
 
 describe("leg sheet visual layout (source)", () => {
-  it("overview fits 390×844 with tabs: hero → why, last 10 on Stats only", () => {
-    const tabs = legSheetSrc.indexOf('data-testid="leg-sheet-tabs"');
+  it("single scroll: hero → why → stats panel", () => {
+    const scroll = legSheetSrc.indexOf('data-testid="leg-sheet-scroll"');
     const hero = legSheetSrc.indexOf('data-testid="leg-sheet-hero"');
     const why = legSheetSrc.indexOf('data-testid="leg-sheet-why"');
-    expect(tabs).toBeGreaterThan(-1);
-    expect(hero).toBeGreaterThan(tabs);
+    expect(scroll).toBeGreaterThan(-1);
+    expect(hero).toBeGreaterThan(scroll);
     expect(why).toBeGreaterThan(hero);
     expect(legSheetSrc).toContain("LegSheetStats");
-    expect(legSheetSrc).not.toContain('data-testid="leg-sheet-last10"');
     expect(legSheetSrc).toContain("bookieMarketLabel");
     expect(legSheetSrc).toContain('data-testid="leg-sheet-headline"');
     expect(legSheetSrc).toContain('data-testid="leg-sheet-edge-pill"');
@@ -84,7 +83,8 @@ describe("leg sheet visual layout (source)", () => {
     expect(legSheetSrc).toMatch(/sm:max-w-\[560px\]/);
   });
 
-  it("avoids sheet body scroll on phone portrait overview", () => {
+  it("sheet body scrolls on phone portrait", () => {
+    expect(legSheetSrc).toMatch(/overflow-y-auto/);
     expect(legSheetSrc).toMatch(/overflow-x-hidden/);
     expect(legSheetSrc).toMatch(/leg-sheet-panel-390/);
     expect(legSheetSrc).not.toMatch(/leg-sheet-panel-390[\s\S]*overflow-y-auto/);

@@ -661,7 +661,7 @@ describe("item 10: Saturday slate before odds", () => {
     );
     expect(html).toContain("Prices at 9pm");
     expect(html).toContain(`${Math.round(shown[0]!.probability * 100)}%`);
-    expect(html).toContain(`Fair ${shown[0]!.fairPrice.toFixed(2)}`);
+    expect(html).not.toMatch(/Fair \d/);
   });
 
   it("a UTC viewer's second tab is never a past slate", () => {

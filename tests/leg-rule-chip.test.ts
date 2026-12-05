@@ -78,6 +78,6 @@ describe("leg rule chips", () => {
     expect(pickRow).toContain('data-testid="leg-rule-chip"');
     expect(legSheet).not.toContain('data-testid="leg-sheet-rule-chip"');
     expect(legSheet).toContain("leg-sheet-why");
-    expect(legSheet).toContain("leg-sheet-overview");
+    expect(legSheet).toContain("leg-sheet-scroll");
   });
 });

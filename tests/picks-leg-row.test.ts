@@ -64,6 +64,7 @@ describe("PickLegRow picks UI", () => {
     expect(rowSrc).not.toMatch(/Your best/);
     expect(rowSrc).not.toContain("LineMovementBadge");
     expect(rowSrc).not.toContain("legLineMovement");
+    expect(rowSrc).not.toMatch(/Fair \{leg\.fairPrice/);
     expect(rowSrc).toContain("formatBestLineForPicks");
   });
 

@@ -204,7 +204,6 @@ export function PickLegRow({
         ) : (
           <p className="text-[11px] text-white/40">—</p>
         )}
-        <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
         {bestPriceLine ? <BestLineBookieChip label={bestPriceLine} /> : null}
         {pricesPending && (
           <p className={ui.legFair} data-testid="leg-model-prob">

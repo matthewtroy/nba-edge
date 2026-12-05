@@ -148,11 +148,9 @@ describe("leg sheet stats lib", () => {
 });
 
 describe("leg sheet stats UI source", () => {
-  it("uses Overview and Stats tabs; last 10 lives on Stats", () => {
-    expect(legSheet).toContain("leg-sheet-tabs");
-    expect(legSheet).toContain("leg-sheet-tab-stats");
-    expect(legSheet).toContain("leg-sheet-overview");
-    expect(legSheet).not.toContain("leg-sheet-last10");
+  it("single scroll sheet embeds stats; last 10 in LegSheetStats", () => {
+    expect(legSheet).toContain("leg-sheet-scroll");
+    expect(legSheet).not.toContain("leg-sheet-tabs");
     expect(legSheet).toContain("LegSheetStats");
     expect(legSheet).toContain("leg-sheet-panel-390");
     expect(statsUi).toContain("leg-sheet-last10");

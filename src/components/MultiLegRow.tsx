@@ -30,9 +30,8 @@ import { LegLiveGameStatus } from "./LegLiveGameStatus";
 import type { LegSheetOpenContext } from "@lib/leg-sheet-open";
 import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
-import { legLineMovement } from "@lib/clv-leg-display";
-import { LineMovementBadge } from "./LineMovementBadge";
 import { PriceVsFairLine } from "./PriceVsFairLine";
+import { formatPriceVsFair } from "@lib/price-vs-fair";
 
 interface Props {
   leg: PickLeg;
@@ -108,9 +107,9 @@ export function MultiLegRow({
   const marketLabel =
     lineShift ?? leg.feedLineNote ?? bookieMarketLabel(leg.market, leg.line);
   const slateGame = slate?.find((g) => g.id === leg.gameId);
-  const movement =
-    lineMovement && !fairPriceInSlot
-      ? legLineMovement(legSnapshot, leg, clvStore, { shownBookie: bookie })
+  const edgeBadge =
+    price != null && price > 1 && leg.fairPrice > 1 && !fairPriceInSlot
+      ? formatPriceVsFair(price, leg.fairPrice)
       : null;
   return (
     <button
@@ -202,11 +201,10 @@ export function MultiLegRow({
                 not at {bookieShortDisplayName(bookie)}
               </p>
             ) : null}
-            <p className={ui.legFair}>Fair {leg.fairPrice.toFixed(2)}</p>
-            {movement ? (
-              <div className="mt-0.5">
-                <LineMovementBadge badge={movement} />
-              </div>
+            {edgeBadge ? (
+              <p className="text-[10px] font-medium tabular-nums text-white/55 mt-0.5" data-testid="leg-edge-badge">
+                {edgeBadge}
+              </p>
             ) : null}
           </>
         )}

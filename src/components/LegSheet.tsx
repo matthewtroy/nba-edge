@@ -47,8 +47,6 @@ interface Props {
 const SECTION_CARD =
   "rounded-xl border border-white/[0.08] bg-white/[0.02] p-3";
 
-type LegSheetTab = "overview" | "stats";
-
 function defendingTeamIdForLeg(
   leg: PickLeg,
   slateGame: SlateGame | undefined
@@ -139,8 +137,6 @@ export function LegSheet({
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [whyExpanded, setWhyExpanded] = useState(false);
   const [heroPulseKey, setHeroPulseKey] = useState(0);
-  const [sheetTab, setSheetTab] = useState<LegSheetTab>("overview");
-
   const rungs = useMemo(() => (leg ? siblingRungs(catalog, leg) : []), [leg, catalog]);
 
   useEffect(() => {
@@ -149,7 +145,6 @@ export function LegSheet({
     setSelectedBookie(def?.bookie ?? "");
     setDragY(0);
     setWhyExpanded(false);
-    setSheetTab("overview");
     setHeroPulseKey((k) => k + 1);
   }, [leg, quoteBookie]);
 
@@ -320,34 +315,8 @@ export function LegSheet({
         </header>
 
         <div
-          className="flex gap-1 p-0.5 mb-2 shrink-0 rounded-lg bg-white/[0.04] border border-white/[0.06]"
-          role="tablist"
-          aria-label="Leg detail sections"
-          data-testid="leg-sheet-tabs"
-        >
-          {(["overview", "stats"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={sheetTab === tab}
-              data-testid={tab === "overview" ? "leg-sheet-tab-overview" : "leg-sheet-tab-stats"}
-              className={`flex-1 min-h-[40px] rounded-md text-xs font-medium capitalize transition-colors ${
-                sheetTab === tab
-                  ? "bg-white/[0.12] text-white"
-                  : "text-white/45 hover:text-white/70"
-              }`}
-              onClick={() => setSheetTab(tab)}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {sheetTab === "overview" ? (
-        <div
-          className="flex flex-col min-h-0 flex-1 gap-2 overflow-hidden"
-          data-testid="leg-sheet-overview"
+          className="flex flex-col min-h-0 flex-1 gap-2 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1"
+          data-testid="leg-sheet-scroll"
         >
         <section
           className={`${SECTION_CARD} space-y-2 mb-0 shrink-0 leg-sheet-hero-animate`}
@@ -444,7 +413,7 @@ export function LegSheet({
 
         {allWhyLines.length > 0 ? (
           <section
-            className={`${SECTION_CARD} mb-0 min-h-0 flex-1 overflow-hidden`}
+            className={`${SECTION_CARD} mb-0 shrink-0`}
             data-testid="leg-sheet-why"
           >
             <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide mb-1.5">
@@ -478,15 +447,17 @@ export function LegSheet({
           </section>
         ) : null}
 
+        <LegSheetStats leg={leg} modelLeg={modelLeg} defendingTeamId={defendingTeamId} />
+
         {riskLines.length > 0 ? (
           <section
-            className={`${SECTION_CARD} mb-0 shrink-0 overflow-hidden`}
+            className={`${SECTION_CARD} mb-2 shrink-0 overflow-hidden`}
             data-testid="leg-sheet-risks"
           >
             <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide mb-1">
               Risks
             </p>
-            <ul className="space-y-0.5 text-[10px] text-white/45 line-clamp-2">
+            <ul className="space-y-0.5 text-[10px] text-white/45">
               {riskLines.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -494,11 +465,6 @@ export function LegSheet({
           </section>
         ) : null}
         </div>
-        ) : (
-          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1">
-            <LegSheetStats leg={leg} modelLeg={modelLeg} defendingTeamId={defendingTeamId} />
-          </div>
-        )}
       </MotionPanel>
     </MotionOverlay>,
     portalTarget

@@ -60,6 +60,31 @@ export function LegSheetStats({
 
   return (
     <div className="space-y-4" data-testid="leg-sheet-stats-panel">
+      {view.last10.length > 0 ? (
+        <section className={SECTION_CARD} data-testid="leg-sheet-last10">
+          <div className="flex items-baseline justify-between gap-2 mb-3">
+            <p className="text-xs font-medium text-white/50 uppercase tracking-wide">Last 10</p>
+            {lastTenSummary ? (
+              <p className="text-[11px] text-white/45 tabular-nums text-right shrink-0">
+                {lastTenSummary}
+              </p>
+            ) : null}
+          </div>
+          <div
+            className="relative min-h-[220px] sm:min-h-[240px]"
+            style={{ minHeight: `${CHART_PX}px` }}
+          >
+            <LastTenBarChart
+              ticks={view.last10}
+              values={view.last10Vals}
+              opponents={view.last10Opponents}
+              dates={view.last10Dates}
+              line={view.line}
+            />
+          </div>
+        </section>
+      ) : null}
+
       {view.splits.length > 0 ? (
         <section className={SECTION_CARD} data-testid="leg-sheet-stats-splits">
           <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
@@ -137,31 +162,6 @@ export function LegSheetStats({
                 ))}
               </tbody>
             </table>
-          </div>
-        </section>
-      ) : null}
-
-      {view.last10.length > 0 ? (
-        <section className={SECTION_CARD} data-testid="leg-sheet-last10">
-          <div className="flex items-baseline justify-between gap-2 mb-3">
-            <p className="text-xs font-medium text-white/50 uppercase tracking-wide">Last 10</p>
-            {lastTenSummary ? (
-              <p className="text-[11px] text-white/45 tabular-nums text-right shrink-0">
-                {lastTenSummary}
-              </p>
-            ) : null}
-          </div>
-          <div
-            className="relative min-h-[220px] sm:min-h-[240px]"
-            style={{ minHeight: `${CHART_PX}px` }}
-          >
-            <LastTenBarChart
-              ticks={view.last10}
-              values={view.last10Vals}
-              opponents={view.last10Opponents}
-              dates={view.last10Dates}
-              line={view.line}
-            />
           </div>
         </section>
       ) : null}
