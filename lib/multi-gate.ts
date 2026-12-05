@@ -1,5 +1,5 @@
 import type { MultiBet, MultiType, PickLeg } from "./types.js";
-import { crossGameMultiHasClash, multiHasClash } from "./clash.js";
+import { crossGameMultiHasClash, multiHasClash, sameGameLegsCompete } from "./clash.js";
 import { bestEdgeMultiQuote } from "./best-multi-bookie.js";
 import { combinedPriceForBookieWithCatalog } from "./single-bookie.js";
 import {
@@ -20,7 +20,6 @@ import {
 import {
   DOUBLE_UP_MIN,
   DOUBLE_UP_MAX,
-  BOOSTER_MAX_LEGS,
   BOOSTER_COMBINED_MAX,
 } from "./pricing-config.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
@@ -37,7 +36,6 @@ import {
   LONGSHOT_COMBINED_MIN,
   LONGSHOT_LEG_PRICE_MAX,
   LONGSHOT_LEG_PRICE_MIN,
-  PLAYBOOK_MAIN_LEGS_MAX,
   PLAYBOOK_MAIN_LEGS_MIN,
   PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
@@ -215,8 +213,23 @@ function checkTypeRules(
   }
 
   if (type === "mainPlay") {
-    if (legs.length !== PLAYBOOK_MAIN_LEGS_MIN || legs.length > PLAYBOOK_MAIN_LEGS_MAX) {
-      issues.push(`Main Play: ${legs.length} legs (need ${PLAYBOOK_MAIN_LEGS_MIN})`);
+    const perGame = new Map<string, PickLeg[]>();
+    for (const leg of legs) {
+      const arr = perGame.get(leg.gameId) ?? [];
+      arr.push(leg);
+      perGame.set(leg.gameId, arr);
+    }
+    const pairShape =
+      legs.length === 4 &&
+      perGame.size === 2 &&
+      [...perGame.values()].every(
+        (group) => group.length === 2 && !sameGameLegsCompete(group[0]!, group[1]!)
+      );
+    const spreadShape = legs.length === PLAYBOOK_MAIN_LEGS_MIN && perGame.size === legs.length;
+    if (!pairShape && !spreadShape) {
+      issues.push(
+        `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate, or ${PLAYBOOK_MAIN_LEGS_MIN} across games)`
+      );
     }
     const band = bandGateIssue(
       "Main Play",
@@ -275,8 +288,8 @@ function checkTypeRules(
     issues.push("Booster: invalid fair");
   }
   if (type === "booster") {
-    if (legs.length > BOOSTER_MAX_LEGS) {
-      issues.push(`Booster: ${legs.length} legs (max ${BOOSTER_MAX_LEGS})`);
+    if (legs.length > 4) {
+      issues.push(`Booster: ${legs.length} legs (max 4)`);
     }
     const band = bandGateIssue("Booster", shownTotal, buildTotal, 1, BOOSTER_COMBINED_MAX);
     if (band) issues.push(band);

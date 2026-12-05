@@ -1,6 +1,7 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "./types.js";
 import { bestPriceAtMyBookie, myFeedBookies } from "./my-bookies.js";
 import type { NewsBeneficiary } from "./absence-angle-engine.js";
+import { passesAbsenceRotationGate } from "./starter-eligibility.js";
 
 export type LikelyAbsenceReason = "b2b-rest" | "questionable" | "doubtful" | "minutes-limit";
 
@@ -117,8 +118,11 @@ export function likelyAbsences(input: {
   for (const player of input.players) {
     const reasons: LikelyAbsenceReason[] = [];
     const inj = injuryByPlayer.get(player.playerId);
-    if (inj?.status === "Questionable") reasons.push("questionable");
-    if (inj?.status === "Doubtful") reasons.push("doubtful");
+    const rotationOk =
+      !player.logs ||
+      passesAbsenceRotationGate(player.logs, { teamId: player.teamId });
+    if (rotationOk && inj?.status === "Questionable") reasons.push("questionable");
+    if (rotationOk && inj?.status === "Doubtful") reasons.push("doubtful");
     if (player.minutesLimit) reasons.push("minutes-limit");
     if (player.star && player.restedPriorB2B && onSecondNight(input.slate, player.teamId)) {
       reasons.push("b2b-rest");

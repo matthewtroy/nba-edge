@@ -48,18 +48,34 @@ function slate(ids: string[]): SlateGame[] {
 }
 
 describe("small slate builders", () => {
-  it("builds a 3-leg Main Play on a 2-game slate with a non-competing same-game pair", () => {
+  it("builds a 2+2 Main Play on a 2-game slate from non-competing pairs", () => {
     const picks = [
       leg({ id: "a", gameId: "g1", team: "Hawks", playerId: "p1", playerName: "Scorer", market: "pts", line: 20, bestPrice: 1.8, bookiePrices: { Sportsbet: 1.8, TAB: 1.8 } }),
       leg({ id: "b", gameId: "g1", team: "Hawks", playerId: "p2", playerName: "Passer", market: "ast", line: 8, bestPrice: 1.7, bookiePrices: { Sportsbet: 1.7, TAB: 1.7 } }),
       leg({ id: "c", gameId: "g2", team: "Spurs", playerId: "p3", playerName: "Other", market: "reb", line: 8, bestPrice: 1.6, bookiePrices: { Sportsbet: 1.6, TAB: 1.6 } }),
+      leg({ id: "d", gameId: "g2", team: "Spurs", playerId: "p4", playerName: "Mate", market: "ast", line: 6, bestPrice: 1.55, bookiePrices: { Sportsbet: 1.55, TAB: 1.55 } }),
+      leg({
+        id: "more",
+        gameId: "g1",
+        team: "Hawks",
+        playerId: "p5",
+        playerName: "Minutes",
+        market: "pts",
+        line: 15,
+        bestPrice: 2.4,
+        tags: ["Projected starter"],
+        reasons: [{ type: "min", text: "Playing more: 34 min last 5 (28 season)" }],
+        bookiePrices: { Sportsbet: 2.4, TAB: 2.4 },
+      }),
     ];
     expect(sameGameLegsCompete(picks[0]!, picks[1]!)).toBe(false);
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1", "g2"]));
     const main = bets.find((bet) => bet.type === "mainPlay");
-    expect(main?.legs).toEqual(expect.arrayContaining(["a", "b", "c"]));
+    expect(main?.legs).toEqual(expect.arrayContaining(["a", "b", "c", "d"]));
+    expect(main?.legs).toHaveLength(4);
+    expect(main?.legs).not.toContain("more");
     expect(main?.summary).toMatch(/same-game SGM proxy/);
-    expect(main?.bookieTotals?.TAB).toBeCloseTo(1.8 * 1.7 * 1.6, 2);
+    expect(main?.bookieTotals?.TAB).toBeCloseTo(1.8 * 1.7 * 1.6 * 1.55, 2);
   });
 
   it("rejects a competing same-game pair", () => {
@@ -83,6 +99,7 @@ describe("small slate builders", () => {
       leg({ id: "a2", gameId: "g1", team: "Hawks", playerId: "p1", playerName: "Scorer", market: "pts", line: 25, bestPrice: 2.4, fairPrice: 1.9, bookiePrices: { Sportsbet: 2.4 } }),
       leg({ id: "b", gameId: "g1", team: "Hawks", playerId: "p2", playerName: "Passer", market: "ast", line: 8, bestPrice: 1.7, bookiePrices: { Sportsbet: 1.7 } }),
       leg({ id: "c", gameId: "g2", team: "Spurs", playerId: "p3", playerName: "Other", market: "reb", line: 8, bestPrice: 1.6, bookiePrices: { Sportsbet: 1.6 } }),
+      leg({ id: "d", gameId: "g2", team: "Spurs", playerId: "p4", playerName: "Mate", market: "ast", line: 6, bestPrice: 1.55, bookiePrices: { Sportsbet: 1.55 } }),
     ];
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1", "g2"]));
     expect(bets.find((bet) => bet.type === "mainPlay")).toBeDefined();

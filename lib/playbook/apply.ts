@@ -9,6 +9,7 @@ import type { PlaybookPlayId, PlaybookSituation } from "./types.js";
 import { freshnessTag, playbookAbsenceFreshnessForCauses } from "./new-absence.js";
 import { establishedAbsenceReasonSuffix } from "./established-absence-copy.js";
 import { R1_RATE_TAG } from "../r1-rate.js";
+import { leadNamedAngleReason } from "../named-angle-reason.js";
 
 export const PLAYBOOK_TAG_PREFIX = "playbook:";
 
@@ -114,6 +115,10 @@ export function applyPlaybookToPicks(input: {
     } else if (situation && !leg.reasonLine?.includes(situation.headline)) {
       leg.reasonLine = situation.headline;
     }
+    if (situation?.headline && !(leg.reasons ?? []).some((reason) => reason.text === situation.headline)) {
+      leg.reasons = [{ type: "injury", text: situation.headline }, ...(leg.reasons ?? [])];
+    }
+    leadNamedAngleReason(leg);
     playbookPickIds.add(leg.id);
   }
   return { situations, playbookPickIds };

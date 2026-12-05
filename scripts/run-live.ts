@@ -929,11 +929,33 @@ export async function runLivePipeline(
   if (scheduled950 && !publishNowProbeOnly && !fromLive && !skipOddsEnv) {
     pullTrigger = "scheduled_950";
   }
-  const scoutPriorSlate = resolveScoutPriorSlateGames(
+  let scoutPriorSlate = resolveScoutPriorSlateGames(
     outDir,
     scoreboardMerged.length ? scoreboardMerged : unionSlate,
     now
   );
+  if (scoutMode) {
+    const { slateAllFinal } = await import("../lib/scout-slate-status.js");
+    if (!slateAllFinal(scoutPriorSlate)) {
+      try {
+        const { finalsFromNbaScoreboard } = await import("../lib/lineup-refresh.js");
+        const { observeLiveFinals } = await import("../lib/scout-window.js");
+        const res = await fetch(
+          "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+          { headers: { Accept: "application/json", Referer: "https://www.nba.com/" } }
+        );
+        if (res.ok) {
+          scoutPriorSlate = observeLiveFinals(
+            scoutPriorSlate,
+            finalsFromNbaScoreboard(await res.json()),
+            now
+          );
+        }
+      } catch {
+        /* a missing board keeps the stored status; tip+3h only when that status is blank */
+      }
+    }
+  }
   let scoutRunLog: string | undefined;
   let scoutPullSlot = "first";
   const scoutEnvBlock = scoutPipelineEnvBlock({
@@ -973,10 +995,16 @@ export async function runLivePipeline(
             : nextSlateGames;
       let scoutMeta = loadScoutMeta(outDir);
       const propsKnown = scoutMeta.propsPostedForTarget === true;
-      const { scoutSlateOpenedLog, overlayLiveStatus } = await import("../lib/scout-window.js");
-      const scoutPriorLive = overlayLiveStatus(
-        scoutPriorSlate,
-        scoreboardMerged.length ? scoreboardMerged : unionSlate
+      const { scoutSlateOpenedLog, overlayLiveStatus, observeLiveFinals } = await import(
+        "../lib/scout-window.js"
+      );
+      const scoutPriorLive = observeLiveFinals(
+        overlayLiveStatus(
+          scoutPriorSlate,
+          scoreboardMerged.length ? scoreboardMerged : unionSlate
+        ),
+        scoreboardMerged.length ? scoreboardMerged : unionSlate,
+        now
       );
       const openedLine = scoutSlateOpenedLog(scoutPriorLive, now);
       if (openedLine) console.log(openedLine);

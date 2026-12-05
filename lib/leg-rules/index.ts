@@ -63,6 +63,8 @@ export function sanitizePlaybookTagsAfterRules(
       }
     }
     const play = playbookPlayFromLeg(leg);
+    const absenceNamed = / out:/i.test(leg.reasonLine ?? "");
+    if (absenceNamed) continue;
     if (play !== "R2" || leg.market !== "reb" || !logsByPlayer) continue;
     if (
       !leg.tags.includes(BOOKIE_DISAGREEMENT_TAG) ||

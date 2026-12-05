@@ -126,7 +126,7 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
 export function qualifiesPlaybookMainLeg(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
-  if (!playbookAbsencePlay(leg) && !isPriorityAngleLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) {
+  if (!playbookAbsencePlay(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) {
     return false;
   }
   const cardOk =

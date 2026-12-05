@@ -5,6 +5,7 @@ import { isOutOrDoubtful } from "./injury-match.js";
 import { playerLastName } from "./player-last-name.js";
 import type { PickLeg as PickLegType } from "./types.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import { leadNamedAngleReason } from "./named-angle-reason.js";
 import {
   consecutiveMissedFromPlayerLog,
   consecutiveTeamGamesMissed,
@@ -1013,19 +1014,37 @@ export function applyRankedAbsenceHeadlines(
 ): void {
   for (const leg of picks) {
     const meta = metaByPlayer.get(leg.playerId);
-    if (meta?.quoteOnLegs === false) continue;
+    const named =
+      / out:/i.test(leg.reasonLine ?? "") ||
+      (leg.reasons ?? []).some((reason) => / out:/i.test(typeof reason === "string" ? reason : reason.text));
+    if (meta?.quoteOnLegs === false && !named) continue;
     const snippet = meta?.reasonSnippet;
     if (!snippet || absenceHeadlineIsFlat(snippet)) continue;
     const stat = headlineAbsenceMarket(snippet);
     if (stat && leg.market !== stat) continue;
-    if (leg.reasonLine?.includes(snippet)) continue;
+    const playForStat =
+      stat === "reb" ? "R2" : stat === "ast" ? "R4" : stat === "pts" || stat === "3pm" ? "R3" : null;
+    if (
+      playForStat &&
+      !(leg.tags ?? []).some((tag) => tag.startsWith(`${PLAYBOOK_TAG_PREFIX}R`))
+    ) {
+      leg.tags = [...(leg.tags ?? []), `${PLAYBOOK_TAG_PREFIX}${playForStat}`];
+    }
+    if (leg.reasonLine?.includes(snippet)) {
+      leadNamedAngleReason(leg);
+      continue;
+    }
     const absent = snippet.split(" out:")[0];
-    if (absent && leg.reasonLine?.includes(`${absent} out`)) continue;
+    if (absent && leg.reasonLine?.includes(`${absent} out`)) {
+      leadNamedAngleReason(leg);
+      continue;
+    }
     leg.reasonLine = snippet;
     const already = (leg.reasons ?? []).some((r) => (typeof r === "string" ? r : r.text) === snippet);
     if (!already) {
       leg.reasons = [{ type: "injury" as const, text: snippet }, ...(leg.reasons ?? [])].slice(0, 5);
     }
+    leadNamedAngleReason(leg);
   }
 }
 
@@ -1317,12 +1336,15 @@ export function rankNewsBeneficiaries(input: {
     projectedStarter: boolean;
   }[];
   logsByPlayer: Map<string, PlayerGameLog[]>;
+  /** Before the news: 3 games with and 3 without, stat-matched, no 28-minute floor. */
+  statMatchedOnly?: boolean;
 }): NewsBeneficiary[] {
   const ranked: NewsBeneficiary[] = [];
   for (const mate of input.teammates) {
     if (mate.playerId === input.absentId) continue;
-    const role =
-      mate.projectedStarter || mate.projectedMinutes + 1e-9 >= NEWS_BENEFICIARY_MIN_MINUTES;
+    const role = input.statMatchedOnly
+      ? isRotationRelevantForAbsenceAngle(mate.logs)
+      : mate.projectedStarter || mate.projectedMinutes + 1e-9 >= NEWS_BENEFICIARY_MIN_MINUTES;
     if (!role) continue;
     const samples = absenceSamples(mate.logs, input.absentId, input.logsByPlayer);
     if (!samples) continue;
@@ -1332,6 +1354,18 @@ export function rankNewsBeneficiaries(input: {
       logsByPlayer: input.logsByPlayer,
       playerId: mate.playerId,
     });
+    const matched = input.statMatchedOnly
+      ? statMatchedAngles({
+          lifts,
+          headline: "",
+          without: samples.without,
+          baseline: samples.with,
+          absentName: input.absentName,
+          beneficiaryName: mate.playerName,
+          withSample: samples.with.length,
+        })
+      : [];
+    if (input.statMatchedOnly && !matched.length) continue;
     const shrunkMin = (lifts?.min ?? 0) * liftShrinkWeight(samples.without.length);
     const usageShare = seasonUsageShare(mate.logs, {
       teammateLogs: input.teammates
@@ -1362,9 +1396,40 @@ export function rankNewsBeneficiaries(input: {
       reb,
       fg3a,
       rankScore: score,
-      evidence: `${input.absentName} out: ${mate.playerName} ${pts.toFixed(1)} pts, ${minutes.toFixed(0)} min in ${samples.without.length} games without him`,
+      evidence:
+        matched[0]?.headline ??
+        `${input.absentName} out: ${mate.playerName} ${pts.toFixed(1)} pts, ${minutes.toFixed(0)} min in ${samples.without.length} games without him`,
     });
   }
   ranked.sort((a, b) => b.rankScore - a.rankScore || b.pts - a.pts);
-  return ranked.slice(0, 3);
+  if (ranked.length || !input.statMatchedOnly) return ranked.slice(0, 3);
+  const last = input.absentName.split(" ").pop() ?? input.absentName;
+  const projected = input.teammates
+    .filter((mate) => mate.playerId !== input.absentId && isRotationRelevantForAbsenceAngle(mate.logs))
+    .map((mate) => {
+      const played = mate.logs.filter((game) => (game.minutes ?? 0) >= 1);
+      const pts = played.length ? played.reduce((sum, game) => sum + game.pts, 0) / played.length : 0;
+      const minutes = played.length
+        ? played.reduce((sum, game) => sum + game.minutes, 0) / played.length
+        : 0;
+      return { mate, pts, minutes };
+    })
+    .sort((a, b) => b.pts - a.pts)
+    .slice(0, 3);
+  return projected.map(({ mate, pts, minutes }) => ({
+    playerId: mate.playerId,
+    playerName: mate.playerName,
+    projectedStarter: mate.projectedStarter,
+    projectedMinutes: mate.projectedMinutes,
+    withoutGames: 0,
+    withGames: mate.logs.length,
+    minutes,
+    usage: 0,
+    pts,
+    ast: 0,
+    reb: 0,
+    fg3a: 0,
+    rankScore: pts,
+    evidence: `If ${last} sits: ${mate.playerName} ${pts.toFixed(1)} pts/game, ${minutes.toFixed(0)} min`,
+  }));
 }

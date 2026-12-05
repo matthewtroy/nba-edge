@@ -50,6 +50,7 @@ import { teamGamesChronological } from "../lib/teammate-log-absence.js";
 import { returnFromInjuryRamp, RAMP_TAG } from "../lib/return-ramp.js";
 import { diffNewsEvents, type NewsEvent } from "../lib/news-events.js";
 import { rankNewsBeneficiaries, type NewsBeneficiary } from "../lib/absence-angle-engine.js";
+import { leadNamedAngleReason } from "../lib/named-angle-reason.js";
 import {
   isLikelyAbsenceTick,
   likelyAbsences,
@@ -268,8 +269,7 @@ export function runModel(input: ModelRunInput): {
   }
   const newsBeneficiaryIds = new Set(newsBeneficiaries.map((b) => b.playerId));
   const beforeTheNewsTick = isLikelyAbsenceTick(clock, input.speedTick);
-  const beforeTheNews: LikelyAbsence[] = beforeTheNewsTick
-    ? likelyAbsences({
+  const beforeTheNews: LikelyAbsence[] = likelyAbsences({
         slate: input.slate,
         injuries: input.injuries,
         players: input.players.map((p) => {
@@ -297,8 +297,13 @@ export function runModel(input: ModelRunInput): {
         beneficiariesFor: (playerId) => {
           const player = input.players.find((p) => p.id === playerId);
           if (!player) return [];
+          const sitting = new Set(
+            input.injuries
+              .filter((row) => row.status === "Out" || row.status === "Doubtful")
+              .map((row) => row.playerId)
+          );
           const teammates = input.players
-            .filter((p) => p.teamId === player.teamId)
+            .filter((p) => p.teamId === player.teamId && !sitting.has(p.id))
             .map((p) => {
               const mins = projectedMinutes(p.gameLogs);
               return {
@@ -314,10 +319,10 @@ export function runModel(input: ModelRunInput): {
             absentName: player.name,
             teammates,
             logsByPlayer: logsByPlayerAll,
+            statMatchedOnly: true,
           });
         },
-      })
-    : [];
+      });
   const likelyBeneficiaryIds = new Set(
     beforeTheNews.flatMap((row) => row.beneficiaries.map((b) => b.playerId))
   );
@@ -848,6 +853,7 @@ export function runModel(input: ModelRunInput): {
         }
       }
     }
+    leadNamedAngleReason(leg);
   }
   for (const leg of eligiblePicks) {
     if (leg.market !== "dd" && leg.market !== "td") continue;

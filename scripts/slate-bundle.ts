@@ -594,12 +594,10 @@ function writeSpeedFiles(
       };
     }),
   }));
-  if (speed.beforeTheNewsTick) {
-    fs.writeFileSync(
-      path.join(outDir, "before-the-news.json"),
-      `${JSON.stringify(before, null, 2)}\n`
-    );
-  }
+  fs.writeFileSync(
+    path.join(outDir, "before-the-news.json"),
+    `${JSON.stringify(before, null, 2)}\n`
+  );
   const ramps = speed.rampSentences.flatMap((row) => {
     const leg = picks.find((p) => p.playerId === row.playerId && p.tags.includes("R1-ramp"));
     if (!leg) return [];

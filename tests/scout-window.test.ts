@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isScoutWindowOpen,
   isScoutWindowSydney,
+  observeLiveFinals,
   scoutSlateOpenedLog,
   scoutWindowOpenAt,
   scoutWindowOpenAtSydney,
@@ -66,12 +67,31 @@ describe("scout window", () => {
     expect(isScoutWindowOpen(tickAfter, noStatus)).toBe(false);
   });
 
+  it("stays closed after tip+3h when a game still has a non-final status", () => {
+    const prior = [baseGame("g1", "2026-12-02T06:00:00.000Z", "live")];
+    const afterFallback = new Date("2026-12-02T10:00:00.000Z");
+    expect(isScoutWindowOpen(afterFallback, prior)).toBe(false);
+  });
+
   it("opens at last tip+3h when finals unknown", () => {
-    const prior = [baseGame("g1", "2026-12-02T06:00:00.000Z", "scheduled")];
+    const prior = [baseGame("g1", "2026-12-02T06:00:00.000Z", "")];
     const openAt = scoutWindowOpenAt(prior);
     expect(openAt.toISOString()).toBe(new Date("2026-12-02T09:00:00.000Z").toISOString());
     expect(isScoutWindowOpen(new Date("2026-12-02T08:59:00.000Z"), prior)).toBe(false);
     expect(isScoutWindowOpen(new Date("2026-12-02T09:01:00.000Z"), prior)).toBe(true);
+  });
+
+  it("opens on the tick a live board marks the last game final", () => {
+    const prior = [baseGame("g1", "2026-12-05T02:30:00.000Z", "live")];
+    const seen = new Date("2026-12-05T04:45:00.000Z");
+    const stamped = observeLiveFinals(
+      prior,
+      [{ id: "g1", homeTeamId: "1", awayTeamId: "2", status: "final" }],
+      seen
+    );
+    expect(isScoutWindowOpen(new Date("2026-12-05T04:44:00.000Z"), stamped)).toBe(false);
+    expect(isScoutWindowOpen(seen, stamped)).toBe(true);
+    expect(scoutWindowOpenAt(stamped).toISOString()).toBe(seen.toISOString());
   });
 
   it("legacy scoutWindowOpenAtSydney alias accepts prior slate", () => {

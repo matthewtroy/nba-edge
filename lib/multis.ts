@@ -238,7 +238,7 @@ function legStrengthFromSignals(leg: PickLeg): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Angle strength first, then price ÷ fair. Strength is scaled so it always wins the tie-break. */
+/** Angle strength first. Price ÷ fair only separates equal strength. */
 function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
   let strength = 0;
   let priceVsFair = 0;
@@ -249,7 +249,7 @@ function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
     const fair = edgeFairPrice(leg);
     priceVsFair += fair > 1 ? price / fair : 0;
   }
-  return priorityAngleCount(legs) * 1_000_000 + strength * 1000 + priceVsFair;
+  return strength * 1000 + priceVsFair;
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
@@ -585,6 +585,27 @@ function crossGameMinCovered(slateLength: number): number {
   return CROSS_SGM_MIN_GAMES;
 }
 
+function mainPlayLegNeed(slateSize: number): { min: number; max: number } {
+  if (slateSize > 0 && slateSize <= 4) return { min: 4, max: 4 };
+  return { min: PLAYBOOK_MAIN_LEGS_MIN, max: PLAYBOOK_MAIN_LEGS_MAX };
+}
+
+/** Two games, two non-competing legs each. */
+function smallSlateMainShape(chosen: PickLeg[]): boolean {
+  const counts = new Map<string, number>();
+  for (const leg of chosen) counts.set(leg.gameId, (counts.get(leg.gameId) ?? 0) + 1);
+  if (counts.size !== 2) return false;
+  for (const n of counts.values()) if (n !== 2) return false;
+  for (let i = 0; i < chosen.length; i++) {
+    for (let j = i + 1; j < chosen.length; j++) {
+      if (chosen[i]!.gameId === chosen[j]!.gameId && sameGameLegsCompete(chosen[i]!, chosen[j]!)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 function canAddToGame(chosen: PickLeg[], leg: PickLeg, slateSize: number): boolean {
   const n = countPerGame(chosen, leg.gameId);
   if (n === 0) return true;
@@ -814,8 +835,9 @@ function buildMainPlay(
       playbookOfficial?: boolean;
     }
   ): { bet: MultiBet | null; reason: string } => {
-  if (eligible.length < PLAYBOOK_MAIN_LEGS_MIN) {
-    const reason = `Only ${eligible.length} legs meet Main Play rules (need ${PLAYBOOK_MAIN_LEGS_MIN}; angle, $1.50+, strength then price vs fair)`;
+  const needLegs = search.minLegs ?? mainPlayLegNeed(slateSize).min;
+  if (eligible.length < needLegs) {
+    const reason = `Only ${eligible.length} legs meet Main Play rules (need ${needLegs}; named angle, $1.50+, strength then price vs fair)`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -848,7 +870,7 @@ function buildMainPlay(
       maxEdgePool = pool.length;
       maxEdgeBookie = bookie;
     }
-    if (pool.length < PLAYBOOK_MAIN_LEGS_MIN) continue;
+    if (pool.length < needLegs) continue;
     const found = findMainPlaySubset(pool, slateSize, bookie, search);
     maxRange = Math.max(maxRange, found.rangeCandidates);
     maxClash = Math.max(maxClash, found.clashCandidates);
@@ -866,11 +888,11 @@ function buildMainPlay(
 
   if (!best) {
     const reason =
-      maxEdgePool < PLAYBOOK_MAIN_LEGS_MIN
-        ? `Fewer than ${PLAYBOOK_MAIN_LEGS_MIN} Main Play legs at any bookie (best ${maxEdgeBookie}=${maxEdgePool}; each leg $1.50+)`
+      maxEdgePool < needLegs
+        ? `Fewer than ${needLegs} Main Play legs at any bookie (best ${maxEdgeBookie}=${maxEdgePool}; each leg $1.50+)`
         : bestShortfall
           ? `Main Play combo shortfall: ${bestShortfall}`
-          : `No ${PLAYBOOK_MAIN_LEGS_MIN}-leg Main Play at one bookie (each leg $1.50+, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}, no clashes; pool best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
+          : `No ${needLegs}-leg Main Play at one bookie (each leg $1.50+, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}, no clashes; pool best ${maxEdgeBookie}=${maxEdgePool}, range-cands ${maxRange})`;
     pushMultiBuildTrace({
       type: "mainPlay",
       eligible: eligible.length,
@@ -912,8 +934,10 @@ function buildMainPlay(
   };
 
   const structural = picks.filter((l) => qualifiesPlaybookMainStructural(l));
+  const legNeed = mainPlayLegNeed(slateSize);
   const playbookSearch = {
-    maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
+    minLegs: legNeed.min,
+    maxLegs: legNeed.max,
     playbookOfficial: true as const,
     requireEdge: false as const,
   };
@@ -930,11 +954,16 @@ function buildMainPlay(
       ...(opts?.minLegs != null ? { minLegs: opts.minLegs } : {}),
     });
 
-  const out = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
+  const four = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
+    minLegs: legNeed.min,
+    maxLegs: legNeed.max,
+  });
+  if (four.bet || slateSize > 4) return { ...four, confluenceRelaxed: false };
+  const three = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
     minLegs: PLAYBOOK_MAIN_LEGS_MIN,
     maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
   });
-  return { ...out, confluenceRelaxed: false };
+  return { ...three, confluenceRelaxed: false };
 }
 
 function findMainPlaySubset(
@@ -990,6 +1019,7 @@ function findMainPlaySubset(
   const consider = (chosen: PickLeg[]) => {
     const depth = chosen.length;
     if (depth < minLegs || depth > maxLegs) return;
+    if (minLegs >= 4 && slateSize > 0 && slateSize <= 4 && !smallSlateMainShape(chosen)) return;
     const combo = comboProduct(chosen, bookie);
     const minT = search?.minTotal ?? MAIN_PLAY_COMBINED_MIN;
     const maxT = search?.maxTotal ?? MAIN_PLAY_COMBINED_MAX;
@@ -1051,7 +1081,8 @@ function findMainPlaySubset(
     if (depth >= maxLegs) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
-        if (!canAddToGame(chosen, leg, slateSize)) continue;
+        const addSlate = minLegs >= 4 ? slateSize : Math.max(slateSize, 5);
+        if (!canAddToGame(chosen, leg, addSlate)) continue;
         const next = [...chosen, leg];
         if (threesCount(next) > 1) continue;
         if (multiHasClash(next)) continue;
@@ -1194,7 +1225,7 @@ function pickBoosterAtBookie(
   let best: BoosterComboPick | undefined;
 
   const dfs = (idx: number, chosen: PickLeg[], steppedFlags: boolean[]) => {
-    if (chosen.length > BOOSTER_MAX_LEGS) return;
+    if (chosen.length > Math.max(BOOSTER_MAX_LEGS, mainLegs.length)) return;
     if (idx >= mainLegs.length) {
       const stepped = steppedFlags.filter(Boolean).length;
       if (stepped < minStepped) return;

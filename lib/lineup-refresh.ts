@@ -48,11 +48,38 @@ function nbaTeamId(espnTeamId: string): number | undefined {
   return ESPN_TO_NBA_TEAM[espnTeamId];
 }
 
-function espnTeamForNba(nbaId: number): string | undefined {
+export function espnTeamForNba(nbaId: number): string | undefined {
   for (const [espn, nba] of Object.entries(ESPN_TO_NBA_TEAM)) {
     if (nba === nbaId) return espn;
   }
   return undefined;
+}
+
+/** NBA.com live scoreboard games that are final, keyed back to ESPN team ids. */
+export function finalsFromNbaScoreboard(
+  board: unknown
+): { id: string; homeTeamId: string; awayTeamId: string; status: string }[] {
+  const games =
+    (board as { scoreboard?: { games?: Record<string, unknown>[] } } | null)?.scoreboard?.games ??
+    [];
+  const out: { id: string; homeTeamId: string; awayTeamId: string; status: string }[] = [];
+  for (const game of games) {
+    const statusNum = Number(game.gameStatus ?? 0);
+    const text = String(game.gameStatusText ?? "");
+    if (statusNum !== 3 && !/final/i.test(text)) continue;
+    const homeNba = Number((game.homeTeam as { teamId?: number } | undefined)?.teamId);
+    const awayNba = Number((game.awayTeam as { teamId?: number } | undefined)?.teamId);
+    const homeTeamId = espnTeamForNba(homeNba);
+    const awayTeamId = espnTeamForNba(awayNba);
+    if (!homeTeamId || !awayTeamId) continue;
+    out.push({
+      id: String(game.gameId ?? ""),
+      homeTeamId,
+      awayTeamId,
+      status: "final",
+    });
+  }
+  return out;
 }
 
 async function fetchJson(url: string): Promise<unknown | null> {
