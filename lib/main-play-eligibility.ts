@@ -56,6 +56,7 @@ export function isSgmMainLine(market: Market, line: number): boolean {
   if (market === "reb") return line >= 5;
   if (market === "ast") return line >= 5;
   if (market === "3pm") return line >= 1;
+  if (market === "dd" || market === "td") return line >= 1;
   return false;
 }
 

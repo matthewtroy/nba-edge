@@ -1,4 +1,4 @@
-import type { InjuryEntry } from "./types.js";
+import type { InjuryEntry, SlateGame } from "./types.js";
 import { normalizePlayerName } from "./player-names.js";
 import { buildRosterIndex, type RosterIndex } from "./injury-match.js";
 import { injuryEntryRecencyMs, newerInjuryEntry } from "./injury-report-time.js";
@@ -86,6 +86,42 @@ export function dedupeInjurySlateRows(
     map.set(key, prev ? pickMergedRow(normalized, prev) : normalized);
   }
   return [...map.values()];
+}
+
+/**
+ * Keep a row when its team id or team name is on the slate.
+ * ESPN ids are strings ("2" is Boston). An NBA id still matches by team name.
+ */
+export function attachInjuriesToSlate(
+  injuries: InjuryEntry[],
+  slate: SlateGame[]
+): InjuryEntry[] {
+  const byId = new Map<string, { id: string; name: string; gameId: string }>();
+  const byName = new Map<string, { id: string; name: string; gameId: string }>();
+  for (const game of slate) {
+    for (const [id, name] of [
+      [game.homeTeamId, game.homeTeam],
+      [game.awayTeamId, game.awayTeam],
+    ] as const) {
+      const slot = { id: String(id), name, gameId: game.id };
+      byId.set(String(id), slot);
+      byName.set(name.trim().toLowerCase(), slot);
+    }
+  }
+  const out: InjuryEntry[] = [];
+  for (const row of injuries) {
+    const slot =
+      byId.get(String(row.teamId ?? "")) ??
+      byName.get((row.teamName ?? "").trim().toLowerCase());
+    if (!slot) continue;
+    out.push({
+      ...row,
+      teamId: slot.id,
+      teamName: slot.name || row.teamName,
+      gameId: slot.gameId,
+    });
+  }
+  return out;
 }
 
 /** Idempotent merge for sweeps: same output on repeated application. */

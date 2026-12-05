@@ -147,6 +147,7 @@ import {
   forwardSlateMetadataFromGames,
 } from "../lib/index-forward-scan.js";
 import { nextPublishAtAfterOfficialRun } from "../lib/index-publish-at.js";
+import { publishReadsCacheOnly } from "../lib/publish-odds-source.js";
 import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import {
   countPricedLegsByMarket,
@@ -849,7 +850,12 @@ export async function runLivePipeline(
     publishCheckedAt?: string;
   };
   let publishVisibility: PublishVisibility | undefined;
-  if (publishNow && nextSlateGamesEarly.length && apiKey) {
+  const publishCacheOnly = publishReadsCacheOnly({
+    publishNow,
+    scheduled950,
+    missedPublishSafety,
+  });
+  if (!publishCacheOnly && publishNow && nextSlateGamesEarly.length && apiKey) {
     const probe = await runPublishNowProbe(apiKey, nextSlateGamesEarly);
     if (probe.remaining != null) {
       cache.creditsRemaining = probe.remaining;
@@ -872,7 +878,7 @@ export async function runLivePipeline(
         publishCheckedAt: checkedAt,
       };
     }
-  } else if (publishNow && !apiKey) {
+  } else if (!publishCacheOnly && publishNow && !apiKey) {
     console.log("publish_now skipped: no ODDS_API_KEY");
     publishNowProbeOnly = true;
   }
@@ -1089,6 +1095,7 @@ export async function runLivePipeline(
     });
   }
   if (skipOddsEnv && pullTrigger !== "pretip") pullTrigger = null;
+  if (publishCacheOnly) pullTrigger = null;
 
   const eveningSydney = sydneyHour(now) >= 21 && sydneyHour(now) < 22;
   if (eveningSydney && !forceOdds && !fromLive && !publishNow) {
@@ -1298,7 +1305,7 @@ export async function runLivePipeline(
   const dueProps = dueMissingPropGames(cache.missingPropGames, now).filter(
     (g) => !pulledPropPayloads.has(g.gameId)
   );
-  if (apiKey && dueProps.length && !fromLive) {
+  if (apiKey && dueProps.length && !fromLive && !publishCacheOnly) {
     const byId = new Map(unionSlate.map((g) => [g.id, g]));
     const games = dueProps.map((g) => byId.get(g.gameId)).filter((g): g is NonNullable<typeof g> => Boolean(g));
     try {
@@ -1414,6 +1421,8 @@ export async function runLivePipeline(
   } catch (e) {
     console.warn("h2h season logs:", e instanceof Error ? e.message : e);
   }
+
+  atomicWriteJsonSync(oddsCachePath, cache);
 
   const indexEntries: import("../lib/data-index.js").DataIndexDateEntry[] = [];
   let todayPicks: ReturnType<typeof runModel>["picks"] = [];

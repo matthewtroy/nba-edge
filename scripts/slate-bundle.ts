@@ -24,7 +24,8 @@ import {
 import { resolveOddsLastPulled } from "../lib/odds-pull-meta.js";
 import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import { countPricedLegsByMarket, coverageAttachWarnings } from "../lib/odds-attach.js";
-import { slateTeamIds, slateTipDateFromGames } from "../lib/slate-today.js";
+import { slateTipDateFromGames } from "../lib/slate-today.js";
+import { attachInjuriesToSlate } from "../lib/injury-slate-merge.js";
 import type { OddsCacheFile } from "../lib/odds-cache-file.js";
 import { gameOddsLabelsForUnpulled, gameOddsPriceAge } from "../lib/unpulled-odds.js";
 import { evaluateOfficialPublishGate } from "../lib/official-card-gate.js";
@@ -140,9 +141,8 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   const outDir = slateDataDir(input.rootOutDir, tipDate);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const teams = slateTeamIds(input.slate);
   let injuries = mergeInjuriesReportTime(
-    input.injuriesAll.filter((i) => teams.has(i.teamId))
+    attachInjuriesToSlate(input.injuriesAll, input.slate)
   );
   const players = filterPlayersForSlate(input.playersAll, input.slate);
   const rosterIds = new Set([...input.rosterIds].filter((id) => players.some((p) => p.id === id)));

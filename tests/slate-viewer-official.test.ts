@@ -63,7 +63,7 @@ describe("slate viewer official vs building", () => {
     ).toBe(true);
   });
 
-  it("publish_now sets nextPublishAt to actual publish time", () => {
+  it("publish_now sets nextPublishAt to the following 9:50pm Sydney", () => {
     const now = new Date("2026-11-27T10:15:00.000Z");
     const base = buildDataIndex(
       [{ ...officialEntry("2026-11-28"), status: "draft", statusLabel: "Draft" }],
@@ -78,6 +78,6 @@ describe("slate viewer official vs building", () => {
         entries: [officialEntry("2026-11-28")],
       }
     );
-    expect(patched.nextPublishAt).toBe(now.toISOString());
+    expect(patched.nextPublishAt).toBe("2026-11-27T10:50:00.000Z");
   });
 });

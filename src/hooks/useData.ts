@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { mergeViewerBundleOnRefresh } from "@lib/viewer-bundle-freeze";
 import { freezeInjuriesAtTip } from "@lib/injury-tip-freeze";
 import { mergeInjuriesReportTime } from "@lib/injury-tip-freeze";
-import { dedupeInjurySlateRows } from "@lib/injury-slate-merge";
+import { attachInjuriesToSlate, dedupeInjurySlateRows } from "@lib/injury-slate-merge";
 import type {
   SlateGame,
   InjuryEntry,
@@ -214,7 +214,9 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           let slateOut = slate;
           let picksOut = picks;
           let multisOut = bets;
-          let injuriesOut = dedupeInjurySlateRows(mergeInjuriesReportTime(injuries));
+          let injuriesOut = dedupeInjurySlateRows(
+            mergeInjuriesReportTime(attachInjuriesToSlate(injuries, slate))
+          );
           if (
             prev &&
             prev.date === date &&

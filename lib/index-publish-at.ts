@@ -1,7 +1,8 @@
 import type { DataIndexDateEntry } from "./data-index.js";
 import type { DataIndexFile } from "./data-index.js";
+import { nextSydneyPublishIso } from "./index-schedule.js";
 
-/** After publish_now / republish_card, index nextPublishAt reflects actual publish time. */
+/** After publish, the next card is the following 9:50pm Sydney, not the instant of this publish. */
 export function nextPublishAtAfterOfficialRun(
   index: DataIndexFile,
   now: Date,
@@ -10,5 +11,5 @@ export function nextPublishAtAfterOfficialRun(
   if (!opts.publishNow && !opts.republishCard) return index;
   const published = opts.entries.some((e) => e.status === "official");
   if (!published) return index;
-  return { ...index, nextPublishAt: now.toISOString() };
+  return { ...index, nextPublishAt: nextSydneyPublishIso(now) };
 }

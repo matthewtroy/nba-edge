@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DataIndexFile } from "@lib/data-index";
 import { resolveSlateTabDates, slateTabDateAllowed } from "@lib/slate-tab-dates";
+import { picksFolderUntilNextPublish } from "@lib/slate-building-mode";
 import {
   localDateFromIso,
   viewerTimeZone,
@@ -57,7 +58,11 @@ export function useSlateDate(index: DataIndexFile | null) {
     return resolveSlateTabDates(index, new Date(), timeZone);
   }, [index, timeZone, clock]);
 
-  const defaultPick = viewerSegment.today || index?.defaultDate || "";
+  const defaultPick =
+    (index ? picksFolderUntilNextPublish(index) : null) ||
+    viewerSegment.today ||
+    index?.defaultDate ||
+    "";
 
   const [date, setDateState] = useState(defaultPick);
 

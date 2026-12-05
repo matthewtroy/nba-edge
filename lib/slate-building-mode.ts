@@ -3,6 +3,22 @@ import type { OfficialCardFile } from "./official-card-time.js";
 import { isForwardPreviewSlate } from "./slate-preview.js";
 import { indexSlatePublished } from "./slate-viewer-official.js";
 
+const PUBLISHED_FOR_GAME_DAY = new Set(["official", "locked_at_tip"]);
+
+/** Published card stays the Picks slate until the next 9:50pm Sydney (`nextPublishAt`). */
+export function picksFolderUntilNextPublish(
+  index: DataIndexFile | null | undefined,
+  now = new Date()
+): string | null {
+  if (!index?.nextPublishAt) return null;
+  const nextMs = Date.parse(index.nextPublishAt);
+  if (!Number.isFinite(nextMs) || now.getTime() >= nextMs) return null;
+  const published = index.dates
+    .filter((d) => PUBLISHED_FOR_GAME_DAY.has(d.status))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return published.length ? published[published.length - 1]!.date : null;
+}
+
 export function shouldShowSlateBuildingScreen(opts: {
   index: DataIndexFile | null;
   slateDate: string;
