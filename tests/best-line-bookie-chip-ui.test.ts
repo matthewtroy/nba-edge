@@ -21,12 +21,15 @@ describe("best line bookie chip UI", () => {
     ).toContain('data-testid="best-line-bookie-chip"');
   });
 
-  it("LegSheet uses bookie dropdown from legSheetBookieOptions", () => {
+  it("LegSheet uses one BestLineBookieChip and inline bookie select", () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/components/LegSheet.tsx"),
       "utf8"
     );
     expect(src).toContain("legSheetBookieOptions");
-    expect(src).toContain("leg-sheet-prices");
+    expect(src).toContain("BestLineBookieChip");
+    expect(src).toContain("leg-sheet-bookie-select");
+    expect(src).not.toContain("leg-sheet-prices");
+    expect(src).not.toContain("leg-sheet-bettable-price");
   });
 });

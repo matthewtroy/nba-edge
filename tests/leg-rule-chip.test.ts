@@ -74,9 +74,10 @@ describe("leg rule chips", () => {
     if (cls.priceOnly) expect(legAngleRuleChip(cls)).toBe("No angle · price only");
   });
 
-  it("PickLegRow and LegSheet expose rule chip test ids", () => {
+  it("PickLegRow shows rule chip; LegSheet overview omits playbook line", () => {
     expect(pickRow).toContain('data-testid="leg-rule-chip"');
-    expect(legSheet).toContain('data-testid="leg-sheet-rule-chip"');
+    expect(legSheet).not.toContain('data-testid="leg-sheet-rule-chip"');
     expect(legSheet).toContain("leg-sheet-why");
+    expect(legSheet).toContain("leg-sheet-overview");
   });
 });

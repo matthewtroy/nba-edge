@@ -63,24 +63,29 @@ describe("leg sheet display helpers", () => {
 });
 
 describe("leg sheet visual layout (source)", () => {
-  it("sections appear hero → why → last 10 → prices", () => {
+  it("overview fits 390×844: hero → last 10 → why, edge pill only", () => {
     const hero = legSheetSrc.indexOf('data-testid="leg-sheet-hero"');
-    const why = legSheetSrc.indexOf('data-testid="leg-sheet-why"');
     const last10 = legSheetSrc.indexOf('data-testid="leg-sheet-last10"');
-    const prices = legSheetSrc.indexOf('data-testid="leg-sheet-prices"');
+    const why = legSheetSrc.indexOf('data-testid="leg-sheet-why"');
     expect(hero).toBeGreaterThan(-1);
-    expect(why).toBeGreaterThan(hero);
-    expect(last10).toBeGreaterThan(why);
-    expect(prices).toBeGreaterThan(last10);
+    expect(last10).toBeGreaterThan(hero);
+    expect(why).toBeGreaterThan(last10);
     expect(legSheetSrc).toContain("bookieMarketLabel");
     expect(legSheetSrc).toContain('data-testid="leg-sheet-headline"');
-    expect(legSheetSrc).toContain("sticky");
+    expect(legSheetSrc).toContain('data-testid="leg-sheet-edge-pill"');
+    expect(legSheetSrc).toContain("BestLineBookieChip");
+    expect(legSheetSrc).not.toContain("PriceVsFairLine");
+    expect(legSheetSrc).not.toContain("LineMovementBadge");
+    expect(legSheetSrc).not.toContain("leg-sheet-tier-line");
+    expect(legSheetSrc).not.toContain("leg-sheet-rule-chip");
+    expect(legSheetSrc).toContain("leg-sheet-panel-390");
     expect(legSheetSrc).toMatch(/sm:max-w-\[560px\]/);
-    expect(legSheetSrc).toContain("backdrop-blur");
   });
 
-  it("avoids horizontal overflow on narrow viewports", () => {
+  it("avoids sheet body scroll on phone portrait", () => {
     expect(legSheetSrc).toMatch(/overflow-x-hidden/);
+    expect(legSheetSrc).toMatch(/leg-sheet-panel-390/);
+    expect(legSheetSrc).not.toMatch(/overflow-y-auto/);
     expect(legSheetSrc).not.toMatch(/min-w-\[(?:5[6-9]|[6-9]\d|\d{3,})px\]/);
   });
 });
