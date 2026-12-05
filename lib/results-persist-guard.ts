@@ -31,7 +31,14 @@ export function resultsPersistShrinkReason(
 ): string | null {
   const p = resultsPersistTotals(prior);
   const n = resultsPersistTotals(next);
-  if (!p || !n) return null;
+  if (!p || !n || !next) return null;
+
+  if (next.recordStartSlate) {
+    if (n.mainPlayBets < p.mainPlayBets) {
+      return `results.json Main Play bets ${n.mainPlayBets} < data branch ${p.mainPlayBets}`;
+    }
+    return null;
+  }
 
   if (n.mainPlayBets < p.mainPlayBets) {
     return `results.json Main Play bets ${n.mainPlayBets} < data branch ${p.mainPlayBets}`;

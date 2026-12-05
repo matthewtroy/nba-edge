@@ -178,4 +178,10 @@ describe("cumulative results retention", () => {
     const next = emptySlice(374);
     expect(resultsPersistShrinkReason(prior, next)).toBeNull();
   });
+
+  it("persist guard allows shrink when recordStartSlate is set (main play kept)", () => {
+    const prior = emptySlice(58);
+    const next = { ...emptySlice(10), recordStartSlate: "2026-12-06" };
+    expect(resultsPersistShrinkReason(prior, next)).toBeNull();
+  });
 });
