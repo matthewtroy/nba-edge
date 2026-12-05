@@ -1,0 +1,1990 @@
+{
+  "lockedAt": "2026-12-05T05:33:39.645Z",
+  "slateDate": "2026-12-06",
+  "bookie": "Ladbrokes",
+  "legSnapshots": {
+    "4683021-reb-7": {
+      "id": "4683021-reb-7",
+      "playerId": "4683021",
+      "playerName": "Deni Avdija",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+      "gameId": "401909453",
+      "team": "Portland Trail Blazers",
+      "opponent": "Memphis Grizzlies",
+      "market": "reb",
+      "line": 7,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 1.6,
+      "fairPrice": 1.78,
+      "takeAt": 1.92,
+      "probability": 0.503,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.8 reb, 5th of 38 forwards"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Edey)"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        8,
+        15,
+        7,
+        7,
+        12,
+        3,
+        9,
+        8,
+        6,
+        3
+      ],
+      "bookiePrices": {
+        "Ladbrokes": 1.6,
+        "Neds": 1.6,
+        "Bet Right": 1.57,
+        "Picklebet (AU)": 1.6,
+        "Betr": 1.56
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Opponent size",
+        "playbook:R2",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "none"
+    },
+    "3908845-pts-10": {
+      "id": "3908845-pts-10",
+      "playerId": "3908845",
+      "playerName": "John Collins",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png",
+      "gameId": "401909452",
+      "team": "Detroit Pistons",
+      "opponent": "Boston Celtics",
+      "market": "pts",
+      "line": 10,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 1.62,
+      "fairPrice": 1.62,
+      "takeAt": 1.75,
+      "probability": 0.618,
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 13.0 pts, 13th of 38 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 22pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)",
+      "recentVsLine": [
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        8,
+        33,
+        5,
+        12,
+        12,
+        18,
+        3,
+        20,
+        11,
+        8
+      ],
+      "bookiePrices": {
+        "SportsBet": 1.64,
+        "PointsBet (AU)": 1.63,
+        "TAB": 1.52,
+        "TABtouch": 1.67,
+        "Unibet": 1.65,
+        "Neds": 1.62,
+        "Ladbrokes": 1.62,
+        "Dabble AU": 1.44,
+        "Bet Right": 1.6,
+        "Picklebet (AU)": 1.6,
+        "Betr": 1.56
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "none"
+    },
+    "4395702-3pm-5": {
+      "id": "4395702-3pm-5",
+      "playerId": "4395702",
+      "playerName": "Isaiah Joe",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png",
+      "gameId": "401909452",
+      "team": "Detroit Pistons",
+      "opponent": "Boston Celtics",
+      "market": "3pm",
+      "line": 5,
+      "publishedBookie": "Ladbrokes",
+      "publishedPrice": 3.25,
+      "fairPrice": 4.94,
+      "takeAt": 5.34,
+      "probability": 0.203,
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3) · Established absence · check line — threes dipped vs early absence · watch Okorie/Holiday return — workload may share",
+      "recentVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "recentTenVsLine": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "hit",
+        "hit",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "lastTenStatValues": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        3,
+        1,
+        3
+      ],
+      "bookiePrices": {
+        "SportsBet": 3.8,
+        "PointsBet (AU)": 3.3,
+        "TAB": 2.9,
+        "TABtouch": 3.6,
+        "Unibet": 3.6,
+        "Neds": 3.25,
+        "Ladbrokes": 3.25,
+        "Dabble AU": 3.1
+      },
+      "questionable": false,
+      "tags": [
+        "Check prices",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "legTier": "none"
+    },
+    "4065648-ast-7": {
+      "id": "4065648-ast-7",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
+      "gameId": "401909452",
+      "team": "Boston Celtics",
+      "opponent": "Detroit Pistons",
+      "market": "ast",
+      "line": 7,
+      "publishedBookie": "Sportsbet",
+      "publishedPrice": 1.93,
+      "fairPrice": 1.83,
+      "takeAt": 1.98,
+      "probability": 0.546,
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 19pp"
+        }
+      ],
+      "reasonLine": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+      "recentVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit"
+      ],
+      "recentTenVsLine": [
+        "hit",
+        "hit",
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "hit"
+      ],
+      "lastTenStatValues": [
+        7,
+        10,
+        7,
+        5,
+        8,
+        6,
+        3,
+        4,
+        6,
+        8
+      ],
+      "bookiePrices": {
+        "SportsBet": 1.93,
+        "PointsBet (AU)": 1.87,
+        "TABtouch": 1.83,
+        "Unibet": 1.81,
+        "Neds": 1.9,
+        "Ladbrokes": 1.9,
+        "Bet Right": 1.78,
+        "Picklebet (AU)": 1.83,
+        "Betr": 1.77
+      },
+      "questionable": false,
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "R1-rate"
+      ],
+      "legTier": "none"
+    }
+  },
+  "multis": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4683021-reb-7",
+        "3908845-pts-10",
+        "4395702-3pm-5"
+      ],
+      "combinedProbability": 0.06310336200000001,
+      "combinedFairPrice": 15.85,
+      "combinedTakeAt": 17.12,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 8.42,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 8.42,
+      "bookieTotals": {
+        "Ladbrokes": 8.42,
+        "Neds": 8.42
+      },
+      "summary": "3 starter main lines · same-game SGM proxy",
+      "stakeUnits": 1
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "4065648-ast-7"
+      ],
+      "combinedProbability": 0.546,
+      "combinedFairPrice": 1.83,
+      "combinedTakeAt": 1.98,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.93,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.93,
+      "bookieTotals": {
+        "Sportsbet": 1.93,
+        "TABtouch": 1.83,
+        "Ladbrokes": 1.9,
+        "Neds": 1.9,
+        "PointsBet": 1.87,
+        "Unibet": 1.81,
+        "Betr": 1.77,
+        "Picklebet": 1.83,
+        "Bet Right": 1.78
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "stakeUnits": 1
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster: need ≥1 stepped legs (0 leg-combos tried (shown Ladbrokes); Deni Avdija Over 6.5 reb @ Ladbrokes: no higher rung; John Collins Over 9.5 pts @ Ladbrokes: next rung offered (1); Isaiah Joe Over 4.5 3PM @ Ladbrokes: no higher rung)"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool Ladbrokes=1; missing @ Ladbrokes: BOS @ DET)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "No longshot @ one bookie (combo ≥$8, $2–$5 per leg, angle legs)"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Toumani Camara edge miss at TABtouch; bookie total 1.97 below $2 (legs: Toumani Camara Over 1.5 3PM, Donovan Clingan Over 9.5 reb)",
+      "players": [
+        "Toumani Camara",
+        "Donovan Clingan"
+      ]
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 2 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+    }
+  ],
+  "whatChanged": [
+    "Cameron Boozer out → Ty Jerome boards",
+    "Jerami Grant out → Jahmai Mashack boards",
+    "Damian Lillard out → Sidy Cissoko boards"
+  ],
+  "injuries": [
+    {
+      "playerId": "5258459",
+      "playerName": "Ebuka Okorie",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "4432166",
+      "playerName": "Cade Cunningham",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "4433621",
+      "playerName": "Jalen Duren",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "2990962",
+      "playerName": "Taurean Prince",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "4431785",
+      "playerName": "Scotty Pippen Jr.",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-24T23:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5041935",
+      "playerName": "Cameron Boozer",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "2991070",
+      "playerName": "Jerami Grant",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5105550",
+      "playerName": "GG Jackson",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5105462",
+      "playerName": "Richie Saunders",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5217746",
+      "playerName": "Yang Hansen",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:11Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4066211",
+      "playerName": "Robert Williams III",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:10Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3995",
+      "playerName": "Jrue Holiday",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "6606",
+      "playerName": "Damian Lillard",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "4578893",
+      "playerName": "Vit Krejci",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "4914336",
+      "playerName": "Shaedon Sharpe",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5107818",
+      "playerName": "Isaac Jones",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5037878",
+      "playerName": "Ugonna Onyenso",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    },
+    {
+      "playerId": "5231919",
+      "playerName": "Karim Lopez",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T05:30:00.000Z",
+      "reportTime": "2026-12-05T05:30:00.000Z"
+    }
+  ],
+  "oddsLastPulled": "2026-12-05T05:33:39.645Z",
+  "gamesSgms": {
+    "bets": [
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "1.5–4",
+        "legs": [
+          "4397424-pts-10",
+          "4066372-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 4.263999999999999,
+        "fair": 2.86,
+        "takeAt": 3.09,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "1.5–4",
+        "legs": [
+          "3157465-pts-10",
+          "3078576-pts-10"
+        ],
+        "bookie": "Ladbrokes",
+        "total": 2.088,
+        "fair": 1.9,
+        "takeAt": 2.05,
+        "stakeUnits": 1,
+        "style": "highProbability",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "3–6",
+        "legs": [
+          "4066372-pts-10",
+          "4397424-pts-10",
+          "3078576-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 5.969599999999999,
+        "fair": 3.95,
+        "takeAt": 4.27,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "4–10",
+        "legs": [
+          "4066372-pts-10",
+          "4397424-pts-10",
+          "3078576-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 5.969599999999999,
+        "fair": 3.95,
+        "takeAt": 4.27,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "10–20",
+        "legs": [
+          "4066372-reb-5",
+          "4397424-pts-10",
+          "4066372-pts-10"
+        ],
+        "bookie": "Ladbrokes",
+        "total": 14.52672,
+        "fair": 9.97,
+        "takeAt": 10.77,
+        "stakeUnits": 1,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "20–50",
+        "legs": [
+          "4066372-reb-5",
+          "4397424-pts-10",
+          "4066372-pts-10",
+          "3157465-pts-10"
+        ],
+        "bookie": "Ladbrokes",
+        "total": 20.918476799999997,
+        "fair": 13.75,
+        "takeAt": 14.85,
+        "stakeUnits": 0.5,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "gameId": "401909452",
+        "game": "BOS @ DET",
+        "filter": "50+",
+        "legs": [
+          "4397424-pts-15",
+          "4251-pts-25",
+          "4066372-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 58.406400000000005,
+        "fair": 36.67,
+        "takeAt": 39.6,
+        "stakeUnits": 0.25,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909453",
+        "game": "MEM @ POR",
+        "filter": "1.5–4",
+        "legs": [
+          "4903027-pts-15",
+          "4431736-3pm-2"
+        ],
+        "bookie": "Picklebet",
+        "total": 2,
+        "fair": 1.95,
+        "takeAt": 2.11,
+        "stakeUnits": 1,
+        "style": "value"
+      },
+      {
+        "gameId": "401909453",
+        "game": "MEM @ POR",
+        "filter": "3–6",
+        "legs": [
+          "5081727-pts-10",
+          "4903027-pts-15",
+          "4431736-3pm-2"
+        ],
+        "bookie": "Bet Right",
+        "total": 5.6,
+        "fair": 5.04,
+        "takeAt": 5.44,
+        "stakeUnits": 1,
+        "style": "value"
+      },
+      {
+        "gameId": "401909453",
+        "game": "MEM @ POR",
+        "filter": "10–20",
+        "legs": [
+          "4431736-3pm-4",
+          "5081727-pts-10",
+          "4903027-pts-15"
+        ],
+        "bookie": "Sportsbet",
+        "total": 20.281879999999997,
+        "fair": 10.62,
+        "takeAt": 11.47,
+        "stakeUnits": 0.5,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909453",
+        "game": "MEM @ POR",
+        "filter": "20–50",
+        "legs": [
+          "4431736-3pm-4",
+          "5081727-pts-10",
+          "4903027-pts-15"
+        ],
+        "bookie": "Sportsbet",
+        "total": 20.281879999999997,
+        "fair": 10.62,
+        "takeAt": 11.47,
+        "stakeUnits": 0.5,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "gameId": "401909453",
+        "game": "MEM @ POR",
+        "filter": "50+",
+        "legs": [
+          "4431736-3pm-4",
+          "4903027-reb-10",
+          "5081727-pts-10"
+        ],
+        "bookie": "Sportsbet",
+        "total": 50.364399999999996,
+        "fair": 29.05,
+        "takeAt": 31.37,
+        "stakeUnits": 0.25,
+        "style": "value",
+        "cardTier": "bronze"
+      }
+    ],
+    "notBuilt": [
+      {
+        "gameId": "401909452",
+        "filter": "3–6",
+        "reason": "Celtics @ Pistons: nothing fits $3.0–6 after form and clash rules.",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909452",
+        "filter": "4–10",
+        "reason": "Celtics @ Pistons: nothing fits $4.0–10 after form and clash rules.",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909452",
+        "filter": "10–20",
+        "reason": "Celtics @ Pistons: nothing fits $10.0–20 after form and clash rules.",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909452",
+        "filter": "20–50",
+        "reason": "Celtics @ Pistons: nothing fits $20.0–50 after form and clash rules.",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909452",
+        "filter": "50+",
+        "reason": "Celtics @ Pistons: nothing fits $50.0–50+ after form and clash rules.",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "1.5–4",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "3–6",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "4–10",
+        "reason": "Grizzlies @ Blazers: nothing fits $4.0–10 after form and clash rules.",
+        "style": "value"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "4–10",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "10–20",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "20–50",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909453",
+        "filter": "50+",
+        "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      }
+    ],
+    "legSnapshots": {
+      "4397424-pts-10": {
+        "id": "4397424-pts-10",
+        "playerId": "4397424",
+        "playerName": "Neemias Queta",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
+        "gameId": "401909452",
+        "team": "Boston Celtics",
+        "opponent": "Detroit Pistons",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2.05,
+        "fairPrice": 1.61,
+        "takeAt": 1.74,
+        "probability": 0.621,
+        "reasons": [
+          {
+            "type": "matchup",
+            "text": "Pistons rank #9 in allowing pts to centers (avg. 16.6)"
+          },
+          {
+            "type": "tracking",
+            "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+          },
+          {
+            "type": "form",
+            "text": "8/10 at this line"
+          }
+        ],
+        "reasonLine": "Pistons rank #9 in allowing pts to centers (avg. 16.6) · More shots: 8.2 FGA last 5 (7.0 season) · 8/10 at this line",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          12,
+          12,
+          12,
+          11,
+          21,
+          6,
+          15,
+          17,
+          8,
+          11
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.05,
+          "PointsBet (AU)": 2,
+          "TAB": 1.8,
+          "TABtouch": 2,
+          "Unibet": 1.97,
+          "Neds": 1.92,
+          "Ladbrokes": 1.92,
+          "Dabble AU": 1.8,
+          "Bet Right": 2,
+          "Picklebet (AU)": 2,
+          "Betr": 2
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4066372-pts-10": {
+        "id": "4066372-pts-10",
+        "playerId": "4066372",
+        "playerName": "Kevin Huerter",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
+        "gameId": "401909452",
+        "team": "Detroit Pistons",
+        "opponent": "Boston Celtics",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 2.08,
+        "fairPrice": 1.74,
+        "takeAt": 1.88,
+        "probability": 0.563,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "6/10 at this line"
+          },
+          {
+            "type": "avg",
+            "text": "Avg 11.0 pts last 10 (season 10.3)"
+          }
+        ],
+        "reasonLine": "6/10 at this line · Avg 11.0 pts last 10 (season 10.3)",
+        "recentVsLine": [
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          6,
+          12,
+          6,
+          13,
+          2,
+          20,
+          11,
+          9,
+          20,
+          11
+        ],
+        "bookiePrices": {
+          "SportsBet": 2.08,
+          "PointsBet (AU)": 1.95,
+          "TAB": 1.9,
+          "TABtouch": 2,
+          "Unibet": 1.97,
+          "Neds": 1.94,
+          "Ladbrokes": 1.94,
+          "Dabble AU": 1.92
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter"
+        ],
+        "legTier": "none"
+      },
+      "3157465-pts-10": {
+        "id": "3157465-pts-10",
+        "playerId": "3157465",
+        "playerName": "Duncan Robinson",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png",
+        "gameId": "401909452",
+        "team": "Detroit Pistons",
+        "opponent": "Boston Celtics",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 1.44,
+        "fairPrice": 1.38,
+        "takeAt": 1.49,
+        "probability": 0.725,
+        "reasons": [
+          {
+            "type": "min",
+            "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+          },
+          {
+            "type": "form",
+            "text": "9/10 at this line"
+          },
+          {
+            "type": "rank",
+            "text": "Averages 15.5 pts, 10th of 38 forwards"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 10pp"
+          }
+        ],
+        "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 9/10 at this line · Averages 15.5 pts, 10th of 38 forwards · Bookie disagreement: model higher by 10pp",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          12,
+          6,
+          10,
+          13,
+          22,
+          12,
+          27,
+          24,
+          17,
+          12
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.33,
+          "PointsBet (AU)": 1.36,
+          "TAB": 1.45,
+          "TABtouch": 1.4,
+          "Unibet": 1.38,
+          "Neds": 1.44,
+          "Ladbrokes": 1.44,
+          "Dabble AU": 1.38,
+          "Bet Right": 1.33,
+          "Picklebet (AU)": 1.33,
+          "Betr": 1.34
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "Value",
+          "Bookie disagreement",
+          "R1-ramp"
+        ],
+        "legTier": "none"
+      },
+      "3078576-pts-10": {
+        "id": "3078576-pts-10",
+        "playerId": "3078576",
+        "playerName": "Derrick White",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png",
+        "gameId": "401909452",
+        "team": "Boston Celtics",
+        "opponent": "Detroit Pistons",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 1.45,
+        "fairPrice": 1.38,
+        "takeAt": 1.49,
+        "probability": 0.725,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "8/10 at this line"
+          },
+          {
+            "type": "avg",
+            "text": "Avg 13.3 pts last 10 (season 12.5)"
+          }
+        ],
+        "reasonLine": "8/10 at this line · Avg 13.3 pts last 10 (season 12.5)",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          18,
+          12,
+          14,
+          13,
+          6,
+          14,
+          12,
+          9,
+          16,
+          19
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.4,
+          "PointsBet (AU)": 1.44,
+          "TAB": 1.33,
+          "TABtouch": 1.41,
+          "Unibet": 1.38,
+          "Neds": 1.45,
+          "Ladbrokes": 1.45,
+          "Dabble AU": 1.26,
+          "Bet Right": 1.42,
+          "Picklebet (AU)": 1.42,
+          "Betr": 1.43
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability"
+        ],
+        "legTier": "none"
+      },
+      "4066372-reb-5": {
+        "id": "4066372-reb-5",
+        "playerId": "4066372",
+        "playerName": "Kevin Huerter",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
+        "gameId": "401909452",
+        "team": "Detroit Pistons",
+        "opponent": "Boston Celtics",
+        "market": "reb",
+        "line": 5,
+        "publishedBookie": "Ladbrokes",
+        "publishedPrice": 3.9,
+        "fairPrice": 3.04,
+        "takeAt": 3.28,
+        "probability": 0.287,
+        "reasons": [
+          {
+            "type": "context",
+            "text": "Opponent still has size (Queta)"
+          },
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 20pp"
+          }
+        ],
+        "reasonLine": "Opponent still has size (Queta) · 3/10 at this line · Bookie disagreement: model higher by 20pp",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          8,
+          2,
+          2,
+          6,
+          3,
+          3,
+          1,
+          7,
+          4,
+          1
+        ],
+        "bookiePrices": {
+          "TABtouch": 3.85,
+          "Unibet": 3.85,
+          "Neds": 3.9,
+          "Ladbrokes": 3.9
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "boards shared",
+          "Check prices",
+          "Value",
+          "Opponent size",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4397424-pts-15": {
+        "id": "4397424-pts-15",
+        "playerId": "4397424",
+        "playerName": "Neemias Queta",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
+        "gameId": "401909452",
+        "team": "Boston Celtics",
+        "opponent": "Detroit Pistons",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 5.4,
+        "fairPrice": 4.16,
+        "takeAt": 4.49,
+        "probability": 0.241,
+        "reasons": [
+          {
+            "type": "matchup",
+            "text": "Pistons rank #9 in allowing pts to centers (avg. 16.6)"
+          },
+          {
+            "type": "tracking",
+            "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+          },
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          }
+        ],
+        "reasonLine": "Pistons rank #9 in allowing pts to centers (avg. 16.6) · More shots: 8.2 FGA last 5 (7.0 season) · 3/10 at this line",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          12,
+          12,
+          12,
+          11,
+          21,
+          6,
+          15,
+          17,
+          8,
+          11
+        ],
+        "bookiePrices": {
+          "SportsBet": 5.4,
+          "PointsBet (AU)": 5.25,
+          "TAB": 4.25,
+          "Neds": 4.75,
+          "Ladbrokes": 4.75,
+          "Dabble AU": 4.25
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value"
+        ],
+        "legTier": "none"
+      },
+      "4251-pts-25": {
+        "id": "4251-pts-25",
+        "playerId": "4251",
+        "playerName": "Paul George",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
+        "gameId": "401909452",
+        "team": "Boston Celtics",
+        "opponent": "Detroit Pistons",
+        "market": "pts",
+        "line": 25,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 5.2,
+        "fairPrice": 4.81,
+        "takeAt": 5.19,
+        "probability": 0.201,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          }
+        ],
+        "reasonLine": "3/10 at this line",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          21,
+          12,
+          8,
+          28,
+          19,
+          10,
+          22,
+          7,
+          36,
+          27
+        ],
+        "bookiePrices": {
+          "SportsBet": 5.2,
+          "PointsBet (AU)": 4.5,
+          "TAB": 3.6,
+          "Neds": 4.8,
+          "Ladbrokes": 4.8,
+          "Dabble AU": 3.6,
+          "Bet Right": 5.25,
+          "Picklebet (AU)": 5.25,
+          "Betr": 5.4
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter"
+        ],
+        "legTier": "none"
+      },
+      "4903027-pts-15": {
+        "id": "4903027-pts-15",
+        "playerId": "4903027",
+        "playerName": "Cedric Coward",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
+        "gameId": "401909453",
+        "team": "Memphis Grizzlies",
+        "opponent": "Portland Trail Blazers",
+        "market": "pts",
+        "line": 15,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 1.45,
+        "fairPrice": 1.31,
+        "takeAt": 1.41,
+        "probability": 0.76,
+        "reasons": [
+          {
+            "type": "injury",
+            "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+          },
+          {
+            "type": "tracking",
+            "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+          },
+          {
+            "type": "form",
+            "text": "8/10 at this line"
+          },
+          {
+            "type": "rank",
+            "text": "Averages 18.4 pts, 8th of 38 forwards"
+          }
+        ],
+        "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)",
+        "recentVsLine": [
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "hit",
+          "hit",
+          "hit"
+        ],
+        "lastTenStatValues": [
+          12,
+          24,
+          16,
+          22,
+          14,
+          16,
+          23,
+          19,
+          20,
+          18
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.49,
+          "PointsBet (AU)": 1.48,
+          "TAB": 1.4,
+          "Ladbrokes": 1.46,
+          "Neds": 1.46,
+          "Dabble AU": 1.46,
+          "Bet Right": 1.45,
+          "Picklebet (AU)": 1.45,
+          "Betr": 1.45
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "Value",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      },
+      "4431736-3pm-2": {
+        "id": "4431736-3pm-2",
+        "playerId": "4431736",
+        "playerName": "Toumani Camara",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+        "gameId": "401909453",
+        "team": "Portland Trail Blazers",
+        "opponent": "Memphis Grizzlies",
+        "market": "3pm",
+        "line": 2,
+        "publishedBookie": "Picklebet",
+        "publishedPrice": 1.38,
+        "fairPrice": 1.45,
+        "takeAt": 1.57,
+        "probability": 0.674,
+        "reasons": [
+          {
+            "type": "avg",
+            "text": "Avg 2.3 3pm last 10 (season 2.6)"
+          }
+        ],
+        "reasonLine": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4) · Established absence · threes up since Lillard out · watch Okorie/Holiday return — workload may share",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "hit",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          4,
+          6,
+          0,
+          4,
+          1,
+          1,
+          1,
+          4,
+          2,
+          0
+        ],
+        "bookiePrices": {
+          "SportsBet": 1.38,
+          "PointsBet (AU)": 1.36,
+          "TAB": 1.25,
+          "TABtouch": 1.43,
+          "Unibet": 1.41,
+          "Ladbrokes": 1.4,
+          "Neds": 1.4,
+          "Dabble AU": 1.24,
+          "Bet Right": 1.38,
+          "Picklebet (AU)": 1.38,
+          "Betr": 1.38
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "none"
+      },
+      "5081727-pts-10": {
+        "id": "5081727-pts-10",
+        "playerId": "5081727",
+        "playerName": "Sidy Cissoko",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png",
+        "gameId": "401909453",
+        "team": "Portland Trail Blazers",
+        "opponent": "Memphis Grizzlies",
+        "market": "pts",
+        "line": 10,
+        "publishedBookie": "Bet Right",
+        "publishedPrice": 2.8,
+        "fairPrice": 2.58,
+        "takeAt": 2.79,
+        "probability": 0.387,
+        "reasons": [
+          {
+            "type": "tracking",
+            "text": "More shots: 8.2 FGA last 5 (6.0 season)"
+          },
+          {
+            "type": "form",
+            "text": "4/10 at this line"
+          },
+          {
+            "type": "min",
+            "text": "Playing more: 30 min last 5 (26 season)"
+          }
+        ],
+        "reasonLine": "More shots: 8.2 FGA last 5 (6.0 season) · 4/10 at this line · Playing more: 30 min last 5 (26 season)",
+        "recentVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          2,
+          4,
+          18,
+          4,
+          16,
+          5,
+          11,
+          13,
+          6,
+          5
+        ],
+        "bookiePrices": {
+          "SportsBet": 3.32,
+          "PointsBet (AU)": 3,
+          "TAB": 2.25,
+          "TABtouch": 2.95,
+          "Unibet": 2.9,
+          "Ladbrokes": 2.7,
+          "Neds": 2.7,
+          "Dabble AU": 2.25,
+          "Bet Right": 2.8,
+          "Picklebet (AU)": 3.1,
+          "Betr": 3.1
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value"
+        ],
+        "legTier": "none"
+      },
+      "4431736-3pm-4": {
+        "id": "4431736-3pm-4",
+        "playerId": "4431736",
+        "playerName": "Toumani Camara",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+        "gameId": "401909453",
+        "team": "Portland Trail Blazers",
+        "opponent": "Memphis Grizzlies",
+        "market": "3pm",
+        "line": 4,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 4.1,
+        "fairPrice": 3.12,
+        "takeAt": 3.37,
+        "probability": 0.32,
+        "reasons": [
+          {
+            "type": "form",
+            "text": "4/10 at this line"
+          },
+          {
+            "type": "price",
+            "text": "Bookie disagreement: model higher by 9pp"
+          }
+        ],
+        "reasonLine": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4) · Established absence · threes up since Lillard out · watch Okorie/Holiday return — workload may share",
+        "recentVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "hit",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          4,
+          6,
+          0,
+          4,
+          1,
+          1,
+          1,
+          4,
+          2,
+          0
+        ],
+        "bookiePrices": {
+          "SportsBet": 4.1,
+          "PointsBet (AU)": 3.6,
+          "TAB": 2.8,
+          "TABtouch": 3.8,
+          "Unibet": 3.8,
+          "Ladbrokes": 3.75,
+          "Neds": 3.75,
+          "Dabble AU": 3,
+          "Bet Right": 3.8,
+          "Picklebet (AU)": 3.8,
+          "Betr": 3.8
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "legTier": "bronze"
+      },
+      "4903027-reb-10": {
+        "id": "4903027-reb-10",
+        "playerId": "4903027",
+        "playerName": "Cedric Coward",
+        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
+        "gameId": "401909453",
+        "team": "Memphis Grizzlies",
+        "opponent": "Portland Trail Blazers",
+        "market": "reb",
+        "line": 10,
+        "publishedBookie": "Sportsbet",
+        "publishedPrice": 3.7,
+        "fairPrice": 2.75,
+        "takeAt": 2.97,
+        "probability": 0.278,
+        "reasons": [
+          {
+            "type": "context",
+            "text": "Opponent still has size (Clingan)"
+          },
+          {
+            "type": "matchup",
+            "text": "Blazers rank #6 in allowing reb to forwards (avg. 8.4)"
+          },
+          {
+            "type": "form",
+            "text": "3/10 at this line"
+          }
+        ],
+        "reasonLine": "Opponent still has size (Clingan) · Blazers rank #6 in allowing reb to forwards (avg. 8.4) · 3/10 at this line",
+        "recentVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit"
+        ],
+        "recentTenVsLine": [
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "hit",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "lastTenStatValues": [
+          10,
+          3,
+          13,
+          3,
+          10,
+          9,
+          7,
+          4,
+          3,
+          8
+        ],
+        "bookiePrices": {
+          "SportsBet": 3.7,
+          "PointsBet (AU)": 3.6,
+          "TAB": 3.4,
+          "TABtouch": 3.4,
+          "Unibet": 3.4,
+          "Ladbrokes": 3.25,
+          "Neds": 3.25,
+          "Dabble AU": 3.6,
+          "Bet Right": 4.1,
+          "Picklebet (AU)": 4.33,
+          "Betr": 4.1
+        },
+        "questionable": false,
+        "tags": [
+          "Projected starter",
+          "boards shared",
+          "Value",
+          "Opponent size",
+          "Bookie disagreement"
+        ],
+        "legTier": "none"
+      }
+    }
+  },
+  "valueSingles": [
+    {
+      "id": "4432810-reb-7",
+      "playerId": "4432810",
+      "playerName": "Isaiah Stewart",
+      "gameId": "401909453",
+      "market": "reb",
+      "line": 7,
+      "price": 4.3,
+      "bookie": "Betr",
+      "fairPrice": 3.24,
+      "probability": 0.25,
+      "legTier": "none"
+    },
+    {
+      "id": "2596112-reb-5",
+      "playerId": "2596112",
+      "playerName": "Javonte Green",
+      "gameId": "401909452",
+      "market": "reb",
+      "line": 5,
+      "price": 5.5,
+      "bookie": "TAB",
+      "fairPrice": 4.25,
+      "probability": 0.192,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4684806-reb-7",
+      "playerId": "4684806",
+      "playerName": "Taylor Hendricks",
+      "gameId": "401909453",
+      "market": "reb",
+      "line": 7,
+      "price": 5.1,
+      "bookie": "Betr",
+      "fairPrice": 4.23,
+      "probability": 0.178,
+      "legTier": "none"
+    },
+    {
+      "id": "2596112-reb-3",
+      "playerId": "2596112",
+      "playerName": "Javonte Green",
+      "gameId": "401909452",
+      "market": "reb",
+      "line": 3,
+      "price": 2.25,
+      "bookie": "TAB",
+      "fairPrice": 1.95,
+      "probability": 0.47,
+      "legTier": "diamond"
+    },
+    {
+      "id": "4594326-reb-7",
+      "playerId": "4594326",
+      "playerName": "Kris Murray",
+      "gameId": "401909453",
+      "market": "reb",
+      "line": 7,
+      "price": 4.5,
+      "bookie": "Betr",
+      "fairPrice": 4.04,
+      "probability": 0.188,
+      "legTier": "none"
+    },
+    {
+      "id": "4066372-ast-5",
+      "playerId": "4066372",
+      "playerName": "Kevin Huerter",
+      "gameId": "401909452",
+      "market": "ast",
+      "line": 5,
+      "price": 3.6,
+      "bookie": "Neds",
+      "fairPrice": 3.23,
+      "probability": 0.309,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4278562-pts-15",
+      "playerId": "4278562",
+      "playerName": "Paul Reed",
+      "gameId": "401909452",
+      "market": "pts",
+      "line": 15,
+      "price": 5.2,
+      "bookie": "SportsBet",
+      "fairPrice": 2.79,
+      "probability": 0.359,
+      "legTier": "bronze"
+    },
+    {
+      "id": "3908845-pts-15",
+      "playerId": "3908845",
+      "playerName": "John Collins",
+      "gameId": "401909452",
+      "market": "pts",
+      "line": 15,
+      "price": 3.7,
+      "bookie": "Betr",
+      "fairPrice": 2.6,
+      "probability": 0.384,
+      "legTier": "bronze"
+    },
+    {
+      "id": "4431736-3pm-4",
+      "playerId": "4431736",
+      "playerName": "Toumani Camara",
+      "gameId": "401909453",
+      "market": "3pm",
+      "line": 4,
+      "price": 4.1,
+      "bookie": "SportsBet",
+      "fairPrice": 3.12,
+      "probability": 0.32,
+      "legTier": "bronze"
+    },
+    {
+      "id": "2596112-pts-5",
+      "playerId": "2596112",
+      "playerName": "Javonte Green",
+      "gameId": "401909452",
+      "market": "pts",
+      "line": 5,
+      "price": 1.85,
+      "bookie": "TAB",
+      "fairPrice": 1.47,
+      "probability": 0.681,
+      "legTier": "bronze"
+    }
+  ],
+  "draft": true,
+  "scoutedAt": "2026-12-05T05:33:39.645Z"
+}

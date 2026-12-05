@@ -1,24 +1,24 @@
 {
-  "updatedAt": "2026-12-05T05:03:56.632Z",
+  "updatedAt": "2026-12-05T05:35:06.830Z",
   "official": {
     "record": {
       "won": 1,
-      "lost": 0,
+      "lost": 1,
       "void": 0,
-      "staked": 1,
-      "profit": 1.11,
-      "roi": 1.11,
-      "bets": 1
+      "staked": 1.5,
+      "profit": 0.61,
+      "roi": 0.4066666666666667,
+      "bets": 2
     },
     "byBetType": {
       "Main Play": {
         "won": 0,
-        "lost": 0,
+        "lost": 1,
         "void": 0,
-        "staked": 0,
-        "profit": 0,
-        "roi": null,
-        "bets": 0
+        "staked": 0.5,
+        "profit": -0.5,
+        "roi": -1,
+        "bets": 1
       },
       "Best Double Up": {
         "won": 1,
@@ -44,9 +44,9 @@
               "4278078-pts-20",
               "3059318-ast-5"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "lost",
+            "profitUnits": -0.5,
+            "stakeUnits": 0.5,
             "publishedCombinedPrice": 23.95
           },
           {
@@ -77,9 +77,9 @@
           "4278078-pts-20",
           "3059318-ast-5"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.5,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 23.95
       },
       {
@@ -104,8 +104,8 @@
         "playerName": "Cooper Flagg",
         "market": "reb",
         "line": 7,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 7,
         "probability": 0.436,
         "bestBookie": "Neds",
         "bestPrice": 1.82,
@@ -127,8 +127,8 @@
         "playerName": "P.J. Washington",
         "market": "pts",
         "line": 20,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 18,
         "probability": 0.226,
         "bestBookie": "Neds",
         "bestPrice": 7,
@@ -242,30 +242,59 @@
         "range": "50-60%",
         "expected": 0.55,
         "actual": 0,
-        "count": 0
+        "count": 1
       },
       {
         "range": "60-70%",
         "expected": 0.6499999999999999,
-        "actual": 0,
-        "count": 0
+        "actual": 1,
+        "count": 2
       },
       {
         "range": "70-80%",
         "expected": 0.75,
         "actual": 0,
-        "count": 0
+        "count": 2
       },
       {
         "range": "80-90%",
         "expected": 0.8500000000000001,
-        "actual": 0,
-        "count": 0
+        "actual": 1,
+        "count": 2
       }
     ],
-    "brierLive": null,
-    "brierShadow": null,
-    "tagHitRates": {}
+    "brierLive": 0.17062259999999999,
+    "brierShadow": 0.19601645,
+    "tagHitRates": {
+      "Projected starter": {
+        "hits": 8,
+        "total": 19
+      },
+      "High probability": {
+        "hits": 4,
+        "total": 6
+      },
+      "Bookie disagreement": {
+        "hits": 6,
+        "total": 16
+      },
+      "boards shared": {
+        "hits": 3,
+        "total": 4
+      },
+      "Opponent size": {
+        "hits": 3,
+        "total": 4
+      },
+      "Value": {
+        "hits": 1,
+        "total": 3
+      },
+      "Check prices": {
+        "hits": 0,
+        "total": 1
+      }
+    }
   },
   "gradedLegs": [
     {
@@ -276,8 +305,8 @@
       "gameId": "401909451",
       "market": "pts",
       "line": 10,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 14,
       "probability": 0.902,
       "probabilityMatchupShadow": 0.938,
       "fairPrice": 1.09,
@@ -297,8 +326,8 @@
       "gameId": "401909451",
       "market": "pts",
       "line": 15,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 14,
       "probability": 0.717,
       "probabilityMatchupShadow": 0.822,
       "fairPrice": 1.31,
@@ -318,8 +347,8 @@
       "gameId": "401909451",
       "market": "pts",
       "line": 20,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 14,
       "probability": 0.455,
       "probabilityMatchupShadow": 0.623,
       "fairPrice": 1.95,
@@ -338,8 +367,8 @@
       "gameId": "401909451",
       "market": "pts",
       "line": 25,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 14,
       "probability": 0.221,
       "probabilityMatchupShadow": 0.384,
       "fairPrice": 3.66,
@@ -358,8 +387,8 @@
       "gameId": "401909451",
       "market": "pts",
       "line": 30,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 14,
       "probability": 0.08,
       "probabilityMatchupShadow": 0.183,
       "fairPrice": 8.89,
@@ -378,8 +407,8 @@
       "gameId": "401909451",
       "market": "reb",
       "line": 3,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 9,
       "probability": 0.692,
       "probabilityMatchupShadow": 0.837,
       "fairPrice": 1.23,
@@ -401,8 +430,8 @@
       "gameId": "401909451",
       "market": "reb",
       "line": 5,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 9,
       "probability": 0.42,
       "probabilityMatchupShadow": 0.586,
       "fairPrice": 1.85,
@@ -423,8 +452,8 @@
       "gameId": "401909451",
       "market": "reb",
       "line": 7,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 9,
       "probability": 0.184,
       "probabilityMatchupShadow": 0.346,
       "fairPrice": 3.26,
@@ -445,8 +474,8 @@
       "gameId": "401909451",
       "market": "reb",
       "line": 10,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 9,
       "probability": 0.03,
       "probabilityMatchupShadow": 0.123,
       "fairPrice": 9.8,
@@ -467,8 +496,8 @@
       "gameId": "401909451",
       "market": "ast",
       "line": 3,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 4,
       "probability": 0.892,
       "probabilityMatchupShadow": 0.964,
       "fairPrice": 1.09,
@@ -488,8 +517,8 @@
       "gameId": "401909451",
       "market": "ast",
       "line": 5,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 4,
       "probability": 0.711,
       "probabilityMatchupShadow": 0.853,
       "fairPrice": 1.24,
@@ -509,8 +538,8 @@
       "gameId": "401909451",
       "market": "ast",
       "line": 7,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 4,
       "probability": 0.5,
       "probabilityMatchupShadow": 0.671,
       "fairPrice": 1.68,
@@ -529,8 +558,8 @@
       "gameId": "401909451",
       "market": "ast",
       "line": 10,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 4,
       "probability": 0.238,
       "probabilityMatchupShadow": 0.373,
       "fairPrice": 3.27,
@@ -549,8 +578,8 @@
       "gameId": "401909451",
       "market": "3pm",
       "line": 1,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 3,
       "probability": 0.833,
       "probabilityMatchupShadow": 0.886,
       "fairPrice": 1.16,
@@ -569,8 +598,8 @@
       "gameId": "401909451",
       "market": "3pm",
       "line": 2,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 3,
       "probability": 0.632,
       "probabilityMatchupShadow": 0.709,
       "fairPrice": 1.58,
@@ -588,8 +617,8 @@
       "gameId": "401909451",
       "market": "3pm",
       "line": 3,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 3,
       "probability": 0.426,
       "probabilityMatchupShadow": 0.527,
       "fairPrice": 2.35,
@@ -609,8 +638,8 @@
       "gameId": "401909451",
       "market": "3pm",
       "line": 4,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 3,
       "probability": 0.269,
       "probabilityMatchupShadow": 0.371,
       "fairPrice": 3.72,
@@ -630,8 +659,8 @@
       "gameId": "401909451",
       "market": "3pm",
       "line": 5,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 3,
       "probability": 0.163,
       "probabilityMatchupShadow": 0.251,
       "fairPrice": 6.13,
@@ -652,8 +681,8 @@
       "gameId": "401909451",
       "market": "dd",
       "line": 1,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 1,
       "probability": 0.334,
       "probabilityMatchupShadow": 0.435,
       "fairPrice": 2.99,
@@ -669,8 +698,8 @@
       "gameId": "401909451",
       "market": "td",
       "line": 1,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 1,
       "probability": 0.037,
       "probabilityMatchupShadow": 0.037,
       "fairPrice": 26.7,
@@ -726,9 +755,9 @@
           "4845367-ast-7",
           "4395630-pts-10"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 4.025,
         "settledPrice": 4.03,
         "style": "value",
@@ -745,9 +774,9 @@
           "4395630-pts-10",
           "4845367-pts-15"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 5.957000000000001,
         "settledPrice": 5.96,
         "style": "value",
@@ -764,9 +793,9 @@
           "4845367-ast-7",
           "4395630-pts-10"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 11.068750000000001,
         "settledPrice": 11.07,
         "style": "value",
@@ -783,9 +812,9 @@
           "4845367-ast-7",
           "4592479-pts-10"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 18.46875,
         "settledPrice": 18.47,
         "style": "value",
@@ -802,9 +831,9 @@
           "4845367-ast-7",
           "4395630-pts-10"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.5,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 20.93,
         "style": "value",
         "cardTier": "bronze"
@@ -820,9 +849,9 @@
           "4395630-pts-15",
           "4845367-ast-7"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.25,
+        "stakeUnits": 0.25,
         "publishedCombinedPrice": 52.5,
         "style": "value",
         "cardTier": "bronze"
@@ -869,13 +898,13 @@
       },
       "bets": {
         "won": 0,
-        "lost": 0,
+        "lost": 2,
         "void": 0,
-        "staked": 0,
-        "profit": 0,
-        "roi": null,
-        "bets": 0,
-        "hitRate": null
+        "staked": 2,
+        "profit": -2,
+        "roi": -1,
+        "bets": 2,
+        "hitRate": 0
       }
     },
     {
@@ -893,13 +922,13 @@
       },
       "bets": {
         "won": 1,
-        "lost": 0,
+        "lost": 4,
         "void": 0,
-        "staked": 1,
-        "profit": 1.11,
-        "roi": 1.11,
-        "bets": 1,
-        "hitRate": 1
+        "staked": 3.75,
+        "profit": -1.64,
+        "roi": -0.4373333333333333,
+        "bets": 5,
+        "hitRate": 0.2
       }
     },
     {
@@ -917,13 +946,13 @@
       },
       "bets": {
         "won": 0,
-        "lost": 0,
+        "lost": 1,
         "void": 0,
-        "staked": 0,
-        "profit": 0,
-        "roi": null,
-        "bets": 0,
-        "hitRate": null
+        "staked": 0.5,
+        "profit": -0.5,
+        "roi": -1,
+        "bets": 1,
+        "hitRate": 0
       }
     }
   ]
