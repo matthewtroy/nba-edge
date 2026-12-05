@@ -231,8 +231,9 @@ describe("usage redistribution beneficiaries", () => {
         positionByPlayer: positions,
       })
     );
-    expect(html).toContain("Jaden Ivey");
-    expect(html).toContain("minutes");
+    expect(html).toContain("Ivey:");
+    expect(html).toContain("min");
+    expect(html).toContain("text-price-green");
     expect(html).not.toMatch(/NEW|ESTABLISHED|MISSED|PLAYED|::warning::/);
     expect(html).not.toContain("End Bench");
   });
