@@ -43,7 +43,7 @@ function leg(
 describe("Main Play is three legs with no combined floor", () => {
   it("builds a 3-leg Main Play under $8", () => {
     const picks = [0, 1, 2].map((i) => leg(`p${i}`, `g${i}`, 1.8));
-    const { bets, notBuilt } = buildMultis(picks, 3);
+    const { bets, notBuilt } = buildMultis(picks, 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main, notBuilt.find((n) => n.type === "mainPlay")?.reason).toBeTruthy();
     expect(main!.legs).toHaveLength(3);
@@ -53,14 +53,14 @@ describe("Main Play is three legs with no combined floor", () => {
 
   it("rejects a 2-leg combo", () => {
     const picks = [0, 1].map((i) => leg(`p${i}`, `g${i}`, 2.2));
-    const { bets, notBuilt } = buildMultis(picks, 2);
+    const { bets, notBuilt } = buildMultis(picks, 8);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
     expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/3/);
   });
 
   it("rejects a leg priced under $1.50", () => {
     const picks = [leg("a", "g0", 2.1), leg("b", "g1", 2.1), leg("c", "g2", 1.4)];
-    const { bets, notBuilt } = buildMultis(picks, 3);
+    const { bets, notBuilt } = buildMultis(picks, 8);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
     const reason = notBuilt.find((n) => n.type === "mainPlay")?.reason ?? "";
     expect(reason).toMatch(/\$1\.50|Fewer than 3/);

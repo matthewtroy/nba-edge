@@ -185,6 +185,14 @@ export function resolveCiRunModeFromWallClock(
     return o;
   }
 
+  if (ctx.nextSlateMissingOfficial === true && isEveningPublishSlotSydney(now)) {
+    const o = empty();
+    o.evening_backup = TRUE;
+    o.skip_odds = FALSE;
+    o.scheduled_950 = TRUE;
+    return o;
+  }
+
   if (isScoutWindowOpen(now, ctx.priorSlate ?? []) && ctx.scoutBudgetOk === true) {
     const o = empty();
     o.scout_mode = TRUE;

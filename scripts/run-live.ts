@@ -1432,7 +1432,9 @@ export async function runLivePipeline(
   for (const oneSlate of slatesToPublish) {
     const tip = slateTipDateFromGames(oneSlate);
     const slateMaps = tip
-      ? resolveSlateOddsMaps(cache, tip, oneSlate, playerNames, playerTeamIds)
+      ? resolveSlateOddsMaps(cache, tip, oneSlate, playerNames, playerTeamIds, {
+          allowGlobalFallback: publishCacheOnly,
+        })
       : {
           best: pulledOddsExpanded,
           all: allOddsMap,
@@ -1528,10 +1530,10 @@ export async function runLivePipeline(
       unpulledGameIds: tip ? unpulledBySlateDate.get(tip) : undefined,
       skipOfficialPublish:
         skipOfficialPublish ||
-        scoutMode ||
+        (scoutMode && !scheduled950) ||
         publishNowProbeOnly ||
         (fullSlateOddsIncomplete && tip === nextSlateTip),
-      scoutDraft: scoutMode && tip === nextSlateTip,
+      scoutDraft: scoutMode && !scheduled950 && tip === nextSlateTip,
       publishNow: publishNow && !publishNowProbeOnly && tip === nextSlateTip,
       ...(tip === nextSlateTip && lastQ1MarketsNote
         ? {

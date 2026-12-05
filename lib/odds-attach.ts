@@ -12,7 +12,13 @@ export function countPricedLegsByMarket(picks: PickLeg[]): PricedLegCounts {
   for (const p of picks) {
     const row = out[p.market] ?? { total: 0, priced: 0 };
     row.total += 1;
-    if (p.bestPrice != null && p.bestPrice > 1) row.priced += 1;
+    if (
+      (p.bestPrice != null && p.bestPrice > 1) ||
+      (p.bookiePrices != null &&
+        Object.values(p.bookiePrices).some((v) => v != null && v > 1))
+    ) {
+      row.priced += 1;
+    }
     out[p.market] = row;
   }
   return out;

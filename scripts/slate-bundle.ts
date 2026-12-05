@@ -56,6 +56,7 @@ import type { RostersFile } from "../lib/rosters-file.js";
 import { runSpotChecks, formatSpotCheckLines } from "../lib/spot-check-run.js";
 import { writeDraftCardBundle } from "../lib/draft-card-write.js";
 import { summarizePricedCoverage, type PricedPlayerDrop } from "../lib/priced-player-coverage.js";
+import { publishSlateAlertLines } from "../lib/publish-slate-alerts.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -339,6 +340,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     !input.blockOfficialRepublish &&
     shouldPublishOfficialCard(input.now, picks, existingOfficial, tipDate, {
       publishNow: input.publishNow,
+      scheduled950: input.speedAtPublish,
     })
   ) {
     const official = writeOfficialCard(outDir, {
@@ -533,6 +535,23 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
       (p.bestPrice != null && p.bestPrice > 1) ||
       (p.bookiePrices && Object.values(p.bookiePrices).some((v) => v > 1))
   ).length;
+  const officialPublished = Boolean(
+    metaOut.officialCard?.publishedAt ?? metaOut.officialCard?.lockedAt
+  );
+  for (const line of publishSlateAlertLines({
+    now: input.now,
+    tipDate,
+    slateGameCount: slateOut.length,
+    picks: picksOut,
+    meta: metaOut,
+    oddsLastPulled: metaOut.oddsLastPulled ?? input.oddsPulledAt,
+    pricedLegCounts: metaOut.pricedLegCounts,
+    officialPublished,
+    publishTick: input.speedAtPublish === true,
+  })) {
+    console.error(line);
+    throw new Error(line);
+  }
   console.log(
     `slate ${tipDate}: ${slateOut.length} games, ${picksOut.length} legs, ${multisOut.length} multis, ${priced} priced`
   );

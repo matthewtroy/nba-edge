@@ -195,8 +195,8 @@ describe("small slate builders", () => {
         market: "pts",
         line: 25,
         fairPrice: 2.2,
-        bestPrice: 2.9,
-        bookiePrices: { Sportsbet: 2.9 },
+        bestPrice: 4.5,
+        bookiePrices: { Sportsbet: 4.5 },
       }),
       leg({
         id: "b",
@@ -207,8 +207,8 @@ describe("small slate builders", () => {
         market: "ast",
         line: 10,
         fairPrice: 2.2,
-        bestPrice: 2.9,
-        bookiePrices: { Sportsbet: 2.9 },
+        bestPrice: 4.4,
+        bookiePrices: { Sportsbet: 4.4 },
       }),
     ];
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1"]));

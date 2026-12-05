@@ -174,9 +174,9 @@ describe("Longshot EV pool", () => {
       probability: 0.42,
       fairPrice: 2.35,
       takeAt: 2.54,
-      bestPrice: 2.9,
+      bestPrice: 4.5,
       projectedMinutes: 32,
-      bookiePrices: { Sportsbet: 2.9, Ladbrokes: 2.88 },
+      bookiePrices: { Sportsbet: 4.5, Ladbrokes: 4.48 },
       tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
       signals: { context: { angleStrength: "72" } },
     });
@@ -189,9 +189,9 @@ describe("Longshot EV pool", () => {
       probability: 0.38,
       fairPrice: 2.5,
       takeAt: 2.7,
-      bestPrice: 2.95,
+      bestPrice: 4.4,
       projectedMinutes: 30,
-      bookiePrices: { Sportsbet: 2.95 },
+      bookiePrices: { Sportsbet: 4.4 },
       tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
       signals: { context: { angleStrength: "72" } },
     });

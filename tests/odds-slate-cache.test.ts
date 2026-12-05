@@ -24,6 +24,31 @@ const slate: SlateGame[] = [
 ];
 
 describe("odds slate cache", () => {
+  it("falls back to global odds when per-slate snapshot is missing", () => {
+    const cache: OddsCacheFile = {
+      lastPulled: "2026-12-05T05:33:39.645Z",
+      oddsMap: {
+        "franz wagner|pts|20": { price: 1.9, bookie: "Sportsbet" },
+      },
+      bySlateDate: {
+        "2026-12-05": {
+          lastPulled: "2026-12-04T00:00:00.000Z",
+          oddsMap: { "other|pts|10": { price: 2, bookie: "TAB" } },
+        },
+      },
+    };
+    const maps = resolveSlateOddsMaps(
+      cache,
+      "2026-11-26",
+      slate,
+      ["Franz Wagner"],
+      new Map([["franz wagner", "t1"]]),
+      { allowGlobalFallback: true }
+    );
+    expect(maps.best.has("franz wagner|pts|20")).toBe(true);
+    expect(maps.lastPulled).toBe("2026-12-05T05:33:39.645Z");
+  });
+
   it("skip-odds run merges global cache into slate map", () => {
     const cache: OddsCacheFile = {
       lastPulled: "2026-11-24T22:58:43.102Z",

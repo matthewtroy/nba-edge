@@ -58,7 +58,8 @@ export function resolveSlateOddsMaps(
   slateDate: string,
   slate: SlateGame[],
   playerNames: string[],
-  playerTeamIds: Map<string, string>
+  playerTeamIds: Map<string, string>,
+  opts?: { allowGlobalFallback?: boolean }
 ): {
   best: Map<string, { price: number; bookie: string }>;
   all: Map<string, Record<string, number>>;
@@ -66,19 +67,20 @@ export function resolveSlateOddsMaps(
 } {
   const players = slatePlayerNames(slate, playerNames, playerTeamIds);
   const merged = new Map<string, { price: number; bookie: string }>();
-  // The global map mixes every past pull keyed by player|market|line, not by game: a player
-  // priced for Wednesday would carry that price into Saturday. Only legacy caches (no
-  // per-slate snapshots yet) may fall back to it.
-  const legacyCache = !Object.keys(cache.bySlateDate ?? {}).length;
-  if (legacyCache) {
-    for (const [k, v] of Object.entries(filterOddsMapToPlayers(cache.oddsMap ?? {}, players))) {
+  const bySlate = cache.bySlateDate ?? {};
+  const legacyCache = !Object.keys(bySlate).length;
+  const snap = bySlate[slateDate];
+  if (snap?.oddsMap) {
+    for (const [k, v] of Object.entries(filterOddsMapToPlayers(snap.oddsMap, players))) {
       merged.set(k, v);
     }
   }
-
-  const snap = cache.bySlateDate?.[slateDate];
-  if (snap?.oddsMap) {
-    for (const [k, v] of Object.entries(filterOddsMapToPlayers(snap.oddsMap, players))) {
+  const snapEmpty =
+    snap != null && (!snap.oddsMap || !Object.keys(snap.oddsMap).length);
+  const allowGlobal =
+    opts?.allowGlobalFallback === true || legacyCache || snapEmpty;
+  if (!merged.size && allowGlobal && cache.oddsMap) {
+    for (const [k, v] of Object.entries(filterOddsMapToPlayers(cache.oddsMap, players))) {
       merged.set(k, v);
     }
   }
@@ -93,7 +95,8 @@ export function resolveSlateOddsMaps(
     }
   }
 
-  const lastPulled = snap?.lastPulled ?? (legacyCache ? cache.lastPulled : undefined);
+  const lastPulled =
+    snap?.lastPulled ?? (merged.size && allowGlobal ? cache.lastPulled : undefined);
   return { best: merged, all, lastPulled };
 }
 

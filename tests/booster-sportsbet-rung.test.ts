@@ -106,7 +106,7 @@ describe("Booster Sportsbet next rung", () => {
         bookiePrices: { Sportsbet: 2.6 },
       }),
     ];
-    const { bets } = buildMultis(picks, 3);
+    const { bets } = buildMultis(picks, 8);
     const main = bets.find((b) => b.type === "mainPlay");
     const booster = bets.find((b) => b.type === "booster");
     expect(main).toBeDefined();

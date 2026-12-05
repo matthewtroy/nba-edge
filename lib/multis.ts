@@ -461,7 +461,7 @@ export function buildMultis(
   ): boolean => {
     const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
     if (legs.length !== cand.legs.length) return false;
-    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache);
+    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache, slateSize);
     gateViolations.push(...result.violations);
     return result.ok;
   };
@@ -494,7 +494,7 @@ export function buildMultis(
       }
       if (tryGateCandidate(cand, mainPlayForGate)) return cand;
       rejections.push(
-        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache).violations
+        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache, slateSize).violations
       );
     }
     const sample = current ?? candidates[0];
@@ -958,12 +958,7 @@ function buildMainPlay(
     minLegs: legNeed.min,
     maxLegs: legNeed.max,
   });
-  if (four.bet || slateSize > 4) return { ...four, confluenceRelaxed: false };
-  const three = tryPlaybookMain(PLAYBOOK_MAIN_COMBINED_MIN, PLAYBOOK_MAIN_COMBINED_MAX, {
-    minLegs: PLAYBOOK_MAIN_LEGS_MIN,
-    maxLegs: PLAYBOOK_MAIN_LEGS_MAX,
-  });
-  return { ...three, confluenceRelaxed: false };
+  return { ...four, confluenceRelaxed: false };
 }
 
 function findMainPlaySubset(
@@ -1871,7 +1866,9 @@ function qualifiesLongshotBuildLegAt(
   _minEdgeFraction: number
 ): boolean {
   if (!playbookPlayFromLeg(l)) return false;
-  if (!qualifiesPlaybookOfficialLeg(l, bookie)) return false;
+  if (!qualifiesCardBuilderLeg(l, bookie)) return false;
+  if (l.tags.includes("Price only")) return false;
+  if (!passesFormGuard(l)) return false;
   const price = legPriceAtBookie(l, bookie);
   if (price == null || price < LONGSHOT_LEG_PRICE_MIN || price > LONGSHOT_LEG_PRICE_MAX)
     return false;

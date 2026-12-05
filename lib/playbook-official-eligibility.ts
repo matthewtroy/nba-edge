@@ -22,15 +22,22 @@ import { mainPlayReasonBeyondRankAvg } from "./leg-display.js";
 import { isPriorityAngleLeg } from "./priority-angles.js";
 import { cappedStarterProductionOk } from "./capped-starter-minutes.js";
 import { R1_RATE_TAG } from "./r1-rate.js";
+import {
+  absenceSampleHitRateAtLine,
+  meetsAbsenceSampleHitRate,
+  playbookCoreMarketLineOk,
+} from "./playbook/absence-sample-hit.js";
+import type { InjuryEntry, PlayerGameLog } from "./types.js";
 
 /** Playbook official single-leg decimal band (exact line at shown bookie). */
 export const PLAYBOOK_OFFICIAL_PRICE_MIN = 1.5;
-export const PLAYBOOK_OFFICIAL_PRICE_MAX = 3;
+/** Main / Double Up / Booster leg band at the shown bookie. */
+export const PLAYBOOK_OFFICIAL_PRICE_MAX = 4;
 
 export const PLAYBOOK_MAIN_LEGS_MIN = 3;
 export const PLAYBOOK_MAIN_LEGS_MAX = 3;
 
-export const LONGSHOT_LEG_PRICE_MIN = 2;
+export const LONGSHOT_LEG_PRICE_MIN = 4.01;
 export const LONGSHOT_LEG_PRICE_MAX = 5;
 export const LONGSHOT_COMBINED_MIN = MAIN_PLAY_COMBINED_MIN;
 
@@ -123,11 +130,28 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
   );
 }
 
-export function qualifiesPlaybookMainLeg(leg: PickLeg, bookie?: string): boolean {
+export function qualifiesPlaybookMainLeg(
+  leg: PickLeg,
+  bookie?: string,
+  opts?: {
+    injuries?: InjuryEntry[];
+    logsByPlayer?: Map<string, PlayerGameLog[]>;
+  }
+): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
+  if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) return false;
+  if (!playbookCoreMarketLineOk(leg)) return false;
   if (!playbookAbsencePlay(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) {
     return false;
+  }
+  if (opts?.injuries?.length && opts.logsByPlayer) {
+    const rate = absenceSampleHitRateAtLine({
+      leg,
+      injuries: opts.injuries,
+      logsByPlayer: opts.logsByPlayer,
+    });
+    if (rate != null && !meetsAbsenceSampleHitRate(rate)) return false;
   }
   const cardOk =
     qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false }) ||

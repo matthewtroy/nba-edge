@@ -203,7 +203,8 @@ function checkTypeRules(
   shownBookie: string,
   shownTotal: number | null,
   buildTotal: number | null,
-  catalog?: PickLeg[]
+  catalog?: PickLeg[],
+  slateGameCount?: number
 ): string[] {
   const issues: string[] = [];
   const fair = Math.round((1 / legs.reduce((a, l) => a * l.probability, 1)) * 100) / 100;
@@ -225,10 +226,17 @@ function checkTypeRules(
       [...perGame.values()].every(
         (group) => group.length === 2 && !sameGameLegsCompete(group[0]!, group[1]!)
       );
-    const spreadShape = legs.length === PLAYBOOK_MAIN_LEGS_MIN && perGame.size === legs.length;
+    const shortSlate =
+      slateGameCount != null && slateGameCount > 0 && slateGameCount <= 4;
+    const spreadShape =
+      !shortSlate &&
+      legs.length === PLAYBOOK_MAIN_LEGS_MIN &&
+      perGame.size === legs.length;
     if (!pairShape && !spreadShape) {
       issues.push(
-        `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate, or ${PLAYBOOK_MAIN_LEGS_MIN} across games)`
+        shortSlate
+          ? `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate)`
+          : `Main Play: ${legs.length} legs (need 4 as 2+2 on a short slate, or ${PLAYBOOK_MAIN_LEGS_MIN} across games)`
       );
     }
     const band = bandGateIssue(
@@ -405,7 +413,8 @@ export function gateMulti(
   legs: PickLeg[],
   mainPlay?: MultiBet,
   picksById?: Map<string, PickLeg>,
-  rungCache?: MarketRungCache
+  rungCache?: MarketRungCache,
+  slateGameCount?: number
 ): GateResult {
   const violations: string[] = [];
   const label = multi.variant ? `${multi.label} (${multi.variant})` : multi.label;
@@ -484,7 +493,8 @@ export function gateMulti(
       shownBookie,
       shownTotal,
       buildTotal,
-      catalog
+      catalog,
+      slateGameCount
     )
   );
 

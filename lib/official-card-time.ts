@@ -108,7 +108,7 @@ export function shouldPublishOfficialCard(
   picks: PickLeg[],
   existing: OfficialCardFile | null,
   slateDate: string,
-  opts?: { publishNow?: boolean }
+  opts?: { publishNow?: boolean; scheduled950?: boolean }
 ): boolean {
   if (process.env.OFFICIAL_CARD_LOCK === "1") {
     if (existing?.slateDate === slateDate) return false;
@@ -116,7 +116,9 @@ export function shouldPublishOfficialCard(
   }
   if (existing?.slateDate === slateDate) return false;
   const publishNow = opts?.publishNow === true || process.env.PIPELINE_PUBLISH_NOW === "1";
-  if (!publishNow && !isEveningSydney(now)) return false;
+  const scheduled950 =
+    opts?.scheduled950 === true || process.env.PIPELINE_SCHEDULED_950 === "1";
+  if (!publishNow && !scheduled950 && !isEveningSydney(now)) return false;
   return hasAuPropPrices(picks);
 }
 

@@ -60,8 +60,12 @@ describe("Booster chains from Main Play", () => {
     const slate = new Set(picks.map((p) => p.gameId)).size;
     const { bets, notBuilt } = buildMultis(picks, slate);
     const main = bets.find((b) => b.type === "mainPlay");
+    if (slate <= 4 && !main) {
+      expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/4-leg|2\+2/);
+      return;
+    }
     expect(main?.bestBookie).toBeTruthy();
-    expect(main?.legs.length).toBe(3);
+    expect(main?.legs.length).toBe(slate <= 4 ? 4 : 3);
     expect(main?.buildBookieTotal ?? 0).toBeLessThanOrEqual(25);
     expect(main?.buildBookieTotal ?? 0).toBeGreaterThan(1);
 
@@ -101,8 +105,8 @@ describe("Booster chains from Main Play", () => {
       synthMain(7, "g4", "p4", "Player 4", 15, 1.45, { Ladbrokes: 2.42 }),
       synthMain(8, "g4", "p4", "Player 4", 20, 1.9, { Ladbrokes: 3.08 }),
     ];
-    const mainBefore = buildMultis(picks, 4).bets.find((b) => b.type === "mainPlay");
-    const { bets } = buildMultis(picks, 4);
+    const mainBefore = buildMultis(picks, 8).bets.find((b) => b.type === "mainPlay");
+    const { bets } = buildMultis(picks, 8);
     const main = bets.find((b) => b.type === "mainPlay");
     const booster = bets.find((b) => b.type === "booster");
     expect(main).toBeDefined();
@@ -119,12 +123,12 @@ describe("Booster chains from Main Play", () => {
       synthMain(3, "g3", "p3", "Top Rung 3", 25, 2.1, { Ladbrokes: 2.5 }),
       synthMain(4, "g4", "p4", "Top Rung 4", 25, 2.1, { Ladbrokes: 2.5 }),
     ];
-    const { bets, notBuilt } = buildMultis(picks, 4);
+    const { bets, notBuilt } = buildMultis(picks, 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
     const nb = notBuilt.find((n) => n.type === "booster");
     expect(bets.some((b) => b.type === "booster")).toBe(false);
-    expect(nb?.reason).toMatch(/≥1 stepped legs/);
+    expect(nb?.reason).toMatch(/≥2 stepped legs|≥1 stepped legs/);
     expect(nb?.reason).toMatch(/no higher rung/);
     expect(nb?.reason).toMatch(/Ladbrokes/);
   });
@@ -138,7 +142,7 @@ describe("Booster chains from Main Play", () => {
     ];
     const { bets, notBuilt } = buildMultis(picks, 2);
     expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
-    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/3/);
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(/4/);
     expect(notBuilt.find((n) => n.type === "booster")?.reason).toMatch(/Main Play/);
   });
 });

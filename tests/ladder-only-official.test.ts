@@ -54,7 +54,7 @@ describe("official ladder only", () => {
         );
       }
     }
-    const { bets } = buildMultis(picks, 4);
+    const { bets } = buildMultis(picks, 8);
   const pmap = new Map(picks.map((p) => [p.id, p]));
     if (bets.some((b) => b.type === "booster")) {
       const booster = bets.find((b) => b.type === "booster")!;
@@ -109,7 +109,7 @@ describe("official ladder only", () => {
         fairPrice: 1.42,
       }),
     ];
-    const { bets } = buildMultis(picks, 4);
+    const { bets } = buildMultis(picks, 8);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
     const legs = main!.legs.map((id) => picks.find((p) => p.id === id)!);
