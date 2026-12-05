@@ -28,6 +28,7 @@ import {
 import { formatLegSheetEdgePct, legSheetEdgeVsFairPercent } from "@lib/leg-sheet-display";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { LegSheetStats } from "./LegSheetStats";
+import { legReasonBulletClass, legReasonLineUi } from "../lib/leg-reason-ui";
 interface Props {
   leg: PickLeg | null;
   picks?: PickLeg[];
@@ -43,7 +44,26 @@ interface Props {
 }
 
 const SECTION_CARD =
-  "rounded-xl border border-white/[0.08] bg-white/[0.02] p-3";
+  "rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5";
+
+function isPriceFairReasonLine(text: string): boolean {
+  return /% vs fair|price vs fair/i.test(text.trim());
+}
+
+function legSheetFoldReasons(angleLines: string[], riskLines: string[]): string[] {
+  const out: string[] = [];
+  for (const line of angleLines) {
+    if (out.length >= 2) break;
+    if (isPriceFairReasonLine(line)) continue;
+    out.push(line);
+  }
+  for (const line of riskLines) {
+    if (out.length >= 2) break;
+    if (isPriceFairReasonLine(line) || out.includes(line)) continue;
+    out.push(line);
+  }
+  return out;
+}
 
 function defendingTeamIdForLeg(
   leg: PickLeg,
@@ -173,17 +193,10 @@ export function LegSheet({
   const displayPrice = bookieView.displayPrice;
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
-  const angleLines = visibleLegReasons(modelLeg.reasons);
-  const riskLines = legSheetRiskLines(modelLeg.reasons);
-  const foldAngleLines: { text: string; tone: "green" | "red" }[] = [];
-  for (const line of angleLines) {
-    if (foldAngleLines.length >= 2) break;
-    foldAngleLines.push({ text: line, tone: "green" });
-  }
-  for (const line of riskLines) {
-    if (foldAngleLines.length >= 2) break;
-    foldAngleLines.push({ text: line, tone: "red" });
-  }
+  const foldReasonLines = legSheetFoldReasons(
+    visibleLegReasons(modelLeg.reasons),
+    legSheetRiskLines(modelLeg.reasons)
+  );
 
   const priceAboveFair =
     displayPrice != null && displayPrice > 1
@@ -208,28 +221,33 @@ export function LegSheet({
       liveView.state === "lost" ||
       liveView.state === "void");
 
-  const onTouchStart = (e: TouchEvent) => {
+  const onHandleTouchStart = (e: TouchEvent) => {
     setTouchStartY(e.touches[0].clientY);
-    setTouchStartX(e.touches[0].clientX);
   };
-  const onTouchMove = (e: TouchEvent) => {
+  const onHandleTouchMove = (e: TouchEvent) => {
     if (touchStartY == null) return;
     const dy = e.touches[0].clientY - touchStartY;
     if (dy > 0) setDragY(dy);
   };
-  const onTouchEnd = (e: TouchEvent) => {
+  const onHandleTouchEnd = () => {
+    if (dragY > 80) onClose();
+    setDragY(0);
+    setTouchStartY(null);
+  };
+
+  const onRungTouchStart = (e: TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+  const onRungTouchEnd = (e: TouchEvent) => {
     if (touchStartX != null && onSelectLeg && rungs.length > 1) {
       const endX = e.changedTouches[0]?.clientX ?? touchStartX;
       const dx = endX - touchStartX;
       const idx = rungStepIndex(rungs, leg);
-      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dragY)) {
+      if (Math.abs(dx) > 56) {
         if (dx < 0 && idx < rungs.length - 1) onSelectLeg(rungs[idx + 1]!);
         if (dx > 0 && idx > 0) onSelectLeg(rungs[idx - 1]!);
       }
     }
-    if (dragY > 80) onClose();
-    setDragY(0);
-    setTouchStartY(null);
     setTouchStartX(null);
   };
 
@@ -243,18 +261,19 @@ export function LegSheet({
 
   return createPortal(
     <MotionOverlay onClose={onClose}>
-      <MotionPanel
-        dragY={dragY}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-      >
-        <div className="flex justify-center pt-2 sm:hidden" aria-hidden>
-          <div className="w-9 h-1 bg-white/15 rounded-full" />
+      <MotionPanel dragY={dragY}>
+        <div
+          className="flex justify-center items-center min-h-[28px] pt-1 sm:hidden"
+          data-testid="leg-sheet-drag-handle"
+          onTouchStart={onHandleTouchStart}
+          onTouchMove={onHandleTouchMove}
+          onTouchEnd={onHandleTouchEnd}
+        >
+          <div className="w-9 h-1 bg-white/15 rounded-full" aria-hidden />
         </div>
 
         <header
-          className="relative shrink-0 -mx-3 px-3 pt-1 pb-2 mb-2 bg-[#121821] border-b border-white/[0.06]"
+          className="relative shrink-0 -mx-2.5 px-2.5 pt-0.5 pb-1.5 mb-1.5 bg-[#121821] border-b border-white/[0.06]"
           data-testid="leg-sheet-header"
         >
           <button
@@ -270,7 +289,7 @@ export function LegSheet({
               name={leg.playerName}
               playerId={leg.playerId}
               headshotUrl={leg.headshotUrl}
-              className="w-10 h-10 rounded-full bg-white/10 object-cover shrink-0"
+              className="w-10 h-10 rounded-lg bg-white/10 object-cover shrink-0"
             />
             <div className="flex-1 min-w-0">
               <h2 className="text-sm font-semibold text-white theme-adaptive-title leading-tight flex items-start gap-1.5">
@@ -317,13 +336,15 @@ export function LegSheet({
           data-testid="leg-sheet-scroll"
         >
         <div
-          className="flex flex-col gap-2 shrink-0 -mx-1 px-1"
+          className="flex flex-col gap-1.5 shrink-0 -mx-0.5 px-0.5"
           data-testid="leg-sheet-fold"
         >
         <section
-          className={`${SECTION_CARD} space-y-2 mb-0 shrink-0 leg-sheet-hero-animate`}
+          className={`${SECTION_CARD} space-y-1.5 mb-0 shrink-0 leg-sheet-hero-animate`}
           data-testid="leg-sheet-hero"
           key={`hero-${leg.id}-${heroPulseKey}`}
+          onTouchStart={onRungTouchStart}
+          onTouchEnd={onRungTouchEnd}
         >
           {onSelectLeg ? (
             <HeroRungNav
@@ -404,24 +425,24 @@ export function LegSheet({
           ) : null}
         </section>
 
-        {foldAngleLines.length > 0 ? (
+        {foldReasonLines.length > 0 ? (
           <section
             className={`${SECTION_CARD} mb-0 shrink-0`}
             data-testid="leg-sheet-why"
           >
-            <ul className="space-y-1 text-[11px] leading-snug">
-              {foldAngleLines.map(({ text, tone }) => (
-                <li
-                  key={text}
-                  className={
-                    tone === "green"
-                      ? "text-price-green font-medium"
-                      : "text-red-400/95 font-medium"
-                  }
-                >
-                  {text}
-                </li>
-              ))}
+            <ul className="space-y-1 leading-snug">
+              {foldReasonLines.map((text) => {
+                const ui = legReasonLineUi(text);
+                return (
+                  <li key={text} className="flex gap-2 items-start">
+                    <span
+                      className={`mt-[5px] w-1.5 h-1.5 rounded-full shrink-0 ${legReasonBulletClass(ui.tone)}`}
+                      aria-hidden
+                    />
+                    <span className={`${ui.className} text-[11px]`}>{text}</span>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ) : null}
@@ -435,7 +456,7 @@ export function LegSheet({
         </div>
 
         <div
-          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1 mt-2 pb-1"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain -mx-0.5 px-0.5 mt-1.5 pb-1"
           data-testid="leg-sheet-below"
         >
           <LegSheetStats
@@ -480,19 +501,7 @@ function MotionOverlay({
   );
 }
 
-function MotionPanel({
-  children,
-  dragY,
-  onTouchStart,
-  onTouchMove,
-  onTouchEnd,
-}: {
-  children: ReactNode;
-  dragY: number;
-  onTouchStart: (e: React.TouchEvent) => void;
-  onTouchEnd: (e: React.TouchEvent) => void;
-  onTouchMove: (e: React.TouchEvent) => void;
-}) {
+function MotionPanel({ children, dragY }: { children: ReactNode; dragY: number }) {
   return (
     <div
       className="w-full border-t sm:border border-white/[0.08] shadow-[0_-8px_40px_rgba(0,0,0,0.45)] sm:shadow-2xl sm:rounded-2xl overflow-hidden"
@@ -500,12 +509,9 @@ function MotionPanel({
       onClick={(e) => e.stopPropagation()}
     >
       <div
-        className="rounded-t-[20px] sm:rounded-2xl px-3 pt-1 pb-3 max-h-[min(844px,100dvh)] sm:max-h-[min(92vh,760px)] h-[min(844px,100dvh)] sm:h-auto overflow-hidden overflow-x-hidden flex flex-col w-full leg-sheet-panel-390"
+        className="rounded-t-[20px] sm:rounded-2xl px-2.5 pt-0.5 pb-2 max-h-[min(844px,100dvh)] sm:max-h-[min(92vh,760px)] h-[min(844px,100dvh)] sm:h-auto overflow-hidden overflow-x-hidden flex flex-col w-full leg-sheet-panel-390"
         style={{ transform: dragY ? `translateY(${dragY}px)` : undefined }}
         data-testid="leg-sheet-panel"
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
       >
         {children}
       </div>

@@ -2,6 +2,12 @@ import { isNegativeCardReason } from "@lib/reason-render-filter";
 
 export type LegReasonTone = "help" | "risk" | "neutral";
 
+export function legReasonBulletClass(tone: LegReasonTone): string {
+  if (tone === "help") return "bg-price-green";
+  if (tone === "risk") return "bg-red-400";
+  return "bg-white/35";
+}
+
 export function legReasonTone(reasonLine: string): LegReasonTone {
   const t = reasonLine.trim();
   if (isNegativeCardReason(t) || /^role risk:/i.test(t) || /back:\s*fewer/i.test(t)) {

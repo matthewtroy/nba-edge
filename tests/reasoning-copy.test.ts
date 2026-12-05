@@ -7,7 +7,11 @@ import {
 import { applyBookieDisagreementRules } from "../lib/leg-rules/bookie-disagreement";
 import { formReasonFromLeg, avgReasonFromLeg } from "../lib/leg-reason-minimum";
 import { PRICES_PENDING_LABEL, slateOddsAvailabilityNote } from "../lib/slate-odds-ui";
-import { legReasonLineUi, legReasonTone } from "../src/lib/leg-reason-ui";
+import {
+  legReasonBulletClass,
+  legReasonLineUi,
+  legReasonTone,
+} from "../src/lib/leg-reason-ui";
 import type { MetaJson, PickLeg } from "../lib/types";
 
 const logs = [
@@ -124,6 +128,9 @@ describe("reasoning copy rewrite", () => {
     expect(legReasonLineUi("With Powell out, Giddey averages 12 ast").className).toMatch(
       /price-green/
     );
+    expect(legReasonBulletClass("help")).toMatch(/price-green/);
+    expect(legReasonBulletClass("risk")).toMatch(/red-400/);
+    expect(legReasonBulletClass("neutral")).toMatch(/white\/35/);
   });
 
   it("prices pending label", () => {

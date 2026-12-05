@@ -6,7 +6,7 @@ export function PlayerAvatar({
   name,
   playerId,
   headshotUrl,
-  className = "w-8 h-8 rounded-full bg-white/10 object-cover shrink-0",
+  className = "w-8 h-8 rounded-lg bg-white/10 object-cover shrink-0",
 }: {
   name: string;
   playerId?: string;
