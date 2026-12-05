@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T16:19:39.987Z",
+  "lastUpdated": "2026-12-05T16:34:37.222Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -58,28 +58,24 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
+    "LaMelo Ball out → Jonathan Kuminga boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_11_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_11_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_11_15AM.pdf",
-    "reportTime": "2026-12-05T16:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_11_30AM.pdf",
+    "reportTime": "2026-12-05T16:30:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 482,
-      "priced": 353
+      "total": 481,
+      "priced": 352
     },
     "reb": {
       "total": 369,
       "priced": 262
-    },
-    "ast": {
-      "total": 258,
-      "priced": 168
     },
     "3pm": {
       "total": 418,
@@ -88,6 +84,10 @@
     "dd": {
       "total": 86,
       "priced": 85
+    },
+    "ast": {
+      "total": 258,
+      "priced": 168
     },
     "q1reb": {
       "total": 79,
@@ -99,7 +99,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T16:19:40.154Z",
+    "ranAt": "2026-12-05T16:34:37.386Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -113,7 +113,7 @@
       },
       "lac_beal": {
         "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Brook Lopez Δ=6.1"
+        "why": "LAC want |Δ|<2 with Beal long-term out; Kris Dunn Δ=4.7"
       },
       "nyk_hart": {
         "pass": true,
@@ -121,7 +121,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=5.3, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=5.4, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
