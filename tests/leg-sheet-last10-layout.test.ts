@@ -4,17 +4,17 @@ import path from "path";
 import { lastTenOpponentAbbrevs, opponentAbbrevForGameLog } from "../lib/leg-history";
 import type { PlayerGameLog } from "../lib/types";
 
-const legSheet = readFileSync(
-  path.join(process.cwd(), "src/components/LegSheet.tsx"),
+const statsSheet = readFileSync(
+  path.join(process.cwd(), "src/components/LegSheetStats.tsx"),
   "utf8"
 );
 
 describe("leg sheet last 10 layout", () => {
-  it("labels Last 10 with opponent abbrevs and dates above the bars", () => {
-    expect(legSheet).toContain("leg-last10-labels");
-    expect(legSheet).toMatch(/leg-last10-labels[\s\S]*BAR_AREA_PX/);
-    expect(legSheet).toContain("lastTenOpponentAbbrevs");
-    expect(legSheet).toContain("lastTenGameDates");
+  it("labels Last 10 with opponents and dates on Stats tab", () => {
+    expect(statsSheet).toContain("leg-last10-line-marker");
+    expect(statsSheet).toContain("last10Opponents");
+    expect(statsSheet).toContain("last10Dates");
+    expect(statsSheet).toContain("leg-sheet-last10");
   });
 
   it("opponent abbrevs from game logs use @ for away", () => {

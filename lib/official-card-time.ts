@@ -32,6 +32,7 @@ export interface OfficialLegSnapshot {
   recentVsLine?: ("hit" | "miss" | "na")[];
   recentTenVsLine?: ("hit" | "miss" | "na")[];
   lastTenStatValues?: (number | null)[];
+  lastTenBoxScores?: import("./leg-sheet-stats.js").LegSheetBoxScore[];
   bookiePrices?: Record<string, number>;
   feedLineNote?: string;
   questionable?: boolean;

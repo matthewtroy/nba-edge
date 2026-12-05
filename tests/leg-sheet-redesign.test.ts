@@ -108,13 +108,16 @@ describe("leg sheet UI source", () => {
     expect(legSheet).toContain("leg-rung-prev");
   });
 
-  it("last 10 chart shows opponents and dates above bars on a compact viewport", () => {
-    expect(legSheet).toContain("leg-last10-labels");
-    expect(legSheet).toContain("leg-last10-line-marker");
-    expect(legSheet).toContain("lastTenGameDates");
-    expect(legSheet).toContain("formatSydneyDdMmFromYmd");
-    expect(legSheet).toContain("leg-sheet-last10");
+  it("last 10 chart is on Stats tab; Overview sheet stays compact", () => {
+    const stats = readFileSync(
+      path.join(process.cwd(), "src/components/LegSheetStats.tsx"),
+      "utf8"
+    );
+    expect(stats).toContain("leg-last10-line-marker");
+    expect(stats).toContain("last10Dates");
+    expect(stats).toContain("formatSydneyDdMmFromYmd");
+    expect(stats).toContain("leg-sheet-last10");
     expect(legSheet).toContain("leg-sheet-panel-390");
-    expect(legSheet).not.toMatch(/min-h-\[220px\]/);
+    expect(legSheet).not.toContain('data-testid="leg-sheet-last10"');
   });
 });

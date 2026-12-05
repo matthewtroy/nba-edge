@@ -29,6 +29,7 @@ import {
   q1HitRateLast5,
   q1SeasonHitFraction,
 } from "./leg-history.js";
+import { stampLegSheetBoxScores } from "./leg-sheet-stats.js";
 import { applyMatchupToModelP, matchupDeltaFromRank } from "./matchup-adjust.js";
 import { probabilityWithMatchupShadow } from "./matchup-shadow.js";
 import { MATCHUP_ENABLED, MATCHUP_SHADOW_ENABLED } from "./pricing-config.js";
@@ -344,6 +345,7 @@ export function buildLegsForPlayer(
         .map((g) => statValue(g, market)),
       lastTenOpponentAbbrevs: lastTenOpponentAbbrevs(displayLogs),
       lastTenGameDates: lastTenGameLogDates(displayLogs),
+      lastTenBoxScores: stampLegSheetBoxScores(displayLogs),
       ...(market.startsWith("q1")
         ? {
             q1Last10HitRate: q1HitRateLast10(

@@ -116,6 +116,8 @@ export interface PickLeg {
   lastTenOpponentAbbrevs?: string[];
   /** Game dates (YYYY-MM-DD) under last-10 bars, aligned to recentTenVsLine. */
   lastTenGameDates?: string[];
+  /** Last 10 box-score rows for leg sheet Stats tab. */
+  lastTenBoxScores?: import("./leg-sheet-stats.js").LegSheetBoxScore[];
   questionable?: boolean;
   boardsShared?: boolean;
   b2b?: boolean;

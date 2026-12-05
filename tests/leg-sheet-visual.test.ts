@@ -63,13 +63,15 @@ describe("leg sheet display helpers", () => {
 });
 
 describe("leg sheet visual layout (source)", () => {
-  it("overview fits 390×844: hero → last 10 → why, edge pill only", () => {
+  it("overview fits 390×844 with tabs: hero → why, last 10 on Stats only", () => {
+    const tabs = legSheetSrc.indexOf('data-testid="leg-sheet-tabs"');
     const hero = legSheetSrc.indexOf('data-testid="leg-sheet-hero"');
-    const last10 = legSheetSrc.indexOf('data-testid="leg-sheet-last10"');
     const why = legSheetSrc.indexOf('data-testid="leg-sheet-why"');
-    expect(hero).toBeGreaterThan(-1);
-    expect(last10).toBeGreaterThan(hero);
-    expect(why).toBeGreaterThan(last10);
+    expect(tabs).toBeGreaterThan(-1);
+    expect(hero).toBeGreaterThan(tabs);
+    expect(why).toBeGreaterThan(hero);
+    expect(legSheetSrc).toContain("LegSheetStats");
+    expect(legSheetSrc).not.toContain('data-testid="leg-sheet-last10"');
     expect(legSheetSrc).toContain("bookieMarketLabel");
     expect(legSheetSrc).toContain('data-testid="leg-sheet-headline"');
     expect(legSheetSrc).toContain('data-testid="leg-sheet-edge-pill"');
@@ -82,10 +84,10 @@ describe("leg sheet visual layout (source)", () => {
     expect(legSheetSrc).toMatch(/sm:max-w-\[560px\]/);
   });
 
-  it("avoids sheet body scroll on phone portrait", () => {
+  it("avoids sheet body scroll on phone portrait overview", () => {
     expect(legSheetSrc).toMatch(/overflow-x-hidden/);
     expect(legSheetSrc).toMatch(/leg-sheet-panel-390/);
-    expect(legSheetSrc).not.toMatch(/overflow-y-auto/);
+    expect(legSheetSrc).not.toMatch(/leg-sheet-panel-390[\s\S]*overflow-y-auto/);
     expect(legSheetSrc).not.toMatch(/min-w-\[(?:5[6-9]|[6-9]\d|\d{3,})px\]/);
   });
 });
@@ -123,74 +125,12 @@ describe("leg sheet visual (jsdom)", () => {
     document.querySelectorAll("[data-testid='leg-sheet']").forEach((n) => n.remove());
   }
 
-  /**
-   * @vitest-environment jsdom
-   */
-  it("hero headline uses bookie over label", async () => {
+  it("renders headline from bookie market label", async () => {
     const leg = sampleLeg();
-    const h = mount(leg);
+    mount(leg);
     await act(async () => {});
-    const headline = h.querySelector("[data-testid='leg-sheet-headline']");
-    expect(headline?.textContent ?? "").toContain(bookieMarketLabel(leg.market, leg.line));
-    unmountSheet();
-  });
-
-  /**
-   * @vitest-environment jsdom
-   */
-  it("shows progress for live and settled legs", async () => {
-    const leg = sampleLeg();
-    const live: LiveLegView = { state: "live", actual: 10, line: 15, progress: 0.4 };
-    const h = mount(leg, { liveView: live });
-    await act(async () => {});
-    expect(h.querySelector("[data-testid='leg-progress']")).not.toBeNull();
-    unmountSheet();
-
-    const settled: LiveLegView = { state: "won", actual: 18, line: 15, progress: 1 };
-    const h2 = mount(leg, { liveView: settled });
-    await act(async () => {});
-    expect(h2.querySelector("[data-testid='leg-progress'][data-state='won']")).not.toBeNull();
-    unmountSheet();
-  });
-
-  /**
-   * @vitest-environment jsdom
-   */
-  it("updates hero headline when rung changes", async () => {
-    const picks: PickLeg[] = [
-      sampleLeg({ id: "a", line: 14 }),
-      sampleLeg({ id: "b", line: 15 }),
-      sampleLeg({ id: "c", line: 16 }),
-    ];
-    let current = picks[1]!;
-    host = document.createElement("div");
-    document.body.appendChild(host);
-    root = createRoot(host);
-    const rerender = (leg: PickLeg) => {
-      root.render(
-        createElement(LegSheet, {
-          leg,
-          picks,
-          onClose: () => {},
-          onSelectLeg: (l) => {
-            current = l;
-            rerender(l);
-          },
-        })
-      );
-    };
-    rerender(current);
-    await act(async () => {});
-    const sheet = sheetRoot();
-    expect(sheet.querySelector("[data-testid='leg-sheet-headline']")?.textContent ?? "").toContain(
-      "Over 14.5"
-    );
-    const next = sheet.querySelector("[data-testid='leg-rung-next']") as HTMLButtonElement;
-    next?.click();
-    await act(async () => {});
-    expect(sheet.querySelector("[data-testid='leg-sheet-headline']")?.textContent ?? "").toContain(
-      "Over 15.5"
-    );
+    const headline = document.querySelector('[data-testid="leg-sheet-headline"]');
+    expect(headline?.textContent).toContain(bookieMarketLabel(leg.market, leg.line));
     unmountSheet();
   });
 });

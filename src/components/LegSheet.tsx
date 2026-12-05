@@ -27,14 +27,9 @@ import {
   legSheetDefaultBookie,
   legSheetPriceAboveFair,
 } from "@lib/leg-sheet-quote";
-import { formatSydneyDdMmFromYmd } from "@lib/leg-sheet-date";
-import {
-  formatLegSheetEdgePct,
-  formatLegSheetLastTenSummary,
-  legSheetEdgeVsFairPercent,
-  legSheetLastTenSummary,
-} from "@lib/leg-sheet-display";
+import { formatLegSheetEdgePct, legSheetEdgeVsFairPercent } from "@lib/leg-sheet-display";
 import { PlayerAvatar } from "./PlayerAvatar";
+import { LegSheetStats } from "./LegSheetStats";
 interface Props {
   leg: PickLeg | null;
   picks?: PickLeg[];
@@ -49,145 +44,19 @@ interface Props {
   clvStore?: ClvStoreFile | null;
 }
 
-/** Fits iPhone 14 portrait (390×844) without scrolling the sheet body. */
-const CHART_PX = 152;
-const BAR_AREA_PX = 112;
-
 const SECTION_CARD =
   "rounded-xl border border-white/[0.08] bg-white/[0.02] p-3";
 
-function LastTenBarChart({
-  ticks,
-  values,
-  opponents,
-  dates,
-  line,
-}: {
-  ticks: ("hit" | "miss" | "na")[];
-  values?: (number | null)[];
-  opponents?: string[];
-  dates?: string[];
-  line: number;
-}) {
-  if (!ticks.length) return null;
-  const shown = ticks.slice(0, 10);
-  const nums = values?.slice(0, 10) ?? [];
-  const hasStatValues = nums.length > 0 && nums.some((v) => v != null);
-  if (!hasStatValues) {
-    return (
-      <div aria-label="Last 10 at line" data-testid="leg-last10-chart" className="relative h-full">
-        <div className="flex items-center gap-1 flex-wrap">
-          {shown.map((t, i) => (
-            <span
-              key={i}
-              className={`w-2 h-2 rounded-full ${
-                t === "hit"
-                  ? "bg-price-green"
-                  : t === "miss"
-                    ? "bg-red-400"
-                    : "bg-white/20"
-              }`}
-            />
-          ))}
-        </div>
-        <p className="text-[10px] text-white/45 mt-1.5">Stat values unavailable</p>
-      </div>
-    );
-  }
-  const maxVal = Math.max(line, ...nums.filter((v): v is number => v != null), 1);
-  const lineTopPx =
-    BAR_AREA_PX - Math.max(8, Math.round((line / maxVal) * BAR_AREA_PX));
-  const opp = opponents?.slice(0, 10) ?? [];
-  const dds = dates?.slice(0, 10) ?? [];
-  return (
-    <div aria-label="Last 10 at line" data-testid="leg-last10-chart" className="relative h-full">
-      {opp.length > 0 ? (
-        <div
-          className="flex gap-0.5 mb-1"
-          data-testid="leg-last10-labels"
-        >
-          {shown.map((_, i) => (
-            <div key={i} className="flex-1 min-w-[20px] text-center leading-tight">
-              <span className="block text-[8px] text-white/50 truncate font-medium">
-                {opp[i] ?? ""}
-              </span>
-              {dds[i] ? (
-                <span
-                  className="block text-[7px] text-white/35 tabular-nums"
-                  data-testid="leg-last10-date"
-                >
-                  {formatSydneyDdMmFromYmd(dds[i]!)}
-                </span>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      ) : null}
-      <aside
-        className="absolute right-0 z-10 text-[9px] tabular-nums text-white/55 font-medium"
-        style={{ top: `${(opp.length > 0 ? 28 : 0) + lineTopPx}px`, transform: "translateY(-50%)" }}
-        data-testid="leg-last10-line-marker"
-      >
-        {line % 1 === 0 ? line : line.toFixed(1)}
-      </aside>
-      <div
-        className="relative flex items-end gap-0.5"
-        style={{ height: `${BAR_AREA_PX}px` }}
-      >
-        <div
-          className="pointer-events-none absolute left-0 right-7 border-t border-dashed border-white/35"
-          style={{ top: `${lineTopPx}px` }}
-          aria-hidden
-        />
-        {shown.map((t, i) => (
-          <LastTenBar
-            key={i}
-            hit={t === "hit"}
-            miss={t === "miss"}
-            na={t === "na"}
-            value={nums[i]}
-            line={line}
-            maxVal={maxVal}
-            barAreaPx={BAR_AREA_PX}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
+type LegSheetTab = "overview" | "stats";
 
-function LastTenBar({
-  hit,
-  miss,
-  na,
-  value,
-  line,
-  maxVal,
-  barAreaPx,
-}: {
-  hit: boolean;
-  miss: boolean;
-  na: boolean;
-  value?: number | null;
-  line: number;
-  maxVal: number;
-  barAreaPx: number;
-}) {
-  const scale = maxVal > 0 && value != null ? value / maxVal : hit || miss ? line / maxVal : 0.15;
-  const hPx = Math.max(8, Math.round(scale * barAreaPx));
-  const color = hit ? "bg-price-green" : miss ? "bg-red-400" : "bg-white/15";
-  return (
-    <div className="flex-1 min-w-[20px] max-w-12 flex flex-col items-center justify-end gap-0.5">
-      {value != null && !na ? (
-        <span className="text-[9px] sm:text-[10px] tabular-nums text-white/60 leading-none px-0.5">
-          {value % 1 === 0 ? value : value.toFixed(1)}
-        </span>
-      ) : (
-        <span className="h-[12px]" aria-hidden />
-      )}
-      <div className={`w-full rounded-sm ${color}`} style={{ height: `${hPx}px` }} />
-    </div>
-  );
+function defendingTeamIdForLeg(
+  leg: PickLeg,
+  slateGame: SlateGame | undefined
+): string | undefined {
+  if (!slateGame) return undefined;
+  if (leg.team === slateGame.homeTeam) return slateGame.awayTeamId;
+  if (leg.team === slateGame.awayTeam) return slateGame.homeTeamId;
+  return undefined;
 }
 
 function HeroRungNav({
@@ -270,6 +139,7 @@ export function LegSheet({
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [whyExpanded, setWhyExpanded] = useState(false);
   const [heroPulseKey, setHeroPulseKey] = useState(0);
+  const [sheetTab, setSheetTab] = useState<LegSheetTab>("overview");
 
   const rungs = useMemo(() => (leg ? siblingRungs(catalog, leg) : []), [leg, catalog]);
 
@@ -279,6 +149,7 @@ export function LegSheet({
     setSelectedBookie(def?.bookie ?? "");
     setDragY(0);
     setWhyExpanded(false);
+    setSheetTab("overview");
     setHeroPulseKey((k) => k + 1);
   }, [leg, quoteBookie]);
 
@@ -306,17 +177,8 @@ export function LegSheet({
   if (!leg || !bookieView) return null;
   const modelLeg = bookieView.modelLeg;
   const subtitle = slate ? legGameTipSubtitle(leg, slate) : null;
-  const last10 =
-    leg.recentTenVsLine ??
-    modelLeg.recentTenVsLine ??
-    modelLeg.recentVsLine ??
-    leg.recentVsLine ??
-    [];
-  const last10Vals = modelLeg.lastTenStatValues ?? leg.lastTenStatValues;
-  const last10Opponents =
-    modelLeg.lastTenOpponentAbbrevs ?? leg.lastTenOpponentAbbrevs;
-  const last10Dates = modelLeg.lastTenGameDates ?? leg.lastTenGameDates;
   const slateGame = slate?.find((g) => g.id === leg.gameId);
+  const defendingTeamId = defendingTeamIdForLeg(leg, slateGame);
   const displayPrice = bookieView.displayPrice;
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
@@ -338,11 +200,6 @@ export function LegSheet({
   const edgePct =
     displayPrice != null && displayPrice > 1
       ? legSheetEdgeVsFairPercent(displayPrice, modelLeg.fairPrice)
-      : null;
-
-  const lastTenSummary =
-    last10.length > 0
-      ? formatLegSheetLastTenSummary(legSheetLastTenSummary(last10, last10Vals))
       : null;
 
   const headline = bookieMarketLabel(modelLeg.market, modelLeg.line);
@@ -463,6 +320,32 @@ export function LegSheet({
         </header>
 
         <div
+          className="flex gap-1 p-0.5 mb-2 shrink-0 rounded-lg bg-white/[0.04] border border-white/[0.06]"
+          role="tablist"
+          aria-label="Leg detail sections"
+          data-testid="leg-sheet-tabs"
+        >
+          {(["overview", "stats"] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              aria-selected={sheetTab === tab}
+              data-testid={tab === "overview" ? "leg-sheet-tab-overview" : "leg-sheet-tab-stats"}
+              className={`flex-1 min-h-[40px] rounded-md text-xs font-medium capitalize transition-colors ${
+                sheetTab === tab
+                  ? "bg-white/[0.12] text-white"
+                  : "text-white/45 hover:text-white/70"
+              }`}
+              onClick={() => setSheetTab(tab)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {sheetTab === "overview" ? (
+        <div
           className="flex flex-col min-h-0 flex-1 gap-2 overflow-hidden"
           data-testid="leg-sheet-overview"
         >
@@ -559,33 +442,6 @@ export function LegSheet({
           ) : null}
         </section>
 
-        {last10.length > 0 ? (
-          <section
-            className={`${SECTION_CARD} mb-0 shrink-0`}
-            data-testid="leg-sheet-last10"
-          >
-            <div className="flex items-baseline justify-between gap-2 mb-1.5">
-              <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide">
-                Last 10
-              </p>
-              {lastTenSummary ? (
-                <p className="text-[10px] text-white/45 tabular-nums text-right shrink-0">
-                  {lastTenSummary}
-                </p>
-              ) : null}
-            </div>
-            <div className="relative" style={{ height: `${CHART_PX}px` }}>
-              <LastTenBarChart
-                ticks={last10}
-                values={last10Vals}
-                opponents={last10Opponents}
-                dates={last10Dates}
-                line={modelLeg.line}
-              />
-            </div>
-          </section>
-        ) : null}
-
         {allWhyLines.length > 0 ? (
           <section
             className={`${SECTION_CARD} mb-0 min-h-0 flex-1 overflow-hidden`}
@@ -638,6 +494,11 @@ export function LegSheet({
           </section>
         ) : null}
         </div>
+        ) : (
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1">
+            <LegSheetStats leg={leg} modelLeg={modelLeg} defendingTeamId={defendingTeamId} />
+          </div>
+        )}
       </MotionPanel>
     </MotionOverlay>,
     portalTarget

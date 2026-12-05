@@ -44,6 +44,9 @@ export function freezeOfficialLegSnapshots(
         lastTenStatValues: leg.lastTenStatValues
           ? [...leg.lastTenStatValues]
           : undefined,
+        lastTenBoxScores: leg.lastTenBoxScores
+          ? leg.lastTenBoxScores.map((r) => ({ ...r }))
+          : undefined,
         bookiePrices: leg.bookiePrices ? { ...leg.bookiePrices } : undefined,
         feedLineNote: leg.feedLineNote,
         questionable: leg.questionable,
@@ -103,6 +106,9 @@ function pickLegFromSnapshotInner(
     recentVsLine: snap.recentVsLine,
     recentTenVsLine: snap.recentTenVsLine,
     lastTenStatValues: snap.lastTenStatValues,
+    lastTenBoxScores: snap.lastTenBoxScores
+      ? snap.lastTenBoxScores.map((r) => ({ ...r }))
+      : undefined,
     bookiePrices,
     bestBookie: bookie,
     bestPrice: price,
@@ -137,6 +143,12 @@ export function picksByIdFromOfficialSnapshots(
       live?.lastTenStatValues?.length
     ) {
       leg.lastTenStatValues = [...live.lastTenStatValues];
+    }
+    if (
+      (!leg.lastTenBoxScores || leg.lastTenBoxScores.length === 0) &&
+      live?.lastTenBoxScores?.length
+    ) {
+      leg.lastTenBoxScores = live.lastTenBoxScores.map((r) => ({ ...r }));
     }
     if (
       (!leg.recentTenVsLine || leg.recentTenVsLine.length === 0) &&

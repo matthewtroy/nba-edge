@@ -1,0 +1,301 @@
+import type { PickLeg } from "@lib/types";
+import { formatSydneyDdMmFromYmd } from "@lib/leg-sheet-date";
+import {
+  formatLegSheetLastTenSummary,
+  legSheetLastTenSummary,
+} from "@lib/leg-sheet-display";
+import {
+  formatLegSheetStat,
+  legSheetBoxColumnLabel,
+  legSheetStatsView,
+  type LegSheetBoxColumn,
+  type LegSheetBoxScore,
+} from "@lib/leg-sheet-stats";
+
+const SECTION_CARD =
+  "rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4";
+
+const CHART_PX = 220;
+const BAR_AREA_PX = 168;
+
+function cellForColumn(row: LegSheetBoxScore, col: LegSheetBoxColumn): number | null | undefined {
+  switch (col) {
+    case "min":
+      return row.minutes;
+    case "pts":
+      return row.pts;
+    case "reb":
+      return row.reb;
+    case "ast":
+      return row.ast;
+    case "3pm":
+      return row.threes;
+    case "q1pts":
+      return row.q1Pts;
+    case "q1reb":
+      return row.q1Reb;
+    case "q1ast":
+      return row.q1Ast;
+    default:
+      return undefined;
+  }
+}
+
+export function LegSheetStats({
+  leg,
+  modelLeg,
+  defendingTeamId,
+}: {
+  leg: PickLeg;
+  modelLeg: PickLeg;
+  defendingTeamId?: string;
+}) {
+  const view = legSheetStatsView(leg, modelLeg, defendingTeamId);
+  const lastTenSummary =
+    view.last10.length > 0
+      ? formatLegSheetLastTenSummary(
+          legSheetLastTenSummary(view.last10, view.last10Vals)
+        )
+      : null;
+
+  return (
+    <div className="space-y-4" data-testid="leg-sheet-stats-panel">
+      {view.splits.length > 0 ? (
+        <section className={SECTION_CARD} data-testid="leg-sheet-stats-splits">
+          <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
+            Averages
+          </p>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3">
+            {view.splits.map((row) => (
+              <div key={row.key} className="min-w-0">
+                <p className="text-[10px] text-white/40 uppercase tracking-wide">{row.label}</p>
+                <p className="text-sm tabular-nums text-white/80 font-medium">
+                  {row.value != null ? formatLegSheetStat(row.value) : "—"}
+                  {row.sample != null ? (
+                    <span className="text-[10px] text-white/35 font-normal ml-1">n={row.sample}</span>
+                  ) : null}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {view.boxScores.length > 0 && view.columns.length > 0 ? (
+        <section className={SECTION_CARD} data-testid="leg-sheet-box-table">
+          <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
+            Last 10 box scores
+          </p>
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full min-w-[280px] text-[11px] tabular-nums border-collapse">
+              <thead>
+                <tr className="text-white/40 text-left">
+                  <th className="pb-2 pr-2 font-medium">Opp</th>
+                  <th className="pb-2 pr-2 font-medium">Date</th>
+                  {view.columns.map((col) => (
+                    <th
+                      key={col}
+                      className={`pb-2 px-1 font-medium text-right ${
+                        col === view.highlight ? "text-sky-300/90" : ""
+                      }`}
+                    >
+                      {legSheetBoxColumnLabel(col)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {view.boxScores.map((row, i) => (
+                  <tr key={`${row.date}-${i}`} className="border-t border-white/[0.06]">
+                    <td className="py-1.5 pr-2 text-white/55 truncate max-w-[56px]">{row.opp}</td>
+                    <td className="py-1.5 pr-2 text-white/40">
+                      {row.date ? formatSydneyDdMmFromYmd(row.date) : "—"}
+                    </td>
+                    {view.columns.map((col) => {
+                      const v = cellForColumn(row, col);
+                      const hit =
+                        view.last10[i] === "hit"
+                          ? "text-price-green"
+                          : view.last10[i] === "miss"
+                            ? "text-red-400/90"
+                            : "text-white/70";
+                      const highlight = col === view.highlight;
+                      return (
+                        <td
+                          key={col}
+                          className={`py-1.5 px-1 text-right ${
+                            highlight ? `font-semibold ${hit}` : "text-white/65"
+                          }`}
+                        >
+                          {v != null && Number.isFinite(v)
+                            ? formatLegSheetStat(v)
+                            : "—"}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {view.last10.length > 0 ? (
+        <section className={SECTION_CARD} data-testid="leg-sheet-last10">
+          <div className="flex items-baseline justify-between gap-2 mb-3">
+            <p className="text-xs font-medium text-white/50 uppercase tracking-wide">Last 10</p>
+            {lastTenSummary ? (
+              <p className="text-[11px] text-white/45 tabular-nums text-right shrink-0">
+                {lastTenSummary}
+              </p>
+            ) : null}
+          </div>
+          <div
+            className="relative min-h-[220px] sm:min-h-[240px]"
+            style={{ minHeight: `${CHART_PX}px` }}
+          >
+            <LastTenBarChart
+              ticks={view.last10}
+              values={view.last10Vals}
+              opponents={view.last10Opponents}
+              dates={view.last10Dates}
+              line={view.line}
+            />
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function LastTenBarChart({
+  ticks,
+  values,
+  opponents,
+  dates,
+  line,
+}: {
+  ticks: ("hit" | "miss" | "na")[];
+  values?: (number | null)[];
+  opponents?: string[];
+  dates?: string[];
+  line: number;
+}) {
+  if (!ticks.length) return null;
+  const shown = ticks.slice(0, 10);
+  const nums = values?.slice(0, 10) ?? [];
+  const hasStatValues = nums.length > 0 && nums.some((v) => v != null);
+  if (!hasStatValues) {
+    return (
+      <div aria-label="Last 10 at line" data-testid="leg-last10-chart" className="relative h-full">
+        <div className="flex items-center gap-1 flex-wrap">
+          {shown.map((t, i) => (
+            <span
+              key={i}
+              className={`w-2 h-2 rounded-full ${
+                t === "hit"
+                  ? "bg-price-green"
+                  : t === "miss"
+                    ? "bg-red-400"
+                    : "bg-white/20"
+              }`}
+            />
+          ))}
+        </div>
+        <p className="text-[10px] text-white/45 mt-1.5">Stat values unavailable</p>
+      </div>
+    );
+  }
+  const maxVal = Math.max(line, ...nums.filter((v): v is number => v != null), 1);
+  const lineTopPx =
+    BAR_AREA_PX - Math.max(8, Math.round((line / maxVal) * BAR_AREA_PX));
+  const opp = opponents?.slice(0, 10) ?? [];
+  const dds = dates?.slice(0, 10) ?? [];
+  return (
+    <div aria-label="Last 10 at line" data-testid="leg-last10-chart" className="relative h-full">
+      <aside
+        className="absolute right-1 z-10 text-[10px] tabular-nums text-white/55 font-medium"
+        style={{ top: `${lineTopPx}px`, transform: "translateY(-50%)" }}
+        data-testid="leg-last10-line-marker"
+      >
+        {line % 1 === 0 ? line : line.toFixed(1)}
+      </aside>
+      <div
+        className="relative flex items-end gap-0.5 sm:gap-1"
+        style={{ height: `${BAR_AREA_PX}px` }}
+      >
+        <div
+          className="pointer-events-none absolute left-0 right-8 border-t border-dashed border-white/35"
+          style={{ top: `${lineTopPx}px` }}
+          aria-hidden
+        />
+        {shown.map((t, i) => (
+          <LastTenBar
+            key={i}
+            hit={t === "hit"}
+            miss={t === "miss"}
+            na={t === "na"}
+            value={nums[i]}
+            line={line}
+            maxVal={maxVal}
+            barAreaPx={BAR_AREA_PX}
+          />
+        ))}
+      </div>
+      {opp.length > 0 ? (
+        <div className="flex gap-0.5 sm:gap-1 mt-1.5">
+          {shown.map((_, i) => (
+            <div key={i} className="flex-1 min-w-[20px] text-center leading-tight">
+              <span className="block text-[8px] sm:text-[9px] text-white/45 truncate">
+                {opp[i] ?? ""}
+              </span>
+              {dds[i] ? (
+                <span
+                  className="block text-[7px] sm:text-[8px] text-white/30 tabular-nums"
+                  data-testid="leg-last10-date"
+                >
+                  {formatSydneyDdMmFromYmd(dds[i]!)}
+                </span>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function LastTenBar({
+  hit,
+  miss,
+  na,
+  value,
+  line,
+  maxVal,
+  barAreaPx,
+}: {
+  hit: boolean;
+  miss: boolean;
+  na: boolean;
+  value?: number | null;
+  line: number;
+  maxVal: number;
+  barAreaPx: number;
+}) {
+  const scale = maxVal > 0 && value != null ? value / maxVal : hit || miss ? line / maxVal : 0.15;
+  const hPx = Math.max(8, Math.round(scale * barAreaPx));
+  const color = hit ? "bg-price-green" : miss ? "bg-red-400" : "bg-white/15";
+  return (
+    <div className="flex-1 min-w-[20px] max-w-12 flex flex-col items-center justify-end gap-0.5">
+      {value != null && !na ? (
+        <span className="text-[9px] sm:text-[10px] tabular-nums text-white/60 leading-none px-0.5">
+          {value % 1 === 0 ? value : value.toFixed(1)}
+        </span>
+      ) : (
+        <span className="h-[12px]" aria-hidden />
+      )}
+      <div className={`w-full rounded-sm ${color}`} style={{ height: `${hPx}px` }} />
+    </div>
+  );
+}

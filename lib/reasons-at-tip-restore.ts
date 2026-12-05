@@ -38,6 +38,7 @@ export const PRE_TIP_FROZEN_FIELDS = [
   "recentVsLine",
   "recentTenVsLine",
   "lastTenStatValues",
+  "lastTenBoxScores",
   "lastFiveAvg",
   "seasonAvg",
 ] as const satisfies readonly (keyof PickLeg)[];
