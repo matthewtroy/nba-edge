@@ -13,6 +13,8 @@ import { InjuryBeneficiaryPanel } from "../components/InjuryBeneficiaryPanel";
 import { useAdminMode } from "../hooks/useAdminMode";
 import {
   logsByPlayerFromCache,
+  namesByPlayerFromCache,
+  positionsByPlayerFromCache,
   teamPlayerIdsByTeamFromCache,
 } from "@lib/game-log-cache-ui";
 
@@ -49,6 +51,14 @@ export function InjuriesScreen({
   );
   const teamPlayerIdsByTeam = useMemo(
     () => teamPlayerIdsByTeamFromCache(data.gameLogCache),
+    [data.gameLogCache]
+  );
+  const namesByPlayer = useMemo(
+    () => namesByPlayerFromCache(data.gameLogCache),
+    [data.gameLogCache]
+  );
+  const positionByPlayer = useMemo(
+    () => positionsByPlayerFromCache(data.gameLogCache),
     [data.gameLogCache]
   );
   const allInjuries = useMemo(
@@ -155,6 +165,8 @@ export function InjuriesScreen({
                       picks={[...data.picks, ...nextBundle.picks]}
                       logsByPlayer={logsByPlayer}
                       teamPlayerIdsByTeam={teamPlayerIdsByTeam}
+                      namesByPlayer={namesByPlayer}
+                      positionByPlayer={positionByPlayer}
                     />
                   </li>
                 ))}

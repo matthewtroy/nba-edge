@@ -6,6 +6,12 @@ import {
 } from "@lib/injury-beneficiary-board";
 import type { PlayerGameLog } from "@lib/types";
 import { logsForModelRates } from "@lib/baseline";
+import { playerLastName } from "@lib/player-last-name";
+import {
+  countingLiftIsNegligible,
+  plainCountingLiftLine,
+  usageRedistributionForInjury,
+} from "@lib/absence-angle-engine";
 
 type Props = {
   injury: InjuryEntry;
@@ -13,6 +19,8 @@ type Props = {
   picks: PickLeg[];
   logsByPlayer: Map<string, PlayerGameLog[]>;
   teamPlayerIdsByTeam: Map<string, string[]>;
+  namesByPlayer?: Map<string, string>;
+  positionByPlayer?: Map<string, string>;
   onLegId?: (legId: string) => void;
 };
 
@@ -22,110 +30,163 @@ export function InjuryBeneficiaryPanel({
   picks,
   logsByPlayer,
   teamPlayerIdsByTeam,
+  namesByPlayer,
+  positionByPlayer,
   onLegId,
 }: Props) {
-  const rows = buildBeneficiaryRowsForInjury(injury, {
+  const teamIds = teamPlayerIdsByTeam.get(injury.teamId) ?? [];
+  const nameByPlayer = new Map(namesByPlayer);
+  for (const pick of picks) {
+    if (!nameByPlayer.has(pick.playerId)) nameByPlayer.set(pick.playerId, pick.playerName);
+  }
+  for (const row of injuries) {
+    if (!nameByPlayer.has(row.playerId)) nameByPlayer.set(row.playerId, row.playerName);
+  }
+  const redistribution = usageRedistributionForInjury(injury, {
+    injuries,
+    logsByPlayer,
+    teamPlayerIds: teamIds,
+    nameByPlayer,
+    positionByPlayer,
+  });
+  const measured = buildBeneficiaryRowsForInjury(injury, {
     injuries,
     picks,
     logsByPlayer,
     teamPlayerIdsByTeam,
   });
+  const measuredLines = plainMeasuredRows(measured);
+  const engineRows = redistribution?.beneficiaries ?? [];
+  const useEngine = engineRows.length > 0;
   const logs = logsForModelRates(logsByPlayer.get(injury.playerId) ?? []);
-  const seasonMin =
-    logs.reduce((s, g) => s + g.minutes, 0) / Math.max(1, logs.length);
-  const missing = missingBeneficiaryReason(injury, seasonMin);
+  const seasonMin = logs.reduce((sum, game) => sum + game.minutes, 0) / Math.max(1, logs.length);
+  const genericMissing = missingBeneficiaryReason(injury, seasonMin);
+  const emptyLine = !useEngine && measuredLines.length === 0 ? redistribution?.emptyLine ?? null : null;
+  const missing = emptyLine ? null : genericMissing;
   const showPanel =
     injury.status === "Out" ||
     injury.status === "Doubtful" ||
-    (injury.status === "Questionable" && rows.length > 0);
-  if (!showPanel && !missing) return null;
-  if (!rows.length && !missing) return null;
+    injury.status === "Questionable";
+  if (!showPanel) return null;
+  if (!useEngine && !measuredLines.length && !emptyLine && !missing) return null;
 
-  return (
-    <BeneficiarySection injury={injury} rows={rows} missing={missing} onLegId={onLegId} />
-  );
-}
-
-function BeneficiarySection({
-  injury,
-  rows,
-  missing,
-  onLegId,
-}: {
-  injury: InjuryEntry;
-  rows: BeneficiaryRow[];
-  missing: string | null;
-  onLegId?: (legId: string) => void;
-}) {
   return (
     <div className="mt-1.5" data-testid={`injury-beneficiary-${injury.playerId}`}>
-      {injury.status === "Questionable" && rows.length ? (
-        <p className="text-[10px] text-white/40 mb-1">If out — beneficiaries</p>
-      ) : null}
-      {rows.length ? (
-        <ul className="space-y-1">
-          {rows.map((r) => (
-            <BeneficiaryRow key={`${r.injuryPlayerId}:${r.beneficiaryId}`} row={r} onLegId={onLegId} />
+      {useEngine
+        ? engineRows.map((row) => (
+            <BeneficiaryLine
+              key={`${injury.playerId}:${row.playerId}`}
+              name={row.playerName}
+              line={row.line}
+              legId={legIdFor(row.playerId, measured, picks)}
+              onLegId={onLegId}
+            />
+          ))
+        : measuredLines.map(({ row, line }) => (
+            <BeneficiaryLine
+              key={`${row.injuryPlayerId}:${row.beneficiaryId}`}
+              name={row.beneficiaryName}
+              line={line}
+              legId={row.legId}
+              riskLine={row.riskLine}
+              onLegId={onLegId}
+            />
           ))}
-        </ul>
+      {emptyLine ? (
+        <p className="text-[11px] text-amber-300/80 mt-1" data-testid="beneficiary-warning">
+          {emptyLine}
+        </p>
       ) : null}
       {missing ? <p className="text-[11px] text-amber-300/70 mt-1">{missing}</p> : null}
     </div>
   );
 }
 
-function splitDetail(row: BeneficiaryRow): string | null {
-  if (!row.split || row.projected) {
-    return row.projected ? "projected, no games yet" : null;
-  }
-  const w = row.split.without;
-  const p = row.split.with;
-  const parts = [
-    `MISSED ${w.label} min ${w.mins.toFixed(1)} pts ${w.pts.toFixed(1)} vs PLAYED ${p.label} min ${p.mins.toFixed(1)} pts ${p.pts.toFixed(1)}`,
-  ];
-  if (w.usagePct != null && p.usagePct != null) {
-    parts.push(`usage ${w.usagePct}% / ${p.usagePct}%`);
-  }
-  if (w.fga != null && p.fga != null) {
-    parts.push(`FGA ${w.fga.toFixed(1)} / ${p.fga.toFixed(1)}`);
-  }
-  if (w.fg3a != null && p.fg3a != null) {
-    parts.push(`3PA ${w.fg3a.toFixed(1)} / ${p.fg3a.toFixed(1)}`);
-  }
-  return parts.join(" · ");
+function legIdFor(
+  playerId: string,
+  measured: BeneficiaryRow[],
+  picks: PickLeg[]
+): string | undefined {
+  return measured.find((row) => row.beneficiaryId === playerId)?.legId ?? picks.find((pick) => pick.playerId === playerId)?.id;
 }
 
-function BeneficiaryRow({
-  row,
+function prettyStat(stat: string): string {
+  if (stat === "pts") return "points";
+  if (stat === "reb") return "rebounds";
+  if (stat === "ast") return "assists";
+  if (stat === "3pm" || stat === "threes") return "threes";
+  return stat;
+}
+
+function plainMeasuredRows(rows: BeneficiaryRow[]): { row: BeneficiaryRow; line: string }[] {
+  const out: { row: BeneficiaryRow; line: string }[] = [];
+  for (const row of rows) {
+    const split = row.split;
+    if (!split || !split.without.played || !split.with.played) {
+      if (!row.risingStats.length) continue;
+      const name = playerLastName(row.beneficiaryName);
+      const absent = playerLastName(row.injuryPlayerName);
+      const stats = row.risingStats.map(prettyStat).join(" and ");
+      out.push({
+        row,
+        line: `${name} is the one to watch for ${stats} while ${absent} is out. Not enough games to measure it yet.`,
+      });
+      continue;
+    }
+    const lifts = {
+      minutes: split.without.mins - split.with.mins,
+      pts: split.without.pts - split.with.pts,
+      reb: split.without.reb - split.with.reb,
+      ast: split.without.ast - split.with.ast,
+      usage: 0,
+    };
+    if (countingLiftIsNegligible(lifts)) continue;
+    const line = plainCountingLiftLine({
+      beneficiaryName: row.beneficiaryName,
+      absentName: row.injuryPlayerName,
+      minutes: lifts.minutes,
+      pts: lifts.pts,
+      reb: lifts.reb,
+      ast: lifts.ast,
+      games: split.without.played,
+    });
+    if (!line) continue;
+    out.push({ row, line });
+  }
+  return out;
+}
+
+function BeneficiaryLine({
+  name,
+  line,
+  legId,
+  riskLine,
   onLegId,
 }: {
-  row: BeneficiaryRow;
+  name: string;
+  line: string;
+  legId?: string;
+  riskLine?: string;
   onLegId?: (legId: string) => void;
 }) {
-  const splitLine = splitDetail(row);
   return (
-    <li className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-[11px]">
+    <div className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-[11px] mb-1">
       <button
         type="button"
         className="w-full text-left"
-        disabled={!row.legId || !onLegId}
-        onClick={() => row.legId && onLegId?.(row.legId)}
+        disabled={!legId || !onLegId}
+        onClick={() => legId && onLegId?.(legId)}
       >
-        <span className="font-medium text-white/90">{row.beneficiaryName}</span>{" "}
-        <span className="text-emerald-400/85">+{row.risingStats.join("/")}</span>
-        <span className="text-white/40"> · {row.freshness}</span>
+        <span className="font-medium text-white/90">{name}</span>
       </button>
-      {splitLine ? <p className="text-white/45 mt-0.5">{splitLine}</p> : null}
-      {row.causeLine ? (
-        <p className="text-white/55 mt-0.5" data-testid="beneficiary-cause">
-          {row.causeLine}
-        </p>
-      ) : null}
-      {row.riskLine ? (
+      <p className="text-white/70 mt-0.5" data-testid="beneficiary-line">
+        {line}
+      </p>
+      {riskLine ? (
         <p className="text-red-400/70 mt-0.5" data-testid="beneficiary-risk">
-          Risks: {row.riskLine}
+          Risks: {riskLine}
         </p>
       ) : null}
-    </li>
+    </div>
   );
 }

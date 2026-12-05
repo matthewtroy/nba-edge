@@ -21,6 +21,7 @@ import {
   type AbsenceRotationContext,
 } from "./starter-eligibility.js";
 import { teammateReturnProbability } from "./role-risk.js";
+import { positionBucketWeights, type PositionBucket } from "./minutes-position.js";
 import { ABSENCE_ANGLE_THRESHOLDS } from "./absence-angle-config.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import type { PlayerTrackingDay } from "./player-tracking-cache-types.js";
@@ -1432,4 +1433,458 @@ export function rankNewsBeneficiaries(input: {
     rankScore: pts,
     evidence: `If ${last} sits: ${mate.playerName} ${pts.toFixed(1)} pts/game, ${minutes.toFixed(0)} min`,
   }));
+}
+
+/**
+ * Missed games below this use a role-overlap prior. At this count the
+ * with/without sample is the whole estimate.
+ */
+export const REDISTRIBUTION_FULL_SAMPLE = 3;
+/** A starter at or above this team usage share must leave a beneficiary. */
+export const HIGH_USAGE_SHARE = 0.25;
+
+const REDISTRIBUTION_ABSORB = 0.85;
+const REDISTRIBUTION_SAME_ROLE = 0.85;
+const REDISTRIBUTION_OPEN = 0.15;
+const REDISTRIBUTION_ROTATION_MIN = 12;
+const PRIOR_CAPS = { minutes: 12, pts: 8, reb: 4, ast: 4, usage: 6 };
+const SHOW_CUTS = { minutes: 1.5, pts: 1, reb: 1, ast: 1, usage: 1.2 };
+const RELAX_CUTS = { minutes: 0.5, pts: 0.5, reb: 0.3, ast: 0.3, usage: 0.6 };
+
+export type RedistributionLifts = {
+  minutes: number;
+  pts: number;
+  reb: number;
+  ast: number;
+  usage: number;
+};
+
+export type RedistributionBeneficiary = {
+  playerId: string;
+  playerName: string;
+  minutesLift: number;
+  usageLift: number;
+  ptsLift: number;
+  rebLift: number;
+  astLift: number;
+  sampleGames: number;
+  sampleWeight: number;
+  line: string;
+};
+
+export type UsageRedistribution = {
+  missedGames: number;
+  usageShare: number;
+  starter: boolean;
+  otherHighUsageOut: boolean;
+  beneficiaries: RedistributionBeneficiary[];
+  /** Plain sentence when a high-usage starter leaves nobody. */
+  emptyLine: string | null;
+  /** GitHub annotation for the same case. Not for the panel. */
+  warning: string | null;
+};
+
+function round1(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+/** Attempts per game he played, so a current absence does not shrink the share. */
+function perGameUsage(logs: PlayerGameLog[], teamId?: string): number {
+  const scoped = !!teamId && logs.some((game) => game.teamId === teamId);
+  const played: PlayerGameLog[] = [];
+  for (const game of logs) {
+    if ((game.minutes ?? 0) < 1) continue;
+    const day = (game.date ?? "").slice(0, 10);
+    if (day && day < NBA_SEASON_OPENING_UTC) continue;
+    if (scoped && game.teamId !== teamId) continue;
+    played.push(game);
+  }
+  if (!played.length) return 0;
+  let volume = 0;
+  for (const game of played) {
+    const attempts = (game.fga ?? 0) + 0.44 * (game.fta ?? 0);
+    volume += attempts > 0 ? attempts : (game.pts ?? 0) * 0.45;
+  }
+  return volume / played.length;
+}
+
+/**
+ * On-court usage: his attempts per minute divided by the rotation's attempts
+ * per minute. 25% is a primary option, not a share of every bench shot.
+ */
+function teamUsageShare(logs: PlayerGameLog[], others: PlayerGameLog[][], teamId?: string): number {
+  const pool = [logs];
+  for (const mate of others) {
+    if (usualMinutes(mate) >= REDISTRIBUTION_ROTATION_MIN) pool.push(mate);
+  }
+  let teamAttempts = 0;
+  for (const row of pool) teamAttempts += perGameUsage(row, teamId);
+  const attempts = perGameUsage(logs, teamId);
+  const minutes = usualMinutes(logs);
+  if (minutes < 1 || teamAttempts < 1) return 0;
+  return (attempts / minutes) / (teamAttempts / 48);
+}
+
+function perGameAverage(logs: PlayerGameLog[], pick: (g: PlayerGameLog) => number): number {
+  const played = logsForModelRates(logs);
+  if (!played.length) return 0;
+  return played.reduce((sum, game) => sum + pick(game), 0) / played.length;
+}
+
+function roleWeights(position: string | undefined, logs: PlayerGameLog[]): Record<PositionBucket, number> {
+  if (position && position.trim()) return positionBucketWeights(position);
+  const played = logsForModelRates(logs);
+  let ast = 0;
+  let reb = 0;
+  let pts = 0;
+  for (const game of played) {
+    ast += game.ast;
+    reb += game.reb;
+    pts += game.pts;
+  }
+  const wing = pts * 0.25;
+  const sum = ast + reb + wing;
+  if (sum < 1) return { guard: 1, wing: 0, big: 0 };
+  return { guard: ast / sum, wing: wing / sum, big: reb / sum };
+}
+
+function roleOverlap(
+  a: Record<PositionBucket, number>,
+  b: Record<PositionBucket, number>
+): number {
+  return a.guard * b.guard + a.wing * b.wing + a.big * b.big;
+}
+
+function normalizedShares(weights: number[]): number[] {
+  const sum = weights.reduce((total, value) => total + value, 0);
+  if (sum <= 1e-9) return weights.map(() => (weights.length ? 1 / weights.length : 0));
+  return weights.map((value) => value / sum);
+}
+
+function mixedShare(sameRole: number[], open: number[]): number[] {
+  return sameRole.map(
+    (same, index) => REDISTRIBUTION_SAME_ROLE * same + REDISTRIBUTION_OPEN * (open[index] ?? 0)
+  );
+}
+
+function morePhrase(n: number, one: string, many: string, whole: boolean): string {
+  const shown = whole ? Math.round(n) : Math.round(n * 10) / 10;
+  const safe = shown <= 0 ? (whole ? 1 : 0.1) : shown;
+  const label = safe === 1 ? one : many;
+  const text = Number.isInteger(safe) ? String(safe) : safe.toFixed(1);
+  return `${text} more ${label}`;
+}
+
+function joinAnd(parts: string[]): string {
+  if (parts.length <= 1) return parts[0] ?? "";
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+}
+
+function mentionParts(lifts: RedistributionLifts, relax: boolean): string[] {
+  const cuts = relax ? RELAX_CUTS : SHOW_CUTS;
+  const parts: string[] = [];
+  if (lifts.minutes >= cuts.minutes) parts.push(morePhrase(lifts.minutes, "minute", "minutes", true));
+  if (lifts.pts >= cuts.pts) parts.push(morePhrase(lifts.pts, "point", "points", true));
+  if (lifts.reb >= cuts.reb) parts.push(morePhrase(lifts.reb, "rebound", "rebounds", false));
+  if (lifts.ast >= cuts.ast) parts.push(morePhrase(lifts.ast, "assist", "assists", false));
+  const mentionedPoints = parts.some((part) => part.endsWith("point") || part.endsWith("points"));
+  if (!mentionedPoints && lifts.usage >= cuts.usage) {
+    parts.push(morePhrase(lifts.usage, "shot", "shots", true));
+  }
+  return parts;
+}
+
+/** True when the lift is too small to put on the injury panel. */
+export function countingLiftIsNegligible(lifts: RedistributionLifts): boolean {
+  return mentionParts(lifts, false).length === 0;
+}
+
+/** Measured with/without line. Empty when the lift is negligible. */
+export function plainCountingLiftLine(input: {
+  beneficiaryName: string;
+  absentName: string;
+  minutes: number;
+  pts: number;
+  reb: number;
+  ast: number;
+  games: number;
+}): string {
+  const parts = mentionParts(
+    { minutes: input.minutes, pts: input.pts, reb: input.reb, ast: input.ast, usage: 0 },
+    false
+  );
+  if (!parts.length) return "";
+  const name = playerLastName(input.beneficiaryName);
+  const absent = playerLastName(input.absentName);
+  const games = input.games === 1 ? "1 game" : `${input.games} games`;
+  return `${name} is about ${joinAnd(parts)} up, over ${games} without ${absent}.`;
+}
+
+function redistributionSentence(input: {
+  beneficiaryName: string;
+  absentName: string;
+  status: InjuryEntry["status"];
+  parts: string[];
+  missedGames: number;
+  sampleGames: number;
+  hasContrast: boolean;
+}): string {
+  const name = playerLastName(input.beneficiaryName);
+  const absent = playerLastName(input.absentName);
+  const about = joinAnd(input.parts);
+  let sentence: string;
+  if (input.missedGames === 0 || input.sampleGames === 0) {
+    sentence = `${name} takes about ${about}. No games without ${absent} yet, so this is how their roles split the shots and minutes.`;
+  } else if (!input.hasContrast) {
+    sentence = `${name} takes about ${about}. No games with ${absent} to compare, so this is how their roles split the shots and minutes.`;
+  } else if (input.missedGames < REDISTRIBUTION_FULL_SAMPLE) {
+    const games = input.missedGames === 1 ? "1 game" : `${input.missedGames} games`;
+    sentence = `${name} is about ${about} up. ${games} without ${absent} so far; the rest comes from how their roles overlap.`;
+  } else {
+    const games = input.sampleGames === 1 ? "1 game" : `${input.sampleGames} games`;
+    sentence = `${name} is about ${about} up, over ${games} without ${absent}.`;
+  }
+  if (input.status === "Questionable") return `If ${absent} sits, ${sentence}`;
+  return sentence;
+}
+
+type RedistributionMate = {
+  playerId: string;
+  playerName: string;
+  position?: string;
+  logs: PlayerGameLog[];
+  out: boolean;
+};
+
+/**
+ * Who absorbs an absence. Under 3 missed games the estimate is a usage and
+ * minutes split by role overlap, blended toward the with/without sample as
+ * the missed-game count grows. Three or more missed games are the sample.
+ */
+export function usageRedistributionForInjury(
+  injury: InjuryEntry,
+  input: {
+    injuries: InjuryEntry[];
+    logsByPlayer: Map<string, PlayerGameLog[]>;
+    teamPlayerIds: string[];
+    nameByPlayer?: Map<string, string>;
+    positionByPlayer?: Map<string, string>;
+  }
+): UsageRedistribution | null {
+  if (injury.status !== "Out" && injury.status !== "Doubtful" && injury.status !== "Questionable") {
+    return null;
+  }
+  const absentLogs = input.logsByPlayer.get(injury.playerId) ?? [];
+  if (logsForModelRates(absentLogs).length < 3) return null;
+
+  const ids = new Set<string>(input.teamPlayerIds);
+  ids.add(injury.playerId);
+  for (const row of input.injuries) {
+    if (row.teamId === injury.teamId) ids.add(row.playerId);
+  }
+
+  const nameOf = (id: string, fallback: string) =>
+    input.nameByPlayer?.get(id) ??
+    input.injuries.find((row) => row.playerId === id)?.playerName ??
+    fallback;
+
+  const mates: RedistributionMate[] = [];
+  for (const id of ids) {
+    if (id === injury.playerId) continue;
+    const logs = input.logsByPlayer.get(id) ?? [];
+    if (!logs.length) continue;
+    const out = input.injuries.some(
+      (row) => row.playerId === id && row.teamId === injury.teamId && isOutOrDoubtful(row.status)
+    );
+    mates.push({
+      playerId: id,
+      playerName: nameOf(id, id),
+      position: input.positionByPlayer?.get(id),
+      logs,
+      out,
+    });
+  }
+
+  const rosterLogs = mates.map((mate) => mate.logs);
+  const usageShare = teamUsageShare(absentLogs, rosterLogs, injury.teamId);
+  const playedBeforeAbsence = absentLogs.filter((game) => game.minutes >= 1);
+  const starter = qualifiesStarter(playedBeforeAbsence, projectedMinutes(playedBeforeAbsence));
+  const otherHighUsageOut = mates.some((mate) => {
+    if (!mate.out) return false;
+    const others = mates.filter((row) => row.playerId !== mate.playerId).map((row) => row.logs);
+    others.push(absentLogs);
+    return teamUsageShare(mate.logs, others, injury.teamId) + 1e-9 >= HIGH_USAGE_SHARE;
+  });
+
+  const teamIds = [...ids];
+  const missedGames = (() => {
+    const teamGames = teamGamesForAbsent(absentLogs, input.logsByPlayer, teamIds);
+    return teamGames.length
+      ? consecutiveTeamGamesMissed(absentLogs, teamGames)
+      : consecutiveMissedFromPlayerLog(absentLogs);
+  })();
+
+  const absentRole = roleWeights(input.positionByPlayer?.get(injury.playerId), absentLogs);
+  const available = mates.filter((mate) => !mate.out && usualMinutes(mate.logs) >= REDISTRIBUTION_ROTATION_MIN);
+  const absentMinutes = perGameAverage(absentLogs, (game) => game.minutes);
+  const absentUsage = perGameAverage(absentLogs, usagePerGame);
+  const absentPts = perGameAverage(absentLogs, (game) => game.pts);
+  const absentReb = perGameAverage(absentLogs, (game) => game.reb);
+  const absentAst = perGameAverage(absentLogs, (game) => game.ast);
+
+  const prepared = available.map((mate) => {
+    const overlap = roleOverlap(absentRole, roleWeights(mate.position, mate.logs));
+    return {
+      mate,
+      overlap,
+      minutes: Math.max(usualMinutes(mate.logs), 1),
+      usage: Math.max(perGameAverage(mate.logs, usagePerGame), 0.4),
+      reb: Math.max(perGameAverage(mate.logs, (game) => game.reb), 0.3),
+      ast: Math.max(perGameAverage(mate.logs, (game) => game.ast), 0.2),
+    };
+  });
+
+  const minuteSame = normalizedShares(prepared.map((row) => row.overlap * row.minutes));
+  const minuteOpen = normalizedShares(prepared.map((row) => row.minutes));
+  const minuteShare = mixedShare(minuteSame, minuteOpen);
+  const usageSame = normalizedShares(prepared.map((row) => row.overlap * row.usage));
+  const usageOpen = normalizedShares(prepared.map((row) => row.usage));
+  const usageShareOfPool = mixedShare(usageSame, usageOpen);
+  const rebSame = normalizedShares(prepared.map((row) => row.overlap * row.reb));
+  const rebOpen = normalizedShares(prepared.map((row) => row.reb));
+  const rebShare = mixedShare(rebSame, rebOpen);
+  const astSame = normalizedShares(prepared.map((row) => row.overlap * row.ast));
+  const astOpen = normalizedShares(prepared.map((row) => row.ast));
+  const astShare = mixedShare(astSame, astOpen);
+
+  const ranked: {
+    row: RedistributionBeneficiary;
+    rank: number;
+    relaxLine: string;
+  }[] = [];
+
+  prepared.forEach((row, index) => {
+    const without = withoutGamesForSingleAbsent(row.mate.logs, injury.playerId, input.logsByPlayer);
+    const withGames = withGamesForSingleAbsent(row.mate.logs, injury.playerId, input.logsByPlayer);
+    const hasContrast = without.length > 0 && withGames.length > 0;
+    const sampleGames = without.length;
+    const sampleN = Math.min(missedGames, sampleGames);
+    const sampleWeight = hasContrast ? Math.min(1, sampleN / REDISTRIBUTION_FULL_SAMPLE) : 0;
+    const baseline = withGames.length ? withGames : logsForModelRates(row.mate.logs);
+    const observed: RedistributionLifts = hasContrast
+      ? {
+          minutes: meanStat(without, "minutes") - meanStat(baseline, "minutes"),
+          pts: meanStat(without, "pts") - meanStat(baseline, "pts"),
+          reb: meanStat(without, "reb") - meanStat(baseline, "reb"),
+          ast: meanStat(without, "ast") - meanStat(baseline, "ast"),
+          usage:
+            without.reduce((sum, game) => sum + usagePerGame(game), 0) / without.length -
+            baseline.reduce((sum, game) => sum + usagePerGame(game), 0) / baseline.length,
+        }
+      : { minutes: 0, pts: 0, reb: 0, ast: 0, usage: 0 };
+    const prior: RedistributionLifts = {
+      minutes: absentMinutes * REDISTRIBUTION_ABSORB * (minuteShare[index] ?? 0),
+      pts: absentPts * REDISTRIBUTION_ABSORB * (usageShareOfPool[index] ?? 0),
+      reb: absentReb * REDISTRIBUTION_ABSORB * (rebShare[index] ?? 0),
+      ast: absentAst * REDISTRIBUTION_ABSORB * (astShare[index] ?? 0),
+      usage: absentUsage * REDISTRIBUTION_ABSORB * (usageShareOfPool[index] ?? 0),
+    };
+    const cappedPrior: RedistributionLifts = {
+      minutes: Math.min(PRIOR_CAPS.minutes, prior.minutes),
+      pts: Math.min(PRIOR_CAPS.pts, prior.pts),
+      reb: Math.min(PRIOR_CAPS.reb, prior.reb),
+      ast: Math.min(PRIOR_CAPS.ast, prior.ast),
+      usage: Math.min(PRIOR_CAPS.usage, prior.usage),
+    };
+    const blend = (key: keyof RedistributionLifts) =>
+      sampleWeight * observed[key] + (1 - sampleWeight) * cappedPrior[key];
+    const lifts: RedistributionLifts = {
+      minutes: round1(Math.max(0, blend("minutes"))),
+      pts: round1(Math.max(0, blend("pts"))),
+      reb: round1(Math.max(0, blend("reb"))),
+      ast: round1(Math.max(0, blend("ast"))),
+      usage: round1(Math.max(0, blend("usage"))),
+    };
+    const rawRank =
+      sampleWeight * observed.minutes +
+      (1 - sampleWeight) * prior.minutes +
+      sampleWeight * observed.pts +
+      (1 - sampleWeight) * prior.pts +
+      sampleWeight * observed.reb +
+      (1 - sampleWeight) * prior.reb +
+      sampleWeight * observed.ast +
+      (1 - sampleWeight) * prior.ast;
+    const parts = mentionParts(lifts, false);
+    const relaxParts = mentionParts(lifts, true);
+    const line = parts.length
+      ? redistributionSentence({
+          beneficiaryName: row.mate.playerName,
+          absentName: injury.playerName,
+          status: injury.status,
+          parts,
+          missedGames,
+          sampleGames,
+          hasContrast,
+        })
+      : "";
+    const relaxLine = relaxParts.length
+      ? redistributionSentence({
+          beneficiaryName: row.mate.playerName,
+          absentName: injury.playerName,
+          status: injury.status,
+          parts: relaxParts,
+          missedGames,
+          sampleGames,
+          hasContrast,
+        })
+      : "";
+    if (!line && !relaxLine) return;
+    ranked.push({
+      rank: rawRank,
+      relaxLine,
+      row: {
+        playerId: row.mate.playerId,
+        playerName: row.mate.playerName,
+        minutesLift: lifts.minutes,
+        usageLift: lifts.usage,
+        ptsLift: lifts.pts,
+        rebLift: lifts.reb,
+        astLift: lifts.ast,
+        sampleGames,
+        sampleWeight: round1(sampleWeight),
+        line,
+      },
+    });
+  });
+
+  ranked.sort((a, b) => b.rank - a.rank || b.row.ptsLift - a.row.ptsLift);
+  const shown = ranked.filter((row) => row.row.line).slice(0, 3);
+  const mustHave = starter && usageShare + 1e-9 >= HIGH_USAGE_SHARE && !otherHighUsageOut;
+  let beneficiaries = shown.map((row) => row.row);
+  if (mustHave && beneficiaries.length === 0) {
+    const fallback = ranked.find((row) => row.relaxLine);
+    if (fallback) {
+      beneficiaries = [{ ...fallback.row, line: fallback.relaxLine }];
+    }
+  }
+
+  const absentLabel = playerLastName(injury.playerName);
+  const empty =
+    mustHave && beneficiaries.length === 0
+      ? {
+          emptyLine: `No teammate is taking a clear share of ${absentLabel}'s minutes or shots.`,
+          warning: `::warning::No beneficiary for ${injury.playerName} (${Math.round(usageShare * 100)}% usage starter, ${missedGames} missed games)`,
+        }
+      : { emptyLine: null, warning: null };
+
+  return {
+    missedGames,
+    usageShare,
+    starter,
+    otherHighUsageOut,
+    beneficiaries,
+    emptyLine: empty.emptyLine,
+    warning: empty.warning,
+  };
 }

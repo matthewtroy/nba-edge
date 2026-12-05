@@ -43,3 +43,25 @@ export function teamPlayerIdsByTeamFromCache(
   }
   return out;
 }
+
+export function namesByPlayerFromCache(
+  cache: GameLogCacheFile | null | undefined
+): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!cache) return map;
+  for (const [id, row] of Object.entries(cache)) {
+    if (row?.playerName) map.set(id, row.playerName);
+  }
+  return map;
+}
+
+export function positionsByPlayerFromCache(
+  cache: GameLogCacheFile | null | undefined
+): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!cache) return map;
+  for (const [id, row] of Object.entries(cache)) {
+    if (row?.position) map.set(id, row.position);
+  }
+  return map;
+}
