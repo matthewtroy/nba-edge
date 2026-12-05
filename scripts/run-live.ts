@@ -163,6 +163,10 @@ import {
 } from "../lib/official-card.js";
 import { sydneyDateString, sydneyHour } from "../lib/official-card-time.js";
 import { slateFirstTipStarted } from "../lib/slate-started.js";
+import {
+  readExplicitPublishDate,
+  slateOfficialPublishWindowOpen,
+} from "../lib/publish-slate-target.js";
 import { republishCardIsLocked } from "../lib/republish-card-lock.js";
 import { resolveOddsLastPulled } from "../lib/odds-pull-meta.js";
 import { logOfficialCard } from "../lib/official-card-log.js";
@@ -284,6 +288,7 @@ export async function runLivePipeline(
   }
   console.log(`runtime experimentalCard=${experimentalCardEnabled()} (file=${runtimeCfg?.experimentalCard ?? false})`);
   const now = opts.now ?? new Date();
+  const explicitPublishDate = readExplicitPublishDate();
   const cacheOnly = process.env.NBA_EDGE_CACHE_ONLY === "1";
   const priorIndex = loadDataIndexFile(outDir);
   const sources: Record<string, string> = {
@@ -1535,7 +1540,12 @@ export async function runLivePipeline(
         publishNowProbeOnly ||
         (fullSlateOddsIncomplete && tip === nextSlateTip),
       scoutDraft: scoutMode && !scheduled950 && tip === nextSlateTip,
-      publishNow: publishNow && !publishNowProbeOnly && tip === nextSlateTip,
+      publishNow:
+        publishNow &&
+        !publishNowProbeOnly &&
+        tip === nextSlateTip &&
+        slateOfficialPublishWindowOpen(oneSlate, now, explicitPublishDate),
+      explicitPublishDate,
       ...(tip === nextSlateTip && lastQ1MarketsNote
         ? {
             q1MarketsEnabled: lastQ1MarketsEnabled,
@@ -1550,7 +1560,9 @@ export async function runLivePipeline(
             publishCheckedAt: publishVisibility.publishCheckedAt,
           }
         : {}),
-      speedAtPublish: scheduled950 || (publishNow && !publishNowProbeOnly && tip === nextSlateTip),
+      speedAtPublish:
+        slateOfficialPublishWindowOpen(oneSlate, now, explicitPublishDate) &&
+        (scheduled950 || (publishNow && !publishNowProbeOnly && tip === nextSlateTip)),
       speedScoutPull: scoutMode && (pullTrigger === "scout" || lastPullTrigger === "scout"),
       defense: defenseBundle,
       matchupSignalsEnabled,
@@ -1785,6 +1797,8 @@ export async function runLivePipeline(
       logOfficialCard("blocked", "no next slate on board");
     } else if (slateFirstTipStarted(nextSlate, now)) {
       logOfficialCard("blocked", "next slate tip already started");
+    } else if (!slateOfficialPublishWindowOpen(nextSlate, now, explicitPublishDate)) {
+      logOfficialCard("blocked", "slate publish window not open");
     } else {
       const slateDir = path.join(outDir, nextTip);
       const picksPath = path.join(slateDir, "picks.json");

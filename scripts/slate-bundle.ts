@@ -80,6 +80,7 @@ export interface SlateBundleInput {
   unpulledGameIds?: Set<string>;
   skipOfficialPublish?: boolean;
   publishNow?: boolean;
+  explicitPublishDate?: string | null;
   blockOfficialRepublish?: boolean;
   defense?: DefenseRatingsBundle;
   matchupSignalsEnabled?: boolean;
@@ -341,6 +342,8 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     shouldPublishOfficialCard(input.now, picks, existingOfficial, tipDate, {
       publishNow: input.publishNow,
       scheduled950: input.speedAtPublish,
+      slate: input.slate,
+      explicitPublishDate: input.explicitPublishDate,
     })
   ) {
     const official = writeOfficialCard(outDir, {

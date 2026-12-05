@@ -1,5 +1,6 @@
 import type { LegReason } from "./leg-reason-types.js";
-import type { PickLeg } from "./types.js";
+import type { PickLeg, SlateGame } from "./types.js";
+import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
 import type { LegTier, StoredLegTier } from "./leg-tier.js";
 
 /** @deprecated Official card uses each multi's bestBookie — not a single default. */
@@ -108,17 +109,26 @@ export function shouldPublishOfficialCard(
   picks: PickLeg[],
   existing: OfficialCardFile | null,
   slateDate: string,
-  opts?: { publishNow?: boolean; scheduled950?: boolean }
+  opts?: {
+    publishNow?: boolean;
+    scheduled950?: boolean;
+    slate?: SlateGame[];
+    explicitPublishDate?: string | null;
+  }
 ): boolean {
   if (process.env.OFFICIAL_CARD_LOCK === "1") {
     if (existing?.slateDate === slateDate) return false;
     return true;
   }
   if (existing?.slateDate === slateDate) return false;
-  const publishNow = opts?.publishNow === true || process.env.PIPELINE_PUBLISH_NOW === "1";
+  const publishNow = opts?.publishNow === true;
   const scheduled950 =
     opts?.scheduled950 === true || process.env.PIPELINE_SCHEDULED_950 === "1";
   if (!publishNow && !scheduled950 && !isEveningSydney(now)) return false;
+  const slate = opts?.slate ?? [];
+  if (slate.length && !slateOfficialPublishWindowOpen(slate, now, opts?.explicitPublishDate)) {
+    return false;
+  }
   return hasAuPropPrices(picks);
 }
 
