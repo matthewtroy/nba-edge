@@ -1,6 +1,7 @@
 {
-  "lockedAt": "2026-12-05T13:10:04.610Z",
+  "lockedAt": "2026-12-05T20:19:43.111Z",
   "publishedAt": "2026-12-05T13:10:04.610Z",
+  "republishedAt": "2026-12-05T20:19:43.111Z",
   "slateDate": "2026-12-06",
   "bookie": "Sportsbet",
   "legSnapshots": {
@@ -8,7 +9,7 @@
       "id": "4683021-reb-7",
       "playerId": "4683021",
       "playerName": "Deni Avdija",
-      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+      "headshotUrl": "headshots/4683021.png",
       "gameId": "401909453",
       "team": "Portland Trail Blazers",
       "opponent": "Memphis Grizzlies",
@@ -221,7 +222,7 @@
       "id": "4431736-3pm-4",
       "playerId": "4431736",
       "playerName": "Toumani Camara",
-      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+      "headshotUrl": "headshots/4431736.png",
       "gameId": "401909453",
       "team": "Portland Trail Blazers",
       "opponent": "Memphis Grizzlies",
@@ -438,7 +439,7 @@
       "id": "3908845-pts-10",
       "playerId": "3908845",
       "playerName": "John Collins",
-      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png",
+      "headshotUrl": "headshots/3908845.png",
       "gameId": "401909452",
       "team": "Detroit Pistons",
       "opponent": "Boston Celtics",
@@ -658,7 +659,7 @@
       "id": "5105565-reb-13",
       "playerId": "5105565",
       "playerName": "Donovan Clingan",
-      "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
+      "headshotUrl": "headshots/5105565.png",
       "gameId": "401909453",
       "team": "Portland Trail Blazers",
       "opponent": "Memphis Grizzlies",
@@ -894,8 +895,8 @@
         "Bet Right": 8.54
       },
       "summary": "3 starter main lines · same-game SGM proxy",
-      "stakeUnits": 1,
-      "cardTier": "bronze"
+      "cardTier": "bronze",
+      "stakeUnits": 1
     },
     {
       "type": "doubleUp",
@@ -916,8 +917,8 @@
         "Unibet": 2.25
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
-      "stakeUnits": 1,
-      "cardTier": "bronze"
+      "cardTier": "bronze",
+      "stakeUnits": 1
     }
   ],
   "notBuilt": [
@@ -952,22 +953,11 @@
     }
   ],
   "whatChanged": [
-    "Cade Cunningham out → Javonte Green boards",
+    "Cade Cunningham out → Isaiah Joe boards",
     "Cameron Boozer out → Taylor Hendricks boards",
     "Jerami Grant out → Jahmai Mashack boards"
   ],
   "injuries": [
-    {
-      "playerId": "5258459",
-      "playerName": "Ebuka Okorie",
-      "teamId": "8",
-      "teamName": "Detroit Pistons",
-      "gameId": "401909452",
-      "status": "Questionable",
-      "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
-    },
     {
       "playerId": "4432166",
       "playerName": "Cade Cunningham",
@@ -976,8 +966,10 @@
       "gameId": "401909452",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
     },
     {
       "playerId": "4433621",
@@ -987,8 +979,10 @@
       "gameId": "401909452",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
     },
     {
       "playerId": "2990962",
@@ -998,8 +992,10 @@
       "gameId": "401909452",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
     },
     {
       "playerId": "4431785",
@@ -1012,7 +1008,9 @@
       "updatedAt": "2026-11-24T23:04Z",
       "adminFlags": [
         "Awaiting official report"
-      ]
+      ],
+      "firstObservedAt": "2026-11-24T23:04:00.000Z",
+      "statusChangedAt": "2026-11-24T23:04:00.000Z"
     },
     {
       "playerId": "5041935",
@@ -1022,8 +1020,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:15:00.000Z",
+      "firstObservedAt": "2026-12-05T01:15:00.000Z"
     },
     {
       "playerId": "2991070",
@@ -1033,8 +1033,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:15:00.000Z",
+      "firstObservedAt": "2026-12-05T01:15:00.000Z"
     },
     {
       "playerId": "5105550",
@@ -1044,8 +1046,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:15:00.000Z",
+      "firstObservedAt": "2026-12-05T01:15:00.000Z"
     },
     {
       "playerId": "5105462",
@@ -1055,8 +1059,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:15:00.000Z",
+      "firstObservedAt": "2026-12-05T01:15:00.000Z"
     },
     {
       "playerId": "5217746",
@@ -1069,7 +1075,9 @@
       "updatedAt": "2026-12-05T01:11Z",
       "adminFlags": [
         "Awaiting official report"
-      ]
+      ],
+      "firstObservedAt": "2026-12-05T01:11:00.000Z",
+      "statusChangedAt": "2026-12-05T01:11:00.000Z"
     },
     {
       "playerId": "4066211",
@@ -1082,7 +1090,9 @@
       "updatedAt": "2026-12-05T01:10Z",
       "adminFlags": [
         "Awaiting official report"
-      ]
+      ],
+      "firstObservedAt": "2026-12-05T01:10:00.000Z",
+      "statusChangedAt": "2026-12-05T01:10:00.000Z"
     },
     {
       "playerId": "3995",
@@ -1092,8 +1102,10 @@
       "gameId": "401909453",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:00:00.000Z",
+      "firstObservedAt": "2026-12-05T01:00:00.000Z"
     },
     {
       "playerId": "6606",
@@ -1103,8 +1115,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:00:00.000Z",
+      "firstObservedAt": "2026-12-05T01:00:00.000Z"
     },
     {
       "playerId": "4578893",
@@ -1114,8 +1128,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:00:00.000Z",
+      "firstObservedAt": "2026-12-05T01:00:00.000Z"
     },
     {
       "playerId": "4914336",
@@ -1125,8 +1141,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:00:00.000Z",
+      "firstObservedAt": "2026-12-05T01:00:00.000Z"
     },
     {
       "playerId": "5107818",
@@ -1134,10 +1152,25 @@
       "teamId": "8",
       "teamName": "Detroit Pistons",
       "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-05T17:45:00.000Z"
+    },
+    {
+      "playerId": "5258459",
+      "playerName": "Ebuka Okorie",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
       "status": "Questionable",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z"
     },
     {
       "playerId": "5037878",
@@ -1147,8 +1180,10 @@
       "gameId": "401909452",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z"
     },
     {
       "playerId": "5231919",
@@ -1158,8 +1193,10 @@
       "gameId": "401909453",
       "status": "Out",
       "source": "NBA Official",
-      "updatedAt": "2026-12-05T13:00:00.000Z",
-      "reportTime": "2026-12-05T13:00:00.000Z"
+      "updatedAt": "2026-12-05T20:15:00.000Z",
+      "reportTime": "2026-12-05T20:15:00.000Z",
+      "firstObservedAt": "2026-12-05T01:15:00.000Z",
+      "statusChangedAt": "2026-12-05T01:15:00.000Z"
     }
   ],
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
@@ -1442,7 +1479,7 @@
         "id": "4066372-pts-10",
         "playerId": "4066372",
         "playerName": "Kevin Huerter",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
+        "headshotUrl": "headshots/4066372.png",
         "gameId": "401909452",
         "team": "Detroit Pistons",
         "opponent": "Boston Celtics",
@@ -1650,7 +1687,7 @@
         "id": "4397424-pts-10",
         "playerId": "4397424",
         "playerName": "Neemias Queta",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
+        "headshotUrl": "headshots/4397424.png",
         "gameId": "401909452",
         "team": "Boston Celtics",
         "opponent": "Detroit Pistons",
@@ -1864,7 +1901,7 @@
         "id": "3157465-pts-10",
         "playerId": "3157465",
         "playerName": "Duncan Robinson",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png",
+        "headshotUrl": "headshots/3157465.png",
         "gameId": "401909452",
         "team": "Detroit Pistons",
         "opponent": "Boston Celtics",
@@ -2084,7 +2121,7 @@
         "id": "3078576-pts-10",
         "playerId": "3078576",
         "playerName": "Derrick White",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png",
+        "headshotUrl": "headshots/3078576.png",
         "gameId": "401909452",
         "team": "Boston Celtics",
         "opponent": "Detroit Pistons",
@@ -2293,7 +2330,7 @@
         "id": "4066372-reb-5",
         "playerId": "4066372",
         "playerName": "Kevin Huerter",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
+        "headshotUrl": "headshots/4066372.png",
         "gameId": "401909452",
         "team": "Detroit Pistons",
         "opponent": "Boston Celtics",
@@ -2506,7 +2543,7 @@
         "id": "4251-pts-25",
         "playerId": "4251",
         "playerName": "Paul George",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
+        "headshotUrl": "headshots/4251.png",
         "gameId": "401909452",
         "team": "Boston Celtics",
         "opponent": "Detroit Pistons",
@@ -2708,7 +2745,7 @@
         "id": "4397424-dd-1",
         "playerId": "4397424",
         "playerName": "Neemias Queta",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
+        "headshotUrl": "headshots/4397424.png",
         "gameId": "401909452",
         "team": "Boston Celtics",
         "opponent": "Detroit Pistons",
@@ -2911,7 +2948,7 @@
         "id": "4903027-pts-15",
         "playerId": "4903027",
         "playerName": "Cedric Coward",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
+        "headshotUrl": "headshots/4903027.png",
         "gameId": "401909453",
         "team": "Memphis Grizzlies",
         "opponent": "Portland Trail Blazers",
@@ -3129,7 +3166,7 @@
         "id": "4431736-3pm-2",
         "playerId": "4431736",
         "playerName": "Toumani Camara",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+        "headshotUrl": "headshots/4431736.png",
         "gameId": "401909453",
         "team": "Portland Trail Blazers",
         "opponent": "Memphis Grizzlies",
@@ -3340,7 +3377,7 @@
         "id": "5081727-pts-10",
         "playerId": "5081727",
         "playerName": "Sidy Cissoko",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png",
+        "headshotUrl": "headshots/5081727.png",
         "gameId": "401909453",
         "team": "Portland Trail Blazers",
         "opponent": "Memphis Grizzlies",
@@ -3553,7 +3590,7 @@
         "id": "4431736-3pm-4",
         "playerId": "4431736",
         "playerName": "Toumani Camara",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+        "headshotUrl": "headshots/4431736.png",
         "gameId": "401909453",
         "team": "Portland Trail Blazers",
         "opponent": "Memphis Grizzlies",
@@ -3770,7 +3807,7 @@
         "id": "4431736-reb-7",
         "playerId": "4431736",
         "playerName": "Toumani Camara",
-        "headshotUrl": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
+        "headshotUrl": "headshots/4431736.png",
         "gameId": "401909453",
         "team": "Portland Trail Blazers",
         "opponent": "Memphis Grizzlies",
