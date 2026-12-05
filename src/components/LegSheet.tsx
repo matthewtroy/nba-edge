@@ -4,10 +4,8 @@ import type { InjuryEntry, PickLeg, SlateGame } from "@lib/types";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { rungStepIndex, siblingRungs } from "@lib/leg-rungs";
 import { bookieMarketLabel } from "@lib/market-label";
-import { legReasonLineUi } from "../lib/leg-reason-ui";
-import { legSheetRiskLines, sortLegRowBadgeTags, visibleLegReasons } from "@lib/leg-display";
-import { displayLegRowTags, hasValueAtBookie } from "@lib/value-at-bookie";
-import { ui } from "../lib/card-type-scale";
+import { legSheetRiskLines, visibleLegReasons } from "@lib/leg-display";
+import { hasValueAtBookie } from "@lib/value-at-bookie";
 import { legBookieQuoteView } from "@lib/leg-bookie-quote";
 import { InjuryStatusBadge, injuryStatusForPlayer } from "./InjuryStatusBadge";
 import type { LiveLegView } from "@lib/live-leg";
@@ -135,7 +133,6 @@ export function LegSheet({
   const [dragY, setDragY] = useState(0);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [whyExpanded, setWhyExpanded] = useState(false);
   const [heroPulseKey, setHeroPulseKey] = useState(0);
   const rungs = useMemo(() => (leg ? siblingRungs(catalog, leg) : []), [leg, catalog]);
 
@@ -144,7 +141,6 @@ export function LegSheet({
     const def = legSheetDefaultBookie(leg, quoteBookie);
     setSelectedBookie(def?.bookie ?? "");
     setDragY(0);
-    setWhyExpanded(false);
     setHeroPulseKey((k) => k + 1);
   }, [leg, quoteBookie]);
 
@@ -177,15 +173,17 @@ export function LegSheet({
   const displayPrice = bookieView.displayPrice;
   const selectedLabel = selectedBookie ? bookieShortDisplayName(selectedBookie) : "";
 
-  const allWhyLines = visibleLegReasons(modelLeg.reasons);
+  const angleLines = visibleLegReasons(modelLeg.reasons);
   const riskLines = legSheetRiskLines(modelLeg.reasons);
-  const whyVisible = whyExpanded ? allWhyLines : allWhyLines.slice(0, 2);
-
-  const valuePills = sortLegRowBadgeTags(
-    displayLegRowTags(modelLeg, selectedBookie).filter(
-      (t) => t === "Value" || t === "High probability"
-    )
-  );
+  const foldAngleLines: { text: string; tone: "green" | "red" }[] = [];
+  for (const line of angleLines) {
+    if (foldAngleLines.length >= 2) break;
+    foldAngleLines.push({ text: line, tone: "green" });
+  }
+  for (const line of riskLines) {
+    if (foldAngleLines.length >= 2) break;
+    foldAngleLines.push({ text: line, tone: "red" });
+  }
 
   const priceAboveFair =
     displayPrice != null && displayPrice > 1
@@ -315,8 +313,12 @@ export function LegSheet({
         </header>
 
         <div
-          className="flex flex-col min-h-0 flex-1 gap-2 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1"
+          className="flex flex-col min-h-0 flex-1"
           data-testid="leg-sheet-scroll"
+        >
+        <div
+          className="flex flex-col gap-2 shrink-0 -mx-1 px-1"
+          data-testid="leg-sheet-fold"
         >
         <section
           className={`${SECTION_CARD} space-y-2 mb-0 shrink-0 leg-sheet-hero-animate`}
@@ -364,15 +366,6 @@ export function LegSheet({
               {!bookieView.offered && selectedLabel ? (
                 <p className="text-[10px] text-red-400/90 mt-1">Not at {selectedLabel}</p>
               ) : null}
-              {valuePills.length > 0 ? (
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {valuePills.map((pill) => (
-                    <span key={pill} className={`${ui.badge} !text-[10px]`}>
-                      {pill}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
             </div>
             {edgePct != null ? (
               <p
@@ -411,59 +404,47 @@ export function LegSheet({
           ) : null}
         </section>
 
-        {allWhyLines.length > 0 ? (
+        {foldAngleLines.length > 0 ? (
           <section
             className={`${SECTION_CARD} mb-0 shrink-0`}
             data-testid="leg-sheet-why"
           >
-            <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide mb-1.5">
-              Why
-            </p>
             <ul className="space-y-1 text-[11px] leading-snug">
-              {whyVisible.map((line, i) => {
-                const uiLine = legReasonLineUi(line);
-                const emphasise = i === 0 && !whyExpanded;
-                return (
-                  <li
-                    key={line}
-                    className={`${uiLine.className} ${emphasise ? "font-medium text-white/85" : ""}`}
-                  >
-                    {uiLine.prefix}
-                    {line}
-                  </li>
-                );
-              })}
-            </ul>
-            {allWhyLines.length > 2 && !whyExpanded ? (
-              <button
-                type="button"
-                className="mt-1 min-h-[36px] text-xs text-sky-400/90"
-                onClick={() => setWhyExpanded(true)}
-                data-testid="leg-sheet-why-more"
-              >
-                Show more
-              </button>
-            ) : null}
-          </section>
-        ) : null}
-
-        <LegSheetStats leg={leg} modelLeg={modelLeg} defendingTeamId={defendingTeamId} />
-
-        {riskLines.length > 0 ? (
-          <section
-            className={`${SECTION_CARD} mb-2 shrink-0 overflow-hidden`}
-            data-testid="leg-sheet-risks"
-          >
-            <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide mb-1">
-              Risks
-            </p>
-            <ul className="space-y-0.5 text-[10px] text-white/45">
-              {riskLines.map((line) => (
-                <li key={line}>{line}</li>
+              {foldAngleLines.map(({ text, tone }) => (
+                <li
+                  key={text}
+                  className={
+                    tone === "green"
+                      ? "text-price-green font-medium"
+                      : "text-red-400/95 font-medium"
+                  }
+                >
+                  {text}
+                </li>
               ))}
             </ul>
           </section>
         ) : null}
+
+        <LegSheetStats
+          leg={leg}
+          modelLeg={modelLeg}
+          defendingTeamId={defendingTeamId}
+          part="fold"
+        />
+        </div>
+
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain -mx-1 px-1 mt-2 pb-1"
+          data-testid="leg-sheet-below"
+        >
+          <LegSheetStats
+            leg={leg}
+            modelLeg={modelLeg}
+            defendingTeamId={defendingTeamId}
+            part="below"
+          />
+        </div>
         </div>
       </MotionPanel>
     </MotionOverlay>,

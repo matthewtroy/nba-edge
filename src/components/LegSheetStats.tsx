@@ -14,9 +14,13 @@ import {
 
 const SECTION_CARD =
   "rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4";
+const SECTION_CARD_COMPACT =
+  "rounded-xl border border-white/[0.08] bg-white/[0.02] p-3";
 
 const CHART_PX = 220;
 const BAR_AREA_PX = 168;
+const CHART_PX_FOLD = 148;
+const BAR_AREA_PX_FOLD = 112;
 
 function cellForColumn(row: LegSheetBoxScore, col: LegSheetBoxColumn): number | null | undefined {
   switch (col) {
@@ -45,10 +49,13 @@ export function LegSheetStats({
   leg,
   modelLeg,
   defendingTeamId,
+  part = "all",
 }: {
   leg: PickLeg;
   modelLeg: PickLeg;
   defendingTeamId?: string;
+  /** `fold` = last-10 chart only; `below` = splits + box; `all` = full stack */
+  part?: "fold" | "below" | "all";
 }) {
   const view = legSheetStatsView(leg, modelLeg, defendingTeamId);
   const lastTenSummary =
@@ -58,21 +65,37 @@ export function LegSheetStats({
         )
       : null;
 
+  const showLast10 = part === "fold" || part === "all";
+  const showTables = part === "below" || part === "all";
+  const chartPx = part === "fold" ? CHART_PX_FOLD : CHART_PX;
+  const barAreaPx = part === "fold" ? BAR_AREA_PX_FOLD : BAR_AREA_PX;
+  const last10Card = part === "fold" ? SECTION_CARD_COMPACT : SECTION_CARD;
+
+  if (part === "fold" && view.last10.length === 0) {
+    return null;
+  }
+  if (part === "below" && view.splits.length === 0 && view.boxScores.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="space-y-4" data-testid="leg-sheet-stats-panel">
-      {view.last10.length > 0 ? (
-        <section className={SECTION_CARD} data-testid="leg-sheet-last10">
-          <div className="flex items-baseline justify-between gap-2 mb-3">
-            <p className="text-xs font-medium text-white/50 uppercase tracking-wide">Last 10</p>
+    <div
+      className={part === "all" ? "space-y-4" : "space-y-3"}
+      data-testid={part === "all" ? "leg-sheet-stats-panel" : undefined}
+    >
+      {showLast10 && view.last10.length > 0 ? (
+        <section className={last10Card} data-testid="leg-sheet-last10">
+          <div className="flex items-baseline justify-between gap-2 mb-2">
+            <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide">Last 10</p>
             {lastTenSummary ? (
-              <p className="text-[11px] text-white/45 tabular-nums text-right shrink-0">
+              <p className="text-[10px] text-white/45 tabular-nums text-right shrink-0">
                 {lastTenSummary}
               </p>
             ) : null}
           </div>
           <div
-            className="relative min-h-[220px] sm:min-h-[240px]"
-            style={{ minHeight: `${CHART_PX}px` }}
+            className="relative"
+            style={{ minHeight: `${chartPx}px` }}
           >
             <LastTenBarChart
               ticks={view.last10}
@@ -80,12 +103,13 @@ export function LegSheetStats({
               opponents={view.last10Opponents}
               dates={view.last10Dates}
               line={view.line}
+              barAreaPx={barAreaPx}
             />
           </div>
         </section>
       ) : null}
 
-      {view.splits.length > 0 ? (
+      {showTables && view.splits.length > 0 ? (
         <section className={SECTION_CARD} data-testid="leg-sheet-stats-splits">
           <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
             Averages
@@ -106,7 +130,7 @@ export function LegSheetStats({
         </section>
       ) : null}
 
-      {view.boxScores.length > 0 && view.columns.length > 0 ? (
+      {showTables && view.boxScores.length > 0 && view.columns.length > 0 ? (
         <section className={SECTION_CARD} data-testid="leg-sheet-box-table">
           <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
             Last 10 box scores
@@ -175,12 +199,14 @@ function LastTenBarChart({
   opponents,
   dates,
   line,
+  barAreaPx,
 }: {
   ticks: ("hit" | "miss" | "na")[];
   values?: (number | null)[];
   opponents?: string[];
   dates?: string[];
   line: number;
+  barAreaPx: number;
 }) {
   if (!ticks.length) return null;
   const shown = ticks.slice(0, 10);
@@ -209,7 +235,7 @@ function LastTenBarChart({
   }
   const maxVal = Math.max(line, ...nums.filter((v): v is number => v != null), 1);
   const lineTopPx =
-    BAR_AREA_PX - Math.max(8, Math.round((line / maxVal) * BAR_AREA_PX));
+    barAreaPx - Math.max(8, Math.round((line / maxVal) * barAreaPx));
   const opp = opponents?.slice(0, 10) ?? [];
   const dds = dates?.slice(0, 10) ?? [];
   return (
@@ -223,7 +249,7 @@ function LastTenBarChart({
       </aside>
       <div
         className="relative flex items-end gap-0.5 sm:gap-1"
-        style={{ height: `${BAR_AREA_PX}px` }}
+        style={{ height: `${barAreaPx}px` }}
       >
         <div
           className="pointer-events-none absolute left-0 right-8 border-t border-dashed border-white/35"
@@ -239,12 +265,12 @@ function LastTenBarChart({
             value={nums[i]}
             line={line}
             maxVal={maxVal}
-            barAreaPx={BAR_AREA_PX}
+            barAreaPx={barAreaPx}
           />
         ))}
       </div>
       {opp.length > 0 ? (
-        <div className="flex gap-0.5 sm:gap-1 mt-1.5">
+        <div className="flex gap-0.5 sm:gap-1 mt-1.5" data-testid="leg-last10-labels">
           {shown.map((_, i) => (
             <div key={i} className="flex-1 min-w-[20px] text-center leading-tight">
               <span className="block text-[8px] sm:text-[9px] text-white/45 truncate">
