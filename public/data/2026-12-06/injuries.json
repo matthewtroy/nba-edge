@@ -52,6 +52,7 @@
     "firstObservedAt": "2026-12-04T22:15:00.000Z"
   },
   {
+    "playerId": "4431785",
     "playerName": "Scotty Pippen Jr.",
     "teamId": "29",
     "teamName": "Memphis Grizzlies",
@@ -76,7 +77,21 @@
     "updatedAt": "2026-12-05T01:30:00.000Z",
     "reportTime": "2026-12-05T01:30:00.000Z",
     "statusChangedAt": "2026-12-05T01:15:00.000Z",
-    "firstObservedAt": "2026-12-05T01:15:00.000Z"
+    "firstObservedAt": "2026-12-05T01:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "2991070",
+        "playerName": "Jerami Grant",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "5105550",
+        "playerName": "GG Jackson",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "2991070",
@@ -89,7 +104,27 @@
     "updatedAt": "2026-12-05T01:30:00.000Z",
     "reportTime": "2026-12-05T01:30:00.000Z",
     "statusChangedAt": "2026-12-05T01:15:00.000Z",
-    "firstObservedAt": "2026-12-05T01:15:00.000Z"
+    "firstObservedAt": "2026-12-05T01:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5041935",
+        "playerName": "Cameron Boozer",
+        "stat": "pts",
+        "delta": 3.8
+      },
+      {
+        "playerId": "5041935",
+        "playerName": "Cameron Boozer",
+        "stat": "ast",
+        "delta": 1
+      },
+      {
+        "playerId": "5105550",
+        "playerName": "GG Jackson",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "5105550",
@@ -118,6 +153,7 @@
     "firstObservedAt": "2026-12-05T01:15:00.000Z"
   },
   {
+    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -128,10 +164,11 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "firstObservedAt": "2026-12-03T01:15:00.000Z",
-    "statusChangedAt": "2026-12-03T01:15:00.000Z"
+    "firstObservedAt": "2026-12-05T01:11:00.000Z",
+    "statusChangedAt": "2026-12-05T01:11:00.000Z"
   },
   {
+    "playerId": "4066211",
     "playerName": "Robert Williams III",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
@@ -142,8 +179,16 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "firstObservedAt": "2026-12-03T21:05:00.000Z",
-    "statusChangedAt": "2026-12-03T21:05:00.000Z"
+    "teammateEffects": [
+      {
+        "playerId": "6606",
+        "playerName": "Damian Lillard",
+        "stat": "pts",
+        "delta": 5.5
+      }
+    ],
+    "firstObservedAt": "2026-12-05T01:10:00.000Z",
+    "statusChangedAt": "2026-12-05T01:10:00.000Z"
   },
   {
     "playerId": "3995",
@@ -169,7 +214,21 @@
     "updatedAt": "2026-12-05T01:30:00.000Z",
     "reportTime": "2026-12-05T01:30:00.000Z",
     "statusChangedAt": "2026-12-05T01:00:00.000Z",
-    "firstObservedAt": "2026-12-05T01:00:00.000Z"
+    "firstObservedAt": "2026-12-05T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4066211",
+        "playerName": "Robert Williams III",
+        "stat": "reb",
+        "delta": 1.4
+      }
+    ]
   },
   {
     "playerId": "4578893",

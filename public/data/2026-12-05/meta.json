@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T21:48:43.874Z",
+  "lastUpdated": "2026-12-05T01:43:36.254Z",
   "oddsLastPulled": "2026-12-04T11:48:30.234Z",
   "sources": {
     "espn": "ok",
@@ -14,65 +14,66 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
     "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
     "Marcus Sasser (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Caleb Martin (Dallas Mavericks): no redistribution reasons on slate legs",
     "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
     "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Dean Wade (Philadelphia 76ers): no redistribution reasons on slate legs",
+    "Jaylen Brown (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs",
     "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs",
+    "Rafael Castro (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Jalen Wilson (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 39,
-  "modelSanityFailures": 9,
-  "formGuardExcludedCount": 104,
+  "modelSanityChecked": 1,
+  "modelSanityFailures": 0,
+  "formGuardExcludedCount": 3,
   "gameOddsPriceAge": {
     "401909450": "Prices from 10:48 pm",
     "401909451": "Prices from 10:48 pm"
   },
   "slateTipDate": "2026-12-05",
-  "whatChanged": [
-    "Caleb Martin out → Cooper Flagg boards",
-    "Jaylen Brown out → Adem Bona boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_04_45PM.pdf",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_04_45PM.pdf",
-    "reportTime": "2026-12-04T21:45:00.000Z",
-    "rowsParsed": 17,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_30PM.pdf",
+    "reportTime": "2026-12-05T01:30:00.000Z",
+    "rowsParsed": 34,
     "rowsMatchedToSlate": 14
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 125,
+      "total": 6,
       "priced": 5
     },
     "reb": {
-      "total": 117,
+      "total": 4,
       "priced": 4
     },
     "ast": {
-      "total": 57,
+      "total": 5,
       "priced": 4
     },
     "3pm": {
-      "total": 107,
+      "total": 5,
       "priced": 5
     },
     "q1reb": {
-      "total": 25,
+      "total": 1,
       "priced": 0
     },
     "dd": {
-      "total": 10,
+      "total": 1,
       "priced": 0
     },
     "td": {
-      "total": 4,
+      "total": 1,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-04T21:48:43.902Z",
+    "ranAt": "2026-12-05T01:43:36.271Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -102,7 +103,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=5.2 min, guard absence backing=true"
+        "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -118,5 +119,3644 @@
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 9:03pm",
-  "injuriesAtTip": []
+  "injuriesAtTip": [
+    {
+      "playerId": "2490149",
+      "playerName": "CJ McCollum",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401909450",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:08Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    }
+  ],
+  "reasonsAtTip": [
+    {
+      "id": "4397020-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 10.0 FGA last 5 (8.6 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.4 pts last 10 (season 9.7)"
+        }
+      ],
+      "reasonLine": "More shots: 10.0 FGA last 5 (8.6 season) · 7/10 at this line · Avg 10.4 pts last 10 (season 9.7)"
+    },
+    {
+      "id": "4397020-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 10.0 FGA last 5 (8.6 season)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.4 pts last 10 (season 9.7)"
+        }
+      ],
+      "reasonLine": "More shots: 10.0 FGA last 5 (8.6 season) · 6/10 at this line · Avg 10.4 pts last 10 (season 9.7)"
+    },
+    {
+      "id": "4397020-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 10.0 FGA last 5 (8.6 season)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "More shots: 10.0 FGA last 5 (8.6 season) · 4/10 at this line · Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 10.0 FGA last 5 (8.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "More shots: 10.0 FGA last 5 (8.6 season) · Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 6/10 at this line"
+    },
+    {
+      "id": "4397020-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-ast-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.4 3pm last 10 (season 1.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 1.4 3pm last 10 (season 1.6) · Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4397020-3pm-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 29 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 29 min last 5 (25 season)"
+    },
+    {
+      "id": "4701230-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 21.4 pts last 10 (season 20.2)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 10/10 at this line · Avg 21.4 pts last 10 (season 20.2)"
+    },
+    {
+      "id": "4701230-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 21.4 pts last 10 (season 20.2)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 10/10 at this line · Avg 21.4 pts last 10 (season 20.2)"
+    },
+    {
+      "id": "4701230-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 21.4 pts last 10 (season 20.2)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 7/10 at this line · Avg 21.4 pts last 10 (season 20.2)"
+    },
+    {
+      "id": "4701230-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 21.4 pts last 10 (season 20.2)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 6/10 at this line · Avg 21.4 pts last 10 (season 20.2)"
+    },
+    {
+      "id": "4701230-pts-25",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 5/10 at this line"
+    },
+    {
+      "id": "4701230-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.3 reb last 10 (season 9.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 10/10 at this line · Avg 10.3 reb last 10 (season 9.2)"
+    },
+    {
+      "id": "4701230-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.3 reb last 10 (season 9.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 10/10 at this line · Avg 10.3 reb last 10 (season 9.2)"
+    },
+    {
+      "id": "4701230-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.3 reb last 10 (season 9.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 9/10 at this line · Avg 10.3 reb last 10 (season 9.2)"
+    },
+    {
+      "id": "4701230-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 4th rebounder (Landale, Daniels playing) — discounted"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Pecking order: 4th rebounder (Landale, Daniels playing) — discounted · 7/10 at this line"
+    },
+    {
+      "id": "4701230-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 6.8)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 5.8 ast last 10 (season 6.8)"
+    },
+    {
+      "id": "4701230-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 6.8)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 5.8 ast last 10 (season 6.8)"
+    },
+    {
+      "id": "4701230-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 6/10 at this line"
+    },
+    {
+      "id": "4701230-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4701230-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4701230-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4701230-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "29/29 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.7 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "29/29 Q1 at line · Avg 2.7 Q1 reb last 10"
+    },
+    {
+      "id": "4701230-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 21.5 pts, 5th of 38 forwards"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 7/10 at this line · Averages 21.5 pts, 5th of 38 forwards"
+    },
+    {
+      "id": "4701230-td-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 21.5 pts, 5th of 38 forwards"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 2/10 at this line · Averages 21.5 pts, 5th of 38 forwards"
+    },
+    {
+      "id": "4278039-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.4 pts last 10 (season 20.7)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 18.4 pts last 10 (season 20.7)"
+    },
+    {
+      "id": "4278039-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.4 pts last 10 (season 20.7)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 18.4 pts last 10 (season 20.7)"
+    },
+    {
+      "id": "4278039-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.4 pts last 10 (season 20.7)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 18.4 pts last 10 (season 20.7)"
+    },
+    {
+      "id": "4278039-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 6/10 at this line"
+    },
+    {
+      "id": "4278039-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7)"
+    },
+    {
+      "id": "4278039-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7)"
+    },
+    {
+      "id": "4278039-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 ast last 10 (season 2.8)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 3.3 ast last 10 (season 2.8)"
+    },
+    {
+      "id": "4278039-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 3.4)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.3 3pm last 10 (season 3.4)"
+    },
+    {
+      "id": "4278039-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 3.4)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.3 3pm last 10 (season 3.4)"
+    },
+    {
+      "id": "4278039-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line"
+    },
+    {
+      "id": "4431680-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 14.0 pts, 11th of 38 forwards"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 9/10 at this line · Averages 14.0 pts, 11th of 38 forwards"
+    },
+    {
+      "id": "4431680-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 14.0 pts, 11th of 38 forwards"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 8/10 at this line · Averages 14.0 pts, 11th of 38 forwards"
+    },
+    {
+      "id": "4431680-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · 6/10 at this line"
+    },
+    {
+      "id": "4431680-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+    },
+    {
+      "id": "4431680-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.3 reb last 10 (season 8.1)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 10/10 at this line · Avg 8.3 reb last 10 (season 8.1)"
+    },
+    {
+      "id": "4431680-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.3 reb last 10 (season 8.1)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 9/10 at this line · Avg 8.3 reb last 10 (season 8.1)"
+    },
+    {
+      "id": "4431680-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.3 reb last 10 (season 8.1)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 8/10 at this line · Avg 8.3 reb last 10 (season 8.1)"
+    },
+    {
+      "id": "4431680-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 1.7)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 9/10 at this line · Avg 2.0 3pm last 10 (season 1.7)"
+    },
+    {
+      "id": "4431680-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 6/10 at this line"
+    },
+    {
+      "id": "4431680-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 3/10 at this line"
+    },
+    {
+      "id": "4431680-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4431680-3pm-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+    },
+    {
+      "id": "4431680-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "31/35 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "31/35 Q1 at line · Avg 1.8 Q1 reb last 10"
+    },
+    {
+      "id": "4431680-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 14.0 pts, 11th of 38 forwards"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · Averages 14.0 pts, 11th of 38 forwards"
+    },
+    {
+      "id": "4869342-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.8 pts last 10 (season 9.4)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 8.8 pts last 10 (season 9.4) · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 10/10 at this line"
+    },
+    {
+      "id": "4869342-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 10/10 at this line"
+    },
+    {
+      "id": "4869342-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 9/10 at this line"
+    },
+    {
+      "id": "4869342-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 4/10 at this line"
+    },
+    {
+      "id": "4869342-reb-13",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 5.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 5.8 ast last 10 (season 5.7) · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 5.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 5.8 ast last 10 (season 5.7) · Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-ast-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-ast-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4869342-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "27/35 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.0 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "27/35 Q1 at line · Avg 3.0 Q1 reb last 10"
+    },
+    {
+      "id": "4869342-q1reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.0 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 3.0 Q1 reb last 10"
+    },
+    {
+      "id": "4869342-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 35 min last 5 (31 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 35 min last 5 (31 season)"
+    },
+    {
+      "id": "4397183-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.8 pts last 10 (season 13.9)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 11.8 pts last 10 (season 13.9)"
+    },
+    {
+      "id": "4397183-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.8 pts last 10 (season 13.9)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 11.8 pts last 10 (season 13.9)"
+    },
+    {
+      "id": "4397183-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 7/10 at this line"
+    },
+    {
+      "id": "4397183-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7)"
+    },
+    {
+      "id": "4397183-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7)"
+    },
+    {
+      "id": "4397183-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 2.3 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "4397183-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.7)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 2.3 3pm last 10 (season 2.7)"
+    },
+    {
+      "id": "5106262-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.8 FGA last 5 (3.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 4.8 FGA last 5 (3.7 season) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.8 FGA last 5 (3.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 4.8 FGA last 5 (3.7 season) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.8 FGA last 5 (3.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 4.8 FGA last 5 (3.7 season) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 4.8 FGA last 5 (3.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 4.8 FGA last 5 (3.7 season) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.1 reb last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 7/10 at this line · Avg 3.1 reb last 10 (season 3.8)"
+    },
+    {
+      "id": "5106262-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 5th rebounder (Landale, Daniels playing) — discounted"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Pecking order: 5th rebounder (Landale, Daniels playing) — discounted · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5106262-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 17 min last 5 (13 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · Playing more: 17 min last 5 (13 season)"
+    },
+    {
+      "id": "5149077-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.2 pts last 10"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 7.2 pts last 10"
+    },
+    {
+      "id": "5149077-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 6/10 at this line"
+    },
+    {
+      "id": "5149077-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7) · 2/10 at this line"
+    },
+    {
+      "id": "5149077-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to guards (avg. 5.7)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to guards (avg. 5.7)"
+    },
+    {
+      "id": "5149077-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 ast last 10 (season 4.2)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.8 ast last 10 (season 4.2)"
+    },
+    {
+      "id": "4280151-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.8 FGA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 7.8 FGA last 5 (6.1 season) · 8/10 at this line"
+    },
+    {
+      "id": "4280151-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.8 FGA last 5 (6.1 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.3 pts last 10 (season 9.0)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 7.8 FGA last 5 (6.1 season) · Avg 10.3 pts last 10 (season 9.0)"
+    },
+    {
+      "id": "4280151-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing pts to forwards (avg. 20.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.8 FGA last 5 (6.1 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #5 in allowing pts to forwards (avg. 20.5) · More shots: 7.8 FGA last 5 (6.1 season) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.1 3pm last 10 (season 1.9)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 9/10 at this line · Avg 2.1 3pm last 10 (season 1.9)"
+    },
+    {
+      "id": "4280151-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.1 3pm last 10 (season 1.9)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 6/10 at this line · Avg 2.1 3pm last 10 (season 1.9)"
+    },
+    {
+      "id": "4280151-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · 2/10 at this line · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "4280151-3pm-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #1 in allowing 3s to forwards (avg. 3.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 16 min last 5 (12 season)"
+        }
+      ],
+      "reasonLine": "76ers rank #1 in allowing 3s to forwards (avg. 3.5) · Playing more: 16 min last 5 (12 season)"
+    },
+    {
+      "id": "3146557-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/9 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.8 pts last 9 (season 7.6)"
+        }
+      ],
+      "reasonLine": "7/9 at this line · Avg 6.8 pts last 9 (season 7.6)"
+    },
+    {
+      "id": "3146557-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to centers (avg. 13.3)"
+        },
+        {
+          "type": "form",
+          "text": "7/9 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to centers (avg. 13.3) · 7/9 at this line"
+    },
+    {
+      "id": "3146557-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to centers (avg. 13.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/9 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to centers (avg. 13.3) · 6/9 at this line"
+    },
+    {
+      "id": "3146557-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to centers (avg. 13.3)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to centers (avg. 13.3)"
+    },
+    {
+      "id": "3146557-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Embiid)"
+        },
+        {
+          "type": "matchup",
+          "text": "76ers rank #5 in allowing reb to centers (avg. 13.3)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Embiid) · 76ers rank #5 in allowing reb to centers (avg. 13.3)"
+    },
+    {
+      "id": "3146557-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #7 in allowing ast to centers (avg. 4.0)"
+        },
+        {
+          "type": "form",
+          "text": "3/9 at this line"
+        }
+      ],
+      "reasonLine": "76ers rank #7 in allowing ast to centers (avg. 4.0) · 3/9 at this line"
+    },
+    {
+      "id": "3146557-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "76ers rank #7 in allowing ast to centers (avg. 4.0)"
+        }
+      ],
+      "reasonLine": "76ers rank #7 in allowing ast to centers (avg. 4.0)"
+    },
+    {
+      "id": "5124612-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 14.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+    },
+    {
+      "id": "5124612-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 14.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+    },
+    {
+      "id": "5124612-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 14.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Edgecombe 16.1 pts, 35 min in 7 games without him (season 13.4)"
+    },
+    {
+      "id": "5124612-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #8 in allowing reb to guards (avg. 5.2) · 10/10 at this line"
+    },
+    {
+      "id": "5124612-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #8 in allowing reb to guards (avg. 5.2) · 6/10 at this line"
+    },
+    {
+      "id": "5124612-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5124612-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 6th rebounder (Barlow, Bona playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Pecking order: 6th rebounder (Barlow, Bona playing) — discounted · Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5124612-reb-13",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 6th rebounder (Barlow, Bona playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Pecking order: 6th rebounder (Barlow, Bona playing) — discounted · Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5124612-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 4.7)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 5.8 ast last 10 (season 4.7)"
+    },
+    {
+      "id": "5124612-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.8 ast last 10 (season 4.7)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 5.8 ast last 10 (season 4.7)"
+    },
+    {
+      "id": "5124612-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 1.8)"
+        }
+      ],
+      "reasonLine": "Brown out: Edgecombe 2.0 3pm, 35 min in 7 games without him (season 1.6) · Established absence · threes up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "5124612-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Brown out: Edgecombe 2.0 3pm, 35 min in 7 games without him (season 1.6) · Established absence · threes up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "5124612-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "14/21 Q1 at line · Avg 1.2 Q1 reb last 10"
+    },
+    {
+      "id": "5124612-q1reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/21 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/21 Q1 at line"
+    },
+    {
+      "id": "2581018-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (4.6 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 10 (season 6.1)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+    },
+    {
+      "id": "2581018-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (4.6 season)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+    },
+    {
+      "id": "2581018-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (4.6 season)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+    },
+    {
+      "id": "2581018-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (4.6 season)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 8.6 pts, 27 min in 7 games without him (season 5.0)"
+    },
+    {
+      "id": "2581018-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 3.1 reb, 27 min in 7 games without him (season 2.5) · Established absence · reb up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "2581018-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 3.1 reb, 27 min in 7 games without him (season 2.5) · Established absence · reb up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "2581018-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 3.1 reb, 27 min in 7 games without him (season 2.5) · Established absence · reb up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "2581018-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 7th rebounder (Barlow, Bona playing) — discounted"
+        }
+      ],
+      "reasonLine": "Brown out: Caldwell-Pope 3.1 reb, 27 min in 7 games without him (season 2.5) · Established absence · reb up since Brown out · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "2581018-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.5 3pm last 10 (season 1.4)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 1.5 3pm last 10 (season 1.4)"
+    },
+    {
+      "id": "2581018-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "5105637-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.2 FGA last 5 (3.2 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.2 FGA last 5 (3.2 season) · Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.2 FGA last 5 (3.2 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.2 FGA last 5 (3.2 season) · Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.2 FGA last 5 (3.2 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.2 FGA last 5 (3.2 season) · Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.2 FGA last 5 (3.2 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.2 FGA last 5 (3.2 season) · Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-pts-25",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 4.2 FGA last 5 (3.2 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "More shots: 4.2 FGA last 5 (3.2 season) · Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.2 reb, 8th of 11 centers"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+    },
+    {
+      "id": "5105637-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.2 reb, 8th of 11 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+    },
+    {
+      "id": "5105637-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+    },
+    {
+      "id": "5105637-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Bona 6.2 reb, 18 min in 5 games without him (season 4.2)"
+    },
+    {
+      "id": "5105637-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "5105637-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 18 min last 5 (14 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 18 min last 5 (14 season)"
+    },
+    {
+      "id": "4431678-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 23.3 pts last 10 (season 25.0)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 23.3 pts last 10 (season 25.0)"
+    },
+    {
+      "id": "4431678-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 23.3 pts last 10 (season 25.0)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 23.3 pts last 10 (season 25.0)"
+    },
+    {
+      "id": "4431678-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 23.3 pts last 10 (season 25.0)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 23.3 pts last 10 (season 25.0)"
+    },
+    {
+      "id": "4431678-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 23.3 pts last 10 (season 25.0)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 23.3 pts last 10 (season 25.0)"
+    },
+    {
+      "id": "4431678-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 reb last 10 (season 3.4)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+    },
+    {
+      "id": "4431678-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+    },
+    {
+      "id": "4431678-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+    },
+    {
+      "id": "4431678-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 8th rebounder (Barlow, Bona playing) — discounted"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 4.0 reb, 33 min in 6 games without him (season 3.1)"
+    },
+    {
+      "id": "4431678-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.2 ast last 10 (season 5.8)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 6.2 ast last 10 (season 5.8)"
+    },
+    {
+      "id": "4431678-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.2 ast last 10 (season 5.8)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 6.2 ast last 10 (season 5.8)"
+    },
+    {
+      "id": "4431678-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 2.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 3PA 2.5 (season 0.0), 33 min in 6 games without him · Established absence · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "4431678-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 3PA 2.5 (season 0.0), 33 min in 6 games without him · Established absence · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "4431678-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Brown out: Maxey 3PA 2.5 (season 0.0), 33 min in 6 games without him · Established absence · watch Lawal/Castro return — workload may share"
+    },
+    {
+      "id": "4431678-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "15/21 Q1 at line · Avg 1.3 Q1 reb last 10"
+    },
+    {
+      "id": "4351851-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Simons 14.0 pts, 26 min in 7 games without him (season 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.7 pts last 10 (season 10.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Simons 14.0 pts, 26 min in 7 games without him (season 8.6)"
+    },
+    {
+      "id": "4351851-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Simons 14.0 pts, 26 min in 7 games without him (season 8.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.7 pts last 10 (season 10.3)"
+        }
+      ],
+      "reasonLine": "Brown out: Simons 14.0 pts, 26 min in 7 games without him (season 8.6)"
+    },
+    {
+      "id": "4351851-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4351851-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #8 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4351851-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 2.3)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.2 3pm last 10 (season 2.3)"
+    },
+    {
+      "id": "4351851-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 2.3)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 2.2 3pm last 10 (season 2.3)"
+    },
+    {
+      "id": "4432446-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.4 pts last 10 (season 5.3)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 6.4 pts last 10 (season 5.3)"
+    },
+    {
+      "id": "4432446-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.0 reb last 10 (season 4.3)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 8/10 at this line · Avg 4.0 reb last 10 (season 4.3)"
+    },
+    {
+      "id": "4432446-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "4432446-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "4432446-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "4870562-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+        },
+        {
+          "type": "form",
+          "text": "5/5 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 5"
+        }
+      ],
+      "reasonLine": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+    },
+    {
+      "id": "4870562-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+        },
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 5"
+        }
+      ],
+      "reasonLine": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+    },
+    {
+      "id": "4870562-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Brown out: Barlow 13.3 pts, 20 min in 3 games without him (season 11.0)"
+    },
+    {
+      "id": "4870562-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "4/5 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.2 reb, 10th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 4/5 at this line · Averages 6.2 reb, 10th of 38 forwards"
+    },
+    {
+      "id": "4870562-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.2 reb, 10th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 3/5 at this line · Averages 6.2 reb, 10th of 38 forwards"
+    },
+    {
+      "id": "4870562-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "3/5 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 3/5 at this line"
+    },
+    {
+      "id": "4870562-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Former team vs Hawks"
+    },
+    {
+      "id": "4870562-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Former team vs Hawks"
+    },
+    {
+      "id": "4870562-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Former team vs Hawks"
+    },
+    {
+      "id": "4870562-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "4870562-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · Former team vs Hawks"
+    },
+    {
+      "id": "4870562-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · Former team vs Hawks"
+    },
+    {
+      "id": "4870562-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · Former team vs Hawks"
+    },
+    {
+      "id": "4870562-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Hawks"
+        }
+      ],
+      "reasonLine": "Former team vs Hawks"
+    },
+    {
+      "id": "1966-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.8 pts, 7th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+    },
+    {
+      "id": "1966-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.8 pts, 7th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+    },
+    {
+      "id": "1966-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.8 pts, 7th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+    },
+    {
+      "id": "1966-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        }
+      ],
+      "reasonLine": "Brown out: James 20.8 pts, 33 min in 5 games without him (season 16.4)"
+    },
+    {
+      "id": "1966-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.6 reb, 9th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 10/10 at this line · Averages 6.6 reb, 9th of 38 forwards"
+    },
+    {
+      "id": "1966-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.6 reb, 9th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 9/10 at this line · Averages 6.6 reb, 9th of 38 forwards"
+    },
+    {
+      "id": "1966-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · 6/10 at this line"
+    },
+    {
+      "id": "1966-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.4 ast, 2nd of 38 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 6.4 ast, 2nd of 38 forwards"
+    },
+    {
+      "id": "1966-ast-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.4 ast, 2nd of 38 forwards"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 6.4 ast, 2nd of 38 forwards"
+    },
+    {
+      "id": "1966-ast-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "1966-3pm-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 1.4)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · 7/10 at this line · Avg 1.7 3pm last 10 (season 1.4)"
+    },
+    {
+      "id": "1966-3pm-2",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "1966-3pm-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · 3/10 at this line"
+    },
+    {
+      "id": "1966-3pm-4",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2) · 2/10 at this line"
+    },
+    {
+      "id": "1966-3pm-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+        }
+      ],
+      "reasonLine": "Hawks rank #10 in allowing 3s to forwards (avg. 2.2)"
+    },
+    {
+      "id": "1966-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/16 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.6 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "14/16 Q1 at line · Avg 1.6 Q1 reb last 10"
+    },
+    {
+      "id": "1966-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 18.8 pts, 7th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Averages 18.8 pts, 7th of 38 forwards"
+    },
+    {
+      "id": "1966-td-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 18.8 pts, 7th of 38 forwards"
+        }
+      ],
+      "reasonLine": "Averages 18.8 pts, 7th of 38 forwards"
+    },
+    {
+      "id": "3059318-pts-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "3059318-pts-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "3059318-pts-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "3059318-pts-20",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "3059318-pts-25",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "3059318-reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #1 in allowing reb to centers (avg. 18.0) · 10/10 at this line"
+    },
+    {
+      "id": "3059318-reb-5",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #1 in allowing reb to centers (avg. 18.0) · 9/10 at this line"
+    },
+    {
+      "id": "3059318-reb-7",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Hawks rank #1 in allowing reb to centers (avg. 18.0) · 6/10 at this line"
+    },
+    {
+      "id": "3059318-reb-10",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 4th rebounder (Barlow, Bona playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Pecking order: 4th rebounder (Barlow, Bona playing) — discounted · Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+    },
+    {
+      "id": "3059318-reb-13",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 4th rebounder (Barlow, Bona playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Pecking order: 4th rebounder (Barlow, Bona playing) — discounted · Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+    },
+    {
+      "id": "3059318-reb-15",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "context",
+          "text": "Opponent still has size (Johnson)"
+        },
+        {
+          "type": "context",
+          "text": "Pecking order: 4th rebounder (Barlow, Bona playing) — discounted"
+        },
+        {
+          "type": "matchup",
+          "text": "Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Opponent still has size (Johnson) · Pecking order: 4th rebounder (Barlow, Bona playing) — discounted · Hawks rank #1 in allowing reb to centers (avg. 18.0)"
+    },
+    {
+      "id": "3059318-ast-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Brown out: Embiid 7.0 ast, 33 min in 5 games without him (season 2.9)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 4.1 ast, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "Brown out: Embiid 7.0 ast, 33 min in 5 games without him (season 2.9)"
+    },
+    {
+      "id": "3059318-q1reb-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/15 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "15/15 Q1 at line · Avg 3.3 Q1 reb last 10"
+    },
+    {
+      "id": "3059318-q1reb-3",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/15 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "10/15 Q1 at line · Avg 3.3 Q1 reb last 10"
+    },
+    {
+      "id": "3059318-dd-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "Averages 20.3 pts, 1st of 11 centers"
+    },
+    {
+      "id": "3059318-td-1",
+      "gameId": "401909450",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 20.3 pts, 1st of 11 centers"
+        }
+      ],
+      "reasonLine": "Averages 20.3 pts, 1st of 11 centers"
+    }
+  ],
+  "reasonsFrozenFrom": {
+    "commit": "ed6f4089c28d92901f0f786e68d25a5bdd7d5c99",
+    "committedAt": "2026-12-04T23:46:51Z",
+    "firstTipAt": "2026-12-05T00:00:00.000Z"
+  }
 }

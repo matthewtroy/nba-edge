@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:34:05.999Z",
+  "updatedAt": "2026-12-05T01:43:59.126Z",
   "official": {
     "record": {
       "won": 11,
@@ -637,22 +637,6 @@
             "legIds": [],
             "result": "won",
             "profitUnits": 9,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 10
-          }
-        ]
-      },
-      {
-        "date": "2026-11-20",
-        "bets": [
-          {
-            "slateDate": "2026-11-20",
-            "betType": "mainPlay",
-            "label": "Main Play",
-            "bookie": "bet365",
-            "legIds": [],
-            "result": "lost",
-            "profitUnits": -1,
             "stakeUnits": 1,
             "publishedCombinedPrice": 10
           }
@@ -160960,15 +160944,13 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.902,
-      "probabilityMatchupShadow": 0.922,
+      "probability": 0.914,
+      "probabilityMatchupShadow": 0.938,
       "fairPrice": 1.09,
       "bestPrice": 1.01,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
+        "High probability"
       ]
     },
     {
@@ -160981,15 +160963,13 @@
       "line": 15,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.717,
-      "probabilityMatchupShadow": 0.773,
-      "fairPrice": 1.31,
+      "probability": 0.754,
+      "probabilityMatchupShadow": 0.822,
+      "fairPrice": 1.27,
       "bestPrice": 1.2,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
+        "High probability"
       ]
     },
     {
@@ -161002,15 +160982,12 @@
       "line": 20,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.455,
-      "probabilityMatchupShadow": 0.531,
-      "fairPrice": 1.95,
+      "probability": 0.525,
+      "probabilityMatchupShadow": 0.623,
+      "fairPrice": 1.8,
       "bestPrice": 1.67,
       "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
+      "tags": []
     },
     {
       "id": "4845367-pts-25",
@@ -161022,15 +160999,12 @@
       "line": 25,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.221,
-      "probabilityMatchupShadow": 0.277,
-      "fairPrice": 3.66,
+      "probability": 0.303,
+      "probabilityMatchupShadow": 0.384,
+      "fairPrice": 3.1,
       "bestPrice": 2.85,
       "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
+      "tags": []
     },
     {
       "id": "4845367-pts-30",
@@ -161042,15 +161016,12 @@
       "line": 30,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.08,
-      "probabilityMatchupShadow": 0.103,
-      "fairPrice": 8.89,
+      "probability": 0.14,
+      "probabilityMatchupShadow": 0.183,
+      "fairPrice": 6.73,
       "bestPrice": 6.2,
       "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
+      "tags": []
     },
     {
       "id": "4845367-reb-3",
@@ -161062,16 +161033,13 @@
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.692,
-      "probabilityMatchupShadow": 0.805,
-      "fairPrice": 1.23,
+      "probability": 0.766,
+      "probabilityMatchupShadow": 0.837,
+      "fairPrice": 1.2,
       "bestPrice": 1.08,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "High probability",
-        "boards shared",
-        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161085,15 +161053,12 @@
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.42,
-      "probabilityMatchupShadow": 0.538,
-      "fairPrice": 1.85,
+      "probability": 0.506,
+      "probabilityMatchupShadow": 0.586,
+      "fairPrice": 1.78,
       "bestPrice": 1.55,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
-        "boards shared",
-        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161107,15 +161072,12 @@
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.184,
-      "probabilityMatchupShadow": 0.302,
-      "fairPrice": 3.26,
+      "probability": 0.287,
+      "probabilityMatchupShadow": 0.346,
+      "fairPrice": 3.07,
       "bestPrice": 2.6,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
-        "boards shared",
-        "Opponent size",
         "Bookie disagreement"
       ]
     },
@@ -161129,17 +161091,12 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.03,
-      "probabilityMatchupShadow": 0.1,
-      "fairPrice": 9.8,
+      "probability": 0.098,
+      "probabilityMatchupShadow": 0.123,
+      "fairPrice": 8.9,
       "bestPrice": 7.5,
       "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Opponent size",
-        "Bookie disagreement"
-      ]
+      "tags": []
     },
     {
       "id": "4845367-ast-3",
@@ -161151,13 +161108,12 @@
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.892,
-      "probabilityMatchupShadow": 0.943,
+      "probability": 0.908,
+      "probabilityMatchupShadow": 0.964,
       "fairPrice": 1.09,
       "bestPrice": 1.01,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "High probability",
         "Bookie disagreement"
       ]
@@ -161172,13 +161128,12 @@
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.711,
-      "probabilityMatchupShadow": 0.798,
-      "fairPrice": 1.24,
+      "probability": 0.754,
+      "probabilityMatchupShadow": 0.853,
+      "fairPrice": 1.2,
       "bestPrice": 1.05,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "High probability",
         "Bookie disagreement"
       ]
@@ -161193,13 +161148,12 @@
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.5,
-      "probabilityMatchupShadow": 0.588,
-      "fairPrice": 1.68,
+      "probability": 0.563,
+      "probabilityMatchupShadow": 0.671,
+      "fairPrice": 1.58,
       "bestPrice": 1.35,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "Bookie disagreement"
       ]
     },
@@ -161213,13 +161167,12 @@
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.238,
-      "probabilityMatchupShadow": 0.293,
-      "fairPrice": 3.27,
+      "probability": 0.299,
+      "probabilityMatchupShadow": 0.373,
+      "fairPrice": 2.92,
       "bestPrice": 2.45,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "Bookie disagreement"
       ]
     },
@@ -161239,7 +161192,6 @@
       "bestPrice": 1.1,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "High probability"
       ]
     },
@@ -161258,9 +161210,7 @@
       "fairPrice": 1.58,
       "bestPrice": 1.6,
       "bestBookie": "Neds",
-      "tags": [
-        "Projected starter"
-      ]
+      "tags": []
     },
     {
       "id": "4845367-3pm-3",
@@ -161278,7 +161228,6 @@
       "bestPrice": 2.65,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "Value",
         "Bookie disagreement"
       ]
@@ -161299,7 +161248,6 @@
       "bestPrice": 5,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "Value",
         "Bookie disagreement"
       ]
@@ -161320,7 +161268,6 @@
       "bestPrice": 10.5,
       "bestBookie": "Neds",
       "tags": [
-        "Projected starter",
         "Check prices",
         "Value",
         "Bookie disagreement"
@@ -161336,12 +161283,25 @@
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.334,
-      "probabilityMatchupShadow": 0.334,
-      "fairPrice": 2.99,
-      "tags": [
-        "Projected starter"
-      ]
+      "probability": 0.435,
+      "probabilityMatchupShadow": 0.435,
+      "fairPrice": 2.3,
+      "tags": []
+    },
+    {
+      "id": "4845367-td-1",
+      "slateDate": "2026-12-05",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "gameId": "401909451",
+      "market": "td",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.037,
+      "probabilityMatchupShadow": 0.037,
+      "fairPrice": 26.7,
+      "tags": []
     }
   ],
   "gamesSgm": {
@@ -164303,8 +164263,8 @@
     }
   ],
   "closingLine": {
-    "legsBeatClosePct": 0.5658640226628895,
-    "avgLegClv": 0.16556775379074684,
+    "legsBeatClosePct": 0.5639412997903563,
+    "avgLegClv": 0.16174352270294087,
     "byBetType": [
       {
         "betType": "Main Play",
@@ -164328,7 +164288,7 @@
         "betType": "Best SGM",
         "bets": 5,
         "beatClosePct": 0.2,
-        "avgClv": -0.003839320431803639
+        "avgClv": -0.0005909127884915488
       },
       {
         "betType": "Longshot",
@@ -164346,27 +164306,27 @@
     "byMarket": [
       {
         "market": "pts",
-        "legs": 431,
-        "beatClosePct": 0.5170068027210885,
-        "avgClv": 0.07992782753368448
+        "legs": 437,
+        "beatClosePct": 0.5100671140939598,
+        "avgClv": 0.07513116602893906
       },
       {
         "market": "reb",
-        "legs": 323,
-        "beatClosePct": 0.5866261398176292,
-        "avgClv": 0.11635563844095283
+        "legs": 327,
+        "beatClosePct": 0.5855855855855856,
+        "avgClv": 0.11503226591740018
       },
       {
         "market": "ast",
-        "legs": 204,
-        "beatClosePct": 0.5845410628019324,
-        "avgClv": 0.24070158120880597
+        "legs": 208,
+        "beatClosePct": 0.5781990521327014,
+        "avgClv": 0.2317363684166215
       },
       {
         "market": "3pm",
-        "legs": 408,
-        "beatClosePct": 0.559322033898305,
-        "avgClv": 0.25350458298697465
+        "legs": 413,
+        "beatClosePct": 0.5645933014354066,
+        "avgClv": 0.2508209075152741
       },
       {
         "market": "dd",
@@ -164384,27 +164344,27 @@
     "adminByMarket": [
       {
         "market": "pts",
-        "legs": 431,
-        "beatClosePct": 0.5170068027210885,
-        "avgClv": 0.07992782753368448
+        "legs": 437,
+        "beatClosePct": 0.5100671140939598,
+        "avgClv": 0.07513116602893906
       },
       {
         "market": "reb",
-        "legs": 323,
-        "beatClosePct": 0.5866261398176292,
-        "avgClv": 0.11635563844095283
+        "legs": 327,
+        "beatClosePct": 0.5855855855855856,
+        "avgClv": 0.11503226591740018
       },
       {
         "market": "ast",
-        "legs": 204,
-        "beatClosePct": 0.5845410628019324,
-        "avgClv": 0.24070158120880597
+        "legs": 208,
+        "beatClosePct": 0.5781990521327014,
+        "avgClv": 0.2317363684166215
       },
       {
         "market": "3pm",
-        "legs": 408,
-        "beatClosePct": 0.559322033898305,
-        "avgClv": 0.25350458298697465
+        "legs": 413,
+        "beatClosePct": 0.5645933014354066,
+        "avgClv": 0.2508209075152741
       },
       {
         "market": "dd",
@@ -164421,34 +164381,34 @@
     ],
     "allPriced": {
       "label": "All priced legs",
-      "legs": 1412,
-      "beatClosePct": 0.5658640226628895,
-      "avgLegClv": 0.16556775379074684,
-      "avgBestLineClv": 0.11854281917283489,
+      "legs": 1431,
+      "beatClosePct": 0.5639412997903563,
+      "avgLegClv": 0.16174352270294087,
+      "avgBestLineClv": 0.11481149684675021,
       "tooSmallToJudge": false
     },
     "valueLegs": {
       "label": "Value",
-      "legs": 359,
-      "beatClosePct": 0.7855153203342619,
-      "avgLegClv": 0.37666496669665295,
-      "avgBestLineClv": 0.3138208369609099,
+      "legs": 363,
+      "beatClosePct": 0.7878787878787878,
+      "avgLegClv": 0.372889677660117,
+      "avgBestLineClv": 0.3106232610160442,
       "tooSmallToJudge": false
     },
     "highProbability": {
       "label": "High probability",
-      "legs": 297,
-      "beatClosePct": 0.5050505050505051,
-      "avgLegClv": 0.02709105626685478,
-      "avgBestLineClv": 0.01290835594698534,
+      "legs": 302,
+      "beatClosePct": 0.5,
+      "avgLegClv": 0.02534820152683101,
+      "avgBestLineClv": 0.011252006756884004,
       "tooSmallToJudge": false
     },
     "officialBetLegs": {
       "label": "Official bet legs",
-      "legs": 5,
-      "beatClosePct": 1,
-      "avgLegClv": 0.1107840523008032,
-      "avgBestLineClv": -0.018404918752744814,
+      "legs": 7,
+      "beatClosePct": 0.8571428571428571,
+      "avgLegClv": 0.06982618194130086,
+      "avgBestLineClv": -0.026972094250757812,
       "tooSmallToJudge": true
     },
     "byTier": [
@@ -164480,50 +164440,50 @@
     "byGroup": [
       {
         "label": "All picks",
-        "legs": 1412,
-        "beatClosePct": 0.5658640226628895,
-        "avgLegClv": 0.16556775379074684,
-        "avgBestLineClv": 0.11854281917283489,
+        "legs": 1431,
+        "beatClosePct": 0.5639412997903563,
+        "avgLegClv": 0.16174352270294087,
+        "avgBestLineClv": 0.11481149684675021,
         "tooSmallToJudge": false
       },
       {
         "label": "Official card",
-        "legs": 5,
-        "beatClosePct": 1,
-        "avgLegClv": 0.1107840523008032,
-        "avgBestLineClv": -0.018404918752744814,
+        "legs": 7,
+        "beatClosePct": 0.8571428571428571,
+        "avgLegClv": 0.06982618194130086,
+        "avgBestLineClv": -0.026972094250757812,
         "tooSmallToJudge": true
       },
       {
         "label": "Value",
-        "legs": 359,
-        "beatClosePct": 0.7855153203342619,
-        "avgLegClv": 0.37666496669665295,
-        "avgBestLineClv": 0.3138208369609099,
+        "legs": 363,
+        "beatClosePct": 0.7878787878787878,
+        "avgLegClv": 0.372889677660117,
+        "avgBestLineClv": 0.3106232610160442,
         "tooSmallToJudge": false
       },
       {
         "label": "High probability",
-        "legs": 297,
-        "beatClosePct": 0.5050505050505051,
-        "avgLegClv": 0.02709105626685478,
-        "avgBestLineClv": 0.01290835594698534,
+        "legs": 302,
+        "beatClosePct": 0.5,
+        "avgLegClv": 0.02534820152683101,
+        "avgBestLineClv": 0.011252006756884004,
         "tooSmallToJudge": false
       },
       {
         "label": "Games SGM",
-        "legs": 20,
-        "beatClosePct": 0.35,
-        "avgLegClv": -0.0353494459353827,
-        "avgBestLineClv": -0.08178289548712438,
+        "legs": 24,
+        "beatClosePct": 0.3333333333333333,
+        "avgLegClv": -0.05939476384064665,
+        "avgBestLineClv": -0.10149023153440273,
         "tooSmallToJudge": true
       },
       {
         "label": "Playbook",
-        "legs": 631,
-        "beatClosePct": 0.5134706814580031,
-        "avgLegClv": 0.14109731143580326,
-        "avgBestLineClv": 0.10113015876217071,
+        "legs": 633,
+        "beatClosePct": 0.5134281200631912,
+        "avgLegClv": 0.1405486043097582,
+        "avgBestLineClv": 0.10065774109468899,
         "tooSmallToJudge": false
       }
     ]

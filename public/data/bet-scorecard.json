@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:48:57.948Z",
+  "generatedAt": "2026-12-05T01:43:59.126Z",
   "today": "2026-12-05",
   "windows": [
     {
@@ -13,8 +13,8 @@
           "units": 4,
           "pnl": -4,
           "roi": -1,
-          "meanBetClv": 0.10410928102835071,
-          "beatClosePct": 1,
+          "meanBetClv": 0.04725187108027051,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -27,8 +27,8 @@
           "units": 4,
           "pnl": -2.13,
           "roi": -0.5325,
-          "meanBetClv": 0.10747226092776171,
-          "beatClosePct": 0.75,
+          "meanBetClv": 0.07188089244264988,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -111,8 +111,8 @@
           "units": 10.35,
           "pnl": -8.48,
           "roi": -0.8193236714975846,
-          "meanBetClv": 0.2207230333307403,
-          "beatClosePct": 0.8,
+          "meanBetClv": 0.17252356691614298,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -131,8 +131,8 @@
           "units": 6,
           "pnl": -6,
           "roi": -1,
-          "meanBetClv": 0.10410928102835071,
-          "beatClosePct": 1,
+          "meanBetClv": 0.04725187108027051,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -145,8 +145,8 @@
           "units": 5,
           "pnl": -1.14,
           "roi": -0.22799999999999998,
-          "meanBetClv": 0.10747226092776171,
-          "beatClosePct": 0.75,
+          "meanBetClv": 0.07188089244264988,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -187,12 +187,12 @@
           "units": 4,
           "pnl": -1.44,
           "roi": -0.36,
-          "meanBetClv": 0.059122929032791316,
-          "beatClosePct": 0.5,
+          "meanBetClv": 0.045452971796807774,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         },
         {
           "type": "Cross-Game SGM Multi",
@@ -229,12 +229,12 @@
           "units": 15.8,
           "pnl": -9.379999999999999,
           "roi": -0.5936708860759493,
-          "meanBetClv": 0.2207230333307403,
-          "beatClosePct": 0.8,
+          "meanBetClv": 0.1606458354091197,
+          "beatClosePct": 0.6923076923076923,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         }
       ]
     },
@@ -249,8 +249,8 @@
           "units": 6,
           "pnl": -6,
           "roi": -1,
-          "meanBetClv": 0.10410928102835071,
-          "beatClosePct": 1,
+          "meanBetClv": 0.04725187108027051,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -263,8 +263,8 @@
           "units": 5,
           "pnl": -1.14,
           "roi": -0.22799999999999998,
-          "meanBetClv": 0.10747226092776171,
-          "beatClosePct": 0.75,
+          "meanBetClv": 0.07188089244264988,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -305,12 +305,12 @@
           "units": 4,
           "pnl": -1.44,
           "roi": -0.36,
-          "meanBetClv": 0.059122929032791316,
-          "beatClosePct": 0.5,
+          "meanBetClv": 0.045452971796807774,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         },
         {
           "type": "Cross-Game SGM Multi",
@@ -347,12 +347,12 @@
           "units": 15.8,
           "pnl": -9.379999999999999,
           "roi": -0.5936708860759493,
-          "meanBetClv": 0.2207230333307403,
-          "beatClosePct": 0.8,
+          "meanBetClv": 0.1606458354091197,
+          "beatClosePct": 0.6923076923076923,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         }
       ]
     }
@@ -365,7 +365,7 @@
           "side": "Over fair",
           "legs": 13,
           "hitRate": 0.1,
-          "meanClv": 0.024000860827362563,
+          "meanClv": 0.022135534102915057,
           "roi": -0.825,
           "suspectCloses": 0
         },
@@ -386,7 +386,7 @@
           "side": "Over fair",
           "legs": 21,
           "hitRate": 0.3333333333333333,
-          "meanClv": 0.01626708663836923,
+          "meanClv": 0.015487122848691961,
           "roi": -0.4461111111111112,
           "suspectCloses": 0
         },
@@ -407,7 +407,7 @@
           "side": "Over fair",
           "legs": 21,
           "hitRate": 0.3333333333333333,
-          "meanClv": 0.01626708663836923,
+          "meanClv": 0.015487122848691961,
           "roi": -0.4461111111111112,
           "suspectCloses": 0
         },
@@ -422,7 +422,7 @@
       ]
     }
   ],
-  "bets": 32,
+  "bets": 31,
   "draftBets": 0,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
