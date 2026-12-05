@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T19:18:43.104Z",
+  "lastUpdated": "2026-12-05T19:34:14.165Z",
   "oddsLastPulled": "2026-12-05T13:10:04.610Z",
   "sources": {
     "espn": "ok",
@@ -48,7 +48,7 @@
   ],
   "modelSanityChecked": 140,
   "modelSanityFailures": 31,
-  "formGuardExcludedCount": 481,
+  "formGuardExcludedCount": 484,
   "gameOddsPriceAge": {
     "401937096": "Prices from 12:10 am",
     "401937097": "Prices from 12:10 am",
@@ -63,20 +63,20 @@
     "LaMelo Ball out → Joan Beringer boards",
     "Zach LaVine out → Leaky Black boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_15PM.pdf",
-    "reportTime": "2026-12-05T19:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_30PM.pdf",
+    "reportTime": "2026-12-05T19:30:00.000Z",
     "rowsParsed": 23,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 475,
-      "priced": 350
+      "total": 477,
+      "priced": 352
     },
     "reb": {
-      "total": 368,
+      "total": 369,
       "priced": 262
     },
     "ast": {
@@ -84,11 +84,11 @@
       "priced": 168
     },
     "3pm": {
-      "total": 413,
+      "total": 414,
       "priced": 309
     },
     "q1reb": {
-      "total": 78,
+      "total": 79,
       "priced": 0
     },
     "dd": {
@@ -101,7 +101,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T19:18:43.162Z",
+    "ranAt": "2026-12-05T19:34:14.285Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -115,7 +115,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Rui Hachimura) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": true,
