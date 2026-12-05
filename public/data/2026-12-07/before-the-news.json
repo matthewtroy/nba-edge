@@ -100,6 +100,36 @@
     ]
   },
   {
+    "playerId": "4066648",
+    "playerName": "Rui Hachimura",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
+        "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.11,
+        "fair": 1.13,
+        "evidence": "With Hachimura out, Wagler averages 2.3 3pm and 27 min over 3 games (season 1.2)"
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
+        "fair": 1.09,
+        "evidence": "Hachimura out: Lopez 3PA 2.3 (season 0.2), 24 min in 3 games without him"
+      }
+    ]
+  },
+  {
     "playerId": "3913176",
     "playerName": "Brandon Ingram",
     "teamId": "12",
@@ -137,32 +167,39 @@
     ]
   },
   {
-    "playerId": "4066648",
-    "playerName": "Rui Hachimura",
-    "teamId": "12",
-    "teamName": "LA Clippers",
+    "playerId": "4900671",
+    "playerName": "Ajay Mitchell",
+    "teamId": "25",
+    "teamName": "Oklahoma City Thunder",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "5254165",
-        "playerName": "Keaton Wagler",
+        "playerId": "4278073",
+        "playerName": "Shai Gilgeous-Alexander",
         "rung": "pts 5+",
-        "bookie": "TAB",
-        "price": 1.11,
-        "fair": 1.13,
-        "evidence": "With Hachimura out, Wagler averages 2.3 3pm and 27 min over 3 games (season 1.2)"
+        "fair": 1.09,
+        "evidence": "If Mitchell sits: Shai Gilgeous-Alexander 32.0 pts/game, 34 min"
       },
       {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
+        "playerId": "4683778",
+        "playerName": "Jared McCain",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Mitchell sits: Jared McCain 13.6 pts/game, 28 min"
+      },
+      {
+        "playerId": "5174983",
+        "playerName": "Aday Mara",
         "rung": "pts 5+",
         "bookie": "Ladbrokes/Neds",
-        "price": 1.03,
-        "fair": 1.09,
-        "evidence": "Hachimura out: Lopez 3PA 2.3 (season 0.2), 24 min in 3 games without him"
+        "price": 1.22,
+        "fair": 1.14,
+        "evidence": "If Mitchell sits: Aday Mara 10.3 pts/game, 23 min"
       }
     ]
   },
@@ -200,43 +237,6 @@
         "price": 1.03,
         "fair": 1.09,
         "evidence": "If Garland sits: Brook Lopez 14.7 pts/game, 24 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4900671",
-    "playerName": "Ajay Mitchell",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278073",
-        "playerName": "Shai Gilgeous-Alexander",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Mitchell sits: Shai Gilgeous-Alexander 32.0 pts/game, 34 min"
-      },
-      {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.09,
-        "evidence": "If Mitchell sits: Jared McCain 13.6 pts/game, 28 min"
-      },
-      {
-        "playerId": "5174983",
-        "playerName": "Aday Mara",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.22,
-        "fair": 1.14,
-        "evidence": "If Mitchell sits: Aday Mara 10.3 pts/game, 23 min"
       }
     ]
   },
