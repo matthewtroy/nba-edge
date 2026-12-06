@@ -4,19 +4,21 @@
       "type": "mainPlay",
       "label": "Main Play",
       "legs": [
-        "5041955-pts-15",
-        "3102530-ast-7",
-        "3155942-pts-15"
+        "5041955-pts-20",
+        "3032976-pts-10",
+        "4433247-3pm-2"
       ],
-      "combinedProbability": 0.22074351600000003,
-      "combinedFairPrice": 4.53,
-      "combinedTakeAt": 4.89,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 5.11,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 5.11,
+      "combinedProbability": 0.11812381800000002,
+      "combinedFairPrice": 8.47,
+      "combinedTakeAt": 9.15,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6.8,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.8,
       "bookieTotals": {
-        "Neds": 5.11
+        "TAB": 5.08,
+        "Ladbrokes": 6.8,
+        "Neds": 6.8
       },
       "summary": "3 starter main lines · same-game SGM proxy"
     },
@@ -29,50 +31,45 @@
       "combinedProbability": 0.537,
       "combinedFairPrice": 1.86,
       "combinedTakeAt": 2.01,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 1.82,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 1.82,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.03,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.03,
       "bookieTotals": {
-        "Neds": 1.82
+        "Sportsbet": 2.03,
+        "TAB": 1.85,
+        "Ladbrokes": 2.02,
+        "Neds": 2.02,
+        "PointsBet": 2
       },
-      "summary": "1 leg · aim ~$2 @ one bookie"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "legs": [
-        "4433247-pts-15",
-        "4432847-3pm-2"
-      ],
-      "combinedProbability": 0.24821599999999996,
-      "combinedFairPrice": 4.03,
-      "combinedTakeAt": 4.35,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 4.61,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 4.61,
-      "bookieTotals": {
-        "PointsBet": 4.61
-      },
-      "summary": "Clippers @ Timberwolves · angle legs · bookie total $4–8"
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "bronze"
     }
   ],
   "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster not built: need 2+ higher rungs on Main Play legs at Neds."
+      "reason": "Booster not built: need 2+ higher rungs on Main Play legs at Ladbrokes."
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Neds: PHX @ HOU, ORL @ CLE, WAS @ NYK, LAL @ OKC"
+      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Ladbrokes: PHX @ HOU, MIL @ UTA, ORL @ CLE, WAS @ NYK, LAC @ MIN, LAL @ OKC"
     },
     {
       "type": "longshot",
       "label": "Longshot",
       "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Jonathan Kuminga edge miss at TAB; Terrence Shannon Jr. edge miss at TAB (legs: Jonathan Kuminga Over 1.5 3PM, Terrence Shannon Jr. Over 19.5 pts)",
+      "players": [
+        "Jonathan Kuminga",
+        "Terrence Shannon Jr."
+      ]
     },
     {
       "type": "q1Multi",

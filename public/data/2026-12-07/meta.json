@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-06T05:18:32.582Z",
-  "oddsLastPulled": "2026-12-05T13:10:04.610Z",
+  "lastUpdated": "2026-12-06T05:39:40.438Z",
+  "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -69,60 +69,64 @@
   "modelSanityFailures": 33,
   "formGuardExcludedCount": 502,
   "gameOddsPriceAge": {
-    "401937096": "Prices from 12:10 am",
-    "401937097": "Prices from 12:10 am",
-    "401937098": "Prices from 12:10 am",
-    "401937099": "Prices from 12:10 am",
-    "401937100": "Prices from 12:10 am",
-    "401937101": "Prices from 12:10 am",
-    "401937102": "Prices from 12:10 am"
+    "401937096": "Prices from 4:37 pm",
+    "401937097": "Prices from 4:37 pm",
+    "401937098": "Prices from 4:37 pm",
+    "401937099": "Prices from 4:37 pm",
+    "401937100": "Prices from 4:37 pm",
+    "401937101": "Prices from 4:37 pm",
+    "401937102": "Prices from 4:37 pm"
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
+    "LaMelo Ball out → Bones Hyland boards",
     "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_15AM.pdf",
-    "reportTime": "2026-12-06T05:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_30AM.pdf",
+    "reportTime": "2026-12-06T05:30:00.000Z",
     "rowsParsed": 64,
     "rowsMatchedToSlate": 60
   },
   "pricedLegCounts": {
     "pts": {
       "total": 512,
-      "priced": 367
+      "priced": 371
     },
     "reb": {
       "total": 369,
-      "priced": 257
-    },
-    "3pm": {
-      "total": 411,
-      "priced": 305
-    },
-    "dd": {
-      "total": 86,
-      "priced": 85
+      "priced": 258
     },
     "ast": {
       "total": 257,
-      "priced": 168
+      "priced": 170
+    },
+    "3pm": {
+      "total": 411,
+      "priced": 310
     },
     "q1reb": {
       "total": 86,
       "priced": 0
+    },
+    "dd": {
+      "total": 86,
+      "priced": 85
     },
     "td": {
       "total": 24,
       "priced": 24
     }
   },
+  "gateViolations": [
+    "Best SGM: Jonathan Kuminga edge miss at TAB",
+    "Best SGM: Terrence Shannon Jr. edge miss at TAB"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-06T05:18:32.676Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-06T05:39:40.631Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -133,12 +137,12 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.7 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=3.8"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Landry Shamet Δ=1.9"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,
