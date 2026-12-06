@@ -65,11 +65,10 @@ describe("playbook fixture pass 2026-12-01", () => {
     expect(legs(picks, "Anthony Davis", "reb", 5)[0]!.reasonLine).toMatch(/Champagnie/i);
   });
 
-  it("d · Walker Kessler — R7 opponent size (Sengun); reb clash", () => {
+  it("d · Walker Kessler — Sengun reb clash without blanket opponent size", () => {
     const k = legs(picks, "Walker Kessler", "reb", 10)[0]!;
     const s = legs(picks, "Alperen Sengun", "reb", 7)[0]!;
-    expect(k.negativeRuleExcluded).toBe(true);
-    expect(k.tags).toContain("Opponent size");
+    expect(k.tags).not.toContain("Opponent size");
     expect(k.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
     expect(legsClash(k, s)).toBe(true);
     expect(playbookPlayFromLeg(k)).toBeNull();

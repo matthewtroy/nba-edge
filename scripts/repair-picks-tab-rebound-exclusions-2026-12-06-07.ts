@@ -20,6 +20,7 @@ import {
   picksForPicksTabFreeze,
 } from "../lib/picks-tab-repair-context.js";
 import type { GradedProjectionLeg } from "../lib/graded-leg.js";
+import { opponentSizeRebAudit } from "../lib/leg-rules/opponent-size.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SLATES = ["2026-12-06", "2026-12-07"] as const;
@@ -27,13 +28,38 @@ const SLATES = ["2026-12-06", "2026-12-07"] as const;
 restorePersistedDataFromBranch(root);
 
 const summary: {
-  dates: Record<string, { picksTabLegs: number; rebLegs: number }>;
+  dates: Record<
+    string,
+    {
+      picksTabLegs: number;
+      rebLegs: number;
+      opponentSizeReb?: {
+        total: number;
+        tagged: number;
+        legs: import("../lib/leg-rules/opponent-size.js").OpponentSizeRebEval[];
+      };
+    }
+  >;
   dec6Record?: { won: number; lost: number };
 } = { dates: {} };
 
 for (const slateDate of SLATES) {
   const bundle = loadSlateRepairBundle(root, slateDate);
   const forFreeze = picksForPicksTabFreeze(bundle);
+  const oppAudit = opponentSizeRebAudit({
+    picks: forFreeze,
+    logsByPlayer: bundle.logsByPlayer,
+    slate: bundle.slate,
+    injuries: bundle.injuries,
+    cache: bundle.cache,
+  });
+  console.log(
+    `opponent-size reb ${slateDate}: ${oppAudit.tagged}/${oppAudit.total}`,
+    oppAudit.rows.map(
+      (r) =>
+        `${r.playerName} ${r.legId} vs ${r.opponent} [top2=${r.topReboundersAvailable} stiff=${r.stiffDefense} noAngle=${r.noAngleTag}]`
+    )
+  );
   const frozen = freezePicksTabLegs({ picks: forFreeze, multis: bundle.multis });
   const cardPath = path.join(root, "public/data", slateDate, "official-card.json");
   const card = JSON.parse(fs.readFileSync(cardPath, "utf8")) as OfficialCardFile;
@@ -42,6 +68,11 @@ for (const slateDate of SLATES) {
   summary.dates[slateDate] = {
     picksTabLegs: frozen.length,
     rebLegs: frozen.filter((f) => f.market === "reb" || f.market === "q1reb").length,
+    opponentSizeReb: {
+      total: oppAudit.total,
+      tagged: oppAudit.tagged,
+      legs: oppAudit.rows,
+    },
   };
   console.log(
     `repair picksTabLegs ${slateDate}: ${frozen.length} legs (${summary.dates[slateDate].rebLegs} reb)`

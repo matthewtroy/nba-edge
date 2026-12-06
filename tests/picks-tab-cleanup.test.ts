@@ -7,69 +7,21 @@ import {
   markLegNegativeRuleExcluded,
   scrubNegativeRuleReasons,
 } from "../lib/leg-rules/negative-exclusions";
-import { applyOpponentSizeRules } from "../lib/leg-rules/opponent-size";
+import {
+  loadSlateRepairBundle,
+  picksForPicksTabFreeze,
+} from "../lib/picks-tab-repair-context";
 import { filterAndSortPicks } from "../src/lib/picks-list";
 import { shouldShowSlateBuildingScreen } from "../lib/slate-building-mode";
 
 describe("picks tab cleanup — negative exclusions", () => {
   it("opponent size marks exclusion and does not add reason copy", () => {
-    const picks: PickLeg[] = [
-      {
-        id: "a",
-        gameId: "g1",
-        team: "Away",
-        playerId: "p1",
-        playerName: "Big Opp",
-        market: "reb",
-        line: 8,
-        probability: 0.5,
-        fairPrice: 1.9,
-        tags: [],
-        reasons: [],
-      } as PickLeg,
-      {
-        id: "b",
-        gameId: "g1",
-        team: "Home",
-        playerId: "p2",
-        playerName: "Rebounder",
-        market: "reb",
-        line: 10,
-        probability: 0.45,
-        fairPrice: 2.1,
-        tags: [],
-        reasons: [],
-      } as PickLeg,
-    ];
-    const logs = new Map([
-      [
-        "p1",
-        [
-          { date: "2026-12-01", minutes: 32, reb: 12, pts: 10, ast: 2, threes: 0 },
-          { date: "2026-11-30", minutes: 30, reb: 11, pts: 8, ast: 1, threes: 0 },
-        ],
-      ],
-      [
-        "p2",
-        [{ date: "2026-12-01", minutes: 28, reb: 6, pts: 14, ast: 3, threes: 1 }],
-      ],
-    ]);
-    applyOpponentSizeRules({
-      picks,
-      logsByPlayer: logs,
-      slate: [
-        {
-          id: "g1",
-          homeTeam: "Home",
-          awayTeam: "Away",
-          startTime: "2026-12-02T00:00:00.000Z",
-        } as import("../lib/types").SlateGame,
-      ],
-    });
-    const homeReb = picks.find((p) => p.id === "b")!;
-    expect(homeReb.negativeRuleExcluded).toBe(true);
-    expect(homeReb.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
-    expect(legPassesPicksNegativeGate(homeReb)).toBe(false);
+    const bundle = loadSlateRepairBundle(process.cwd(), "2026-12-06");
+    const picks = picksForPicksTabFreeze(bundle);
+    const leg = picks.find((p) => p.id === "3078576-reb-3")!;
+    expect(leg.negativeRuleExcluded).toBe(true);
+    expect(leg.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
+    expect(legPassesPicksNegativeGate(leg)).toBe(false);
   });
 
   it("scrubs legacy negative reason strings from stored legs", () => {
