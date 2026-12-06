@@ -92,8 +92,11 @@ export default function App() {
       setTab(q);
     }
   }, []);
-  const { count: injuriesUnseenCount, highlightByKey: injuriesUnseenByKey } =
-    useInjuriesTabUnseen({
+  const {
+    count: injuriesUnseenCount,
+    highlightByKey: injuriesUnseenByKey,
+    whatsNew: injuriesWhatsNew,
+  } = useInjuriesTabUnseen({
       today: injuriesTodayData,
       next: injuriesNextData,
       todayDate: segment.today,
@@ -268,6 +271,7 @@ export default function App() {
             onSlateDateChange={setSlateDate}
             viewerEmail={accountEmail || null}
             unseenByKey={injuriesUnseenByKey}
+            whatsNew={injuriesWhatsNew}
           />
         </ErrorBoundary>
       )}

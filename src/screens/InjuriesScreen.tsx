@@ -22,6 +22,8 @@ import {
   teamPlayerIdsByTeamFromCache,
 } from "@lib/game-log-cache-ui";
 import { injuryRowKey, type UnseenInjuryHighlight } from "@lib/injuries-tab-seen";
+import type { InjuryWhatsNewItem } from "@lib/injuries-whats-new";
+import { InjuriesWhatsNew } from "../components/InjuriesWhatsNew";
 
 interface Props {
   data: DataBundle;
@@ -34,6 +36,7 @@ interface Props {
   onSlateDateChange: (d: string) => void;
   viewerEmail?: string | null;
   unseenByKey?: Map<string, UnseenInjuryHighlight>;
+  whatsNew?: InjuryWhatsNewItem[];
 }
 
 function teamAbbr(name: string): string {
@@ -52,6 +55,7 @@ export function InjuriesScreen({
   onSlateDateChange,
   viewerEmail,
   unseenByKey,
+  whatsNew = [],
 }: Props) {
   useEffect(() => {
     clearQuestionableAsOutStorage();
@@ -59,6 +63,7 @@ export function InjuriesScreen({
 
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
+  const [pendingScrollKey, setPendingScrollKey] = useState<string | null>(null);
   const isAdmin = useAdminMode(viewerEmail);
 
   const logsByPlayer = useMemo(
@@ -102,6 +107,22 @@ export function InjuriesScreen({
     [visibleBlocks, data.slate]
   );
 
+  const handleWhatsNewSelect = (item: InjuryWhatsNewItem) => {
+    if (item.slateDate !== slateDate) onSlateDateChange(item.slateDate);
+    setPendingScrollKey(item.injuryKey);
+  };
+
+  useEffect(() => {
+    if (!pendingScrollKey) return;
+    const el = document.querySelector(
+      `[data-injury-row-key="${CSS.escape(pendingScrollKey)}"]`
+    );
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setPendingScrollKey(null);
+    }
+  }, [pendingScrollKey, slateDate, gameGroups]);
+
   return (
     <div className="pb-24">
       <DateSwitcher
@@ -118,6 +139,7 @@ export function InjuriesScreen({
       <p className="text-xs text-white/45 mb-3">
         Selected slate · Out / Doubtful / Questionable
       </p>
+      <InjuriesWhatsNew items={whatsNew} onSelect={handleWhatsNewSelect} />
       <div className="relative mb-4">
         <input
           type="search"
@@ -183,6 +205,7 @@ export function InjuriesScreen({
                             unseen ? "bg-accent-high/15" : ""
                           }`}
                           data-unseen={unseen ? "1" : undefined}
+                          data-injury-row-key={injuryRowKey(inj)}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="flex items-baseline gap-1.5 min-w-0">

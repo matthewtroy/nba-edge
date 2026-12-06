@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { injuryWhatsNewItems } from "@lib/injuries-whats-new";
+import { viewerTimeZone } from "@lib/viewer-slate";
 import type { DataBundle } from "./useData";
 import {
   buildInjuriesTabSeenSnapshot,
@@ -28,6 +30,8 @@ function panelContextFromBundles(input: {
     input.tomorrowDate !== input.todayDate &&
     !input.next.loading;
   return {
+    todayDate: input.todayDate,
+    tomorrowDate: input.tomorrowDate,
     today: {
       slate: input.today.slate,
       injuries: input.today.injuries,
@@ -95,10 +99,23 @@ export function useInjuriesTabUnseen(input: {
     setSnapshot(next);
   }, [scopeKey, ctx]);
 
+  const wasOpenRef = useRef(false);
   useEffect(() => {
-    if (!input.injuriesTabOpen) return;
-    markSeen();
+    if (input.injuriesTabOpen) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (wasOpenRef.current) {
+      markSeen();
+      wasOpenRef.current = false;
+    }
   }, [input.injuriesTabOpen, markSeen]);
 
-  return { count, highlights, highlightByKey, markSeen };
+  const timeZone = viewerTimeZone();
+  const whatsNew = useMemo(
+    () => injuryWhatsNewItems(highlights, ctx, timeZone),
+    [highlights, ctx, timeZone]
+  );
+
+  return { count, highlights, highlightByKey, whatsNew, markSeen };
 }

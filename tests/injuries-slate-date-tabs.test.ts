@@ -232,6 +232,8 @@ describe("Injuries tab badge slate scope", () => {
     next?: { slate: SlateGame[]; injuries: InjuryEntry[] } | null;
   }): InjuryPanelContext {
     return {
+      todayDate: "2026-12-05",
+      tomorrowDate: "2026-12-06",
       today: {
         slate: input.slate,
         injuries: input.injuries,

@@ -22,6 +22,8 @@ export interface InjuryPanelBundle {
 }
 
 export interface InjuryPanelContext {
+  todayDate: string;
+  tomorrowDate: string | null;
   today: InjuryPanelBundle;
   next: InjuryPanelBundle | null;
   now: Date;
@@ -34,9 +36,12 @@ export interface InjuryPanelContext {
 export interface UnseenInjuryHighlight {
   injuryKey: string;
   injury: InjuryEntry;
+  slateDate: string;
   atMs: number;
   statusChange: boolean;
   newBeneficiary: boolean;
+  newlyListed: boolean;
+  fromStatus?: InjuryEntry["status"];
 }
 
 export function injuryRowKey(inj: Pick<InjuryEntry, "playerId" | "gameId">): string {
@@ -162,6 +167,14 @@ export function buildInjuriesTabSeenSnapshot(
   };
 }
 
+function injurySlateDate(inj: InjuryEntry, ctx: InjuryPanelContext): string {
+  if (ctx.today.slate.some((g) => g.id === inj.gameId)) return ctx.todayDate;
+  if (ctx.next?.slate.some((g) => g.id === inj.gameId)) {
+    return ctx.tomorrowDate ?? ctx.todayDate;
+  }
+  return ctx.todayDate;
+}
+
 function injuryActivityMs(inj: InjuryEntry): number {
   if (inj.statusChangedAt) {
     const ms = Date.parse(inj.statusChangedAt);
@@ -182,6 +195,7 @@ export function unseenInjuryHighlights(
     for (const inj of block.injuries) {
       const key = injuryRowKey(inj);
       const prev = snapshot.rows[key];
+      const newlyListed = !prev;
       const statusChange = !!(
         prev &&
         (prev.status !== inj.status ||
@@ -191,13 +205,16 @@ export function unseenInjuryHighlights(
         beneficiaryPairKey(inj.playerId, benId)
       );
       const newBeneficiary = currentBeneficiaryKeys.some((k) => !priorBeneficiaries.has(k));
-      if (!statusChange && !newBeneficiary) continue;
+      if (!newlyListed && !statusChange && !newBeneficiary) continue;
       out.push({
         injuryKey: key,
         injury: inj,
+        slateDate: injurySlateDate(inj, ctx),
         atMs: injuryActivityMs(inj),
         statusChange,
         newBeneficiary,
+        newlyListed,
+        fromStatus: prev?.status,
       });
     }
   }

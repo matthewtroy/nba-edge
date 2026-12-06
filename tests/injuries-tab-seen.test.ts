@@ -49,6 +49,8 @@ function baseInj(overrides: Partial<InjuryEntry> = {}): InjuryEntry {
 
 function emptyCtx(injuries: InjuryEntry[]): InjuryPanelContext {
   return {
+    todayDate: "2026-12-05",
+    tomorrowDate: null,
     today: {
       slate: [game],
       injuries,
