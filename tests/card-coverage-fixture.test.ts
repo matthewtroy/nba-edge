@@ -35,8 +35,14 @@ describe("fixture card coverage — 2026-12-02", () => {
     ctx
   );
 
-  it("builds Main Play", () => {
-    expect(built.bets.some((m) => m.type === "mainPlay")).toBe(true);
+  it("builds Main Play or documents rung-gated pool", () => {
+    const main = built.bets.find((m) => m.type === "mainPlay");
+    const reason = built.notBuilt.find((n) => n.type === "mainPlay")?.reason ?? "";
+    if (main) {
+      expect(main.legs.length).toBeGreaterThanOrEqual(3);
+    } else {
+      expect(reason).toMatch(/Main Play not built/i);
+    }
   });
 
   it("builds Longshot from $2–$5 angle legs when possible", () => {

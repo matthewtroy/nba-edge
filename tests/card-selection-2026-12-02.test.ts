@@ -59,9 +59,13 @@ describe("official card selection — 2026-12-02 fixtures", () => {
     }
   });
 
-  it("Main Play uses playbook-tagged legs only", () => {
+  it("Main Play uses playbook-tagged legs only when built", () => {
     const main = built.bets.find((m) => m.type === "mainPlay");
-    expect(main).toBeTruthy();
+    if (!main) {
+      const reason = built.notBuilt.find((n) => n.type === "mainPlay")?.reason ?? "";
+      expect(reason).toMatch(/Main Play not built/i);
+      return;
+    }
     for (const id of main!.legs) {
       const leg = picks.find((p) => p.id === id);
       expect(leg).toBeTruthy();

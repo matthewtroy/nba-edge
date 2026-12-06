@@ -102,6 +102,7 @@ import { buildBestSgmMultiFromTab } from "./best-sgm-picker.js";
 import { dedupeQ1Multis } from "./multis-q1-dedupe.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
 import {
+  buildAngleFirstContext,
   getAngleFirstContext,
   qualifiesOfficialAngleLeg,
   setAngleFirstContext,
@@ -134,6 +135,13 @@ import {
   playbookOfficialLegInBand,
 } from "./playbook-official-eligibility.js";
 import { siblingRungs } from "./leg-rungs.js";
+import {
+  builderRungContextFromAngleFirst,
+  passesBuilderRungGates,
+  pruneOneLegPerTeam,
+  qualifiesOfficialLegWithRungGates,
+  selectBuilderRungAtBookie,
+} from "./playbook/builder-rung-gates.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -365,7 +373,12 @@ export function buildMultis(
 ): MultiBuildResult {
   multiMinEdge = minEdgeFraction;
   resetMultiBuildTraces();
-  setAngleFirstContext(angleFirst);
+  const mergedAngle =
+    angleFirst ??
+    (logsByPlayer
+      ? buildAngleFirstContext({ picks, logsByPlayer })
+      : undefined);
+  setAngleFirstContext(mergedAngle);
   const supportivePicks = picks.filter(
     (p) => p.market.startsWith("q1") || legHasSupportiveReason(p)
   );
@@ -682,21 +695,12 @@ function angleRungsAtBookie(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): PickLeg[] {
-  const rungs = siblingRungs(catalog, seed);
-  const out: PickLeg[] = [];
-  for (const rung of rungs) {
-    if (!isQualifyingMainPlayAngleLeg(rung)) continue;
-    if (!qualifiesPlaybookMainStructural(rung)) continue;
-    const priced = asBookieLeg(rung, bookie, catalog, index);
-    if (!priced) continue;
-    const price = legPriceAtBookie(priced, bookie);
-    if (price == null) continue;
-    if (price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) continue;
-    if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) continue;
-    if (!qualifiesPlaybookMainLeg(priced, bookie)) continue;
-    out.push(priced);
-  }
-  return out;
+  if (!isQualifyingMainPlayAngleLeg(seed)) return [];
+  const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
+  const selected = selectBuilderRungAtBookie(seed, bookie, catalog, index, ctx);
+  if (!selected || !isQualifyingMainPlayAngleLeg(selected)) return [];
+  if (!qualifiesOfficialLegWithRungGates(selected, bookie, ctx)) return [];
+  return [selected];
 }
 
 function mainPlayPoolAtBookie(
@@ -704,8 +708,10 @@ function mainPlayPoolAtBookie(
   bookie: string,
   _minEdgeFraction: number,
   catalog: PickLeg[],
-  index: CatalogMarketIndex
+  index: CatalogMarketIndex,
+  slateSize: number
 ): PickLeg[] {
+  const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const byId = new Map<string, PickLeg>();
 
   const angleSeeds = eligible.filter((l) => isQualifyingMainPlayAngleLeg(l));
@@ -722,14 +728,21 @@ function mainPlayPoolAtBookie(
   for (const leg of eligible) {
     if (isQualifyingMainPlayAngleLeg(leg)) continue;
     const ok =
-      qualifiesPlaybookMainLeg(leg, bookie) || qualifiesMainPlayValueFillLeg(leg, bookie);
+      qualifiesOfficialLegWithRungGates(leg, bookie, ctx) ||
+      qualifiesMainPlayValueFillLeg(leg, bookie);
     if (!ok) continue;
     const priced = asBookieLeg(leg, bookie, catalog, index);
     if (!priced) continue;
+    if (
+      !qualifiesMainPlayValueFillLeg(priced, bookie) &&
+      !passesBuilderRungGates(priced, bookie, ctx, { mutateColdNote: true })
+    ) {
+      continue;
+    }
     byId.set(priced.id, priced);
   }
 
-  return [...byId.values()].sort(sortMainPlayPoolLegs);
+  return pruneOneLegPerTeam([...byId.values()].sort(sortMainPlayPoolLegs), slateSize, bookie);
 }
 
 function qualifiesDoubleUpStructural(leg: PickLeg): boolean {
@@ -790,9 +803,14 @@ function buildDoubleUp(
   let maxRange = 0;
   let clashSkipped = 0;
 
+  const duCtx = builderRungContextFromAngleFirst(getAngleFirstContext());
   for (const bookie of bookiesByCoverage(structural, CARD_FEED_BOOKIES)) {
     const pool = structural
-      .filter((l) => qualifiesPlaybookOfficialLeg(l, bookie))
+      .filter(
+        (l) =>
+          qualifiesPlaybookOfficialLeg(l, bookie) &&
+          passesBuilderRungGates(l, bookie, duCtx, { mutateColdNote: true })
+      )
       .map((l) => asBookieLeg(l, bookie, catalog, index))
       .filter((l): l is PickLeg => l != null)
       .sort(sortLegs)
@@ -963,7 +981,14 @@ function buildMainPlay(
   let bestShortfall: string | null = null;
 
   for (const bookie of bookiesByCoverage(eligible, CARD_FEED_BOOKIES)) {
-    const pool = mainPlayPoolAtBookie(eligible, bookie, minEdgeFraction, catalog, index);
+    const pool = mainPlayPoolAtBookie(
+      eligible,
+      bookie,
+      minEdgeFraction,
+      catalog,
+      index,
+      slateSize
+    );
     if (pool.length > maxEdgePool) {
       maxEdgePool = pool.length;
       maxEdgeBookie = bookie;
@@ -1260,8 +1285,14 @@ function boosterLegChoices(
 
   const ladder = ladderForPlayerMarket(index, mainLeg.playerId, mainLeg.market);
   const higher = ladder.filter((p) => p.line > mainLeg.line && meetsFloor(p));
+  const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const stepped = pricedNextRungAtBookie(mainLeg, bookie, catalog, index);
-  if (stepped) choices.push({ leg: stepped, stepped: true });
+  if (
+    stepped &&
+    passesBuilderRungGates(stepped, bookie, ctx, { mutateColdNote: true })
+  ) {
+    choices.push({ leg: stepped, stepped: true });
+  }
 
   const pricedCount = higher.filter((p) => {
     const raw =

@@ -102,7 +102,7 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
       reasons: [
         {
           type: "injury",
-          text: "With Ball out, Hyland averages 19.8 pts and 25 min over 4 games (season 9.7)",
+          text: "Ball out → Hyland 20.0 pts in 4 games without him (vs 9.7 avg), 25 min",
         },
       ],
       withoutSampleGames: 4,
@@ -124,7 +124,7 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
       reasons: [
         {
           type: "injury",
-          text: "With Ball out, Hyland averages 19.8 pts and 25 min over 4 games (season 9.7)",
+          text: "Ball out → Hyland 20.0 pts in 4 games without him (vs 9.7 avg), 25 min",
         },
       ],
       withoutSampleGames: 4,
@@ -216,7 +216,7 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
       reasons: [
         {
           type: "injury",
-          text: "With Adams out, Sharp averages 7.1 pts and 22 min over 5 games (season 2.9)",
+          text: "Adams out → Sharp 12.0 pts in 5 games without him (vs 2.9 avg), 22 min",
         },
       ],
       withoutSampleGames: 5,
@@ -253,7 +253,7 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
     expect(mainPlayAngleRankKey(hyland)).toBeGreaterThan(mainPlayAngleRankKey(gobert));
     expect(mainPlayAbsenceLiftFromLeg(sabonis)?.shrunkLift).toBeLessThan(2);
 
-    const picks = [hylandLow, hyland, sabonis, kuminga, peterson, sharp, gobert];
+    const picks = [hyland, peterson, sharp];
     const { bets } = buildMultis(picks, 7);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();

@@ -39,6 +39,13 @@ import {
   PLAYBOOK_MAIN_LEGS_MIN,
   PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
+} from "./playbook-official-eligibility.js";
+import {
+  builderRungContextFromAngleFirst,
+  qualifiesOfficialLegWithRungGates,
+} from "./playbook/builder-rung-gates.js";
+import { getAngleFirstContext } from "./angle-first-official.js";
+import {
   qualifiesPlaybookOfficialLeg,
   playbookOfficialLegMeetsEdge,
 } from "./playbook-official-eligibility.js";
@@ -72,7 +79,8 @@ function gateLegQualifies(
   legs?: PickLeg[]
 ): ShownBookieLegQualifies | undefined {
   if (type === "mainPlay") {
-    return (leg, bookie) => qualifiesPlaybookMainLeg(leg, bookie);
+    const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
+    return (leg, bookie) => qualifiesOfficialLegWithRungGates(leg, bookie, ctx);
   }
   if (type === "boostSgm") {
     return (leg, bookie) => qualifiesOfficialBoostLeg(leg, bookie);
@@ -258,7 +266,10 @@ function checkTypeRules(
     );
     if (band) issues.push(band);
     if (shownBookie) {
-      const ok = legs.every((l) => qualifiesPlaybookMainLeg(l, shownBookie));
+      const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
+      const ok = legs.every((l) =>
+        qualifiesOfficialLegWithRungGates(l, shownBookie, ctx)
+      );
       if (!ok) {
         issues.push(
           "Main Play: leg fails Main Play gate (angle, $1.50+, strength then price vs fair)"

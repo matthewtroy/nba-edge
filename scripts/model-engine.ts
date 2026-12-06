@@ -95,6 +95,9 @@ import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 import {
   applyTeamAbsenceProjection,
   enrichAbsencePlaybookReasons,
+} from "../lib/absence-angle-engine.js";
+import { attachAbsencePerMinuteSupportReason } from "../lib/absence-per-minute-reason.js";
+import {
   applyRankedAbsenceHeadlines,
   type AbsenceProjectionPlayerMeta,
 } from "../lib/absence-projection-adjust.js";
@@ -814,6 +817,9 @@ export function runModel(input: ModelRunInput): {
       slateDate: input.slateTipDate,
     });
     enrichAbsencePlaybookReasons(eligiblePicks, absenceMetaByPlayer);
+    for (const leg of eligiblePicks) {
+      attachAbsencePerMinuteSupportReason(leg, input.injuries, logsByPlayer);
+    }
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
     refreshLegReasonLinesAfterRules(eligiblePicks);
     applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
