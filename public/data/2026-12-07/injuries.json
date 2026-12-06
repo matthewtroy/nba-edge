@@ -62,7 +62,27 @@
     "updatedAt": "2026-12-06T09:15:00.000Z",
     "reportTime": "2026-12-06T09:15:00.000Z",
     "statusChangedAt": "2026-12-06T00:00:00.000Z",
-    "firstObservedAt": "2026-12-06T00:00:00.000Z"
+    "firstObservedAt": "2026-12-06T00:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431767",
+        "playerName": "Christian Braun",
+        "stat": "pts",
+        "delta": 3.4
+      },
+      {
+        "playerId": "3064290",
+        "playerName": "Aaron Gordon",
+        "stat": "pts",
+        "delta": 2.5
+      },
+      {
+        "playerId": "4698719",
+        "playerName": "Trevon Brazile",
+        "stat": "pts",
+        "delta": 1
+      }
+    ]
   },
   {
     "playerId": "4433192",
@@ -91,6 +111,7 @@
     "firstObservedAt": "2026-12-05T23:00:00.000Z"
   },
   {
+    "playerId": "5108024",
     "playerName": "Yanic Konan Niederhauser",
     "teamId": "12",
     "teamName": "LA Clippers",
@@ -100,6 +121,14 @@
     "updatedAt": "2026-12-04T20:51Z",
     "adminFlags": [
       "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4702352",
+        "playerName": "Kobe Sanders",
+        "stat": "pts",
+        "delta": 1.2
+      }
     ],
     "firstObservedAt": "2026-12-04T20:51:00.000Z",
     "statusChangedAt": "2026-12-04T20:51:00.000Z"
@@ -183,6 +212,7 @@
     "firstObservedAt": "2026-12-05T22:15:00.000Z"
   },
   {
+    "playerId": "3934673",
     "playerName": "Donte DiVincenzo",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
@@ -236,6 +266,7 @@
     "firstObservedAt": "2026-12-05T22:00:00.000Z"
   },
   {
+    "playerId": "4683730",
     "playerName": "Jaden Akins",
     "teamId": "18",
     "teamName": "New York Knicks",
@@ -393,6 +424,7 @@
     "firstObservedAt": "2026-12-05T23:15:00.000Z"
   },
   {
+    "playerId": "3064440",
     "playerName": "Zach LaVine",
     "teamId": "23",
     "teamName": "Sacramento Kings",
@@ -443,7 +475,27 @@
     "updatedAt": "2026-12-06T09:15:00.000Z",
     "reportTime": "2026-12-06T09:15:00.000Z",
     "statusChangedAt": "2026-12-06T00:00:00.000Z",
-    "firstObservedAt": "2026-12-06T00:00:00.000Z"
+    "firstObservedAt": "2026-12-06T00:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3133602",
+        "playerName": "Svi Mykhailiuk",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4397077",
+        "playerName": "Jaxson Hayes",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4683766",
+        "playerName": "Isaiah Collier",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ]
   },
   {
     "playerId": "4066336",
@@ -459,6 +511,7 @@
     "firstObservedAt": "2026-12-06T00:00:00.000Z"
   },
   {
+    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",
@@ -664,6 +717,26 @@
     "source": "NBA Official",
     "updatedAt": "2026-12-06T09:15:00.000Z",
     "reportTime": "2026-12-06T09:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4702382",
+        "playerName": "Tristan da Silva",
+        "stat": "pts",
+        "delta": 2.2
+      },
+      {
+        "playerId": "4566434",
+        "playerName": "Franz Wagner",
+        "stat": "reb",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "stat": "pts",
+        "delta": 1
+      }
+    ],
     "firstObservedAt": "2026-12-05T17:00:00.000Z",
     "statusChangedAt": "2026-12-05T17:00:00.000Z"
   },
