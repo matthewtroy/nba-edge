@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:49:19.751Z",
+  "updatedAt": "2026-12-06T10:17:11.674Z",
   "official": {
     "record": {
       "won": 0,
@@ -9074,36 +9074,36 @@
   },
   "picksTab": {
     "record": {
-      "won": 38,
-      "lost": 62,
+      "won": 49,
+      "lost": 67,
       "void": 4,
-      "staked": 100,
-      "profit": -0.73,
-      "roi": -0.0073,
-      "legs": 104,
-      "hitRate": 0.38,
-      "avgPrice": 3.8067307692307684,
+      "staked": 116,
+      "profit": 11.92,
+      "roi": 0.10275862068965518,
+      "legs": 120,
+      "hitRate": 0.4224137931034483,
+      "avgPrice": 3.7226666666666666,
       "beatClosePct": null,
       "avgLegClv": null
     },
     "byAngleKind": {
-      "Non-angle": {
-        "won": 33,
-        "lost": 46,
-        "void": 4,
-        "staked": 79,
-        "profit": 4.96,
-        "roi": 0.06278481012658228,
-        "legs": 83
-      },
       "Angle": {
-        "won": 5,
-        "lost": 16,
-        "void": 0,
-        "staked": 21,
-        "profit": -5.69,
-        "roi": -0.27095238095238094,
-        "legs": 21
+        "won": 21,
+        "lost": 32,
+        "void": 2,
+        "staked": 53,
+        "profit": 4.35,
+        "roi": 0.0820754716981132,
+        "legs": 55
+      },
+      "Non-angle": {
+        "won": 28,
+        "lost": 35,
+        "void": 2,
+        "staked": 63,
+        "profit": 7.57,
+        "roi": 0.12015873015873016,
+        "legs": 65
       }
     },
     "byMarket": {
@@ -9142,64 +9142,73 @@
         "profit": -6.33,
         "roi": -0.1861764705882353,
         "legs": 36
+      },
+      "reb": {
+        "won": 11,
+        "lost": 5,
+        "void": 0,
+        "staked": 16,
+        "profit": 12.65,
+        "roi": 0.790625,
+        "legs": 16
       }
     },
     "byPriceBand": {
       "$1.50–2": {
-        "won": 15,
-        "lost": 10,
-        "void": 1,
-        "staked": 25,
-        "profit": 0.77,
-        "roi": 0.0308,
-        "legs": 26
-      },
-      "$3–4": {
-        "won": 6,
-        "lost": 9,
-        "void": 0,
-        "staked": 15,
-        "profit": 5.57,
-        "roi": 0.37133333333333335,
-        "legs": 15
-      },
-      "$4+": {
-        "won": 3,
-        "lost": 28,
+        "won": 20,
+        "lost": 11,
         "void": 1,
         "staked": 31,
-        "profit": -12.35,
-        "roi": -0.39838709677419354,
+        "profit": 2.71,
+        "roi": 0.08741935483870968,
         "legs": 32
       },
+      "$3–4": {
+        "won": 9,
+        "lost": 9,
+        "void": 0,
+        "staked": 18,
+        "profit": 13.08,
+        "roi": 0.7266666666666667,
+        "legs": 18
+      },
+      "$4+": {
+        "won": 5,
+        "lost": 29,
+        "void": 1,
+        "staked": 34,
+        "profit": -7.15,
+        "roi": -0.21029411764705883,
+        "legs": 35
+      },
       "$2–3": {
-        "won": 14,
-        "lost": 15,
+        "won": 15,
+        "lost": 18,
         "void": 2,
-        "staked": 29,
-        "profit": 5.28,
-        "roi": 0.1820689655172414,
-        "legs": 31
+        "staked": 33,
+        "profit": 3.28,
+        "roi": 0.09939393939393938,
+        "legs": 35
       }
     },
     "byRung": {
       "Lowest $1.50+ rung": {
-        "won": 27,
-        "lost": 33,
+        "won": 34,
+        "lost": 37,
         "void": 2,
-        "staked": 60,
-        "profit": -5.65,
-        "roi": -0.09416666666666668,
-        "legs": 62
+        "staked": 71,
+        "profit": -3.31,
+        "roi": -0.04661971830985916,
+        "legs": 73
       },
       "Higher rung": {
-        "won": 11,
-        "lost": 29,
+        "won": 15,
+        "lost": 30,
         "void": 2,
-        "staked": 40,
-        "profit": 4.92,
-        "roi": 0.123,
-        "legs": 42
+        "staked": 45,
+        "profit": 15.23,
+        "roi": 0.33844444444444444,
+        "legs": 47
       }
     },
     "legs": [
@@ -9213,7 +9222,7 @@
         "price": 1.64,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R4"
       },
       {
         "id": "5107199-3pm-2",
@@ -9261,7 +9270,7 @@
         "price": 1.91,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4278562-pts-15",
@@ -9273,6 +9282,18 @@
         "price": 5.2,
         "bookie": "SportsBet",
         "rung": "higher",
+        "angle": "R3"
+      },
+      {
+        "id": "4278562-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Paul Reed",
+        "market": "reb",
+        "line": 7,
+        "result": "lost",
+        "price": 2.08,
+        "bookie": "SportsBet",
+        "rung": "lowest",
         "angle": "Other"
       },
       {
@@ -9297,7 +9318,7 @@
         "price": 1.68,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "3908845-pts-15",
@@ -9309,6 +9330,18 @@
         "price": 3.8,
         "bookie": "SportsBet",
         "rung": "higher",
+        "angle": "R3"
+      },
+      {
+        "id": "3908845-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "John Collins",
+        "market": "reb",
+        "line": 7,
+        "result": "lost",
+        "price": 2.75,
+        "bookie": "SportsBet",
+        "rung": "lowest",
         "angle": "Other"
       },
       {
@@ -9360,6 +9393,30 @@
         "angle": "Other"
       },
       {
+        "id": "4684742-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Ausar Thompson",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 1.5,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "4684742-reb-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Ausar Thompson",
+        "market": "reb",
+        "line": 10,
+        "result": "won",
+        "price": 3.31,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
+      },
+      {
         "id": "4684742-ast-7",
         "slateDate": "2026-12-06",
         "playerName": "Ausar Thompson",
@@ -9369,7 +9426,7 @@
         "price": 2.9,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R4"
       },
       {
         "id": "4066372-pts-10",
@@ -9384,6 +9441,30 @@
         "angle": "Other"
       },
       {
+        "id": "4066372-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Kevin Huerter",
+        "market": "reb",
+        "line": 3,
+        "result": "won",
+        "price": 1.72,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "4066372-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Kevin Huerter",
+        "market": "reb",
+        "line": 7,
+        "result": "lost",
+        "price": 13,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
+      },
+      {
         "id": "4066372-ast-3",
         "slateDate": "2026-12-06",
         "playerName": "Kevin Huerter",
@@ -9393,7 +9474,7 @@
         "price": 1.78,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R4"
       },
       {
         "id": "4395702-pts-15",
@@ -9405,7 +9486,7 @@
         "price": 1.76,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4395702-pts-20",
@@ -9417,7 +9498,7 @@
         "price": 3.32,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4395702-ast-3",
@@ -9453,7 +9534,7 @@
         "price": 2.12,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4395702-3pm-5",
@@ -9465,7 +9546,7 @@
         "price": 3.5,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "3157465-pts-15",
@@ -9489,6 +9570,18 @@
         "price": 5.8,
         "bookie": "SportsBet",
         "rung": "higher",
+        "angle": "R1 ramp"
+      },
+      {
+        "id": "3157465-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Duncan Robinson",
+        "market": "reb",
+        "line": 3,
+        "result": "lost",
+        "price": 2.6,
+        "bookie": "SportsBet",
+        "rung": "lowest",
         "angle": "R1 ramp"
       },
       {
@@ -9732,6 +9825,18 @@
         "angle": "Other"
       },
       {
+        "id": "4397424-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Neemias Queta",
+        "market": "reb",
+        "line": 7,
+        "result": "lost",
+        "price": 1.74,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
         "id": "4397424-dd-1",
         "slateDate": "2026-12-06",
         "playerName": "Neemias Queta",
@@ -9765,6 +9870,18 @@
         "price": 5.2,
         "bookie": "SportsBet",
         "rung": "higher",
+        "angle": "Other"
+      },
+      {
+        "id": "4251-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Paul George",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 3.4,
+        "bookie": "SportsBet",
+        "rung": "lowest",
         "angle": "Other"
       },
       {
@@ -9909,7 +10026,7 @@
         "price": 2.4,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "5081727-3pm-3",
@@ -9921,7 +10038,7 @@
         "price": 5.7,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "5081727-3pm-4",
@@ -9933,7 +10050,7 @@
         "price": 15,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683021-pts-25",
@@ -10041,7 +10158,7 @@
         "price": 1.97,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683678-pts-20",
@@ -10053,7 +10170,7 @@
         "price": 4,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683678-pts-25",
@@ -10065,7 +10182,7 @@
         "price": 8,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683678-ast-3",
@@ -10089,7 +10206,7 @@
         "price": 1.8,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683678-3pm-3",
@@ -10101,7 +10218,7 @@
         "price": 3.35,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4683678-3pm-4",
@@ -10113,7 +10230,7 @@
         "price": 7,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4431736-pts-15",
@@ -10161,7 +10278,7 @@
         "price": 2.01,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "3995-pts-20",
@@ -10173,7 +10290,7 @@
         "price": 4.6,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "3995-3pm-2",
@@ -10269,7 +10386,7 @@
         "price": 2.62,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4903027-3pm-2",
@@ -10281,7 +10398,7 @@
         "price": 1.5,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4903027-3pm-4",
@@ -10293,7 +10410,7 @@
         "price": 5.2,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4903027-dd-1",
@@ -10308,6 +10425,18 @@
         "angle": "Other"
       },
       {
+        "id": "4065733-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Ty Jerome",
+        "market": "reb",
+        "line": 3,
+        "result": "won",
+        "price": 1.56,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "R2"
+      },
+      {
         "id": "4594326-pts-10",
         "slateDate": "2026-12-06",
         "playerName": "Kris Murray",
@@ -10317,7 +10446,7 @@
         "price": 3.32,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4594326-pts-15",
@@ -10329,7 +10458,31 @@
         "price": 9.5,
         "bookie": "SportsBet",
         "rung": "higher",
-        "angle": "Other"
+        "angle": "R3"
+      },
+      {
+        "id": "4594326-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Kris Murray",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 2,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "R2"
+      },
+      {
+        "id": "4594326-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Kris Murray",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 4.1,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "R2"
       },
       {
         "id": "4594326-3pm-1",
@@ -10353,7 +10506,7 @@
         "price": 2.5,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4433083-pts-20",
@@ -10363,6 +10516,30 @@
         "line": 20,
         "result": "won",
         "price": 5.9,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "R3"
+      },
+      {
+        "id": "4433083-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Cam Spencer",
+        "market": "reb",
+        "line": 3,
+        "result": "won",
+        "price": 1.58,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "4433083-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Cam Spencer",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 3.8,
         "bookie": "SportsBet",
         "rung": "higher",
         "angle": "Other"
@@ -10401,7 +10578,7 @@
         "price": 1.8,
         "bookie": "SportsBet",
         "rung": "lowest",
-        "angle": "Other"
+        "angle": "R3"
       },
       {
         "id": "4432810-pts-10",
@@ -10425,6 +10602,30 @@
         "price": 1.89,
         "bookie": "SportsBet",
         "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "5112087-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Jaylen Wells",
+        "market": "reb",
+        "line": 3,
+        "result": "won",
+        "price": 1.58,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "5112087-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Jaylen Wells",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 4.1,
+        "bookie": "SportsBet",
+        "rung": "higher",
         "angle": "Other"
       },
       {
