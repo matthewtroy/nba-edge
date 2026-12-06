@@ -31,6 +31,7 @@ import {
   valueLegRowsFromSingles,
 } from "../lib/value-leg-track";
 import { valueSinglesForSlate } from "../lib/value-singles-source";
+import { freezePicksTabLegs, picksTabLegRowsFromFreeze } from "../lib/picks-tab-freeze";
 import { clearRetiredStorage } from "../src/lib/retired-storage";
 import { TodayScreen } from "../src/screens/TodayScreen";
 import os from "os";
@@ -294,15 +295,35 @@ describe("item 3: Injuries tab shows today's teams after tip", () => {
 
 describe("item 4: Results display — no ROI, Singles, no row dots, admin by-market", () => {
   function slice() {
-    const singles = freezeValueSingles([
-      leg({ id: "a", playerId: "a", market: "pts", bookiePrices: { TAB: 2.5 } }),
-      leg({ id: "b", playerId: "b", market: "reb", bookiePrices: { TAB: 3 } }),
+    const frozen = freezePicksTabLegs({
+      picks: [
+        leg({
+          id: "a",
+          playerId: "a",
+          market: "q1pts",
+          bookiePrices: { Sportsbet: 2.5 },
+          reasons: [{ type: "avg", text: "line" }],
+        }),
+        leg({
+          id: "b",
+          playerId: "b",
+          market: "q1reb",
+          bookiePrices: { Sportsbet: 3 },
+          reasons: [{ type: "avg", text: "line" }],
+        }),
+      ],
+      multis: [],
+    });
+    const picksTabRows = picksTabLegRowsFromFreeze("2026-11-26", frozen, [
+      graded("a", "won"),
+      graded("b", "lost"),
     ]);
     return buildResultsSlice({
       officialLegs: [],
       officialBets: preAppMainPlayRows(loadPreAppMainPlays(process.cwd())),
-      valueLegRows: valueLegRowsFromSingles("2026-11-26", singles, [graded("a", "won"), graded("b", "lost")]),
+      valueLegRows: [],
       gradedLegs: [],
+      picksTabLegRows: picksTabRows,
     });
   }
   async function render() {
@@ -334,7 +355,7 @@ describe("item 4: Results display — no ROI, Singles, no row dots, admin by-mar
     expect(host.querySelector("[data-results='singles'] h2")?.textContent).toBe("Singles");
     expect(host.querySelector("[data-results='other-bets']")?.textContent).not.toMatch(/[▸▾]/);
     expect(host.querySelector("[data-results='admin']")).toBeNull();
-    expect(host.querySelector("[data-results='by-market']")?.textContent).toMatch(/By market/);
+    expect(host.querySelector("[data-results='singles-by-market']")?.textContent).toMatch(/By market/);
     done();
   });
 
@@ -344,7 +365,7 @@ describe("item 4: Results display — no ROI, Singles, no row dots, admin by-mar
     const sections = [...host.querySelectorAll("section")];
     expect(sections.at(-1)?.getAttribute("data-results")).toBe("admin");
     expect(sections.at(-1)?.textContent).toMatch(/Singles by market/);
-    expect(sections.at(-1)?.textContent).toMatch(/pts1–0/);
+    expect(sections.at(-1)?.textContent).toMatch(/q1pts1–0/);
     localStorage.clear();
     done();
   });

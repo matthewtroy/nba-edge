@@ -172,14 +172,14 @@ describe("picks tab settle + results", () => {
     expect(slice.picksTab?.byRung["Higher rung"]).toBeUndefined();
   });
 
-  it("Results screen exposes picks tab section markers", () => {
+  it("Results Singles section renders W-L and units from picksTab record", async () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/screens/ResultsScreen.tsx"),
       "utf8"
     );
-    expect(src).toContain('data-results="picks-tab"');
-    expect(src).toContain('testId="picks-tab-by-price-band"');
-    expect(src).toContain('testId="picks-tab-by-rung"');
-
+    expect(src).toContain('data-results="singles"');
+    expect(src).not.toContain('data-results="picks-tab"');
+    expect(src).toContain('testId="singles-by-price-band"');
+    expect(src).toContain("<SinglesSection picksTab={results.picksTab}");
   });
 });

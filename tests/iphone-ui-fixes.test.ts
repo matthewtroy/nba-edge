@@ -224,8 +224,22 @@ describe("iphone ui fix 4 — DD/TD in Results by market", () => {
       officialBets: [mainStub, longshot],
       valueLegRows: rows,
       gradedLegs: graded,
+      picksTabLegRows: [
+        {
+          id: "3102530-td-1",
+          slateDate: "2026-11-30",
+          playerName: "Jusuf Nurkic",
+          market: "td",
+          line: 1,
+          result: "won",
+          price: 50,
+          bookie: "bet365",
+          rung: "lowest",
+          angle: "Other",
+        },
+      ],
     });
-    const entries = sortedByMarketEntries(slice.valueLegs.byMarket);
+    const entries = sortedByMarketEntries(slice.picksTab!.byMarket);
     expect(entries.some(([m]) => m === "dd")).toBe(true);
     expect(entries.some(([m]) => m === "td")).toBe(true);
 
@@ -241,7 +255,7 @@ describe("iphone ui fix 4 — DD/TD in Results by market", () => {
         })
       );
     });
-    expect(host.querySelector("[data-results='by-market']")?.textContent).toMatch(/td/i);
+    expect(host.querySelector("[data-results='singles-by-market']")?.textContent).toMatch(/td/i);
     expect(host.querySelector("[data-market='dd']")?.textContent).toMatch(/No settled legs yet/);
     expect(host.textContent).toMatch(/Nurkic|TD YES|50/i);
     root.unmount();

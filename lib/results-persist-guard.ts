@@ -20,7 +20,7 @@ export function resultsPersistTotals(slice: ResultsSlice | null): ResultsPersist
     mainPlayBets,
     otherBetsByType,
     gamesSgmBets: slice.gamesSgm?.bets?.length ?? 0,
-    singlesLegs: slice.valueLegs.record.legs,
+    singlesLegs: slice.picksTab?.record.legs ?? slice.valueLegs.record.legs,
   };
 }
 

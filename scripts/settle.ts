@@ -29,7 +29,10 @@ import { settleGamesSgms, type GamesSgmBetRow } from "../lib/games-sgm-freeze.js
 import { valueLegRowsFromSingles } from "../lib/value-leg-track.js";
 import { valueLegRowsFromExtraSingleLegBets } from "../lib/extra-single-value-legs.js";
 import { valueSinglesForSlate, valueSinglesSourceLabel } from "../lib/value-singles-source.js";
-import { picksTabLegRowsFromFreeze } from "../lib/picks-tab-freeze.js";
+import {
+  picksTabLegRowsFromFreeze,
+  slateNeedsPicksTabGrading,
+} from "../lib/picks-tab-freeze.js";
 import type { PicksTabLegRow } from "../lib/picks-tab-freeze.js";
 import { loadPicksAtCommit } from "../lib/reasons-at-tip-restore.js";
 import type { MetaJson } from "../lib/types.js";
@@ -113,7 +116,8 @@ function appendFrozenSlice(
   allGraded: ReturnType<typeof gradePickCatalog>,
   allValue: ReturnType<typeof valueLegRowsFromSingles>,
   allGamesSgmBets: GamesSgmBetRow[],
-  allPicksTab: PicksTabLegRow[]
+  allPicksTab: PicksTabLegRow[],
+  picksTabOverride?: PicksTabLegRow[]
 ): void {
   allGraded.push(...frozen.gradedLegs);
   allOfficialLegs.push(...frozen.official.legs);
@@ -122,7 +126,9 @@ function appendFrozenSlice(
   if (frozen.gamesSgm?.bets?.length) {
     allGamesSgmBets.push(...frozen.gamesSgm.bets);
   }
-  if (frozen.picksTab?.legs?.length) {
+  if (picksTabOverride?.length) {
+    allPicksTab.push(...picksTabOverride);
+  } else if (frozen.picksTab?.legs?.length) {
     allPicksTab.push(...frozen.picksTab.legs);
   }
 }
@@ -212,15 +218,52 @@ async function main() {
     }
 
     if (frozen) {
-      appendFrozenSlice(
-        frozen,
-        allOfficialLegs,
-        allOfficialBets,
-        allGraded,
-        allValue,
-        allGamesSgmBets,
-        allPicksTab
-      );
+      const card = loadOfficialCard(slateDate);
+      if (slateNeedsPicksTabGrading(card, prevSlate)) {
+        const picksTabRows = picksTabLegRowsFromFreeze(
+          slateDate,
+          card!.picksTabLegs!,
+          frozen.gradedLegs
+        );
+        const slateSlice = buildResultsSlice({
+          officialLegs: frozen.official.legs,
+          officialBets: frozen.official.bets,
+          valueLegRows: frozen.valueLegs.legs,
+          gradedLegs: frozen.gradedLegs,
+          gamesSgmBets: frozen.gamesSgm?.bets,
+          picksTabLegRows: picksTabRows,
+          now,
+        });
+        const slateDir = path.join(outDir, slateDate);
+        const slatePath = path.join(slateDir, "results.json");
+        if (!sliceUnchanged(prevSlate, slateSlice)) {
+          fs.mkdirSync(slateDir, { recursive: true });
+          fs.writeFileSync(slatePath, JSON.stringify(slateSlice, null, 2));
+        }
+        console.log(
+          `settle: picks tab backfill ${slateDate} · ${card!.picksTabLegs!.length} frozen · ${picksTabRows.length} settled`
+        );
+        appendFrozenSlice(
+          frozen,
+          allOfficialLegs,
+          allOfficialBets,
+          allGraded,
+          allValue,
+          allGamesSgmBets,
+          allPicksTab,
+          picksTabRows
+        );
+      } else {
+        appendFrozenSlice(
+          frozen,
+          allOfficialLegs,
+          allOfficialBets,
+          allGraded,
+          allValue,
+          allGamesSgmBets,
+          allPicksTab
+        );
+      }
       continue;
     }
 

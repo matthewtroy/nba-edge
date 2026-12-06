@@ -132,6 +132,17 @@ export function freezePicksTabLegs(input: {
   });
 }
 
+/** Frozen slate with picksTabLegs on the card but no graded picksTab in results yet. */
+export function slateNeedsPicksTabGrading(
+  card: { picksTabLegs?: FrozenPicksTabLeg[] } | null,
+  prev: { picksTab?: PicksTabResultsBlock } | null
+): boolean {
+  if (!card?.picksTabLegs?.length) return false;
+  if ((prev?.picksTab?.legs?.length ?? 0) > 0) return false;
+  if ((prev?.picksTab?.record?.legs ?? 0) > 0) return false;
+  return true;
+}
+
 export function picksTabLegRowsFromFreeze(
   slateDate: string,
   frozen: FrozenPicksTabLeg[],
@@ -141,7 +152,7 @@ export function picksTabLegRowsFromFreeze(
   const rows: PicksTabLegRow[] = [];
   for (const s of frozen) {
     const g = byId.get(s.id);
-    if (!g || g.result === "void" || g.result === "pending") continue;
+    if (!g || g.result === "pending") continue;
     rows.push({
       id: s.id,
       slateDate,

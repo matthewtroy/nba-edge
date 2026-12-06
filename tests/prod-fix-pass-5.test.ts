@@ -413,7 +413,26 @@ describe("prod fix pass 5 — Results redesign", () => {
       loadExtraOfficialBets(process.cwd())
     ),
   ];
-  const slice = buildResultsSlice({ officialLegs: cardLegs, officialBets: bets, valueLegRows: [], gradedLegs: [] });
+  const slice = buildResultsSlice({
+    officialLegs: cardLegs,
+    officialBets: bets,
+    valueLegRows: [],
+    gradedLegs: [],
+    picksTabLegRows: [
+      {
+        id: "singles-stub",
+        slateDate: "2026-11-26",
+        playerName: "Stub",
+        market: "pts",
+        line: 20,
+        result: "won",
+        price: 2,
+        bookie: "Sportsbet",
+        rung: "lowest",
+        angle: "Other",
+      },
+    ],
+  });
 
   async function render() {
     const host = document.createElement("div");

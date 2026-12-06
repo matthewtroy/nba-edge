@@ -276,24 +276,33 @@ function StatBreakdownSection({
   title,
   testId,
   rows,
+  milestoneMarkets,
 }: {
   title: string;
   testId: string;
   rows: [string, ResultsSlice["valueLegs"]["byMarket"][string]][];
+  milestoneMarkets?: boolean;
 }) {
   if (!rows.length) return null;
   return (
     <section className="bg-card rounded-xl p-4" data-results={testId}>
       <h2 className="text-sm font-semibold mb-2">{title}</h2>
       <ul className="space-y-1 text-xs text-white/65 tabular-nums">
-        {rows.map(([key, row]) => (
-          <li key={key} className="flex justify-between gap-3">
-            <span className="text-white/80">{key}</span>
-            <span>
-              {wl(row)} · {units(row.profit, true)}
-            </span>
-          </li>
-        ))}
+        {rows.map(([key, row]) => {
+          const empty = milestoneMarkets ? milestoneMarketEmptyCopy(key, row) : null;
+          return (
+            <li key={key} className="flex justify-between gap-3" data-market={key}>
+              <span className="text-white/80">{milestoneMarkets ? key.toUpperCase() : key}</span>
+              <span>
+                {empty ?? (
+                  <>
+                    {wl(row)} · {units(row.profit, true)}
+                  </>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -319,34 +328,7 @@ function OfficialByBetTypeSection({ byBetType }: { byBetType: ResultsSlice["offi
   );
 }
 
-function ByMarketSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
-  const rows = sortedByMarketEntries(valueLegs.byMarket);
-  if (!rows.length) return null;
-  return (
-    <section className="bg-card rounded-xl p-4" data-results="by-market">
-      <h2 className="text-sm font-semibold mb-2">By market</h2>
-      <ul className="space-y-1 text-xs text-white/65 tabular-nums">
-        {rows.map(([market, row]) => {
-          const empty = milestoneMarketEmptyCopy(market, row);
-          return (
-            <li key={market} className="flex justify-between gap-3" data-market={market}>
-              <span className="text-white/80 uppercase">{market}</span>
-              <span className="text-right">
-                {empty ?? (
-                  <>
-                    {wl(row)} · {units(row.profit, true)}
-                  </>
-                )}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
-function PicksTabSection({ picksTab }: { picksTab: NonNullable<ResultsSlice["picksTab"]> }) {
+function SinglesSection({ picksTab }: { picksTab: NonNullable<ResultsSlice["picksTab"]> }) {
   const rec = picksTab.record;
   const priceBandOrder = ["$1.50–2", "$2–3", "$3–4", "$4+"];
   const priceBandRows: [string, ResultsSlice["valueLegs"]["byMarket"][string]][] = priceBandOrder
@@ -357,9 +339,9 @@ function PicksTabSection({ picksTab }: { picksTab: NonNullable<ResultsSlice["pic
     .filter((k) => picksTab.byRung[k])
     .map((k) => [k, picksTab.byRung[k]!]);
   return (
-    <section className="bg-card rounded-xl p-4 space-y-3" data-results="picks-tab">
+    <section className="bg-card rounded-xl p-4 space-y-3" data-results="singles">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-sm font-semibold">Picks tab</h2>
+        <h2 className="text-sm font-semibold">Singles</h2>
         <p className="text-lg font-semibold tabular-nums">{wl(rec)}</p>
       </div>
       <div className="grid grid-cols-4 gap-2">
@@ -377,42 +359,21 @@ function PicksTabSection({ picksTab }: { picksTab: NonNullable<ResultsSlice["pic
       </div>
       <StatBreakdownSection
         title="Angle vs non-angle"
-        testId="picks-tab-angle-kind"
+        testId="singles-angle-kind"
         rows={Object.entries(picksTab.byAngleKind).sort((a, b) => a[0].localeCompare(b[0]))}
       />
       <StatBreakdownSection
         title="By market"
-        testId="picks-tab-by-market"
+        testId="singles-by-market"
         rows={sortedByMarketEntries(picksTab.byMarket)}
+        milestoneMarkets
       />
       <StatBreakdownSection
         title="By price band"
-        testId="picks-tab-by-price-band"
+        testId="singles-by-price-band"
         rows={priceBandRows}
       />
-      <StatBreakdownSection
-        title="By rung"
-        testId="picks-tab-by-rung"
-        rows={rungRows}
-      />
-    </section>
-  );
-}
-
-function SinglesSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
-  const rec = valueLegs.record;
-  return (
-    <section className="bg-card rounded-xl p-4" data-results="singles">
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-sm font-semibold">Singles</h2>
-        <p className="text-lg font-semibold tabular-nums">{wl(rec)}</p>
-      </div>
-      <div className="mt-3 grid grid-cols-4 gap-2">
-        <Stat label="Hit" value={pct(rec.hitRate)} />
-        <Stat label="Avg odds" value={rec.avgPrice != null ? `$${rec.avgPrice.toFixed(2)}` : "—"} />
-        <Stat label="Staked" value={units(rec.staked)} />
-        <Stat label="Profit" value={units(rec.profit, true)} className={profitClass(rec.profit)} />
-      </div>
+      <StatBreakdownSection title="By rung" testId="singles-by-rung" rows={rungRows} />
     </section>
   );
 }
@@ -691,13 +652,13 @@ function LiveRecordRecheckNote() {
 }
 
 function AdminSection({
-  valueLegs,
+  singlesByMarket,
   closing,
 }: {
-  valueLegs: ResultsSlice["valueLegs"];
+  singlesByMarket: Record<string, ResultsSlice["valueLegs"]["byMarket"][string]>;
   closing?: ResultsSlice["closingLine"];
 }) {
-  const markets = Object.entries(valueLegs.byMarket);
+  const markets = Object.entries(singlesByMarket);
   const ddTd = markets.filter(([m]) => m === "dd" || m === "td");
   if (!markets.length) return null;
   return (
@@ -816,27 +777,20 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <h1 className="text-xl font-bold">Results</h1>
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
-      <SinglesSection valueLegs={results.valueLegs} />
-      {results.picksTab?.record.legs ? <PicksTabSection picksTab={results.picksTab} /> : null}
+      {results.picksTab?.record.legs ? (
+        <SinglesSection picksTab={results.picksTab} />
+      ) : null}
       <OfficialByBetTypeSection byBetType={results.official.byBetType} />
-      <ByMarketSection valueLegs={results.valueLegs} />
-      <StatBreakdownSection
-        title="By angle"
-        testId="by-angle"
-        rows={Object.entries(results.valueLegs.byAngle ?? {}).sort((a, b) => a[0].localeCompare(b[0]))}
-      />
-      <StatBreakdownSection
-        title="By price band"
-        testId="by-price-band"
-        rows={Object.entries(results.valueLegs.byPriceBand ?? {}).sort((a, b) => a[0].localeCompare(b[0]))}
-      />
       {admin ? <BetScorecardSection card={data.betScorecard} /> : null}
       {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
       {admin ? (
         <>
           <EvidencePanel admin={admin} />
           <BacktestPanel admin={admin} />
-          <AdminSection valueLegs={results.valueLegs} closing={results.closingLine} />
+          <AdminSection
+            singlesByMarket={results.picksTab?.byMarket ?? results.valueLegs.byMarket}
+            closing={results.closingLine}
+          />
         </>
       ) : null}
       {accountFooter}
