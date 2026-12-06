@@ -66,9 +66,9 @@ function pricedLeg(
 }
 
 describe("6 Dec publish + prices regression", () => {
-  it("9:50pm Sydney tick is scheduled_950 cache-only publish", () => {
-    const nineFiftySydney = new Date("2026-12-05T10:50:00.000Z");
-    const mode = resolveCiRunModeFromWallClock(nineFiftySydney, {
+  it("7:00pm Sydney tick is scheduled_950 cache-only publish", () => {
+    const publishSydney = new Date("2026-12-05T08:00:00.000Z");
+    const mode = resolveCiRunModeFromWallClock(publishSydney, {
       nextSlateMissingOfficial: true,
     });
     expect(mode.scheduled_950).toBe("1");
@@ -199,7 +199,7 @@ describe("6 Dec publish + prices regression", () => {
       market: "pts",
       line: 20,
     });
-    const now = new Date("2026-12-05T10:50:00.000Z");
+    const now = new Date("2026-12-05T08:00:00.000Z");
     expect(
       shouldPublishOfficialCard(now, [leg], null, "2026-12-06", {
         scheduled950: true,

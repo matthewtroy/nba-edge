@@ -4,7 +4,7 @@ import { sydneyWallClock } from "./odds-budget.js";
 
 export const SCOUT_TICK_TOLERANCE_MIN = 8;
 export const SCOUT_PROPS_PROBE_MIN_INTERVAL_MS = 30 * 60_000;
-export const SCOUT_MIN_BEFORE_PUBLISH_MS = 90 * 60_000;
+export const SCOUT_MIN_BEFORE_PUBLISH_MS = 10 * 60_000;
 
 export const SCOUT_SLOT_FIRST = "first";
 /** Older scout meta recorded a midpoint pull. New slates do not schedule it. */
@@ -15,7 +15,7 @@ export function scoutPublishAtForTargetSlate(targetSlateYmd: string, now = new D
   return new Date(publishAtForNextSlate(targetSlateYmd, now));
 }
 
-/** Second full pull: about 90 minutes before the 9:50pm Sydney publish. */
+/** Second full pull: shortly before the official Sydney publish (`SCOUT_MIN_BEFORE_PUBLISH_MS`). */
 export function scoutFollowUpPullSchedule(
   openAt: Date,
   publishAt: Date

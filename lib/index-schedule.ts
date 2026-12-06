@@ -2,7 +2,7 @@ const SYDNEY = "Australia/Sydney";
 
 import { OFFICIAL_PUBLISH_SYDNEY } from "./app-publish-time.js";
 
-/** 21:50 Australia/Sydney on the calendar eve before a slate folder date (YYYY-MM-DD). */
+/** Official publish Sydney (`PUBLISH_TIME_SYDNEY`) on the calendar eve before a slate folder date (YYYY-MM-DD). */
 export function nextSydneyPublishIsoBeforeSlate(slateYmd: string): string {
   const anchor = new Date(`${slateYmd}T12:00:00.000Z`);
   const eveMs = anchor.getTime() - 86_400_000;
@@ -23,12 +23,16 @@ export function nextSydneyPublishIsoBeforeSlate(slateYmd: string): string {
       return d.toISOString();
     }
   }
-  return new Date(eveStart + 10 * 3_600_000 + 50 * 60_000).toISOString();
+  return new Date(
+    eveStart +
+      OFFICIAL_PUBLISH_SYDNEY.hour * 3_600_000 +
+      OFFICIAL_PUBLISH_SYDNEY.minute * 60_000
+  ).toISOString();
 }
 
 /**
- * Publish countdown for a future slate folder: 21:50 Sydney on the eve before `slateYmd`,
- * or the next future 21:50 Sydney when that eve is already past.
+ * Publish countdown for a future slate folder: official Sydney time on the eve before `slateYmd`,
+ * or the next future publish slot when that eve is already past.
  */
 export function publishAtForNextSlate(slateYmd: string, now = new Date()): string {
   const eve = nextSydneyPublishIsoBeforeSlate(slateYmd);
@@ -52,7 +56,7 @@ export function capPublishAtBeforeFirstTip(
   return new Date(tip - 600_000).toISOString();
 }
 
-/** Next 21:50 Australia/Sydney as UTC ISO (pipeline official-card window). */
+/** Next official publish Australia/Sydney as UTC ISO (pipeline official-card window). */
 export function nextSydneyPublishIso(now = new Date()): string {
   const stepMs = 60_000;
   const horizon = now.getTime() + 48 * 3_600_000;

@@ -9,19 +9,19 @@ on:
     - cron: "0 9 * * *"
     # Injury/model refresh: 19:00–03:30 UTC ≈ 6:00–14:30 Sydney (AEDT, Nov–Mar).
     - cron: "0,30 19,20,21,22,23,0,1,2,3 * * *"
-    # 10:00–14:30 UTC = 21:00–01:30 Sydney — evening JSON refresh only (no odds pull).
-    - cron: "0,30 10,11,12,13,14 * * *"
-    # Evening 9:50pm Sydney — primary wake (AEDT/AEST UTC mirrors), backups, missed guard
-    - cron: "35 10 * * *"
-    - cron: "35 11 * * *"
-    - cron: "52 10 * * *"
-    - cron: "5 11 * * *"
-    - cron: "20 11 * * *"
-    - cron: "40 11 * * *"
-    - cron: "52 11 * * *"
-    - cron: "5 12 * * *"
-    - cron: "20 12 * * *"
-    - cron: "40 12 * * *"
+    # 07:00–11:30 UTC = 18:00–22:30 Sydney — evening JSON refresh only (no odds pull).
+    - cron: "0,30 7,8,9,10,11 * * *"
+    # Evening 7:00pm Sydney (PUBLISH_TIME_SYDNEY) — primary wake, backups, missed guard
+    - cron: "35 8 * * *"
+    - cron: "35 9 * * *"
+    - cron: "2 8 * * *"
+    - cron: "5 8 * * *"
+    - cron: "20 8 * * *"
+    - cron: "40 8 * * *"
+    - cron: "2 9 * * *"
+    - cron: "5 9 * * *"
+    - cron: "20 9 * * *"
+    - cron: "40 9 * * *"
     - cron: "59 12 * * *"
     - cron: "59 13 * * *"
     # Sydney-morning tip band — injury/CLV piggyback only (idle; see lib/ci-run-mode TIP_WINDOW_SWEEP_CRON).

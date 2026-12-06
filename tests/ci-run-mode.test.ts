@@ -129,7 +129,7 @@ describe("ci run mode", () => {
     for (const cron of REMOVED_EVENING_PUBLISH_CRONS.slice(0, 3)) {
       expect(yml).not.toMatch(new RegExp(`- cron: "${cron.replace(/ /g, " ")}"`));
     }
-    expect(yml).toMatch(/52 10 \* \* \*/);
+    expect(yml).toMatch(/2 8 \* \* \*/);
     expect(yml).toMatch(/ci-run-mode/);
     expect(yml).toMatch(/cancel-in-progress: false/);
   });

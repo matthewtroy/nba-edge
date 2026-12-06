@@ -134,7 +134,7 @@ export interface ModelRunInput {
   /** Injury rows from the previous tick. No file means this tick seeds, it does not alert. */
   priorInjuries?: InjuryEntry[];
   hadPriorInjuries?: boolean;
-  /** 9:50pm build or a scout pull: write likely absences. */
+  /** Official publish build or a scout pull: write likely absences. */
   speedTick?: { atPublish?: boolean; scoutPull?: boolean };
 }
 

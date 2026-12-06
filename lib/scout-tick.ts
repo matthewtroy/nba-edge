@@ -24,7 +24,7 @@ export function scoutPipelineEnvBlock(env: ScoutPipelineEnv): string | null {
   if (env.publishNowProbeOnly) return "publish_now probe-only";
   if (env.fromLive) return "from-live";
   if (env.skipOddsEnv) return "skip odds";
-  if (env.scheduled950) return "scheduled 9:50";
+  if (env.scheduled950) return "scheduled publish";
   if (env.publishNow) return "publish now";
   return null;
 }

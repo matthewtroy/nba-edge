@@ -22,7 +22,7 @@ describe("historical injury report PIT", () => {
           playersParsed: 0,
         },
         {
-          reportTime: "2026-11-27T10:30:00.000Z",
+          reportTime: "2026-11-27T07:30:00.000Z",
           url: "u2",
           players: [],
           fetchedAt: "",

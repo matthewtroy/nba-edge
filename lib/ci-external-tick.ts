@@ -6,6 +6,7 @@
 import {
   OFFICIAL_PUBLISH_SYDNEY,
   OFFICIAL_INJURY_SNAPSHOT_SYDNEY,
+  OFFICIAL_PRIMARY_WAKE_SYDNEY,
   EVENING_BACKUP_PUBLISH_SYDNEY,
 } from "./app-publish-time.js";
 import { inMissedPublishGuard } from "./evening-wait.js";
@@ -115,7 +116,7 @@ export type ExternalTickContext = {
   scoutWindowOpenAt?: string;
 };
 
-/** After 9:50pm Sydney until publish window ends, force publish when card still missing. */
+/** After official publish Sydney until publish window ends, force publish when card still missing. */
 export function isMissedPublishSafetyWindow(now: Date, nextSlateMissingOfficial: boolean): boolean {
   if (!nextSlateMissingOfficial) return false;
   const { hour, minute } = sydneyWallClock(now);
@@ -156,7 +157,7 @@ export function resolveCiRunModeFromWallClock(
   if (
     isEveningPublishSlotSydney(now) &&
     (sydneySlotMatches(now, OFFICIAL_INJURY_SNAPSHOT_SYDNEY, 10) ||
-      (sydneyWallClock(now).hour === 21 && sydneyWallClock(now).minute >= 30 && sydneyWallClock(now).minute < 45))
+      sydneySlotMatches(now, OFFICIAL_PRIMARY_WAKE_SYDNEY, 10))
   ) {
     const o = empty();
     o.evening_primary = TRUE;

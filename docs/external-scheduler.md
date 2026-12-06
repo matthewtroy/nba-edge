@@ -6,7 +6,7 @@
 
 ## What runs
 
-Every **15 minutes**, dispatch **NBA Edge Pipeline** with **no workflow inputs**. `scripts/ci-run-mode.ts` reads Sydney/UTC wall clock plus `public/data` (after data-branch restore) and sets publish / scout / settle / sweep-idle flags. Dispatched runs in the **9:50pm** evening publish band count as **scheduled publish** (`scheduled_950`). Concurrency group `nba-edge-injury-sweep` prevents overlapping runs.
+Every **15 minutes**, dispatch **NBA Edge Pipeline** with **no workflow inputs**. `scripts/ci-run-mode.ts` reads Sydney/UTC wall clock plus `public/data` (after data-branch restore) and sets publish / scout / settle / sweep-idle flags. Dispatched runs in the **7:00pm** evening publish band count as **scheduled publish** (`scheduled_950`). Concurrency group `nba-edge-injury-sweep` prevents overlapping runs.
 
 ## 1. GitHub fine-grained PAT (Matthew)
 
@@ -78,7 +78,7 @@ Odds / VAPID / Supabase keys remain in GitHub repo **Actions secrets** (wired in
 
 ## 6. Missed publish safety
 
-After **9:50pm Sydney**, any tick where the **next slate** folder has no `official-card.json` sets `missed_publish_safety` + `publish_now` and pulls odds under **odds-ready** rules (same probe as manual publish).
+After **7:00pm Sydney** (`PUBLISH_TIME_SYDNEY`), any tick where the **next slate** folder has no `official-card.json` sets `missed_publish_safety` + `publish_now` and pulls odds under **odds-ready** rules (same probe as manual publish).
 
 ## 7. Admin watchdog
 
@@ -86,9 +86,9 @@ After **9:50pm Sydney**, any tick where the **next slate** folder has no `offici
 
 ## 8. Early odds scout (summary)
 
-- Window: first pipeline tick after **all games on the prior slate are final** (ESPN live board; fallback **last tip + 3h**) until **9:50pm** Sydney publish; AU bookies only (**bet365 is not in the Odds API** — scout Sportsbet / TAB / PointsBet / etc.).
+- Window: first pipeline tick after **all games on the prior slate are final** (ESPN live board; fallback **last tip + 3h**) until official **7:00pm** Sydney publish; AU bookies only (**bet365 is not in the Odds API** — scout Sportsbet / TAB / PointsBet / etc.).
 - Draft output: `public/data/<slate>/draft-card.json` + `draft-playbook.json` on the **data** branch; visible only with `?admin=1` (**Draft · not published · as of HH:MM**).
-- Spacing: ~**80 credits/pull**; cheap **props probe** (events + one `player_points`) before each full pull; **first pull when props are posted** after the previous slate's last game is final, then **one** follow-up **~90min before the 9:50pm Sydney publish**; **never more than 2** full pulls per **target slate date**.
+- Spacing: ~**80 credits/pull**; cheap **props probe** (events + one `player_points`) before each full pull; **first pull when props are posted** after the previous slate's last game is final, then **one** follow-up **~10min before the 7:00pm Sydney publish**; **never more than 2** full pulls per **target slate date**.
 - Budget: **4,800** scout credits per calendar month (`SCOUT_MONTHLY_CAP_CREDITS` in `lib/scout-budget.ts`); stop for the day if Odds API **`x-requests-remaining`** (last `odds-cache.json`) is **&lt; 3,000** regardless of scout cap.
 - Admin banner + `scout-meta.json`: scout used/cap and API credits remaining.
 

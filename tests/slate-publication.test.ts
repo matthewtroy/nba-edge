@@ -34,6 +34,7 @@ describe("slate publication", () => {
     const status = computeSlateStatus(slate, meta, null, now);
     expect(status.status).toBe("draft");
     expect(status.statusLabel).toContain("Draft");
+    expect(status.statusLabel).toMatch(/7:00pm/);
   });
 
   it("official when card matches slate date", () => {

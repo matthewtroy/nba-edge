@@ -15,7 +15,7 @@ export interface OddsCacheFile {
   oddsMap?: Record<string, { price: number; bookie: string }>;
   lastScheduled9pmSlate?: string;
   bySlateDate?: Record<string, SlateOddsSnapshot>;
-  /** Games noted at the 9:50pm build that still need a player-prop pull. */
+  /** Games noted at the official publish build that still need a player-prop pull. */
   missingPropGames?: MissingPropGame[];
 }
 

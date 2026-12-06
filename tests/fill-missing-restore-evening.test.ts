@@ -82,14 +82,14 @@ describe("fill_missing preserve + dedupe", () => {
 });
 
 describe("evening Sydney wall-clock guard", () => {
-  it("35 10 cron is 21:35 AEDT / 20:35 AEST on reference days", () => {
-    const labels = cronToSydneyLabels("35 10 * * *");
-    expect(labels.aedt).toBe("21:35 AEDT");
-    expect(labels.aest).toBe("20:35 AEST");
+  it("35 8 cron is 19:35 AEDT / 18:35 AEST on reference days", () => {
+    const labels = cronToSydneyLabels("35 8 * * *");
+    expect(labels.aedt).toBe("19:35 AEDT");
+    expect(labels.aest).toBe("18:35 AEST");
   });
 
-  it("rejects evening-primary at 05:49 Sydney (queued 35 10 run)", () => {
-    const mode = resolveCiRunMode({ event_name: "schedule", schedule: "35 10 * * *" });
+  it("rejects evening-primary at 05:49 Sydney (queued 35 8 run)", () => {
+    const mode = resolveCiRunMode({ event_name: "schedule", schedule: "35 8 * * *" });
     expect(mode.evening_primary).toBe("1");
     const nov30Early = new Date("2026-11-29T18:49:35.000Z");
     expect(isEveningPublishSlotSydney(nov30Early)).toBe(false);
@@ -99,39 +99,39 @@ describe("evening Sydney wall-clock guard", () => {
     expect(guarded.run_pipeline).toBe("0");
   });
 
-  it("accepts evening slot at 21:50 Sydney", () => {
-    const at950 = new Date("2026-11-30T10:50:00.000Z");
-    expect(isEveningPublishSlotSydney(at950)).toBe(true);
-    const mode = resolveCiRunMode({ event_name: "schedule", schedule: "35 10 * * *" });
-    const { rejected } = applyEveningSydneyWallClockGuard(mode, at950);
+  it("accepts evening slot at 19:00 Sydney", () => {
+    const atPublish = new Date("2026-11-30T08:00:00.000Z");
+    expect(isEveningPublishSlotSydney(atPublish)).toBe(true);
+    const mode = resolveCiRunMode({ event_name: "schedule", schedule: "35 8 * * *" });
+    const { rejected } = applyEveningSydneyWallClockGuard(mode, atPublish);
     expect(rejected).toBe(false);
   });
 
-  it("AEDT evening crons (10h UTC) land 21:20–23:59 Sydney", () => {
+  it("AEDT evening crons (8h UTC) land 18:30–23:59 Sydney", () => {
     const aedtCrons = [...EVENING_PRIMARY_WAKE_CRONS, ...EVENING_BACKUP_CRONS].filter((c) =>
-      /^(\d+)\s+10\s/.test(c)
+      /^(\d+)\s+8\s/.test(c)
     );
     for (const cron of aedtCrons) {
       const { aedt } = cronToSydneyLabels(cron);
       const [h, m] = aedt.replace(" AEDT", "").split(":").map(Number);
       const mins = h * 60 + m;
-      expect(mins).toBeGreaterThanOrEqual(21 * 60 + 20);
+      expect(mins).toBeGreaterThanOrEqual(18 * 60 + 30);
       expect(mins).toBeLessThanOrEqual(23 * 60 + 59);
     }
   });
 
-  it("AEST mirror 35 11 UTC is 22:35 AEDT / 21:35 AEST", () => {
-    expect(cronToSydneyLabels("35 11 * * *")).toEqual({
-      aedt: "22:35 AEDT",
-      aest: "21:35 AEST",
+  it("AEST mirror 35 9 UTC is 20:35 AEDT / 19:35 AEST", () => {
+    expect(cronToSydneyLabels("35 9 * * *")).toEqual({
+      aedt: "20:35 AEDT",
+      aest: "19:35 AEST",
     });
   });
 
-  it("5 11 UTC backup is 22:05 AEDT but 21:05 AEST (guard blocks outside 21:20)", () => {
-    const labels = cronToSydneyLabels("5 11 * * *");
-    expect(labels.aedt).toBe("22:05 AEDT");
-    expect(labels.aest).toBe("21:05 AEST");
-    const julyBackup = new Date("2026-07-01T11:05:00.000Z");
+  it("2 8 UTC backup is 19:02 AEDT but 18:02 AEST (guard blocks outside 18:30)", () => {
+    const labels = cronToSydneyLabels("2 8 * * *");
+    expect(labels.aedt).toBe("19:02 AEDT");
+    expect(labels.aest).toBe("18:02 AEST");
+    const julyBackup = new Date("2026-07-01T08:02:00.000Z");
     expect(isEveningPublishSlotSydney(julyBackup)).toBe(false);
   });
 });

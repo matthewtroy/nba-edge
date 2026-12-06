@@ -104,7 +104,7 @@ function bestRung(
 /**
  * Likely absences for the next slate: a star on the second night of a
  * back-to-back who has rested one this season, anyone Questionable or
- * Doubtful, and a minutes limit. Built at 9:50pm Sydney and on each scout pull.
+ * Doubtful, and a minutes limit. Built at official publish Sydney and on each scout pull.
  */
 export function likelyAbsences(input: {
   slate: SlateGame[];

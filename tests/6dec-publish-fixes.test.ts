@@ -149,14 +149,14 @@ describe("6 Dec publish fixes", () => {
     }
   });
 
-  it("shows the published card on the Picks tab through game day until the next 9:50pm", () => {
+  it("shows the published card on the Picks tab through game day until the next official publish", () => {
     const now = new Date("2026-12-06T02:00:00.000Z");
     const index: DataIndexFile = {
       updatedAt: now.toISOString(),
       todayDate: "2026-12-06",
       tomorrowDate: null,
       defaultDate: "2026-12-07",
-      nextPublishAt: "2026-12-06T10:50:00.000Z",
+      nextPublishAt: "2026-12-06T08:00:00.000Z",
       dates: [
         {
           date: "2026-12-06",
@@ -172,8 +172,8 @@ describe("6 Dec publish fixes", () => {
     };
     expect(picksFolderUntilNextPublish(index, now)).toBe("2026-12-06");
     const officialCard = {
-      lockedAt: "2026-12-05T10:50:00.000Z",
-      publishedAt: "2026-12-05T10:50:00.000Z",
+      lockedAt: "2026-12-05T08:00:00.000Z",
+      publishedAt: "2026-12-05T08:00:00.000Z",
       slateDate: "2026-12-06",
       bookie: "Ladbrokes",
       multis: [

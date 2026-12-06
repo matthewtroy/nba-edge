@@ -100,7 +100,7 @@ export interface SlateBundleInput {
   rostersFile?: RostersFile | null;
   /** Scout run: write draft-card.json (never official-card.json). */
   scoutDraft?: boolean;
-  /** 9:50pm publish build. */
+  /** Official Sydney publish build. */
   speedAtPublish?: boolean;
   /** This tick is a scout odds pull. */
   speedScoutPull?: boolean;

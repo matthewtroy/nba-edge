@@ -17,7 +17,7 @@ describe("publish slate alerts", () => {
 
   it("errors when priced counts are 0 but odds were pulled", () => {
     const lines = publishSlateAlertLines({
-      now: new Date("2026-12-05T10:50:00.000Z"),
+      now: new Date("2026-12-05T08:00:00.000Z"),
       tipDate: "2026-12-06",
       slateGameCount: 2,
       picks: [{ id: "a", bookiePrices: {} } as never],

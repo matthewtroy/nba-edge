@@ -35,7 +35,7 @@ describe("pipeline pages build gate", () => {
   it("resolveBuildSite skips idle, backfill, and history probe", () => {
     const idle = resolveCiRunMode({
       event_name: "schedule",
-      schedule: "35 10 * * *",
+      schedule: "35 8 * * *",
     });
     idle.run_pipeline = "0";
     expect(resolveBuildSite(idle, "")).toBe("0");

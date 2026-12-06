@@ -29,13 +29,13 @@ describe("external tick mode", () => {
     expect(workflowDispatchHasExplicitInputs({ publish_now: true })).toBe(true);
   });
 
-  it("missed publish safety after 9:50pm Sydney without official card", () => {
-    const after950 = new Date("2026-11-30T11:05:00.000Z");
-    expect(isMissedPublishSafetyWindow(after950, true)).toBe(true);
-    expect(isMissedPublishSafetyWindow(after950, false)).toBe(false);
-    const before950 = new Date("2026-11-30T10:40:00.000Z");
-    expect(isMissedPublishSafetyWindow(before950, true)).toBe(false);
-    const mode = resolveCiRunModeFromWallClock(after950, {
+  it("missed publish safety after 7:00pm Sydney without official card", () => {
+    const afterPublish = new Date("2026-11-30T08:05:00.000Z");
+    expect(isMissedPublishSafetyWindow(afterPublish, true)).toBe(true);
+    expect(isMissedPublishSafetyWindow(afterPublish, false)).toBe(false);
+    const beforePublish = new Date("2026-11-30T07:55:00.000Z");
+    expect(isMissedPublishSafetyWindow(beforePublish, true)).toBe(false);
+    const mode = resolveCiRunModeFromWallClock(afterPublish, {
       nextSlateMissingOfficial: true,
     });
     expect(mode.missed_publish_safety).toBe("1");

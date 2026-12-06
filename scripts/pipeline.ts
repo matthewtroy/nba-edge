@@ -104,7 +104,7 @@ async function main() {
   }
   if (process.env.PIPELINE_EVENING_PRIMARY === "1") {
     const { eveningPrimaryWait } = await import("../lib/evening-wait.js");
-    console.log("evening-primary: waiting until 21:45 injury snapshot + 21:50 Sydney publish");
+    console.log("evening-primary: waiting until injury snapshot + official Sydney publish");
     await eveningPrimaryWait(new Date());
   }
   const useFromLive = fromLive;

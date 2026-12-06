@@ -23,14 +23,14 @@ describe("playbook PIT injuries", () => {
     const picked = pickOfficialReportAtOrBefore(
       [
         {
-          reportTime: "2026-11-28T10:00:00.000Z",
+          reportTime: "2026-11-27T08:30:00.000Z",
           url: "late",
           players: [{ name: "Late Out", status: "Out" }],
           fetchedAt: "",
           playersParsed: 1,
         },
         {
-          reportTime: "2026-11-27T10:00:00.000Z",
+          reportTime: "2026-11-27T07:00:00.000Z",
           url: "ok",
           players: [{ name: "On Time Out", status: "Out" }],
           fetchedAt: "",

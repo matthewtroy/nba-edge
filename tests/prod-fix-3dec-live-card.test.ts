@@ -41,12 +41,12 @@ describe("3 Dec live card — pipeline proof", () => {
     expect(absenceAngleEngineEnabled()).toBe(true);
   });
 
-  it("nextPublishAt for 3 Dec slate is eve 10:50Z and before first tip", () => {
+  it("nextPublishAt for 3 Dec slate is eve 08:00Z and before first tip", () => {
     const now = new Date("2026-12-02T05:00:00.000Z");
     const firstTip = "2026-12-03T00:00:00.000Z";
     const raw = publishAtForNextSlate(SLATE, now);
     const capped = capPublishAtBeforeFirstTip(raw, firstTip, SLATE);
-    expect(capped).toBe("2026-12-02T10:50:00.000Z");
+    expect(capped).toBe("2026-12-02T08:00:00.000Z");
     expect(new Date(capped).getTime()).toBeLessThan(new Date(firstTip).getTime());
     const index = buildDataIndex(
       [
@@ -72,7 +72,7 @@ describe("3 Dec live card — pipeline proof", () => {
       ],
       now
     );
-    expect(index.nextPublishAt).toBe("2026-12-02T10:50:00.000Z");
+    expect(index.nextPublishAt).toBe("2026-12-02T08:00:00.000Z");
     expect(index.nextSlateDate).toBe(SLATE);
   });
 
@@ -139,7 +139,7 @@ describe("3 Dec live card — pipeline proof", () => {
 
   it("step-14 official card shape via writeOfficialCard on fixture picks", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "3dec-card-"));
-    const now = new Date("2026-12-02T10:50:00.000Z");
+    const now = new Date("2026-12-02T08:00:00.000Z");
     const card = writeOfficialCard(dir, {
       now,
       slate: bundle.slate,

@@ -3,6 +3,7 @@
  * Single source for workflow YAML and vitest.
  */
 
+import { EVENING_PUBLISH_SLOT_START_SYDNEY } from "./app-publish-time.js";
 import { DEFAULT_BACKFILL_MAX_CREDITS } from "./backfill-credit-guard.js";
 import {
   resolveCiRunModeFromWallClock,
@@ -23,11 +24,11 @@ export type CiRunModeOutput = {
   evening_backup: string;
   evening_missed_guard: string;
   scheduled_950: string;
-  /** After 9:50pm Sydney when next slate still lacks official-card.json */
+  /** After official publish Sydney when next slate still lacks official-card.json */
   missed_publish_safety: string;
-  /** Early odds scout: draft card only until 9:50pm publish */
+  /** Early odds scout: draft card only until official publish */
   scout_mode: string;
-  /** When an evening cron fires outside 21:20–23:59 Sydney, skip the pipeline job. */
+  /** When an evening cron fires outside the evening publish window Sydney, skip the pipeline job. */
   run_pipeline: string;
   backfill_history: string;
   backfill_history_from: string;
@@ -109,12 +110,14 @@ export { sydneyWallClock } from "./odds-budget.js";
 
 const SYDNEY = "Australia/Sydney";
 
-/** Evening publish slots only: 21:20 through 23:59 Australia/Sydney. */
+/** Evening publish slots only: 30 min before official publish through 23:59 Australia/Sydney. */
 export function isEveningPublishSlotSydney(now: Date): boolean {
   const { hour, minute } = sydneyWallClock(now);
-  if (hour < 21) return false;
+  const start = EVENING_PUBLISH_SLOT_START_SYDNEY;
+  const nowMins = hour * 60 + minute;
+  const startMins = start.hour * 60 + start.minute;
+  if (nowMins < startMins) return false;
   if (hour > 23) return false;
-  if (hour === 21 && minute < 20) return false;
   return true;
 }
 
@@ -192,21 +195,21 @@ export const SETTLE_CRONS = ["0 7 * * *", "0 9 * * *"] as const;
 export const INJURY_REFRESH_CRON = "0,30 19,20,21,22,23,0,1,2,3 * * *";
 
 /** JSON refresh only — no odds pull, no publish. */
-export const EVENING_JSON_REFRESH_CRON = "0,30 10,11,12,13,14 * * *";
+export const EVENING_JSON_REFRESH_CRON = "0,30 7,8,9,10,11 * * *";
 
-/** Wake early UTC; sleep until 21:50 Sydney before odds + publish. */
-export const EVENING_PRIMARY_WAKE_CRONS = ["35 10 * * *", "35 11 * * *"] as const;
+/** Wake early UTC; sleep until official publish Sydney before odds + publish. */
+export const EVENING_PRIMARY_WAKE_CRONS = ["35 8 * * *", "35 9 * * *"] as const;
 
 /** Direct publish attempts at fixed Sydney times (AEDT + AEST UTC mirrors). */
 export const EVENING_BACKUP_CRONS = [
-  "52 10 * * *",
-  "5 11 * * *",
-  "20 11 * * *",
-  "40 11 * * *",
-  "52 11 * * *",
-  "5 12 * * *",
-  "20 12 * * *",
-  "40 12 * * *",
+  "2 8 * * *",
+  "5 8 * * *",
+  "20 8 * * *",
+  "40 8 * * *",
+  "2 9 * * *",
+  "5 9 * * *",
+  "20 9 * * *",
+  "40 9 * * *",
 ] as const;
 
 export const EVENING_MISSED_GUARD_CRONS = ["59 12 * * *", "59 13 * * *"] as const;

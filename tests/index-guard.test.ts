@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import {
+  OFFICIAL_PUBLISH_SYDNEY_LABEL,
+  PUBLISH_TIME_SYDNEY,
+} from "../lib/app-publish-time";
 import { buildDataIndex, type DataIndexDateEntry } from "../lib/data-index";
 import { indexRetentionDropReason } from "../lib/index-guard";
 import { nextSydneyPublishIso, publishAtForNextSlate } from "../lib/index-schedule";
@@ -41,13 +45,17 @@ describe("index guard", () => {
 });
 
 describe("index schedule metadata", () => {
+  it("PUBLISH_TIME_SYDNEY drives labels and eve publish wall clock", () => {
+    expect(PUBLISH_TIME_SYDNEY).toBe("19:00");
+    expect(OFFICIAL_PUBLISH_SYDNEY_LABEL).toBe("7:00pm");
+  });
   it("publishAtForNextSlate never returns a past instant", () => {
     const now = new Date("2026-11-28T12:00:00.000Z");
     const iso = publishAtForNextSlate("2026-11-28", now);
     expect(new Date(iso).getTime()).toBeGreaterThan(now.getTime());
   });
 
-  it("nextPublishAt lands on 21:50 Sydney", () => {
+  it("nextPublishAt lands on 19:00 Sydney", () => {
     const now = new Date("2026-11-26T05:15:00.000Z");
     const iso = nextSydneyPublishIso(now);
     const hour = Number(
@@ -64,8 +72,8 @@ describe("index schedule metadata", () => {
         hour12: false,
       })
     );
-    expect(hour).toBe(21);
-    expect(minute).toBe(50);
+    expect(hour).toBe(19);
+    expect(minute).toBe(0);
   });
 
   it("buildDataIndex exposes nextPublishAt, nextSlateDate, firstTipAt", () => {
@@ -100,14 +108,14 @@ describe("index schedule metadata", () => {
     expect(index.firstTipAt).toBe("2026-11-26T02:30:00.000Z");
   });
 
-  it("workflow has 9:50pm evening crons and JSON refresh band", () => {
+  it("workflow has 7:00pm evening crons and JSON refresh band", () => {
     const yml = fs.readFileSync(
       path.join(process.cwd(), ".github/workflows/pipeline.yml"),
       "utf8"
     );
-    expect(yml).toMatch(/35 10 \* \* \*/);
-    expect(yml).toMatch(/52 10 \* \* \*/);
-    expect(yml).toMatch(/0,30 10,11,/);
+    expect(yml).toMatch(/35 8 \* \* \*/);
+    expect(yml).toMatch(/2 8 \* \* \*/);
+    expect(yml).toMatch(/0,30 7,8,9,10,11/);
     expect(yml).not.toMatch(/cron: "0 10 \* \* \*"/);
   });
 });

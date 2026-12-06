@@ -5,7 +5,7 @@ import { indexSlatePublished } from "./slate-viewer-official.js";
 
 const PUBLISHED_FOR_GAME_DAY = new Set(["official", "locked_at_tip"]);
 
-/** Published card stays the Picks slate until the next 9:50pm Sydney (`nextPublishAt`). */
+/** Published card stays the Picks slate until the next official Sydney publish (`nextPublishAt`). */
 export function picksFolderUntilNextPublish(
   index: DataIndexFile | null | undefined,
   now = new Date()

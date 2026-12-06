@@ -8,7 +8,7 @@ export function readExplicitPublishDate(): string | null {
   return raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
 }
 
-/** Official card may publish: publish time reached (eve 9:50) or explicit date, and first tip not started. */
+/** Official card may publish: publish time reached (eve official slot) or explicit date, and first tip not started. */
 export function slateOfficialPublishWindowOpen(
   slate: SlateGame[],
   now: Date,

@@ -20,7 +20,7 @@ export function noteMissingPropGames(input: {
   /** gameId → odds payload from this pull; missing key means the game was not pulled. */
   payloadByGameId: Map<string, unknown>;
   now: Date;
-  /** Only the 9:50pm build records new gaps. Later runs only clear games that now have props. */
+  /** Only the official publish build records new gaps. Later runs only clear games that now have props. */
   recordNewGaps: boolean;
 }): MissingPropGame[] {
   const nowMs = input.now.getTime();

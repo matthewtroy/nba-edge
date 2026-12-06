@@ -28,7 +28,7 @@ function draftTomorrowBundle(admin: boolean): DataBundle {
       ...index,
       todayDate: "2026-11-27",
       nextSlateDate: "2026-11-28",
-      nextPublishAt: "2026-12-04T10:50:00.000Z",
+      nextPublishAt: "2026-12-04T08:00:00.000Z",
       dates: [
         {
           date: "2026-11-28",

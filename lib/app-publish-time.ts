@@ -1,14 +1,47 @@
 /** User-facing official card publish time (Australia/Sydney). */
-export const OFFICIAL_PUBLISH_SYDNEY_LABEL = "9:50pm";
+export const PUBLISH_TIME_SYDNEY = "19:00";
 
-export const OFFICIAL_PUBLISH_SYDNEY = { hour: 21, minute: 50 } as const;
-export const OFFICIAL_INJURY_SNAPSHOT_SYDNEY = { hour: 21, minute: 45 } as const;
+function parseSydneyHm(hm: string): { hour: number; minute: number } {
+  const [h, m] = hm.split(":");
+  return { hour: Number(h), minute: Number(m) };
+}
+
+function formatPublishLabel(hm: string): string {
+  const { hour, minute } = parseSydneyHm(hm);
+  const h12 = hour % 12 || 12;
+  const ampm = hour < 12 ? "am" : "pm";
+  return `${h12}:${String(minute).padStart(2, "0")}${ampm}`;
+}
+
+function sydneyHmMinus(
+  base: { hour: number; minute: number },
+  deltaMin: number
+): { hour: number; minute: number } {
+  let total = base.hour * 60 + base.minute - deltaMin;
+  while (total < 0) total += 24 * 60;
+  return { hour: Math.floor(total / 60) % 24, minute: total % 60 };
+}
+
+function sydneyHmPlus(
+  base: { hour: number; minute: number },
+  deltaMin: number
+): { hour: number; minute: number } {
+  let total = base.hour * 60 + base.minute + deltaMin;
+  return { hour: Math.floor(total / 60) % 24, minute: total % 60 };
+}
+
+export const OFFICIAL_PUBLISH_SYDNEY = parseSydneyHm(PUBLISH_TIME_SYDNEY);
+export const OFFICIAL_PUBLISH_SYDNEY_LABEL = formatPublishLabel(PUBLISH_TIME_SYDNEY);
+/** Injury snapshot five minutes before official publish. */
+export const OFFICIAL_INJURY_SNAPSHOT_SYDNEY = sydneyHmMinus(OFFICIAL_PUBLISH_SYDNEY, 5);
+/** Primary evening worker wakes ~15 minutes before publish. */
+export const OFFICIAL_PRIMARY_WAKE_SYDNEY = sydneyHmMinus(OFFICIAL_PUBLISH_SYDNEY, 15);
+/** Evening publish window opens 30 minutes before publish. */
+export const EVENING_PUBLISH_SLOT_START_SYDNEY = sydneyHmMinus(OFFICIAL_PUBLISH_SYDNEY, 30);
+
 export const MISSED_PUBLISH_GUARD_SYDNEY = { hour: 23, minute: 59 } as const;
 
-/** Evening backup publish attempts (Sydney local). */
-export const EVENING_BACKUP_PUBLISH_SYDNEY: { hour: number; minute: number }[] = [
-  { hour: 21, minute: 52 },
-  { hour: 22, minute: 5 },
-  { hour: 22, minute: 20 },
-  { hour: 22, minute: 40 },
-];
+/** Evening backup publish attempts (Sydney local), offsets after official publish. */
+const BACKUP_OFFSETS_MIN = [2, 15, 30, 50] as const;
+export const EVENING_BACKUP_PUBLISH_SYDNEY: { hour: number; minute: number }[] =
+  BACKUP_OFFSETS_MIN.map((d) => sydneyHmPlus(OFFICIAL_PUBLISH_SYDNEY, d));

@@ -91,7 +91,7 @@ describe("scout budget", () => {
     const schedule = scoutFollowUpPullSchedule(open, publishAt);
     expect(schedule).toHaveLength(1);
     expect(schedule[0]!.slotId).toBe("prepublish");
-    expect(publishAt.getTime() - schedule[0]!.at.getTime()).toBe(90 * 60_000);
+    expect(publishAt.getTime() - schedule[0]!.at.getTime()).toBe(10 * 60_000);
 
     const firstTick = new Date(open.getTime() + 60_000);
     let meta = { version: 1 as const, month: "2026-12", creditsUsed: 0, pullCount: 0, propsPostedForTarget: true };
