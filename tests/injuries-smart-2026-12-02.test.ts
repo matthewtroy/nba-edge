@@ -97,13 +97,18 @@ describe("injuries smart coverage 2026-12-02", () => {
     expect(stable).toBeNull();
   });
 
-  it("teams A–Z (Atlanta first) and players by first name", () => {
+  it("orders by tip then team; players by first name", () => {
     const { injuries, slate } = loadFixtureSlate();
     const blocks = standaloneInjuryBlocks({
       today: { slate, injuries, injuriesAtTip: [] },
       now: new Date("2026-12-02T10:00:00.000Z"),
     });
-    expect(blocks[0]?.teamName).toBe("Atlanta Hawks");
+    expect(blocks.length).toBeGreaterThan(0);
+    for (let i = 1; i < blocks.length; i++) {
+      expect(
+        Date.parse(blocks[i]!.tipIso) - Date.parse(blocks[i - 1]!.tipIso)
+      ).toBeGreaterThanOrEqual(0);
+    }
     const hawks = blocks.find((b) => b.teamName === "Atlanta Hawks");
     expect(hawks).toBeTruthy();
     const names = sortInjuriesForDisplay(hawks!.injuries).map((i) =>

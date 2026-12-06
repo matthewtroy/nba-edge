@@ -90,18 +90,18 @@ describe("item 1: leg reasons house style", () => {
 });
 
 describe("item 2: injuries standalone", () => {
-  it("no date switcher or count-as-out UI", () => {
+  it("has date switcher and no count-as-out UI", () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/screens/InjuriesScreen.tsx"),
       "utf8"
     );
-    expect(src).not.toContain("DateSwitcher");
+    expect(src).toContain("DateSwitcher");
     expect(src).not.toContain("useQuestionableSwaps");
     expect(src).not.toContain("count as out");
     expect(src).toContain("clearQuestionableAsOutStorage");
   });
 
-  it("standalone blocks sort teams A–Z and group by team", () => {
+  it("standalone blocks order by tip", () => {
     const blocks = standaloneInjuryBlocks({
       today: {
         slate: injFixture.slate,
@@ -113,7 +113,7 @@ describe("item 2: injuries standalone", () => {
     expect(blocks.length).toBeGreaterThan(0);
     for (let i = 1; i < blocks.length; i++) {
       expect(
-        blocks[i]!.teamName.localeCompare(blocks[i - 1]!.teamName)
+        Date.parse(blocks[i]!.tipIso) - Date.parse(blocks[i - 1]!.tipIso)
       ).toBeGreaterThanOrEqual(0);
     }
   });

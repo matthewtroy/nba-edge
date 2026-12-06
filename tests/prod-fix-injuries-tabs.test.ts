@@ -58,10 +58,16 @@ describe("injuries if-out scenario label", () => {
       source: "test",
       updatedAt: "2026-11-28T00:00:00.000Z",
     };
+    const screenProps = {
+      slateDate: "2026-11-28",
+      todayDate: "2026-11-28",
+      tomorrowDate: null as string | null,
+      viewerTodayYmd: "2026-11-28",
+      onSlateDateChange: () => {},
+    };
     const questionableHtml = renderToStaticMarkup(
       createElement(InjuriesScreen, {
-        todayDate: "2026-11-28",
-        tomorrowDate: null,
+        ...screenProps,
         data: {
           ...dataShell,
           injuries: [
@@ -72,8 +78,7 @@ describe("injuries if-out scenario label", () => {
     );
     const outHtml = renderToStaticMarkup(
       createElement(InjuriesScreen, {
-        todayDate: "2026-11-28",
-        tomorrowDate: null,
+        ...screenProps,
         data: {
           ...dataShell,
           injuries: [{ ...base, playerId: "o", playerName: "Zara Out", status: "Out" }],
@@ -136,8 +141,11 @@ describe("prod fix injuries tabs — item 1 Out badge", () => {
           gameLogCache: null,
           loading: false,
         },
+        slateDate: "2026-11-28",
         todayDate: "2026-11-28",
         tomorrowDate: null,
+        viewerTodayYmd: "2026-11-28",
+        onSlateDateChange: () => {},
       })
     );
     expect(html).toContain("Out");

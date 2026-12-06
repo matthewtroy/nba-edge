@@ -9,6 +9,13 @@ const screensWithSwitcher = [
   "TodayScreen.tsx",
   "PicksScreen.tsx",
   "GamesScreen.tsx",
+  "InjuriesScreen.tsx",
+];
+
+const screensWithTomorrowTease = [
+  "TodayScreen.tsx",
+  "PicksScreen.tsx",
+  "GamesScreen.tsx",
 ];
 
 describe("DateSwitcher", () => {
@@ -24,12 +31,7 @@ describe("DateSwitcher", () => {
 });
 
 describe("DateSwitcher on main tabs", () => {
-  it("Today/Picks/Games render DateSwitcher; Injuries is standalone", () => {
-    const inj = fs.readFileSync(
-      path.join(process.cwd(), "src/screens/InjuriesScreen.tsx"),
-      "utf8"
-    );
-    expect(inj).not.toContain("<DateSwitcher");
+  it("Today/Picks/Games/Injuries render DateSwitcher", () => {
     for (const file of screensWithSwitcher) {
       const src = fs.readFileSync(
         path.join(process.cwd(), "src/screens", file),
@@ -41,7 +43,7 @@ describe("DateSwitcher on main tabs", () => {
   });
 
   it("Tomorrow tease on dated tabs when tomorrow folder empty", () => {
-    for (const file of screensWithSwitcher) {
+    for (const file of screensWithTomorrowTease) {
       const src = fs.readFileSync(
         path.join(process.cwd(), "src/screens", file),
         "utf8"

@@ -54,7 +54,8 @@ export default function App() {
   const accountEmail = auth.user?.email ?? auth.profile?.email ?? "";
   const isAdmin = useAdminMode(accountEmail || null);
   const data = useData(slateDate, isAdmin);
-  const nextInjuriesData = useData(segment.tomorrow ?? segment.today, isAdmin);
+  const injuriesTodayData = useData(segment.today, isAdmin);
+  const injuriesNextData = useData(segment.tomorrow ?? segment.today, isAdmin);
   const multisForLive =
     data.officialCard &&
     data.officialCard.slateDate === (data.meta.slateTipDate ?? data.officialCard.slateDate)
@@ -87,8 +88,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("today");
   const { count: injuriesUnseenCount, highlightByKey: injuriesUnseenByKey } =
     useInjuriesTabUnseen({
-      today: data,
-      next: nextInjuriesData,
+      today: injuriesTodayData,
+      next: injuriesNextData,
       todayDate: segment.today,
       tomorrowDate: segment.tomorrow,
       injuriesTabOpen: tab === "injuries",
@@ -252,8 +253,13 @@ export default function App() {
         <ErrorBoundary name="InjuriesScreen">
           <InjuriesScreen
             data={data}
+            slateDate={slateDate}
             todayDate={segment.today}
             tomorrowDate={segment.tomorrow}
+            viewerTodayYmd={segment.viewerTodayYmd}
+            settledTabLabel={settledTabLabel}
+            viewerTimeZone={timeZone}
+            onSlateDateChange={setSlateDate}
             viewerEmail={accountEmail || null}
             unseenByKey={injuriesUnseenByKey}
           />

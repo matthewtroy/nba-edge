@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import type { InjuryEntry } from "@lib/types";
 import type { DataBundle } from "../hooks/useData";
-import { useData } from "../hooks/useData";
 import { sydneyTimeFromIso, viewerTimeFromIso } from "../utils/format";
 import {
   clearQuestionableAsOutStorage,
+  groupInjuryBlocksByGame,
   standaloneInjuryBlocks,
 } from "@lib/injuries-standalone";
 import { filterInjuryBlocks } from "@lib/injuries-search";
@@ -14,6 +13,7 @@ import {
   InjuryBeneficiaryPanel,
   injuryHasBeneficiaryEvidence,
 } from "../components/InjuryBeneficiaryPanel";
+import { DateSwitcher } from "../components/DateSwitcher";
 import { useAdminMode } from "../hooks/useAdminMode";
 import {
   logsByPlayerFromCache,
@@ -25,8 +25,13 @@ import { injuryRowKey, type UnseenInjuryHighlight } from "@lib/injuries-tab-seen
 
 interface Props {
   data: DataBundle;
+  slateDate: string;
   todayDate: string;
   tomorrowDate: string | null;
+  viewerTodayYmd: string;
+  settledTabLabel?: string | null;
+  viewerTimeZone?: string;
+  onSlateDateChange: (d: string) => void;
   viewerEmail?: string | null;
   unseenByKey?: Map<string, UnseenInjuryHighlight>;
 }
@@ -38,8 +43,13 @@ function teamAbbr(name: string): string {
 
 export function InjuriesScreen({
   data,
+  slateDate,
   todayDate,
   tomorrowDate,
+  viewerTodayYmd,
+  settledTabLabel,
+  viewerTimeZone,
+  onSlateDateChange,
   viewerEmail,
   unseenByKey,
 }: Props) {
@@ -47,7 +57,6 @@ export function InjuriesScreen({
     clearQuestionableAsOutStorage();
   }, []);
 
-  const nextBundle = useData(tomorrowDate ?? todayDate);
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
   const isAdmin = useAdminMode(viewerEmail);
@@ -68,10 +77,6 @@ export function InjuriesScreen({
     () => positionsByPlayerFromCache(data.gameLogCache),
     [data.gameLogCache]
   );
-  const allInjuries = useMemo(
-    () => [...data.injuries, ...nextBundle.injuries],
-    [data.injuries, nextBundle.injuries]
-  );
 
   const blocks = useMemo(
     () =>
@@ -81,17 +86,10 @@ export function InjuriesScreen({
           injuries: data.injuries,
           injuriesAtTip: data.meta.injuriesAtTip,
         },
-        next:
-          tomorrowDate && tomorrowDate !== todayDate && !nextBundle.loading
-            ? {
-                slate: nextBundle.slate,
-                injuries: nextBundle.injuries,
-                injuriesAtTip: nextBundle.meta.injuriesAtTip,
-              }
-            : null,
+        next: null,
         now,
       }),
-    [data, nextBundle, tomorrowDate, todayDate, now]
+    [data.slate, data.injuries, data.meta.injuriesAtTip, now]
   );
 
   const visibleBlocks = useMemo(
@@ -99,11 +97,26 @@ export function InjuriesScreen({
     [blocks, search]
   );
 
+  const gameGroups = useMemo(
+    () => groupInjuryBlocksByGame(visibleBlocks, data.slate),
+    [visibleBlocks, data.slate]
+  );
+
   return (
     <div className="pb-24">
+      <DateSwitcher
+        todayDate={todayDate}
+        viewerTodayYmd={viewerTodayYmd}
+        nextSlateDate={tomorrowDate}
+        selected={slateDate}
+        onSelect={onSlateDateChange}
+        viewerTimeZone={viewerTimeZone}
+        firstTabLabel={settledTabLabel}
+        className="mb-3"
+      />
       <h1 className="text-xl font-bold mb-1">Injuries</h1>
       <p className="text-xs text-white/45 mb-3">
-        Live list · teams A–Z · players by first name
+        Selected slate · Out / Doubtful / Questionable
       </p>
       <div className="relative mb-4">
         <input
@@ -127,100 +140,121 @@ export function InjuriesScreen({
           </button>
         ) : null}
       </div>
-      {visibleBlocks.length === 0 ? (
+      {gameGroups.length === 0 ? (
         <p className="text-sm text-white/50">
-          {search.trim() ? "No matches" : "No injury rows for this window."}
+          {search.trim() ? "No matches" : "No injury rows for this slate."}
         </p>
       ) : (
-        visibleBlocks.map((block) => {
-          const game = [...data.slate, ...nextBundle.slate].find((g) => g.id === block.gameId);
-          const matchup = game
-            ? `${teamAbbr(game.awayTeam)} @ ${teamAbbr(game.homeTeam)}`
-            : block.gameId;
+        gameGroups.map((group) => {
+          const matchup =
+            group.awayTeam && group.homeTeam
+              ? `${teamAbbr(group.awayTeam)} @ ${teamAbbr(group.homeTeam)}`
+              : group.gameId;
           return (
-            <section key={`${block.gameId}:${block.teamId}`} className="mb-3 bg-card rounded-xl px-3 py-3">
-              <div className="flex items-baseline justify-between gap-2 mb-2">
-                <h2 className="text-sm font-semibold text-white/85 truncate">{block.teamName}</h2>
+            <section
+              key={group.gameId}
+              className="mb-4"
+              data-testid="injury-game-group"
+              data-game-id={group.gameId}
+            >
+              <div className="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+                <h2 className="text-sm font-semibold text-white/90">{matchup}</h2>
                 <span className="text-[11px] text-white/45 shrink-0 tabular-nums">
-                  {sydneyTimeFromIso(block.tipIso)} · {matchup}
+                  {sydneyTimeFromIso(group.tipIso)}
                 </span>
               </div>
-              <ul className="divide-y divide-white/[0.06]">
-                {block.injuries.map((inj) => {
-                  const unseen = unseenByKey?.get(injuryRowKey(inj));
-                  return (
-                  <li
-                    key={`${inj.playerId ?? inj.playerName}:${inj.status}`}
-                    className={`py-2 first:pt-0 last:pb-0 rounded-lg -mx-1 px-1 ${
-                      unseen ? "bg-accent-high/15" : ""
-                    }`}
-                    data-unseen={unseen ? "1" : undefined}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-baseline gap-1.5 min-w-0">
-                        <span className="text-sm font-medium truncate">{inj.playerName}</span>
-                        {injuryShowsIfOutScenarioLabel(inj.status) ? (
-                          <span
-                            className="text-[10px] text-white/40 shrink-0 font-normal"
-                            data-testid="injury-if-out-label"
-                          >
-                            if out
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="shrink-0 inline-flex items-center gap-1">
-                        {unseen ? (
-                          <>
-                            <span className="rounded-full bg-accent-high/35 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                              NEW
+              {group.teams.map((block) => (
+                <div
+                  key={`${block.gameId}:${block.teamId}`}
+                  className="mb-2 bg-card rounded-xl px-3 py-3"
+                  data-testid="injury-team-block"
+                  data-team-id={block.teamId}
+                >
+                  <h3 className="text-sm font-semibold text-white/85 mb-2 truncate">
+                    {block.teamName}
+                  </h3>
+                  <ul className="divide-y divide-white/[0.06]">
+                    {block.injuries.map((inj) => {
+                      const unseen = unseenByKey?.get(injuryRowKey(inj));
+                      return (
+                        <li
+                          key={`${inj.playerId ?? inj.playerName}:${inj.status}`}
+                          className={`py-2 first:pt-0 last:pb-0 rounded-lg -mx-1 px-1 ${
+                            unseen ? "bg-accent-high/15" : ""
+                          }`}
+                          data-unseen={unseen ? "1" : undefined}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="flex items-baseline gap-1.5 min-w-0">
+                              <span className="text-sm font-medium truncate">
+                                {inj.playerName}
+                              </span>
+                              {injuryShowsIfOutScenarioLabel(inj.status) ? (
+                                <span
+                                  className="text-[10px] text-white/40 shrink-0 font-normal"
+                                  data-testid="injury-if-out-label"
+                                >
+                                  if out
+                                </span>
+                              ) : null}
                             </span>
-                            <span className="text-[10px] text-white/55 tabular-nums">
-                              {viewerTimeFromIso(new Date(unseen.atMs).toISOString())}
+                            <span className="shrink-0 inline-flex items-center gap-1">
+                              {unseen ? (
+                                <>
+                                  <span className="rounded-full bg-accent-high/35 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    NEW
+                                  </span>
+                                  <span className="text-[10px] text-white/55 tabular-nums">
+                                    {viewerTimeFromIso(new Date(unseen.atMs).toISOString())}
+                                  </span>
+                                </>
+                              ) : null}
+                              <InjuryStatusTransition
+                                playerId={inj.playerId}
+                                gameId={inj.gameId}
+                                status={inj.status}
+                                statusChangedAt={inj.statusChangedAt}
+                                history={data.injuryStatusHistory}
+                                now={now}
+                                hasBeneficiaryEvidence={
+                                  (inj.teammateEffects?.length ?? 0) > 0 ||
+                                  injuryHasBeneficiaryEvidence({
+                                    injury: inj,
+                                    injuries: data.injuries,
+                                    picks: data.picks,
+                                    logsByPlayer,
+                                    teamPlayerIdsByTeam,
+                                    namesByPlayer,
+                                    positionByPlayer,
+                                  })
+                                }
+                              />
                             </span>
-                          </>
-                        ) : null}
-                        <InjuryStatusTransition
-                          playerId={inj.playerId}
-                          gameId={inj.gameId}
-                          status={inj.status}
-                          statusChangedAt={inj.statusChangedAt}
-                          history={data.injuryStatusHistory}
-                          now={now}
-                          hasBeneficiaryEvidence={
-                            (inj.teammateEffects?.length ?? 0) > 0 ||
-                            injuryHasBeneficiaryEvidence({
-                              injury: inj,
-                              injuries: allInjuries,
-                              picks: [...data.picks, ...nextBundle.picks],
-                              logsByPlayer,
-                              teamPlayerIdsByTeam,
-                              namesByPlayer,
-                              positionByPlayer,
-                            })
-                          }
-                        />
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-white/45 mt-0.5">
-                      Latest update:{" "}
-                      {viewerTimeFromIso(inj.reportTime ?? inj.updatedAt)} ({inj.source})
-                    </p>
-                    {isAdmin && inj.adminFlags?.length ? (
-                      <p className="text-[11px] text-amber-300/80 mt-0.5">{inj.adminFlags.join(" · ")}</p>
-                    ) : null}
-                    <InjuryBeneficiaryPanel
-                      injury={inj}
-                      injuries={allInjuries}
-                      picks={[...data.picks, ...nextBundle.picks]}
-                      logsByPlayer={logsByPlayer}
-                      teamPlayerIdsByTeam={teamPlayerIdsByTeam}
-                      namesByPlayer={namesByPlayer}
-                      positionByPlayer={positionByPlayer}
-                    />
-                  </li>
-                  );
-                })}
-              </ul>
+                          </div>
+                          <p className="text-[11px] text-white/45 mt-0.5">
+                            Latest update:{" "}
+                            {viewerTimeFromIso(inj.reportTime ?? inj.updatedAt)} ({inj.source})
+                          </p>
+                          {isAdmin && inj.adminFlags?.length ? (
+                            <p className="text-[11px] text-amber-300/80 mt-0.5">
+                              {inj.adminFlags.join(" · ")}
+                            </p>
+                          ) : null}
+                          <InjuryBeneficiaryPanel
+                            injury={inj}
+                            injuries={data.injuries}
+                            picks={data.picks}
+                            logsByPlayer={logsByPlayer}
+                            teamPlayerIdsByTeam={teamPlayerIdsByTeam}
+                            namesByPlayer={namesByPlayer}
+                            positionByPlayer={positionByPlayer}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </section>
           );
         })
