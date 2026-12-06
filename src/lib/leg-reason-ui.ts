@@ -2,10 +2,11 @@ import { isNegativeCardReason } from "@lib/reason-render-filter";
 
 export type LegReasonTone = "help" | "risk" | "neutral";
 
+/** Full class strings so Tailwind keeps them in dist. */
 export function legReasonBulletClass(tone: LegReasonTone): string {
   if (tone === "help") return "bg-price-green";
   if (tone === "risk") return "bg-red-400";
-  return "bg-white/35";
+  return "bg-sky-400/70";
 }
 
 export function legReasonTone(reasonLine: string): LegReasonTone {
@@ -14,7 +15,7 @@ export function legReasonTone(reasonLine: string): LegReasonTone {
     return "risk";
   }
   if (
-    /with .+ out| out\s*[-—]|without .+ →|→ \+|questionable →|doubtful →|probable →|steps into the starting role/i.test(
+    /with .+ out| out\s*(?:→|:|[-—])|without him|without .+ →|→ \+|questionable →|doubtful →|probable →|steps into the starting role/i.test(
       t
     )
   ) {
@@ -47,7 +48,7 @@ export function legReasonLineUi(reasonLine: string): {
   }
   return {
     tone,
-    className: `${base} text-white/55`,
+    className: `${base} text-sky-300/80`,
     prefix: "",
   };
 }

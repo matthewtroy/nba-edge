@@ -1,3 +1,5 @@
+import { canonicalizeAbsenceHeadline } from "./absence-headline.js";
+
 export type LegReasonType =
   | "injury"
   | "roleRisk"
@@ -39,18 +41,21 @@ export const REASON_TYPE_ORDER: LegReasonType[] = [
 export function normalizeLegReason(input: unknown): LegReason | null {
   if (input == null) return null;
   if (typeof input === "string") {
-    const t = input.trim();
+    const t = canonicalizeAbsenceHeadline(input.trim());
     if (!t) return null;
     return { type: inferReasonType(t), text: t };
   }
   if (typeof input === "object" && "text" in input) {
     const o = input as { type?: string; text?: string };
-    const text = (o.text ?? "").trim();
+    const text = canonicalizeAbsenceHeadline((o.text ?? "").trim());
     if (!text) return null;
+    const inferred = inferReasonType(text);
     const type =
       o.type && REASON_TYPE_ORDER.includes(o.type as LegReasonType)
-        ? (o.type as LegReasonType)
-        : inferReasonType(text);
+        ? inferred === "injury"
+          ? "injury"
+          : (o.type as LegReasonType)
+        : inferred;
     return { type, text };
   }
   return null;
@@ -76,7 +81,9 @@ export function inferReasonType(text: string): LegReasonType {
   if (/^role risk:/i.test(t)) return "roleRisk";
   if (/back:\s*fewer shots\/minutes expected/i.test(t)) return "roleRisk";
   if (
-    /out →|out:|only big|missing \d+ big|without .+ →|benefit|redistrib|teammate/i.test(t) ||
+    /with .+ out[,:]|out →|out:|only big|missing \d+ big|without him|without .+ →|benefit|redistrib|teammate/i.test(
+      t
+    ) ||
     /(?:questionable|doubtful|probable)\s*→/i.test(t)
   )
     return "injury";
@@ -87,7 +94,7 @@ export function inferReasonType(text: string): LegReasonType {
   if (/^best this season:/i.test(t)) return "h2h";
   if (/^former team vs /i.test(t)) return "angle";
   if (/vs .+ in \d+ meetings|\/\d+ .+ vs /i.test(t)) return "h2h";
-  if (/averages [\d.]+\s+(pts|reb|ast)/i.test(t)) return "rank";
+  if (/^averages [\d.]+\s+(pts|reb|ast)/i.test(t)) return "rank";
   if (/rank \d|worst defending|pace ·/i.test(t)) return "matchup";
   if (/\/10 at this line|5\/5 at this line/i.test(t)) return "form";
   if (/hit .+ in all \d+ vs/i.test(t) || /\d+ of \d+ .+ vs /i.test(t)) return "h2h";

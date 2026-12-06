@@ -11,7 +11,7 @@ import { legRowBadgeLabels } from "@lib/value-at-bookie";
 import { legRuleChipFromLeg } from "@lib/leg-display";
 import { legPriceAtBookie } from "@lib/single-bookie";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
-import { legReasonLineUi } from "../lib/leg-reason-ui";
+import { legReasonBulletClass, legReasonLineUi } from "../lib/leg-reason-ui";
 import { legRowReasonLines } from "@lib/leg-row-reasons";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { reasonsAtTipByLegId } from "@lib/reasons-at-tip";
@@ -151,26 +151,23 @@ export function PickLegRow({
           </p>
         ) : null}
         {reasonLines.length > 0 && (
-          <div className="mt-1 space-y-px">
+          <ul className="mt-1 space-y-px">
             {reasonLines.map((r) => {
-              const reasonUi =
-                "roleRisk" in r && r.roleRisk
-                  ? legReasonLineUi(r.text)
-                  : r.injury
-                    ? legReasonLineUi(r.text)
-                    : {
-                        className:
-                          "text-xs text-white/50 font-normal leading-snug break-words",
-                        prefix: "",
-                      };
+              const reasonUi = legReasonLineUi(r.text);
               return (
-                <p key={r.text} className={reasonUi.className}>
-                  {reasonUi.prefix}
-                  {r.text}
-                </p>
+                <li key={r.text} className="flex gap-2 items-start">
+                  <span
+                    className={`mt-[5px] w-1.5 h-1.5 rounded-full shrink-0 ${legReasonBulletClass(reasonUi.tone)}`}
+                    aria-hidden
+                  />
+                  <span className={reasonUi.className}>
+                    {reasonUi.prefix}
+                    {r.text}
+                  </span>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
         {!pricesPending ? <PriceVsFairLine price={price ?? leg.bestPrice} fair={leg.fairPrice} /> : null}
         <LegRowMeta ticks={ticks} injuryStatus={injStatus}>

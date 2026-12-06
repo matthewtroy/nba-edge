@@ -14,7 +14,7 @@ function leg(
   return {
     id,
     gameId,
-    team: "T",
+    team: `T-${id}`,
     opponent: "O",
     playerId: id,
     playerName: id,

@@ -55,8 +55,8 @@ describe("leg reason bullets and tones", () => {
     expect(legReasonTone("Hit this line in 7 of last 10")).toBe("neutral");
     expect(legReasonBulletClass("help")).toMatch(/price-green/);
     expect(legReasonBulletClass("risk")).toMatch(/red-400/);
-    expect(legReasonBulletClass("neutral")).toMatch(/white\/35/);
-    expect(legReasonLineUi("Hit this line in 7 of last 10").className).toMatch(/white\/55/);
+    expect(legReasonBulletClass("neutral")).toMatch(/sky-400/);
+    expect(legReasonLineUi("Hit this line in 7 of last 10").className).toMatch(/sky-300/);
   });
 });
 
@@ -102,7 +102,9 @@ describe("leg sheet polish (jsdom)", () => {
     const text = why?.textContent ?? "";
     expect(text).not.toMatch(/% vs fair/i);
     expect(why?.querySelectorAll("li").length).toBeGreaterThanOrEqual(1);
-    expect(why?.querySelector(".bg-price-green, .bg-red-400, .bg-white\\/35")).not.toBeNull();
+    expect(
+      why?.querySelector(".bg-price-green, .bg-red-400, .bg-sky-400\\/70")
+    ).not.toBeNull();
 
     root.unmount();
     host.remove();

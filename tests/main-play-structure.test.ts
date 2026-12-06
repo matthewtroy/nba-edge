@@ -88,7 +88,7 @@ describe("Main Play structure (all slate sizes)", () => {
     expect(main!.legs).not.toContain("weak");
   });
 
-  it("5-game slate: 3 legs by angle strength, never more than 2 from one game", () => {
+  it("5-game slate: 3 legs by angle strength, max 1 per team", () => {
     const picks = [
       leg({ id: "g1a", gameId: "g1", team: "T1", playerId: "a", playerName: "G1A", market: "pts", line: 20 }),
       leg({ id: "g1b", gameId: "g1", team: "T1", playerId: "b", playerName: "G1B", market: "ast", line: 7, bestPrice: 1.65 }),
@@ -100,16 +100,17 @@ describe("Main Play structure (all slate sizes)", () => {
     const { bets } = buildMultis(picks, 5, 300, undefined, [], undefined, slate(["g1", "g2", "g3", "g4", "g5"]));
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main?.legs).toHaveLength(3);
-    expect(maxPerGame(main!.legs, picks)).toBeLessThanOrEqual(2);
+    const teams = main!.legs.map((id) => picks.find((p) => p.id === id)!.team);
+    expect(new Set(teams).size).toBe(teams.length);
     const gamesUsed = new Set(main!.legs.map((id) => picks.find((p) => p.id === id)!.gameId));
     expect(gamesUsed.size).toBeGreaterThanOrEqual(2);
   });
 
-  it("gate rejects more than two legs from one game", () => {
+  it("gate rejects more than one leg from the same team on 3+ game slates", () => {
     const picks = [
       leg({ id: "a", gameId: "g1", team: "T", playerId: "p1", playerName: "A", market: "pts", line: 20 }),
       leg({ id: "b", gameId: "g1", team: "T", playerId: "p2", playerName: "B", market: "ast", line: 8 }),
-      leg({ id: "c", gameId: "g1", team: "T", playerId: "p3", playerName: "C", market: "reb", line: 6 }),
+      leg({ id: "c", gameId: "g2", team: "U", playerId: "p3", playerName: "C", market: "reb", line: 6 }),
     ];
     const multi = {
       type: "mainPlay" as const,
@@ -120,8 +121,8 @@ describe("Main Play structure (all slate sizes)", () => {
       combinedTakeAt: 5.5,
     };
     const legs = multi.legs.map((id) => picks.find((p) => p.id === id)!);
-    const gated = gateMulti(multi, legs);
+    const gated = gateMulti(multi, legs, undefined, undefined, undefined, 7);
     expect(gated.ok).toBe(false);
-    expect(gated.violations.some((v) => v.includes("more than 2 legs"))).toBe(true);
+    expect(gated.violations.some((v) => /more than 1 leg from/i.test(v))).toBe(true);
   });
 });

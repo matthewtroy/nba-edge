@@ -51,8 +51,9 @@ function injurySupportive(text: string): boolean {
   if (/^opponent missing/i.test(text)) return false;
   if (/^role risk:/i.test(text)) return false;
   return (
-    /out\s*(?:→|:)|without .+ →|only big left/i.test(text) ||
-    /(?:questionable|doubtful|probable)\s*→/i.test(text)
+    /with .+ out[,:]|out\s*(?:→|:)|without him|without .+ →|only big left/i.test(
+      text
+    ) || /(?:questionable|doubtful|probable)\s*→/i.test(text)
   );
 }
 

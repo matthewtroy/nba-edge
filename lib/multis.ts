@@ -461,7 +461,14 @@ export function buildMultis(
   ): boolean => {
     const legs = cand.legs.map((id) => picksById.get(id)).filter(Boolean) as PickLeg[];
     if (legs.length !== cand.legs.length) return false;
-    const result = gateMulti(cand, legs, mainPlayForGate, picksById, rungCache);
+    const result = gateMulti(
+      cand,
+      legs,
+      mainPlayForGate,
+      picksById,
+      rungCache,
+      slateSize
+    );
     gateViolations.push(...result.violations);
     return result.ok;
   };
@@ -494,7 +501,8 @@ export function buildMultis(
       }
       if (tryGateCandidate(cand, mainPlayForGate)) return cand;
       rejections.push(
-        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache).violations
+        gateMulti(cand, legs, mainPlayForGate, picksById, rungCache, slateSize)
+          .violations
       );
     }
     const sample = current ?? candidates[0];
@@ -589,11 +597,26 @@ function mainPlayLegNeed(): { min: number; max: number } {
   return { min: PLAYBOOK_MAIN_LEGS_MIN, max: PLAYBOOK_MAIN_LEGS_MAX };
 }
 
-/** Main Play: at most two non-competing legs from the same game. */
-function canAddToGame(chosen: PickLeg[], leg: PickLeg): boolean {
-  const mates = chosen.filter((p) => p.gameId === leg.gameId);
-  if (mates.length >= 2) return false;
-  for (const mate of mates) {
+/**
+ * Main Play pairing:
+ * - slate ≤2 games: max 2 non-competing legs per game
+ * - slate 3+ games: max 1 leg per team
+ */
+function canAddMainPlayLeg(
+  chosen: PickLeg[],
+  leg: PickLeg,
+  slateSize: number
+): boolean {
+  if (slateSize > 0 && slateSize <= 2) {
+    const mates = chosen.filter((p) => p.gameId === leg.gameId);
+    if (mates.length >= 2) return false;
+    for (const mate of mates) {
+      if (sameGameLegsCompete(mate, leg)) return false;
+    }
+    return true;
+  }
+  if (chosen.some((p) => p.team === leg.team)) return false;
+  for (const mate of chosen.filter((p) => p.gameId === leg.gameId)) {
     if (sameGameLegsCompete(mate, leg)) return false;
   }
   return true;
@@ -1060,7 +1083,7 @@ function findMainPlaySubset(
     if (depth >= maxLegs) return;
     for (const gid of gameIds) {
       for (const leg of (byGame.get(gid) ?? []).slice(0, 8)) {
-        if (!canAddToGame(chosen, leg)) continue;
+        if (!canAddMainPlayLeg(chosen, leg, slateSize)) continue;
         const next = [...chosen, leg];
         if (threesCount(next) > 1) continue;
         if (multiHasClash(next)) continue;

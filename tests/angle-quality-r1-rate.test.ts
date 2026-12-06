@@ -317,7 +317,7 @@ describe("usage-weighted absences", () => {
         (situation.markets ?? []).includes("ast")
     );
     expect(embiid.length).toBeGreaterThan(0);
-    expect(embiid[0]!.headline).toMatch(/With Brown out/);
+    expect(embiid[0]!.headline).toMatch(/Brown out →/);
   });
 });
 

@@ -155,7 +155,7 @@ function seasonStatFromLeg(leg: PickLeg, market: Market): number | null {
   return null;
 }
 
-/** Parse absence headline (`With X out, … averages Y.Y pts over N games (season Z.Z)`). */
+/** Parse absence headline (canonical arrow form + legacy With/out: templates). */
 export function absenceWithoutStatFromLeg(leg: PickLeg): {
   value: number;
   sample?: number;
@@ -174,6 +174,10 @@ export function absenceWithoutStatFromLeg(leg: PickLeg): {
             ? "q1 ast"
             : market;
   const escaped = statWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const arrowPattern = new RegExp(
+    `([\\d.]+)\\s+${escaped}\\s+in\\s+(\\d+)\\s+games? without him \\(vs\\s+([\\d.]+)\\s+avg\\)`,
+    "i"
+  );
   const pattern = new RegExp(
     `averages\\s+([\\d.]+)\\s+${escaped}[^()]*over\\s+(\\d+)\\s+games`,
     "i"
@@ -182,9 +186,21 @@ export function absenceWithoutStatFromLeg(leg: PickLeg): {
     `([\\d.]+)\\s+${escaped}[^()]*in\\s+(\\d+)\\s+games without`,
     "i"
   );
-  const seasonPattern = /\(season\s+([\d.]+)\)/i;
+  const seasonPattern = /\((?:season|vs)\s+([\d.]+)/i;
   for (const r of leg.reasons ?? []) {
     const text = typeof r === "string" ? r : r.text;
+    const arrow = text.match(arrowPattern);
+    if (arrow) {
+      const value = Number(arrow[1]);
+      const sample = Number(arrow[2]);
+      const season = Number(arrow[3]);
+      if (!Number.isFinite(value)) continue;
+      return {
+        value,
+        sample: Number.isFinite(sample) ? sample : leg.withoutSampleGames,
+        season: Number.isFinite(season) ? season : undefined,
+      };
+    }
     const m = text.match(pattern) ?? text.match(legacyPattern);
     if (!m) continue;
     const value = Number(m[1]);

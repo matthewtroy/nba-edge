@@ -157,13 +157,14 @@ describe("4 Dec absence rotation", () => {
           (stat == null ||
             s.markets?.includes(stat) ||
             s.headline.includes(` ${stat},`) ||
-            s.headline.includes(` ${stat} and`))
+            s.headline.includes(` ${stat} and`) ||
+            s.headline.includes(` ${stat} in`))
       )?.headline ?? "";
     expect(headline(GIDDEY, "ast")).toMatch(
-      /With Powell out, Giddey averages 12\.3 ast and 31 min over 6 games \(season 8\.0\)/
+      /Powell out → Giddey 12\.3 ast in 6 games without him \(vs 8\.0 avg\), 31 min/
     );
-    expect(headline(BUZELIS)).toMatch(/With Powell out, Buzelis averages/);
-    expect(headline(SCOOT)).toMatch(/With Lillard out, Henderson averages/);
+    expect(headline(BUZELIS)).toMatch(/Powell out → Buzelis .+ without him/);
+    expect(headline(SCOOT)).toMatch(/Lillard out → Henderson .+ without him/);
     const nurkic = headline(NURKIC, "ast");
     expect(nurkic).not.toMatch(/11\.0 ast,.*\(season 11\.0\)/);
     if (nurkic) expect(nurkic).toMatch(/usage \d+\.\d+ \(season \d+\.\d+\)/);
@@ -199,9 +200,9 @@ describe("4 Dec absence rotation", () => {
       slateDate: "2026-12-04",
     });
     expect(meta.get(GIDDEY)?.absentLabel).toBe("Powell");
-    expect(meta.get(GIDDEY)?.reasonSnippet).toMatch(/With Powell out, Giddey averages/);
+    expect(meta.get(GIDDEY)?.reasonSnippet).toMatch(/Powell out → Giddey/);
     expect(meta.get(BUZELIS)?.absentLabel).toBe("Powell");
-    expect(meta.get(BUZELIS)?.reasonSnippet).toMatch(/With Powell out, Buzelis averages/);
+    expect(meta.get(BUZELIS)?.reasonSnippet).toMatch(/Powell out → Buzelis/);
     expect(meta.get(NURKIC)?.reasonSnippet).toMatch(/Markkanen|Jackson/);
     expect(adjusted.get(GIDDEY)!.ast).not.toBe(beforeGiddey);
     expect(adjusted.get(BUZELIS)!.minutes).toBeGreaterThan(beforeBuzelisMin);

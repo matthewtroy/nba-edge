@@ -9,7 +9,7 @@ function lineLeg(
 ): PickLeg {
   const sb = opts.bookiePrices?.Sportsbet ?? opts.bookiePrices?.SportsBet ?? 1.5;
   return {
-    team: "T",
+    team: `T-${opts.playerId}`,
     opponent: "O",
     headshotUrl: "",
     probability: 0.75,

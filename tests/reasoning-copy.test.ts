@@ -48,9 +48,9 @@ describe("reasoning copy rewrite", () => {
       baseline: logs as never[],
       stat: "ast",
     });
-    expect(line).toMatch(/^With Cunningham out,/);
-    expect(line).toMatch(/averages [\d.]+ ast/);
-    expect(line).not.toMatch(/without him/i);
+    expect(line).toMatch(/^Cunningham out →/);
+    expect(line).toMatch(/[\d.]+ ast in \d+ games? without him/);
+    expect(line).toMatch(/\(vs [\d.]+ avg\)/);
   });
 
   it("plain form lines", () => {
@@ -121,16 +121,20 @@ describe("reasoning copy rewrite", () => {
   });
 
   it("reason UI tones", () => {
-    expect(legReasonTone("With Powell out, Giddey averages 12 ast")).toBe("help");
+    expect(legReasonTone("Powell out → Giddey 12.3 ast in 6 games without him (vs 8.0 avg), 31 min")).toBe(
+      "help"
+    );
     expect(legReasonTone("Role risk: x")).toBe("risk");
     expect(legReasonTone("Hit this line in 7 of last 10")).toBe("neutral");
-    expect(legReasonLineUi("Hit this line in 7 of last 10").className).toMatch(/white\/55/);
-    expect(legReasonLineUi("With Powell out, Giddey averages 12 ast").className).toMatch(
-      /price-green/
-    );
+    expect(legReasonLineUi("Hit this line in 7 of last 10").className).toMatch(/sky-300/);
+    expect(
+      legReasonLineUi(
+        "Powell out → Giddey 12.3 ast in 6 games without him (vs 8.0 avg), 31 min"
+      ).className
+    ).toMatch(/price-green/);
     expect(legReasonBulletClass("help")).toMatch(/price-green/);
     expect(legReasonBulletClass("risk")).toMatch(/red-400/);
-    expect(legReasonBulletClass("neutral")).toMatch(/white\/35/);
+    expect(legReasonBulletClass("neutral")).toMatch(/sky-400/);
   });
 
   it("prices pending label", () => {

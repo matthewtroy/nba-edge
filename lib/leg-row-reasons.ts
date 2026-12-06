@@ -34,7 +34,7 @@ export function legRowReasonLines(
   return filtered.map((text) => ({
     text,
     injury:
-      /out →|without .+ →|min without|usage \+|reb \+|ast \+|shot volume|Teammate/i.test(
+      /with .+ out[,:]|out →|out:|without him|without .+ →|min without|usage \+|reb \+|ast \+|shot volume|Teammate/i.test(
         text
       ),
     roleRisk: /^role risk:/i.test(text),

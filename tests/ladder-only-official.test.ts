@@ -11,7 +11,7 @@ function lineLeg(
 ): PickLeg {
   const sb = 2.08;
   return {
-    team: "T",
+    team: `T-${opts.playerId}`,
     opponent: "O",
     headshotUrl: "",
     probability: 0.72,

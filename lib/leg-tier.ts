@@ -214,18 +214,14 @@ export function legTierExplanationLine(
   bookie?: string
 ): string | null {
   if (tier === "none") return null;
-  const price = tierEvPrice(leg, bookie);
-  const fair = edgeFairPrice(leg);
-  const edgePct =
-    price != null && price > 1 && fair > 1
-      ? Math.round((price / fair - 1) * 1000) / 10
-      : null;
+  void leg;
+  void bookie;
   const label = LEG_TIER_LABEL[tier];
   if (tier === "radiant") {
-    return `${label}: top-tier angle with ${edgePct != null ? `${edgePct}%` : "8%+"} vs fair and solid model probability.`;
+    return `${label}: top-tier angle with solid model probability.`;
   }
   if (tier === "diamond") {
-    return `${label}: strong playbook angle${edgePct != null ? ` · price ${edgePct}% vs fair` : " · price at or above fair"}.`;
+    return `${label}: strong playbook angle · price at or above fair.`;
   }
   return `${label}: qualifying playbook angle with price at or above fair.`;
 }

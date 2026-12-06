@@ -10,7 +10,7 @@ function mkLeg(id: string, gameId: string, price: number, p = 0.68): PickLeg {
   return {
     id,
     gameId,
-    team: "A",
+    team: `A-${id}`,
     opponent: "B",
     playerId: id,
     playerName: id,

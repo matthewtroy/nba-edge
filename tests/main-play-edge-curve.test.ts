@@ -27,7 +27,7 @@ function leg(
   const bookie = Object.keys(overrides.bookiePrices)[0];
   const bestPrice = overrides.bookiePrices[bookie];
   return {
-    team: "T",
+    team: `T-${id}`,
     opponent: "O",
     playerName: id,
     headshotUrl: "",

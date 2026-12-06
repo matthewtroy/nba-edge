@@ -3,6 +3,14 @@ import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { logsForModelRates, perMinuteRates, projectBaseline, projectedMinutes } from "./baseline.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { playerLastName } from "./player-last-name.js";
+import {
+  canonicalizeAbsenceHeadline,
+  formatAbsenceHeadlineParts,
+} from "./absence-headline.js";
+export {
+  canonicalizeAbsenceHeadline,
+  formatAbsenceHeadlineParts,
+} from "./absence-headline.js";
 import type { PickLeg as PickLegType } from "./types.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
 import { leadNamedAngleReason } from "./named-angle-reason.js";
@@ -269,7 +277,7 @@ function meanStat(
 
 export type HeadlineStat = "pts" | "reb" | "ast" | "3pm";
 
-/** "Powell out: Giddey 12.3 ast, 31 min in 6 games without him (season 8.0)". */
+/** Pipeline generator — single source for absence headlines. */
 export function formatHeadlineAbsence(input: {
   absentName: string;
   beneficiaryName: string;
@@ -298,12 +306,15 @@ export function formatHeadlineAbsence(input: {
   }
   const field = best === "3pm" ? "threes" : best;
   const label = best === "3pm" ? "3pm" : best;
-  const avg = meanStat(input.without, field);
-  const mins = meanStat(input.without, "minutes");
-  const season = meanStat(input.baseline, field);
-  const games =
-    input.without.length === 1 ? "1 game" : `${input.without.length} games`;
-  return `With ${absent} out, ${ben} averages ${avg.toFixed(1)} ${label} and ${mins.toFixed(0)} min over ${games} (season ${season.toFixed(1)})`;
+  return formatAbsenceHeadlineParts({
+    absentLast: absent,
+    beneficiaryLast: ben,
+    avg: meanStat(input.without, field),
+    label,
+    mins: meanStat(input.without, "minutes"),
+    season: meanStat(input.baseline, field),
+    games: input.without.length,
+  });
 }
 
 function meanUsage(games: PlayerGameLog[]): number {
@@ -322,10 +333,15 @@ function numbersLift(withoutAvg: number, baseAvg: number): boolean {
 }
 
 export function absenceHeadlineIsFlat(snippet: string): boolean {
-  const match = snippet.match(
+  const canonical = canonicalizeAbsenceHeadline(snippet);
+  const arrow = canonical.match(
+    /(\d+\.\d+) (?:pts|reb|ast|3pm) in .+ without him \(vs (\d+\.\d+) avg\)/
+  );
+  if (arrow && arrow[1] === arrow[2]) return true;
+  const withAvg = snippet.match(
     /averages (\d+\.\d+) (?:pts|reb|ast|3pm)[\s\S]*\(season (\d+\.\d+)\)/
   );
-  if (match && match[1] === match[2]) return true;
+  if (withAvg && withAvg[1] === withAvg[2]) return true;
   const legacy = snippet.match(
     /(\d+\.\d+) (?:pts|reb|ast|3pm),[\s\S]*\(season (\d+\.\d+)\)/
   );
@@ -1004,6 +1020,15 @@ export function enrichAbsencePlaybookReasons(
 
 /** Stat the ranked headline quotes, so the sentence lands on that market. */
 export function headlineAbsenceMarket(snippet: string): HeadlineStat | null {
+  const arrow = snippet.match(/\d+\.\d+ (pts|reb|ast|3pm) in /);
+  if (
+    arrow?.[1] === "pts" ||
+    arrow?.[1] === "reb" ||
+    arrow?.[1] === "ast" ||
+    arrow?.[1] === "3pm"
+  ) {
+    return arrow[1];
+  }
   const plain = snippet.match(/averages \d+\.\d+ (pts|reb|ast|3pm)/);
   if (
     plain?.[1] === "pts" ||
