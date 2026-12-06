@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T08:19:20.614Z",
+  "lastUpdated": "2026-12-06T08:34:02.960Z",
   "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "sources": {
     "espn": "ok",
@@ -82,10 +82,10 @@
     "LaMelo Ball out → Joan Beringer boards",
     "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_15AM.pdf",
-    "reportTime": "2026-12-06T08:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_30AM.pdf",
+    "reportTime": "2026-12-06T08:30:00.000Z",
     "rowsParsed": 64,
     "rowsMatchedToSlate": 60
   },
@@ -124,7 +124,7 @@
     "Best SGM: Terrence Shannon Jr. edge miss at TAB"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-06T08:19:20.753Z",
+    "ranAt": "2026-12-06T08:34:03.072Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -138,7 +138,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Brook Lopez) Beal out baked-in: |Δ|=1.5 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.1 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -162,7 +162,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 9:50pm",
+  "officialCard": {
+    "lockedAt": "2026-12-06T08:33:15.742Z",
+    "publishedAt": "2026-12-06T08:33:15.742Z",
+    "slateDate": "2026-12-07",
+    "bookie": "Ladbrokes"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:33pm",
   "injuriesAtTip": []
 }
