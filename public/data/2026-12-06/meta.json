@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T00:55:35.333Z",
+  "lastUpdated": "2026-12-06T05:02:50.399Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -17,12 +17,12 @@
     "401909453": "Prices from 12:10 am"
   },
   "slateTipDate": "2026-12-06",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
-    "reportTime": "2026-12-06T00:45:00.000Z",
-    "rowsParsed": 81,
-    "rowsMatchedToSlate": 15
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_00AM.pdf",
+    "reportTime": "2026-12-06T05:00:00.000Z",
+    "rowsParsed": 64,
+    "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
@@ -55,7 +55,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-06T00:56:26.941Z",
+    "ranAt": "2026-12-06T05:03:35.615Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -65,7 +65,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+6.6 fc=32"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+3.0 fc=28"
       },
       "lac_beal": {
         "pass": false,
@@ -81,7 +81,7 @@
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=6.0 p=0.87 reb line 3"
+        "why": "pool=true Δ=5.7 p=0.87 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
@@ -99,8 +99,8 @@
     "slateDate": "2026-12-06",
     "bookie": "Sportsbet"
   },
-  "slatePublicationStatus": "official",
-  "slateStatusLabel": "Official · published 12:10am",
+  "slatePublicationStatus": "locked_at_tip",
+  "slateStatusLabel": "Locked at tip",
   "injuriesAtTip": [
     {
       "playerId": "4432166",
@@ -179,6 +179,184 @@
       "reportTime": "2026-12-06T00:00:00.000Z",
       "firstObservedAt": "2026-12-04T22:15:00.000Z",
       "statusChangedAt": "2026-12-04T22:15:00.000Z"
+    },
+    {
+      "playerId": "4431785",
+      "playerName": "Scotty Pippen Jr.",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-24T23:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5041935",
+      "playerName": "Cameron Boozer",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-23T23:07Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "2991070",
+          "playerName": "Jerami Grant",
+          "stat": "pts",
+          "delta": 2.7
+        },
+        {
+          "playerId": "5105550",
+          "playerName": "GG Jackson",
+          "stat": "pts",
+          "delta": 0.8
+        }
+      ]
+    },
+    {
+      "playerId": "2991070",
+      "playerName": "Jerami Grant",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-23T04:04Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "pts",
+          "delta": 3.8
+        },
+        {
+          "playerId": "5041935",
+          "playerName": "Cameron Boozer",
+          "stat": "ast",
+          "delta": 1
+        },
+        {
+          "playerId": "5105550",
+          "playerName": "GG Jackson",
+          "stat": "pts",
+          "delta": 0.8
+        }
+      ]
+    },
+    {
+      "playerId": "5105550",
+      "playerName": "GG Jackson",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T23:18Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5105462",
+      "playerName": "Richie Saunders",
+      "teamId": "29",
+      "teamName": "Memphis Grizzlies",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-07T17:24Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "3995",
+      "playerName": "Jrue Holiday",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T21:00Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "5217746",
+      "playerName": "Yang Hansen",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:11Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "6606",
+      "playerName": "Damian Lillard",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-05T01:06Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4066211",
+          "playerName": "Robert Williams III",
+          "stat": "pts",
+          "delta": 1.4
+        },
+        {
+          "playerId": "4066211",
+          "playerName": "Robert Williams III",
+          "stat": "reb",
+          "delta": 1.4
+        }
+      ]
+    },
+    {
+      "playerId": "4578893",
+      "playerName": "Vit Krejci",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-11T19:56Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4914336",
+      "playerName": "Shaedon Sharpe",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401909453",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-08-24T20:23Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
     }
   ],
   "reasonsAtTip": [
@@ -3895,6 +4073,4501 @@
         }
       ],
       "reasonLine": "Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "5105565-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.2 pts, 11th of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 12.2 pts, 11th of 35 centers · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.2 pts, 11th of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 12.2 pts, 11th of 35 centers · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.6 reb, 2nd of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.6 reb, 2nd of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.6 reb, 2nd of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 14pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.6 reb, 2nd of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 26pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-reb-13",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 21pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-reb-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Clingan 13.0 reb, 33 min in 4 games without him (season 11.1)"
+    },
+    {
+      "id": "5105565-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 20pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season) · Bookie disagreement: bookie higher by 20pp"
+    },
+    {
+      "id": "5105565-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 8pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season) · Bookie disagreement: bookie higher by 8pp"
+    },
+    {
+      "id": "5105565-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "22/22 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "22/22 Q1 at line · Avg 3.8 Q1 reb last 10"
+    },
+    {
+      "id": "5105565-q1reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 3.8 Q1 reb last 10"
+    },
+    {
+      "id": "5105565-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.2 pts, 11th of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 12.2 pts, 11th of 35 centers · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5105565-td-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 12.2 pts, 11th of 35 centers"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (27 season)"
+        }
+      ],
+      "reasonLine": "Averages 12.2 pts, 11th of 35 centers · Playing more: 31 min last 5 (27 season)"
+    },
+    {
+      "id": "5081727-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (6.0 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.4 pts last 10 (season 8.1)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · More shots: 8.2 FGA last 5 (6.0 season) · Avg 8.4 pts last 10 (season 8.1)"
+    },
+    {
+      "id": "5081727-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (6.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · More shots: 8.2 FGA last 5 (6.0 season) · Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "5081727-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (6.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · More shots: 8.2 FGA last 5 (6.0 season) · Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "5081727-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (6.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · More shots: 8.2 FGA last 5 (6.0 season) · Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "5081727-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.0 reb last 10 (season 3.8)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+    },
+    {
+      "id": "5081727-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+    },
+    {
+      "id": "5081727-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 4.0 reb, 30 min in 4 games without him (season 3.7)"
+    },
+    {
+      "id": "5081727-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (26 season) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "5081727-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "5081727-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "5081727-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.4 3pm last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 39pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "5081727-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 26pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "5081727-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "5081727-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        },
+        {
+          "type": "price",
+          "text": "25% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Lillard out: Cissoko 3PA 2.0 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "5081727-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 1.2 Q1 reb last 10"
+    },
+    {
+      "id": "5081727-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (26 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Playing more: 30 min last 5 (26 season)"
+    },
+    {
+      "id": "4683021-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 25.3 pts, 3rd of 61 forwards"
+    },
+    {
+      "id": "4683021-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 25.3 pts, 3rd of 61 forwards"
+    },
+    {
+      "id": "4683021-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Averages 25.3 pts, 3rd of 61 forwards · Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "4683021-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 25.3 pts, 3rd of 61 forwards · Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "4683021-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 25.3 pts, 3rd of 61 forwards · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4683021-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4683021-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.8 reb, 6th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+    },
+    {
+      "id": "4683021-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.8 reb, 6th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+    },
+    {
+      "id": "4683021-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.8 reb, 6th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 9.3 reb, 30 min in 4 games without him (season 6.6)"
+    },
+    {
+      "id": "4683021-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 5.7 ast, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 20pp"
+        }
+      ],
+      "reasonLine": "Averages 5.7 ast, 3rd of 61 forwards · Bookie disagreement: bookie higher by 20pp"
+    },
+    {
+      "id": "4683021-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 5.7 ast, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 14pp"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Averages 5.7 ast, 3rd of 61 forwards · Bookie disagreement: bookie higher by 14pp"
+    },
+    {
+      "id": "4683021-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4683021-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.5 3pm last 10 (season 2.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 30pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "4683021-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.5 3pm last 10 (season 2.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 27pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "4683021-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 17pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "4683021-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "4683021-3pm-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "25% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Lillard out: Avdija 3PA 2.8 (season 0.0), 30 min in 4 games without him"
+    },
+    {
+      "id": "4683021-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "17/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "17/20 Q1 at line · Avg 2.1 Q1 reb last 10"
+    },
+    {
+      "id": "4683021-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 26pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Averages 25.3 pts, 3rd of 61 forwards · Bookie disagreement: model higher by 26pp"
+    },
+    {
+      "id": "4683021-td-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 25.3 pts, 3rd of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 25.3 pts, 3rd of 61 forwards"
+    },
+    {
+      "id": "4683678-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.1 pts last 10 (season 11.5)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.1 pts last 10 (season 11.5)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-pts-35",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.0 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 18.8 pts, 32 min in 4 games without him (season 9.9)"
+    },
+    {
+      "id": "4683678-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 2.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.5 reb last 10 (season 2.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "4683678-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 12pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Playing more: 30 min last 5 (25 season) · Bookie disagreement: model higher by 12pp"
+    },
+    {
+      "id": "4683678-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "4683678-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "4683678-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "4683678-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season) · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4683678-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season) · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4683678-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 1.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 15pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+    },
+    {
+      "id": "4683678-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+    },
+    {
+      "id": "4683678-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+    },
+    {
+      "id": "4683678-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+    },
+    {
+      "id": "4683678-3pm-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Lillard out: Henderson 2.0 3pm, 32 min in 4 games without him (season 1.2)"
+    },
+    {
+      "id": "4683678-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "4431736-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.0 pts last 10 (season 12.6)"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+    },
+    {
+      "id": "4431736-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.0 pts last 10 (season 12.6)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 17pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+    },
+    {
+      "id": "4431736-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 25pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+    },
+    {
+      "id": "4431736-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 17.5 pts, 34 min in 4 games without him (season 11.6)"
+    },
+    {
+      "id": "4431736-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 10 (season 4.2)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 5.3 reb last 10 (season 4.2)"
+    },
+    {
+      "id": "4431736-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 reb last 10 (season 4.2)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 5.3 reb last 10 (season 4.2)"
+    },
+    {
+      "id": "4431736-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4431736-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.6)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+    },
+    {
+      "id": "4431736-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.6)"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+    },
+    {
+      "id": "4431736-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Camara 3.5 3pm, 34 min in 4 games without him (season 2.4)"
+    },
+    {
+      "id": "4431736-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 1.7 Q1 reb last 10"
+    },
+    {
+      "id": "4431736-dd-1",
+      "gameId": "401909453",
+      "reasons": []
+    },
+    {
+      "id": "3995-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.0 FGA last 5 (10.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+    },
+    {
+      "id": "3995-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.0 FGA last 5 (10.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        }
+      ],
+      "reasonLine": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+    },
+    {
+      "id": "3995-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.0 FGA last 5 (10.7 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.1 pts last 10 (season 13.8)"
+        }
+      ],
+      "reasonLine": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+    },
+    {
+      "id": "3995-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.0 FGA last 5 (10.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Lillard out: Holiday 13.5 pts, 31 min in 4 games without him (season 13.9)"
+    },
+    {
+      "id": "3995-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.3 reb last 10 (season 3.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 25pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 4.3 reb last 10 (season 3.8) · Bookie disagreement: bookie higher by 25pp"
+    },
+    {
+      "id": "3995-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 17pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season) · Bookie disagreement: bookie higher by 17pp"
+    },
+    {
+      "id": "3995-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "3995-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season)"
+    },
+    {
+      "id": "3995-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.2 ast last 10 (season 4.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "Avg 5.2 ast last 10 (season 4.5) · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "3995-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.2 ast last 10 (season 4.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 19pp"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 5.2 ast last 10 (season 4.5) · Bookie disagreement: bookie higher by 19pp"
+    },
+    {
+      "id": "3995-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Playing more: 31 min last 5 (28 season) · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "3995-ast-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season)"
+    },
+    {
+      "id": "3995-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 23pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 2.4 3pm last 10 · Bookie disagreement: bookie higher by 23pp"
+    },
+    {
+      "id": "3995-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.4 3pm last 10 · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "3995-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 19pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season) · Bookie disagreement: bookie higher by 19pp"
+    },
+    {
+      "id": "3995-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "3995-3pm-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (28 season)"
+    },
+    {
+      "id": "3995-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Playing more: 31 min last 5 (28 season)"
+    },
+    {
+      "id": "3995-td-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (28 season)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Playing more: 31 min last 5 (28 season)"
+    },
+    {
+      "id": "4279888-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+        },
+        {
+          "type": "min",
+          "text": "Per-minute: Morant 0.60 pts/min (top 10% of guards) on a 28-min cap, game 4 back, projected 28 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "form",
+          "text": "7/7 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 16.1 pts last 7"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+    },
+    {
+      "id": "4279888-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+        },
+        {
+          "type": "min",
+          "text": "Per-minute: Morant 0.60 pts/min (top 10% of guards) on a 28-min cap, game 4 back, projected 28 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "form",
+          "text": "7/7 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 16.1 pts last 7"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+    },
+    {
+      "id": "4279888-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+        },
+        {
+          "type": "min",
+          "text": "Per-minute: Morant 0.60 pts/min (top 10% of guards) on a 28-min cap, game 4 back, projected 28 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 16.1 pts last 7"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+    },
+    {
+      "id": "4279888-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+        },
+        {
+          "type": "min",
+          "text": "Per-minute: Morant 0.60 pts/min (top 10% of guards) on a 28-min cap, game 4 back, projected 28 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "form",
+          "text": "2/7 at this line"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 16.7 pts, 28 min in 3 games without him (season 15.8)"
+    },
+    {
+      "id": "4279888-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/7 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "4/7 at this line · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4279888-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        }
+      ],
+      "reasonLine": "Former team vs Grizzlies"
+    },
+    {
+      "id": "4279888-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Former team vs Grizzlies · Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "4279888-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/7 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.6 ast last 7"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 19pp"
+        }
+      ],
+      "reasonLine": "7/7 at this line · Avg 5.6 ast last 7 · Bookie disagreement: bookie higher by 19pp"
+    },
+    {
+      "id": "4279888-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 5.6 ast last 7"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 18pp"
+        }
+      ],
+      "reasonLine": "Avg 5.6 ast last 7 · Bookie disagreement: bookie higher by 18pp"
+    },
+    {
+      "id": "4279888-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/7 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "3/7 at this line · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4279888-ast-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        }
+      ],
+      "reasonLine": "Former team vs Grizzlies"
+    },
+    {
+      "id": "4279888-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/7 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.6 3pm last 7"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+    },
+    {
+      "id": "4279888-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+        },
+        {
+          "type": "form",
+          "text": "4/7 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+    },
+    {
+      "id": "4279888-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+    },
+    {
+      "id": "4279888-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Lillard out: Morant 1.7 3pm, 28 min in 3 games without him (season 1.5)"
+    },
+    {
+      "id": "4279888-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Former team vs Grizzlies"
+    },
+    {
+      "id": "4279888-td-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Grizzlies"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Former team vs Grizzlies"
+    },
+    {
+      "id": "4706557-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.1 pts last 7"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9) · Avg 5.1 pts last 7"
+    },
+    {
+      "id": "4706557-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+    },
+    {
+      "id": "4706557-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+    },
+    {
+      "id": "4706557-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+    },
+    {
+      "id": "4706557-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+        }
+      ],
+      "reasonLine": "Grizzlies rank #3 in allowing pts to guards (avg. 18.9)"
+    },
+    {
+      "id": "4706557-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/7 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 7"
+        }
+      ],
+      "reasonLine": "5/7 at this line · Avg 1.1 3pm last 7"
+    },
+    {
+      "id": "4903027-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.4 pts, 8th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.4 pts, 8th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 18.4 pts, 8th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 21pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 18pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-35",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-pts-40",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 14.6 FGA last 5 (12.2 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 18.1 pts, 29 min in 7 games without him (season 14.8)"
+    },
+    {
+      "id": "4903027-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.0 reb, 9th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · 10/10 at this line · Averages 7.0 reb, 9th of 61 forwards"
+    },
+    {
+      "id": "4903027-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.0 reb, 9th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 8pp"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · Averages 7.0 reb, 9th of 61 forwards · Bookie disagreement: bookie higher by 8pp"
+    },
+    {
+      "id": "4903027-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.0 reb, 9th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · Averages 7.0 reb, 9th of 61 forwards"
+    },
+    {
+      "id": "4903027-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · 3/10 at this line · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4903027-reb-13",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+    },
+    {
+      "id": "4903027-reb-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+    },
+    {
+      "id": "4903027-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 3.5 ast, 12th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 3.5 ast, 12th of 61 forwards · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4903027-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10 (season 2.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 16pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+    },
+    {
+      "id": "4903027-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10 (season 2.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 19pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+    },
+    {
+      "id": "4903027-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "Boozer out: Coward 3PA 2.1 (season 0.0), 29 min in 7 games without him"
+    },
+    {
+      "id": "4903027-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "20/22 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "20/22 Q1 at line · Avg 1.8 Q1 reb last 10"
+    },
+    {
+      "id": "4903027-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 18.4 pts, 8th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 28pp"
+        }
+      ],
+      "reasonLine": "Averages 18.4 pts, 8th of 61 forwards · Bookie disagreement: model higher by 28pp"
+    },
+    {
+      "id": "4903027-td-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 18.4 pts, 8th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 18.4 pts, 8th of 61 forwards"
+    },
+    {
+      "id": "4684806-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 9.7 pts last 10 (season 8.6)"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · 9/10 at this line · Avg 9.7 pts last 10 (season 8.6)"
+    },
+    {
+      "id": "4684806-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · 5/10 at this line · Playing more: 23 min last 5 (18 season)"
+    },
+    {
+      "id": "4684806-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4684806-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 22pp"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 22pp"
+    },
+    {
+      "id": "4684806-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4684806-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4684806-pts-35",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season)"
+    },
+    {
+      "id": "4684806-pts-40",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 7.2 FGA last 5 (5.7 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "More shots: 7.2 FGA last 5 (5.7 season) · Playing more: 23 min last 5 (18 season)"
+    },
+    {
+      "id": "4684806-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 reb last 10 (season 3.6)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+    },
+    {
+      "id": "4684806-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+    },
+    {
+      "id": "4684806-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+    },
+    {
+      "id": "4684806-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 3.9 reb, 23 min in 7 games without him (season 3.4)"
+    },
+    {
+      "id": "4684806-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "4684806-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "Playing more: 23 min last 5 (18 season) · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "4684806-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 23 min last 5 (18 season)"
+    },
+    {
+      "id": "4684806-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 3pm last 10 (season 1.1)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+    },
+    {
+      "id": "4684806-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+    },
+    {
+      "id": "4684806-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+    },
+    {
+      "id": "4684806-3pm-4",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Hendricks 1.4 3pm, 23 min in 7 games without him (season 0.8)"
+    },
+    {
+      "id": "4684806-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 23 min last 5 (18 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 23 min last 5 (18 season)"
+    },
+    {
+      "id": "4065733-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.8 pts last 10 (season 22.3)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 18.8 pts last 10 (season 22.3)"
+    },
+    {
+      "id": "4065733-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 18.8 pts last 10 (season 22.3)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 18.8 pts last 10 (season 22.3)"
+    },
+    {
+      "id": "4065733-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 18.8 pts last 10 (season 22.3)"
+        }
+      ],
+      "reasonLine": "Avg 18.8 pts last 10 (season 22.3)"
+    },
+    {
+      "id": "4065733-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Jerome 3.6 reb, 27 min in 7 games without him (season 3.4)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 3.4)"
+        }
+      ],
+      "reasonLine": "Boozer out: Jerome 3.6 reb, 27 min in 7 games without him (season 3.4)"
+    },
+    {
+      "id": "4065733-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 4.7 ast last 10 (season 4.9)"
+        }
+      ],
+      "reasonLine": "Avg 4.7 ast last 10 (season 4.9)"
+    },
+    {
+      "id": "4065733-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.4)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 27pp"
+        }
+      ],
+      "reasonLine": "Avg 2.3 3pm last 10 (season 2.4) · Bookie disagreement: bookie higher by 27pp"
+    },
+    {
+      "id": "4065733-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 2.3 3pm last 10 (season 2.4)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 34pp"
+        }
+      ],
+      "reasonLine": "Avg 2.3 3pm last 10 (season 2.4) · Bookie disagreement: bookie higher by 34pp"
+    },
+    {
+      "id": "4065733-3pm-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4065733-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "13/18 Q1 at line"
+        }
+      ],
+      "reasonLine": "13/18 Q1 at line"
+    },
+    {
+      "id": "4065733-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 21pp"
+        }
+      ],
+      "reasonLine": "Bookie disagreement: model higher by 21pp"
+    },
+    {
+      "id": "4600663-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 9.4 pts last 10 (season 8.6)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 9.4 pts last 10 (season 8.6)"
+    },
+    {
+      "id": "4600663-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "1/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 22pp"
+        }
+      ],
+      "reasonLine": "1/10 at this line · Bookie disagreement: model higher by 22pp"
+    },
+    {
+      "id": "4600663-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 reb last 10 (season 6.9)"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb · 8/10 at this line · Avg 6.0 reb last 10 (season 6.9)"
+    },
+    {
+      "id": "4600663-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 reb last 10 (season 6.9)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb · Avg 6.0 reb last 10 (season 6.9) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "4600663-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4600663-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "4600663-reb-13",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4600663-reb-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Blazers without Williams (C) → +1.2 reb"
+    },
+    {
+      "id": "4600663-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 13pp"
+        }
+      ],
+      "reasonLine": "Bookie disagreement: model higher by 13pp"
+    },
+    {
+      "id": "4594326-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 pts last 10 (season 4.0)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 25pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 19pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 6.6 FGA last 5 (3.6 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 7.9 pts, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 25pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 8pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Murray 4.0 reb, 28 min in 7 games without him (season 1.5)"
+    },
+    {
+      "id": "4594326-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 25pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Playing more: 31 min last 5 (17 season) · Bookie disagreement: model higher by 25pp"
+    },
+    {
+      "id": "4594326-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Former team vs Blazers · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4594326-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Former team vs Blazers"
+    },
+    {
+      "id": "4594326-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "4594326-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Former team vs Blazers · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4594326-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Former team vs Blazers"
+    },
+    {
+      "id": "4594326-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 1.2 Q1 reb last 10"
+    },
+    {
+      "id": "4594326-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 31 min last 5 (17 season)"
+        },
+        {
+          "type": "angle",
+          "text": "Former team vs Blazers"
+        }
+      ],
+      "reasonLine": "Playing more: 31 min last 5 (17 season) · Former team vs Blazers"
+    },
+    {
+      "id": "4595400-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 7.1 pts last 10 (season 5.9)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 7.1 pts last 10 (season 5.9)"
+    },
+    {
+      "id": "4595400-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · 6/10 at this line"
+    },
+    {
+      "id": "4595400-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+    },
+    {
+      "id": "4595400-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+    },
+    {
+      "id": "4683934-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+    },
+    {
+      "id": "4683934-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+    },
+    {
+      "id": "4683934-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Grant out: Mashack 2.8 reb, 19 min in 5 games without him (season 0.5)"
+    },
+    {
+      "id": "4683934-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-ast-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-ast-13",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4683934-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 15 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 15 min last 5 (11 season)"
+    },
+    {
+      "id": "4781746-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 8.7 pts last 10 (season 8.4)"
+        }
+      ],
+      "reasonLine": "Avg 8.7 pts last 10 (season 8.4)"
+    },
+    {
+      "id": "4781746-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.3 reb last 10 (season 2.9)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 48pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 3.3 reb last 10 (season 2.9) · Bookie disagreement: bookie higher by 48pp"
+    },
+    {
+      "id": "4781746-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.4 ast last 10 (season 4.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 4.4 ast last 10 (season 4.3) · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4781746-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.2)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 24pp"
+        }
+      ],
+      "reasonLine": "Avg 1.1 3pm last 10 (season 1.2) · Bookie disagreement: bookie higher by 24pp"
+    },
+    {
+      "id": "4433083-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.9 pts last 10 (season 12.3)"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.9 pts last 10 (season 12.3)"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-15",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 41pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 39pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-25",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "1/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 28pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-30",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 25pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-35",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-pts-40",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 11.4 FGA last 5 (8.0 season)"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 14.6 pts, 26 min in 7 games without him (season 11.3)"
+    },
+    {
+      "id": "4433083-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 10 (season 3.1)"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Avg 3.2 reb last 10 (season 3.1)"
+    },
+    {
+      "id": "4433083-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4433083-ast-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.3 ast last 10 (season 5.6)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 6.3 ast last 10 (season 5.6)"
+    },
+    {
+      "id": "4433083-ast-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.3 ast last 10 (season 5.6)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 6.3 ast last 10 (season 5.6) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "4433083-ast-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 18pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 18pp"
+    },
+    {
+      "id": "4433083-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 3PA 1.4 (season 0.0), 26 min in 7 games without him"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.8 3pm last 10 (season 1.9)"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 3PA 1.4 (season 0.0), 26 min in 7 games without him"
+    },
+    {
+      "id": "4433083-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Spencer 3PA 1.4 (season 0.0), 26 min in 7 games without him"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "Boozer out: Spencer 3PA 1.4 (season 0.0), 26 min in 7 games without him"
+    },
+    {
+      "id": "4433083-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 22pp"
+        }
+      ],
+      "reasonLine": "Bookie disagreement: model higher by 22pp"
+    },
+    {
+      "id": "4432810-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.4 pts, 15th of 35 centers"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 9.4 pts, 15th of 35 centers"
+    },
+    {
+      "id": "4432810-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 26pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Bookie disagreement: model higher by 26pp"
+    },
+    {
+      "id": "4432810-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+        },
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.1 reb last 10 (season 3.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+    },
+    {
+      "id": "4432810-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+        },
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+    },
+    {
+      "id": "4432810-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+        },
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+    },
+    {
+      "id": "4432810-reb-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+        },
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+    },
+    {
+      "id": "4432810-reb-13",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+        },
+        {
+          "type": "injury",
+          "text": "Blazers without Williams (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Boozer out: Stewart 4.7 reb, 19 min in 6 games without him (season 3.4)"
+    },
+    {
+      "id": "4432810-dd-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 9.4 pts, 15th of 35 centers"
+        }
+      ],
+      "reasonLine": "Averages 9.4 pts, 15th of 35 centers"
+    },
+    {
+      "id": "5112087-pts-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 10.8 pts last 10 (season 11.1)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 10.8 pts last 10 (season 11.1)"
+    },
+    {
+      "id": "5112087-pts-10",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 10.8 pts last 10 (season 11.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "Avg 10.8 pts last 10 (season 11.1) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "5112087-pts-20",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "1/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 27pp"
+        }
+      ],
+      "reasonLine": "1/10 at this line · Bookie disagreement: model higher by 27pp"
+    },
+    {
+      "id": "5112087-reb-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 reb last 10 (season 3.3)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · 8/10 at this line · Avg 3.8 reb last 10 (season 3.3)"
+    },
+    {
+      "id": "5112087-reb-5",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6) · 2/10 at this line · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "5112087-reb-7",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+        }
+      ],
+      "reasonLine": "Blazers rank #7 in allowing reb to forwards (avg. 7.6)"
+    },
+    {
+      "id": "5112087-3pm-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.9 3pm last 10 (season 2.0)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 1.9 3pm last 10 (season 2.0) · Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "5112087-3pm-2",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "5112087-3pm-3",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "5112087-q1reb-1",
+      "gameId": "401909453",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "Avg 1.1 Q1 reb last 10"
     }
   ],
   "reasonsFrozenFrom": {

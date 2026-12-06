@@ -91,6 +91,7 @@
     "firstObservedAt": "2026-12-05T23:00:00.000Z"
   },
   {
+    "playerId": "5108024",
     "playerName": "Yanic Konan Niederhauser",
     "teamId": "12",
     "teamName": "LA Clippers",
@@ -154,7 +155,21 @@
     "updatedAt": "2026-12-06T05:00:00.000Z",
     "reportTime": "2026-12-06T05:00:00.000Z",
     "statusChangedAt": "2026-12-05T23:45:00.000Z",
-    "firstObservedAt": "2026-12-05T23:45:00.000Z"
+    "firstObservedAt": "2026-12-05T23:45:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5214640",
+        "playerName": "Kasparas Jakucionis",
+        "stat": "pts",
+        "delta": 1.7
+      },
+      {
+        "playerId": "4277843",
+        "playerName": "Gary Trent Jr.",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "4432816",
@@ -167,7 +182,15 @@
     "updatedAt": "2026-12-06T05:00:00.000Z",
     "reportTime": "2026-12-06T05:00:00.000Z",
     "statusChangedAt": "2026-12-05T22:15:00.000Z",
-    "firstObservedAt": "2026-12-05T22:15:00.000Z"
+    "firstObservedAt": "2026-12-05T22:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4432247",
+        "playerName": "Jaylen Clark",
+        "stat": "pts",
+        "delta": 1.5
+      }
+    ]
   },
   {
     "playerId": "4432247",
@@ -183,6 +206,7 @@
     "firstObservedAt": "2026-12-05T22:15:00.000Z"
   },
   {
+    "playerId": "3934673",
     "playerName": "Donte DiVincenzo",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
@@ -236,6 +260,7 @@
     "firstObservedAt": "2026-12-05T22:00:00.000Z"
   },
   {
+    "playerId": "4683730",
     "playerName": "Jaden Akins",
     "teamId": "18",
     "teamName": "New York Knicks",
@@ -393,6 +418,7 @@
     "firstObservedAt": "2026-12-05T23:15:00.000Z"
   },
   {
+    "playerId": "3064440",
     "playerName": "Zach LaVine",
     "teamId": "23",
     "teamName": "Sacramento Kings",
@@ -430,7 +456,33 @@
     "updatedAt": "2026-12-06T05:00:00.000Z",
     "reportTime": "2026-12-06T05:00:00.000Z",
     "statusChangedAt": "2026-12-06T00:00:00.000Z",
-    "firstObservedAt": "2026-12-06T00:00:00.000Z"
+    "firstObservedAt": "2026-12-06T00:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4066336",
+        "playerName": "Lauri Markkanen",
+        "stat": "pts",
+        "delta": 3.8
+      },
+      {
+        "playerId": "4277919",
+        "playerName": "Mo Bamba",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4066336",
+        "playerName": "Lauri Markkanen",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4683766",
+        "playerName": "Isaiah Collier",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "4432811",
@@ -459,6 +511,7 @@
     "firstObservedAt": "2026-12-06T00:00:00.000Z"
   },
   {
+    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",

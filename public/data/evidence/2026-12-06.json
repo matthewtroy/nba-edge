@@ -1,0 +1,188 @@
+{
+  "slateDate": "2026-12-06",
+  "writtenAt": "2026-12-06T05:03:55.811Z",
+  "pitOk": true,
+  "pitViolations": [],
+  "legCount": 238,
+  "note": "CLV not on history legs; ROI uses 1u best price at settle. Small-sample buckets flagged in doc.",
+  "valueOnly": {
+    "ABSENCE": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "ROLE": {
+      "legs": 10,
+      "hits": 8,
+      "hitRate": 0.8,
+      "avgModelP": 0.47940000000000005,
+      "roi": 34.73
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 68,
+      "hits": 22,
+      "hitRate": 0.3235294117647059,
+      "avgModelP": 0.36060294117647074,
+      "roi": 8.21
+    }
+  },
+  "combined": {
+    "ABSENCE": {
+      "legs": 7,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0.20742857142857143,
+      "roi": -7,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "ROLE": {
+      "legs": 18,
+      "hits": 10,
+      "hitRate": 0.5555555555555556,
+      "avgModelP": 0.43922222222222224,
+      "roi": 29.87,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "MATCHUP_ONLY": {
+      "legs": 0,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0,
+      "roi": 0,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    "PRICE_ONLY": {
+      "legs": 213,
+      "hits": 82,
+      "hitRate": 0.38497652582159625,
+      "avgModelP": 0.39767605633802816,
+      "roi": -2.8699999999999974,
+      "clvSamples": 0,
+      "clvAvg": 0
+    }
+  },
+  "byMarket": [
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "pts",
+      "legs": 51,
+      "hits": 26,
+      "hitRate": 0.5098039215686274,
+      "avgModelP": 0.5395098039215687,
+      "roi": -8.030000000000001,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "reb",
+      "legs": 60,
+      "hits": 18,
+      "hitRate": 0.3,
+      "avgModelP": 0.3279,
+      "roi": -20.669999999999998,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "ast",
+      "legs": 28,
+      "hits": 13,
+      "hitRate": 0.4642857142857143,
+      "avgModelP": 0.4129642857142857,
+      "roi": 10.21,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "3pm",
+      "legs": 47,
+      "hits": 16,
+      "hitRate": 0.3404255319148936,
+      "avgModelP": 0.40004255319148935,
+      "roi": 3.5700000000000003,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "q1reb",
+      "legs": 10,
+      "hits": 6,
+      "hitRate": 0.6,
+      "avgModelP": 0.5451,
+      "roi": 2,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ROLE",
+      "market": "pts",
+      "legs": 13,
+      "hits": 5,
+      "hitRate": 0.38461538461538464,
+      "avgModelP": 0.4263846153846154,
+      "roi": 3.34,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ABSENCE",
+      "market": "reb",
+      "legs": 7,
+      "hits": 0,
+      "hitRate": 0,
+      "avgModelP": 0.20742857142857143,
+      "roi": -7,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "ROLE",
+      "market": "3pm",
+      "legs": 5,
+      "hits": 5,
+      "hitRate": 1,
+      "avgModelP": 0.4726,
+      "roi": 26.53,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "dd",
+      "legs": 14,
+      "hits": 2,
+      "hitRate": 0.14285714285714285,
+      "avgModelP": 0.11314285714285713,
+      "roi": 1.0499999999999998,
+      "clvSamples": 0,
+      "clvAvg": 0
+    },
+    {
+      "bucket": "PRICE_ONLY",
+      "market": "td",
+      "legs": 3,
+      "hits": 1,
+      "hitRate": 0.3333333333333333,
+      "avgModelP": 0.03866666666666666,
+      "roi": 9,
+      "clvSamples": 0,
+      "clvAvg": 0
+    }
+  ]
+}
