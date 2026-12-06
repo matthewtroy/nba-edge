@@ -112,13 +112,13 @@ describe("playbook fixture pass 2026-12-01", () => {
     if (subset) expect(multiHasClash(subset)).toBe(false);
   });
 
-  it("j · Tyler Herro — R13 bookie disagreement + R7 opponent, not P2", () => {
+  it("j · Tyler Herro — R13 bookie disagreement without blanket opponent size", () => {
     const leg = legs(picks, "Tyler Herro", "reb", 3)[0]!;
     expect(playbookPlayFromLeg(leg)).toBeNull();
     expect(leg.tags).toContain("Bookie disagreement");
-    expect(leg.tags).toContain("Opponent size");
+    expect(leg.tags).not.toContain("Opponent size");
     expect(legRuleChipFromLeg(leg)).toMatch(/Bookie disagreement/);
-    expect(leg.negativeRuleExcluded).toBe(true);
+    expect(leg.negativeRuleExcluded).not.toBe(true);
     expect(leg.reasons?.some((r) => /opponent still has size/i.test(r.text))).not.toBe(true);
   });
 

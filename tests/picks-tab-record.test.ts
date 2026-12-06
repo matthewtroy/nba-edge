@@ -12,6 +12,7 @@ import fs from "fs";
 import path from "path";
 import { buildResultsSlice } from "../lib/results-aggregate";
 import { filterAndSortPicks } from "../src/lib/picks-list";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
 function leg(partial: Partial<PickLeg> & { id: string }): PickLeg {
   return {
@@ -109,7 +110,7 @@ describe("picks tab settle + results", () => {
           playerName: "W",
           line: 10,
           bookiePrices: { Sportsbet: 1.95 },
-          tags: ["R2"],
+          tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
           market: "q1pts",
         }),
         leg({

@@ -30,7 +30,13 @@ export type LegRulesInput = {
 
 export function applyLegRules(input: LegRulesInput): void {
   applyStarterReplacedRules(input);
-  applyOpponentSizeRules(input);
+  applyOpponentSizeRules({
+    picks: input.picks,
+    logsByPlayer: input.logsByPlayer,
+    slate: input.slate,
+    injuries: input.injuries,
+    cache: input.cache,
+  });
   applyNarrativeRules(input.picks, input.slateDate);
   applyPeckingDiscountRules(input);
   applyBookieDisagreementRules(input.picks);

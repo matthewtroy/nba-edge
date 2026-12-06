@@ -803,6 +803,7 @@ export function runModel(input: ModelRunInput): {
       logsByPlayer,
       slate: input.slate,
       slateDate: input.slateTipDate ?? "",
+      cache: loadGameLogCache(input.rootDir),
     });
     applyPlaybookToPicks({
       picks: eligiblePicks,
