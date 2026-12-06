@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T07:49:26.745Z",
+  "lastUpdated": "2026-12-06T08:19:20.614Z",
   "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "sources": {
     "espn": "ok",
@@ -79,13 +79,13 @@
   },
   "slateTipDate": "2026-12-07",
   "whatChanged": [
-    "LaMelo Ball out → Bones Hyland boards",
+    "LaMelo Ball out → Joan Beringer boards",
     "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_02_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_02_45AM.pdf",
-    "reportTime": "2026-12-06T07:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_15AM.pdf",
+    "reportTime": "2026-12-06T08:15:00.000Z",
     "rowsParsed": 64,
     "rowsMatchedToSlate": 60
   },
@@ -106,13 +106,13 @@
       "total": 411,
       "priced": 310
     },
-    "dd": {
-      "total": 86,
-      "priced": 85
-    },
     "q1reb": {
       "total": 86,
       "priced": 0
+    },
+    "dd": {
+      "total": 86,
+      "priced": 85
     },
     "td": {
       "total": 24,
@@ -124,7 +124,7 @@
     "Best SGM: Terrence Shannon Jr. edge miss at TAB"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-06T07:49:26.882Z",
+    "ranAt": "2026-12-06T08:19:20.753Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -138,11 +138,11 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
+        "why": "LAC rotation (Brook Lopez) Beal out baked-in: |Δ|=1.5 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.7"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,
