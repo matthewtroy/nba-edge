@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T21:47:41.946Z",
+  "lastUpdated": "2026-12-06T00:55:35.333Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -17,11 +17,11 @@
     "401909453": "Prices from 12:10 am"
   },
   "slateTipDate": "2026-12-06",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_45PM.pdf",
-    "reportTime": "2026-12-05T21:45:00.000Z",
-    "rowsParsed": 29,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
+    "reportTime": "2026-12-06T00:45:00.000Z",
+    "rowsParsed": 81,
     "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
@@ -55,7 +55,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-05T21:48:23.904Z",
+    "ranAt": "2026-12-06T00:56:26.941Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -101,5 +101,3805 @@
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 12:10am",
-  "injuriesAtTip": []
+  "injuriesAtTip": [
+    {
+      "playerId": "4432166",
+      "playerName": "Cade Cunningham",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
+    },
+    {
+      "playerId": "4433621",
+      "playerName": "Jalen Duren",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
+    },
+    {
+      "playerId": "2990962",
+      "playerName": "Taurean Prince",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z"
+    },
+    {
+      "playerId": "5107818",
+      "playerName": "Isaac Jones",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-05T17:45:00.000Z"
+    },
+    {
+      "playerId": "5258459",
+      "playerName": "Ebuka Okorie",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z"
+    },
+    {
+      "playerId": "5037878",
+      "playerName": "Ugonna Onyenso",
+      "teamId": "8",
+      "teamName": "Detroit Pistons",
+      "gameId": "401909452",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "reportTime": "2026-12-06T00:00:00.000Z",
+      "firstObservedAt": "2026-12-04T22:15:00.000Z",
+      "statusChangedAt": "2026-12-04T22:15:00.000Z"
+    }
+  ],
+  "reasonsAtTip": [
+    {
+      "id": "5107199-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 14.2 pts last 10 (season 14.3)"
+        }
+      ],
+      "reasonLine": "Avg 14.2 pts last 10 (season 14.3)"
+    },
+    {
+      "id": "5107199-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 14.2 pts last 10 (season 14.3)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 14.2 pts last 10 (season 14.3)"
+    },
+    {
+      "id": "5107199-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 3.8)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 8/10 at this line · Avg 3.5 reb last 10 (season 3.8)"
+    },
+    {
+      "id": "5107199-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "5107199-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5107199-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "5107199-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Jenkins 5.3 ast, 34 min in 6 games without him (season 4.1)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 ast last 10 (season 4.5)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Jenkins 5.3 ast, 34 min in 6 games without him (season 4.1)"
+    },
+    {
+      "id": "5107199-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Jenkins 5.3 ast, 34 min in 6 games without him (season 4.1)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 16pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Jenkins 5.3 ast, 34 min in 6 games without him (season 4.1)"
+    },
+    {
+      "id": "5107199-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.7 3pm last 10 (season 2.0)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 1.7 3pm last 10 (season 2.0)"
+    },
+    {
+      "id": "5107199-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "5107199-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "5107199-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "14/20 Q1 at line · Avg 1.1 Q1 reb last 10"
+    },
+    {
+      "id": "5107199-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "5107199-td-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4683771-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.4 FGA last 5 (6.1 season)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.0 pts last 10 (season 6.2)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+    },
+    {
+      "id": "4683771-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.4 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+    },
+    {
+      "id": "4683771-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.4 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+    },
+    {
+      "id": "4683771-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.4 FGA last 5 (6.1 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Holland 9.0 pts, 18 min in 5 games without him (season 5.1)"
+    },
+    {
+      "id": "4683771-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.1 reb last 10 (season 3.9)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 8/10 at this line · Avg 4.1 reb last 10 (season 3.9)"
+    },
+    {
+      "id": "4683771-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "4683771-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 2/10 at this line"
+    },
+    {
+      "id": "4683771-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "4397449-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.4 FGA last 5 (3.3 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.4 FGA last 5 (3.3 season) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.4 FGA last 5 (3.3 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.4 FGA last 5 (3.3 season) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.4 FGA last 5 (3.3 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.4 FGA last 5 (3.3 season) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.4 FGA last 5 (3.3 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.4 FGA last 5 (3.3 season) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-pts-25",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.4 FGA last 5 (3.3 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.4 FGA last 5 (3.3 season) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 3.6 ast last 10 (season 3.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Avg 3.6 ast last 10 (season 3.3) · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4397449-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 14 min last 5 (11 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 14 min last 5 (11 season)"
+    },
+    {
+      "id": "4278562-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.1 pts last 10"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+    },
+    {
+      "id": "4278562-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.1 pts last 10"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 34pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+    },
+    {
+      "id": "4278562-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Cunningham out: Reed 13.0 pts, 24 min in 5 games without him (season 11.7)"
+    },
+    {
+      "id": "4278562-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.9 reb last 10 (season 7.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 10/10 at this line · Avg 6.9 reb last 10 (season 7.2)"
+    },
+    {
+      "id": "4278562-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.9 reb last 10 (season 7.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 9/10 at this line · Avg 6.9 reb last 10 (season 7.2)"
+    },
+    {
+      "id": "4278562-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 6/10 at this line"
+    },
+    {
+      "id": "4278562-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4278562-reb-13",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "4278562-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4278562-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "3908845-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.0 pts last 10 (season 12.1)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+    },
+    {
+      "id": "3908845-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.0 pts last 10 (season 12.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 22pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+    },
+    {
+      "id": "3908845-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 33pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Collins 15.0 pts, 26 min in 6 games without him (season 10.8)"
+    },
+    {
+      "id": "3908845-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.9 reb last 10 (season 5.5)"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 9/10 at this line · Avg 4.9 reb last 10 (season 5.5)"
+    },
+    {
+      "id": "3908845-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 8pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 5/10 at this line · Bookie disagreement: model higher by 8pp"
+    },
+    {
+      "id": "3908845-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · 3/10 at this line · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "3908845-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #3 in allowing reb to forwards (avg. 8.3) · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "3908845-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.0 3pm last 10 (season 1.6)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 35pp"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 2.0 3pm last 10 (season 1.6) · Bookie disagreement: model higher by 35pp"
+    },
+    {
+      "id": "3908845-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 33pp"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Bookie disagreement: model higher by 33pp"
+    },
+    {
+      "id": "3908845-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 26pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 26pp"
+    },
+    {
+      "id": "3908845-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "3908845-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "16/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "16/20 Q1 at line · Avg 1.2 Q1 reb last 10"
+    },
+    {
+      "id": "3908845-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4684742-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.5 pts last 10 (season 10.8)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 11.5 pts last 10 (season 10.8)"
+    },
+    {
+      "id": "4684742-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.5 pts last 10 (season 10.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 11.5 pts last 10 (season 10.8) · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4684742-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.2 reb, 15th of 291 guards"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 10/10 at this line · Averages 7.2 reb, 15th of 291 guards"
+    },
+    {
+      "id": "4684742-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.2 reb, 15th of 291 guards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 18pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Averages 7.2 reb, 15th of 291 guards · Bookie disagreement: bookie higher by 18pp"
+    },
+    {
+      "id": "4684742-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 7.2 reb, 15th of 291 guards"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 6/10 at this line · Averages 7.2 reb, 15th of 291 guards"
+    },
+    {
+      "id": "4684742-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "4684742-reb-13",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4684742-reb-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4684742-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.9 ast last 10 (season 5.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 13pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "4684742-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.9 ast last 10 (season 5.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "4684742-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 21pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Thompson 5.7 ast, 32 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "4684742-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/19 Q1 at line"
+        }
+      ],
+      "reasonLine": "14/19 Q1 at line"
+    },
+    {
+      "id": "4684742-q1reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/19 Q1 at line"
+        }
+      ],
+      "reasonLine": "3/19 Q1 at line"
+    },
+    {
+      "id": "4684742-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4684742-td-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4066372-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 10 (season 10.3)"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 11.0 pts last 10 (season 10.3)"
+    },
+    {
+      "id": "4066372-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 11.0 pts last 10 (season 10.3)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 11.0 pts last 10 (season 10.3)"
+    },
+    {
+      "id": "4066372-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4066372-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 reb last 10 (season 3.1)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 6/10 at this line · Avg 3.7 reb last 10 (season 3.1)"
+    },
+    {
+      "id": "4066372-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 3/10 at this line · Bookie disagreement: model higher by 20pp"
+    },
+    {
+      "id": "4066372-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2) · 2/10 at this line · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4066372-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4066372-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Huerter 5.0 ast, 29 min in 5 games without him (season 2.4)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 ast last 10 (season 3.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 37pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Huerter 5.0 ast, 29 min in 5 games without him (season 2.4)"
+    },
+    {
+      "id": "4066372-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Huerter 5.0 ast, 29 min in 5 games without him (season 2.4)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 35pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Huerter 5.0 ast, 29 min in 5 games without him (season 2.4)"
+    },
+    {
+      "id": "4066372-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.4)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 1.1 3pm last 10 (season 1.4) · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4066372-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.3 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "7/10 Q1 at line · Avg 1.3 Q1 reb last 10"
+    },
+    {
+      "id": "4066372-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4395702-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 14.2)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+    },
+    {
+      "id": "4395702-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 14.2)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+    },
+    {
+      "id": "4395702-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 17.1 pts last 10 (season 14.2)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+    },
+    {
+      "id": "4395702-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+    },
+    {
+      "id": "4395702-pts-25",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.2 FGA last 5 (10.4 season)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 18.3 pts, 29 min in 6 games without him (season 10.5)"
+    },
+    {
+      "id": "4395702-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+    },
+    {
+      "id": "4395702-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+    },
+    {
+      "id": "4395702-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+    },
+    {
+      "id": "4395702-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 2.8 reb, 29 min in 6 games without him (season 1.5)"
+    },
+    {
+      "id": "4395702-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.4 ast last 10 (season 2.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Avg 3.4 ast last 10 (season 2.6) · Playing more: 33 min last 5 (23 season)"
+    },
+    {
+      "id": "4395702-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 21pp"
+        }
+      ],
+      "reasonLine": "Playing more: 33 min last 5 (23 season) · Bookie disagreement: model higher by 21pp"
+    },
+    {
+      "id": "4395702-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Playing more: 33 min last 5 (23 season) · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "4395702-ast-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Playing more: 33 min last 5 (23 season)"
+    },
+    {
+      "id": "4395702-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 3pm last 10 (season 2.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 18pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+    },
+    {
+      "id": "4395702-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 3pm last 10 (season 2.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 28pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+    },
+    {
+      "id": "4395702-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.7 3pm last 10 (season 2.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 32pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+    },
+    {
+      "id": "4395702-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+        },
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 29pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+    },
+    {
+      "id": "4395702-3pm-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Joe 4.2 3pm, 29 min in 6 games without him (season 1.3)"
+    },
+    {
+      "id": "4395702-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 33 min last 5 (23 season)"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Playing more: 33 min last 5 (23 season)"
+    },
+    {
+      "id": "2596112-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.6 pts last 10 (season 6.7)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "2596112-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.4 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "2596112-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.4 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "2596112-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (5.4 season)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 9.5 pts, 23 min in 6 games without him (season 5.5)"
+    },
+    {
+      "id": "2596112-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.8 reb last 10 (season 3.0)"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+    },
+    {
+      "id": "2596112-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+    },
+    {
+      "id": "2596112-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Cunningham out: Green 4.5 reb, 23 min in 6 games without him (season 2.3)"
+    },
+    {
+      "id": "2596112-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.4 3pm last 10 (season 1.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 21pp"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 1.4 3pm last 10 (season 1.1) · Bookie disagreement: model higher by 21pp"
+    },
+    {
+      "id": "2596112-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 12pp"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Bookie disagreement: model higher by 12pp"
+    },
+    {
+      "id": "4700852-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 3.8 FGA last 5 (3.0 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 18pp"
+        }
+      ],
+      "reasonLine": "More shots: 3.8 FGA last 5 (3.0 season) · Bookie disagreement: model higher by 18pp"
+    },
+    {
+      "id": "4700852-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 3.8 FGA last 5 (3.0 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 23pp"
+        }
+      ],
+      "reasonLine": "More shots: 3.8 FGA last 5 (3.0 season) · Bookie disagreement: model higher by 23pp"
+    },
+    {
+      "id": "4700852-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 3.8 FGA last 5 (3.0 season)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "More shots: 3.8 FGA last 5 (3.0 season) · Bookie disagreement: model higher by 20pp"
+    },
+    {
+      "id": "4700852-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 3.8 FGA last 5 (3.0 season)"
+        }
+      ],
+      "reasonLine": "More shots: 3.8 FGA last 5 (3.0 season)"
+    },
+    {
+      "id": "4700852-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4700852-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+        }
+      ],
+      "reasonLine": "Celtics rank #4 in allowing reb to guards (avg. 5.2)"
+    },
+    {
+      "id": "4700852-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.5)"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 1.1 3pm last 10 (season 1.5)"
+    },
+    {
+      "id": "3157465-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 15.8)"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 10/10 at this line · Avg 15.5 pts last 10 (season 15.8)"
+    },
+    {
+      "id": "3157465-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 15.8)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 9/10 at this line · Avg 15.5 pts last 10 (season 15.8) · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "3157465-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 15.5 pts last 10 (season 15.8)"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 4/10 at this line · Avg 15.5 pts last 10 (season 15.8)"
+    },
+    {
+      "id": "3157465-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 3/10 at this line"
+    },
+    {
+      "id": "3157465-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "3157465-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "3157465-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). Celtics rank #3 in allowing reb to forwards (avg. 8.3)"
+    },
+    {
+      "id": "3157465-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 15pp"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 10/10 at this line · Avg 3.2 3pm last 10 (season 3.5) · Bookie disagreement: bookie higher by 15pp"
+    },
+    {
+      "id": "3157465-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 19pp"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 9/10 at this line · Avg 3.2 3pm last 10 (season 3.5) · Bookie disagreement: bookie higher by 19pp"
+    },
+    {
+      "id": "3157465-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.5)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 13pp"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). Avg 3.2 3pm last 10 (season 3.5) · Bookie disagreement: bookie higher by 13pp"
+    },
+    {
+      "id": "3157465-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 3/10 at this line"
+    },
+    {
+      "id": "3157465-3pm-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "Minutes ramp: game 2 back (21 → 27 min, pre-injury 31). 2/10 at this line"
+    },
+    {
+      "id": "4277951-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+    },
+    {
+      "id": "4277951-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+    },
+    {
+      "id": "4277951-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+    },
+    {
+      "id": "4277951-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+    },
+    {
+      "id": "4277951-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4065648-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 25.4 pts, 2nd of 61 forwards"
+    },
+    {
+      "id": "4065648-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 25.4 pts, 2nd of 61 forwards"
+    },
+    {
+      "id": "4065648-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 25.4 pts, 2nd of 61 forwards · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4065648-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Averages 25.4 pts, 2nd of 61 forwards · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4065648-pts-25",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 25.4 pts last 10 (season 26.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "Avg 25.4 pts last 10 (season 26.6) · Averages 25.4 pts, 2nd of 61 forwards"
+    },
+    {
+      "id": "4065648-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.3 reb, 5th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 8pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 8.3 reb, 5th of 61 forwards · Bookie disagreement: bookie higher by 8pp"
+    },
+    {
+      "id": "4065648-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.3 reb, 5th of 61 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 8.3 reb, 5th of 61 forwards"
+    },
+    {
+      "id": "4065648-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.3 reb, 5th of 61 forwards"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Averages 8.3 reb, 5th of 61 forwards"
+    },
+    {
+      "id": "4065648-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4065648-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.4 ast, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+    },
+    {
+      "id": "4065648-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.4 ast, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+    },
+    {
+      "id": "4065648-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 19pp"
+        }
+      ],
+      "reasonLine": "Per-minute: Tatum 0.24 ast/min (top 10% of forwards) on a 33-min cap, minutes rising, projected 35 min"
+    },
+    {
+      "id": "4065648-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.7 3pm last 10"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.7 3pm last 10"
+    },
+    {
+      "id": "4065648-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.7 3pm last 10"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 2.7 3pm last 10"
+    },
+    {
+      "id": "4065648-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4065648-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4065648-3pm-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4065648-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "18/19 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "18/19 Q1 at line · Avg 3.5 Q1 reb last 10"
+    },
+    {
+      "id": "4065648-q1reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/19 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "15/19 Q1 at line · Avg 3.5 Q1 reb last 10"
+    },
+    {
+      "id": "4065648-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Averages 25.4 pts, 2nd of 61 forwards · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4065648-td-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 25.4 pts, 2nd of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 25.4 pts, 2nd of 61 forwards"
+    },
+    {
+      "id": "4065804-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 8.1 pts last 10 (season 8.0)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 8.1 pts last 10 (season 8.0) · Bookie disagreement: model higher by 20pp"
+    },
+    {
+      "id": "4065804-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10 (season 2.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 19pp"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 2.4 3pm last 10 (season 2.3) · Bookie disagreement: model higher by 19pp"
+    },
+    {
+      "id": "4065804-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.4 3pm last 10 (season 2.3)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.4 3pm last 10 (season 2.3) · Bookie disagreement: model higher by 20pp"
+    },
+    {
+      "id": "4065804-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 18pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 18pp"
+    },
+    {
+      "id": "4065804-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "2/10 at this line · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "3078576-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.3 pts last 10 (season 12.5)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 13.3 pts last 10 (season 12.5)"
+    },
+    {
+      "id": "3078576-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 13.3 pts last 10 (season 12.5)"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 13.3 pts last 10 (season 12.5)"
+    },
+    {
+      "id": "3078576-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 10 (season 3.3)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.2 reb last 10 (season 3.3)"
+    },
+    {
+      "id": "3078576-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 4.6 ast last 10 (season 4.7)"
+        }
+      ],
+      "reasonLine": "Avg 4.6 ast last 10 (season 4.7)"
+    },
+    {
+      "id": "3078576-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        }
+      ],
+      "reasonLine": "6/10 at this line"
+    },
+    {
+      "id": "3078576-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "3078576-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 1.9)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 15pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.2 3pm last 10 (season 1.9) · Bookie disagreement: model higher by 15pp"
+    },
+    {
+      "id": "3078576-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.2 3pm last 10 (season 1.9)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 13pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.2 3pm last 10 (season 1.9) · Bookie disagreement: model higher by 13pp"
+    },
+    {
+      "id": "3078576-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "3078576-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "3078576-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "14/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.2 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "14/20 Q1 at line · Avg 1.2 Q1 reb last 10"
+    },
+    {
+      "id": "3078576-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "60% better price than any other bookie"
+        }
+      ]
+    },
+    {
+      "id": "4593841-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (5.2 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.1 pts last 10 (season 6.0)"
+        }
+      ],
+      "reasonLine": "More shots: 6.2 FGA last 5 (5.2 season) · Avg 6.1 pts last 10 (season 6.0)"
+    },
+    {
+      "id": "4593841-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (5.2 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "More shots: 6.2 FGA last 5 (5.2 season) · 3/10 at this line · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "4593841-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (5.2 season)"
+        }
+      ],
+      "reasonLine": "More shots: 6.2 FGA last 5 (5.2 season)"
+    },
+    {
+      "id": "4593841-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 6.2 FGA last 5 (5.2 season)"
+        }
+      ],
+      "reasonLine": "More shots: 6.2 FGA last 5 (5.2 season)"
+    },
+    {
+      "id": "4593841-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 reb last 10 (season 3.7)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.2 reb last 10 (season 3.7)"
+    },
+    {
+      "id": "4593841-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Avg 1.1 3pm last 10 (season 1.2)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "Avg 1.1 3pm last 10 (season 1.2) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "4593841-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4593841-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "5175647-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.5 reb last 10 (season 2.7)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 11pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Avg 3.5 reb last 10 (season 2.7) · Bookie disagreement: bookie higher by 11pp"
+    },
+    {
+      "id": "5175647-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "5175647-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 20pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Bookie disagreement: model higher by 20pp"
+    },
+    {
+      "id": "5175647-dd-1",
+      "gameId": "401909452",
+      "reasons": []
+    },
+    {
+      "id": "4066354-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.6 pts last 10 (season 12.8)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 12.6 pts last 10 (season 12.8)"
+    },
+    {
+      "id": "4066354-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 12.6 pts last 10 (season 12.8)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 12.6 pts last 10 (season 12.8)"
+    },
+    {
+      "id": "4066354-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        }
+      ],
+      "reasonLine": "4/10 at this line"
+    },
+    {
+      "id": "4066354-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4066354-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.7 ast last 10 (season 4.3)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 4.7 ast last 10 (season 4.3)"
+    },
+    {
+      "id": "4066354-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "4066354-ast-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4066354-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.5 3pm last 10 (season 2.4)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 2.5 3pm last 10 (season 2.4) · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "4066354-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 2.5 3pm last 10 (season 2.4)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "8/10 at this line · Avg 2.5 3pm last 10 (season 2.4) · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4066354-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 16pp"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Bookie disagreement: model higher by 16pp"
+    },
+    {
+      "id": "4066354-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4066354-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ]
+    },
+    {
+      "id": "4397424-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.5 pts, 9th of 35 centers"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (7.0 season) · 10/10 at this line · Averages 12.5 pts, 9th of 35 centers"
+    },
+    {
+      "id": "4397424-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.5 pts, 9th of 35 centers"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (7.0 season) · 8/10 at this line · Averages 12.5 pts, 9th of 35 centers"
+    },
+    {
+      "id": "4397424-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 8.2 FGA last 5 (7.0 season)"
+        },
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "More shots: 8.2 FGA last 5 (7.0 season) · 3/10 at this line"
+    },
+    {
+      "id": "4397424-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.8 reb, 8th of 35 centers"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 10/10 at this line · Averages 8.8 reb, 8th of 35 centers"
+    },
+    {
+      "id": "4397424-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.8 reb, 8th of 35 centers"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 9/10 at this line · Averages 8.8 reb, 8th of 35 centers"
+    },
+    {
+      "id": "4397424-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 8.8 reb, 8th of 35 centers"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 23pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · Averages 8.8 reb, 8th of 35 centers · Bookie disagreement: bookie higher by 23pp"
+    },
+    {
+      "id": "4397424-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 22pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 4/10 at this line · Bookie disagreement: bookie higher by 22pp"
+    },
+    {
+      "id": "4397424-reb-13",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 10pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 2/10 at this line · Bookie disagreement: bookie higher by 10pp"
+    },
+    {
+      "id": "4397424-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 14pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 14pp"
+    },
+    {
+      "id": "4397424-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "4397424-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 12.5 pts, 9th of 35 centers"
+        }
+      ],
+      "reasonLine": "3/10 at this line · Averages 12.5 pts, 9th of 35 centers"
+    },
+    {
+      "id": "4251-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 19.0 pts, 6th of 61 forwards"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Averages 19.0 pts, 6th of 61 forwards"
+    },
+    {
+      "id": "4251-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 19.0 pts, 6th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 19.0 pts, 6th of 61 forwards"
+    },
+    {
+      "id": "4251-pts-15",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 19.0 pts, 6th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 19.0 pts, 6th of 61 forwards"
+    },
+    {
+      "id": "4251-pts-20",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        }
+      ],
+      "reasonLine": "5/10 at this line"
+    },
+    {
+      "id": "4251-pts-25",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4251-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "9/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 4.6 reb last 10 (season 5.0)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 15pp"
+        }
+      ],
+      "reasonLine": "9/10 at this line · Avg 4.6 reb last 10 (season 5.0) · Bookie disagreement: bookie higher by 15pp"
+    },
+    {
+      "id": "4251-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4251-ast-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "6/10 at this line"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 3.6 ast, 10th of 61 forwards"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "6/10 at this line · Averages 3.6 ast, 10th of 61 forwards · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "4251-ast-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 17pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 17pp"
+    },
+    {
+      "id": "4251-3pm-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "10/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.0)"
+        }
+      ],
+      "reasonLine": "10/10 at this line · Avg 3.2 3pm last 10 (season 3.0)"
+    },
+    {
+      "id": "4251-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "7/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.0)"
+        }
+      ],
+      "reasonLine": "7/10 at this line · Avg 3.2 3pm last 10 (season 3.0)"
+    },
+    {
+      "id": "4251-3pm-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 3.2 3pm last 10 (season 3.0)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 9pp"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Avg 3.2 3pm last 10 (season 3.0) · Bookie disagreement: model higher by 9pp"
+    },
+    {
+      "id": "4251-3pm-4",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 11pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 11pp"
+    },
+    {
+      "id": "4251-3pm-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: model higher by 10pp"
+        }
+      ],
+      "reasonLine": "4/10 at this line · Bookie disagreement: model higher by 10pp"
+    },
+    {
+      "id": "4251-q1reb-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "12/17 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 1.5 Q1 reb last 10"
+        }
+      ],
+      "reasonLine": "12/17 Q1 at line · Avg 1.5 Q1 reb last 10"
+    },
+    {
+      "id": "4251-q1reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "4/17 Q1 at line"
+        }
+      ],
+      "reasonLine": "4/17 Q1 at line"
+    },
+    {
+      "id": "4251-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 19.0 pts, 6th of 61 forwards"
+        }
+      ],
+      "reasonLine": "Averages 19.0 pts, 6th of 61 forwards"
+    },
+    {
+      "id": "4683689-pts-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 5.3 pts last 10 (season 5.2)"
+        }
+      ],
+      "reasonLine": "5/10 at this line · Avg 5.3 pts last 10 (season 5.2)"
+    },
+    {
+      "id": "4683689-pts-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "2/10 at this line"
+        }
+      ],
+      "reasonLine": "2/10 at this line"
+    },
+    {
+      "id": "4683689-3pm-2",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "3/10 at this line"
+        }
+      ],
+      "reasonLine": "3/10 at this line"
+    },
+    {
+      "id": "4351852-reb-3",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.1 reb last 10 (season 5.7)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · Avg 6.1 reb last 10 (season 5.7) · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4351852-reb-5",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "8/10 at this line"
+        },
+        {
+          "type": "avg",
+          "text": "Avg 6.1 reb last 10 (season 5.7)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 8/10 at this line · Avg 6.1 reb last 10 (season 5.7)"
+    },
+    {
+      "id": "4351852-reb-7",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "form",
+          "text": "5/10 at this line"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · 5/10 at this line · Bookie disagreement: bookie higher by 9pp"
+    },
+    {
+      "id": "4351852-reb-10",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        },
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 12pp"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1) · Bookie disagreement: bookie higher by 12pp"
+    },
+    {
+      "id": "4351852-reb-13",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+        }
+      ],
+      "reasonLine": "Pistons rank #6 in allowing reb to centers (avg. 13.1)"
+    },
+    {
+      "id": "4351852-dd-1",
+      "gameId": "401909452",
+      "reasons": [
+        {
+          "type": "price",
+          "text": "Bookie disagreement: bookie higher by 9pp"
+        }
+      ],
+      "reasonLine": "Bookie disagreement: bookie higher by 9pp"
+    }
+  ],
+  "reasonsFrozenFrom": {
+    "commit": "c43b406f5d7bd164aacf2ebf8854d107255bb715",
+    "committedAt": "2026-12-05T23:17:06Z",
+    "firstTipAt": "2026-12-06T00:30:00.000Z"
+  }
 }

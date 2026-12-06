@@ -1,7 +1,98 @@
 [
   {
-    "playerId": "3136195",
-    "playerName": "Karl-Anthony Towns",
+    "playerId": "4433192",
+    "playerName": "Tari Eason",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4871144",
+        "playerName": "Alperen Sengun",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Eason sits: Alperen Sengun 22.1 pts/game, 33 min"
+      },
+      {
+        "playerId": "3202",
+        "playerName": "Kevin Durant",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Eason sits: Kevin Durant 21.0 pts/game, 33 min"
+      },
+      {
+        "playerId": "4684740",
+        "playerName": "Amen Thompson",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Eason sits: Amen Thompson 17.0 pts/game, 33 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3907497",
+    "playerName": "Dejounte Murray",
+    "teamId": "21",
+    "teamName": "Phoenix Suns",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3136193",
+        "playerName": "Devin Booker",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Murray sits: Devin Booker 24.5 pts/game, 35 min"
+      },
+      {
+        "playerId": "3155526",
+        "playerName": "Dillon Brooks",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.09,
+        "evidence": "If Murray sits: Dillon Brooks 15.5 pts/game, 29 min"
+      },
+      {
+        "playerId": "4066383",
+        "playerName": "Miles Bridges",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.09,
+        "evidence": "If Murray sits: Miles Bridges 14.1 pts/game, 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4066328",
+    "playerName": "Jarrett Allen",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5023693",
+        "playerName": "Tyrese Proctor",
+        "rung": "pts 5+",
+        "fair": 1.32,
+        "evidence": "With Allen out, Proctor averages 5.3 reb and 25 min over 4 games (season 2.3)"
+      }
+    ]
+  },
+  {
+    "playerId": "3934719",
+    "playerName": "OG Anunoby",
     "teamId": "18",
     "teamName": "New York Knicks",
     "reasons": [
@@ -10,62 +101,43 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "3934672",
-        "playerName": "Jalen Brunson",
+        "playerId": "3062679",
+        "playerName": "Josh Hart",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Towns sits: Jalen Brunson 25.5 pts/game, 35 min"
-      },
-      {
-        "playerId": "3934719",
-        "playerName": "OG Anunoby",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.02,
-        "fair": 1.09,
-        "evidence": "If Towns sits: OG Anunoby 16.5 pts/game, 34 min"
-      },
-      {
-        "playerId": "3914044",
-        "playerName": "Landry Shamet",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Towns sits: Landry Shamet 11.4 pts/game, 28 min"
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.14,
+        "fair": 1.26,
+        "evidence": "With Anunoby out, Hart averages 8.8 ast and 36 min over 4 games (season 3.3)"
       }
     ]
   },
   {
-    "playerId": "3032976",
-    "playerName": "Rudy Gobert",
-    "teamId": "16",
-    "teamName": "Minnesota Timberwolves",
+    "playerId": "4066648",
+    "playerName": "Rui Hachimura",
+    "teamId": "12",
+    "teamName": "LA Clippers",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4397002",
-        "playerName": "Ayo Dosunmu",
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Gobert sits: Ayo Dosunmu 18.3 pts/game, 32 min"
+        "bookie": "TAB",
+        "price": 1.11,
+        "fair": 1.13,
+        "evidence": "With Hachimura out, Wagler averages 2.3 3pm and 27 min over 3 games (season 1.2)"
       },
       {
-        "playerId": "4431671",
-        "playerName": "Jaden McDaniels",
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
         "fair": 1.09,
-        "evidence": "If Gobert sits: Jaden McDaniels 17.9 pts/game, 34 min"
-      },
-      {
-        "playerId": "4433247",
-        "playerName": "Jonathan Kuminga",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.09,
-        "evidence": "If Gobert sits: Jonathan Kuminga 13.8 pts/game, 32 min"
+        "evidence": "Hachimura out: Lopez 3PA 2.3 (season 0.2), 24 min in 3 games without him"
       }
     ]
   },
@@ -144,73 +216,6 @@
     ]
   },
   {
-    "playerId": "4066648",
-    "playerName": "Rui Hachimura",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5254165",
-        "playerName": "Keaton Wagler",
-        "rung": "pts 5+",
-        "bookie": "TAB",
-        "price": 1.11,
-        "fair": 1.13,
-        "evidence": "With Hachimura out, Wagler averages 2.3 3pm and 27 min over 3 games (season 1.2)"
-      },
-      {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.03,
-        "fair": 1.09,
-        "evidence": "Hachimura out: Lopez 3PA 2.3 (season 0.2), 24 min in 3 games without him"
-      }
-    ]
-  },
-  {
-    "playerId": "4900671",
-    "playerName": "Ajay Mitchell",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278073",
-        "playerName": "Shai Gilgeous-Alexander",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Mitchell sits: Shai Gilgeous-Alexander 32.0 pts/game, 34 min"
-      },
-      {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.09,
-        "evidence": "If Mitchell sits: Jared McCain 13.6 pts/game, 28 min"
-      },
-      {
-        "playerId": "5174983",
-        "playerName": "Aday Mara",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.22,
-        "fair": 1.14,
-        "evidence": "If Mitchell sits: Aday Mara 10.3 pts/game, 23 min"
-      }
-    ]
-  },
-  {
     "playerId": "3907498",
     "playerName": "Matisse Thybulle",
     "teamId": "13",
@@ -242,6 +247,41 @@
         "price": 1.03,
         "fair": 1.09,
         "evidence": "If Thybulle sits: Walker Kessler 13.3 pts/game, 32 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4397014",
+    "playerName": "Quentin Grimes",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3945274",
+        "playerName": "Luka Doncic",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Grimes sits: Luka Doncic 36.3 pts/game, 36 min"
+      },
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Grimes sits: Austin Reaves 23.8 pts/game, 36 min"
+      },
+      {
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
+        "fair": 1.09,
+        "evidence": "If Grimes sits: Walker Kessler 13.3 pts/game, 32 min"
       }
     ]
   }
