@@ -43,7 +43,7 @@ import { slateMatchupAbbrev } from "@lib/team-abbrev";
 import { formatLiveGameScoreboardLine } from "@lib/live-game-status";
 import { officialStakeUnits } from "@lib/pricing-config";
 import { tierCardShellClass } from "@lib/tier-materials";
-import { cardTierForLegs, normalizeCardTier } from "@lib/card-tier";
+import { cardShellTierForLegs } from "@lib/card-tier";
 
 interface Props {
   multi: MultiBet;
@@ -310,8 +310,7 @@ export function MultiCard({
   }, [fallbackOpen, fallbackBlob, shareBlob]);
 
   const displayCardTier =
-    normalizeCardTier(multi.cardTier) ??
-    (legs.length && legBookie ? cardTierForLegs(legs, legBookie) : null);
+    legs.length && legBookie ? cardShellTierForLegs(legs, legBookie) : null;
 
   return (
     <section

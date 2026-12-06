@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { cardTierFromLegTiers, roundTierAverage } from "../lib/card-tier";
+import {
+  cardShellTierFromLegTiers,
+  cardTierFromLegTiers,
+  roundTierAverage,
+} from "../lib/card-tier";
 import type { LegTier } from "../lib/leg-tier";
 
 describe("card-tier averaging", () => {
@@ -21,5 +25,20 @@ describe("card-tier averaging", () => {
 
   it("all none legs → no card tier", () => {
     expect(cardTierFromLegTiers(["none", "none"])).toBeNull();
+  });
+});
+
+describe("card shell tier", () => {
+  it("Radiant×2 + Diamond → Diamond (minimum tier)", () => {
+    const tiers: LegTier[] = ["radiant", "radiant", "diamond"];
+    expect(cardShellTierFromLegTiers(tiers)).toBe("diamond");
+  });
+
+  it("Radiant + none → neutral shell", () => {
+    expect(cardShellTierFromLegTiers(["radiant", "none"])).toBeNull();
+  });
+
+  it("all Radiant → Radiant shell", () => {
+    expect(cardShellTierFromLegTiers(["radiant", "radiant"])).toBe("radiant");
   });
 });

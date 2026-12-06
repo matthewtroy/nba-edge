@@ -109,27 +109,6 @@ export function LegSheetStats({
         </section>
       ) : null}
 
-      {showTables && view.splits.length > 0 ? (
-        <section className={SECTION_CARD} data-testid="leg-sheet-stats-splits">
-          <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
-            Averages
-          </p>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3">
-            {view.splits.map((row) => (
-              <div key={row.key} className="min-w-0">
-                <p className="text-[10px] text-white/40 uppercase tracking-wide">{row.label}</p>
-                <p className="text-sm tabular-nums text-white/80 font-medium">
-                  {row.value != null ? formatLegSheetStat(row.value) : "—"}
-                  {row.sample != null ? (
-                    <span className="text-[10px] text-white/35 font-normal ml-1">n={row.sample}</span>
-                  ) : null}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       {showTables && view.boxScores.length > 0 && view.columns.length > 0 ? (
         <section className={SECTION_CARD} data-testid="leg-sheet-box-table">
           <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">

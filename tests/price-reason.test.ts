@@ -69,7 +69,7 @@ describe("price reason", () => {
     expect(after.probability).toBe(before.probability);
   });
 
-  it("shows price reason last on leg row", () => {
+  it("omits price reason from leg row (edge badge under odds only)", () => {
     const leg = baseLeg({
       bookiePrices: {
         Sportsbet: 11.5,
@@ -81,9 +81,13 @@ describe("price reason", () => {
         { type: "form", text: "7/10 at this line" },
         { type: "avg", text: "Avg 12.4 pts last 10" },
         { type: "price", text: "20% better price than any other bookie" },
+        { type: "price", text: "-15.6% vs fair" },
       ],
     });
-    const lines = legRowReasonLines(leg);
-    expect(lines[lines.length - 1]?.text).toMatch(/better price than any other bookie/);
+    const joined = legRowReasonLines(leg)
+      .map((l) => l.text)
+      .join(" ");
+    expect(joined).not.toMatch(/better price than any other bookie/);
+    expect(joined).not.toMatch(/vs fair/i);
   });
 });

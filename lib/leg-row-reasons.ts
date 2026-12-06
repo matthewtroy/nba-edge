@@ -12,15 +12,12 @@ export function legRowReasonLines(
   const snap = frozen?.get(leg.id);
   const src = snap?.reasons ?? leg.reasons ?? [];
   const normalized = normalizeLegReasons(src);
-  const priceLines = normalized.filter((r) => r.type === "price");
   const factual = normalized.filter((r) => r.type !== "price");
-  const maxFactual = priceLines.length ? 2 : 3;
   const filled = backfillDisplayReasons(
     leg,
-    gateLegReasons(factual, leg.market, maxFactual, leg.line)
+    gateLegReasons(factual, leg.market, 3, leg.line)
   );
-  const withPrice = priceLines.length ? [...filled, ...priceLines.slice(0, 1)] : filled;
-  const texts = reasonTexts(withPrice);
+  const texts = reasonTexts(filled);
   const seen = new Set<string>();
   const out: string[] = [];
   for (const t of texts) {

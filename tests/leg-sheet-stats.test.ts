@@ -155,6 +155,7 @@ describe("leg sheet stats UI source", () => {
     expect(legSheet).toContain("leg-sheet-panel-390");
     expect(statsUi).toContain("leg-sheet-last10");
     expect(statsUi).toContain("leg-sheet-box-table");
-    expect(statsUi).toContain("leg-sheet-stats-splits");
+    expect(statsUi).not.toContain("leg-sheet-stats-splits");
+    expect(statsUi).not.toMatch(/\bAverages\b/);
   });
 });

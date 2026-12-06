@@ -5,6 +5,7 @@ import {
   LEG_TIER_POINTS,
   TIER_RANK,
   classifyLegTierForBuilder,
+  normalizeLegTier,
 } from "./leg-tier.js";
 
 export type CardTier = Exclude<LegTier, "none">;
@@ -47,6 +48,22 @@ export function cardTierFromLegTiers(tiers: LegTier[]): CardTier | null {
   return POINTS_TO_CARD[Math.min(4, points)] ?? null;
 }
 
+/** Card border/glow: min leg tier when all legs tiered; neutral when any leg is untiered. */
+export function cardShellTierFromLegTiers(tiers: LegTier[]): CardTier | null {
+  if (!tiers.length) return null;
+  if (tiers.some((t) => t === "none")) return null;
+  let minRank = Infinity;
+  let minTier: CardTier | null = null;
+  for (const t of tiers) {
+    const rank = TIER_RANK[t];
+    if (rank < minRank) {
+      minRank = rank;
+      minTier = t as CardTier;
+    }
+  }
+  return minTier;
+}
+
 export function cardTierForLegs(
   legs: PickLeg[],
   bookie: string,
@@ -56,6 +73,20 @@ export function cardTierForLegs(
     (leg) => tierByLegId?.get(leg.id) ?? classifyLegTierForBuilder(leg, bookie)
   );
   return cardTierFromLegTiers(tiers);
+}
+
+export function cardShellTierForLegs(
+  legs: PickLeg[],
+  bookie: string,
+  tierByLegId?: Map<string, LegTier>
+): CardTier | null {
+  const tiers = legs.map((leg) => {
+    const fromMap = tierByLegId?.get(leg.id);
+    if (fromMap !== undefined) return fromMap;
+    if (leg.legTier) return normalizeLegTier(leg.legTier);
+    return classifyLegTierForBuilder(leg, bookie);
+  });
+  return cardShellTierFromLegTiers(tiers);
 }
 
 export function compareCardTiers(a: CardTier | null | undefined, b: CardTier | null | undefined): number {

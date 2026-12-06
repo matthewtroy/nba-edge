@@ -30,7 +30,6 @@ import {
 import { formatBestLineForPicks } from "@lib/best-line-bookie";
 import { BestLineBookieChip } from "./BestLineBookieChip";
 import { LegLiveGameStatus } from "./LegLiveGameStatus";
-import { PriceVsFairLine } from "./PriceVsFairLine";
 
 interface Props {
   leg: PickLeg;
@@ -169,7 +168,6 @@ export function PickLegRow({
             })}
           </ul>
         )}
-        {!pricesPending ? <PriceVsFairLine price={price ?? leg.bestPrice} fair={leg.fairPrice} /> : null}
         <LegRowMeta ticks={ticks} injuryStatus={injStatus}>
           {badgeLabels.map((t) => (
             <LegBadge

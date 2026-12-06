@@ -30,7 +30,6 @@ import { LegLiveGameStatus } from "./LegLiveGameStatus";
 import type { LegSheetOpenContext } from "@lib/leg-sheet-open";
 import type { OfficialLegSnapshot } from "@lib/official-card-time";
 import type { ClvStoreFile } from "@lib/clv-store";
-import { PriceVsFairLine } from "./PriceVsFairLine";
 import { formatPriceVsFair } from "@lib/price-vs-fair";
 
 interface Props {
@@ -172,7 +171,6 @@ export function MultiLegRow({
             })}
           </ul>
         )}
-        <PriceVsFairLine price={price} fair={leg.fairPrice} />
         <LegRowMeta ticks={ticks} injuryStatus={injStatus}>
           {badgeLabels.map((t) => (
             <LegBadge

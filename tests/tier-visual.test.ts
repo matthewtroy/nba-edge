@@ -195,10 +195,14 @@ describe("tier viewer UI", () => {
       requestAnimationFrame(() => resolve());
     });
 
-    const section = host.querySelector("[data-card-tier]");
-    expect(section?.getAttribute("data-card-tier")).toBeTruthy();
-    expect(section?.className).toMatch(/tier-card-shell--/);
+    const section = host.querySelector("section");
     expect(section?.hasAttribute("data-tier-static")).toBe(true);
+    const cardTier = section?.getAttribute("data-card-tier");
+    if (cardTier) {
+      expect(section?.className).toMatch(/tier-card-shell--/);
+    } else {
+      expect(section?.className ?? "").not.toMatch(/tier-card-shell--/);
+    }
     hostTextExcludesTierWords(host.textContent ?? "");
 
     root.unmount();
