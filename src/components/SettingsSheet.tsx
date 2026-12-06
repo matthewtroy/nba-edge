@@ -2,7 +2,11 @@ import type { AppSettings, NotificationPrefs } from "@lib/types";
 import { FEED_BOOKIES } from "@lib/card-bookie";
 import { bookieShortDisplayName } from "@lib/bookie-display";
 import { NOTIFY_TYPES } from "@lib/notify-events";
-import { defaultNotificationPrefs, usePushNotifications } from "../hooks/usePushNotifications";
+import {
+  defaultNotificationPrefs,
+  PUSH_STATUS_LABELS,
+  usePushNotifications,
+} from "../hooks/usePushNotifications";
 import { createPortal } from "react-dom";
 import { OVERLAY_Z } from "@lib/overlay-z-index";
 
@@ -15,12 +19,10 @@ interface Props {
 }
 
 const TYPE_LABELS: Record<string, string> = {
-  [NOTIFY_TYPES.INJURY_WORSEN]: "Injury status changes",
-  [NOTIFY_TYPES.INJURY_NEW]: "New on injury report",
+  [NOTIFY_TYPES.INJURY_DOWNGRADE]: "Injury downgrades (rotation + beneficiaries)",
+  [NOTIFY_TYPES.NEW_STRONG_ANGLE]: "New strong angle legs priced",
+  [NOTIFY_TYPES.CARD_ALERT]: "Card leg alerts (late news)",
   [NOTIFY_TYPES.OFFICIAL_CARD]: "Official card published",
-  [NOTIFY_TYPES.INJURY_SINCE_CARD]: "Injury since card lock",
-  [NOTIFY_TYPES.EVENING_PUBLISH]: "Evening card ready",
-  [NOTIFY_TYPES.QUIET_DIGEST]: "Quiet hours digest",
 };
 
 const QUIET_SLOTS = Array.from({ length: 96 }, (_, i) => {
@@ -43,6 +45,8 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
 
   if (typeof document === "undefined") return null;
 
+  const statusLine = PUSH_STATUS_LABELS[push.status];
+
   return createPortal(
     <div
       className="fixed inset-0 bg-black/60 flex justify-end pointer-events-auto"
@@ -56,13 +60,22 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
         <h2 className="text-lg font-semibold mb-4">Settings</h2>
 
         <h3 className="text-sm font-medium text-white/90 mb-2">Notifications</h3>
+        <p
+          className={`text-xs mb-3 ${
+            push.status === "subscribed" ? "text-emerald-400/90" : "text-amber-300/90"
+          }`}
+        >
+          {statusLine}
+        </p>
         <button
           type="button"
           className="w-full mb-3 py-2.5 rounded-lg bg-accent-high/25 text-sm font-medium"
           disabled={push.busy || !userId}
           onClick={() => void push.subscribe().then((ok) => ok && setPrefs({ enabled: true }))}
         >
-          {prefs.enabled ? "Notifications on — tap to refresh device" : "Enable notifications"}
+          {prefs.enabled && push.status === "subscribed"
+            ? "Notifications on — tap to refresh device"
+            : "Enable notifications"}
         </button>
         {push.hint ? <p className="text-xs text-white/50 mb-4">{push.hint}</p> : null}
 
@@ -88,11 +101,20 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
           </label>
         ))}
 
-        <p className="text-xs text-white/50 mt-4 mb-2">Quiet hours (15-minute steps, Sydney)</p>
+        <label className="flex items-center gap-2 mb-2 mt-4 text-sm">
+          <input
+            type="checkbox"
+            checked={prefs.quietHoursEnabled === true}
+            onChange={(e) => setPrefs({ quietHoursEnabled: e.target.checked })}
+          />
+          Quiet hours (off by default)
+        </label>
+        <p className="text-xs text-white/50 mb-2">Window (15-minute steps, Sydney)</p>
         <div className="flex gap-2 mb-6">
           <select
             value={prefs.quietHoursStart}
-            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm"
+            disabled={prefs.quietHoursEnabled !== true}
+            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm disabled:opacity-40"
             onChange={(e) => setPrefs({ quietHoursStart: e.target.value })}
           >
             {QUIET_SLOTS.map((s) => (
@@ -103,7 +125,8 @@ export function SettingsSheet({ open, settings, onChange, onClose, userId }: Pro
           </select>
           <select
             value={prefs.quietHoursEnd}
-            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm"
+            disabled={prefs.quietHoursEnabled !== true}
+            className="flex-1 bg-surface border border-white/10 rounded-lg px-2 py-2 text-sm disabled:opacity-40"
             onChange={(e) => setPrefs({ quietHoursEnd: e.target.value })}
           >
             {QUIET_SLOTS.map((s) => (

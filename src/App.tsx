@@ -86,6 +86,12 @@ export default function App() {
   );
   const { settings, setSettings } = useSettings();
   const [tab, setTab] = useState<Tab>("today");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("tab");
+    if (q === "today" || q === "picks" || q === "games" || q === "injuries" || q === "results") {
+      setTab(q);
+    }
+  }, []);
   const { count: injuriesUnseenCount, highlightByKey: injuriesUnseenByKey } =
     useInjuriesTabUnseen({
       today: injuriesTodayData,

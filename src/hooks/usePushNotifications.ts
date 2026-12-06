@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { NotificationPrefs } from "@lib/types";
 import { DEFAULT_NOTIFY_PREFS, NOTIFY_TYPES } from "@lib/notify-events";
 import { getSupabaseBrowserClient, supabaseConfigured } from "../lib/supabase-browser";
@@ -12,9 +12,19 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
   return out;
 }
 
+export type PushAlertStatus =
+  | "not_signed_in"
+  | "missing_vapid"
+  | "unsupported"
+  | "iphone_add_to_home"
+  | "permission_denied"
+  | "subscribed"
+  | "not_subscribed";
+
 export function defaultNotificationPrefs(): NotificationPrefs {
   return {
     enabled: DEFAULT_NOTIFY_PREFS.enabled,
+    quietHoursEnabled: DEFAULT_NOTIFY_PREFS.quietHoursEnabled,
     types: { ...DEFAULT_NOTIFY_PREFS.types },
     quietHoursStart: DEFAULT_NOTIFY_PREFS.quietHoursStart,
     quietHoursEnd: DEFAULT_NOTIFY_PREFS.quietHoursEnd,
@@ -22,19 +32,57 @@ export function defaultNotificationPrefs(): NotificationPrefs {
   };
 }
 
+function detectIosHomeScreen(): boolean {
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) &&
+    (navigator as Navigator & { standalone?: boolean }).standalone !== true
+  );
+}
+
 export function usePushNotifications(userId: string | undefined, prefs: NotificationPrefs) {
   const [busy, setBusy] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+  const [status, setStatus] = useState<PushAlertStatus>("not_signed_in");
+
+  useEffect(() => {
+    if (!userId) {
+      setStatus("not_signed_in");
+      return;
+    }
+    const vapid = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
+    if (!vapid?.trim()) {
+      setStatus("missing_vapid");
+      return;
+    }
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+      setStatus("unsupported");
+      return;
+    }
+    if (detectIosHomeScreen()) {
+      setStatus("iphone_add_to_home");
+      return;
+    }
+    if (Notification.permission === "denied") {
+      setStatus("permission_denied");
+      return;
+    }
+    void navigator.serviceWorker?.ready
+      ?.then((reg) => reg.pushManager.getSubscription())
+      .then((sub) => setStatus(sub ? "subscribed" : "not_subscribed"))
+      .catch(() => setStatus("not_subscribed"));
+  }, [userId]);
 
   const subscribe = useCallback(async () => {
     if (!userId || !supabaseConfigured()) return false;
     const vapid = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
     if (!vapid?.trim()) {
       setHint("Push is not configured on this build.");
+      setStatus("missing_vapid");
       return false;
     }
     if (!("Notification" in window) || !("serviceWorker" in navigator)) {
       setHint("This browser does not support web push.");
+      setStatus("unsupported");
       return false;
     }
     setBusy(true);
@@ -43,6 +91,7 @@ export function usePushNotifications(userId: string | undefined, prefs: Notifica
       if (perm === "default") perm = await Notification.requestPermission();
       if (perm !== "granted") {
         setHint("Allow notifications in browser settings to enable alerts.");
+        setStatus("permission_denied");
         return false;
       }
       const reg = await navigator.serviceWorker.ready;
@@ -67,10 +116,8 @@ export function usePushNotifications(userId: string | undefined, prefs: Notifica
         setHint(error.message);
         return false;
       }
-      const ios =
-        /iPhone|iPad|iPod/.test(navigator.userAgent) &&
-        (navigator as Navigator & { standalone?: boolean }).standalone !== true;
-      if (ios) {
+      setStatus(detectIosHomeScreen() ? "iphone_add_to_home" : "subscribed");
+      if (detectIosHomeScreen()) {
         setHint("On iPhone: Share → Add to Home Screen, then open NBA Edge from the icon.");
       } else {
         setHint("Notifications enabled.");
@@ -97,5 +144,15 @@ export function usePushNotifications(userId: string | undefined, prefs: Notifica
     [userId]
   );
 
-  return { subscribe, syncPrefs, busy, hint, types: NOTIFY_TYPES };
+  return { subscribe, syncPrefs, busy, hint, status, types: NOTIFY_TYPES };
 }
+
+export const PUSH_STATUS_LABELS: Record<PushAlertStatus, string> = {
+  not_signed_in: "Sign in to enable phone alerts.",
+  missing_vapid: "Push is not configured on this build (missing VAPID public key).",
+  unsupported: "This browser does not support web push.",
+  iphone_add_to_home: "iPhone: add NBA Edge to your Home Screen for push alerts.",
+  permission_denied: "Notifications blocked — allow them in browser settings.",
+  subscribed: "Push alerts are active on this device.",
+  not_subscribed: "Tap below to subscribe this device.",
+};

@@ -46,10 +46,14 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = event.notification.data?.url || "/nba-edge/";
+  const raw = event.notification.data?.url || "/nba-edge/";
+  const url = raw.startsWith("http") ? raw : new URL(raw, self.location.origin).href;
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) {
+        if (c.url.includes("/nba-edge") && "navigate" in c) {
+          return c.navigate(url).then(() => c.focus());
+        }
         if (c.url.includes("/nba-edge") && "focus" in c) return c.focus();
       }
       if (self.clients.openWindow) return self.clients.openWindow(url);

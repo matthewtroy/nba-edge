@@ -381,6 +381,8 @@ export interface PlayerProfile {
 export interface NotificationPrefs {
   enabled: boolean;
   types: Record<string, boolean>;
+  /** When false, quiet-hour window is ignored entirely. */
+  quietHoursEnabled?: boolean;
   quietHoursStart: string;
   quietHoursEnd: string;
   timezone: string;

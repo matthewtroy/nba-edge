@@ -1,6 +1,6 @@
 -- NBA Edge — web push subscriptions (project ref dzikozvlfrvsstkhzkzj)
 -- Applied via Supabase GitHub integration on push to main; do not db push from agents.
--- Default prefs (client / notify.ts): enabled true; types 1,2,3,4,5,5b true;
+-- Default prefs (client / notify.ts): enabled true; types 1–4 true; quietHoursEnabled false;
 --   quietHoursStart 23:00, quietHoursEnd 07:00, timezone Australia/Sydney (15-min steps).
 
 begin;

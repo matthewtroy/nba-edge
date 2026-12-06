@@ -3,27 +3,34 @@ import path from "path";
 import { fileURLToPath } from "url";
 import webpush from "web-push";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { InjuryEntry, SlateGame } from "../lib/types.js";
+import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types.js";
 import { injuryStaleAlert, INJURY_STALE_MS } from "../lib/injury-stale-alert.js";
 import {
   DEFAULT_NOTIFY_PREFS,
   NOTIFY_TYPES,
   emptyNotifyState,
+  migrateNotifyState,
   type NotifyStateFile,
   type PushSubscriptionRow,
 } from "../lib/notify-events.js";
 import { inQuietHours } from "../lib/notify-quiet-hours.js";
-import { injuriesByPlayerId } from "../lib/player-eligibility.js";
-import { playerPlayedLastTeamGame } from "../lib/injury-status-meta.js";
-import { loadGameLogCache } from "../lib/game-log-cache.js";
-import { teamGamesChronological } from "../lib/teammate-log-absence.js";
-import { loadOfficialCard } from "../lib/official-card.js";
 import { slateDataDir } from "../lib/data-index.js";
 import { loadDataIndexFile } from "../lib/index-guard.js";
 import { scoutAlertCandidates, formatScoutAlertBody, scoutAlertRunId } from "../lib/scout-alert.js";
 import { DRAFT_PLAYBOOK_FILE } from "../lib/draft-card-file.js";
-import type { PickLeg } from "../lib/types.js";
 import type { DraftPlaybookFile } from "../lib/draft-card-file.js";
+import { loadOfficialCard } from "../lib/official-card.js";
+import { loadGameLogCache } from "../lib/game-log-cache.js";
+import {
+  buildCardAlertPushes,
+  buildInjuryDowngradePushes,
+  buildNewAnglePushes,
+  buildOfficialCardPush,
+  markNotifyDedup,
+  notifyDedupSent,
+  pushSubscriptionStale,
+  type NotifyPushPayload,
+} from "../lib/notify-triggers.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -61,12 +68,11 @@ function loadNotifyState(): NotifyStateFile {
   const p = path.join(outDir, STATE_FILE);
   if (!fs.existsSync(p)) return emptyNotifyState(new Date());
   try {
-    const raw = JSON.parse(fs.readFileSync(p, "utf8")) as NotifyStateFile;
-    if (raw?.version === 1) return raw;
+    const raw = JSON.parse(fs.readFileSync(p, "utf8"));
+    return migrateNotifyState(raw, new Date());
   } catch {
-    /* corrupt */
+    return emptyNotifyState(new Date());
   }
-  return emptyNotifyState(new Date());
 }
 
 function writeNotifyState(state: NotifyStateFile): void {
@@ -75,49 +81,38 @@ function writeNotifyState(state: NotifyStateFile): void {
   fs.writeFileSync(path.join(outDir, STATE_FILE), `${JSON.stringify(state, null, 2)}\n`);
 }
 
-function userPrefs(row: PushSubscriptionRow): typeof DEFAULT_NOTIFY_PREFS {
+function userPrefs(row: PushSubscriptionRow): typeof DEFAULT_NOTIFY_PREFS & {
+  quietHoursEnabled: boolean;
+  adminDevice?: boolean;
+} {
   const raw = row.prefs ?? {};
   return {
     ...DEFAULT_NOTIFY_PREFS,
     ...raw,
+    quietHoursEnabled: raw.quietHoursEnabled === true,
     types: { ...DEFAULT_NOTIFY_PREFS.types, ...(raw.types as Record<string, boolean>) },
+    adminDevice: raw.adminDevice === true,
   };
 }
 
-function alreadySent(state: NotifyStateFile, userId: string, typeId: string, runId: string): boolean {
-  return state.lastSent[userId]?.[typeId] === runId;
+function loadSlateInjuries(date: string): InjuryEntry[] {
+  const curPath = path.join(slateDataDir(outDir, date), "injuries.json");
+  if (!fs.existsSync(curPath)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(curPath, "utf8")) as InjuryEntry[];
+  } catch {
+    return [];
+  }
 }
 
-function markSent(state: NotifyStateFile, userId: string, typeId: string, runId: string): void {
-  const row = state.lastSent[userId] ?? {};
-  row[typeId] = runId;
-  state.lastSent[userId] = row;
-}
-
-function statusRank(s: string): number {
-  if (s === "Out") return 4;
-  if (s === "Doubtful") return 3;
-  if (s === "Questionable") return 2;
-  if (s === "Probable") return 1;
-  return 0;
-}
-
-interface PendingPush {
-  userId: string;
-  typeId: string;
-  title: string;
-  body: string;
-  tag: string;
-  url?: string;
-}
-
-function loadSlateInjuries(date: string): { current: InjuryEntry[]; prior: InjuryEntry[] } {
-  const dir = slateDataDir(outDir, date);
-  const curPath = path.join(dir, "injuries.json");
-  const current = fs.existsSync(curPath)
-    ? (JSON.parse(fs.readFileSync(curPath, "utf8")) as InjuryEntry[])
-    : [];
-  return { current, prior: [] };
+function loadSlatePicks(date: string): PickLeg[] {
+  const p = path.join(slateDataDir(outDir, date), "picks.json");
+  if (!fs.existsSync(p)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf8")) as PickLeg[];
+  } catch {
+    return [];
+  }
 }
 
 function loadSlateGames(date: string): SlateGame[] {
@@ -130,49 +125,86 @@ function loadSlateGames(date: string): SlateGame[] {
   }
 }
 
-function buildInjuryEvents(
-  slateDate: string,
-  now: Date
-): { type2: string[]; type1: string[]; type4: string[] } {
-  const { current } = loadSlateInjuries(slateDate);
+function loadSlateMultis(date: string) {
+  const p = path.join(slateDataDir(outDir, date), "multis.json");
+  if (!fs.existsSync(p)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(p, "utf8")) as { bets?: unknown[] };
+    return (raw.bets ?? []) as import("../lib/types.js").MultiBet[];
+  } catch {
+    return [];
+  }
+}
+
+function collectGlobalPushes(
+  state: NotifyStateFile,
+  slateDate: string | undefined,
+  opts: RunNotifyOpts
+): NotifyPushPayload[] {
+  if (!slateDate) return [];
+  const current = loadSlateInjuries(slateDate);
+  const picks = loadSlatePicks(slateDate);
   const official = loadOfficialCard(slateDataDir(outDir, slateDate));
-  const locked = official?.injuries ?? [];
-  const lockedMap = injuriesByPlayerId(locked);
   const cache = loadGameLogCache(outDir);
-  const teamIds = new Set(current.map((i) => i.teamId));
-  const teamPlayerIds = new Map<string, string[]>();
-  for (const [pid, row] of Object.entries(cache)) {
-    const teamId = row.logs?.find((g) => g.teamId)?.teamId;
-    if (!teamId || !teamIds.has(teamId)) continue;
-    const arr = teamPlayerIds.get(teamId) ?? [];
-    if (!arr.includes(pid)) arr.push(pid);
-    teamPlayerIds.set(teamId, arr);
+  const logsByPlayer = new Map(
+    Object.entries(cache).map(([id, row]) => [id, row.logs] as const)
+  );
+
+  const pushes: NotifyPushPayload[] = [];
+
+  pushes.push(
+    ...buildInjuryDowngradePushes({
+      slateDate,
+      priorByPlayer: state.injuryStatusByPlayer,
+      current,
+      picks,
+      logsByPlayer,
+    })
+  );
+
+  const angle = buildNewAnglePushes({
+    slateDate,
+    picks,
+    injuries: current,
+    seenLegIds: new Set(state.seenAngleLegIds),
+  });
+  pushes.push(...angle.pushes);
+  state.seenAngleLegIds = [...new Set([...state.seenAngleLegIds, ...angle.newSeen])];
+
+  if (official?.publishedAt && official.injuries?.length) {
+    const cardLegIds = new Set<string>();
+    for (const m of official.multis ?? []) {
+      for (const id of m.legs) cardLegIds.add(id);
+    }
+    const cardLegs = picks.filter((p) => cardLegIds.has(p.id));
+    pushes.push(
+      ...buildCardAlertPushes({
+        slateDate,
+        locked: official.injuries,
+        current,
+        cardLegs,
+      })
+    );
   }
 
-  const type1: string[] = [];
-  const type2: string[] = [];
-  const type4: string[] = [];
-
-  for (const inj of current) {
-    const lockedRow = lockedMap.get(inj.playerId);
-    if (!lockedRow) {
-      const logs = cache[inj.playerId]?.logs;
-      const teamGames = teamGamesChronological(
-        new Map(Object.entries(cache).map(([k, v]) => [k, v.logs])),
-        teamPlayerIds.get(inj.teamId) ?? []
-      );
-      if (playerPlayedLastTeamGame(logs, teamGames) && statusRank(inj.status) >= 2) {
-        type2.push(`${inj.playerName} — ${inj.status} (new on report)`);
-      }
-      continue;
-    }
-    if (statusRank(inj.status) > statusRank(lockedRow.status)) {
-      type4.push(`${inj.playerName}: ${lockedRow.status} → ${inj.status}`);
-    } else if (statusRank(inj.status) > statusRank("Available")) {
-      type1.push(`${inj.playerName}: ${inj.status}`);
-    }
+  if (
+    opts.source === "pipeline" &&
+    !opts.injuryOnly &&
+    process.env.PIPELINE_EVENING_PRIMARY === "1" &&
+    official?.publishedAt
+  ) {
+    const cardPush = buildOfficialCardPush({
+      slateDate,
+      multis: loadSlateMultis(slateDate),
+    });
+    if (cardPush) pushes.push(cardPush);
   }
-  return { type1, type2, type4 };
+
+  const nextSnapshot: Record<string, string> = { ...state.injuryStatusByPlayer };
+  for (const inj of current) nextSnapshot[inj.playerId] = inj.status;
+  state.injuryStatusByPlayer = nextSnapshot;
+
+  return pushes;
 }
 
 export interface RunNotifyOpts {
@@ -195,19 +227,19 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
   }
 
   const now = new Date();
-  const runId = now.toISOString().slice(0, 16);
   const state = loadNotifyState();
   const index = loadDataIndexFile(outDir);
   const slateDate =
     index?.dates?.find((d) => d.status === "official")?.date ??
     index?.dates?.[0]?.date ??
     index?.nextSlateDate;
-  const events = slateDate ? buildInjuryEvents(slateDate, now) : { type1: [], type2: [], type4: [] };
+
+  const globalPushes = collectGlobalPushes(state, slateDate, opts);
 
   let staleAlertBody: string | undefined;
   let stalePeriodKey: string | undefined;
   if (slateDate) {
-    const { current } = loadSlateInjuries(slateDate);
+    const current = loadSlateInjuries(slateDate);
     const slate = loadSlateGames(slateDate);
     const metaPath = path.join(slateDataDir(outDir, slateDate), "meta.json");
     let metaUpdated: string | undefined;
@@ -245,84 +277,37 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
     }
   }
 
-  const pending: PendingPush[] = [];
-  const officialPublished =
-    opts.source === "pipeline" &&
-    !opts.injuryOnly &&
-    process.env.PIPELINE_EVENING_PRIMARY === "1";
+  const pending: (NotifyPushPayload & { userId: string })[] = [];
 
   for (const row of subs as PushSubscriptionRow[]) {
     const prefs = userPrefs(row);
     if (!prefs.enabled) continue;
-    const quiet = inQuietHours(
-      now,
-      prefs.quietHoursStart,
-      prefs.quietHoursEnd,
-      prefs.timezone
-    );
+    const quiet =
+      prefs.quietHoursEnabled &&
+      inQuietHours(now, prefs.quietHoursStart, prefs.quietHoursEnd, prefs.timezone);
 
-    const queue = (typeId: string, title: string, body: string, tag: string) => {
-      if (!prefs.types[typeId]) return;
-      if (alreadySent(state, row.user_id, typeId, runId)) return;
-      if (quiet && typeId !== NOTIFY_TYPES.QUIET_DIGEST) {
+    const queue = (msg: NotifyPushPayload) => {
+      if (!prefs.types[msg.typeId]) return;
+      if (notifyDedupSent(state, row.user_id, msg.dedupKey)) return;
+      if (quiet && msg.typeId !== NOTIFY_TYPES.QUIET_DIGEST) {
         const digest = state.quietDigest[row.user_id] ?? [];
-        digest.push(`${title}: ${body}`);
+        digest.push(`${msg.title}: ${msg.body}`);
         state.quietDigest[row.user_id] = digest.slice(-20);
         return;
       }
-      pending.push({ userId: row.user_id, typeId, title, body, tag });
-      markSent(state, row.user_id, typeId, runId);
+      pending.push({ ...msg, userId: row.user_id });
+      markNotifyDedup(state, row.user_id, msg.dedupKey, now.toISOString());
     };
 
-    if (prefs.types[NOTIFY_TYPES.INJURY_WORSEN] && events.type1[0]) {
-      queue(
-        NOTIFY_TYPES.INJURY_WORSEN,
-        "Injury update",
-        events.type1.slice(0, 3).join(" · "),
-        `injury-worsen-${slateDate}`
-      );
-    }
-    if (prefs.types[NOTIFY_TYPES.INJURY_NEW] && events.type2[0]) {
-      queue(
-        NOTIFY_TYPES.INJURY_NEW,
-        "New injury report",
-        events.type2.slice(0, 3).join(" · "),
-        `injury-new-${slateDate}`
-      );
-    }
-    if (
-      prefs.types[NOTIFY_TYPES.INJURY_SINCE_CARD] &&
-      events.type4[0] &&
-      !events.type1.length
-    ) {
-      queue(
-        NOTIFY_TYPES.INJURY_SINCE_CARD,
-        "Injury since card",
-        events.type4.slice(0, 3).join(" · "),
-        `injury-card-${slateDate}`
-      );
-    } else if (prefs.types[NOTIFY_TYPES.INJURY_SINCE_CARD] && events.type4[0]) {
-      /* dedupe with type 1 — skip type 4 when type 1 fires for same run */
-    }
-    if (officialPublished && prefs.types[NOTIFY_TYPES.EVENING_PUBLISH]) {
-      queue(
-        NOTIFY_TYPES.EVENING_PUBLISH,
-        "Tonight's card",
-        "Official card refresh is live",
-        `evening-${slateDate}`
-      );
-    }
-    if (officialPublished && prefs.types[NOTIFY_TYPES.OFFICIAL_CARD]) {
-      queue(NOTIFY_TYPES.OFFICIAL_CARD, "Official card", "Published for tonight", `card-${slateDate}`);
-    }
+    for (const msg of globalPushes) queue(msg);
 
     const adminDevice = prefs.adminDevice === true;
-    if (adminDevice && scoutAlerts.length) {
+    if (adminDevice && scoutAlerts.length && slateDate) {
       for (const c of scoutAlerts.slice(0, 3)) {
-        const tag = scoutAlertRunId(c.legId, slateDate ?? runId);
+        const dedupKey = scoutAlertRunId(c.legId, slateDate);
         if (
           prefs.types[NOTIFY_TYPES.SCOUT_EARLY_VALUE] &&
-          !alreadySent(state, row.user_id, NOTIFY_TYPES.SCOUT_EARLY_VALUE, tag)
+          !notifyDedupSent(state, row.user_id, dedupKey)
         ) {
           if (quiet) {
             const digest = state.quietDigest[row.user_id] ?? [];
@@ -334,9 +319,11 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
               typeId: NOTIFY_TYPES.SCOUT_EARLY_VALUE,
               title: "Early value (scout)",
               body: formatScoutAlertBody(c),
-              tag,
+              tag: dedupKey,
+              dedupKey,
+              url: "/nba-edge/?tab=picks",
             });
-            markSent(state, row.user_id, NOTIFY_TYPES.SCOUT_EARLY_VALUE, tag);
+            markNotifyDedup(state, row.user_id, dedupKey, now.toISOString());
           }
         }
       }
@@ -346,7 +333,7 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
       stalePeriodKey &&
       adminDevice &&
       prefs.types[NOTIFY_TYPES.STALE_INJURY_ADMIN] &&
-      !alreadySent(state, row.user_id, NOTIFY_TYPES.STALE_INJURY_ADMIN, stalePeriodKey)
+      !notifyDedupSent(state, row.user_id, stalePeriodKey)
     ) {
       pending.push({
         userId: row.user_id,
@@ -354,21 +341,26 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
         title: "Stale injury data",
         body: staleAlertBody,
         tag: stalePeriodKey,
+        dedupKey: stalePeriodKey,
+        url: "/nba-edge/?tab=injuries",
       });
-      markSent(state, row.user_id, NOTIFY_TYPES.STALE_INJURY_ADMIN, stalePeriodKey);
+      markNotifyDedup(state, row.user_id, stalePeriodKey, now.toISOString());
     }
 
     if (quiet && (state.quietDigest[row.user_id]?.length ?? 0) > 0) {
       const lines = state.quietDigest[row.user_id] ?? [];
-      if (!alreadySent(state, row.user_id, NOTIFY_TYPES.QUIET_DIGEST, runId)) {
+      const digestKey = `digest-${now.toISOString().slice(0, 16)}`;
+      if (!notifyDedupSent(state, row.user_id, digestKey)) {
         pending.push({
           userId: row.user_id,
           typeId: NOTIFY_TYPES.QUIET_DIGEST,
           title: "NBA Edge digest",
           body: lines.slice(-5).join(" · "),
-          tag: `digest-${runId}`,
+          tag: digestKey,
+          dedupKey: digestKey,
+          url: "/nba-edge/?tab=today",
         });
-        markSent(state, row.user_id, NOTIFY_TYPES.QUIET_DIGEST, runId);
+        markNotifyDedup(state, row.user_id, digestKey, now.toISOString());
         state.quietDigest[row.user_id] = [];
       }
     }
@@ -396,7 +388,7 @@ export async function runNotify(opts: RunNotifyOpts): Promise<void> {
       sent++;
     } catch (e: unknown) {
       const status = (e as { statusCode?: number })?.statusCode;
-      if (status === 404 || status === 410) {
+      if (pushSubscriptionStale(status)) {
         await sb.from("push_subscriptions").delete().eq("id", sub.id);
         removed++;
       } else {
