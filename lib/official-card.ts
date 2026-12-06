@@ -14,6 +14,7 @@ import type { PickLeg } from "./types.js";
 import { officialStakeUnits } from "./pricing-config.js";
 import { freezeGamesSgms } from "./games-sgm-freeze.js";
 import { freezeValueSingles } from "./value-leg-track.js";
+import { freezePicksTabLegs } from "./picks-tab-freeze.js";
 import { cardTierForLegs } from "./card-tier.js";
 import { loadClvStore, writeClvStore } from "./clv-store.js";
 import { seedClvStoreFromPicks, stampPickOpenPrices } from "./clv-seed.js";
@@ -79,6 +80,7 @@ export function writeOfficialCard(
     oddsLastPulled: input.meta.oddsLastPulled,
     gamesSgms: freezeGamesSgms(input.slate, input.picks),
     valueSingles: freezeValueSingles(input.picks),
+    picksTabLegs: freezePicksTabLegs({ picks: input.picks, multis: multisWithStake }),
   };
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(

@@ -14,6 +14,11 @@ import { resultsAngleLabel } from "./results-angle-label.js";
 import { resultsPriceBandLabel } from "./results-price-band.js";
 import { RECORD_START_SLATE } from "./record-start-slate.js";
 import type { MainPlayRecordMeta } from "./main-play-exact-line-profit.js";
+import {
+  aggregatePicksTabStats,
+  type PicksTabLegRow,
+} from "./picks-tab-freeze.js";
+import type { ClvStoreFile } from "./clv-store.js";
 
 function emptyStat(): StatRow {
   return { won: 0, lost: 0, void: 0, staked: 0, profit: 0, roi: null };
@@ -204,6 +209,8 @@ export function buildResultsSlice(input: {
   valueLegRows: ValueLegRow[];
   gradedLegs: GradedProjectionLeg[];
   gamesSgmBets?: GamesSgmBetRow[];
+  picksTabLegRows?: PicksTabLegRow[];
+  clvStore?: ClvStoreFile;
   closingLine?: ClosingLineResults;
   impliedTeamTotalCorrelation?: ResultsSlice["impliedTeamTotalCorrelation"];
   mainPlayRecord?: MainPlayRecordMeta;
@@ -262,6 +269,9 @@ export function buildResultsSlice(input: {
     model: modelBlock(input.gradedLegs),
     gradedLegs: input.gradedLegs,
     ...(input.gamesSgmBets?.length ? { gamesSgm: { bets: input.gamesSgmBets } } : {}),
+    ...(input.picksTabLegRows?.length
+      ? { picksTab: aggregatePicksTabStats(input.picksTabLegRows, input.clvStore) }
+      : {}),
     recordStartSlate: RECORD_START_SLATE,
     ...(mainPlayRecord
       ? {

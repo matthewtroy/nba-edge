@@ -2,6 +2,7 @@ import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
+import type { PicksTabLegRow } from "./picks-tab-freeze.js";
 import type { SettledLegRow } from "./settle-core.js";
 import { RECORD_START_SLATE, slateOnOfficialRecord } from "./record-start-slate.js";
 
@@ -35,6 +36,10 @@ export function filterGamesSgmForRecord(bets: GamesSgmBetRow[]): GamesSgmBetRow[
   return bets.filter((b) => slateOnOfficialRecord(b.slateDate));
 }
 
+export function filterPicksTabLegsForRecord(legs: PicksTabLegRow[]): PicksTabLegRow[] {
+  return legs.filter((l) => slateOnOfficialRecord(l.slateDate));
+}
+
 /** Official legs that contribute to aggregate CLV / leg lists after the record window. */
 export function filterOfficialLegsForRecord(
   legs: SettledLegRow[],
@@ -57,6 +62,7 @@ export interface RecordWindowInput {
   valueLegRows: ValueLegRow[];
   gradedLegs: GradedProjectionLeg[];
   gamesSgmBets?: GamesSgmBetRow[];
+  picksTabLegRows?: PicksTabLegRow[];
 }
 
 export function applyOfficialRecordWindow(input: RecordWindowInput): RecordWindowInput {
@@ -66,6 +72,9 @@ export function applyOfficialRecordWindow(input: RecordWindowInput): RecordWindo
   const gamesSgmBets = input.gamesSgmBets?.length
     ? filterGamesSgmForRecord(input.gamesSgmBets)
     : input.gamesSgmBets;
+  const picksTabLegRows = input.picksTabLegRows?.length
+    ? filterPicksTabLegsForRecord(input.picksTabLegRows)
+    : input.picksTabLegRows;
   const officialLegs = filterOfficialLegsForRecord(input.officialLegs, officialBets);
-  return { officialLegs, officialBets, valueLegRows, gradedLegs, gamesSgmBets };
+  return { officialLegs, officialBets, valueLegRows, gradedLegs, gamesSgmBets, picksTabLegRows };
 }

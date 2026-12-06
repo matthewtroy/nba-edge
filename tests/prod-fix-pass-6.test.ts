@@ -172,10 +172,13 @@ describe("item 2: Games tab SGMs backfilled from pre-tip, settled, in Other bets
 
   it("backfills gamesSgms + valueSingles once, with the publish builder and stakes", () => {
     const { card: next, added } = backfillCardFreezes(card, { frozenFrom, slate: [sas.game], picks: sas.picks });
-    expect(added).toEqual(["gamesSgms", "valueSingles"]);
+    expect(added).toEqual(expect.arrayContaining(["gamesSgms", "valueSingles", "picksTabLegs"]));
     expect(next.gamesSgms).toEqual(freezeGamesSgms([sas.game], sas.picks));
     expect(next.valueSingles).toEqual(freezeValueSingles(sas.picks));
-    expect(next.freezeBackfill).toMatchObject({ commit: sas.commit, fields: ["gamesSgms", "valueSingles"] });
+    expect(next.freezeBackfill).toMatchObject({
+      commit: sas.commit,
+      fields: expect.arrayContaining(["gamesSgms", "valueSingles", "picksTabLegs"]),
+    });
     expect(backfillCardFreezes(next, { frozenFrom, slate: [sas.game], picks: [] }).added).toEqual([]);
   });
 

@@ -4,6 +4,7 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
 import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
+import type { PicksTabResultsBlock } from "./picks-tab-freeze.js";
 import type { ClosingLineResults } from "./clv-aggregate.js";
 
 export interface StatRow {
@@ -46,6 +47,8 @@ export interface ResultsSlice {
   gradedLegs: GradedProjectionLeg[];
   /** Games-tab SGMs frozen at publish, settled per price filter. */
   gamesSgm?: { bets: GamesSgmBetRow[] };
+  /** Picks-tab priced legs frozen at publish (≥$1.50), separate from Value Singles. */
+  picksTab?: PicksTabResultsBlock;
   closingLine?: ClosingLineResults;
   recordStartSlate?: string;
   mainPlayRecord?: {

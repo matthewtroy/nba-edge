@@ -8,6 +8,7 @@ import {
 } from "./official-leg-snapshot.js";
 import { freezeGamesSgms } from "./games-sgm-freeze.js";
 import { freezeValueSingles } from "./value-leg-track.js";
+import { freezePicksTabLegs } from "./picks-tab-freeze.js";
 import { officialStakeUnits } from "./pricing-config.js";
 import { cardTierForLegs } from "./card-tier.js";
 
@@ -62,6 +63,9 @@ export function appendFillMissingToOfficialCard(input: {
     filledAt,
     gamesSgms: input.existing.gamesSgms ?? freezeGamesSgms(input.slate, input.picks),
     valueSingles: input.existing.valueSingles ?? freezeValueSingles(input.picks),
+    picksTabLegs:
+      input.existing.picksTabLegs ??
+      freezePicksTabLegs({ picks: input.picks, multis: mergedMultis }),
   };
 
   fs.writeFileSync(

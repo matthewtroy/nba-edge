@@ -68,6 +68,8 @@ export interface OfficialCardFile {
   gamesSgms?: import("./games-sgm-freeze.js").FrozenGamesSgms;
   /** Value singles (1u each), frozen at publish. */
   valueSingles?: import("./value-leg-track.js").FrozenValueSingle[];
+  /** Picks-tab legs ≥$1.50 at publish (default bookie), excluding cross-game SGM legs. */
+  picksTabLegs?: import("./picks-tab-freeze.js").FrozenPicksTabLeg[];
   /** Freezes rebuilt after the fact from the pinned pre-tip picks commit. */
   freezeBackfill?: { commit: string; committedAt: string; fields: string[] };
 }

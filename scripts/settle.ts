@@ -29,6 +29,8 @@ import { settleGamesSgms, type GamesSgmBetRow } from "../lib/games-sgm-freeze.js
 import { valueLegRowsFromSingles } from "../lib/value-leg-track.js";
 import { valueLegRowsFromExtraSingleLegBets } from "../lib/extra-single-value-legs.js";
 import { valueSinglesForSlate, valueSinglesSourceLabel } from "../lib/value-singles-source.js";
+import { picksTabLegRowsFromFreeze } from "../lib/picks-tab-freeze.js";
+import type { PicksTabLegRow } from "../lib/picks-tab-freeze.js";
 import { loadPicksAtCommit } from "../lib/reasons-at-tip-restore.js";
 import type { MetaJson } from "../lib/types.js";
 import { slateResultsFrozen } from "../lib/settle-slate-freeze.js";
@@ -110,7 +112,8 @@ function appendFrozenSlice(
   allOfficialBets: ReturnType<typeof settleOfficialBets>,
   allGraded: ReturnType<typeof gradePickCatalog>,
   allValue: ReturnType<typeof valueLegRowsFromSingles>,
-  allGamesSgmBets: GamesSgmBetRow[]
+  allGamesSgmBets: GamesSgmBetRow[],
+  allPicksTab: PicksTabLegRow[]
 ): void {
   allGraded.push(...frozen.gradedLegs);
   allOfficialLegs.push(...frozen.official.legs);
@@ -118,6 +121,9 @@ function appendFrozenSlice(
   allValue.push(...frozen.valueLegs.legs);
   if (frozen.gamesSgm?.bets?.length) {
     allGamesSgmBets.push(...frozen.gamesSgm.bets);
+  }
+  if (frozen.picksTab?.legs?.length) {
+    allPicksTab.push(...frozen.picksTab.legs);
   }
 }
 
@@ -146,7 +152,8 @@ function sliceUnchanged(a: ResultsSlice | null, b: ResultsSlice): boolean {
     JSON.stringify(a.official.bets) === JSON.stringify(b.official.bets) &&
     JSON.stringify(a.gradedLegs) === JSON.stringify(b.gradedLegs) &&
     JSON.stringify(a.valueLegs.legs) === JSON.stringify(b.valueLegs.legs) &&
-    JSON.stringify(a.gamesSgm ?? null) === JSON.stringify(b.gamesSgm ?? null)
+    JSON.stringify(a.gamesSgm ?? null) === JSON.stringify(b.gamesSgm ?? null) &&
+    JSON.stringify(a.picksTab ?? null) === JSON.stringify(b.picksTab ?? null)
   );
 }
 
@@ -179,6 +186,7 @@ async function main() {
   const allGraded: ReturnType<typeof gradePickCatalog> = [];
   const allValue: ReturnType<typeof valueLegRowsFromSingles> = [];
   const allGamesSgmBets: GamesSgmBetRow[] = [];
+  const allPicksTab: PicksTabLegRow[] = [];
 
   const extraBets = loadExtraOfficialBets(rootDir);
   for (const slateDate of slateDates) {
@@ -194,7 +202,8 @@ async function main() {
           allOfficialBets,
           allGraded,
           allValue,
-          allGamesSgmBets
+          allGamesSgmBets,
+          allPicksTab
         );
       } else {
         console.warn(`settle: skip ${slateDate} — outside retention, no frozen results.json`);
@@ -209,7 +218,8 @@ async function main() {
         allOfficialBets,
         allGraded,
         allValue,
-        allGamesSgmBets
+        allGamesSgmBets,
+        allPicksTab
       );
       continue;
     }
@@ -281,12 +291,23 @@ async function main() {
     );
     allValue.push(...valueRows);
 
+    const picksTabRows = card?.picksTabLegs?.length
+      ? picksTabLegRowsFromFreeze(slateDate, card.picksTabLegs, graded)
+      : [];
+    allPicksTab.push(...picksTabRows);
+    if (card?.picksTabLegs?.length) {
+      console.log(
+        `settle: picks tab ${slateDate} · ${card.picksTabLegs.length} frozen · ${picksTabRows.length} settled`
+      );
+    }
+
     const slateSlice = buildResultsSlice({
       officialLegs,
       officialBets,
       valueLegRows: valueRows,
       gradedLegs: graded,
       gamesSgmBets,
+      picksTabLegRows: picksTabRows,
       now,
     });
 
@@ -332,6 +353,7 @@ async function main() {
     valueLegRows: allValue,
     gradedLegs: allGraded,
     gamesSgmBets: allGamesSgmBets,
+    picksTabLegRows: allPicksTab,
   });
 
   const clvStore = loadClvStore(outDir);
@@ -373,6 +395,8 @@ async function main() {
     valueLegRows: windowed.valueLegRows,
     gradedLegs: windowed.gradedLegs,
     gamesSgmBets: windowed.gamesSgmBets,
+    picksTabLegRows: windowed.picksTabLegRows,
+    clvStore,
     closingLine,
     mainPlayRecord,
     now,

@@ -346,6 +346,59 @@ function ByMarketSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }
   );
 }
 
+function PicksTabSection({ picksTab }: { picksTab: NonNullable<ResultsSlice["picksTab"]> }) {
+  const rec = picksTab.record;
+  const priceBandOrder = ["$1.50–2", "$2–3", "$3–4", "$4+"];
+  const priceBandRows: [string, ResultsSlice["valueLegs"]["byMarket"][string]][] = priceBandOrder
+    .filter((k) => picksTab.byPriceBand[k])
+    .map((k) => [k, picksTab.byPriceBand[k]!]);
+  const rungOrder = ["Lowest $1.50+ rung", "Higher rung"];
+  const rungRows: [string, ResultsSlice["valueLegs"]["byMarket"][string]][] = rungOrder
+    .filter((k) => picksTab.byRung[k])
+    .map((k) => [k, picksTab.byRung[k]!]);
+  return (
+    <section className="bg-card rounded-xl p-4 space-y-3" data-results="picks-tab">
+      <div className="flex items-baseline justify-between">
+        <h2 className="text-sm font-semibold">Picks tab</h2>
+        <p className="text-lg font-semibold tabular-nums">{wl(rec)}</p>
+      </div>
+      <div className="grid grid-cols-4 gap-2">
+        <Stat label="Hit" value={pct(rec.hitRate)} />
+        <Stat label="Avg odds" value={rec.avgPrice != null ? `$${rec.avgPrice.toFixed(2)}` : "—"} />
+        <Stat label="Staked" value={units(rec.staked)} />
+        <Stat label="Profit" value={units(rec.profit, true)} className={profitClass(rec.profit)} />
+      </div>
+      <div className="grid grid-cols-2 gap-2 border-t border-white/5 pt-2">
+        <Stat label="Beat close" value={pct(rec.beatClosePct)} />
+        <Stat
+          label="Avg CLV"
+          value={rec.avgLegClv != null ? `${(rec.avgLegClv * 100).toFixed(1)}%` : "—"}
+        />
+      </div>
+      <StatBreakdownSection
+        title="Angle vs non-angle"
+        testId="picks-tab-angle-kind"
+        rows={Object.entries(picksTab.byAngleKind).sort((a, b) => a[0].localeCompare(b[0]))}
+      />
+      <StatBreakdownSection
+        title="By market"
+        testId="picks-tab-by-market"
+        rows={sortedByMarketEntries(picksTab.byMarket)}
+      />
+      <StatBreakdownSection
+        title="By price band"
+        testId="picks-tab-by-price-band"
+        rows={priceBandRows}
+      />
+      <StatBreakdownSection
+        title="By rung"
+        testId="picks-tab-by-rung"
+        rows={rungRows}
+      />
+    </section>
+  );
+}
+
 function SinglesSection({ valueLegs }: { valueLegs: ResultsSlice["valueLegs"] }) {
   const rec = valueLegs.record;
   return (
@@ -764,6 +817,7 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
       <MainPlaySection summary={mainPlay} results={results} />
       <BetsTable title="Other bets" testId="other-bets" firstColumn="Bet" rows={others} results={results} />
       <SinglesSection valueLegs={results.valueLegs} />
+      {results.picksTab?.record.legs ? <PicksTabSection picksTab={results.picksTab} /> : null}
       <OfficialByBetTypeSection byBetType={results.official.byBetType} />
       <ByMarketSection valueLegs={results.valueLegs} />
       <StatBreakdownSection
