@@ -123,6 +123,17 @@ import {
   LONGSHOT_LEG_PRICE_MIN,
 } from "./playbook-official-eligibility.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
+import {
+  isMainPlayValueFillLeg,
+  isQualifyingMainPlayAngleLeg,
+  mainPlayAngleRankKey,
+} from "./main-play-angle-lift.js";
+import {
+  PLAYBOOK_OFFICIAL_PRICE_MAX,
+  PLAYBOOK_OFFICIAL_PRICE_MIN,
+  playbookOfficialLegInBand,
+} from "./playbook-official-eligibility.js";
+import { siblingRungs } from "./leg-rungs.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -238,18 +249,49 @@ function legStrengthFromSignals(leg: PickLeg): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Angle strength first. Price ÷ fair only separates equal strength. */
+/** Angle count, then shrunk lift × probability. Price ÷ fair only breaks ties. */
 function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
-  let strength = 0;
+  let angleCount = 0;
+  let liftProb = 0;
   let priceVsFair = 0;
   for (const leg of legs) {
-    const signaled = legStrengthFromSignals(leg);
-    strength += signaled > 0 ? signaled : computeLegStrength({ leg }).score;
+    if (isQualifyingMainPlayAngleLeg(leg)) {
+      angleCount += 1;
+      liftProb += mainPlayAngleRankKey(leg);
+    }
     const price = legPriceAtBookie(leg, bookie) ?? leg.bestPrice ?? 0;
     const fair = edgeFairPrice(leg);
     priceVsFair += fair > 1 ? price / fair : 0;
   }
-  return strength * 1000 + priceVsFair;
+  return angleCount * 1_000_000 + liftProb * 1000 + priceVsFair;
+}
+
+function sortMainPlayPoolLegs(a: PickLeg, b: PickLeg): number {
+  const angleA = isQualifyingMainPlayAngleLeg(a) ? 1 : 0;
+  const angleB = isQualifyingMainPlayAngleLeg(b) ? 1 : 0;
+  if (angleB !== angleA) return angleB - angleA;
+  if (angleA && angleB) {
+    const lift = mainPlayAngleRankKey(b) - mainPlayAngleRankKey(a);
+    if (Math.abs(lift) > 1e-12) return lift;
+  }
+  const fairA = edgeFairPrice(a);
+  const fairB = edgeFairPrice(b);
+  const pvA = fairA > 1 ? (a.bestPrice ?? 0) / fairA : 0;
+  const pvB = fairB > 1 ? (b.bestPrice ?? 0) / fairB : 0;
+  if (Math.abs(pvB - pvA) > 1e-12) return pvB - pvA;
+  return sortLegsForSelection(a, b);
+}
+
+/** Value-fill DD/TD: priced in band, starter slot, over fair — never an angle. */
+function qualifiesMainPlayValueFillLeg(leg: PickLeg, bookie?: string): boolean {
+  if (!isMainPlayValueFillLeg(leg)) return false;
+  if (leg.tags.includes("Check news")) return false;
+  if (leg.market !== "dd" && leg.market !== "td") return false;
+  if (!(leg.starter === true || leg.starterEligible === true)) return false;
+  if (!playbookOfficialLegInBand(leg, bookie)) return false;
+  const price = bookie ? legPriceAtBookie(leg, bookie) : leg.bestPrice;
+  if (price == null || price <= 1) return false;
+  return price + 1e-9 >= edgeFairPrice(leg) * 1.08;
 }
 
 export function sortLegsForSelection(a: PickLeg, b: PickLeg): number {
@@ -581,10 +623,12 @@ function mainPlaySummary(legs: PickLeg[], bookie: string): string {
   const sameGame = legs.some((leg, index) =>
     legs.some((other, otherIndex) => otherIndex > index && other.gameId === leg.gameId)
   );
+  const angleN = legs.filter((l) => isQualifyingMainPlayAngleLeg(l)).length;
+  const valueN = legs.length - angleN;
   const base =
-    angleFirstOfficialEnabled() && getAngleFirstContext()
-      ? `${legs.length} legs angle-ranked @ ${bookie}`
-      : `${legs.length} starter main lines`;
+    valueN > 0
+      ? `${angleN} angle + ${valueN} value @ ${bookie}`
+      : `${angleN} angle legs @ ${bookie}`;
   return sameGame ? `${base} · same-game SGM proxy` : base;
 }
 
@@ -628,6 +672,33 @@ function hasQuestionableAnchor(legs: PickLeg[]): boolean {
   return Boolean(top.questionable);
 }
 
+/**
+ * Prefer the lowest in-band rung for an angle player; when lower lines sit under
+ * $1.50 at this bookie, step up within $1.50–4 before dropping the angle.
+ */
+function angleRungsAtBookie(
+  seed: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex
+): PickLeg[] {
+  const rungs = siblingRungs(catalog, seed);
+  const out: PickLeg[] = [];
+  for (const rung of rungs) {
+    if (!isQualifyingMainPlayAngleLeg(rung)) continue;
+    if (!qualifiesPlaybookMainStructural(rung)) continue;
+    const priced = asBookieLeg(rung, bookie, catalog, index);
+    if (!priced) continue;
+    const price = legPriceAtBookie(priced, bookie);
+    if (price == null) continue;
+    if (price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) continue;
+    if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) continue;
+    if (!qualifiesPlaybookMainLeg(priced, bookie)) continue;
+    out.push(priced);
+  }
+  return out;
+}
+
 function mainPlayPoolAtBookie(
   eligible: PickLeg[],
   bookie: string,
@@ -635,11 +706,30 @@ function mainPlayPoolAtBookie(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): PickLeg[] {
-  const priced = eligible
-    .filter((l) => qualifiesPlaybookMainLeg(l, bookie))
-    .map((l) => asBookieLeg(l, bookie, catalog, index))
-    .filter((l): l is PickLeg => l != null);
-  return priced.sort(sortLegs);
+  const byId = new Map<string, PickLeg>();
+
+  const angleSeeds = eligible.filter((l) => isQualifyingMainPlayAngleLeg(l));
+  const seenPlayerMarket = new Set<string>();
+  for (const seed of angleSeeds) {
+    const key = `${seed.playerId}:${seed.market}`;
+    if (seenPlayerMarket.has(key)) continue;
+    seenPlayerMarket.add(key);
+    for (const rung of angleRungsAtBookie(seed, bookie, catalog, index)) {
+      byId.set(rung.id, rung);
+    }
+  }
+
+  for (const leg of eligible) {
+    if (isQualifyingMainPlayAngleLeg(leg)) continue;
+    const ok =
+      qualifiesPlaybookMainLeg(leg, bookie) || qualifiesMainPlayValueFillLeg(leg, bookie);
+    if (!ok) continue;
+    const priced = asBookieLeg(leg, bookie, catalog, index);
+    if (!priced) continue;
+    byId.set(priced.id, priced);
+  }
+
+  return [...byId.values()].sort(sortMainPlayPoolLegs);
 }
 
 function qualifiesDoubleUpStructural(leg: PickLeg): boolean {
@@ -923,7 +1013,7 @@ function buildMainPlay(
     clashCandidates: maxClash,
     rangeCandidates: maxRange,
     built: true,
-      detail: `${best.legs.length} legs @ ${best.bookie} $${best.total.toFixed(2)} · angle strength then price vs fair, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}`,
+      detail: `${best.legs.length} legs @ ${best.bookie} $${best.total.toFixed(2)} · shrunk lift × probability then price vs fair, total ≤ $${PLAYBOOK_MAIN_COMBINED_MAX}`,
   });
 
   return {
@@ -941,7 +1031,20 @@ function buildMainPlay(
   };
   };
 
-  const structural = picks.filter((l) => qualifiesPlaybookMainStructural(l));
+  const structural = picks.filter(
+    (l) =>
+      qualifiesPlaybookMainStructural(l) ||
+      qualifiesMainPlayValueFillLeg(l) ||
+      isMainPlayValueFillLeg(l)
+  );
+  const angleStructural = structural.filter((l) => isQualifyingMainPlayAngleLeg(l));
+  const valueStructural = structural.filter((l) => !isQualifyingMainPlayAngleLeg(l));
+  const angleTeams = new Set(angleStructural.map((l) => l.team));
+  /** Prefer angles; value legs fill only when fewer than 3 teams have a qualifying angle. */
+  const eligible =
+    angleTeams.size >= PLAYBOOK_MAIN_LEGS_MIN
+      ? angleStructural
+      : [...angleStructural, ...valueStructural];
   const legNeed = mainPlayLegNeed();
   const playbookSearch = {
     minLegs: legNeed.min,
@@ -954,7 +1057,7 @@ function buildMainPlay(
     maxTotal: number,
     opts?: { maxLegs?: number; minLegs?: number }
   ) =>
-    attempt(structural, {
+    attempt(eligible, {
       ...playbookSearch,
       minTotal,
       maxTotal,

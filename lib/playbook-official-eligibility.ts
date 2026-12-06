@@ -28,6 +28,10 @@ import {
   playbookCoreMarketLineOk,
 } from "./playbook/absence-sample-hit.js";
 import type { InjuryEntry, PlayerGameLog } from "./types.js";
+import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
+
+/** Meaningful angle legs may sit under the 28-min bench floor (e.g. Hyland ~27). */
+const MAIN_PLAY_ANGLE_MINUTES_FLOOR = 24;
 
 /** Playbook official single-leg decimal band (exact line at shown bookie). */
 export const PLAYBOOK_OFFICIAL_PRICE_MIN = 1.5;
@@ -94,6 +98,12 @@ export function qualifiesPlaybookMainStarterSlot(leg: PickLeg): boolean {
   if (leg.starter === true && leg.starterEligible === true) return true;
   if (cappedStarterProductionOk(leg)) return true;
   if (isPriorityAngleLeg(leg) && (leg.projectedMinutes ?? 0) + 1e-9 >= 18) return true;
+  if (
+    isQualifyingMainPlayAngleLeg(leg) &&
+    (leg.projectedMinutes ?? 0) + 1e-9 >= MAIN_PLAY_ANGLE_MINUTES_FLOOR
+  ) {
+    return true;
+  }
   if (!playbookAbsencePlay(leg)) return false;
   if (leg.tags.includes(STARTER_REPLACED_TAG)) return true;
   if (leg.starterEligible === true) return true;
@@ -157,10 +167,15 @@ export function qualifiesPlaybookMainLeg(
     qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false }) ||
     (cappedStarterProductionOk(leg) &&
       builderLegHasMyBookiePrice(leg, bookie) &&
+      !builderLegHasAntiBet(leg)) ||
+    // Meaningful without-sample lift is the Main Play angle bar (not bronze strength).
+    (isQualifyingMainPlayAngleLeg(leg) &&
+      builderLegHasMyBookiePrice(leg, bookie) &&
       !builderLegHasAntiBet(leg));
   if (!cardOk) return false;
   if (leg.tags.includes("Price only")) return false;
-  if (!passesFormGuard(leg)) return false;
+  // L10 includes with-absentee games; meaningful without-sample angles use that sample instead.
+  if (!passesFormGuard(leg) && !isQualifyingMainPlayAngleLeg(leg)) return false;
   return qualifiesPlaybookMainStructural(leg);
 }
 
