@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T05:50:13.640Z",
+  "lastUpdated": "2026-12-06T06:04:41.602Z",
   "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "sources": {
     "espn": "ok",
@@ -82,10 +82,10 @@
     "LaMelo Ball out → Joan Beringer boards",
     "Zach LaVine out → Emanuel Sharp boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_01_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_45AM.pdf",
-    "reportTime": "2026-12-06T05:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_01_00AM.pdf",
+    "reportTime": "2026-12-06T06:00:00.000Z",
     "rowsParsed": 64,
     "rowsMatchedToSlate": 60
   },
@@ -98,21 +98,21 @@
       "total": 369,
       "priced": 258
     },
-    "3pm": {
-      "total": 411,
-      "priced": 310
-    },
-    "dd": {
-      "total": 86,
-      "priced": 85
-    },
     "ast": {
       "total": 257,
       "priced": 170
     },
+    "3pm": {
+      "total": 411,
+      "priced": 310
+    },
     "q1reb": {
       "total": 86,
       "priced": 0
+    },
+    "dd": {
+      "total": 86,
+      "priced": 85
     },
     "td": {
       "total": 24,
@@ -124,7 +124,7 @@
     "Best SGM: Terrence Shannon Jr. edge miss at TAB"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-06T05:50:13.824Z",
+    "ranAt": "2026-12-06T06:04:41.746Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -138,11 +138,11 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.1 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.7"
+        "why": "NYK Hart out=false; guard Landry Shamet Δ=1.9"
       },
       "grimes_reaves": {
         "pass": false,
