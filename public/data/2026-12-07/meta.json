@@ -1,16 +1,73 @@
 {
-  "lastUpdated": "2026-12-06T08:45:18.403Z",
+  "lastUpdated": "2026-12-06T08:51:20.500Z",
+  "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
     "odds": "ok"
   },
-  "whatChanged": [
-    "LaMelo Ball out → Joan Beringer boards",
-    "Zach LaVine out → Emanuel Sharp boards"
-  ],
-  "oddsLastPulled": "2026-12-06T05:37:53.904Z",
   "slateSize": 7,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Evan Mobley (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
+    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
+    "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
+    "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
+    "Myles Turner (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
+    "Jaylin Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Jalen Williams (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Cason Wallace (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Chet Holmgren (Oklahoma City Thunder): no redistribution reasons on slate legs",
+    "Izaiyah Nelson (Orlando Magic): no redistribution reasons on slate legs",
+    "Noah Penda (Orlando Magic): no redistribution reasons on slate legs",
+    "Jonathan Isaac (Orlando Magic): no redistribution reasons on slate legs",
+    "Paolo Banchero (Orlando Magic): no redistribution reasons on slate legs",
+    "Mark Williams (Phoenix Suns): no redistribution reasons on slate legs",
+    "Ben Simmons (Sacramento Kings): no redistribution reasons on slate legs",
+    "Svi Mykhailiuk (Utah Jazz): no redistribution reasons on slate legs",
+    "Josh Green (Utah Jazz): no redistribution reasons on slate legs",
+    "Lauri Markkanen (Utah Jazz): no redistribution reasons on slate legs",
+    "Jaren Jackson Jr. (Utah Jazz): no redistribution reasons on slate legs",
+    "Tristan Vukcevic (Washington Wizards): no redistribution reasons on slate legs",
+    "Felix Okpara (Washington Wizards): no redistribution reasons on slate legs",
+    "Justin Champagnie (Washington Wizards): no redistribution reasons on slate legs",
+    "Jamir Watkins (Washington Wizards): no redistribution reasons on slate legs",
+    "Quadir Copeland (Houston Rockets): no redistribution reasons on slate legs",
+    "Julian Phillips (Houston Rockets): no redistribution reasons on slate legs",
+    "Kam Jones (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "Bogoljub Markovic (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "Cormac Ryan (Milwaukee Bucks): no redistribution reasons on slate legs",
+    "Jonas Aidoo (Utah Jazz): no redistribution reasons on slate legs",
+    "Kobe Bufkin (Utah Jazz): no redistribution reasons on slate legs",
+    "Harrison Ingram (Utah Jazz): no redistribution reasons on slate legs",
+    "Colin Castleton (Orlando Magic): no redistribution reasons on slate legs",
+    "Alex Morales (Orlando Magic): no redistribution reasons on slate legs",
+    "Reece Beekman (Washington Wizards): no redistribution reasons on slate legs",
+    "Cam Christie (LA Clippers): no redistribution reasons on slate legs",
+    "Nick Martinelli (LA Clippers): no redistribution reasons on slate legs",
+    "Cameron Carr (Los Angeles Lakers): no redistribution reasons on slate legs",
+    "Alex Karaban (Sacramento Kings): no redistribution reasons on slate legs",
+    "Jonathan Mogbo (Sacramento Kings): no redistribution reasons on slate legs",
+    "Sean Pedulla (Sacramento Kings): no redistribution reasons on slate legs",
+    "Bryce Hopkins (Denver Nuggets): no redistribution reasons on slate legs",
+    "Cam Whitmore (Denver Nuggets): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Dejounte Murray q1pts 3+: last-10 Q1 0% vs model 31%",
+    "Dejounte Murray q1ast 1+: last-10 Q1 0% vs model 31%",
+    "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 29%"
+  ],
+  "modelSanityChecked": 142,
+  "modelSanityFailures": 33,
+  "formGuardExcludedCount": 502,
   "gameOddsPriceAge": {
     "401937096": "Prices from 4:37 pm",
     "401937097": "Prices from 4:37 pm",
@@ -21,6 +78,10 @@
     "401937102": "Prices from 4:37 pm"
   },
   "slateTipDate": "2026-12-07",
+  "whatChanged": [
+    "LaMelo Ball out → Bones Hyland boards",
+    "Zach LaVine out → Emanuel Sharp boards"
+  ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_45AM.pdf",
   "officialReport": {
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_45AM.pdf",
@@ -37,31 +98,35 @@
       "total": 369,
       "priced": 258
     },
-    "ast": {
-      "total": 257,
-      "priced": 170
-    },
     "3pm": {
       "total": 411,
       "priced": 310
     },
-    "q1reb": {
-      "total": 86,
-      "priced": 0
-    },
     "dd": {
       "total": 86,
       "priced": 85
+    },
+    "ast": {
+      "total": 257,
+      "priced": 170
+    },
+    "q1reb": {
+      "total": 86,
+      "priced": 0
     },
     "td": {
       "total": 24,
       "priced": 24
     }
   },
+  "gateViolations": [
+    "Best SGM: Jonathan Kuminga edge miss at TAB",
+    "Best SGM: Terrence Shannon Jr. edge miss at TAB"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-06T08:46:02.973Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-06T08:51:20.642Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -72,8 +137,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+5.7 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.1 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=2.6"
       },
       "nyk_hart": {
         "pass": false,
