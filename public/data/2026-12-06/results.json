@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T10:17:11.674Z",
+  "updatedAt": "2026-12-06T10:29:01.726Z",
   "official": {
     "record": {
       "won": 0,
@@ -9074,36 +9074,36 @@
   },
   "picksTab": {
     "record": {
-      "won": 49,
-      "lost": 67,
+      "won": 54,
+      "lost": 73,
       "void": 4,
-      "staked": 116,
-      "profit": 11.92,
-      "roi": 0.10275862068965518,
-      "legs": 120,
-      "hitRate": 0.4224137931034483,
-      "avgPrice": 3.7226666666666666,
+      "staked": 127,
+      "profit": 11.07,
+      "roi": 0.08716535433070867,
+      "legs": 131,
+      "hitRate": 0.4251968503937008,
+      "avgPrice": 3.6803816793893134,
       "beatClosePct": null,
       "avgLegClv": null
     },
     "byAngleKind": {
       "Angle": {
-        "won": 21,
-        "lost": 32,
+        "won": 26,
+        "lost": 34,
         "void": 2,
-        "staked": 53,
-        "profit": 4.35,
-        "roi": 0.0820754716981132,
-        "legs": 55
+        "staked": 60,
+        "profit": 9.46,
+        "roi": 0.15766666666666668,
+        "legs": 62
       },
       "Non-angle": {
         "won": 28,
-        "lost": 35,
+        "lost": 39,
         "void": 2,
-        "staked": 63,
-        "profit": 7.57,
-        "roi": 0.12015873015873016,
-        "legs": 65
+        "staked": 67,
+        "profit": 1.61,
+        "roi": 0.02402985074626866,
+        "legs": 69
       }
     },
     "byMarket": {
@@ -9144,71 +9144,71 @@
         "legs": 36
       },
       "reb": {
-        "won": 11,
-        "lost": 5,
+        "won": 16,
+        "lost": 11,
         "void": 0,
-        "staked": 16,
-        "profit": 12.65,
-        "roi": 0.790625,
-        "legs": 16
+        "staked": 27,
+        "profit": 11.8,
+        "roi": 0.43703703703703706,
+        "legs": 27
       }
     },
     "byPriceBand": {
       "$1.50–2": {
-        "won": 20,
+        "won": 23,
         "lost": 11,
         "void": 1,
-        "staked": 31,
-        "profit": 2.71,
-        "roi": 0.08741935483870968,
-        "legs": 32
+        "staked": 34,
+        "profit": 4.91,
+        "roi": 0.14441176470588235,
+        "legs": 35
       },
       "$3–4": {
-        "won": 9,
-        "lost": 9,
+        "won": 8,
+        "lost": 12,
         "void": 0,
-        "staked": 18,
-        "profit": 13.08,
-        "roi": 0.7266666666666667,
-        "legs": 18
+        "staked": 20,
+        "profit": 7.28,
+        "roi": 0.364,
+        "legs": 20
       },
       "$4+": {
-        "won": 5,
-        "lost": 29,
+        "won": 6,
+        "lost": 31,
         "void": 1,
-        "staked": 34,
-        "profit": -7.15,
-        "roi": -0.21029411764705883,
-        "legs": 35
+        "staked": 37,
+        "profit": -5.55,
+        "roi": -0.15,
+        "legs": 38
       },
       "$2–3": {
-        "won": 15,
-        "lost": 18,
+        "won": 17,
+        "lost": 19,
         "void": 2,
-        "staked": 33,
-        "profit": 3.28,
-        "roi": 0.09939393939393938,
-        "legs": 35
+        "staked": 36,
+        "profit": 4.43,
+        "roi": 0.12305555555555554,
+        "legs": 38
       }
     },
     "byRung": {
       "Lowest $1.50+ rung": {
-        "won": 34,
-        "lost": 37,
+        "won": 39,
+        "lost": 38,
         "void": 2,
-        "staked": 71,
-        "profit": -3.31,
-        "roi": -0.04661971830985916,
-        "legs": 73
+        "staked": 77,
+        "profit": 0.04,
+        "roi": 0.0005194805194805195,
+        "legs": 79
       },
       "Higher rung": {
         "won": 15,
-        "lost": 30,
+        "lost": 35,
         "void": 2,
-        "staked": 45,
-        "profit": 15.23,
-        "roi": 0.33844444444444444,
-        "legs": 47
+        "staked": 50,
+        "profit": 11.03,
+        "roi": 0.2206,
+        "legs": 52
       }
     },
     "legs": [
@@ -9837,6 +9837,30 @@
         "angle": "Other"
       },
       {
+        "id": "4397424-reb-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Neemias Queta",
+        "market": "reb",
+        "line": 10,
+        "result": "lost",
+        "price": 3.66,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
+      },
+      {
+        "id": "4397424-reb-13",
+        "slateDate": "2026-12-06",
+        "playerName": "Neemias Queta",
+        "market": "reb",
+        "line": 13,
+        "result": "lost",
+        "price": 7.75,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
+      },
+      {
         "id": "4397424-dd-1",
         "slateDate": "2026-12-06",
         "playerName": "Neemias Queta",
@@ -9943,6 +9967,18 @@
         "bookie": "SportsBet",
         "rung": "lowest",
         "angle": "Other"
+      },
+      {
+        "id": "5105565-reb-13",
+        "slateDate": "2026-12-06",
+        "playerName": "Donovan Clingan",
+        "market": "reb",
+        "line": 13,
+        "result": "lost",
+        "price": 2.1,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "R2"
       },
       {
         "id": "5105565-ast-3",
@@ -10077,6 +10113,18 @@
         "angle": "Before the news"
       },
       {
+        "id": "4683021-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Deni Avdija",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 1.56,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Before the news"
+      },
+      {
         "id": "4683021-ast-7",
         "slateDate": "2026-12-06",
         "playerName": "Deni Avdija",
@@ -10185,6 +10233,18 @@
         "angle": "R3"
       },
       {
+        "id": "4683678-reb-3",
+        "slateDate": "2026-12-06",
+        "playerName": "Scoot Henderson",
+        "market": "reb",
+        "line": 3,
+        "result": "won",
+        "price": 1.74,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
         "id": "4683678-ast-3",
         "slateDate": "2026-12-06",
         "playerName": "Scoot Henderson",
@@ -10252,6 +10312,30 @@
         "line": 20,
         "result": "lost",
         "price": 6,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Before the news"
+      },
+      {
+        "id": "4431736-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Toumani Camara",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 1.8,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Before the news"
+      },
+      {
+        "id": "4431736-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Toumani Camara",
+        "market": "reb",
+        "line": 7,
+        "result": "lost",
+        "price": 4.1,
         "bookie": "SportsBet",
         "rung": "higher",
         "angle": "Before the news"
@@ -10389,6 +10473,30 @@
         "angle": "R3"
       },
       {
+        "id": "4903027-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Cedric Coward",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 1.68,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "Other"
+      },
+      {
+        "id": "4903027-reb-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Cedric Coward",
+        "market": "reb",
+        "line": 10,
+        "result": "lost",
+        "price": 3.75,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
+      },
+      {
         "id": "4903027-3pm-2",
         "slateDate": "2026-12-06",
         "playerName": "Cedric Coward",
@@ -10425,6 +10533,18 @@
         "angle": "Other"
       },
       {
+        "id": "4684806-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Taylor Hendricks",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 2.1,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "R2"
+      },
+      {
         "id": "4065733-reb-3",
         "slateDate": "2026-12-06",
         "playerName": "Ty Jerome",
@@ -10435,6 +10555,18 @@
         "bookie": "SportsBet",
         "rung": "lowest",
         "angle": "R2"
+      },
+      {
+        "id": "4600663-reb-10",
+        "slateDate": "2026-12-06",
+        "playerName": "Zach Edey",
+        "market": "reb",
+        "line": 10,
+        "result": "lost",
+        "price": 3.9,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "Other"
       },
       {
         "id": "4594326-pts-10",
@@ -10521,30 +10653,6 @@
         "angle": "R3"
       },
       {
-        "id": "4433083-reb-3",
-        "slateDate": "2026-12-06",
-        "playerName": "Cam Spencer",
-        "market": "reb",
-        "line": 3,
-        "result": "won",
-        "price": 1.58,
-        "bookie": "SportsBet",
-        "rung": "lowest",
-        "angle": "Other"
-      },
-      {
-        "id": "4433083-reb-5",
-        "slateDate": "2026-12-06",
-        "playerName": "Cam Spencer",
-        "market": "reb",
-        "line": 5,
-        "result": "won",
-        "price": 3.8,
-        "bookie": "SportsBet",
-        "rung": "higher",
-        "angle": "Other"
-      },
-      {
         "id": "4433083-ast-5",
         "slateDate": "2026-12-06",
         "playerName": "Cam Spencer",
@@ -10591,6 +10699,30 @@
         "bookie": "SportsBet",
         "rung": "lowest",
         "angle": "Other"
+      },
+      {
+        "id": "4432810-reb-5",
+        "slateDate": "2026-12-06",
+        "playerName": "Isaiah Stewart",
+        "market": "reb",
+        "line": 5,
+        "result": "won",
+        "price": 2.05,
+        "bookie": "SportsBet",
+        "rung": "lowest",
+        "angle": "R2"
+      },
+      {
+        "id": "4432810-reb-7",
+        "slateDate": "2026-12-06",
+        "playerName": "Isaiah Stewart",
+        "market": "reb",
+        "line": 7,
+        "result": "won",
+        "price": 4.6,
+        "bookie": "SportsBet",
+        "rung": "higher",
+        "angle": "R2"
       },
       {
         "id": "5112087-pts-10",
