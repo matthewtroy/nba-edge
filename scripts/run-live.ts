@@ -118,7 +118,10 @@ import {
   resolveSlateOddsMaps,
   snapshotFromPricingMaps,
 } from "../lib/odds-slate-cache.js";
-import { oddsCreditsLogLine } from "../lib/odds-cache-file.js";
+import {
+  compactOddsCacheForPublishRun,
+  oddsCreditsLogLine,
+} from "../lib/odds-cache-file.js";
 import type { InjuryEntry, SlateGame } from "../lib/types.js";
 import { normalizePlayerName } from "../lib/player-names.js";
 import { loadAliasMap } from "../lib/player-names-node.js";
@@ -823,6 +826,17 @@ export async function runLivePipeline(
 
   const oddsCachePath = path.join(outDir, "odds-cache.json");
   const cache: OddsCacheFile = loadOddsCache(oddsCachePath);
+  const publishCacheOnlyEarly = publishReadsCacheOnly({
+    publishNow,
+    scheduled950,
+    missedPublishSafety,
+    forceOdds,
+  });
+  if (publishCacheOnlyEarly && compactOddsCacheForPublishRun(cache)) {
+    console.log(
+      "odds cache: publish-only — dropped global oddsMap (per-slate snapshots only)"
+    );
+  }
   const baselineOddsMap = { ...(cache.oddsMap ?? {}) };
   const baselineOddsMapKeys = oddsMapKeyCount(cache);
   const baselineLastPulled = cache.lastPulled;
@@ -861,12 +875,7 @@ export async function runLivePipeline(
     publishCheckedAt?: string;
   };
   let publishVisibility: PublishVisibility | undefined;
-  const publishCacheOnly = publishReadsCacheOnly({
-    publishNow,
-    scheduled950,
-    missedPublishSafety,
-    forceOdds,
-  });
+  const publishCacheOnly = publishCacheOnlyEarly;
   if (!publishCacheOnly && publishNow && nextSlateGamesEarly.length && apiKey) {
     const probe = await runPublishNowProbe(apiKey, nextSlateGamesEarly);
     if (probe.remaining != null) {
@@ -1564,9 +1573,13 @@ export async function runLivePipeline(
             publishCheckedAt: publishVisibility.publishCheckedAt,
           }
         : {}),
+      missedPublishSafety:
+        missedPublishSafety && tip === nextSlateTip && !publishNowProbeOnly,
       speedAtPublish:
         slateOfficialPublishWindowOpen(oneSlate, now, explicitPublishDate) &&
-        (scheduled950 || (publishNow && !publishNowProbeOnly && tip === nextSlateTip)),
+        (scheduled950 ||
+          missedPublishSafety ||
+          (publishNow && !publishNowProbeOnly && tip === nextSlateTip)),
       speedScoutPull: scoutMode && (pullTrigger === "scout" || lastPullTrigger === "scout"),
       defense: defenseBundle,
       matchupSignalsEnabled,

@@ -34,6 +34,29 @@ describe("official card gate", () => {
     expect(gate.block).toBe(false);
   });
 
+  it("warns but does not block when starter projected rate is low", () => {
+    const gate = evaluateOfficialPublishGate({
+      slateGameCount: 4,
+      pickCount: 100,
+      players: [
+        player("a"),
+        player("b"),
+        player("c"),
+        player("d"),
+        player("e"),
+        player("f"),
+        player("g"),
+        player("h"),
+      ].map((p) => ({
+        ...p,
+        gameLogs: [{ gameId: "g0", date: "2026-11-20", minutes: 12, pts: 5, reb: 2, ast: 1, threes: 0, source: "espn" as const }],
+      })),
+      sanity: { checked: 8, failed: 0, examples: [], blockRepublish: false },
+    });
+    expect(gate.block).toBe(false);
+    expect(gate.warnings.some((w) => w.includes("starter projected"))).toBe(true);
+  });
+
   it("blocks when games on slate but zero legs", () => {
     const gate = evaluateOfficialPublishGate({
       slateGameCount: 9,

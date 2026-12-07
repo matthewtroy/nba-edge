@@ -114,6 +114,7 @@ export function shouldPublishOfficialCard(
   opts?: {
     publishNow?: boolean;
     scheduled950?: boolean;
+    missedPublishSafety?: boolean;
     slate?: SlateGame[];
     explicitPublishDate?: string | null;
   }
@@ -126,7 +127,17 @@ export function shouldPublishOfficialCard(
   const publishNow = opts?.publishNow === true;
   const scheduled950 =
     opts?.scheduled950 === true || process.env.PIPELINE_SCHEDULED_950 === "1";
-  if (!publishNow && !scheduled950 && !isEveningSydney(now)) return false;
+  const missedPublishSafety =
+    opts?.missedPublishSafety === true ||
+    process.env.PIPELINE_MISSED_PUBLISH_SAFETY === "1";
+  if (
+    !publishNow &&
+    !scheduled950 &&
+    !missedPublishSafety &&
+    !isEveningSydney(now)
+  ) {
+    return false;
+  }
   const slate = opts?.slate ?? [];
   if (slate.length && !slateOfficialPublishWindowOpen(slate, now, opts?.explicitPublishDate)) {
     return false;

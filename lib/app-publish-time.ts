@@ -41,6 +41,34 @@ export const EVENING_PUBLISH_SLOT_START_SYDNEY = sydneyHmMinus(OFFICIAL_PUBLISH_
 
 export const MISSED_PUBLISH_GUARD_SYDNEY = { hour: 23, minute: 59 } as const;
 
+/** Sydney minutes after official publish before a missing official card fails the run. */
+export const OFFICIAL_PUBLISH_ALERT_GRACE_MIN = 20;
+
+export function sydneyWallParts(now: Date): { hour: number; minute: number } {
+  const parts = new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Sydney",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: false,
+  }).formatToParts(now);
+  return {
+    hour: Number(parts.find((p) => p.type === "hour")?.value ?? 0),
+    minute: Number(parts.find((p) => p.type === "minute")?.value ?? 0),
+  };
+}
+
+/** True when Sydney wall clock is at least grace minutes after the official publish slot. */
+export function isOfficialPublishOverdueForAlert(
+  now: Date,
+  graceMin = OFFICIAL_PUBLISH_ALERT_GRACE_MIN
+): boolean {
+  const { hour, minute } = sydneyWallParts(now);
+  const publishMins =
+    OFFICIAL_PUBLISH_SYDNEY.hour * 60 + OFFICIAL_PUBLISH_SYDNEY.minute;
+  const nowMins = hour * 60 + minute;
+  return nowMins >= publishMins + graceMin;
+}
+
 /** Evening backup publish attempts (Sydney local), offsets after official publish. */
 const BACKUP_OFFSETS_MIN = [2, 15, 30, 50] as const;
 export const EVENING_BACKUP_PUBLISH_SYDNEY: { hour: number; minute: number }[] =

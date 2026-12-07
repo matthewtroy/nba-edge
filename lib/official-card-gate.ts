@@ -6,6 +6,7 @@ import type { ModelSanityResult } from "./model-sanity.js";
 export interface OfficialPublishGate {
   block: boolean;
   reasons: string[];
+  warnings: string[];
   starterProjectedRate: number;
 }
 
@@ -30,6 +31,7 @@ export function evaluateOfficialPublishGate(input: {
   sanity: ModelSanityResult;
 }): OfficialPublishGate {
   const reasons: string[] = [];
+  const warnings: string[] = [];
   const starterRate = starterProjectedRate(input.players);
 
   if (input.slateGameCount > 0 && input.pickCount === 0) {
@@ -40,9 +42,9 @@ export function evaluateOfficialPublishGate(input: {
   }
   // Model sanity and multi gate violations drop individual bets; they never block the card.
   if (input.players.length >= 8 && starterRate < 0.5) {
-    reasons.push(`starter projected ${(starterRate * 100).toFixed(0)}% (<50%)`);
+    warnings.push(`starter projected ${(starterRate * 100).toFixed(0)}% (<50%)`);
   }
 
   const block = reasons.length > 0;
-  return { block, reasons, starterProjectedRate: starterRate };
+  return { block, reasons, warnings, starterProjectedRate: starterRate };
 }

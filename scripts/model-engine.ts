@@ -89,6 +89,10 @@ import {
 } from "../lib/minutes-forecast-config.js";
 import { playbookEngineEnabled } from "../lib/playbook/config.js";
 import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.js";
+import {
+  qualifiesDoubleUpEvValueFill,
+  qualifiesMainPlayEvValueFill,
+} from "../lib/main-play-ev-value-fill.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
 import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
@@ -894,9 +898,19 @@ export function runModel(input: ModelRunInput): {
     const alerts = confirmedLineupMisses(eligiblePicks, confirmedByTeam, teamIdByPlayer);
     for (const line of alerts) console.log(`::warning::${line}`);
   }
-  let multisPicks = playbookEngineEnabled()
-    ? filterPlaybookPool(eligiblePicks.filter(passesFormGuard))
-    : eligiblePicks.filter(passesFormGuard);
+  const formGuardPicks = eligiblePicks.filter(passesFormGuard);
+  let multisPicks = formGuardPicks;
+  if (playbookEngineEnabled()) {
+    const playbook = filterPlaybookPool(formGuardPicks);
+    const playbookIds = new Set(playbook.map((p) => p.id));
+    const valueFill = formGuardPicks.filter(
+      (p) =>
+        !playbookIds.has(p.id) &&
+        (qualifiesMainPlayEvValueFill(p, p.bestBookie ?? undefined) ||
+          qualifiesDoubleUpEvValueFill(p, p.bestBookie ?? undefined))
+    );
+    multisPicks = [...playbook, ...valueFill];
+  }
   multisPicks = filterCardLegsToLatestPull(
     multisPicks,
     input.allOddsMap ? new Set(input.allOddsMap.keys()) : undefined

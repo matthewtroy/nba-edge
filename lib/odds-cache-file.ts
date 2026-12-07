@@ -26,6 +26,17 @@ export interface MissingPropGame {
   away: string;
   home: string;
 }
+/**
+ * Publish / missed-publish ticks price from per-slate snapshots; drop the legacy global map in memory.
+ */
+export function compactOddsCacheForPublishRun(cache: OddsCacheFile): boolean {
+  const bySlate = cache.bySlateDate ?? {};
+  if (!Object.keys(bySlate).length) return false;
+  if (!cache.oddsMap || !Object.keys(cache.oddsMap).length) return false;
+  cache.oddsMap = {};
+  return true;
+}
+
 export function oddsCreditsLogLine(cache: OddsCacheFile): string {
   if (cache.creditsRemaining == null) return "odds credits: unknown (no Odds API response recorded)";
   const at = cache.creditsRemainingAt ?? cache.lastPulled;

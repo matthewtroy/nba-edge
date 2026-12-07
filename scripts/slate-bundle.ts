@@ -105,6 +105,7 @@ export interface SlateBundleInput {
   scoutDraft?: boolean;
   /** Official Sydney publish build. */
   speedAtPublish?: boolean;
+  missedPublishSafety?: boolean;
   /** This tick is a scout odds pull. */
   speedScoutPull?: boolean;
 }
@@ -297,6 +298,9 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     sanity: modelRun.modelSanity,
   });
   const blockOfficialRepublish = publishGate.block;
+  for (const warn of publishGate.warnings) {
+    console.log(`::warning::official publish gate: ${warn}`);
+  }
 
   const picksPath = path.join(outDir, "picks.json");
   let previousLegCount = 0;
@@ -428,6 +432,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     shouldPublishOfficialCard(input.now, picks, existingOfficial, tipDate, {
       publishNow: input.publishNow,
       scheduled950: input.speedAtPublish,
+      missedPublishSafety: input.missedPublishSafety,
       slate: input.slate,
       explicitPublishDate: input.explicitPublishDate,
     })
@@ -654,7 +659,10 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   const officialPublished = Boolean(
     metaOut.officialCard?.publishedAt ?? metaOut.officialCard?.lockedAt
   );
-  const publishIntent = input.speedAtPublish === true || input.publishNow === true;
+  const publishIntent =
+    input.speedAtPublish === true ||
+    input.publishNow === true ||
+    input.missedPublishSafety === true;
   for (const line of publishSlateAlertLines({
     now: input.now,
     tipDate,
