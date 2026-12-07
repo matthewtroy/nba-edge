@@ -1,51 +1,16 @@
 {
-  "lastUpdated": "2026-12-07T09:19:08.253Z",
-  "oddsLastPulled": "2026-12-07T06:58:49.447Z",
+  "lastUpdated": "2026-12-07T09:33:39.389Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "Norman Powell out → Patrick Williams boards",
+    "Caleb Wilson out → Isaac Okoro boards"
+  ],
+  "oddsLastPulled": "2026-12-07T06:58:49.447Z",
   "slateSize": 4,
-  "smallSlate": true,
-  "injuryImpactLog": [
-    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
-    "Quenton Jackson (Indiana Pacers): no redistribution reasons on slate legs",
-    "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
-    "Julian Reese (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Trayce Jackson-Davis (Toronto Raptors): no redistribution reasons on slate legs",
-    "Kawhi Leonard (Toronto Raptors): no redistribution reasons on slate legs",
-    "Tre Donaldson (Miami Heat): no redistribution reasons on slate legs",
-    "Keshad Johnson (Miami Heat): no redistribution reasons on slate legs",
-    "Michael Ajayi (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Kylan Boswell (Charlotte Hornets): no redistribution reasons on slate legs",
-    "PJ Hall (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Hannes Steinbach (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Joshua Jefferson (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Chaney Johnson (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Drake Powell (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Ben Saraf (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Tobe Awaka (Chicago Bulls): no redistribution reasons on slate legs",
-    "Jaylin Sellers (Chicago Bulls): no redistribution reasons on slate legs",
-    "Malik Dia (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "AJ Johnson (New Orleans Pelicans): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "RJ Barrett q1pts 3+: last-10 Q1 0% vs model 20%",
-    "Dennis Schroder q1pts 3+: last-10 Q1 0% vs model 22%",
-    "Dennis Schroder q1ast 1+: last-10 Q1 0% vs model 21%",
-    "Stephen Curry q1pts 3+: last-10 Q1 0% vs model 31%",
-    "Stephen Curry q1ast 1+: last-10 Q1 0% vs model 32%"
-  ],
-  "modelSanityChecked": 96,
-  "modelSanityFailures": 14,
-  "formGuardExcludedCount": 427,
   "gameOddsPriceAge": {
     "401937103": "Prices from 5:58 pm",
     "401937104": "Prices from 5:58 pm",
@@ -53,14 +18,10 @@
     "401937106": "Prices from 5:58 pm"
   },
   "slateTipDate": "2026-12-08",
-  "whatChanged": [
-    "Norman Powell out → Patrick Williams boards",
-    "Caleb Wilson out → Isaac Okoro boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_15AM.pdf",
-    "reportTime": "2026-12-07T09:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_30AM.pdf",
+    "reportTime": "2026-12-07T09:30:00.000Z",
     "rowsParsed": 38,
     "rowsMatchedToSlate": 34
   },
@@ -94,14 +55,8 @@
       "priced": 13
     }
   },
-  "gateViolations": [
-    "Best SGM: Matas Buzelis edge miss at PointsBet",
-    "Best SGM: Josh Giddey edge miss at PointsBet",
-    "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)",
-    "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
-  ],
   "spotCheck": {
-    "ranAt": "2026-12-07T09:19:08.320Z",
+    "ranAt": "2026-12-07T09:34:22.134Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
