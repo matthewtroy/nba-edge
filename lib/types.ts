@@ -164,6 +164,8 @@ export interface PickLeg {
   absenceAdjusted?: boolean;
   /** Count of beneficiary games without the absent teammate(s). */
   withoutSampleGames?: number;
+  /** Q/D/GTD usage-sharer blocks Main Play / Double Up / Booster unless priced for them playing. */
+  questionableUsageBlocked?: boolean;
 }
 
 export type MultiType =

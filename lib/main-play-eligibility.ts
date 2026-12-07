@@ -107,7 +107,8 @@ export function mainPlayStructuralOk(leg: PickLeg): boolean {
     isMainPlayCoreMarket(leg.market) &&
     !leg.ageB2B &&
     !hasCheckNews(leg) &&
-    !legHasNegativeRoleRisk(leg)
+    !legHasNegativeRoleRisk(leg) &&
+    leg.questionableUsageBlocked !== true
   );
 }
 

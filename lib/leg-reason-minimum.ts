@@ -107,10 +107,17 @@ export function ensureLegReasonMinimum(
   leg: PickLeg,
   reasons: LegReason[]
 ): LegReason[] {
-  const gated = gateLegReasons(reasons, leg.market, 3, leg.line);
+  const risk = reasons.filter(
+    (r) => r.type === "roleRisk" || /^risk:/i.test(r.text)
+  );
+  const body = reasons.filter((r) => !risk.includes(r));
+  const gated = gateLegReasons(body, leg.market, 3, leg.line);
   const withBackfill = supportiveBackfillFromLeg(leg, gated);
-  const display = supportiveReasons(withBackfill, leg).slice(0, 3);
-  return display.map((r) => ({
+  const supportive = supportiveReasons(withBackfill, leg).slice(
+    0,
+    Math.max(0, 3 - risk.length)
+  );
+  return [...risk, ...supportive].map((r) => ({
     ...r,
     text: houseReasonLine(r.text),
   }));

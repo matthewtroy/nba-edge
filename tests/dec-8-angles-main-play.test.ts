@@ -12,6 +12,7 @@ import type { GameLogCacheFile } from "../lib/game-log-cache";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types";
 import type { RostersFile } from "../lib/rosters-file";
 import { angleCoverageAlertLine } from "../lib/angle-coverage-alert";
+import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk";
 
 const REPO = path.resolve(import.meta.dirname, "..");
 const SLATE_DATE = "2026-12-08";
@@ -62,6 +63,12 @@ function tagPlaybook(picks: PickLeg[], bundle: ReturnType<typeof loadDec8Bundle>
     rootDir: REPO,
   });
   sanitizePlaybookTagsAfterRules(cloned, bundle.logsByPlayer);
+  applyQuestionableUsageRiskRules({
+    picks: cloned,
+    injuries: bundle.injuries,
+    logsByPlayer: bundle.logsByPlayer,
+    cache: bundle.cache,
+  });
   return cloned;
 }
 

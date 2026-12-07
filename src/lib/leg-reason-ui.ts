@@ -11,7 +11,12 @@ export function legReasonBulletClass(tone: LegReasonTone): string {
 
 export function legReasonTone(reasonLine: string): LegReasonTone {
   const t = reasonLine.trim();
-  if (isNegativeCardReason(t) || /^role risk:/i.test(t) || /back:\s*fewer/i.test(t)) {
+  if (
+    isNegativeCardReason(t) ||
+    /^risk:/i.test(t) ||
+    /^role risk:/i.test(t) ||
+    /back:\s*fewer/i.test(t)
+  ) {
     return "risk";
   }
   if (

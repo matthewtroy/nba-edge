@@ -90,6 +90,7 @@ import {
 import { playbookEngineEnabled } from "../lib/playbook/config.js";
 import { applyPlaybookToPicks, filterPlaybookPool } from "../lib/playbook/apply.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
+import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
 import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 import {
@@ -821,6 +822,12 @@ export function runModel(input: ModelRunInput): {
       attachAbsencePerMinuteSupportReason(leg, input.injuries, logsByPlayer);
     }
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
+    applyQuestionableUsageRiskRules({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+      cache: loadGameLogCache(input.rootDir),
+    });
     refreshLegReasonLinesAfterRules(eligiblePicks);
     applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
     enrichLegStrengthOnPicks({

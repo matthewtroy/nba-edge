@@ -65,6 +65,7 @@ export function gateLegReason(
   market: Market | string
 ): boolean {
   if (reason.type === "price") return true;
+  if (reason.type === "roleRisk" || /^risk:/i.test(reason.text)) return true;
   if (reasonTextHasBannedPhrase(reason.text)) return false;
   if (!reasonPassesPlausibility(reason.text)) return false;
   const stat = market.replace(/^q1/, "");

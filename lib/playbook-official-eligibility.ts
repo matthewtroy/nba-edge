@@ -125,6 +125,7 @@ export function qualifiesPlaybookDoubleUpStructural(leg: PickLeg): boolean {
     !leg.market.startsWith("q1") &&
     !leg.tags.includes("Check news") &&
     !legHasNegativeRoleRisk(leg) &&
+    leg.questionableUsageBlocked !== true &&
     legHasPlaybookAngleReason(leg)
   );
 }
@@ -136,6 +137,7 @@ export function qualifiesPlaybookMainStructural(leg: PickLeg): boolean {
     !leg.market.startsWith("q1") &&
     !leg.tags.includes("Check news") &&
     !legHasNegativeRoleRisk(leg) &&
+    leg.questionableUsageBlocked !== true &&
     mainPlayReasonBeyondRankAvg(leg)
   );
 }

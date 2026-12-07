@@ -32,6 +32,12 @@ export function injuryAlertsSinceLock(
     if (statusRank(inj.status) > statusRank(prev.status)) {
       alerts.push(`${inj.playerName} ${prev.status} → ${inj.status}`);
     }
+    if (
+      (prev.status === "Questionable" || prev.status === "Doubtful") &&
+      inj.status === "Out"
+    ) {
+      alerts.push(`${inj.playerName} ruled out — usage back with other outs`);
+    }
   }
   return alerts.slice(0, 5);
 }
