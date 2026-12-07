@@ -84,12 +84,14 @@ export function buildDataIndex(
 ): DataIndexFile {
   const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
   const todayDate = sydneyDateString(now);
-  const tomorrowDate =
-    sorted.find((d) => d.date > todayDate)?.date ??
-    new Date(now.getTime() + 86_400_000).toLocaleDateString("en-CA", {
-      timeZone: "Australia/Sydney",
-    });
-  const hasTomorrow = sorted.some((d) => d.date === tomorrowDate);
+  const nextFolderAfterToday = sorted.find((d) => d.date > todayDate)?.date;
+  const calendarTomorrow = new Date(now.getTime() + 86_400_000).toLocaleDateString("en-CA", {
+    timeZone: "Australia/Sydney",
+  });
+  const tomorrowDate = nextFolderAfterToday ?? calendarTomorrow;
+  const hasTomorrow = Boolean(
+    nextFolderAfterToday ?? sorted.some((d) => d.date === calendarTomorrow)
+  );
   const defaultDate = defaultSlateDate(
     {
       updatedAt: now.toISOString(),

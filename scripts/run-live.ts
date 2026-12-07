@@ -124,7 +124,6 @@ import { normalizePlayerName } from "../lib/player-names.js";
 import { loadAliasMap } from "../lib/player-names-node.js";
 import {
   filterOpenGamesOnSydneyDate,
-  filterSlateToNextSydney,
   slateTeamIds,
   slateTipDateFromGames,
   tomorrowSydneyDateString,
@@ -132,11 +131,17 @@ import {
 import { buildDataIndex, writeDataIndex } from "../lib/data-index.js";
 import {
   mergePlanWithPersisted,
+  nextSlateGamesFromMerged,
   rebuildIndexEntriesFromDisk,
   planScoreboardSlates,
   pipelineSydneyDates,
+  resolveSlatesToPublish,
   slatesToPublishFromPlan,
 } from "../lib/slate-retention.js";
+import {
+  expectedNextSlateFolderYmd,
+  nextSlateRolloverAlertLines,
+} from "../lib/next-slate-rollover-alerts.js";
 import {
   indexRetentionDropReason,
   listDataBranchRetainedFolders,
@@ -353,7 +358,7 @@ export async function runLivePipeline(
       }
     }
     plan = mergePlanWithPersisted(plan, outDir, now);
-    if (!plan.today.length && !plan.tomorrow.length) {
+    if (!plan.tomorrow.length) {
       for (let i = 2; i < 7; i++) {
         const d = new Date(now.getTime() + i * 86400000);
         const et = formatYyyymmddInZone(d, ET);
@@ -367,7 +372,7 @@ export async function runLivePipeline(
           console.log(
             `dual-slate: forward ET ${et} · +${parsed.length} games · today Sydney=${plan.today.length} · tomorrow=${plan.tomorrow.length}`
           );
-          if (plan.today.length || plan.tomorrow.length) break;
+          if (plan.tomorrow.length) break;
         } catch {
           /* keep scanning */
         }
@@ -375,7 +380,7 @@ export async function runLivePipeline(
       plan = mergePlanWithPersisted(plan, outDir, now);
     }
     scoreboardMerged = merged;
-    slatesToPublish = slatesToPublishFromPlan(plan.today, plan.tomorrow);
+    slatesToPublish = resolveSlatesToPublish(plan, merged);
     unionSlate = dedupeGames(slatesToPublish.flat());
   } catch (e) {
     console.error("ESPN scoreboard error:", e);
@@ -830,7 +835,8 @@ export async function runLivePipeline(
     slatesToPublish[0]?.length
       ? slateTipDateFromGames(slatesToPublish[0]) ?? sydneyDateString(now)
       : sydneyDateString(now);
-  const nextSlateGamesEarly = filterSlateToNextSydney(unionSlate);
+  const nextSlateSource = scoreboardMerged.length ? scoreboardMerged : unionSlate;
+  const nextSlateGamesEarly = nextSlateGamesFromMerged(nextSlateSource, now);
   const nextSlateTipEarly = slateTipDateFromGames(nextSlateGamesEarly) ?? undefined;
   const existingNextOfficial = nextSlateTipEarly
     ? loadOfficialCard(path.join(outDir, nextSlateTipEarly))
@@ -925,7 +931,7 @@ export async function runLivePipeline(
     supabaseClient = null;
   }
 
-  const nextSlateGames = filterSlateToNextSydney(unionSlate);
+  const nextSlateGames = nextSlateGamesFromMerged(nextSlateSource, now);
   const nextSlateTip = slateTipDateFromGames(nextSlateGames) ?? undefined;
 
   const skipOddsEnv =
@@ -1169,8 +1175,8 @@ export async function runLivePipeline(
       pullTrigger === "scheduled_950" ||
       pullTrigger === "scout" ||
       forceOdds
-        ? filterSlateToNextSydney(unionSlate).length
-          ? filterSlateToNextSydney(unionSlate)
+        ? nextSlateGamesFromMerged(nextSlateSource, now).length
+          ? nextSlateGamesFromMerged(nextSlateSource, now)
           : unionSlate
         : unionSlate;
     const preview = runModel({
@@ -1737,6 +1743,15 @@ export async function runLivePipeline(
     republishCard,
     entries: mergedIndexEntries,
   });
+  for (const line of nextSlateRolloverAlertLines({
+    now,
+    dataRoot: outDir,
+    index: nextIndex,
+    priorSlate: scoutPriorSlate,
+    expectedNextFolder: forwardMeta?.nextSlateDate ?? expectedNextSlateFolderYmd(forwardGames, now),
+  })) {
+    console.error(line);
+  }
   writeDataIndex(outDir, nextIndex);
 
   for (const legacy of [
@@ -1789,7 +1804,7 @@ export async function runLivePipeline(
   }
   let republishApplied = false;
   if (republishCard) {
-    const nextSlate = filterSlateToNextSydney(unionSlate);
+    const nextSlate = nextSlateGamesFromMerged(nextSlateSource, now);
     const nextTip = slateTipDateFromGames(nextSlate);
     if (!nextSlate.length || !nextTip) {
       logOfficialCard("blocked", "no next slate on board");

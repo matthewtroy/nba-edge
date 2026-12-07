@@ -6,6 +6,7 @@ import type { DataIndexDateEntry } from "./data-index.js";
 import { sydneyDateString } from "./official-card-time.js";
 import {
   filterOpenGamesOnSydneyDate,
+  filterSlateToNextSydney,
   filterSlateToTodaySydney,
   sydneyTipDate,
   tomorrowSydneyDateString,
@@ -81,6 +82,24 @@ export function slatesToPublishFromPlan(
   if (today.length) out.push(today);
   if (tomorrow.length) out.push(tomorrow);
   return out;
+}
+
+/** Next slate for odds/scout: open games on the next Sydney date, incl. forward plan when filters miss. */
+export function nextSlateGamesFromMerged(merged: SlateGame[], now = new Date()): SlateGame[] {
+  const fromOpen = filterSlateToNextSydney(merged, now);
+  if (fromOpen.length) return fromOpen;
+  return planScoreboardSlates(merged, now).tomorrow;
+}
+
+export function resolveSlatesToPublish(
+  plan: { today: SlateGame[]; tomorrow: SlateGame[] },
+  merged: SlateGame[]
+): SlateGame[][] {
+  let { today, tomorrow } = plan;
+  if (!tomorrow.length) {
+    tomorrow = nextSlateGamesFromMerged(merged);
+  }
+  return slatesToPublishFromPlan(today, tomorrow);
 }
 
 export function listRetainedSlateFolders(dataRoot: string, now: Date): string[] {
