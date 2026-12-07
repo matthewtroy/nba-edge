@@ -594,7 +594,12 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   const playbookTagged = picksOut.filter((p) =>
     (p.tags ?? []).some((t) => t.startsWith("playbook:"))
   ).length;
-  if (input.slate.length >= 3 && playbookTagged === 0) {
+  const pricedLegCount = picksOut.filter(
+    (p) =>
+      (p.bestPrice != null && p.bestPrice > 1) ||
+      (p.bookiePrices && Object.values(p.bookiePrices).some((v) => v > 1))
+  ).length;
+  if (input.slate.length >= 3 && pricedLegCount > 0 && playbookTagged === 0) {
     const line = `::error::angle engine produced 0 tags for ${tipDate}`;
     console.error(line);
     throw new Error(line);

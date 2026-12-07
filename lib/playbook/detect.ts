@@ -100,10 +100,6 @@ export function detectPlaybookSituations(input: {
     out.push(...legacyAbsencePlaybookSituations(input));
   }
 
-  if (engineOn) {
-    return dedupeSituations(out);
-  }
-
   const teamIdByPlayer = new Map<string, string>();
   for (const p of input.picks) teamIdByPlayer.set(p.playerId, teamNameToId.get(p.team) ?? "");
   const returning = detectReturningFromNotes(
