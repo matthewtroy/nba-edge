@@ -1,0 +1,40 @@
+{
+  "bets": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: only 0 of 3 legs qualify (need a named angle and $1.50+ at one bookie)."
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Sportsbet: MIA @ IND, CHA @ TOR, BKN @ CHI, GSW @ NOP"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 4 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 3 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+    }
+  ]
+}

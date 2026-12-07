@@ -1,0 +1,43 @@
+[
+  {
+    "playerId": "2595516",
+    "playerName": "Norman Powell",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": []
+  },
+  {
+    "playerId": "4395625",
+    "playerName": "RJ Barrett",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": []
+  },
+  {
+    "playerId": "3975",
+    "playerName": "Stephen Curry",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4433149",
+        "playerName": "LJ Cryer",
+        "rung": "pts 5+",
+        "fair": 1.24,
+        "evidence": "If Curry sits: LJ Cryer 6.6 pts/game, 12 min"
+      }
+    ]
+  }
+]
