@@ -31,6 +31,7 @@ import {
   pushSubscriptionStale,
   type NotifyPushPayload,
 } from "../lib/notify-triggers.js";
+import { buildFastInjuryReportPushes } from "../lib/fast-injury-notify.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -151,16 +152,39 @@ function collectGlobalPushes(
   );
 
   const pushes: NotifyPushPayload[] = [];
+  const teamPlayerIdsByTeam = new Map<string, string[]>();
+  for (const [playerId, row] of Object.entries(cache)) {
+    const teamId = row.teamId;
+    if (!teamId) continue;
+    const arr = teamPlayerIdsByTeam.get(teamId) ?? [];
+    if (!arr.includes(playerId)) arr.push(playerId);
+    teamPlayerIdsByTeam.set(teamId, arr);
+  }
 
-  pushes.push(
-    ...buildInjuryDowngradePushes({
-      slateDate,
-      priorByPlayer: state.injuryStatusByPlayer,
-      current,
-      picks,
-      logsByPlayer,
-    })
-  );
+  if (opts.fastInjuryFormat) {
+    pushes.push(
+      ...buildFastInjuryReportPushes({
+        slateDate,
+        dataRoot: outDir,
+        now: new Date(),
+        priorByPlayer: state.injuryStatusByPlayer,
+        current,
+        picks,
+        logsByPlayer,
+        teamPlayerIdsByTeam,
+      })
+    );
+  } else {
+    pushes.push(
+      ...buildInjuryDowngradePushes({
+        slateDate,
+        priorByPlayer: state.injuryStatusByPlayer,
+        current,
+        picks,
+        logsByPlayer,
+      })
+    );
+  }
 
   const angle = buildNewAnglePushes({
     slateDate,
@@ -168,8 +192,10 @@ function collectGlobalPushes(
     injuries: current,
     seenLegIds: new Set(state.seenAngleLegIds),
   });
-  pushes.push(...angle.pushes);
-  state.seenAngleLegIds = [...new Set([...state.seenAngleLegIds, ...angle.newSeen])];
+  if (!opts.injuryOnly) {
+    pushes.push(...angle.pushes);
+    state.seenAngleLegIds = [...new Set([...state.seenAngleLegIds, ...angle.newSeen])];
+  }
 
   if (official?.publishedAt && official.injuries?.length) {
     const cardLegIds = new Set<string>();
@@ -210,6 +236,7 @@ function collectGlobalPushes(
 export interface RunNotifyOpts {
   source: "pipeline" | "injury-sweep";
   injuryOnly?: boolean;
+  fastInjuryFormat?: boolean;
 }
 
 export async function runNotify(opts: RunNotifyOpts): Promise<void> {

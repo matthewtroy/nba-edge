@@ -65,6 +65,7 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
       scoutPropsProbeDue(scoutMeta, now, targetSlateDate, windowOpen, propsPosted));
 
   return {
+    dataRoot,
     nextSlateMissingOfficial,
     scoutBudgetOk: windowOpen && scoutTickOk,
     priorSlate,

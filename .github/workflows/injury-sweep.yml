@@ -1,7 +1,6 @@
 name: NBA Edge Injury Sweep
 
-# Backup only — primary path is pipeline piggyback (pipeline.yml Injury sweep step).
-# Scheduled + workflow_dispatch when pipeline is not running; shares concurrency + sweep-meta lock.
+# Backup full sweep (CLV pre-tip + optional news odds). Primary 15-min path is fast-injury-lane.yml.
 
 on:
   schedule:

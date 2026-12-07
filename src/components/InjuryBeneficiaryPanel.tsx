@@ -12,6 +12,8 @@ import {
   usageRedistributionForInjury,
   type RedistributionBeneficiary,
 } from "@lib/absence-angle-engine";
+import { contingentPlaysForInjury } from "@lib/contingent-if-sits";
+import { fairPriceFromProbability } from "@lib/injury-status-out-weight";
 
 type Props = {
   injury: InjuryEntry;
@@ -34,11 +36,13 @@ export function injuryHasBeneficiaryEvidence(props: Props): boolean {
 
 export function InjuryBeneficiaryPanel(props: Props) {
   const state = computeBeneficiaryPanelState(props);
+  const contingent = computeContingentLines(props);
   if (!state.showPanel) return null;
   if (
     !state.compactLines.length &&
     !state.emptyLine &&
-    !state.missing
+    !state.missing &&
+    !contingent.length
   ) {
     return null;
   }
@@ -47,6 +51,27 @@ export function InjuryBeneficiaryPanel(props: Props) {
 
   return (
     <div className="mt-1.5" data-testid={`injury-beneficiary-${injury.playerId}`}>
+      {contingent.length > 0 ? (
+        <div className="mb-1" data-testid="injury-contingent-if-sits">
+          <p className="text-[10px] uppercase tracking-wide text-white/40">
+            If {playerLastName(injury.playerName)} sits
+          </p>
+          {contingent.map((row) => (
+            <p
+              key={row.key}
+              className={`text-[11px] leading-snug ${
+                row.valueFlag ? "text-price-green" : "text-white/70"
+              }`}
+              data-testid="contingent-play-line"
+            >
+              {row.label}
+              {row.valueFlag ? (
+                <span className="ml-1 text-[10px] text-price-green/80">value</span>
+              ) : null}
+            </p>
+          ))}
+        </div>
+      ) : null}
       {state.compactLines.map((item) => (
         <CompactBeneficiaryLine
           key={item.key}
@@ -131,6 +156,46 @@ function computeBeneficiaryPanelState(props: Props) {
 }
 
 type CompactLine = { key: string; line: string; legId?: string; riskLine?: string };
+
+type ContingentLine = { key: string; label: string; valueFlag: boolean; legId?: string };
+
+function computeContingentLines(props: Props): ContingentLine[] {
+  const { injury, injuries, picks, logsByPlayer, teamPlayerIdsByTeam, namesByPlayer, positionByPlayer } =
+    props;
+  if (injury.status !== "Questionable" && injury.status !== "Doubtful" && injury.status !== "Probable") {
+    return [];
+  }
+  const teamIds = teamPlayerIdsByTeam.get(injury.teamId) ?? [];
+  const nameByPlayer = new Map(namesByPlayer);
+  for (const pick of picks) {
+    if (!nameByPlayer.has(pick.playerId)) nameByPlayer.set(pick.playerId, pick.playerName);
+  }
+  const rows = contingentPlaysForInjury(injury, {
+    injuries,
+    picks,
+    logsByPlayer,
+    teamPlayerIds: teamIds,
+    nameByPlayer,
+    positionByPlayer,
+    max: 3,
+  });
+  return rows.map((row) => {
+    const rung =
+      row.market === "dd" || row.market === "td"
+        ? row.market.toUpperCase()
+        : `${row.line}+ ${row.market}`;
+    const price = row.price != null ? `$${row.price.toFixed(2)}` : "—";
+    const fair = `$${fairPriceFromProbability(row.blendedProbability).toFixed(2)}`;
+    const edge =
+      row.edgePct != null ? ` · ${row.edgePct > 0 ? "+" : ""}${row.edgePct}% edge` : "";
+    return {
+      key: row.legId ?? `${row.playerId}-${row.market}`,
+      label: `${playerLastName(row.playerName)} ${rung} ${price} · fair ${fair}${edge}`,
+      valueFlag: row.valueFlag,
+      legId: row.legId,
+    };
+  });
+}
 
 function buildCompactLines(input: {
   useEngine: boolean;

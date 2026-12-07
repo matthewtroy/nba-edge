@@ -277,9 +277,24 @@ export async function runLivePipeline(
     return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
   })();
   const skipOfficialPublish = opts.skipOfficialPublish === true;
-  const republishCard = opts.republishCard === true;
+  let republishCard = opts.republishCard === true;
   const forceRepublish =
     opts.forceRepublish === true || process.env.PIPELINE_FORCE_REPUBLISH === "1";
+  const { blockInjuryDrivenRepublish } = await import("../lib/post-publish-pipeline-guard.js");
+  if (
+    republishCard &&
+    blockInjuryDrivenRepublish({
+      republishCard: true,
+      publishNow,
+      scheduled950,
+      settleOnly: process.env.SETTLE_ONLY === "1",
+      scoutMode,
+      forceRepublish,
+    })
+  ) {
+    console.log("official-card: republish blocked — injury-only / non-publish tick");
+    republishCard = false;
+  }
   loadAliasMap(rootDir);
   try {
     const guard = correctRuntimeFromLatestBacktest(outDir);

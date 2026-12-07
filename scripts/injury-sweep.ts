@@ -35,7 +35,11 @@ import { writeInjuryStatusHistoryFile } from "../lib/injury-status-history.js";
 import { mergeInjuriesReportTime } from "../lib/injury-tip-freeze.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
 import { dedupeInjurySlateRows } from "../lib/injury-slate-merge.js";
-import { readRostersFile, rosterIndexFromFile } from "../lib/rosters-file.js";
+import {
+  readRostersFile,
+  rosterIndexFromFile,
+  type RosterPlayer,
+} from "../lib/rosters-file.js";
 import {
   abortSweepLock,
   finishSweepRun,
@@ -112,9 +116,27 @@ async function fetchSlateGames(now: Date): Promise<SlateGame[]> {
   return gamesWithinHorizon(merged, now);
 }
 
+function playerLookupFromRosters(
+  players: RosterPlayer[],
+  teamIds: string[]
+): Map<string, { teamId: string; teamName: string; playerId: string }> {
+  const allowed = new Set(teamIds);
+  const m = new Map<string, { teamId: string; teamName: string; playerId: string }>();
+  for (const p of players) {
+    if (!allowed.has(p.teamId)) continue;
+    m.set(normalizePlayerName(p.name), {
+      teamId: p.teamId,
+      teamName: p.teamName,
+      playerId: p.playerId,
+    });
+  }
+  return m;
+}
+
 async function fetchInjuriesForSlate(
   slate: SlateGame[],
-  now: Date
+  now: Date,
+  opts?: { rostersFromFile?: boolean; dataRoot?: string }
 ): Promise<InjuryEntry[]> {
   const slateByTeam = new Map<string, string>();
   for (const g of slate) {
@@ -127,24 +149,34 @@ async function fetchInjuriesForSlate(
     { teamId: string; teamName: string; playerId: string }
   >();
 
-  for (const tid of teamIds) {
-    try {
-      const raw = await fetchRoster(tid);
-      const data = raw as {
-        team?: { displayName?: string };
-        athletes?: { id: string; displayName?: string; fullName?: string }[];
-      };
-      const teamName = data.team?.displayName ?? "";
-      for (const a of data.athletes ?? []) {
-        const name = a.displayName ?? a.fullName ?? "";
-        playerTeamLookup.set(normalizePlayerName(name), {
-          teamId: tid,
-          teamName,
-          playerId: a.id,
-        });
+  const rosterFile =
+    opts?.rostersFromFile && opts.dataRoot
+      ? readRostersFile(opts.dataRoot)
+      : null;
+  if (rosterFile?.players?.length) {
+    const fromFile = playerLookupFromRosters(rosterFile.players, teamIds);
+    for (const [k, v] of fromFile) playerTeamLookup.set(k, v);
+  }
+  if (!playerTeamLookup.size) {
+    for (const tid of teamIds) {
+      try {
+        const raw = await fetchRoster(tid);
+        const data = raw as {
+          team?: { displayName?: string };
+          athletes?: { id: string; displayName?: string; fullName?: string }[];
+        };
+        const teamName = data.team?.displayName ?? "";
+        for (const a of data.athletes ?? []) {
+          const name = a.displayName ?? a.fullName ?? "";
+          playerTeamLookup.set(normalizePlayerName(name), {
+            teamId: tid,
+            teamName,
+            playerId: a.id,
+          });
+        }
+      } catch {
+        /* roster optional */
       }
-    } catch {
-      /* roster optional */
     }
   }
 
@@ -223,14 +255,35 @@ function logNextSlateRolloverAlerts(
   }
 }
 
+export type RunInjurySweepOpts = {
+  skipClv?: boolean;
+  skipNewsOdds?: boolean;
+  skipNotify?: boolean;
+  rostersFromFile?: boolean;
+  fastInjuryNotify?: boolean;
+  source?: SweepMetaSource;
+  /** Exit 0 without work when outside fast injury window */
+  requireFastWindow?: boolean;
+};
+
 /** Injury refresh, void notify, CLV early/final, lastSweepAt — shared by workflow + pipeline piggyback. */
-export async function runInjurySweep(): Promise<void> {
-  const source = sweepSourceFromEnv();
+export async function runInjurySweep(opts: RunInjurySweepOpts = {}): Promise<void> {
+  const source = opts.source ?? sweepSourceFromEnv();
   const now = new Date();
   restorePersistedDataFromBranch(rootDir, { requireWhenDataBranch: true });
   refreshInjuryStatusHistoryFile(rootDir, now);
 
+  if (opts.requireFastWindow) {
+    const { fastInjuryWindowOpen } = await import("../lib/fast-injury-window.js");
+    const win = fastInjuryWindowOpen(outDir, now);
+    if (!win.open) {
+      console.log(`fast-injury-lane: skipped — ${win.reason}`);
+      return;
+    }
+  }
+
   const runClvPretip = async (slate: SlateGame[]) => {
+    if (opts.skipClv) return;
     try {
       const { runClvInjurySweepStep } = await import("./clv-injury-sweep-step.js");
       await runClvInjurySweepStep(rootDir, slate, now);
@@ -269,7 +322,10 @@ export async function runInjurySweep(): Promise<void> {
       return;
     }
 
-  const injuriesAll = await fetchInjuriesForSlate(slate, now);
+  const injuriesAll = await fetchInjuriesForSlate(slate, now, {
+    rostersFromFile: opts.rostersFromFile === true,
+    dataRoot: outDir,
+  });
   const byTip = new Map<string, SlateGame[]>();
   for (const g of slate) {
     const tip = slateTipDateFromGames([g]);
@@ -348,41 +404,43 @@ export async function runInjurySweep(): Promise<void> {
       if (fresh.length) {
         console.log(`news: ${fresh.length} event${fresh.length === 1 ? "" : "s"} on ${tipDate}`);
       }
-      const { loadOddsApiKey } = await import("./lib/env.js");
-      const apiKey = newsOddsLiveEnabled() ? loadOddsApiKey(rootDir) : undefined;
-      if (fresh.length && apiKey) {
-        const budgetPath = path.join(outDir, "news-odds-budget.json");
-        const budget = newsBudgetForDay(
-          fs.existsSync(budgetPath)
-            ? (JSON.parse(fs.readFileSync(budgetPath, "utf8")) as { date: string; spent: number })
-            : null,
-          now
-        );
-        const { fetchOddsForEventMarkets } = await import("./fetch/odds-events.js");
-        const pull = await executeNewsOddsPull({
-          eventIds: [...new Set(fresh.map((e) => e.gameId))],
-          markets: NEWS_ODDS_MARKETS,
-          spentToday: budget.spent,
-          creditsRemaining: (() => {
-            try {
-              const cache = JSON.parse(
-                fs.readFileSync(path.join(outDir, "odds-cache.json"), "utf8")
-              ) as { creditsRemaining?: number };
-              return typeof cache.creditsRemaining === "number" ? cache.creditsRemaining : null;
-            } catch {
-              return null;
-            }
-          })(),
-          fetchMarket: async (eventId, market) => {
-            await fetchOddsForEventMarkets(apiKey, eventId, [market]);
-            return [];
-          },
-        });
-        budget.spent += pull.credits;
-        fs.writeFileSync(budgetPath, `${JSON.stringify(budget)}\n`);
-        console.log(
-          `news odds: ${pull.credits} credits (not scout) · ${pull.calls.length} markets`
-        );
+      if (!opts.skipNewsOdds) {
+        const { loadOddsApiKey } = await import("./lib/env.js");
+        const apiKey = newsOddsLiveEnabled() ? loadOddsApiKey(rootDir) : undefined;
+        if (fresh.length && apiKey) {
+          const budgetPath = path.join(outDir, "news-odds-budget.json");
+          const budget = newsBudgetForDay(
+            fs.existsSync(budgetPath)
+              ? (JSON.parse(fs.readFileSync(budgetPath, "utf8")) as { date: string; spent: number })
+              : null,
+            now
+          );
+          const { fetchOddsForEventMarkets } = await import("./fetch/odds-events.js");
+          const pull = await executeNewsOddsPull({
+            eventIds: [...new Set(fresh.map((e) => e.gameId))],
+            markets: NEWS_ODDS_MARKETS,
+            spentToday: budget.spent,
+            creditsRemaining: (() => {
+              try {
+                const cache = JSON.parse(
+                  fs.readFileSync(path.join(outDir, "odds-cache.json"), "utf8")
+                ) as { creditsRemaining?: number };
+                return typeof cache.creditsRemaining === "number" ? cache.creditsRemaining : null;
+              } catch {
+                return null;
+              }
+            })(),
+            fetchMarket: async (eventId, market) => {
+              await fetchOddsForEventMarkets(apiKey, eventId, [market]);
+              return [];
+            },
+          });
+          budget.spent += pull.credits;
+          fs.writeFileSync(budgetPath, `${JSON.stringify(budget)}\n`);
+          console.log(
+            `news odds: ${pull.credits} credits (not scout) · ${pull.calls.length} markets`
+          );
+        }
       }
     } catch (err) {
       console.warn("news-watch failed:", err instanceof Error ? err.message : err);
@@ -395,9 +453,13 @@ export async function runInjurySweep(): Promise<void> {
   const changed = fpBefore !== fpAfter;
   console.log(`injury-sweep: injuries ${changed ? "changed" : "unchanged"}`);
   await runClvPretip(slate);
-    if (process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
+    if (!opts.skipNotify && process.env.INJURY_SWEEP_SKIP_NOTIFY !== "1") {
       const { runNotify } = await import("./notify.js");
-      await runNotify({ source: "injury-sweep", injuryOnly: true });
+      await runNotify({
+        source: "injury-sweep",
+        injuryOnly: true,
+        fastInjuryFormat: opts.fastInjuryNotify === true,
+      });
     }
     finishSweepRun(outDir, source, now);
     if (changed) {

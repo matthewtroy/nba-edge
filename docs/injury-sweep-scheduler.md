@@ -1,8 +1,10 @@
 # Injury sweep scheduler (GitHub + backup)
 
-**Primary:** every **NBA Edge Pipeline** run executes **Injury sweep (piggyback)** before the main job (`pipeline.yml`), including idle and settle-only schedules. The UTC **22:00–04:00** tip band (`2,17,32,47 22,23,0,1,2,3,4 * * *`) wakes the pipeline for sweep-only runs (no full model/odds).
+**Primary (after official publish):** `.github/workflows/fast-injury-lane.yml` — official PDF + diff, no Odds API, no card rebuild. Dispatch via Matthew’s `pg_cron` (see project store `internal/fast-injury-lane.md`).
 
-**Backup:** `.github/workflows/injury-sweep.yml` (schedule + `workflow_dispatch`). Both workflows share concurrency group `nba-edge-injury-sweep` and `public/data/sweep-meta.json` locks.
+**Pipeline piggyback:** full pipeline ticks run **injury-sweep**; idle / tip-window ticks run **fast-injury-lane** (`pipeline.yml`).
+
+**Backup full sweep:** `.github/workflows/injury-sweep.yml` (CLV pre-tip). All share concurrency `nba-edge-injury-sweep` and `sweep-meta.json`.
 
 Sweeps refresh injuries, run CLV pre-tip closes (odds only in 45–75m early / 5–20m final windows), and persist `lastSweepAt` on the **data** branch.
 

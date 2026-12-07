@@ -21,6 +21,7 @@ import {
   EVENING_JSON_REFRESH_CRON,
   type CiRunModeOutput,
 } from "./ci-run-mode.js";
+import { postPublishInjuryOnlyDispatch } from "./fast-injury-window.js";
 
 const TRUE = "1";
 const FALSE = "0";
@@ -105,6 +106,8 @@ export function workflowDispatchHasExplicitInputs(inputs?: {
 }
 
 export type ExternalTickContext = {
+  /** Restored public/data root for fast-injury dispatch guard */
+  dataRoot?: string;
   /** Next Sydney slate folder lacks published official-card.json */
   nextSlateMissingOfficial?: boolean;
   /** Scout budget allows another pull this month */
@@ -230,6 +233,10 @@ export function resolveCiRunModeFromWallClock(
 
   if (cronMinuteHourMatches(now, INJURY_REFRESH_CRON) || cronMinuteHourMatches(now, EVENING_JSON_REFRESH_CRON)) {
     return empty();
+  }
+
+  if (ctx.dataRoot && postPublishInjuryOnlyDispatch(ctx.dataRoot, now)) {
+    return resolveTipWindowSweepMode(now, ctx);
   }
 
   const idle = empty();

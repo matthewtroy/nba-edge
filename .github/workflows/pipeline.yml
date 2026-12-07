@@ -141,7 +141,19 @@ jobs:
       - name: Reject tracked generated public/data on main
         run: npm run check:tracked-data
 
-      - name: Injury sweep (piggyback)
+      - name: Fast injury lane (piggyback when pipeline idle)
+        if: steps.mode.outputs.run_pipeline == '0'
+        env:
+          FAST_INJURY_REQUIRE_WINDOW: "0"
+          NBA_EDGE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
+          NBA_EDGE_SUPABASE_SECRET_KEY: ${{ secrets.NBA_EDGE_SUPABASE_SECRET_KEY }}
+          NBA_EDGE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
+          NBA_EDGE_VAPID_PRIVATE_KEY: ${{ secrets.NBA_EDGE_VAPID_PRIVATE_KEY }}
+          NBA_EDGE_VAPID_SUBJECT: ${{ secrets.NBA_EDGE_VAPID_SUBJECT }}
+        run: npm run fast-injury-lane
+
+      - name: Injury sweep (piggyback with full pipeline)
+        if: steps.mode.outputs.run_pipeline != '0'
         env:
           INJURY_SWEEP_SOURCE: pipeline
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
