@@ -3,6 +3,7 @@ import { sampleShrinkWeight } from "./sample-probability.js";
 import { R1_RATE_TAG } from "./r1-rate.js";
 import { canonicalizeAbsenceHeadline } from "./absence-headline.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import { qualifiesMainPlayEvValueFill } from "./main-play-ev-value-fill.js";
 
 /** Relative lift over season average required for a Main Play angle leg. */
 export const MAIN_PLAY_ANGLE_LIFT_PCT = 0.2;
@@ -151,6 +152,7 @@ export function mainPlayAngleRankKey(leg: PickLeg): number {
 /** Form/value filler (weak R, Value chip, or DD priced over fair) — not an angle. */
 export function isMainPlayValueFillLeg(leg: PickLeg): boolean {
   if (isQualifyingMainPlayAngleLeg(leg)) return false;
+  if (qualifiesMainPlayEvValueFill(leg, leg.bestBookie ?? undefined)) return true;
   if (leg.tags?.includes("Value")) return true;
   if (leg.market === "dd" || leg.market === "td") {
     const price = leg.bestPrice ?? 0;

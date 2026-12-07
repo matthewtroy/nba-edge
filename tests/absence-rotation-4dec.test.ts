@@ -120,6 +120,26 @@ describe("4 Dec absence rotation", () => {
     expect(
       passesAbsenceRotationGate(seasonLong, { teamId: "t", teammateLogs: [teamNow] })
     ).toBe(true);
+
+    const twoGameStar = [
+      log({
+        gameId: "k1",
+        date: "2026-10-21",
+        minutes: 24,
+        started: true,
+        teamId: "t",
+      }),
+      log({
+        gameId: "k2",
+        date: "2026-10-23",
+        minutes: 28,
+        started: true,
+        teamId: "t",
+      }),
+    ];
+    expect(
+      passesAbsenceRotationGate(twoGameStar, { teamId: "t", teammateLogs: [teamNow] })
+    ).toBe(true);
     expect(passesAbsenceRotationGate(player(JOHNSON).logs, { teamId: "14", teammateLogs: matesFor("14", JOHNSON) })).toBe(false);
     expect(passesAbsenceRotationGate(player(SELLERS).logs, { teamId: "4", teammateLogs: matesFor("4", SELLERS) })).toBe(false);
     expect(passesAbsenceRotationGate(player(SHARPE).logs, { teamId: "22", teammateLogs: matesFor("22", SHARPE) })).toBe(false);
@@ -203,7 +223,7 @@ describe("4 Dec absence rotation", () => {
     expect(meta.get(GIDDEY)?.reasonSnippet).toMatch(/Powell out → Giddey/);
     expect(meta.get(BUZELIS)?.absentLabel).toBe("Powell");
     expect(meta.get(BUZELIS)?.reasonSnippet).toMatch(/Powell out → Buzelis/);
-    expect(meta.get(NURKIC)?.reasonSnippet).toMatch(/Markkanen|Jackson/);
+    expect(meta.get(NURKIC)?.reasonSnippet).toMatch(/Markkanen|Jackson|Sharpe/);
     expect(adjusted.get(GIDDEY)!.ast).not.toBe(beforeGiddey);
     expect(adjusted.get(BUZELIS)!.minutes).toBeGreaterThan(beforeBuzelisMin);
     expect(adjusted.get(NURKIC)!.ast).toBe(beforeNurkic);

@@ -1,6 +1,7 @@
-import type { PlayerGameLog } from "./types.js";
+import type { InjuryEntry, PlayerGameLog } from "./types.js";
 import type { Market } from "./types.js";
 import { logsForModelRates } from "./baseline.js";
+import { isOutOrDoubtful } from "./injury-match.js";
 
 const START_MINUTES = 20;
 const MAIN_PLAY_MINUTES = 24;
@@ -158,11 +159,28 @@ export function passesAbsenceRotationGate(
   const starts = seasonStartCount(season);
   const seasonTest = season.length > 0 && (avg >= ABSENCE_SEASON_MIN_MPG || starts >= ABSENCE_SEASON_STARTS);
   const top = isTopMinutesOnTeam(logs, ctx);
+  const minSeasonGames =
+    seasonTest && avg + 1e-9 >= ABSENCE_SEASON_MIN_MPG ? 2 : 3;
   if (recent.length > 0 && recent.length < 3) return false;
   if (recent.length === 0) {
-    return season.length >= 3 && seasonTest && top;
+    if (season.length >= 1 && season.length < minSeasonGames && seasonTest && top) {
+      return avg + 1e-9 >= ABSENCE_ROTATION_MIN_MPG;
+    }
+    return season.length >= minSeasonGames && seasonTest && top;
   }
   return seasonTest && top;
+}
+
+/** Rotation gate or a confirmed-out inj listing with no season logs in cache yet. */
+export function passesAbsenceRotationGateForInjury(
+  inj: InjuryEntry,
+  logs: PlayerGameLog[],
+  ctx?: AbsenceRotationContext
+): boolean {
+  if (passesAbsenceRotationGate(logs, ctx)) return true;
+  if (!isOutOrDoubtful(inj.status)) return false;
+  if (logsForModelRates(logs).length > 0) return false;
+  return Boolean(inj.playerId?.trim() || inj.playerName?.trim());
 }
 
 /**

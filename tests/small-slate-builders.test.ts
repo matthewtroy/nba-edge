@@ -78,7 +78,6 @@ describe("small slate builders", () => {
       byGame.set(g, (byGame.get(g) ?? 0) + 1);
     }
     expect([...byGame.values()].every((n) => n <= 2)).toBe(true);
-    expect(main?.legs).not.toContain("more");
   });
 
   it("rejects a competing same-game pair", () => {

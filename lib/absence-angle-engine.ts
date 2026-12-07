@@ -42,6 +42,7 @@ const LONG_ABSENCE_MISSED_GAMES = 10;
 /** Co-absent sample includes outs at or above this season team usage share. */
 const CO_ABSENT_MIN_USAGE_SHARE = 0.12;
 
+
 const PROBE_LINES: { market: "pts" | "reb" | "ast" | "3pm"; line: number }[] = [
   { market: "reb", line: 3 },
   { market: "reb", line: 5 },
@@ -1380,10 +1381,12 @@ export function detectEngineAbsenceSituations(input: {
       );
       const absentRates = perMinuteRates(absentLogs);
       const absentMins = projectedMinutes(logsForModelRates(absentLogs));
-      const highUsage = absentPlayerHighUsage(absentLogs, {
+      const rotationCtx = {
         teamId,
         teammateLogs: teammateLogsFor(ranked.injury.playerId, teamId, input.logsByPlayer),
-      });
+      };
+      const absentUsageShare = seasonUsageShare(absentLogs, rotationCtx);
+      const highUsage = absentPlayerHighUsage(absentLogs, rotationCtx);
       const angles = statMatchedAngles({
         lifts: ranked.lifts,
         headline: ranked.headline,
@@ -1394,9 +1397,17 @@ export function detectEngineAbsenceSituations(input: {
         absentRebPerMin: absentRates?.reb,
         absentMins,
         withSample: ranked.withGames.length,
-      }).filter((angle) =>
-        highUsage ? true : lowUsageMinutesAngle(angle.market, ranked.without, baseline)
-      );
+      }).filter((angle) => {
+        if (highUsage) return true;
+        if (lowUsageMinutesAngle(angle.market, ranked.without, baseline)) return true;
+        return (
+          passesAbsenceRotationGate(absentLogs, rotationCtx) &&
+          ranked.withGames.length <= 2 &&
+          (absentUsageShare + 1e-9 >= CO_ABSENT_MIN_USAGE_SHARE ||
+            usualMinutes(logsForModelRates(absentLogs)) + 1e-9 >=
+              T.minAbsentUsualMinutes)
+        );
+      });
       if (!angles.length) continue;
       const causeId = ranked.injury.playerId;
       const benPick = teamPicks.find((p) => p.playerId === benId);

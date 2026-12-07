@@ -40,8 +40,14 @@ import {
   PLAYBOOK_MAIN_COMBINED_MAX,
   qualifiesPlaybookMainLeg,
 } from "./playbook-official-eligibility.js";
+import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
+import {
+  qualifiesDoubleUpEvValueFill,
+  qualifiesMainPlayEvValueFill,
+} from "./main-play-ev-value-fill.js";
 import {
   builderRungContextFromAngleFirst,
+  passesBuilderRungGates,
   qualifiesOfficialLegWithRungGates,
 } from "./playbook/builder-rung-gates.js";
 import { getAngleFirstContext } from "./angle-first-official.js";
@@ -267,9 +273,15 @@ function checkTypeRules(
     if (band) issues.push(band);
     if (shownBookie) {
       const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
-      const ok = legs.every((l) =>
-        qualifiesOfficialLegWithRungGates(l, shownBookie, ctx)
-      );
+      const ok = legs.every((l) => {
+        if (isQualifyingMainPlayAngleLeg(l)) {
+          return qualifiesOfficialLegWithRungGates(l, shownBookie, ctx);
+        }
+        if (qualifiesMainPlayEvValueFill(l, shownBookie)) {
+          return passesBuilderRungGates(l, shownBookie, ctx, { mutateColdNote: false });
+        }
+        return qualifiesOfficialLegWithRungGates(l, shownBookie, ctx);
+      });
       if (!ok) {
         issues.push(
           "Main Play: leg fails Main Play gate (angle, $1.50+, strength then price vs fair)"
@@ -291,24 +303,43 @@ function checkTypeRules(
     );
     if (band) issues.push(band);
     if (playbook) {
-      if (shownBookie && !legs.every((l) => qualifiesCardBuilderLeg(l, shownBookie))) {
+      if (
+        shownBookie &&
+        !legs.every(
+          (l) =>
+            qualifiesCardBuilderLeg(l, shownBookie) ||
+            qualifiesDoubleUpEvValueFill(l, shownBookie)
+        )
+      ) {
         issues.push("Best Double Up: leg fails card builder eligibility at shown bookie");
       }
     } else {
       if (
         !legs.every(
           (l) =>
-            l.starterEligible === true &&
-            isMainPlayStatLine(l.market, l.line) &&
-            !l.market.startsWith("q1")
+            qualifiesDoubleUpEvValueFill(l, shownBookie) ||
+            (l.starterEligible === true &&
+              isMainPlayStatLine(l.market, l.line) &&
+              !l.market.startsWith("q1"))
         )
       ) {
         issues.push("Best Double Up: leg fails starter/main-line eligibility");
       }
-      if (shownBookie && !legs.every((l) => qualifiesCardBuilderLeg(l, shownBookie))) {
+      if (
+        shownBookie &&
+        !legs.every(
+          (l) =>
+            qualifiesCardBuilderLeg(l, shownBookie) ||
+            qualifiesDoubleUpEvValueFill(l, shownBookie)
+        )
+      ) {
         issues.push("Best Double Up: leg fails card builder eligibility at shown bookie");
       }
-      if (!legs.every((l) => legHasSupportiveReason(l))) {
+      if (
+        !legs.every(
+          (l) => legHasSupportiveReason(l) || qualifiesDoubleUpEvValueFill(l, shownBookie)
+        )
+      ) {
         issues.push("Best Double Up: leg missing supportive reason");
       }
     }

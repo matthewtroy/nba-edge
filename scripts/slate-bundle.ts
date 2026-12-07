@@ -26,6 +26,7 @@ import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import { countPricedLegsByMarket, coverageAttachWarnings } from "../lib/odds-attach.js";
 import { slateTipDateFromGames } from "../lib/slate-today.js";
 import { attachInjuriesToSlate } from "../lib/injury-slate-merge.js";
+import { alignInjuryEntriesToSlateRoster } from "../lib/injury-roster-align.js";
 import type { OddsCacheFile } from "../lib/odds-cache-file.js";
 import { gameOddsLabelsForUnpulled, gameOddsPriceAge } from "../lib/unpulled-odds.js";
 import { evaluateOfficialPublishGate } from "../lib/official-card-gate.js";
@@ -61,6 +62,8 @@ import {
   refreshFrozenPickPrices,
   shouldFreezeOfficialSlatePicks,
 } from "../lib/official-slate-freeze.js";
+import { buildPitLogsMap } from "../lib/point-in-time-audit.js";
+import { angleCoverageAlertLine } from "../lib/angle-coverage-alert.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -149,6 +152,11 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
 
   let injuries = mergeInjuriesReportTime(
     attachInjuriesToSlate(input.injuriesAll, input.slate)
+  );
+  injuries = alignInjuryEntriesToSlateRoster(
+    injuries,
+    input.slate,
+    input.rostersFile ?? null
   );
   const players = filterPlayersForSlate(input.playersAll, input.slate);
   const rosterIds = new Set([...input.rosterIds].filter((id) => players.some((p) => p.id === id)));
@@ -591,6 +599,26 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     );
     writeClvStore(dataRoot, clvStore);
   }
+  if (input.gameLogCache) {
+    const logsFromCache = new Map<string, import("../lib/types.js").PlayerGameLog[]>();
+    for (const [id, row] of Object.entries(input.gameLogCache)) {
+      if (row?.logs?.length) logsFromCache.set(id, row.logs);
+    }
+    const logsByPlayer = buildPitLogsMap(
+      logsFromCache,
+      tipDate,
+      new Set(input.slate.map((g) => g.id))
+    );
+    const coverageLine = angleCoverageAlertLine({
+      tipDate,
+      slate: input.slate,
+      picks: picksOut,
+      injuries,
+      logsByPlayer,
+    });
+    if (coverageLine) console.error(coverageLine);
+  }
+
   const playbookTagged = picksOut.filter((p) =>
     (p.tags ?? []).some((t) => t.startsWith("playbook:"))
   ).length;

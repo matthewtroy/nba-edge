@@ -117,7 +117,10 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
       let index: DataIndexFile | null = null;
       try {
         try {
-          index = await fetchDataJson<DataIndexFile>("index.json", "idx");
+          index = await fetchDataJson<DataIndexFile>(
+            "index.json",
+            String(Date.now())
+          );
         } catch {
           /* legacy flat layout */
         }
@@ -340,7 +343,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
 
 export async function loadDataIndex(): Promise<DataIndexFile | null> {
   try {
-    return await fetchDataJson<DataIndexFile>("index.json", "idx");
+    return await fetchDataJson<DataIndexFile>("index.json", String(Date.now()));
   } catch {
     return null;
   }

@@ -130,6 +130,12 @@ import {
   mainPlayAngleRankKey,
 } from "./main-play-angle-lift.js";
 import {
+  mainPlayEvValueRank,
+  qualifiesDoubleUpEvValueFill,
+  qualifiesMainPlayEvValueFill,
+  stampValueFillTag,
+} from "./main-play-ev-value-fill.js";
+import {
   PLAYBOOK_OFFICIAL_PRICE_MAX,
   PLAYBOOK_OFFICIAL_PRICE_MIN,
   playbookOfficialLegInBand,
@@ -282,6 +288,11 @@ function sortMainPlayPoolLegs(a: PickLeg, b: PickLeg): number {
     const lift = mainPlayAngleRankKey(b) - mainPlayAngleRankKey(a);
     if (Math.abs(lift) > 1e-12) return lift;
   }
+  if (!angleA && !angleB) {
+    const evB = mainPlayEvValueRank(b, b.bestBookie ?? undefined);
+    const evA = mainPlayEvValueRank(a, a.bestBookie ?? undefined);
+    if (Math.abs(evB - evA) > 1e-12) return evB - evA;
+  }
   const fairA = edgeFairPrice(a);
   const fairB = edgeFairPrice(b);
   const pvA = fairA > 1 ? (a.bestPrice ?? 0) / fairA : 0;
@@ -290,8 +301,9 @@ function sortMainPlayPoolLegs(a: PickLeg, b: PickLeg): number {
   return sortLegsForSelection(a, b);
 }
 
-/** Value-fill DD/TD: priced in band, starter slot, over fair — never an angle. */
+/** Value-fill (+EV stat line or DD/TD): never an angle. */
 function qualifiesMainPlayValueFillLeg(leg: PickLeg, bookie?: string): boolean {
+  if (qualifiesMainPlayEvValueFill(leg, bookie)) return true;
   if (!isMainPlayValueFillLeg(leg)) return false;
   if (leg.tags.includes("Check news")) return false;
   if (leg.market !== "dd" && leg.market !== "td") return false;
@@ -583,7 +595,15 @@ export function buildMultis(
     const current = filtered.find((m) => m.type === type);
     if (!current && !(fallbackByType.get(type)?.length)) continue;
     const picked = pickTypeWithFallback(type, current);
-    if (picked) gatedSingles.set(type, picked);
+    if (picked) {
+      if (type === "mainPlay" || type === "doubleUp") {
+        const legs = picked.legs
+          .map((id) => picksById.get(id))
+          .filter(Boolean) as PickLeg[];
+        stampValueFillTag(legs.filter((l) => !isQualifyingMainPlayAngleLeg(l)));
+      }
+      gatedSingles.set(type, picked);
+    }
   }
   for (const m of filtered.filter((x) => x.type === "q1Multi")) {
     if (tryGateCandidate(m, gatedSingles.get("mainPlay"))) gatedQ1.push(m);
@@ -775,7 +795,11 @@ function buildDoubleUp(
   catalog: PickLeg[],
   index: CatalogMarketIndex
 ): { bet: MultiBet | null; candidates: MultiBet[]; reason: string } {
-  const structural = picks.filter(qualifiesDoubleUpStructural);
+  const structural = picks.filter(
+    (l) =>
+      qualifiesDoubleUpStructural(l) ||
+      qualifiesDoubleUpEvValueFill(l, l.bestBookie ?? undefined)
+  );
   if (structural.length < 1) {
     const reason = `Only ${structural.length} playbook angle legs for Double Up (need 1+)`;
     pushMultiBuildTrace({
@@ -808,7 +832,8 @@ function buildDoubleUp(
     const pool = structural
       .filter(
         (l) =>
-          qualifiesPlaybookOfficialLeg(l, bookie) &&
+          (qualifiesPlaybookOfficialLeg(l, bookie) ||
+            qualifiesDoubleUpEvValueFill(l, bookie)) &&
           passesBuilderRungGates(l, bookie, duCtx, { mutateColdNote: true })
       )
       .map((l) => asBookieLeg(l, bookie, catalog, index))
@@ -877,6 +902,7 @@ function buildDoubleUp(
   pool.sort(
     (a, b) =>
       compareDoubleUpCand(a, b) ||
+      mainPlayEvValueRank(b.legs[0]!, b.bookie) - mainPlayEvValueRank(a.legs[0]!, a.bookie) ||
       b.p - a.p ||
       b.total - a.total ||
       a.legs.length - b.legs.length
@@ -1009,10 +1035,10 @@ function buildMainPlay(
     best = { legs: found.legs, bookie, p, total, surplus, rank };
   }
 
-  if (!best) {
+    if (!best) {
     const reason =
       maxEdgePool < needLegs
-        ? `Main Play not built: fewer than ${needLegs} qualifying legs at any bookie (most at ${maxEdgeBookie}: ${maxEdgePool}).`
+        ? `Main Play not built: fewer than ${needLegs} qualifying legs on slate after 1-per-team and rung gates (most at ${maxEdgeBookie}: ${maxEdgePool}).`
         : bestShortfall
           ? `Main Play not built: ${bestShortfall}`
           : `Main Play not built: no ${needLegs}-leg combo at one bookie under $${PLAYBOOK_MAIN_COMBINED_MAX} without clashes.`;
@@ -1064,12 +1090,12 @@ function buildMainPlay(
   );
   const angleStructural = structural.filter((l) => isQualifyingMainPlayAngleLeg(l));
   const valueStructural = structural.filter((l) => !isQualifyingMainPlayAngleLeg(l));
-  const angleTeams = new Set(angleStructural.map((l) => l.team));
-  /** Prefer angles; value legs fill only when fewer than 3 teams have a qualifying angle. */
-  const eligible =
-    angleTeams.size >= PLAYBOOK_MAIN_LEGS_MIN
-      ? angleStructural
-      : [...angleStructural, ...valueStructural];
+  const angleIds = new Set(angleStructural.map((l) => l.id));
+  /** Angles first in rank order; value legs fill when angles cannot complete a 3-leg card. */
+  const eligible = [
+    ...angleStructural,
+    ...valueStructural.filter((l) => !angleIds.has(l.id)),
+  ];
   const legNeed = mainPlayLegNeed();
   const playbookSearch = {
     minLegs: legNeed.min,
