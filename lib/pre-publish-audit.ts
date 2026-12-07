@@ -65,6 +65,28 @@ export interface PrePublishAuditInput {
   }[];
 }
 
+export function playersWithDuplicateGameLogIds(
+  logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>
+): { players: number; extraRows: number } {
+  let players = 0;
+  let extraRows = 0;
+  for (const logs of logsByPlayer.values()) {
+    const seen = new Set<string>();
+    let dup = false;
+    for (const g of logs) {
+      const id = g.gameId?.trim();
+      if (!id) continue;
+      if (seen.has(id)) {
+        dup = true;
+        extraRows += 1;
+      }
+      seen.add(id);
+    }
+    if (dup) players += 1;
+  }
+  return { players, extraRows };
+}
+
 export function buildCoverageTable(
   before: PickLeg[],
   after: PickLeg[]
@@ -190,6 +212,15 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
         label: "Angle coverage",
         severity: "red",
         detail: cov.replace(/^::error::/, ""),
+      });
+    }
+    const logDupes = playersWithDuplicateGameLogIds(input.logsByPlayer);
+    if (logDupes.players > 0) {
+      checks.push({
+        id: "game_log_dedupe",
+        label: "Game log dedupe",
+        severity: "red",
+        detail: `${logDupes.players} player log(s) contain duplicate gameId (${logDupes.extraRows} extra row(s))`,
       });
     }
   }

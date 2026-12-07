@@ -4,11 +4,17 @@ import type { PlayerGameLog } from "./types.js";
 import { parseGameLogsFromEspn } from "../scripts/espn-parse.js";
 import {
   modelRatesLogCount,
+  dedupePlayerGameLogsByGameId,
   normalizeLogsForPlayer,
   stampLegacyLogSources,
 } from "./game-log-normalize.js";
 
-export { modelRatesLogCount, normalizeLogsForPlayer, stampLegacyLogSources } from "./game-log-normalize.js";
+export {
+  dedupePlayerGameLogsByGameId,
+  modelRatesLogCount,
+  normalizeLogsForPlayer,
+  stampLegacyLogSources,
+} from "./game-log-normalize.js";
 
 /** Bump when ESPN parse mapping changes (invalidates stale cached rows). */
 export const GAME_LOG_CACHE_VERSION = 5;
@@ -75,10 +81,12 @@ export function cacheLogsFromRaw(
   playerTeamId?: string,
   meta?: { playerName?: string; position?: string }
 ): PlayerGameLog[] {
-  const logs = parseGameLogsFromEspn(logRaw, headshot, playerTeamId).map((g) => ({
-    ...g,
-    source: "espn" as const,
-  }));
+  const logs = dedupePlayerGameLogsByGameId(
+    parseGameLogsFromEspn(logRaw, headshot, playerTeamId).map((g) => ({
+      ...g,
+      source: "espn" as const,
+    }))
+  );
   cache[athleteId] = {
     fetchedAt: now.toISOString(),
     headshot,

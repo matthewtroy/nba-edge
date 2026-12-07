@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { PlayerGameLog } from "../lib/types";
 import { logsForModelRates, perMinuteRates } from "../lib/baseline";
 import {
+  dedupePlayerGameLogsByGameId,
   modelRatesLogCount,
   stampLegacyLogSources,
 } from "../lib/game-log-normalize";
@@ -25,6 +26,15 @@ describe("game log normalize", () => {
     const stamped = stampLegacyLogSources(logs);
     expect(stamped[0].source).toBe("espn");
     expect(perMinuteRates(stamped)).not.toBeNull();
+  });
+
+  it("dedupes by gameId", () => {
+    const logs = [
+      { ...legacyRow(0), gameId: "dup" },
+      { ...legacyRow(1), gameId: "dup", pts: 99 },
+    ];
+    expect(dedupePlayerGameLogsByGameId(logs)).toHaveLength(1);
+    expect(dedupePlayerGameLogsByGameId(logs)[0]?.pts).toBe(99);
   });
 
   it("uses boxscore rows when the ESPN sample is under 3", () => {

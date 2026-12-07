@@ -30,6 +30,7 @@ import {
   q1SeasonHitFraction,
 } from "./leg-history.js";
 import { stampLegSheetBoxScores } from "./leg-sheet-stats.js";
+import { dedupePlayerGameLogsByGameId, normalizeLogsForPlayer } from "./game-log-normalize.js";
 import { applyMatchupToModelP, matchupDeltaFromRank } from "./matchup-adjust.js";
 import { probabilityWithMatchupShadow } from "./matchup-shadow.js";
 import { MATCHUP_ENABLED, MATCHUP_SHADOW_ENABLED } from "./pricing-config.js";
@@ -141,24 +142,19 @@ export function buildLegsForPlayer(
         return { type: "other" as const, text };
       })
   );
+  const dedupedLogs = dedupePlayerGameLogsByGameId(normalizeLogsForPlayer(ctx.logs));
   const returningGameIds = ctx.returnContext?.returningPlayedGameIds ?? [];
   const rateLogs =
     ctx.returnContext && ctx.returnContext.towardWithBlend > 0.05
       ? reweightedLogsForPlayer(
-          ctx.logs,
+          dedupedLogs,
           returningGameIds,
           ctx.returnContext.towardWithBlend
         )
-      : ctx.logs;
+      : dedupedLogs;
   const modelLogs = logsForModelRates(rateLogs);
-  const displayLogs =
-    ctx.returnContext && ctx.returnContext.towardWithBlend > 0.05
-      ? reweightedLogsForPlayer(
-          ctx.logs,
-          returningGameIds,
-          ctx.returnContext.towardWithBlend
-        )
-      : ctx.logs;
+  /** Hit rates / leg sheet use one row per game; reweight copies are model-only. */
+  const displayLogs = dedupedLogs;
   const avgFrom = (slice: PlayerGameLog[]) => {
     if (!slice.length) return undefined;
     const n = slice.length;

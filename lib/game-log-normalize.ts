@@ -1,6 +1,31 @@
 import type { PlayerGameLog } from "./types.js";
 import { logsForModelRates } from "./baseline.js";
 
+function preferPlayerGameLog(a: PlayerGameLog, b: PlayerGameLog): PlayerGameLog {
+  const sourceRank = (g: PlayerGameLog) =>
+    g.source === "boxscore" ? 2 : g.source === "espn" ? 1 : 0;
+  const ra = sourceRank(a);
+  const rb = sourceRank(b);
+  if (ra !== rb) return ra > rb ? a : b;
+  return b.minutes >= a.minutes ? b : a;
+}
+
+/** Collapse duplicate rows per ESPN game id (cache merge / reweight must not inflate samples). */
+export function dedupePlayerGameLogsByGameId(logs: PlayerGameLog[]): PlayerGameLog[] {
+  const byId = new Map<string, PlayerGameLog>();
+  const withoutId: PlayerGameLog[] = [];
+  for (const g of logs) {
+    const id = g.gameId?.trim();
+    if (!id) {
+      withoutId.push(g);
+      continue;
+    }
+    const prev = byId.get(id);
+    byId.set(id, prev ? preferPlayerGameLog(prev, g) : g);
+  }
+  return [...byId.values(), ...withoutId].sort((a, b) => b.date.localeCompare(a.date));
+}
+
 /** Legacy data-branch rows predate `source`; treat unset as ESPN player API. */
 export function stampLegacyLogSources(logs: PlayerGameLog[]): PlayerGameLog[] {
   return logs.map((g) => {
@@ -15,5 +40,5 @@ export function modelRatesLogCount(logs: PlayerGameLog[]): number {
 }
 
 export function normalizeLogsForPlayer(logs: PlayerGameLog[]): PlayerGameLog[] {
-  return stampLegacyLogSources(logs);
+  return dedupePlayerGameLogsByGameId(stampLegacyLogSources(logs));
 }

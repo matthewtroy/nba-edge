@@ -745,6 +745,12 @@ export async function runLivePipeline(
         concurrency: 2,
         until: now,
       });
+      for (const p of players) {
+        const cached = gameLogCache[p.id]?.logs;
+        if (cached?.length) {
+          p.gameLogs = normalizeLogsForPlayer(cached);
+        }
+      }
     }
     const tipForRosters = slateTipDateFromGames(unionSlate) ?? slateTipDateFromGames(slate);
     const rostersBuilt: RostersFile = {

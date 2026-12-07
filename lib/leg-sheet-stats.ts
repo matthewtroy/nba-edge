@@ -6,6 +6,7 @@ import {
   opponentAbbrevForGameLog,
   statValue,
 } from "./leg-history.js";
+import { dedupePlayerGameLogsByGameId } from "./game-log-normalize.js";
 
 /** Compact last-10 row stamped on picks for the leg sheet stats table. */
 export interface LegSheetBoxScore {
@@ -118,7 +119,7 @@ export function legSheetVisibleBoxColumns(
 }
 
 export function compactLastTenBoxScores(logs: PlayerGameLog[]): LegSheetBoxScore[] {
-  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = dedupePlayerGameLogsByGameId(logs);
   return sorted.slice(0, 10).map((g) => ({
     date: g.date,
     opp: opponentAbbrevForGameLog(g),

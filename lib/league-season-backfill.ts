@@ -7,6 +7,7 @@ import type { PlayerGameLog } from "./types.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import { mapPool } from "../scripts/lib/concurrency.js";
 import { nbaSeasonStartDate, NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
+import { dedupePlayerGameLogsByGameId } from "./game-log-normalize.js";
 
 const NBA_SEASON_START = nbaSeasonStartDate();
 
@@ -164,7 +165,7 @@ export async function runLeagueSeasonBackfill(
             existing.opponentTeamId = row.opponentTeamId;
           }
         }
-        entry.logs.sort((a, b) => b.date.localeCompare(a.date));
+        entry.logs = dedupePlayerGameLogsByGameId(entry.logs);
         logCache[playerId] = entry;
       }
 
