@@ -131,3 +131,15 @@ export function lastFiveVsLine(
     return v >= line ? "hit" : "miss";
   });
 }
+
+/** Full-game hit rate over last up to 10 games with stat data. */
+export function hitRateAtLineLast10(
+  logs: PlayerGameLog[],
+  market: Market,
+  line: number
+): number | null {
+  const ticks = lastTenVsLine(logs, market, line).filter((t) => t !== "na");
+  if (ticks.length < 5) return null;
+  const hits = ticks.filter((t) => t === "hit").length;
+  return hits / ticks.length;
+}

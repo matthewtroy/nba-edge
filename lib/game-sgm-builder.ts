@@ -70,17 +70,16 @@ function betterPick(
     edge: number;
     valueCount: number;
   },
-  rules: GamesTabSgmLegRules
+  rules: GamesTabSgmLegRules,
+  catalog: PickLeg[]
 ): boolean {
   if (!current) return true;
   if (rules.style === "value") {
     const bandMin = rules.oddsBandMin ?? 0;
-    const score = (legs: PickLeg[], total: number) =>
-      bandMin >= 20
-        ? valueSgmComboScore(legs, total, bandMin)
-        : combinedModelEv(legs, total);
-    const evN = score(next.legs, next.total);
-    const evC = score(current.legs, current.total);
+    const score = (legs: PickLeg[], total: number, bookie: string) =>
+      valueSgmComboScore(legs, total, bandMin, bookie, catalog);
+    const evN = score(next.legs, next.total, next.bookie);
+    const evC = score(current.legs, current.total, current.bookie);
     if (Math.abs(evN - evC) > 1e-12) return evN > evC;
     if (next.legs.length !== current.legs.length) {
       return next.legs.length < current.legs.length;
@@ -192,7 +191,8 @@ export function pickGameSgmLegsWithReason(
           edge: combo.edge,
           valueCount: combo.valueCount,
         },
-        rules
+        rules,
+        pool
       )
     ) {
       bestAcross = {

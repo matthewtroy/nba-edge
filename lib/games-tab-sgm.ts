@@ -1,5 +1,9 @@
 import type { PickLeg } from "./types.js";
 import { sameGameSgmHasClash } from "./clash.js";
+import {
+  qualifiesSgmMainPlayRulesLeg,
+  sgmComboHasUsageClash,
+} from "./sgm-builder-eligibility.js";
 import { pickSameGameLegSubsetResolved } from "./same-game-leg-resolve.js";
 import { combinedPriceForBookieWithCatalog } from "./single-bookie.js";
 import { legMeetsBookieEdge, asBookieLeg } from "./bookie-edge-pool.js";
@@ -28,10 +32,12 @@ import {
   combinedModelEv,
   valueSgmComboScore,
   qualifiesStyleSgmLeg,
+  qualifiesValueStyleSgmLeg,
   qualifiesValueSgmStructureLeg,
   sortValueSgmComboPool,
   type GamesSgmStyle,
   type SgmStyleBandRules,
+  sgmAngleValueComboScore,
 } from "./games-sgm-style.js";
 
 export const GAMES_TAB_MIN_LEG_PRICE = 1.3;
@@ -180,8 +186,17 @@ export function qualifiesGamesTabSgmLeg(
   }
   if (price < rules.minLegPrice) return false;
   if (rules.maxLegPrice != null && price > rules.maxLegPrice) return false;
+  if (rules.style === "value") {
+    return (
+      qualifiesSgmMainPlayRulesLeg(leg, bookie, pool) &&
+      qualifiesValueStyleSgmLeg(leg, bookie, pool)
+    );
+  }
   if (rules.style) {
-    return qualifiesStyleSgmLeg(leg, bookie, rules.style, pool);
+    return (
+      qualifiesSgmMainPlayRulesLeg(leg, bookie, pool) &&
+      qualifiesStyleSgmLeg(leg, bookie, rules.style, pool)
+    );
   }
   if (legMeetsBookieEdge(leg, bookie, minEdgeFraction)) return true;
   return bookieHighProbMeetsFair(price, edgeFairPrice(leg), leg.probability);
@@ -212,7 +227,9 @@ export function gamesTabRulesForStyle(
 function styleComboBetter(
   rules: GamesTabSgmLegRules,
   next: { legs: PickLeg[]; p: number; total: number },
-  best: { legs: PickLeg[]; p: number; total: number }
+  best: { legs: PickLeg[]; p: number; total: number },
+  bookie: string,
+  catalog: PickLeg[]
 ): boolean {
   if (rules.style === "highProbability") {
     if (next.p > best.p + 1e-12) return true;
@@ -222,9 +239,7 @@ function styleComboBetter(
   if (rules.style === "value") {
     const bandMin = rules.oddsBandMin ?? 0;
     const score = (legs: PickLeg[], total: number) =>
-      bandMin >= 20
-        ? valueSgmComboScore(legs, total, bandMin)
-        : combinedModelEv(legs, total);
+      sgmAngleValueComboScore(legs, total, bookie, catalog, bandMin);
     const evN = score(next.legs, next.total);
     const evB = score(best.legs, best.total);
     if (evN > evB + 1e-12) return true;
@@ -272,6 +287,9 @@ export function pickBestGamesTabSgmCombo(
       if (
         totalInBand(total, oddsMin, oddsMax) &&
         !sameGameSgmHasClash(chosen) &&
+        (!rules.style || rules.roughie
+          ? true
+          : !sgmComboHasUsageClash(chosen)) &&
         roughieMixedComboValid(chosen, bookie, catalog, rules) &&
         underTwoOk
       ) {
@@ -284,7 +302,7 @@ export function pickBestGamesTabSgmCombo(
         if (
           !best ||
           (rules.style
-            ? styleComboBetter(rules, candidate, best)
+            ? styleComboBetter(rules, candidate, best, bookie, catalog)
             : p > best.p ||
               (Math.abs(p - best.p) < 1e-9 && valueCount > best.valueCount) ||
               (Math.abs(p - best.p) < 1e-9 &&
@@ -303,6 +321,7 @@ export function pickBestGamesTabSgmCombo(
     for (let i = start; i < searchPool.length; i++) {
       const next = [...chosen, searchPool[i]];
       if (sameGameSgmHasClash(next)) continue;
+      if (rules.style && !rules.roughie && sgmComboHasUsageClash(next)) continue;
       dfs(i + 1, next);
     }
   }

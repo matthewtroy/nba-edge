@@ -47,6 +47,8 @@ import {
   type PlayerReturnContext,
 } from "./returning-teammate.js";
 import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
+import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
+import { applyMarketPlattCalibration } from "./market-probability-calibrate.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -182,10 +184,23 @@ export function buildLegsForPlayer(
   }
 
   const addLeg = (market: Market, line: number, rawModelP: number) => {
-    let modelP =
-      market === "q1pts" || market === "q1reb" || market === "q1ast"
-        ? q1BlendedModelP(rawModelP, displayLogs, market, line)
-        : rawModelP;
+    let modelP = rawModelP;
+    if (market === "reb") {
+      modelP = rebBlendedModelP({
+        distributionP: rawModelP,
+        logs: displayLogs,
+        line,
+        projectedMinutes: ctx.flags.projectedMinutes ?? means.minutes,
+      });
+    } else if (market === "pts") {
+      modelP = ptsFormCorrectedModelP({
+        distributionP: rawModelP,
+        logs: displayLogs,
+        line,
+      });
+    } else if (market === "q1pts" || market === "q1reb" || market === "q1ast") {
+      modelP = q1BlendedModelP(rawModelP, displayLogs, market, line);
+    }
     const mRank =
       ctx.matchupSignalsEnabled !== false && ctx.defense && ctx.defendingTeamId
         ? defenseRankFor(ctx.defense, ctx.defendingTeamId, ctx.playerPosition, market)
@@ -216,6 +231,7 @@ export function buildLegsForPlayer(
         position: ctx.playerPosition,
         logs: ctx.logs,
       });
+      modelP = applyMarketPlattCalibration(modelP, market);
     } else {
       modelP = Math.min(PROBABILITY_CAP, Math.max(0, modelP));
     }

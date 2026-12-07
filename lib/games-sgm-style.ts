@@ -10,6 +10,7 @@ import type { GamesSgmPreset } from "./games-sgm-presets.js";
 import { isSgmMainLine } from "./main-play-eligibility.js";
 import { passesFormGuard } from "./form-guard.js";
 import { legEdgeDecimal } from "./same-game-sgm-search.js";
+import { isQualifyingMainPlayAngleLeg, mainPlayAngleRankKey } from "./main-play-angle-lift.js";
 
 export type GamesSgmStyle = "value" | "highProbability";
 
@@ -146,13 +147,37 @@ export function combinedModelEv(legs: PickLeg[], total: number): number {
 export function valueSgmComboScore(
   legs: PickLeg[],
   total: number,
+  oddsBandMin = 0,
+  bookie?: string,
+  catalog?: PickLeg[]
+): number {
+  return sgmAngleValueComboScore(legs, total, bookie ?? legs[0]?.bestBookie ?? "", catalog ?? legs, oddsBandMin);
+}
+
+/** Angle strength first, then joint model p × price/fair (not raw % vs fair). */
+export function sgmAngleValueComboScore(
+  legs: PickLeg[],
+  total: number,
+  bookie: string,
+  catalog: PickLeg[],
   oddsBandMin = 0
 ): number {
-  const p = legs.reduce((acc, l) => acc * l.probability, 1);
-  if (oddsBandMin < 20) return p * total;
+  let angle = 0;
+  let p = 1;
+  let pv = 1;
+  for (const leg of legs) {
+    if (isQualifyingMainPlayAngleLeg(leg)) angle += mainPlayAngleRankKey(leg);
+    p *= leg.probability;
+    const price = legPriceAtSgmBookie(leg, bookie, catalog) ?? 0;
+    const fair = edgeFairPrice(leg);
+    if (fair > 1 && price > 1) pv *= price / fair;
+  }
+  const ev = p * pv;
+  if (oddsBandMin < 20) return angle * 1e9 + ev * total;
   const anchor = Math.max(oddsBandMin, 1);
-  if (total <= anchor) return p * anchor;
-  return (p * anchor * anchor) / total;
+  const bandEv =
+    total <= anchor ? p * anchor * pv : (p * anchor * anchor * pv) / total;
+  return angle * 1e9 + bandEv;
 }
 
 /** Per-leg price ceiling for Value-style game SGMs (Cross pool stays 2.50). */
@@ -203,12 +228,42 @@ export function qualifiesValueSgmStructureLeg(
 }
 
 /** Rank Value legs for combo DFS — $2+ Value first, then price, then edge. */
+function valueStyleRankForSort(leg: PickLeg, bookie: string, catalog: PickLeg[]): number {
+  const price = legPriceAtSgmBookie(leg, bookie, catalog) ?? 0;
+  if (price + 1e-9 >= 2 && (leg.tags.includes("Value") || hasValueAtBookie(leg, bookie))) {
+    return 2;
+  }
+  if (isQualifyingMainPlayAngleLeg(leg)) return 1;
+  return 0;
+}
+
 export function sortValueSgmComboPool(
   pool: PickLeg[],
   bookie: string,
   catalog: PickLeg[]
 ): PickLeg[] {
   return [...pool].sort((a, b) => {
+    const tierB = valueStyleRankForSort(b, bookie, catalog);
+    const tierA = valueStyleRankForSort(a, bookie, catalog);
+    if (tierB !== tierA) return tierB - tierA;
+    const angA = isQualifyingMainPlayAngleLeg(a) ? 1 : 0;
+    const angB = isQualifyingMainPlayAngleLeg(b) ? 1 : 0;
+    if (angB !== angA) return angB - angA;
+    if (angA && angB) {
+      const lift = mainPlayAngleRankKey(b) - mainPlayAngleRankKey(a);
+      if (Math.abs(lift) > 1e-12) return lift;
+    }
+    const evB = b.probability * (() => {
+      const price = legPriceAtSgmBookie(b, bookie, catalog) ?? 0;
+      const fair = edgeFairPrice(b);
+      return fair > 1 && price > 1 ? price / fair : 1;
+    })();
+    const evA = a.probability * (() => {
+      const price = legPriceAtSgmBookie(a, bookie, catalog) ?? 0;
+      const fair = edgeFairPrice(a);
+      return fair > 1 && price > 1 ? price / fair : 1;
+    })();
+    if (Math.abs(evB - evA) > 1e-12) return evB - evA;
     const pa = legPriceAtSgmBookie(a, bookie, catalog) ?? 0;
     const pb = legPriceAtSgmBookie(b, bookie, catalog) ?? 0;
     const va =

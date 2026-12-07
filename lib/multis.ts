@@ -135,6 +135,7 @@ import {
   qualifiesMainPlayEvValueFill,
   stampValueFillTag,
 } from "./main-play-ev-value-fill.js";
+import { compareMainPlayPreference } from "./main-play-preference.js";
 import {
   PLAYBOOK_OFFICIAL_PRICE_MAX,
   PLAYBOOK_OFFICIAL_PRICE_MIN,
@@ -281,6 +282,8 @@ function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
 }
 
 function sortMainPlayPoolLegs(a: PickLeg, b: PickLeg): number {
+  const pref = compareMainPlayPreference(a, b, a.bestBookie ?? undefined);
+  if (pref !== 0) return pref;
   const angleA = isQualifyingMainPlayAngleLeg(a) ? 1 : 0;
   const angleB = isQualifyingMainPlayAngleLeg(b) ? 1 : 0;
   if (angleB !== angleA) return angleB - angleA;
