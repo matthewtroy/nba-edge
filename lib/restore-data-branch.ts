@@ -40,6 +40,7 @@ export const DATA_BRANCH_SLATE_DIR_FILES = [
   "multis.json",
   "injuries.json",
   "odds-coverage.json",
+  "pre-publish-audit.json",
   "official-card.json",
 ] as const;
 

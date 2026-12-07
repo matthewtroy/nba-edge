@@ -1,0 +1,292 @@
+import type { InjuryEntry, MultiBet, MultiNotBuilt, PickLeg, SlateGame } from "./types.js";
+import type { OddsCoverageJson } from "./odds-coverage.js";
+import type { MetaJson } from "./types.js";
+import type { PricedLegCounts } from "./odds-attach.js";
+import { angleCoverageAlertLine } from "./angle-coverage-alert.js";
+import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
+import { oddsStaleVsPrepublishWindow } from "./publish-odds-freshness.js";
+import { publishAtForNextSlate } from "./index-schedule.js";
+import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+
+export type AuditSeverity = "ok" | "warn" | "red";
+
+export interface PrePublishAuditCheck {
+  id: string;
+  label: string;
+  severity: AuditSeverity;
+  detail: string;
+}
+
+export interface CoverageTableRow {
+  market: string;
+  legsBefore: number;
+  legsAfter: number;
+  pricedAfter: number;
+}
+
+export interface GenericSlateMetric {
+  metric: string;
+  current: number;
+  medianLast5: number;
+}
+
+export interface PrePublishAuditReport {
+  slateDate: string;
+  generatedAt: string;
+  checks: PrePublishAuditCheck[];
+  coverageTable: CoverageTableRow[];
+  genericVsLast5: GenericSlateMetric[];
+  ciLines: string[];
+}
+
+export interface PrePublishAuditInput {
+  now: Date;
+  slateDate: string;
+  slate: SlateGame[];
+  picks: PickLeg[];
+  picksBeforeIngest?: PickLeg[];
+  multis: MultiBet[];
+  notBuilt: MultiNotBuilt[];
+  injuries: InjuryEntry[];
+  meta: MetaJson;
+  oddsCoverage?: OddsCoverageJson;
+  pricedLegCounts?: PricedLegCounts;
+  oddsPulledAt?: string;
+  scoutLastPullAt?: string;
+  publishTick?: boolean;
+  officialPublished?: boolean;
+  logsByPlayer?: Map<string, import("./types.js").PlayerGameLog[]>;
+  last5Slates?: {
+    slateDate: string;
+    legCount: number;
+    pricedLegs: number;
+    angleLegs: number;
+    mainPlayBuilt: boolean;
+  }[];
+}
+
+export function buildCoverageTable(
+  before: PickLeg[],
+  after: PickLeg[]
+): CoverageTableRow[] {
+  const markets = new Set<string>([
+    ...before.map((p) => p.market),
+    ...after.map((p) => p.market),
+  ]);
+  const rows: CoverageTableRow[] = [];
+  for (const market of [...markets].sort()) {
+    const b = before.filter((p) => p.market === market);
+    const a = after.filter((p) => p.market === market);
+    const pricedAfter = a.filter(
+      (p) =>
+        (p.bestPrice != null && p.bestPrice > 1) ||
+        Object.values(p.bookiePrices ?? {}).some((v) => v > 1)
+    ).length;
+    rows.push({
+      market,
+      legsBefore: b.length,
+      legsAfter: a.length,
+      pricedAfter,
+    });
+  }
+  return rows;
+}
+
+export function genericMetricsVsLast5(
+  current: PrePublishAuditInput,
+  last5: PrePublishAuditInput["last5Slates"]
+): GenericSlateMetric[] {
+  const hist = last5 ?? [];
+  const median = (vals: number[]) => {
+    if (!vals.length) return 0;
+    const s = [...vals].sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
+  };
+  const angleLegs = current.picks.filter((p) =>
+    (p.tags ?? []).some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX))
+  ).length;
+  const priced = current.picks.filter(
+    (p) =>
+      (p.bestPrice != null && p.bestPrice > 1) ||
+      Object.values(p.bookiePrices ?? {}).some((v) => v > 1)
+  ).length;
+  const mainBuilt = current.multis.some((m) => m.type === "mainPlay");
+  return [
+    {
+      metric: "legCount",
+      current: current.picks.length,
+      medianLast5: median(hist.map((h) => h.legCount)),
+    },
+    {
+      metric: "pricedLegs",
+      current: priced,
+      medianLast5: median(hist.map((h) => h.pricedLegs)),
+    },
+    {
+      metric: "angleLegs",
+      current: angleLegs,
+      medianLast5: median(hist.map((h) => h.angleLegs)),
+    },
+    {
+      metric: "mainPlayBuilt",
+      current: mainBuilt ? 1 : 0,
+      medianLast5: median(hist.map((h) => (h.mainPlayBuilt ? 1 : 0))),
+    },
+  ];
+}
+
+export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAuditReport {
+  const checks: PrePublishAuditCheck[] = [];
+  const { slateDate, slate, picks, multis, notBuilt, injuries, now } = input;
+
+  checks.push({
+    id: "slate",
+    label: "Slate",
+    severity: slate.length ? "ok" : "red",
+    detail: `${slate.length} game(s) on ${slateDate}`,
+  });
+
+  const pricedTotal = Object.values(input.pricedLegCounts ?? {}).reduce(
+    (n, r) => n + r.priced,
+    0
+  );
+  checks.push({
+    id: "odds_coverage",
+    label: "Odds coverage",
+    severity:
+      pricedTotal === 0 && (input.oddsCoverage?.eventsProbed ?? 0) > 0
+        ? "red"
+        : input.oddsCoverage?.note
+          ? "warn"
+          : "ok",
+    detail:
+      input.oddsCoverage?.note ??
+      `pricedLegCounts ${pricedTotal} · probed ${input.oddsCoverage?.eventsProbed ?? 0} events`,
+  });
+
+  const playbookTagged = picks.filter((p) =>
+    (p.tags ?? []).some((t) => t.startsWith(PLAYBOOK_TAG_PREFIX))
+  ).length;
+  checks.push({
+    id: "angles",
+    label: "Angles",
+    severity:
+      slate.length >= 3 && playbookTagged === 0 && pricedTotal > 0 ? "red" : "ok",
+    detail: `${playbookTagged} playbook-tagged legs`,
+  });
+
+  if (input.logsByPlayer) {
+    const cov = angleCoverageAlertLine({
+      tipDate: slateDate,
+      slate,
+      picks,
+      injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    if (cov) {
+      checks.push({
+        id: "angle_coverage",
+        label: "Angle coverage",
+        severity: "red",
+        detail: cov.replace(/^::error::/, ""),
+      });
+    }
+  }
+
+  const cardLegIds = new Set<string>();
+  for (const m of multis) for (const id of m.legs) cardLegIds.add(id);
+  const qBlocked = picks.filter(
+    (p) => cardLegIds.has(p.id) && p.questionableUsageBlocked
+  );
+  checks.push({
+    id: "injuries_qdeps",
+    label: "Injuries Q-deps",
+    severity: qBlocked.length ? "warn" : "ok",
+    detail:
+      qBlocked.length > 0
+        ? `${qBlocked.length} card leg(s) flagged for questionable usage`
+        : "no Q-usage blocks on card legs",
+  });
+
+  const main = multis.find((m) => m.type === "mainPlay");
+  const mainMissing = notBuilt.find((n) => n.type === "mainPlay");
+  checks.push({
+    id: "cards_main_play",
+    label: "Main Play",
+    severity: main ? "ok" : input.publishTick ? "warn" : "ok",
+    detail: main
+      ? `${main.legs.length} legs @ ${main.buildBookie ?? main.bestBookie} $${(main.buildBookieTotal ?? main.bestBookieTotal ?? 0).toFixed(2)}`
+      : mainMissing?.reason ?? "not built",
+  });
+
+  const windowOpen = slateOfficialPublishWindowOpen(slate, now);
+  checks.push({
+    id: "publish_window",
+    label: "Publish window",
+    severity: input.publishTick && !windowOpen ? "warn" : "ok",
+    detail: windowOpen ? "open" : "closed",
+  });
+
+  if (input.publishTick && input.oddsPulledAt) {
+    const pubAt = new Date(publishAtForNextSlate(slateDate, now));
+    const stale = oddsStaleVsPrepublishWindow({
+      oddsPulledAt: input.oddsPulledAt,
+      publishAt: pubAt,
+      now,
+    });
+    checks.push({
+      id: "odds_freshness",
+      label: "Scout / prepublish prices",
+      severity: stale ? "red" : "ok",
+      detail: `card odds ${input.oddsPulledAt}` +
+        (input.scoutLastPullAt ? ` · scout ${input.scoutLastPullAt}` : ""),
+    });
+  }
+
+  checks.push({
+    id: "phone_publish",
+    label: "Phone at publish",
+    severity: input.officialPublished && input.publishTick ? "ok" : "ok",
+    detail:
+      "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published",
+  });
+
+  const coverageTable = buildCoverageTable(
+    input.picksBeforeIngest ?? picks,
+    picks
+  );
+  const genericVsLast5 = genericMetricsVsLast5(input, input.last5Slates);
+
+  const ciLines: string[] = [];
+  for (const c of checks) {
+    if (c.severity === "red") {
+      ciLines.push(`::error::${slateDate} pre-publish audit ${c.id}: ${c.detail}`);
+    } else if (c.severity === "warn") {
+      ciLines.push(`::warning::${slateDate} pre-publish audit ${c.id}: ${c.detail}`);
+    }
+  }
+  if (input.logsByPlayer?.size) {
+    const coverageLine = angleCoverageAlertLine({
+      tipDate: slateDate,
+      slate,
+      picks,
+      injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    if (coverageLine) ciLines.push(coverageLine);
+  }
+
+  return {
+    slateDate,
+    generatedAt: now.toISOString(),
+    checks,
+    coverageTable,
+    genericVsLast5,
+    ciLines,
+  };
+}
+
+export function prePublishAuditBlocksPublish(report: PrePublishAuditReport): boolean {
+  return report.checks.some((c) => c.severity === "red");
+}

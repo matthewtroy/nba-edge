@@ -49,6 +49,10 @@ import {
 import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
 import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 import { applyMarketPlattCalibration } from "./market-probability-calibrate.js";
+import {
+  apiLinesForPlayerMarket,
+  unionPricingLines,
+} from "./api-rung-ingest.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -418,7 +422,9 @@ export function buildLegsForPlayer(
             market === "3pm" ? "3pm" : market,
             modelLogs
           );
-    for (const line of RUNGS[market === "3pm" ? "3pm" : market]) {
+    const mkt = market === "3pm" ? "3pm" : market;
+    const apiLines = apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, mkt);
+    for (const line of unionPricingLines(mkt, apiLines)) {
       const p = probMarketOver(market, mean, line, {
         pointsSd: market === "pts" ? ptsSd : undefined,
         dispersion,
@@ -439,11 +445,20 @@ export function buildLegsForPlayer(
     const q1DispPts = effectiveNbDispersion("q1pts", modelLogs);
     const q1DispReb = effectiveNbDispersion("q1reb", modelLogs);
     const q1DispAst = effectiveNbDispersion("q1ast", modelLogs);
-    for (const line of RUNGS.q1pts)
+    for (const line of unionPricingLines(
+      "q1pts",
+      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1pts")
+    ))
       addLeg("q1pts", line, probMarketOver("q1pts", q1p, line, { dispersion: q1DispPts }));
-    for (const line of RUNGS.q1reb)
+    for (const line of unionPricingLines(
+      "q1reb",
+      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1reb")
+    ))
       addLeg("q1reb", line, probMarketOver("q1reb", q1r, line, { dispersion: q1DispReb }));
-    for (const line of RUNGS.q1ast)
+    for (const line of unionPricingLines(
+      "q1ast",
+      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1ast")
+    ))
       addLeg("q1ast", line, probMarketOver("q1ast", q1a, line, { dispersion: q1DispAst }));
   }
 

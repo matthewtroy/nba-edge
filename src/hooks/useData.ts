@@ -30,6 +30,7 @@ import type { GameLogCacheFile } from "@lib/game-log-cache-ui";
 import type { BetScorecard } from "@lib/bet-scorecard";
 import type { BreakingAngle } from "@lib/breaking-angles";
 import type { LikelyAbsence } from "@lib/likely-absences";
+import type { PrePublishAuditReport } from "@lib/pre-publish-audit";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -57,6 +58,7 @@ export interface DataBundle {
   errorKind?: DataLoadKind;
   /** Index forward games only — slate folder not on disk yet. */
   previewSlate?: boolean;
+  prePublishAudit?: PrePublishAuditReport | null;
 }
 
 function parseMultisJson(raw: unknown): { bets: MultiBet[]; notBuilt: MultiNotBuilt[] } {
@@ -183,6 +185,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
         let sweepMeta: SweepMetaFile | null = null;
         let scoutMeta: ScoutMetaFile | null = null;
         let oddsCacheCreditsRemaining: number | undefined;
+        let prePublishAudit: PrePublishAuditReport | null = null;
         if (includeAdminExtras) {
           try {
             sweepMeta = await fetchDataJson<SweepMetaFile>(SWEEP_META_FILE, v);
@@ -199,6 +202,14 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             oddsCacheCreditsRemaining = oddsCache.creditsRemaining;
           } catch {
             oddsCacheCreditsRemaining = undefined;
+          }
+          try {
+            prePublishAudit = await fetchDataJson<PrePublishAuditReport>(
+              `${prefix}pre-publish-audit.json`,
+              v
+            );
+          } catch {
+            prePublishAudit = null;
           }
         }
         const { bets, notBuilt } = parseMultisJson(multisRaw);
@@ -279,6 +290,7 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             scoutMeta,
             gameLogCache,
             oddsCacheCreditsRemaining,
+            prePublishAudit,
             loading: false,
           });
         }

@@ -11,6 +11,7 @@ import type { StatRow } from "./results-types.js";
 import { sameBookClvForRecord } from "./clv-aggregate.js";
 import { legBeatClose } from "./clv-math.js";
 import type { ClvStoreFile } from "./clv-store.js";
+import { dedupePicksTabBestRungPerMarket } from "./picks-bookie-best-rung.js";
 
 /** Matches default Settings my bookie — Picks tab displayed price at publish. */
 export const PICKS_TAB_RECORD_BOOKIE = "Sportsbet";
@@ -114,7 +115,14 @@ export function freezePicksTabLegs(input: {
   myBookie?: string;
 }): FrozenPicksTabLeg[] {
   const myBookie = input.myBookie ?? PICKS_TAB_RECORD_BOOKIE;
-  const eligible = eligiblePicksTabLegs({ ...input, myBookie });
+  let eligible = eligiblePicksTabLegs({ ...input, myBookie });
+  eligible = dedupePicksTabBestRungPerMarket(
+    eligible,
+    eligible,
+    myBookie,
+    {},
+    undefined
+  );
   return eligible.map((leg) => {
     const quote = picksTabDisplayedQuote(leg, myBookie)!;
     return {

@@ -64,6 +64,11 @@ import {
 } from "../lib/official-slate-freeze.js";
 import { buildPitLogsMap } from "../lib/point-in-time-audit.js";
 import { angleCoverageAlertLine } from "../lib/angle-coverage-alert.js";
+import {
+  prePublishAuditBlocksPublish,
+  runPrePublishAudit,
+  type PrePublishAuditReport,
+} from "../lib/pre-publish-audit.js";
 
 export interface SlateBundleInput {
   rootDir: string;
@@ -108,6 +113,8 @@ export interface SlateBundleInput {
   missedPublishSafety?: boolean;
   /** This tick is a scout odds pull. */
   speedScoutPull?: boolean;
+  scoutLastPullAt?: string;
+  picksBeforeIngest?: PickLeg[];
 }
 
 /** Drop players not on this slate and pin gameId / opponent to today's slate game (not stale IDs). */
@@ -663,6 +670,56 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     input.speedAtPublish === true ||
     input.publishNow === true ||
     input.missedPublishSafety === true;
+
+  let prePublishAudit: PrePublishAuditReport | undefined;
+  if (publishIntent || input.scoutDraft) {
+    const logsByPlayer =
+      input.gameLogCache != null
+        ? buildPitLogsMap(
+            new Map(
+              Object.entries(input.gameLogCache).map(([id, row]) => [
+                id,
+                row.logs ?? [],
+              ])
+            ),
+            tipDate,
+            new Set(input.slate.map((g) => g.id))
+          )
+        : undefined;
+    prePublishAudit = runPrePublishAudit({
+      now: input.now,
+      slateDate: tipDate,
+      slate: slateOut,
+      picks: picksOut,
+      picksBeforeIngest: input.picksBeforeIngest,
+      multis: multisOut,
+      notBuilt: multisPayload.notBuilt,
+      injuries,
+      meta: metaOut,
+      oddsCoverage,
+      pricedLegCounts,
+      oddsPulledAt: metaOut.oddsLastPulled ?? input.oddsPulledAt,
+      scoutLastPullAt: input.scoutLastPullAt,
+      publishTick: publishIntent,
+      officialPublished,
+      logsByPlayer,
+    });
+    fs.writeFileSync(
+      path.join(outDir, "pre-publish-audit.json"),
+      JSON.stringify(prePublishAudit, null, 2)
+    );
+    for (const line of prePublishAudit.ciLines) {
+      if (line.startsWith("::error::")) console.error(line);
+      else if (line.startsWith("::warning::")) console.warn(line);
+    }
+    if (publishIntent && prePublishAuditBlocksPublish(prePublishAudit)) {
+      throw new Error(
+        prePublishAudit.ciLines.find((l) => l.startsWith("::error::")) ??
+          `pre-publish audit failed for ${tipDate}`
+      );
+    }
+  }
+
   for (const line of publishSlateAlertLines({
     now: input.now,
     tipDate,

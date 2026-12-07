@@ -156,6 +156,7 @@ import {
 } from "../lib/index-forward-scan.js";
 import { nextPublishAtAfterOfficialRun } from "../lib/index-publish-at.js";
 import { publishReadsCacheOnly } from "../lib/publish-odds-source.js";
+import { resolveSlateOddsPulledAt } from "../lib/publish-odds-freshness.js";
 import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import {
   countPricedLegsByMarket,
@@ -1445,6 +1446,14 @@ export async function runLivePipeline(
 
   atomicWriteJsonSync(oddsCachePath, cache);
 
+  let scoutLastPullAt: string | undefined;
+  try {
+    const { loadScoutMeta } = await import("../lib/scout-budget.js");
+    scoutLastPullAt = loadScoutMeta(outDir)?.lastPullAt;
+  } catch {
+    scoutLastPullAt = undefined;
+  }
+
   const indexEntries: import("../lib/data-index.js").DataIndexDateEntry[] = [];
   let todayPicks: ReturnType<typeof runModel>["picks"] = [];
   let todayMultis: ReturnType<typeof runModel>["multis"] = [];
@@ -1459,7 +1468,10 @@ export async function runLivePipeline(
           all: allOddsMap,
           lastPulled: oddsPulledAt,
         };
-    const freshForSlate = legacyOddsCache || (tip != null && tip === freshOddsTip);
+    const freshForSlate =
+      legacyOddsCache ||
+      (tip != null && tip === freshOddsTip) ||
+      (publishCacheOnly && Boolean(tip && cache.bySlateDate?.[tip]?.lastPulled));
     const slateBest = freshForSlate
       ? mergePricingMaps(slateMaps.best, pulledOddsExpanded)
       : slateMaps.best;
@@ -1476,9 +1488,18 @@ export async function runLivePipeline(
     }
     const pricingOdds = expandOddsMapForPlayers(slateBest, playerNames);
     lastPricingMapSize = pricingOdds.size;
-    const slatePulledAt = freshForSlate
-      ? oddsPulledAt ?? slateMaps.lastPulled
-      : slateMaps.lastPulled;
+    const slatePulledAt =
+      tip != null
+        ? resolveSlateOddsPulledAt({
+            slateDate: tip,
+            cache,
+            scoutLastPullAt,
+            runPullAt: freshForSlate ? oddsPulledAt ?? undefined : undefined,
+            publishCacheOnly,
+          })
+        : freshForSlate
+          ? oddsPulledAt ?? slateMaps.lastPulled
+          : slateMaps.lastPulled;
     if (tip && !slateBest.size) {
       console.log(`odds: slate ${tip} · no prices yet (model legs only, no odds credits spent)`);
     }
@@ -1587,6 +1608,7 @@ export async function runLivePipeline(
       teamSeasonPpgByTeamId,
       gameLogCache,
       rostersFile: rostersFileForSlate ?? readRostersFile(outDir),
+      scoutLastPullAt,
     });
     const forceOddsPullSucceeded = Boolean(forceOdds && oddsPullSucceeded);
     if (tip && (slateBest.size > 0 || forceOddsPullSucceeded)) {

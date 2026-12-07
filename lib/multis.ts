@@ -149,6 +149,7 @@ import {
   qualifiesOfficialLegWithRungGates,
   selectBuilderRungAtBookie,
 } from "./playbook/builder-rung-gates.js";
+import { compareStrongestBuildBookie } from "./build-bookie-selection.js";
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -1033,9 +1034,22 @@ function buildMainPlay(
     const fair = 1 / p;
     const surplus = edgeSurplus(total, fair);
     const rank = mainPlayRankScore(found.legs, bookie);
-    const bestRank = best ? mainPlayRankScore(best.legs, best.bookie) : -1;
-    if (best && rank <= bestRank) continue;
-    best = { legs: found.legs, bookie, p, total, surplus, rank };
+    const cand = {
+      bookie,
+      legs: found.legs,
+      rank,
+      buildTotal: total,
+      p,
+      surplus,
+    };
+    if (best) {
+      const cmp = compareStrongestBuildBookie(
+        { bookie: cand.bookie, legs: cand.legs, rank: cand.rank, buildTotal: cand.buildTotal },
+        { bookie: best.bookie, legs: best.legs, rank: best.rank, buildTotal: best.total }
+      );
+      if (cmp <= 0) continue;
+    }
+    best = { legs: cand.legs, bookie: cand.bookie, p: cand.p, total: cand.buildTotal, surplus: cand.surplus, rank: cand.rank };
   }
 
     if (!best) {

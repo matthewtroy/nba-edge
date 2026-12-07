@@ -2,6 +2,7 @@ import { injuryStaleAlert } from "@lib/injury-stale-alert";
 import { sweepWatchdogAlert } from "@lib/sweep-watchdog";
 import { slateUnpublishedForSlate } from "@lib/publish-watchdog";
 import { adminPipelinePanelLines } from "@lib/admin-pipeline-panel";
+import { adminPrePublishAuditLines } from "@lib/admin-pre-publish-audit-panel";
 import type { DataBundle } from "../hooks/useData";
 
 /** Collapsible pipeline / credit notes — admin only. */
@@ -55,6 +56,11 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
         {unapplied ? (
           <p data-testid="official-report-unapplied">{unapplied}</p>
         ) : null}
+        {adminPrePublishAuditLines(data.prePublishAudit).map((line) => (
+          <p key={line} data-testid="admin-pre-publish-audit">
+            {line}
+          </p>
+        ))}
       </div>
     </details>
   );
