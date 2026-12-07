@@ -220,11 +220,15 @@ describe("injuries smart coverage 2026-12-02", () => {
       "gameId wrong-slot repair via refineInjuryOfficialFlags",
       "ESPN-only long-term outs → Awaiting official report",
     ]);
-    fs.mkdirSync(path.dirname(STORE_REPORT), { recursive: true });
-    fs.writeFileSync(
-      STORE_REPORT,
-      `---\ncursor:\n  subagentId: "bc-530a4774-e4b8-5bde-95b5-ec9c14914cd8"\n---\n\n${md}\n`
-    );
+    try {
+      fs.mkdirSync(path.dirname(STORE_REPORT), { recursive: true });
+      fs.writeFileSync(
+        STORE_REPORT,
+        `---\ncursor:\n  subagentId: "bc-530a4774-e4b8-5bde-95b5-ec9c14914cd8"\n---\n\n${md}\n`
+      );
+    } catch {
+      /* CI has no Project store mount */
+    }
     expect(gaps.length).toBeGreaterThanOrEqual(10);
     expect(gaps.some((g) => g.reason === "wrong_slot")).toBe(true);
     expect(gaps.some((g) => g.reason === "not_submitted")).toBe(true);
