@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T13:03:52.390Z",
+  "lastUpdated": "2026-12-07T13:19:10.066Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -20,46 +20,75 @@
     "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
     "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 0,
+  "q1ExclusionLog": [
+    "Nickeil Alexander-Walker q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Nickeil Alexander-Walker q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Nickeil Alexander-Walker q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Jalen Johnson q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Johnson q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Dyson Daniels q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Dyson Daniels q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Dyson Daniels q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Kris Murray q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Kris Murray q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Cedric Coward q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Cedric Coward q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Ty Jerome q1pts 3+: last-10 Q1 0% vs model 39%",
+    "Ty Jerome q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Ty Jerome q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Jaylen Wells q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jaylen Wells q1ast 1+: last-10 Q1 0% vs model 24%"
+  ],
+  "modelSanityChecked": 24,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 16,
+  "formGuardExcludedCount": 63,
   "gameOddsPriceAge": {
     "401937079": "Prices from 4:33 pm",
     "401937080": "Prices from 4:33 pm"
   },
   "slateTipDate": "2026-12-09",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_00AM.pdf",
-    "reportTime": "2026-12-07T13:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_15AM.pdf",
+    "reportTime": "2026-12-07T13:15:00.000Z",
     "rowsParsed": 38,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 44,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 33,
+      "total": 111,
       "priced": 0
     },
     "reb": {
-      "total": 44,
+      "total": 99,
       "priced": 0
     },
     "ast": {
-      "total": 19,
+      "total": 57,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 91,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 24,
       "priced": 0
     },
     "dd": {
-      "total": 2,
+      "total": 11,
+      "priced": 0
+    },
+    "td": {
+      "total": 1,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-07T13:03:52.399Z",
+    "ranAt": "2026-12-07T13:19:10.079Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
@@ -89,7 +118,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=3.9 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
