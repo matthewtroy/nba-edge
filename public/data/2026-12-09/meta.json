@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T20:04:23.616Z",
+  "lastUpdated": "2026-12-07T20:19:04.542Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -22,11 +22,11 @@
     "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
+    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 24%",
     "Nickeil Alexander-Walker q1pts 3+: last-10 Q1 0% vs model 39%",
     "Nickeil Alexander-Walker q1pts 5+: last-10 Q1 0% vs model 22%",
     "Nickeil Alexander-Walker q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 24%",
     "Jalen Johnson q1pts 3+: last-10 Q1 0% vs model 35%",
     "Jalen Johnson q1ast 1+: last-10 Q1 0% vs model 24%",
     "Dyson Daniels q1pts 3+: last-10 Q1 0% vs model 39%",
@@ -44,39 +44,39 @@
   ],
   "modelSanityChecked": 24,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 63,
+  "formGuardExcludedCount": 61,
   "gameOddsPriceAge": {
     "401937079": "Prices from 4:33 pm",
     "401937080": "Prices from 4:33 pm"
   },
   "slateTipDate": "2026-12-09",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_03_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_03_00PM.pdf",
-    "reportTime": "2026-12-07T20:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_03_15PM.pdf",
+    "reportTime": "2026-12-07T20:15:00.000Z",
     "rowsParsed": 38,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 110,
+      "total": 105,
       "priced": 0
     },
     "reb": {
       "total": 97,
       "priced": 0
     },
-    "ast": {
-      "total": 57,
-      "priced": 0
-    },
     "3pm": {
-      "total": 89,
+      "total": 84,
       "priced": 0
     },
     "q1reb": {
-      "total": 24,
+      "total": 25,
+      "priced": 0
+    },
+    "ast": {
+      "total": 57,
       "priced": 0
     },
     "dd": {
@@ -84,12 +84,12 @@
       "priced": 0
     },
     "td": {
-      "total": 1,
+      "total": 2,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-07T20:04:23.636Z",
+    "ranAt": "2026-12-07T20:19:04.568Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
