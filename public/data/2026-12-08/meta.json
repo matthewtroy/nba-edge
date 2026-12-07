@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-07T06:49:30.777Z",
+  "lastUpdated": "2026-12-07T07:00:30.851Z",
+  "oddsLastPulled": "2026-12-07T06:58:49.447Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -11,8 +12,6 @@
     "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
     "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Norman Powell (Chicago Bulls): no redistribution reasons on slate legs",
-    "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
@@ -39,20 +38,25 @@
   ],
   "q1ExclusionLog": [
     "RJ Barrett q1pts 3+: last-10 Q1 0% vs model 20%",
+    "Dennis Schroder q1pts 3+: last-10 Q1 0% vs model 22%",
+    "Dennis Schroder q1ast 1+: last-10 Q1 0% vs model 21%",
     "Stephen Curry q1pts 3+: last-10 Q1 0% vs model 31%",
     "Stephen Curry q1ast 1+: last-10 Q1 0% vs model 32%"
   ],
-  "modelSanityChecked": 12,
-  "modelSanityFailures": 2,
-  "formGuardExcludedCount": 44,
+  "modelSanityChecked": 96,
+  "modelSanityFailures": 14,
+  "formGuardExcludedCount": 427,
   "gameOddsPriceAge": {
-    "401937103": "Prices from 4:37 pm",
-    "401937104": "Prices from 4:37 pm",
-    "401937105": "Prices from 4:37 pm",
-    "401937106": "Prices from 4:37 pm"
+    "401937103": "Prices from 5:58 pm",
+    "401937104": "Prices from 5:58 pm",
+    "401937105": "Prices from 5:58 pm",
+    "401937106": "Prices from 5:58 pm"
   },
   "slateTipDate": "2026-12-08",
-  "whatChanged": [],
+  "whatChanged": [
+    "Norman Powell out → Patrick Williams boards",
+    "Caleb Wilson out → Isaac Okoro boards"
+  ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_01_45AM.pdf",
   "officialReport": {
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_01_45AM.pdf",
@@ -62,38 +66,49 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 45,
-      "priced": 0
+      "total": 396,
+      "priced": 266
     },
     "reb": {
-      "total": 28,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 28,
-      "priced": 0
+      "total": 248,
+      "priced": 163
     },
     "ast": {
-      "total": 12,
-      "priced": 0
+      "total": 190,
+      "priced": 121
+    },
+    "3pm": {
+      "total": 299,
+      "priced": 195
     },
     "q1reb": {
-      "total": 2,
+      "total": 39,
       "priced": 0
     },
     "dd": {
-      "total": 2,
-      "priced": 0
+      "total": 54,
+      "priced": 53
+    },
+    "td": {
+      "total": 13,
+      "priced": 13
     }
   },
+  "gateViolations": [
+    "Best Double Up: Yves Missi edge miss at Ladbrokes",
+    "Best SGM: Matas Buzelis edge miss at PointsBet",
+    "Best SGM: Josh Giddey edge miss at PointsBet",
+    "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)",
+    "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-07T06:49:30.795Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-07T07:00:30.916Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
-        "pass": false,
-        "why": "no Derik Queen reb leg"
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 21→22 min (Δ+1.0)"
       },
       "det_orl_duren": {
         "pass": false,

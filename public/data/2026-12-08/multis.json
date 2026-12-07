@@ -4,12 +4,7 @@
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: only 0 of 3 legs qualify (need a named angle and $1.50+ at one bookie)."
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+      "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
     },
     {
       "type": "booster",
@@ -19,22 +14,39 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Sportsbet: MIA @ IND, CHA @ TOR, BKN @ CHI, GSW @ NOP"
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: MIA @ IND, CHA @ TOR, BKN @ CHI, GSW @ NOP"
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Gate: Yves Missi edge miss at Ladbrokes (legs: Yves Missi Over 6.5 reb)",
+      "players": [
+        "Yves Missi"
+      ]
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 4 games, 0 built)"
+      "reason": "Gate: Matas Buzelis edge miss at PointsBet; Josh Giddey edge miss at PointsBet (legs: Matas Buzelis Over 19.5 pts, Josh Giddey Over 9.5 ast, Jalen Smith Over 2.5 3PM)",
+      "players": [
+        "Matas Buzelis",
+        "Josh Giddey",
+        "Jalen Smith"
+      ]
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+      "reason": "Gate: forbidden 3PM legs (use DD/TD or 30+ pts) (legs: Jalen Smith Over 3.5 3PM, Isaac Okoro Over 4.5 reb)",
+      "players": [
+        "Jalen Smith",
+        "Isaac Okoro"
+      ]
     },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 3 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 5 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }

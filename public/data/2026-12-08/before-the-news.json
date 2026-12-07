@@ -1,14 +1,87 @@
 [
   {
-    "playerId": "2595516",
-    "playerName": "Norman Powell",
-    "teamId": "4",
-    "teamName": "Chicago Bulls",
+    "playerId": "3032977",
+    "playerName": "Giannis Antetokounmpo",
+    "teamId": "14",
+    "teamName": "Miami Heat",
     "reasons": [
-      "doubtful"
+      "questionable"
     ],
-    "detail": "doubtful",
-    "beneficiaries": []
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066261",
+        "playerName": "Bam Adebayo",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Antetokounmpo sits: Bam Adebayo 19.0 pts/game, 33 min"
+      },
+      {
+        "playerId": "4278053",
+        "playerName": "Davion Mitchell",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Antetokounmpo sits: Davion Mitchell 16.7 pts/game, 36 min"
+      },
+      {
+        "playerId": "6475",
+        "playerName": "Klay Thompson",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "If Antetokounmpo sits: Klay Thompson 14.9 pts/game, 25 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4601025",
+    "playerName": "Pelle Larsson",
+    "teamId": "14",
+    "teamName": "Miami Heat",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4431772",
+        "playerName": "Myron Gardner",
+        "rung": "pts 5+",
+        "fair": 2.59,
+        "evidence": "Larsson out → Gardner 2.7 ast in 3 games without him (vs 0.2 avg), 23 min"
+      },
+      {
+        "playerId": "4278053",
+        "playerName": "Davion Mitchell",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "Larsson out → Mitchell 12.0 ast in 3 games without him (vs 8.4 avg), 35 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4395651",
+    "playerName": "Coby White",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4433287",
+        "playerName": "Brandon Miller",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "White out → Miller 6.1 reb in 7 games without him (vs 2.9 avg), 34 min"
+      }
+    ]
   },
   {
     "playerId": "4395625",
@@ -19,7 +92,70 @@
       "questionable"
     ],
     "detail": "questionable",
-    "beneficiaries": []
+    "beneficiaries": [
+      {
+        "playerId": "4431893",
+        "playerName": "Jamison Battle",
+        "rung": "pts 5+",
+        "fair": 1.26,
+        "evidence": "Barrett out → Battle 4.3 reb in 7 games without him (vs 1.6 avg), 24 min"
+      },
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Barrett out → Quickley 9.7 ast in 6 games without him (vs 5.8 avg), 34 min"
+      },
+      {
+        "playerId": "4432241",
+        "playerName": "Jamal Shead",
+        "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.3,
+        "fair": 1.37,
+        "evidence": "Barrett out → Shead 1.1 3pm in 7 games without him (vs 1.0 avg), 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "2595516",
+    "playerName": "Norman Powell",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.11,
+        "evidence": "Powell out → Hield 4.3 3pm in 6 games without him (vs 1.8 avg), 29 min"
+      },
+      {
+        "playerId": "4397189",
+        "playerName": "Jalen Smith",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.09,
+        "evidence": "Powell out → Smith 3.4 3pm in 7 games without him (vs 1.5 avg), 29 min"
+      },
+      {
+        "playerId": "4683750",
+        "playerName": "Jordan Hawkins",
+        "rung": "pts 5+",
+        "bookie": "Dabble",
+        "price": 1.17,
+        "fair": 1.15,
+        "evidence": "Powell out → Hawkins 2.1 3pm in 8 games without him (vs 0.0 avg), 20 min"
+      }
+    ]
   },
   {
     "playerId": "3975",
@@ -32,11 +168,13 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4433149",
-        "playerName": "LJ Cryer",
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
         "rung": "pts 5+",
-        "fair": 1.24,
-        "evidence": "If Curry sits: LJ Cryer 6.6 pts/game, 12 min"
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.16,
+        "fair": 1.21,
+        "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 1.8 avg), 25 min"
       }
     ]
   }
