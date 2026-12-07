@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T07:35:39.874Z",
+  "updatedAt": "2026-12-07T09:19:30.629Z",
   "official": {
     "record": {
       "won": 7,
@@ -58,6 +58,41 @@
       }
     },
     "last14d": [
+      {
+        "date": "2026-12-08",
+        "bets": [
+          {
+            "slateDate": "2026-12-08",
+            "betType": "mainPlay",
+            "label": "Main Play",
+            "bookie": "Ladbrokes",
+            "legIds": [
+              "2990984-3pm-4",
+              "4278053-pts-15",
+              "4395724-pts-15"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 7.31,
+            "cardTier": "bronze"
+          },
+          {
+            "slateDate": "2026-12-08",
+            "betType": "doubleUp",
+            "label": "Best Double Up",
+            "bookie": "Sportsbet",
+            "legIds": [
+              "4278053-pts-15"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 1.96,
+            "cardTier": "radiant"
+          }
+        ]
+      },
       {
         "date": "2026-12-07",
         "bets": [
@@ -767,6 +802,36 @@
         "stakeUnits": 1,
         "publishedCombinedPrice": 2.03,
         "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "betType": "mainPlay",
+        "label": "Main Play",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "2990984-3pm-4",
+          "4278053-pts-15",
+          "4395724-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 7.31,
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "betType": "doubleUp",
+        "label": "Best Double Up",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4278053-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 1.96,
+        "cardTier": "radiant"
       }
     ],
     "legs": [
@@ -1397,6 +1462,66 @@
         ],
         "betType": "mainPlay",
         "legTier": "bronze"
+      },
+      {
+        "id": "2990984-3pm-4",
+        "slateDate": "2026-12-08",
+        "playerName": "Buddy Hield",
+        "market": "3pm",
+        "line": 4,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.415,
+        "bestBookie": "Ladbrokes",
+        "bestPrice": 2.5,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED",
+          "before-the-news"
+        ],
+        "betType": "mainPlay",
+        "legTier": "bronze"
+      },
+      {
+        "id": "4278053-pts-15",
+        "slateDate": "2026-12-08",
+        "playerName": "Davion Mitchell",
+        "market": "pts",
+        "line": 15,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.627,
+        "bestBookie": "SportsBet",
+        "bestPrice": 1.96,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement",
+          "before-the-news"
+        ],
+        "betType": "mainPlay",
+        "legTier": "none"
+      },
+      {
+        "id": "4395724-pts-15",
+        "slateDate": "2026-12-08",
+        "playerName": "Immanuel Quickley",
+        "market": "pts",
+        "line": 15,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.679,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.53,
+        "tags": [
+          "Projected starter",
+          "before-the-news",
+          "Value"
+        ],
+        "betType": "mainPlay",
+        "legTier": "none"
       }
     ]
   },
@@ -36141,287 +36266,6 @@
       ]
     },
     {
-      "id": "4396909-pts-5",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.92,
-      "probabilityMatchupShadow": 0.984,
-      "fairPrice": 1.09,
-      "bestPrice": 1.03,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "High probability"
-      ]
-    },
-    {
-      "id": "4396909-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.68,
-      "probabilityMatchupShadow": 0.658,
-      "fairPrice": 1.42,
-      "bestPrice": 1.35,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "4396909-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.182,
-      "probabilityMatchupShadow": 0.092,
-      "fairPrice": 3.6,
-      "bestPrice": 2.38,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-pts-20",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.059,
-      "probabilityMatchupShadow": 0.001,
-      "fairPrice": 9.38,
-      "bestPrice": 5.6,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.587,
-      "probabilityMatchupShadow": 0.604,
-      "fairPrice": 1.56,
-      "bestPrice": 1.38,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-reb-5",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.246,
-      "probabilityMatchupShadow": 0.244,
-      "fairPrice": 3.47,
-      "bestPrice": 2.85,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.077,
-      "probabilityMatchupShadow": 0.068,
-      "fairPrice": 9.07,
-      "bestPrice": 6.25,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.377,
-      "probabilityMatchupShadow": 0.29,
-      "fairPrice": 2.61,
-      "bestPrice": 2.55,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "4396909-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.125,
-      "probabilityMatchupShadow": 0.057,
-      "fairPrice": 8,
-      "bestPrice": 9,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "4396909-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.656,
-      "probabilityMatchupShadow": 0.657,
-      "fairPrice": 1.35,
-      "bestPrice": 1.15,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.347,
-      "probabilityMatchupShadow": 0.334,
-      "fairPrice": 2.26,
-      "bestPrice": 1.71,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-3pm-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.164,
-      "probabilityMatchupShadow": 0.145,
-      "fairPrice": 4.24,
-      "bestPrice": 2.9,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-3pm-4",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 4,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.073,
-      "probabilityMatchupShadow": 0.056,
-      "fairPrice": 8.82,
-      "bestPrice": 5.75,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "4396909-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "4396909",
-      "playerName": "Aaron Nesmith",
-      "gameId": "401937103",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.008,
-      "probabilityMatchupShadow": 0.008,
-      "fairPrice": 20,
-      "bestPrice": 11,
-      "bestBookie": "Dabble AU",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
       "id": "4395712-pts-5",
       "slateDate": "2026-12-08",
       "playerId": "4395712",
@@ -36736,6 +36580,287 @@
       "tags": [
         "Projected starter",
         "Value"
+      ]
+    },
+    {
+      "id": "4396909-pts-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.92,
+      "probabilityMatchupShadow": 0.984,
+      "fairPrice": 1.09,
+      "bestPrice": 1.03,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "High probability"
+      ]
+    },
+    {
+      "id": "4396909-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.68,
+      "probabilityMatchupShadow": 0.658,
+      "fairPrice": 1.42,
+      "bestPrice": 1.35,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "4396909-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.182,
+      "probabilityMatchupShadow": 0.092,
+      "fairPrice": 3.6,
+      "bestPrice": 2.38,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-pts-20",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.059,
+      "probabilityMatchupShadow": 0.001,
+      "fairPrice": 9.38,
+      "bestPrice": 5.6,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.587,
+      "probabilityMatchupShadow": 0.604,
+      "fairPrice": 1.56,
+      "bestPrice": 1.38,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.246,
+      "probabilityMatchupShadow": 0.244,
+      "fairPrice": 3.47,
+      "bestPrice": 2.85,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.077,
+      "probabilityMatchupShadow": 0.068,
+      "fairPrice": 9.07,
+      "bestPrice": 6.25,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.377,
+      "probabilityMatchupShadow": 0.29,
+      "fairPrice": 2.61,
+      "bestPrice": 2.55,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "4396909-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.125,
+      "probabilityMatchupShadow": 0.057,
+      "fairPrice": 8,
+      "bestPrice": 9,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "4396909-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.656,
+      "probabilityMatchupShadow": 0.657,
+      "fairPrice": 1.35,
+      "bestPrice": 1.15,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-3pm-2",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.347,
+      "probabilityMatchupShadow": 0.334,
+      "fairPrice": 2.26,
+      "bestPrice": 1.71,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-3pm-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.164,
+      "probabilityMatchupShadow": 0.145,
+      "fairPrice": 4.24,
+      "bestPrice": 2.9,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-3pm-4",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 4,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.073,
+      "probabilityMatchupShadow": 0.056,
+      "fairPrice": 8.82,
+      "bestPrice": 5.75,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "4396909-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4396909",
+      "playerName": "Aaron Nesmith",
+      "gameId": "401937103",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.008,
+      "probabilityMatchupShadow": 0.008,
+      "fairPrice": 20,
+      "bestPrice": 11,
+      "bestBookie": "Dabble AU",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
       ]
     },
     {
@@ -37065,6 +37190,409 @@
       "bestBookie": "Bet Right",
       "tags": [
         "Check prices"
+      ]
+    },
+    {
+      "id": "3032977-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.855,
+      "probabilityMatchupShadow": 0.97,
+      "fairPrice": 1.11,
+      "bestPrice": 1.02,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "High probability",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-pts-20",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.727,
+      "probabilityMatchupShadow": 0.896,
+      "fairPrice": 1.26,
+      "bestPrice": 1.11,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "High probability",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-pts-25",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 25,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.589,
+      "probabilityMatchupShadow": 0.736,
+      "fairPrice": 1.54,
+      "bestPrice": 1.36,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-pts-30",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 30,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.402,
+      "probabilityMatchupShadow": 0.502,
+      "fairPrice": 2.25,
+      "bestPrice": 1.96,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-pts-35",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 35,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.214,
+      "probabilityMatchupShadow": 0.267,
+      "fairPrice": 4.07,
+      "bestPrice": 3.4,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-pts-40",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "pts",
+      "line": 40,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.085,
+      "probabilityMatchupShadow": 0.106,
+      "fairPrice": 9.26,
+      "bestPrice": 7,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.847,
+      "probabilityMatchupShadow": 0.953,
+      "fairPrice": 1.11,
+      "bestPrice": 1.01,
+      "bestBookie": "Betr",
+      "tags": [
+        "High probability",
+        "boards shared",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.742,
+      "probabilityMatchupShadow": 0.871,
+      "fairPrice": 1.2,
+      "bestPrice": 1.04,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "High probability",
+        "boards shared",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-reb-10",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.453,
+      "probabilityMatchupShadow": 0.67,
+      "fairPrice": 1.59,
+      "bestPrice": 1.35,
+      "bestBookie": "Unibet",
+      "tags": [
+        "boards shared",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-reb-13",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 13,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.294,
+      "probabilityMatchupShadow": 0.443,
+      "fairPrice": 2.45,
+      "bestPrice": 2.08,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "boards shared",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-reb-15",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "reb",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.206,
+      "probabilityMatchupShadow": 0.311,
+      "fairPrice": 3.87,
+      "bestPrice": 3.7,
+      "bestBookie": "Betr",
+      "tags": [
+        "boards shared",
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.671,
+      "probabilityMatchupShadow": 0.753,
+      "fairPrice": 1.26,
+      "bestPrice": 1.03,
+      "bestBookie": "Neds",
+      "tags": [
+        "High probability",
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.426,
+      "probabilityMatchupShadow": 0.497,
+      "fairPrice": 1.83,
+      "bestPrice": 1.38,
+      "bestBookie": "Neds",
+      "tags": [
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-ast-7",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.243,
+      "probabilityMatchupShadow": 0.29,
+      "fairPrice": 3.13,
+      "bestPrice": 2.3,
+      "bestBookie": "Unibet",
+      "tags": [
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-ast-10",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "ast",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.091,
+      "probabilityMatchupShadow": 0.11,
+      "fairPrice": 9.27,
+      "bestPrice": 7.5,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.367,
+      "probabilityMatchupShadow": 0.286,
+      "fairPrice": 2.26,
+      "bestPrice": 1.8,
+      "bestBookie": "TAB",
+      "tags": [
+        "Check news",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3032977-3pm-2",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.167,
+      "probabilityMatchupShadow": 0.105,
+      "fairPrice": 5.42,
+      "bestPrice": 4.75,
+      "bestBookie": "TAB",
+      "tags": [
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-3pm-3",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "3pm",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.08,
+      "probabilityMatchupShadow": 0.041,
+      "fairPrice": 10.23,
+      "bestPrice": 8,
+      "bestBookie": "Dabble AU",
+      "tags": [
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.773,
+      "probabilityMatchupShadow": 0.773,
+      "fairPrice": 1.28,
+      "bestPrice": 1.25,
+      "bestBookie": "TABtouch",
+      "tags": [
+        "High probability",
+        "Check news"
+      ]
+    },
+    {
+      "id": "3032977-td-1",
+      "slateDate": "2026-12-08",
+      "playerId": "3032977",
+      "playerName": "Giannis Antetokounmpo",
+      "gameId": "401937103",
+      "market": "td",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.046,
+      "probabilityMatchupShadow": 0.046,
+      "fairPrice": 16.78,
+      "bestPrice": 12.5,
+      "bestBookie": "TABtouch",
+      "tags": [
+        "Check news"
       ]
     },
     {
@@ -38947,409 +39475,6 @@
       ]
     },
     {
-      "id": "3032977-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.855,
-      "probabilityMatchupShadow": 0.97,
-      "fairPrice": 1.11,
-      "bestPrice": 1.02,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "High probability",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-pts-20",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.727,
-      "probabilityMatchupShadow": 0.896,
-      "fairPrice": 1.26,
-      "bestPrice": 1.11,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "High probability",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-pts-25",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 25,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.589,
-      "probabilityMatchupShadow": 0.736,
-      "fairPrice": 1.54,
-      "bestPrice": 1.36,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-pts-30",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 30,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.402,
-      "probabilityMatchupShadow": 0.502,
-      "fairPrice": 2.25,
-      "bestPrice": 1.96,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-pts-35",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 35,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.214,
-      "probabilityMatchupShadow": 0.267,
-      "fairPrice": 4.07,
-      "bestPrice": 3.4,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-pts-40",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "pts",
-      "line": 40,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.085,
-      "probabilityMatchupShadow": 0.106,
-      "fairPrice": 9.26,
-      "bestPrice": 7,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-reb-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.847,
-      "probabilityMatchupShadow": 0.953,
-      "fairPrice": 1.11,
-      "bestPrice": 1.01,
-      "bestBookie": "Betr",
-      "tags": [
-        "High probability",
-        "boards shared",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.742,
-      "probabilityMatchupShadow": 0.871,
-      "fairPrice": 1.2,
-      "bestPrice": 1.04,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "High probability",
-        "boards shared",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-reb-10",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.453,
-      "probabilityMatchupShadow": 0.67,
-      "fairPrice": 1.59,
-      "bestPrice": 1.35,
-      "bestBookie": "Unibet",
-      "tags": [
-        "boards shared",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-reb-13",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 13,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.294,
-      "probabilityMatchupShadow": 0.443,
-      "fairPrice": 2.45,
-      "bestPrice": 2.08,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "boards shared",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-reb-15",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "reb",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.206,
-      "probabilityMatchupShadow": 0.311,
-      "fairPrice": 3.87,
-      "bestPrice": 3.7,
-      "bestBookie": "Betr",
-      "tags": [
-        "boards shared",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.671,
-      "probabilityMatchupShadow": 0.753,
-      "fairPrice": 1.26,
-      "bestPrice": 1.03,
-      "bestBookie": "Neds",
-      "tags": [
-        "High probability",
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.426,
-      "probabilityMatchupShadow": 0.497,
-      "fairPrice": 1.83,
-      "bestPrice": 1.38,
-      "bestBookie": "Neds",
-      "tags": [
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-ast-7",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.243,
-      "probabilityMatchupShadow": 0.29,
-      "fairPrice": 3.13,
-      "bestPrice": 2.3,
-      "bestBookie": "Unibet",
-      "tags": [
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-ast-10",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "ast",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.091,
-      "probabilityMatchupShadow": 0.11,
-      "fairPrice": 9.27,
-      "bestPrice": 7.5,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.367,
-      "probabilityMatchupShadow": 0.286,
-      "fairPrice": 2.26,
-      "bestPrice": 1.8,
-      "bestBookie": "TAB",
-      "tags": [
-        "Check news",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3032977-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.167,
-      "probabilityMatchupShadow": 0.105,
-      "fairPrice": 5.42,
-      "bestPrice": 4.75,
-      "bestBookie": "TAB",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-3pm-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "3pm",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.08,
-      "probabilityMatchupShadow": 0.041,
-      "fairPrice": 10.23,
-      "bestPrice": 8,
-      "bestBookie": "Dabble AU",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.773,
-      "probabilityMatchupShadow": 0.773,
-      "fairPrice": 1.28,
-      "bestPrice": 1.25,
-      "bestBookie": "TABtouch",
-      "tags": [
-        "High probability",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3032977-td-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3032977",
-      "playerName": "Giannis Antetokounmpo",
-      "gameId": "401937103",
-      "market": "td",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.046,
-      "probabilityMatchupShadow": 0.046,
-      "fairPrice": 16.78,
-      "bestPrice": 12.5,
-      "bestBookie": "TABtouch",
-      "tags": [
-        "Check news"
-      ]
-    },
-    {
       "id": "5107157-pts-5",
       "slateDate": "2026-12-08",
       "playerId": "5107157",
@@ -39584,6 +39709,222 @@
       "bestPrice": 15,
       "bestBookie": "SportsBet",
       "tags": []
+    },
+    {
+      "id": "3134908-pts-5",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.82,
+      "probabilityMatchupShadow": 0.81,
+      "fairPrice": 1.17,
+      "bestPrice": 1.11,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3134908-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.51,
+      "probabilityMatchupShadow": 0.475,
+      "fairPrice": 1.88,
+      "bestPrice": 1.77,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.2,
+      "probabilityMatchupShadow": 0.158,
+      "fairPrice": 4.67,
+      "bestPrice": 4.25,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-pts-20",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.05,
+      "probabilityMatchupShadow": 0.026,
+      "fairPrice": 16.45,
+      "bestPrice": 13,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.736,
+      "probabilityMatchupShadow": 0.727,
+      "fairPrice": 1.25,
+      "bestPrice": 1.11,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3134908-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.513,
+      "probabilityMatchupShadow": 0.502,
+      "fairPrice": 1.73,
+      "bestPrice": 1.48,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3134908-reb-10",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.237,
+      "probabilityMatchupShadow": 0.229,
+      "fairPrice": 3.79,
+      "bestPrice": 3.3,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-reb-13",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 13,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.089,
+      "probabilityMatchupShadow": 0.084,
+      "fairPrice": 8.18,
+      "bestPrice": 5.8,
+      "bestBookie": "TABtouch",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "3134908-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.286,
+      "probabilityMatchupShadow": 0.254,
+      "fairPrice": 3.15,
+      "bestPrice": 2.75,
+      "bestBookie": "TABtouch",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.098,
+      "probabilityMatchupShadow": 0.081,
+      "fairPrice": 10.11,
+      "bestPrice": 10,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "3134908-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "gameId": "401937104",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.085,
+      "probabilityMatchupShadow": 0.085,
+      "fairPrice": 6.35,
+      "bestPrice": 3.75,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
     },
     {
       "id": "5149115-pts-5",
@@ -39862,222 +40203,6 @@
       "bestPrice": 15,
       "bestBookie": "SportsBet",
       "tags": []
-    },
-    {
-      "id": "3134908-pts-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.82,
-      "probabilityMatchupShadow": 0.81,
-      "fairPrice": 1.17,
-      "bestPrice": 1.11,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3134908-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.51,
-      "probabilityMatchupShadow": 0.475,
-      "fairPrice": 1.88,
-      "bestPrice": 1.77,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.2,
-      "probabilityMatchupShadow": 0.158,
-      "fairPrice": 4.67,
-      "bestPrice": 4.25,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-pts-20",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.05,
-      "probabilityMatchupShadow": 0.026,
-      "fairPrice": 16.45,
-      "bestPrice": 13,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-reb-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.736,
-      "probabilityMatchupShadow": 0.727,
-      "fairPrice": 1.25,
-      "bestPrice": 1.11,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3134908-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.513,
-      "probabilityMatchupShadow": 0.502,
-      "fairPrice": 1.73,
-      "bestPrice": 1.48,
-      "bestBookie": "Ladbrokes",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3134908-reb-10",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.237,
-      "probabilityMatchupShadow": 0.229,
-      "fairPrice": 3.79,
-      "bestPrice": 3.3,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-reb-13",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 13,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.089,
-      "probabilityMatchupShadow": 0.084,
-      "fairPrice": 8.18,
-      "bestPrice": 5.8,
-      "bestBookie": "TABtouch",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3134908-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.286,
-      "probabilityMatchupShadow": 0.254,
-      "fairPrice": 3.15,
-      "bestPrice": 2.75,
-      "bestBookie": "TABtouch",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.098,
-      "probabilityMatchupShadow": 0.081,
-      "fairPrice": 10.11,
-      "bestPrice": 10,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "3134908-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3134908",
-      "playerName": "Jakob Poeltl",
-      "gameId": "401937104",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.085,
-      "probabilityMatchupShadow": 0.085,
-      "fairPrice": 6.35,
-      "bestPrice": 3.75,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
     },
     {
       "id": "4432241-pts-5",
@@ -41005,7 +41130,8 @@
       "bestBookie": "Ladbrokes",
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "before-the-news",
+        "Value"
       ]
     },
     {
@@ -41583,410 +41709,193 @@
       ]
     },
     {
-      "id": "4433287-pts-10",
+      "id": "3135045-pts-5",
       "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.81,
-      "probabilityMatchupShadow": 0.837,
-      "fairPrice": 1.14,
-      "bestPrice": 1.02,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.658,
-      "probabilityMatchupShadow": 0.717,
-      "fairPrice": 1.35,
-      "bestPrice": 1.15,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.725,
-      "probabilityMatchupShadow": 0.727,
-      "fairPrice": 1.29,
-      "bestPrice": 1.18,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "boards shared",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.464,
-      "probabilityMatchupShadow": 0.495,
-      "fairPrice": 1.76,
-      "bestPrice": 1.38,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.815,
-      "probabilityMatchupShadow": 0.854,
-      "fairPrice": 1.13,
-      "bestPrice": 1.01,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.599,
-      "probabilityMatchupShadow": 0.653,
-      "fairPrice": 1.41,
-      "bestPrice": 1.15,
-      "bestBookie": "TAB",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4433287-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "4433287",
-      "playerName": "Brandon Miller",
-      "gameId": "401937104",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.041,
-      "probabilityMatchupShadow": 0.041,
-      "fairPrice": 20,
-      "bestPrice": 21,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "5060701-pts-5",
-      "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "pts",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.63,
-      "probabilityMatchupShadow": 0.588,
-      "fairPrice": 1.51,
-      "bestPrice": 1.4,
+      "probability": 0.92,
+      "probabilityMatchupShadow": 0.935,
+      "fairPrice": 1.09,
+      "bestPrice": 1.06,
       "bestBookie": "PointsBet (AU)",
       "tags": [
-        "Bookie disagreement"
+        "High probability"
       ]
     },
     {
-      "id": "5060701-pts-10",
+      "id": "3135045-pts-10",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "pts",
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.299,
-      "probabilityMatchupShadow": 0.204,
-      "fairPrice": 3.28,
-      "bestPrice": 3.2,
-      "bestBookie": "Neds",
-      "tags": []
-    },
-    {
-      "id": "5060701-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.126,
-      "probabilityMatchupShadow": 0.03,
-      "fairPrice": 7.96,
-      "bestPrice": 8.5,
+      "probability": 0.752,
+      "probabilityMatchupShadow": 0.789,
+      "fairPrice": 1.33,
+      "bestPrice": 1.42,
       "bestBookie": "PointsBet (AU)",
-      "tags": []
+      "tags": [
+        "High probability",
+        "Bookie disagreement"
+      ]
     },
     {
-      "id": "5060701-pts-20",
+      "id": "3135045-reb-3",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.077,
-      "probabilityMatchupShadow": 0.002,
-      "fairPrice": 12.94,
-      "bestPrice": 13,
-      "bestBookie": "SportsBet",
-      "tags": []
-    },
-    {
-      "id": "5060701-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "reb",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.318,
-      "probabilityMatchupShadow": 0.265,
-      "fairPrice": 2.85,
-      "bestPrice": 2.5,
-      "bestBookie": "Neds",
+      "probability": 0.432,
+      "probabilityMatchupShadow": 0.396,
+      "fairPrice": 2.06,
+      "bestPrice": 1.77,
+      "bestBookie": "PointsBet (AU)",
       "tags": [
         "boards shared",
         "Bookie disagreement"
       ]
     },
     {
-      "id": "5060701-reb-5",
+      "id": "3135045-reb-5",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "reb",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.13,
-      "probabilityMatchupShadow": 0.101,
-      "fairPrice": 7.7,
-      "bestPrice": 8,
-      "bestBookie": "TABtouch",
+      "probability": 0.17,
+      "probabilityMatchupShadow": 0.145,
+      "fairPrice": 5.02,
+      "bestPrice": 4.1,
+      "bestBookie": "Neds",
       "tags": [
         "boards shared"
       ]
     },
     {
-      "id": "5060701-ast-3",
+      "id": "3135045-ast-3",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "ast",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.458,
-      "probabilityMatchupShadow": 0.396,
-      "fairPrice": 2.09,
-      "bestPrice": 1.96,
-      "bestBookie": "TABtouch",
+      "probability": 0.512,
+      "probabilityMatchupShadow": 0.442,
+      "fairPrice": 1.84,
+      "bestPrice": 1.7,
+      "bestBookie": "Neds",
       "tags": []
     },
     {
-      "id": "5060701-ast-5",
+      "id": "3135045-ast-5",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "ast",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.211,
-      "probabilityMatchupShadow": 0.176,
-      "fairPrice": 4.74,
-      "bestPrice": 5.4,
+      "probability": 0.236,
+      "probabilityMatchupShadow": 0.173,
+      "fairPrice": 4.24,
+      "bestPrice": 4.25,
       "bestBookie": "TABtouch",
-      "tags": [
-        "Value"
-      ]
+      "tags": []
     },
     {
-      "id": "5060701-ast-7",
+      "id": "3135045-3pm-1",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.089,
-      "probabilityMatchupShadow": 0.074,
-      "fairPrice": 11.28,
-      "bestPrice": 16,
-      "bestBookie": "Neds",
-      "tags": [
-        "Value"
-      ]
-    },
-    {
-      "id": "5060701-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "3pm",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.574,
-      "probabilityMatchupShadow": 0.574,
-      "fairPrice": 1.51,
-      "bestPrice": 1.25,
+      "probability": 0.825,
+      "probabilityMatchupShadow": 0.875,
+      "fairPrice": 1.15,
+      "bestPrice": 1.07,
       "bestBookie": "PointsBet (AU)",
       "tags": [
+        "High probability",
         "Bookie disagreement"
       ]
     },
     {
-      "id": "5060701-3pm-2",
+      "id": "3135045-3pm-2",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "3pm",
       "line": 2,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.355,
-      "probabilityMatchupShadow": 0.354,
-      "fairPrice": 2.43,
-      "bestPrice": 2.02,
-      "bestBookie": "Dabble AU",
+      "probability": 0.617,
+      "probabilityMatchupShadow": 0.683,
+      "fairPrice": 1.49,
+      "bestPrice": 1.33,
+      "bestBookie": "Neds",
       "tags": [
         "Bookie disagreement"
       ]
     },
     {
-      "id": "5060701-3pm-3",
+      "id": "3135045-3pm-3",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
       "market": "3pm",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.225,
-      "probabilityMatchupShadow": 0.224,
-      "fairPrice": 4.19,
-      "bestPrice": 3.85,
-      "bestBookie": "Dabble AU",
-      "tags": []
-    },
-    {
-      "id": "5060701-3pm-4",
-      "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 4,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.134,
-      "probabilityMatchupShadow": 0.143,
-      "fairPrice": 7.48,
-      "bestPrice": 8.5,
-      "bestBookie": "TAB",
+      "probability": 0.43,
+      "probabilityMatchupShadow": 0.491,
+      "fairPrice": 2.16,
+      "bestPrice": 1.95,
+      "bestBookie": "Neds",
       "tags": [
-        "Value"
+        "Bookie disagreement"
       ]
     },
     {
-      "id": "5060701-3pm-5",
+      "id": "3135045-dd-1",
       "slateDate": "2026-12-08",
-      "playerId": "5060701",
-      "playerName": "Christian Anderson",
+      "playerId": "3135045",
+      "playerName": "Grayson Allen",
       "gameId": "401937104",
-      "market": "3pm",
-      "line": 5,
+      "market": "dd",
+      "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.094,
-      "probabilityMatchupShadow": 0.092,
-      "fairPrice": 10.4,
-      "bestPrice": 10,
-      "bestBookie": "Dabble AU",
-      "tags": []
+      "probability": 0.004,
+      "probabilityMatchupShadow": 0.004,
+      "fairPrice": 20,
+      "bestPrice": 41,
+      "bestBookie": "Bet Right",
+      "tags": [
+        "Check prices"
+      ]
     },
     {
       "id": "4396971-pts-5",
@@ -42249,67 +42158,409 @@
       ]
     },
     {
-      "id": "4576060-pts-5",
+      "id": "5060701-pts-5",
       "slateDate": "2026-12-08",
-      "playerId": "4576060",
-      "playerName": "Ryan Kalkbrenner",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
       "gameId": "401937104",
       "market": "pts",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.52,
-      "probabilityMatchupShadow": 0.415,
-      "fairPrice": 1.92,
-      "tags": []
+      "probability": 0.63,
+      "probabilityMatchupShadow": 0.588,
+      "fairPrice": 1.51,
+      "bestPrice": 1.4,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Bookie disagreement"
+      ]
     },
     {
-      "id": "4576060-pts-10",
+      "id": "5060701-pts-10",
       "slateDate": "2026-12-08",
-      "playerId": "4576060",
-      "playerName": "Ryan Kalkbrenner",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
       "gameId": "401937104",
       "market": "pts",
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.143,
-      "probabilityMatchupShadow": 0.002,
-      "fairPrice": 7.02,
+      "probability": 0.299,
+      "probabilityMatchupShadow": 0.204,
+      "fairPrice": 3.28,
+      "bestPrice": 3.2,
+      "bestBookie": "Neds",
       "tags": []
     },
     {
-      "id": "4576060-reb-3",
+      "id": "5060701-pts-15",
       "slateDate": "2026-12-08",
-      "playerId": "4576060",
-      "playerName": "Ryan Kalkbrenner",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.126,
+      "probabilityMatchupShadow": 0.03,
+      "fairPrice": 7.96,
+      "bestPrice": 8.5,
+      "bestBookie": "PointsBet (AU)",
+      "tags": []
+    },
+    {
+      "id": "5060701-pts-20",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.077,
+      "probabilityMatchupShadow": 0.002,
+      "fairPrice": 12.94,
+      "bestPrice": 13,
+      "bestBookie": "SportsBet",
+      "tags": []
+    },
+    {
+      "id": "5060701-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
       "gameId": "401937104",
       "market": "reb",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.649,
-      "probabilityMatchupShadow": 0.576,
-      "fairPrice": 1.54,
+      "probability": 0.318,
+      "probabilityMatchupShadow": 0.265,
+      "fairPrice": 2.85,
+      "bestPrice": 2.5,
+      "bestBookie": "Neds",
       "tags": [
-        "boards shared"
+        "boards shared",
+        "Bookie disagreement"
       ]
     },
     {
-      "id": "4576060-reb-5",
+      "id": "5060701-reb-5",
       "slateDate": "2026-12-08",
-      "playerId": "4576060",
-      "playerName": "Ryan Kalkbrenner",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
       "gameId": "401937104",
       "market": "reb",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.388,
-      "probabilityMatchupShadow": 0.289,
-      "fairPrice": 2.57,
+      "probability": 0.13,
+      "probabilityMatchupShadow": 0.101,
+      "fairPrice": 7.7,
+      "bestPrice": 8,
+      "bestBookie": "TABtouch",
       "tags": [
         "boards shared"
+      ]
+    },
+    {
+      "id": "5060701-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.458,
+      "probabilityMatchupShadow": 0.396,
+      "fairPrice": 2.09,
+      "bestPrice": 1.96,
+      "bestBookie": "TABtouch",
+      "tags": []
+    },
+    {
+      "id": "5060701-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.211,
+      "probabilityMatchupShadow": 0.176,
+      "fairPrice": 4.74,
+      "bestPrice": 5.4,
+      "bestBookie": "TABtouch",
+      "tags": [
+        "Value"
+      ]
+    },
+    {
+      "id": "5060701-ast-7",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.089,
+      "probabilityMatchupShadow": 0.074,
+      "fairPrice": 11.28,
+      "bestPrice": 16,
+      "bestBookie": "Neds",
+      "tags": [
+        "Value"
+      ]
+    },
+    {
+      "id": "5060701-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.574,
+      "probabilityMatchupShadow": 0.574,
+      "fairPrice": 1.51,
+      "bestPrice": 1.25,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5060701-3pm-2",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.355,
+      "probabilityMatchupShadow": 0.354,
+      "fairPrice": 2.43,
+      "bestPrice": 2.02,
+      "bestBookie": "Dabble AU",
+      "tags": [
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5060701-3pm-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.225,
+      "probabilityMatchupShadow": 0.224,
+      "fairPrice": 4.19,
+      "bestPrice": 3.85,
+      "bestBookie": "Dabble AU",
+      "tags": []
+    },
+    {
+      "id": "5060701-3pm-4",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 4,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.134,
+      "probabilityMatchupShadow": 0.143,
+      "fairPrice": 7.48,
+      "bestPrice": 8.5,
+      "bestBookie": "TAB",
+      "tags": [
+        "Value"
+      ]
+    },
+    {
+      "id": "5060701-3pm-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.094,
+      "probabilityMatchupShadow": 0.092,
+      "fairPrice": 10.4,
+      "bestPrice": 10,
+      "bestBookie": "Dabble AU",
+      "tags": []
+    },
+    {
+      "id": "4433287-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.81,
+      "probabilityMatchupShadow": 0.837,
+      "fairPrice": 1.14,
+      "bestPrice": 1.02,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.658,
+      "probabilityMatchupShadow": 0.717,
+      "fairPrice": 1.35,
+      "bestPrice": 1.15,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.725,
+      "probabilityMatchupShadow": 0.727,
+      "fairPrice": 1.29,
+      "bestPrice": 1.18,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "boards shared",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.464,
+      "probabilityMatchupShadow": 0.495,
+      "fairPrice": 1.76,
+      "bestPrice": 1.38,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.815,
+      "probabilityMatchupShadow": 0.854,
+      "fairPrice": 1.13,
+      "bestPrice": 1.01,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-3pm-2",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.599,
+      "probabilityMatchupShadow": 0.653,
+      "fairPrice": 1.41,
+      "bestPrice": 1.15,
+      "bestBookie": "TAB",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4433287-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4433287",
+      "playerName": "Brandon Miller",
+      "gameId": "401937104",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.041,
+      "probabilityMatchupShadow": 0.041,
+      "fairPrice": 20,
+      "bestPrice": 21,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "before-the-news"
       ]
     },
     {
@@ -42689,6 +42940,70 @@
       ]
     },
     {
+      "id": "4576060-pts-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4576060",
+      "playerName": "Ryan Kalkbrenner",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.52,
+      "probabilityMatchupShadow": 0.415,
+      "fairPrice": 1.92,
+      "tags": []
+    },
+    {
+      "id": "4576060-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "4576060",
+      "playerName": "Ryan Kalkbrenner",
+      "gameId": "401937104",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.143,
+      "probabilityMatchupShadow": 0.002,
+      "fairPrice": 7.02,
+      "tags": []
+    },
+    {
+      "id": "4576060-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4576060",
+      "playerName": "Ryan Kalkbrenner",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.649,
+      "probabilityMatchupShadow": 0.576,
+      "fairPrice": 1.54,
+      "tags": [
+        "boards shared"
+      ]
+    },
+    {
+      "id": "4576060-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4576060",
+      "playerName": "Ryan Kalkbrenner",
+      "gameId": "401937104",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.388,
+      "probabilityMatchupShadow": 0.289,
+      "fairPrice": 2.57,
+      "tags": [
+        "boards shared"
+      ]
+    },
+    {
       "id": "4433249-pts-5",
       "slateDate": "2026-12-08",
       "playerId": "4433249",
@@ -42865,195 +43180,6 @@
       "tags": [
         "Projected starter",
         "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-pts-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.92,
-      "probabilityMatchupShadow": 0.935,
-      "fairPrice": 1.09,
-      "bestPrice": 1.06,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "High probability"
-      ]
-    },
-    {
-      "id": "3135045-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.752,
-      "probabilityMatchupShadow": 0.789,
-      "fairPrice": 1.33,
-      "bestPrice": 1.42,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.432,
-      "probabilityMatchupShadow": 0.396,
-      "fairPrice": 2.06,
-      "bestPrice": 1.77,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-reb-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.17,
-      "probabilityMatchupShadow": 0.145,
-      "fairPrice": 5.02,
-      "bestPrice": 4.1,
-      "bestBookie": "Neds",
-      "tags": [
-        "boards shared"
-      ]
-    },
-    {
-      "id": "3135045-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.512,
-      "probabilityMatchupShadow": 0.442,
-      "fairPrice": 1.84,
-      "bestPrice": 1.7,
-      "bestBookie": "Neds",
-      "tags": []
-    },
-    {
-      "id": "3135045-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.236,
-      "probabilityMatchupShadow": 0.173,
-      "fairPrice": 4.24,
-      "bestPrice": 4.25,
-      "bestBookie": "TABtouch",
-      "tags": []
-    },
-    {
-      "id": "3135045-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.825,
-      "probabilityMatchupShadow": 0.875,
-      "fairPrice": 1.15,
-      "bestPrice": 1.07,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.617,
-      "probabilityMatchupShadow": 0.683,
-      "fairPrice": 1.49,
-      "bestPrice": 1.33,
-      "bestBookie": "Neds",
-      "tags": [
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-3pm-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "3pm",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.43,
-      "probabilityMatchupShadow": 0.491,
-      "fairPrice": 2.16,
-      "bestPrice": 1.95,
-      "bestBookie": "Neds",
-      "tags": [
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "3135045-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "3135045",
-      "playerName": "Grayson Allen",
-      "gameId": "401937104",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.004,
-      "probabilityMatchupShadow": 0.004,
-      "fairPrice": 20,
-      "bestPrice": 41,
-      "bestBookie": "Bet Right",
-      "tags": [
-        "Check prices"
       ]
     },
     {
@@ -47278,372 +47404,6 @@
       ]
     },
     {
-      "id": "5144091-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.82,
-      "probabilityMatchupShadow": 0.817,
-      "fairPrice": 1.16,
-      "bestPrice": 1.08,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.528,
-      "probabilityMatchupShadow": 0.527,
-      "fairPrice": 1.66,
-      "bestPrice": 1.4,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-pts-20",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.219,
-      "probabilityMatchupShadow": 0.22,
-      "fairPrice": 3.37,
-      "bestPrice": 2.42,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-pts-25",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 25,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.052,
-      "probabilityMatchupShadow": 0.053,
-      "fairPrice": 9.72,
-      "bestPrice": 5.6,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.67,
-      "probabilityMatchupShadow": 0.707,
-      "fairPrice": 1.31,
-      "bestPrice": 1.1,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-reb-5",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.427,
-      "probabilityMatchupShadow": 0.463,
-      "fairPrice": 1.98,
-      "bestPrice": 1.6,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.251,
-      "probabilityMatchupShadow": 0.278,
-      "fairPrice": 3.58,
-      "bestPrice": 3.1,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared"
-      ]
-    },
-    {
-      "id": "5144091-reb-10",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.084,
-      "probabilityMatchupShadow": 0.116,
-      "fairPrice": 10.54,
-      "bestPrice": 12,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared"
-      ]
-    },
-    {
-      "id": "5144091-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.85,
-      "probabilityMatchupShadow": 0.888,
-      "fairPrice": 1.1,
-      "bestPrice": 1.01,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.663,
-      "probabilityMatchupShadow": 0.717,
-      "fairPrice": 1.43,
-      "bestPrice": 1.32,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-ast-7",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.462,
-      "probabilityMatchupShadow": 0.526,
-      "fairPrice": 2.16,
-      "bestPrice": 2.25,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "5144091-ast-10",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.209,
-      "probabilityMatchupShadow": 0.289,
-      "fairPrice": 4.78,
-      "bestPrice": 7,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "Value",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.481,
-      "probabilityMatchupShadow": 0.438,
-      "fairPrice": 1.64,
-      "bestPrice": 1.25,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.244,
-      "probabilityMatchupShadow": 0.209,
-      "fairPrice": 3.01,
-      "bestPrice": 2.15,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-3pm-3",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.126,
-      "probabilityMatchupShadow": 0.102,
-      "fairPrice": 6.23,
-      "bestPrice": 4.7,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-3pm-4",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 4,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.065,
-      "probabilityMatchupShadow": 0.051,
-      "fairPrice": 13.57,
-      "bestPrice": 11.5,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "5144091-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.225,
-      "probabilityMatchupShadow": 0.296,
-      "fairPrice": 4.45,
-      "bestPrice": 8.5,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "Check prices",
-        "Value",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5144091-td-1",
-      "slateDate": "2026-12-08",
-      "playerId": "5144091",
-      "playerName": "Jeremiah Fears",
-      "gameId": "401937106",
-      "market": "td",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.014,
-      "probabilityMatchupShadow": 0.014,
-      "fairPrice": 20,
-      "bestPrice": 81,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "Check prices"
-      ]
-    },
-    {
       "id": "4397136-pts-5",
       "slateDate": "2026-12-08",
       "playerId": "4397136",
@@ -48061,6 +47821,372 @@
       "probabilityMatchupShadow": 0.015,
       "fairPrice": 20,
       "bestPrice": 34,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Check prices"
+      ]
+    },
+    {
+      "id": "5144091-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.82,
+      "probabilityMatchupShadow": 0.817,
+      "fairPrice": 1.16,
+      "bestPrice": 1.08,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.528,
+      "probabilityMatchupShadow": 0.527,
+      "fairPrice": 1.66,
+      "bestPrice": 1.4,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-pts-20",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.219,
+      "probabilityMatchupShadow": 0.22,
+      "fairPrice": 3.37,
+      "bestPrice": 2.42,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-pts-25",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 25,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.052,
+      "probabilityMatchupShadow": 0.053,
+      "fairPrice": 9.72,
+      "bestPrice": 5.6,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.67,
+      "probabilityMatchupShadow": 0.707,
+      "fairPrice": 1.31,
+      "bestPrice": 1.1,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.427,
+      "probabilityMatchupShadow": 0.463,
+      "fairPrice": 1.98,
+      "bestPrice": 1.6,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.251,
+      "probabilityMatchupShadow": 0.278,
+      "fairPrice": 3.58,
+      "bestPrice": 3.1,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "5144091-reb-10",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.084,
+      "probabilityMatchupShadow": 0.116,
+      "fairPrice": 10.54,
+      "bestPrice": 12,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "5144091-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.85,
+      "probabilityMatchupShadow": 0.888,
+      "fairPrice": 1.1,
+      "bestPrice": 1.01,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.663,
+      "probabilityMatchupShadow": 0.717,
+      "fairPrice": 1.43,
+      "bestPrice": 1.32,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-ast-7",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.462,
+      "probabilityMatchupShadow": 0.526,
+      "fairPrice": 2.16,
+      "bestPrice": 2.25,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "5144091-ast-10",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.209,
+      "probabilityMatchupShadow": 0.289,
+      "fairPrice": 4.78,
+      "bestPrice": 7,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.481,
+      "probabilityMatchupShadow": 0.438,
+      "fairPrice": 1.64,
+      "bestPrice": 1.25,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-3pm-2",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.244,
+      "probabilityMatchupShadow": 0.209,
+      "fairPrice": 3.01,
+      "bestPrice": 2.15,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-3pm-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.126,
+      "probabilityMatchupShadow": 0.102,
+      "fairPrice": 6.23,
+      "bestPrice": 4.7,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-3pm-4",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 4,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.065,
+      "probabilityMatchupShadow": 0.051,
+      "fairPrice": 13.57,
+      "bestPrice": 11.5,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "5144091-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.225,
+      "probabilityMatchupShadow": 0.296,
+      "fairPrice": 4.45,
+      "bestPrice": 8.5,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "Check prices",
+        "Value",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5144091-td-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5144091",
+      "playerName": "Jeremiah Fears",
+      "gameId": "401937106",
+      "market": "td",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.014,
+      "probabilityMatchupShadow": 0.014,
+      "fairPrice": 20,
+      "bestPrice": 81,
       "bestBookie": "SportsBet",
       "tags": [
         "Projected starter",
@@ -49132,617 +49258,260 @@
       ]
     },
     {
-      "id": "6589-pts-5",
+      "id": "3975-pts-10",
       "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.537,
-      "probabilityMatchupShadow": 0.437,
-      "fairPrice": 1.78,
-      "bestPrice": 1.68,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "6589-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "pts",
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.161,
-      "probabilityMatchupShadow": 0.007,
-      "fairPrice": 5.96,
-      "bestPrice": 5.6,
-      "bestBookie": "Betr",
+      "probability": 0.92,
+      "probabilityMatchupShadow": 0.993,
+      "fairPrice": 1.09,
       "tags": [
-        "Projected starter"
+        "Projected starter",
+        "High probability",
+        "Check news"
       ]
     },
     {
-      "id": "6589-pts-15",
+      "id": "3975-pts-15",
       "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "pts",
       "line": 15,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.089,
-      "probabilityMatchupShadow": 0.001,
-      "fairPrice": 11.21,
-      "bestPrice": 13,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "6589-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.642,
-      "probabilityMatchupShadow": 0.641,
-      "fairPrice": 1.38,
-      "bestPrice": 1.17,
-      "bestBookie": "Picklebet (AU)",
+      "probability": 0.755,
+      "probabilityMatchupShadow": 0.962,
+      "fairPrice": 1.32,
       "tags": [
         "Projected starter",
         "High probability",
-        "boards shared",
-        "Bookie disagreement"
+        "Check news"
       ]
     },
     {
-      "id": "6589-reb-5",
+      "id": "3975-pts-20",
       "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.403,
-      "probabilityMatchupShadow": 0.402,
-      "fairPrice": 2.24,
-      "bestPrice": 1.95,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "6589-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.235,
-      "probabilityMatchupShadow": 0.236,
-      "fairPrice": 4.26,
-      "bestPrice": 4.33,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared"
-      ]
-    },
-    {
-      "id": "6589-reb-10",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.081,
-      "probabilityMatchupShadow": 0.099,
-      "fairPrice": 10.61,
-      "bestPrice": 11.5,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "boards shared"
-      ]
-    },
-    {
-      "id": "6589-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.703,
-      "probabilityMatchupShadow": 0.808,
-      "fairPrice": 1.28,
-      "bestPrice": 1.11,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "6589-ast-5",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.502,
-      "probabilityMatchupShadow": 0.599,
-      "fairPrice": 1.84,
-      "bestPrice": 1.65,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "6589-ast-7",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.322,
-      "probabilityMatchupShadow": 0.409,
-      "fairPrice": 3.1,
-      "bestPrice": 3.3,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "6589-ast-10",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.133,
-      "probabilityMatchupShadow": 0.207,
-      "fairPrice": 7.5,
-      "bestPrice": 12,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "Value",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "6589-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.492,
-      "probabilityMatchupShadow": 0.447,
-      "fairPrice": 1.78,
-      "bestPrice": 1.5,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "6589-dd-1",
-      "slateDate": "2026-12-08",
-      "playerId": "6589",
-      "playerName": "Draymond Green",
-      "gameId": "401937106",
-      "market": "dd",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.005,
-      "probabilityMatchupShadow": 0.005,
-      "fairPrice": 20,
-      "bestPrice": 17,
-      "bestBookie": "TABtouch",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "4066436-pts-5",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.759,
-      "probabilityMatchupShadow": 0.744,
-      "fairPrice": 1.21,
-      "bestPrice": 1.07,
-      "bestBookie": "PointsBet (AU)",
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-pts-10",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.514,
-      "probabilityMatchupShadow": 0.473,
-      "fairPrice": 1.78,
-      "bestPrice": 1.57,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-pts-15",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 15,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.273,
-      "probabilityMatchupShadow": 0.214,
-      "fairPrice": 3.6,
-      "bestPrice": 3.5,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-pts-20",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "pts",
       "line": 20,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.119,
-      "probabilityMatchupShadow": 0.065,
-      "fairPrice": 8.33,
-      "bestPrice": 8.25,
-      "bestBookie": "Neds",
+      "probability": 0.499,
+      "probabilityMatchupShadow": 0.866,
+      "fairPrice": 2,
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-reb-3",
+      "id": "3975-pts-25",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 25,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.34,
+      "probabilityMatchupShadow": 0.67,
+      "fairPrice": 2.94,
+      "tags": [
+        "Projected starter",
+        "Check news"
+      ]
+    },
+    {
+      "id": "3975-pts-30",
+      "slateDate": "2026-12-08",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 30,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.206,
+      "probabilityMatchupShadow": 0.411,
+      "fairPrice": 4.86,
+      "tags": [
+        "Projected starter",
+        "Check news"
+      ]
+    },
+    {
+      "id": "3975-pts-35",
+      "slateDate": "2026-12-08",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 35,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.094,
+      "probabilityMatchupShadow": 0.186,
+      "fairPrice": 10.69,
+      "tags": [
+        "Projected starter",
+        "Check news"
+      ]
+    },
+    {
+      "id": "3975-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "reb",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.591,
-      "probabilityMatchupShadow": 0.612,
-      "fairPrice": 1.54,
-      "bestPrice": 1.35,
-      "bestBookie": "Picklebet (AU)",
+      "probability": 0.658,
+      "probabilityMatchupShadow": 0.723,
+      "fairPrice": 1.52,
       "tags": [
         "Projected starter",
         "boards shared",
-        "Bookie disagreement",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-reb-5",
+      "id": "3975-ast-3",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.333,
-      "probabilityMatchupShadow": 0.351,
-      "fairPrice": 2.92,
-      "bestPrice": 2.8,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-reb-7",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.172,
-      "probabilityMatchupShadow": 0.183,
-      "fairPrice": 5.82,
-      "bestPrice": 5.8,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "boards shared",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "ast",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.585,
-      "probabilityMatchupShadow": 0.562,
-      "fairPrice": 1.68,
-      "bestPrice": 1.64,
-      "bestBookie": "Neds",
+      "probability": 0.791,
+      "probabilityMatchupShadow": 0.781,
+      "fairPrice": 1.26,
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "High probability",
+        "Check news"
       ]
     },
     {
-      "id": "4066436-ast-5",
+      "id": "3975-3pm-1",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.294,
-      "probabilityMatchupShadow": 0.306,
-      "fairPrice": 3.4,
-      "bestPrice": 4.1,
-      "bestBookie": "Picklebet (AU)",
-      "tags": [
-        "Projected starter",
-        "Value",
-        "Bookie disagreement",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-ast-7",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 7,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.142,
-      "probabilityMatchupShadow": 0.153,
-      "fairPrice": 7.05,
-      "bestPrice": 9.75,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "Value",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-ast-10",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
-      "gameId": "401937106",
-      "market": "ast",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.05,
-      "probabilityMatchupShadow": 0.049,
-      "fairPrice": 20,
-      "bestPrice": 26,
-      "bestBookie": "Neds",
-      "tags": [
-        "Projected starter",
-        "before-the-news"
-      ]
-    },
-    {
-      "id": "4066436-3pm-1",
-      "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "3pm",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.684,
-      "probabilityMatchupShadow": 0.709,
-      "fairPrice": 1.3,
-      "bestPrice": 1.11,
-      "bestBookie": "PointsBet (AU)",
+      "probability": 0.866,
+      "probabilityMatchupShadow": 0.98,
+      "fairPrice": 1.15,
       "tags": [
         "Projected starter",
         "High probability",
-        "Bookie disagreement",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-3pm-2",
+      "id": "3975-3pm-2",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "3pm",
       "line": 2,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.468,
-      "probabilityMatchupShadow": 0.494,
-      "fairPrice": 1.87,
-      "bestPrice": 1.57,
-      "bestBookie": "Neds",
+      "probability": 0.68,
+      "probabilityMatchupShadow": 0.91,
+      "fairPrice": 1.47,
       "tags": [
         "Projected starter",
-        "Bookie disagreement",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-3pm-3",
+      "id": "3975-3pm-3",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "3pm",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.32,
-      "probabilityMatchupShadow": 0.341,
-      "fairPrice": 2.89,
-      "bestPrice": 2.6,
-      "bestBookie": "SportsBet",
+      "probability": 0.505,
+      "probabilityMatchupShadow": 0.782,
+      "fairPrice": 1.98,
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-3pm-4",
+      "id": "3975-3pm-4",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "3pm",
       "line": 4,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.209,
-      "probabilityMatchupShadow": 0.234,
-      "fairPrice": 4.78,
-      "bestPrice": 5.1,
-      "bestBookie": "SportsBet",
+      "probability": 0.359,
+      "probabilityMatchupShadow": 0.617,
+      "fairPrice": 2.78,
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-3pm-5",
+      "id": "3975-3pm-5",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "3pm",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.125,
-      "probabilityMatchupShadow": 0.161,
-      "fairPrice": 7.98,
-      "bestPrice": 11,
-      "bestBookie": "SportsBet",
+      "probability": 0.244,
+      "probabilityMatchupShadow": 0.447,
+      "fairPrice": 4.09,
       "tags": [
         "Projected starter",
-        "Value",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
-      "id": "4066436-dd-1",
+      "id": "3975-dd-1",
       "slateDate": "2026-12-08",
-      "playerId": "4066436",
-      "playerName": "De'Anthony Melton",
+      "playerId": "3975",
+      "playerName": "Stephen Curry",
       "gameId": "401937106",
       "market": "dd",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.011,
-      "probabilityMatchupShadow": 0.011,
-      "fairPrice": 20,
-      "bestPrice": 19,
-      "bestBookie": "PointsBet (AU)",
+      "probability": 0.046,
+      "probabilityMatchupShadow": 0.046,
+      "fairPrice": 21.91,
       "tags": [
         "Projected starter",
-        "before-the-news"
+        "Check news"
       ]
     },
     {
@@ -50170,6 +49939,248 @@
       ]
     },
     {
+      "id": "5175737-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.862,
+      "probabilityMatchupShadow": 0.887,
+      "fairPrice": 1.12,
+      "bestPrice": 1.06,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-pts-15",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.67,
+      "probabilityMatchupShadow": 0.727,
+      "fairPrice": 1.41,
+      "bestPrice": 1.31,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-pts-25",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 25,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.222,
+      "probabilityMatchupShadow": 0.272,
+      "fairPrice": 4.51,
+      "bestPrice": 4.6,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "5175737-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.712,
+      "probabilityMatchupShadow": 0.781,
+      "fairPrice": 1.32,
+      "bestPrice": 1.22,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.513,
+      "probabilityMatchupShadow": 0.581,
+      "fairPrice": 1.88,
+      "bestPrice": 1.78,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "5175737-reb-10",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.216,
+      "probabilityMatchupShadow": 0.308,
+      "fairPrice": 4.02,
+      "bestPrice": 4.4,
+      "bestBookie": "Betr",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "5175737-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.538,
+      "probabilityMatchupShadow": 0.583,
+      "fairPrice": 1.58,
+      "bestPrice": 1.29,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-ast-5",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.276,
+      "probabilityMatchupShadow": 0.309,
+      "fairPrice": 3.07,
+      "bestPrice": 2.5,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-ast-7",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.127,
+      "probabilityMatchupShadow": 0.145,
+      "fairPrice": 6.27,
+      "bestPrice": 4.8,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.651,
+      "probabilityMatchupShadow": 0.657,
+      "fairPrice": 1.35,
+      "bestPrice": 1.15,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "5175737-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "dd",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.29,
+      "probabilityMatchupShadow": 0.305,
+      "fairPrice": 3.45,
+      "bestPrice": 3.75,
+      "bestBookie": "Dabble AU",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "5175737-td-1",
+      "slateDate": "2026-12-08",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "gameId": "401937106",
+      "market": "td",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.003,
+      "probabilityMatchupShadow": 0.003,
+      "fairPrice": 20,
+      "bestPrice": 67,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Check prices"
+      ]
+    },
+    {
       "id": "4897262-pts-5",
       "slateDate": "2026-12-08",
       "playerId": "4897262",
@@ -50586,245 +50597,357 @@
       "tags": []
     },
     {
-      "id": "5175737-pts-10",
+      "id": "4066436-pts-5",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.759,
+      "probabilityMatchupShadow": 0.744,
+      "fairPrice": 1.21,
+      "bestPrice": 1.07,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "pts",
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.862,
-      "probabilityMatchupShadow": 0.887,
-      "fairPrice": 1.12,
-      "bestPrice": 1.06,
-      "bestBookie": "PointsBet (AU)",
+      "probability": 0.514,
+      "probabilityMatchupShadow": 0.473,
+      "fairPrice": 1.78,
+      "bestPrice": 1.57,
+      "bestBookie": "Picklebet (AU)",
       "tags": [
         "Projected starter",
-        "High probability",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-pts-15",
+      "id": "4066436-pts-15",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "pts",
       "line": 15,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.67,
-      "probabilityMatchupShadow": 0.727,
-      "fairPrice": 1.41,
-      "bestPrice": 1.31,
-      "bestBookie": "SportsBet",
-      "tags": [
-        "Projected starter",
-        "Bookie disagreement"
-      ]
-    },
-    {
-      "id": "5175737-pts-25",
-      "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 25,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.222,
-      "probabilityMatchupShadow": 0.272,
-      "fairPrice": 4.51,
-      "bestPrice": 4.6,
+      "probability": 0.273,
+      "probabilityMatchupShadow": 0.214,
+      "fairPrice": 3.6,
+      "bestPrice": 3.5,
       "bestBookie": "Picklebet (AU)",
       "tags": [
-        "Projected starter"
+        "Projected starter",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-reb-5",
+      "id": "4066436-pts-20",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.119,
+      "probabilityMatchupShadow": 0.065,
+      "fairPrice": 8.33,
+      "bestPrice": 8.25,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-reb-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.591,
+      "probabilityMatchupShadow": 0.612,
+      "fairPrice": 1.54,
+      "bestPrice": 1.35,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-reb-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "reb",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.712,
-      "probabilityMatchupShadow": 0.781,
-      "fairPrice": 1.32,
-      "bestPrice": 1.22,
-      "bestBookie": "Neds",
+      "probability": 0.333,
+      "probabilityMatchupShadow": 0.351,
+      "fairPrice": 2.92,
+      "bestPrice": 2.8,
+      "bestBookie": "Picklebet (AU)",
       "tags": [
         "Projected starter",
-        "High probability",
         "boards shared",
-        "Bookie disagreement"
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-reb-7",
+      "id": "4066436-reb-7",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "reb",
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.513,
-      "probabilityMatchupShadow": 0.581,
-      "fairPrice": 1.88,
-      "bestPrice": 1.78,
+      "probability": 0.172,
+      "probabilityMatchupShadow": 0.183,
+      "fairPrice": 5.82,
+      "bestPrice": 5.8,
       "bestBookie": "Neds",
       "tags": [
         "Projected starter",
-        "boards shared"
+        "boards shared",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-reb-10",
+      "id": "4066436-ast-3",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
-      "gameId": "401937106",
-      "market": "reb",
-      "line": 10,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.216,
-      "probabilityMatchupShadow": 0.308,
-      "fairPrice": 4.02,
-      "bestPrice": 4.4,
-      "bestBookie": "Betr",
-      "tags": [
-        "Projected starter",
-        "boards shared"
-      ]
-    },
-    {
-      "id": "5175737-ast-3",
-      "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "ast",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.538,
-      "probabilityMatchupShadow": 0.583,
-      "fairPrice": 1.58,
-      "bestPrice": 1.29,
-      "bestBookie": "Picklebet (AU)",
+      "probability": 0.585,
+      "probabilityMatchupShadow": 0.562,
+      "fairPrice": 1.68,
+      "bestPrice": 1.64,
+      "bestBookie": "Neds",
       "tags": [
         "Projected starter",
-        "Bookie disagreement"
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-ast-5",
+      "id": "4066436-ast-5",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "ast",
       "line": 5,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.276,
-      "probabilityMatchupShadow": 0.309,
-      "fairPrice": 3.07,
-      "bestPrice": 2.5,
+      "probability": 0.294,
+      "probabilityMatchupShadow": 0.306,
+      "fairPrice": 3.4,
+      "bestPrice": 4.1,
       "bestBookie": "Picklebet (AU)",
       "tags": [
         "Projected starter",
-        "Bookie disagreement"
+        "Value",
+        "Bookie disagreement",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-ast-7",
+      "id": "4066436-ast-7",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "ast",
       "line": 7,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.127,
-      "probabilityMatchupShadow": 0.145,
-      "fairPrice": 6.27,
-      "bestPrice": 4.8,
+      "probability": 0.142,
+      "probabilityMatchupShadow": 0.153,
+      "fairPrice": 7.05,
+      "bestPrice": 9.75,
       "bestBookie": "Neds",
       "tags": [
         "Projected starter",
-        "Bookie disagreement"
+        "Value",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-3pm-1",
+      "id": "4066436-ast-10",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.05,
+      "probabilityMatchupShadow": 0.049,
+      "fairPrice": 20,
+      "bestPrice": 26,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "3pm",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.651,
-      "probabilityMatchupShadow": 0.657,
-      "fairPrice": 1.35,
-      "bestPrice": 1.15,
+      "probability": 0.684,
+      "probabilityMatchupShadow": 0.709,
+      "fairPrice": 1.3,
+      "bestPrice": 1.11,
       "bestBookie": "PointsBet (AU)",
       "tags": [
         "Projected starter",
         "High probability",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "before-the-news"
       ]
     },
     {
-      "id": "5175737-dd-1",
+      "id": "4066436-3pm-2",
       "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 2,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.468,
+      "probabilityMatchupShadow": 0.494,
+      "fairPrice": 1.87,
+      "bestPrice": 1.57,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-3pm-3",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 3,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.32,
+      "probabilityMatchupShadow": 0.341,
+      "fairPrice": 2.89,
+      "bestPrice": 2.6,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-3pm-4",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 4,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.209,
+      "probabilityMatchupShadow": 0.234,
+      "fairPrice": 4.78,
+      "bestPrice": 5.1,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-3pm-5",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "gameId": "401937106",
+      "market": "3pm",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.125,
+      "probabilityMatchupShadow": 0.161,
+      "fairPrice": 7.98,
+      "bestPrice": 11,
+      "bestBookie": "SportsBet",
+      "tags": [
+        "Projected starter",
+        "Value",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4066436-dd-1",
+      "slateDate": "2026-12-08",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
       "gameId": "401937106",
       "market": "dd",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.29,
-      "probabilityMatchupShadow": 0.305,
-      "fairPrice": 3.45,
-      "bestPrice": 3.75,
-      "bestBookie": "Dabble AU",
-      "tags": [
-        "Projected starter"
-      ]
-    },
-    {
-      "id": "5175737-td-1",
-      "slateDate": "2026-12-08",
-      "playerId": "5175737",
-      "playerName": "Yaxel Lendeborg",
-      "gameId": "401937106",
-      "market": "td",
-      "line": 1,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.003,
-      "probabilityMatchupShadow": 0.003,
+      "probability": 0.011,
+      "probabilityMatchupShadow": 0.011,
       "fairPrice": 20,
-      "bestPrice": 67,
-      "bestBookie": "SportsBet",
+      "bestPrice": 19,
+      "bestBookie": "PointsBet (AU)",
       "tags": [
         "Projected starter",
-        "Check prices"
+        "before-the-news"
       ]
     },
     {
@@ -50873,260 +50996,263 @@
       "tags": []
     },
     {
-      "id": "3975-pts-10",
+      "id": "6589-pts-5",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "pts",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.537,
+      "probabilityMatchupShadow": 0.437,
+      "fairPrice": 1.78,
+      "bestPrice": 1.68,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "6589-pts-10",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "pts",
       "line": 10,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.92,
-      "probabilityMatchupShadow": 0.993,
-      "fairPrice": 1.09,
+      "probability": 0.161,
+      "probabilityMatchupShadow": 0.007,
+      "fairPrice": 5.96,
+      "bestPrice": 5.6,
+      "bestBookie": "Betr",
       "tags": [
-        "Projected starter",
-        "High probability",
-        "Check news"
+        "Projected starter"
       ]
     },
     {
-      "id": "3975-pts-15",
+      "id": "6589-pts-15",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "pts",
       "line": 15,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.755,
-      "probabilityMatchupShadow": 0.962,
-      "fairPrice": 1.32,
+      "probability": 0.089,
+      "probabilityMatchupShadow": 0.001,
+      "fairPrice": 11.21,
+      "bestPrice": 13,
+      "bestBookie": "SportsBet",
       "tags": [
-        "Projected starter",
-        "High probability",
-        "Check news"
+        "Projected starter"
       ]
     },
     {
-      "id": "3975-pts-20",
+      "id": "6589-reb-3",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 20,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.499,
-      "probabilityMatchupShadow": 0.866,
-      "fairPrice": 2,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-pts-25",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 25,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.34,
-      "probabilityMatchupShadow": 0.67,
-      "fairPrice": 2.94,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-pts-30",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 30,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.206,
-      "probabilityMatchupShadow": 0.411,
-      "fairPrice": 4.86,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-pts-35",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "pts",
-      "line": 35,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.094,
-      "probabilityMatchupShadow": 0.186,
-      "fairPrice": 10.69,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-reb-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "reb",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.658,
-      "probabilityMatchupShadow": 0.723,
-      "fairPrice": 1.52,
+      "probability": 0.642,
+      "probabilityMatchupShadow": 0.641,
+      "fairPrice": 1.38,
+      "bestPrice": 1.17,
+      "bestBookie": "Picklebet (AU)",
       "tags": [
         "Projected starter",
+        "High probability",
         "boards shared",
-        "Check news"
+        "Bookie disagreement"
       ]
     },
     {
-      "id": "3975-ast-3",
+      "id": "6589-reb-5",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.403,
+      "probabilityMatchupShadow": 0.402,
+      "fairPrice": 2.24,
+      "bestPrice": 1.95,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "6589-reb-7",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.235,
+      "probabilityMatchupShadow": 0.236,
+      "fairPrice": 4.26,
+      "bestPrice": 4.33,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "6589-reb-10",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "reb",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.081,
+      "probabilityMatchupShadow": 0.099,
+      "fairPrice": 10.61,
+      "bestPrice": 11.5,
+      "bestBookie": "Neds",
+      "tags": [
+        "Projected starter",
+        "boards shared"
+      ]
+    },
+    {
+      "id": "6589-ast-3",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "ast",
       "line": 3,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.791,
-      "probabilityMatchupShadow": 0.781,
-      "fairPrice": 1.26,
+      "probability": 0.703,
+      "probabilityMatchupShadow": 0.808,
+      "fairPrice": 1.28,
+      "bestPrice": 1.11,
+      "bestBookie": "Picklebet (AU)",
       "tags": [
         "Projected starter",
         "High probability",
-        "Check news"
+        "Bookie disagreement"
       ]
     },
     {
-      "id": "3975-3pm-1",
+      "id": "6589-ast-5",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 5,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.502,
+      "probabilityMatchupShadow": 0.599,
+      "fairPrice": 1.84,
+      "bestPrice": 1.65,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "6589-ast-7",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 7,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.322,
+      "probabilityMatchupShadow": 0.409,
+      "fairPrice": 3.1,
+      "bestPrice": 3.3,
+      "bestBookie": "Picklebet (AU)",
+      "tags": [
+        "Projected starter"
+      ]
+    },
+    {
+      "id": "6589-ast-10",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
+      "gameId": "401937106",
+      "market": "ast",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.133,
+      "probabilityMatchupShadow": 0.207,
+      "fairPrice": 7.5,
+      "bestPrice": 12,
+      "bestBookie": "PointsBet (AU)",
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement"
+      ]
+    },
+    {
+      "id": "6589-3pm-1",
+      "slateDate": "2026-12-08",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "3pm",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.866,
-      "probabilityMatchupShadow": 0.98,
-      "fairPrice": 1.15,
-      "tags": [
-        "Projected starter",
-        "High probability",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-3pm-2",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 2,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.68,
-      "probabilityMatchupShadow": 0.91,
-      "fairPrice": 1.47,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-3pm-3",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 3,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.505,
-      "probabilityMatchupShadow": 0.782,
-      "fairPrice": 1.98,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-3pm-4",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 4,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.359,
-      "probabilityMatchupShadow": 0.617,
-      "fairPrice": 2.78,
-      "tags": [
-        "Projected starter",
-        "Check news"
-      ]
-    },
-    {
-      "id": "3975-3pm-5",
-      "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
-      "gameId": "401937106",
-      "market": "3pm",
-      "line": 5,
-      "result": "pending",
-      "actualValue": null,
-      "probability": 0.244,
+      "probability": 0.492,
       "probabilityMatchupShadow": 0.447,
-      "fairPrice": 4.09,
+      "fairPrice": 1.78,
+      "bestPrice": 1.5,
+      "bestBookie": "Neds",
       "tags": [
         "Projected starter",
-        "Check news"
+        "Bookie disagreement"
       ]
     },
     {
-      "id": "3975-dd-1",
+      "id": "6589-dd-1",
       "slateDate": "2026-12-08",
-      "playerId": "3975",
-      "playerName": "Stephen Curry",
+      "playerId": "6589",
+      "playerName": "Draymond Green",
       "gameId": "401937106",
       "market": "dd",
       "line": 1,
       "result": "pending",
       "actualValue": null,
-      "probability": 0.046,
-      "probabilityMatchupShadow": 0.046,
-      "fairPrice": 21.91,
+      "probability": 0.005,
+      "probabilityMatchupShadow": 0.005,
+      "fairPrice": 20,
+      "bestPrice": 17,
+      "bestBookie": "TABtouch",
       "tags": [
-        "Projected starter",
-        "Check news"
+        "Projected starter"
       ]
     }
   ],
@@ -51529,6 +51655,244 @@
         "settledPrice": 2.44,
         "style": "value",
         "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937103",
+        "game": "MIA @ IND",
+        "filter": "1.5–4",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4278053-pts-15",
+          "3133603-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.808,
+        "settledPrice": 2.81,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937103",
+        "game": "MIA @ IND",
+        "filter": "3–6",
+        "bookie": "TABtouch",
+        "legIds": [
+          "4278053-dd-1",
+          "3133603-pts-10",
+          "6475-3pm-3"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 5.46,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937103",
+        "game": "MIA @ IND",
+        "filter": "20–50",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4395712-ast-10",
+          "4278053-pts-20",
+          "3133603-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 35.35575,
+        "settledPrice": 35.36,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937103",
+        "game": "MIA @ IND",
+        "filter": "50+",
+        "bookie": "Betr",
+        "legIds": [
+          "4395712-ast-10",
+          "3149673-pts-30",
+          "4278053-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 49.20159999999999,
+        "settledPrice": 49.2,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937104",
+        "game": "CHA @ TOR",
+        "filter": "20–50",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4684272-pts-15",
+          "4396971-pts-20",
+          "4433249-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 22.943844,
+        "settledPrice": 22.94,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937104",
+        "game": "CHA @ TOR",
+        "filter": "50+",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4433134-pts-35",
+          "4684272-pts-15",
+          "4433249-pts-10"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 56.875,
+        "settledPrice": 56.88,
+        "style": "value"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937105",
+        "game": "BKN @ CHI",
+        "filter": "1.5–4",
+        "bookie": "Bet Right",
+        "legIds": [
+          "5101761-3pm-2",
+          "4711294-3pm-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.07,
+        "style": "value"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937105",
+        "game": "BKN @ CHI",
+        "filter": "20–50",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "4397189-3pm-4",
+          "2990984-3pm-5",
+          "5107173-3pm-1"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 24.517999999999997,
+        "settledPrice": 24.52,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937105",
+        "game": "BKN @ CHI",
+        "filter": "50+",
+        "bookie": "Picklebet",
+        "legIds": [
+          "4278104-ast-5",
+          "2990984-reb-7",
+          "5101761-3pm-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 50.19,
+        "style": "value"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937106",
+        "game": "GSW @ NOP",
+        "filter": "1.5–4",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4437244-pts-15",
+          "4709138-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 3.7201999999999997,
+        "settledPrice": 3.72,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937106",
+        "game": "GSW @ NOP",
+        "filter": "10–20",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4395628-pts-25",
+          "4437244-pts-15",
+          "4709138-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 11.197801999999998,
+        "settledPrice": 11.2,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937106",
+        "game": "GSW @ NOP",
+        "filter": "20–50",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "5144091-dd-1",
+          "4437244-pts-15",
+          "4709138-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 22.321199999999997,
+        "settledPrice": 22.32,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "slateDate": "2026-12-08",
+        "gameId": "401937106",
+        "game": "GSW @ NOP",
+        "filter": "50+",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4066436-3pm-4",
+          "4709138-pts-20",
+          "4437244-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 50.2645,
+        "settledPrice": 50.26,
+        "style": "value",
+        "cardTier": "bronze"
       }
     ]
   },
@@ -56616,46 +56980,46 @@
     },
     "valueLegs": {
       "label": "Value",
-      "legs": 465,
-      "beatClosePct": 0.8172043010752689,
-      "avgLegClv": 0.432057726557916,
-      "avgBestLineClv": 0.35087219306871753,
+      "legs": 452,
+      "beatClosePct": 0.8362831858407079,
+      "avgLegClv": 0.4488842107728849,
+      "avgBestLineClv": 0.36562131131497877,
       "tooSmallToJudge": false
     },
     "highProbability": {
       "label": "High probability",
-      "legs": 417,
-      "beatClosePct": 0.5323741007194245,
-      "avgLegClv": 0.029077572206890497,
-      "avgBestLineClv": 0.013174879276113282,
+      "legs": 420,
+      "beatClosePct": 0.5285714285714286,
+      "avgLegClv": 0.02965511221449496,
+      "avgBestLineClv": 0.014028288919937721,
       "tooSmallToJudge": false
     },
     "officialBetLegs": {
       "label": "Official bet legs",
       "legs": 15,
-      "beatClosePct": 0.6666666666666666,
-      "avgLegClv": 0.087871603659853,
-      "avgBestLineClv": -0.0009700174887447751,
+      "beatClosePct": 0.5333333333333333,
+      "avgLegClv": 0.07674432318770319,
+      "avgBestLineClv": -0.013993749152529,
       "tooSmallToJudge": true
     },
     "byAngle": [
       {
         "market": "Other",
-        "legs": 1362,
-        "beatClosePct": 0.617474302496329,
-        "avgClv": 0.1881664583930331
+        "legs": 1414,
+        "beatClosePct": 0.5862800565770863,
+        "avgClv": 0.1725015839840867
       },
       {
         "market": "Before the news",
-        "legs": 173,
-        "beatClosePct": 0.8092485549132948,
-        "avgClv": 0.2081221041101676
+        "legs": 263,
+        "beatClosePct": 0.688212927756654,
+        "avgClv": 0.15192706585470805
       },
       {
         "market": "R3",
-        "legs": 283,
-        "beatClosePct": 0.5053003533568905,
-        "avgClv": 0.19639858958258
+        "legs": 187,
+        "beatClosePct": 0.6577540106951871,
+        "avgClv": 0.3342442801384183
       },
       {
         "market": "Breaking angle",
@@ -56665,27 +57029,27 @@
       },
       {
         "market": "R2",
-        "legs": 85,
-        "beatClosePct": 0.38823529411764707,
-        "avgClv": 0.06227304548892781
+        "legs": 60,
+        "beatClosePct": 0.5,
+        "avgClv": 0.12043828062856415
       },
       {
         "market": "R1 rate",
-        "legs": 8,
-        "beatClosePct": 0.625,
-        "avgClv": 0.11168770654164674
+        "legs": 14,
+        "beatClosePct": 0.35714285714285715,
+        "avgClv": 0.04915510242924048
       },
       {
         "market": "R4",
-        "legs": 17,
-        "beatClosePct": 0.9411764705882353,
-        "avgClv": 0.562064594569186
+        "legs": 13,
+        "beatClosePct": 0.9230769230769231,
+        "avgClv": 0.5526803191622862
       },
       {
         "market": "R1",
-        "legs": 23,
-        "beatClosePct": 0.13043478260869565,
-        "avgClv": -0.08352725699923345
+        "legs": 5,
+        "beatClosePct": 0.6,
+        "avgClv": 0.06173194881312072
       },
       {
         "market": "R7",
@@ -56695,9 +57059,15 @@
       },
       {
         "market": "absence",
-        "legs": 6,
-        "beatClosePct": 0.3333333333333333,
-        "avgClv": 0.0033662063421375974
+        "legs": 1,
+        "beatClosePct": 0,
+        "avgClv": -0.07619047619047625
+      },
+      {
+        "market": "R6",
+        "legs": 0,
+        "beatClosePct": null,
+        "avgClv": null
       },
       {
         "market": "R1 ramp",
@@ -56744,41 +57114,41 @@
       {
         "label": "Official card",
         "legs": 15,
-        "beatClosePct": 0.6666666666666666,
-        "avgLegClv": 0.087871603659853,
-        "avgBestLineClv": -0.0009700174887447751,
+        "beatClosePct": 0.5333333333333333,
+        "avgLegClv": 0.07674432318770319,
+        "avgBestLineClv": -0.013993749152529,
         "tooSmallToJudge": true
       },
       {
         "label": "Value",
-        "legs": 465,
-        "beatClosePct": 0.8172043010752689,
-        "avgLegClv": 0.432057726557916,
-        "avgBestLineClv": 0.35087219306871753,
+        "legs": 452,
+        "beatClosePct": 0.8362831858407079,
+        "avgLegClv": 0.4488842107728849,
+        "avgBestLineClv": 0.36562131131497877,
         "tooSmallToJudge": false
       },
       {
         "label": "High probability",
-        "legs": 417,
-        "beatClosePct": 0.5323741007194245,
-        "avgLegClv": 0.029077572206890497,
-        "avgBestLineClv": 0.013174879276113282,
+        "legs": 420,
+        "beatClosePct": 0.5285714285714286,
+        "avgLegClv": 0.02965511221449496,
+        "avgBestLineClv": 0.014028288919937721,
         "tooSmallToJudge": false
       },
       {
         "label": "Games SGM",
-        "legs": 44,
-        "beatClosePct": 0.4772727272727273,
-        "avgLegClv": 0.0010939233554547582,
-        "avgBestLineClv": -0.058294955105280176,
+        "legs": 47,
+        "beatClosePct": 0.425531914893617,
+        "avgLegClv": -0.018502737179827335,
+        "avgBestLineClv": -0.07648051307622249,
         "tooSmallToJudge": true
       },
       {
         "label": "Playbook",
-        "legs": 448,
-        "beatClosePct": 0.5111607142857143,
-        "avgLegClv": 0.172435000441518,
-        "avgBestLineClv": 0.10994244731684351,
+        "legs": 324,
+        "beatClosePct": 0.6574074074074074,
+        "avgLegClv": 0.27278609851115593,
+        "avgBestLineClv": 0.19893236814090406,
         "tooSmallToJudge": false
       }
     ]

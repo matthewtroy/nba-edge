@@ -1,28 +1,68 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
+      "legs": [
+        "2990984-3pm-4",
+        "4278053-pts-15",
+        "4395724-pts-15"
+      ],
+      "combinedProbability": 0.17667919499999998,
+      "combinedFairPrice": 5.66,
+      "combinedTakeAt": 6.11,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 7.31,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 7.31,
+      "bookieTotals": {
+        "Sportsbet": 6.9,
+        "TAB": 5.78,
+        "Ladbrokes": 7.31,
+        "Neds": 7.31,
+        "PointsBet": 7.16
+      },
+      "summary": "1 angle + 2 value @ Ladbrokes",
+      "cardTier": "bronze"
     },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "4278053-pts-15"
+      ],
+      "combinedProbability": 0.627,
+      "combinedFairPrice": 1.59,
+      "combinedTakeAt": 1.72,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.96,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.96,
+      "bookieTotals": {
+        "Sportsbet": 1.96,
+        "TAB": 1.72,
+        "Ladbrokes": 1.91,
+        "Neds": 1.91,
+        "PointsBet": 1.95,
+        "Unibet": 1.88,
+        "Betr": 1.91,
+        "Picklebet": 1.94,
+        "Bet Right": 1.94
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster not built: need 1+ higher rungs on Main Play legs at Ladbrokes."
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
       "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: MIA @ IND, CHA @ TOR, BKN @ CHI, GSW @ NOP"
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "Gate: Yves Missi edge miss at Ladbrokes (legs: Yves Missi Over 6.5 reb)",
-      "players": [
-        "Yves Missi"
-      ]
     },
     {
       "type": "boostSgm",

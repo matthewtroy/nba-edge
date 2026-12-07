@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-07T07:34:51.043Z",
+  "lastUpdated": "2026-12-07T09:19:08.253Z",
   "oddsLastPulled": "2026-12-07T06:58:49.447Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "ok"
+    "odds": "stale"
   },
   "slateSize": 4,
   "smallSlate": true,
@@ -57,10 +57,10 @@
     "Norman Powell out → Patrick Williams boards",
     "Caleb Wilson out → Isaac Okoro boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_02_30AM.pdf",
-    "reportTime": "2026-12-07T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_15AM.pdf",
+    "reportTime": "2026-12-07T09:15:00.000Z",
     "rowsParsed": 38,
     "rowsMatchedToSlate": 34
   },
@@ -95,14 +95,13 @@
     }
   },
   "gateViolations": [
-    "Best Double Up: Yves Missi edge miss at Ladbrokes",
     "Best SGM: Matas Buzelis edge miss at PointsBet",
     "Best SGM: Josh Giddey edge miss at PointsBet",
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)",
     "Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-07T07:34:51.140Z",
+    "ranAt": "2026-12-07T09:19:08.320Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
@@ -140,7 +139,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-07T09:18:12.006Z",
+    "publishedAt": "2026-12-07T09:18:12.006Z",
+    "slateDate": "2026-12-08",
+    "bookie": "Ladbrokes"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 8:18pm",
   "injuriesAtTip": []
 }
