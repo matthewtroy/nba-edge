@@ -24264,14 +24264,20 @@
         "High probability",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.745,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.09,
+      "closingBestPrice": 1.09,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.01834862385321101,
+      "clvVsBestClose": -0.01834862385321101
     },
     "3112335-pts-20": {
       "legId": "3112335-pts-20",
@@ -24397,14 +24403,17 @@
         "Opponent size",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "reb",
       "probability": 0.845,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "3112335-reb-7": {
       "legId": "3112335-reb-7",
@@ -24420,14 +24429,20 @@
         "Opponent size",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "reb",
       "probability": 0.673,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.07,
+      "closingBestPrice": 1.07,
+      "closingBestBookie": "TABtouch",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.028037383177570208,
+      "clvVsBestClose": 0.028037383177570208
     },
     "3112335-reb-10": {
       "legId": "3112335-reb-10",
@@ -32870,7 +32885,6 @@
         "playbook:R3",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.851,
       "officialBet": false,
@@ -32878,7 +32892,14 @@
         "picks",
         "highProbability",
         "playbook"
-      ]
+      ],
+      "closingPrice": 1.07,
+      "closingBestPrice": 1.09,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.028037383177570208,
+      "clvVsBestClose": 0.00917431192660545
     },
     "5142620-pts-20": {
       "legId": "5142620-pts-20",
@@ -37874,13 +37895,19 @@
         "Opponent size",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "reb",
       "probability": 0.121,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 2.3,
+      "closingBestPrice": 2.3,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.10869565217391308,
+      "clvVsBestClose": 0.10869565217391308
     },
     "4592427-reb-3": {
       "legId": "4592427-reb-3",
@@ -42164,7 +42191,6 @@
       "publishedPrice": 1.95,
       "publishedBookie": "PointsBet (AU)",
       "openPrice": 1.95,
-      "tier": "none",
       "market": "pts",
       "probability": 0.392,
       "officialBet": false,
@@ -42174,7 +42200,14 @@
       "tags": [
         "former_team",
         "Bookie disagreement"
-      ]
+      ],
+      "closingPrice": 2.15,
+      "closingBestPrice": 2.2,
+      "closingBestBookie": "Betr",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.09302325581395343,
+      "clvVsBestClose": -0.11363636363636376
     },
     "3978-pts-15": {
       "legId": "3978-pts-15",
@@ -42183,7 +42216,6 @@
       "publishedPrice": 4.4,
       "publishedBookie": "SportsBet",
       "openPrice": 4.4,
-      "tier": "none",
       "market": "pts",
       "probability": 0.139,
       "officialBet": false,
@@ -42193,7 +42225,14 @@
       "tags": [
         "former_team",
         "Bookie disagreement"
-      ]
+      ],
+      "closingPrice": 5.2,
+      "closingBestPrice": 6,
+      "closingBestBookie": "Neds",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.15384615384615385,
+      "clvVsBestClose": -0.2666666666666666
     },
     "4592427-pts-5": {
       "legId": "4592427-pts-5",
@@ -77717,13 +77756,19 @@
         "Projected starter",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "ast",
       "probability": 0.277,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 1.98,
+      "closingBestPrice": 2.2,
+      "closingBestBookie": "TABtouch",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.16161616161616155,
+      "clvVsBestClose": 0.04545454545454519
     },
     "3112335-dd-1": {
       "legId": "3112335-dd-1",
@@ -77737,14 +77782,20 @@
         "High probability",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.664,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.21,
+      "closingBestPrice": 1.22,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.008264462809917328,
+      "clvVsBestClose": 0
     },
     "3112335-td-1": {
       "legId": "3112335-td-1",
@@ -77757,13 +77808,19 @@
         "Projected starter",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "td",
       "probability": 0.159,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 2.55,
+      "closingBestPrice": 2.95,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.07843137254901977,
+      "clvVsBestClose": -0.06779661016949157
     },
     "3978-pts-20": {
       "legId": "3978-pts-20",
@@ -77775,13 +77832,19 @@
       "tags": [
         "former_team"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.062,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 12,
+      "closingBestPrice": 12,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0,
+      "clvVsBestClose": 0
     },
     "3978-ast-5": {
       "legId": "3978-ast-5",
@@ -77793,13 +77856,16 @@
       "tags": [
         "former_team"
       ],
-      "tier": "none",
       "market": "ast",
       "probability": 0.132,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "3978-3pm-1": {
       "legId": "3978-3pm-1",
@@ -77812,13 +77878,19 @@
         "former_team",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "3pm",
       "probability": 0.164,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 2.7,
+      "closingBestPrice": 2.7,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.2962962962962963,
+      "clvVsBestClose": 0.2962962962962963
     },
     "3978-3pm-2": {
       "legId": "3978-3pm-2",
@@ -77830,13 +77902,19 @@
       "tags": [
         "former_team"
       ],
-      "tier": "none",
       "market": "3pm",
       "probability": 0.098,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 7.5,
+      "closingBestPrice": 7.5,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0,
+      "clvVsBestClose": 0
     },
     "4431767-pts-5": {
       "legId": "4431767-pts-5",
@@ -77849,14 +77927,20 @@
         "Projected starter",
         "High probability"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.92,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.07,
+      "closingBestPrice": 1.07,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0,
+      "clvVsBestClose": 0
     },
     "4431767-dd-1": {
       "legId": "4431767-dd-1",
@@ -77868,13 +77952,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.042,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 16,
+      "closingBestPrice": 17,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.0625,
+      "clvVsBestClose": 0
     },
     "3064290-dd-1": {
       "legId": "3064290-dd-1",
@@ -77886,13 +77976,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.015,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 13,
+      "closingBestPrice": 13,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.07692307692307687,
+      "clvVsBestClose": -0.07692307692307687
     },
     "3936299-dd-1": {
       "legId": "3936299-dd-1",
@@ -77904,13 +78000,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.057,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 6.5,
+      "closingBestPrice": 7,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.5384615384615385,
+      "clvVsBestClose": 0.4285714285714286
     },
     "3936299-td-1": {
       "legId": "3936299-td-1",
@@ -77923,13 +78025,19 @@
         "Projected starter",
         "Check prices"
       ],
-      "tier": "none",
       "market": "td",
       "probability": 0.001,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 67,
+      "closingBestPrice": 67,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.5074626865671641,
+      "clvVsBestClose": 0.5074626865671641
     },
     "3138196-pts-5": {
       "legId": "3138196-pts-5",
@@ -77942,14 +78050,20 @@
         "Projected starter",
         "High probability"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.92,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.04,
+      "closingBestPrice": 1.04,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.028846153846153966,
+      "clvVsBestClose": 0.028846153846153966
     },
     "3138196-dd-1": {
       "legId": "3138196-dd-1",
@@ -77962,13 +78076,19 @@
         "Projected starter",
         "Check prices"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.006,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 51,
+      "closingBestPrice": 51,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.196078431372549,
+      "clvVsBestClose": -0.196078431372549
     },
     "4431679-pts-20": {
       "legId": "4431679-pts-20",
@@ -77989,7 +78109,14 @@
       "groups": [
         "picks",
         "playbook"
-      ]
+      ],
+      "closingPrice": 9,
+      "closingBestPrice": 9,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.33333333333333326,
+      "clvVsBestClose": 0.33333333333333326
     },
     "4431679-3pm-1": {
       "legId": "4431679-3pm-1",
@@ -78001,13 +78128,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "3pm",
       "probability": 0.378,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 2.75,
+      "closingBestPrice": 2.75,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.1636363636363637,
+      "clvVsBestClose": -0.1636363636363637
     },
     "4431679-3pm-2": {
       "legId": "4431679-3pm-2",
@@ -78019,13 +78152,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "3pm",
       "probability": 0.158,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 7,
+      "closingBestPrice": 7,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0,
+      "clvVsBestClose": 0
     },
     "4431679-3pm-3": {
       "legId": "4431679-3pm-3",
@@ -78037,13 +78176,16 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "3pm",
       "probability": 0.078,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "4431679-dd-1": {
       "legId": "4431679-dd-1",
@@ -78056,13 +78198,19 @@
         "Projected starter",
         "Bookie disagreement"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.013,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 9,
+      "closingBestPrice": 9,
+      "closingBestBookie": "Dabble AU",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.16666666666666663,
+      "clvVsBestClose": -0.16666666666666663
     },
     "4594327-pts-5": {
       "legId": "4594327-pts-5",
@@ -78075,14 +78223,20 @@
         "Projected starter",
         "High probability"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.92,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.03,
+      "closingBestPrice": 1.04,
+      "closingBestBookie": "PointsBet (AU)",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0,
+      "clvVsBestClose": -0.009615384615384581
     },
     "4594327-ast-3": {
       "legId": "4594327-ast-3",
@@ -78094,13 +78248,16 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "ast",
       "probability": 0.27,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "4594327-dd-1": {
       "legId": "4594327-dd-1",
@@ -78112,13 +78269,19 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.024,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 15,
+      "closingBestPrice": 15,
+      "closingBestBookie": "TAB",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.1333333333333333,
+      "clvVsBestClose": -0.1333333333333333
     },
     "5142620-pts-10": {
       "legId": "5142620-pts-10",
@@ -78133,7 +78296,6 @@
         "playbook:R3",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.92,
       "officialBet": false,
@@ -78141,7 +78303,11 @@
         "picks",
         "highProbability",
         "playbook"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "5142620-dd-1": {
       "legId": "5142620-dd-1",
@@ -78155,13 +78321,19 @@
         "Bookie disagreement",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.113,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 3.3,
+      "closingBestPrice": 3.45,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.030303030303030276,
+      "clvVsBestClose": -0.01449275362318847
     },
     "5142620-td-1": {
       "legId": "5142620-td-1",
@@ -78175,13 +78347,19 @@
         "Check prices",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "td",
       "probability": 0.001,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 67,
+      "closingBestPrice": 67,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": -0.3880597014925373,
+      "clvVsBestClose": -0.3880597014925373
     },
     "3155942-reb-5": {
       "legId": "3155942-reb-5",
@@ -78198,14 +78376,17 @@
         "Bookie disagreement",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "reb",
       "probability": 0.82,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closeMissing": true,
+      "closeMissingReason": "line_not_offered",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early"
     },
     "3155942-dd-1": {
       "legId": "3155942-dd-1",
@@ -78221,14 +78402,20 @@
         "Bookie disagreement",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.755,
       "officialBet": false,
       "groups": [
         "picks",
         "highProbability"
-      ]
+      ],
+      "closingPrice": 1.54,
+      "closingBestPrice": 1.67,
+      "closingBestBookie": "Neds",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.11038961038961026,
+      "clvVsBestClose": 0.0239520958083832
     },
     "3155942-td-1": {
       "legId": "3155942-td-1",
@@ -78241,13 +78428,19 @@
         "Projected starter",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "td",
       "probability": 0.019,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 16,
+      "closingBestPrice": 16,
+      "closingBestBookie": "Unibet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.3125,
+      "clvVsBestClose": 0.3125
     },
     "4065732-dd-1": {
       "legId": "4065732-dd-1",
@@ -78260,13 +78453,19 @@
         "Projected starter",
         "breaking-angle"
       ],
-      "tier": "none",
       "market": "dd",
       "probability": 0.006,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 14,
+      "closingBestPrice": 14,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.1428571428571428,
+      "clvVsBestClose": 0.1428571428571428
     },
     "4711272-reb-3": {
       "legId": "4711272-reb-3",
@@ -78728,14 +78927,20 @@
       "tags": [
         "Projected starter"
       ],
-      "tier": "none",
       "market": "pts",
       "probability": 0.102,
       "officialBet": false,
       "groups": [
         "picks"
-      ]
+      ],
+      "closingPrice": 12,
+      "closingBestPrice": 12,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-07T00:46:02.397Z",
+      "closeSource": "early",
+      "clvSameBook": 0.08333333333333326,
+      "clvVsBestClose": 0.08333333333333326
     }
   },
-  "updatedAt": "2026-12-06T23:46:35.297Z"
+  "updatedAt": "2026-12-07T00:46:47.454Z"
 }
