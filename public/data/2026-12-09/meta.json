@@ -1,0 +1,103 @@
+{
+  "lastUpdated": "2026-12-07T13:03:52.390Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 2,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
+    "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
+    "Scotty Pippen Jr. (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Cameron Boozer (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Richie Saunders (Memphis Grizzlies): no redistribution reasons on slate legs",
+    "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 0,
+  "modelSanityFailures": 0,
+  "formGuardExcludedCount": 16,
+  "gameOddsPriceAge": {
+    "401937079": "Prices from 4:33 pm",
+    "401937080": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-09",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_00AM.pdf",
+    "reportTime": "2026-12-07T13:00:00.000Z",
+    "rowsParsed": 38,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 44,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 33,
+      "priced": 0
+    },
+    "reb": {
+      "total": 44,
+      "priced": 0
+    },
+    "ast": {
+      "total": 19,
+      "priced": 0
+    },
+    "dd": {
+      "total": 2,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-07T13:03:52.399Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": true,
+        "why": "pool=true Δ=5.8 p=0.84 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

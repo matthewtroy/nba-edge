@@ -23,7 +23,21 @@
     "updatedAt": "2026-12-07T13:00:00.000Z",
     "reportTime": "2026-12-07T13:00:00.000Z",
     "statusChangedAt": "2026-12-07T06:45:00.000Z",
-    "firstObservedAt": "2026-12-07T06:45:00.000Z"
+    "firstObservedAt": "2026-12-07T06:45:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5279130",
+        "playerName": "Nolan Traore",
+        "stat": "pts",
+        "delta": 3.2
+      },
+      {
+        "playerId": "5174655",
+        "playerName": "Chaney Johnson",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "5279130",
@@ -130,6 +144,7 @@
     "firstObservedAt": "2026-12-07T06:45:00.000Z"
   },
   {
+    "playerId": "6430",
     "playerName": "Jimmy Butler III",
     "teamId": "9",
     "teamName": "Golden State Warriors",
@@ -248,6 +263,7 @@
     "firstObservedAt": "2026-12-07T06:45:00.000Z"
   },
   {
+    "playerId": "4431684",
     "playerName": "Trayce Jackson-Davis",
     "teamId": "28",
     "teamName": "Toronto Raptors",

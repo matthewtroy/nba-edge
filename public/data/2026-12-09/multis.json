@@ -1,0 +1,40 @@
+{
+  "bets": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after 1-per-team and rung gates (most at : 0)."
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Sportsbet: BOS @ ATL, SAS @ MEM"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6)"
+    }
+  ]
+}

@@ -1,19 +1,9 @@
 {
-  "updatedAt": "2026-12-07T12:48:17.641Z",
-  "todayDate": "2026-12-07",
-  "tomorrowDate": "2026-12-08",
+  "updatedAt": "2026-12-07T13:03:03.973Z",
+  "todayDate": "2026-12-08",
+  "tomorrowDate": "2026-12-09",
   "defaultDate": "2026-12-08",
   "dates": [
-    {
-      "date": "2026-12-06",
-      "status": "locked_at_tip",
-      "statusLabel": "Locked at tip",
-      "gameCount": 2,
-      "legCount": 505,
-      "multiCount": 5,
-      "lastUpdated": "2026-12-06T12:48:11.819Z",
-      "firstTipIso": "2026-12-06T00:30:00.000Z"
-    },
     {
       "date": "2026-12-07",
       "status": "locked_at_tip",
@@ -31,40 +21,36 @@
       "gameCount": 4,
       "legCount": 1270,
       "multiCount": 2,
-      "lastUpdated": "2026-12-07T12:48:17.641Z",
+      "lastUpdated": "2026-12-07T13:03:03.973Z",
       "firstTipIso": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "draft",
+      "statusLabel": "Draft · updates until 7:00pm",
+      "gameCount": 2,
+      "legCount": 142,
+      "multiCount": 0,
+      "lastUpdated": "2026-12-07T13:03:52.390Z",
+      "firstTipIso": "2026-12-09T00:00:00.000Z"
     }
   ],
-  "nextPublishAt": "2026-12-07T08:00:00.000Z",
-  "nextSlateDate": "2026-12-08",
-  "firstTipAt": "2026-12-08T00:00:00.000Z",
+  "nextPublishAt": "2026-12-08T08:00:00.000Z",
+  "nextSlateDate": "2026-12-09",
+  "firstTipAt": "2026-12-09T00:00:00.000Z",
   "games": [
     {
-      "id": "401937103",
-      "away": "Miami Heat",
-      "home": "Indiana Pacers",
-      "tipIso": "2026-12-08T00:00Z",
+      "id": "401937079",
+      "away": "Boston Celtics",
+      "home": "Atlanta Hawks",
+      "tipIso": "2026-12-09T00:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401937104",
-      "away": "Charlotte Hornets",
-      "home": "Toronto Raptors",
-      "tipIso": "2026-12-08T00:30Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401937105",
-      "away": "Brooklyn Nets",
-      "home": "Chicago Bulls",
-      "tipIso": "2026-12-08T01:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401937106",
-      "away": "Golden State Warriors",
-      "home": "New Orleans Pelicans",
-      "tipIso": "2026-12-08T01:00Z",
+      "id": "401937080",
+      "away": "San Antonio Spurs",
+      "home": "Memphis Grizzlies",
+      "tipIso": "2026-12-09T02:30Z",
       "status": "scheduled"
     }
   ]
