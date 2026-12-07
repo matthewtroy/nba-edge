@@ -9,7 +9,7 @@
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+      "reason": "No Double Up legs at builder strength (best =0)"
     },
     {
       "type": "booster",
@@ -34,7 +34,7 @@
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6)"
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 19 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }
