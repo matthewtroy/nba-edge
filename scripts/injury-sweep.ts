@@ -43,6 +43,12 @@ import {
   type SweepMetaSource,
 } from "../lib/sweep-meta.js";
 import { loadSlateGamesFromData } from "../lib/clv-pretip-slate.js";
+import { loadDataIndexFile } from "../lib/index-guard.js";
+import {
+  expectedNextSlateFolderYmd,
+  nextSlateRolloverAlertLines,
+} from "../lib/next-slate-rollover-alerts.js";
+import { resolveScoutPriorSlateGames } from "../lib/scout-slate.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -198,6 +204,25 @@ function sweepSourceFromEnv(): SweepMetaSource {
   return process.env.INJURY_SWEEP_SOURCE === "pipeline" ? "pipeline" : "injury-sweep";
 }
 
+function logNextSlateRolloverAlerts(
+  slate: SlateGame[],
+  now: Date
+): void {
+  const index = loadDataIndexFile(outDir);
+  const priorSlate = resolveScoutPriorSlateGames(outDir, slate, now);
+  const expectedNext =
+    slate.length > 0 ? expectedNextSlateFolderYmd(slate, now) : null;
+  for (const line of nextSlateRolloverAlertLines({
+    now,
+    dataRoot: outDir,
+    index,
+    priorSlate,
+    expectedNextFolder: expectedNext,
+  })) {
+    console.error(line);
+  }
+}
+
 /** Injury refresh, void notify, CLV early/final, lastSweepAt — shared by workflow + pipeline piggyback. */
 export async function runInjurySweep(): Promise<void> {
   const source = sweepSourceFromEnv();
@@ -240,6 +265,7 @@ export async function runInjurySweep(): Promise<void> {
       finishSweepRun(outDir, source, now);
       console.log("injury-sweep: no games in 48h window — exit");
       await runClvPretip(loadSlateGamesFromData(outDir, now));
+      logNextSlateRolloverAlerts(slate, now);
       return;
     }
 
@@ -377,6 +403,7 @@ export async function runInjurySweep(): Promise<void> {
     if (changed) {
       process.env.INJURY_JSON_CHANGED = "1";
     }
+    logNextSlateRolloverAlerts(slate, now);
   } catch (e) {
     abortSweepLock(outDir, source);
     throw e;

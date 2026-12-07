@@ -6,6 +6,7 @@
 import { EVENING_PUBLISH_SLOT_START_SYDNEY } from "./app-publish-time.js";
 import { DEFAULT_BACKFILL_MAX_CREDITS } from "./backfill-credit-guard.js";
 import {
+  buildStuckRolloverRunMode,
   resolveCiRunModeFromWallClock,
   workflowDispatchHasExplicitInputs,
   type ExternalTickContext,
@@ -260,8 +261,6 @@ function resolveSchedule(cron: string): CiRunModeOutput {
     return base;
   }
   if (cron === TIP_WINDOW_SWEEP_CRON) {
-    base.run_pipeline = FALSE;
-    base.skip_odds = TRUE;
     return base;
   }
   return base;
@@ -355,7 +354,20 @@ export function resolveCiRunMode(input: CiRunModeInput): CiRunModeOutput {
 
   if (input.event_name === "schedule") {
     const cron = input.schedule?.trim();
-    if (cron) return resolveSchedule(cron);
+    if (cron) {
+      const mode = resolveSchedule(cron);
+      if (
+        cron === TIP_WINDOW_SWEEP_CRON &&
+        input.externalTick?.stuckRolloverPipeline === true
+      ) {
+        return buildStuckRolloverRunMode(input.wallClock ?? new Date(), input.externalTick);
+      }
+      if (cron === TIP_WINDOW_SWEEP_CRON) {
+        mode.run_pipeline = FALSE;
+        mode.skip_odds = TRUE;
+      }
+      return mode;
+    }
     const hm = input.utc_hm ?? "";
     if (hm === "07:00" || hm === "09:00") {
       const o = empty();

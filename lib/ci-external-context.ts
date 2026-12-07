@@ -15,10 +15,18 @@ import {
 } from "./scout-budget.js";
 import { isScoutWindowOpen, scoutWindowOpenAt } from "./scout-window.js";
 import type { ExternalTickContext } from "./ci-external-tick.js";
+import { stuckRolloverPipelineReason } from "./next-slate-rollover-alerts.js";
 
 /** Read data branch checkout for external tick mode (no network). */
 export function loadExternalTickContext(dataRoot: string, now = new Date()): ExternalTickContext {
   const index = loadDataIndexFile(dataRoot);
+  const priorSlateEarly = resolveScoutPriorSlateGames(dataRoot, [], now);
+  const stuckRolloverReason = stuckRolloverPipelineReason({
+    now,
+    dataRoot,
+    index,
+    priorSlate: priorSlateEarly,
+  });
   const next = index?.nextSlateDate ?? undefined;
   let nextSlateMissingOfficial = false;
   if (next) {
@@ -27,7 +35,7 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
   }
 
   const { todayYmd } = pipelineSydneyDates(now);
-  const priorSlate = resolveScoutPriorSlateGames(dataRoot, [], now);
+  const priorSlate = priorSlateEarly;
   let targetSlateDate = next;
   if (!targetSlateDate) {
     for (const ymd of nextSlateCandidateYmds(now)) {
@@ -63,5 +71,7 @@ export function loadExternalTickContext(dataRoot: string, now = new Date()): Ext
     priorSlateTipDate: todayYmd,
     targetSlateDate,
     scoutWindowOpenAt: windowOpen ? openAt.toISOString() : undefined,
+    stuckRolloverPipeline: stuckRolloverReason != null,
+    stuckRolloverReason: stuckRolloverReason ?? undefined,
   };
 }

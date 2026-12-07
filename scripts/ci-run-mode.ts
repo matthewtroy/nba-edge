@@ -16,12 +16,23 @@ import { loadExternalTickContext } from "../lib/ci-external-context.js";
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataRoot = path.join(rootDir, "public/data");
 
-function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
+function wallClockNow(): Date {
+  const raw = process.env.CI_WALL_CLOCK?.trim();
+  if (raw) {
+    const d = new Date(raw);
+    if (Number.isFinite(d.getTime())) return d;
+  }
+  return new Date();
+}
+
+function readEnv(now: Date): Parameters<typeof resolveCiRunMode>[0] {
   const event = (process.env.GITHUB_EVENT_NAME ?? "schedule") as "schedule" | "workflow_dispatch";
+  const externalTick = loadExternalTickContext(dataRoot, now);
   if (event === "workflow_dispatch") {
     return {
       event_name: "workflow_dispatch",
-      externalTick: loadExternalTickContext(dataRoot),
+      externalTick,
+      wallClock: now,
       inputs: {
         fill_missing: process.env.INPUT_FILL_MISSING,
         settle_only: process.env.INPUT_SETTLE_ONLY,
@@ -44,6 +55,8 @@ function readEnv(): Parameters<typeof resolveCiRunMode>[0] {
     event_name: "schedule",
     schedule: process.env.GITHUB_EVENT_SCHEDULE,
     utc_hm: process.env.UTC_HM,
+    externalTick,
+    wallClock: now,
   };
 }
 
@@ -54,8 +67,9 @@ function writeOutputs(mode: CiRunModeOutput): void {
   }
 }
 
-let mode = resolveCiRunMode(readEnv());
-const { mode: guarded, rejected } = applyEveningSydneyWallClockGuard(mode, new Date());
+const now = wallClockNow();
+let mode = resolveCiRunMode(readEnv(now));
+const { mode: guarded, rejected } = applyEveningSydneyWallClockGuard(mode, now);
 mode = guarded;
 if (rejected) {
   console.error("ci-run-mode: not an evening slot — cleared evening-primary/backup (Sydney 21:20–23:59 only)");
@@ -63,6 +77,13 @@ if (rejected) {
 const restoreCardFrom = process.env.INPUT_RESTORE_CARD_FROM ?? "";
 mode = { ...mode, build_site: resolveBuildSite(mode, restoreCardFrom) };
 writeOutputs(mode);
+const ctx = loadExternalTickContext(dataRoot, now);
+if (ctx.stuckRolloverReason && mode.run_pipeline !== "0") {
+  const kind = mode.scout_mode === "1" ? "stuck-rollover-scout" : "stuck-rollover-live";
+  console.error(`ci-run-mode-reason=${kind}: ${ctx.stuckRolloverReason}`);
+} else if (mode.run_pipeline === "0" && mode.settle_only !== "1") {
+  console.error("ci-run-mode-reason=tip-window-sweep-idle");
+}
 if (mode.run_pipeline === "0") {
   process.exit(0);
 }

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { DataIndexFile } from "./data-index.js";
 import { sydneyDateString } from "./official-card-time.js";
-import { planScoreboardSlates } from "./slate-retention.js";
+import { pipelineSydneyDates, planScoreboardSlates } from "./slate-retention.js";
 import { forwardSlateMetadataFromGames } from "./index-forward-scan.js";
 import { slateAllFinal } from "./scout-slate-status.js";
 import type { SlateGame } from "./types.js";
@@ -33,6 +33,15 @@ export function expectedNextSlateFolderYmd(merged: SlateGame[], now: Date): stri
 export function nextSlateFolderExists(dataRoot: string, ymd: string): boolean {
   const dir = path.join(dataRoot, ymd);
   return fs.existsSync(path.join(dir, "slate.json"));
+}
+
+/** Viewer Sydney today/tomorrow ahead of index todayDate/tomorrowDate. */
+export function indexDatesLagSydney(index: DataIndexFile | null, now: Date): boolean {
+  if (!index) return false;
+  const { todayYmd, tomorrowYmd } = pipelineSydneyDates(now);
+  if (index.todayDate && index.todayDate < todayYmd) return true;
+  if (index.tomorrowDate && index.tomorrowDate < tomorrowYmd) return true;
+  return false;
 }
 
 export function indexTodayDateLagDays(index: DataIndexFile | null, now: Date): number {
@@ -71,4 +80,29 @@ export function nextSlateRolloverAlertLines(input: {
     `::error::prior slate final 30+ min · no folder public/data/${folder} (scout/publish expected)`
   );
   return lines;
+}
+
+/** When true, pipeline/run-live must run instead of tip-window sweep-only. */
+export function stuckRolloverPipelineReason(input: {
+  now: Date;
+  dataRoot: string;
+  index: DataIndexFile | null;
+  priorSlate: SlateGame[];
+}): string | null {
+  const { todayYmd, tomorrowYmd } = pipelineSydneyDates(input.now);
+  if (indexDatesLagSydney(input.index, input.now)) {
+    return `index lags Sydney (index ${input.index?.todayDate}/${input.index?.tomorrowDate}, viewer ${todayYmd}/${tomorrowYmd})`;
+  }
+  if (!input.priorSlate.length || !slateAllFinal(input.priorSlate)) return null;
+  const alertLines = nextSlateRolloverAlertLines({
+    now: input.now,
+    dataRoot: input.dataRoot,
+    index: input.index,
+    priorSlate: input.priorSlate,
+    expectedNextFolder: tomorrowYmd,
+  });
+  if (alertLines.some((l) => l.includes(`no folder public/data/${tomorrowYmd}`))) {
+    return `prior slate final, missing public/data/${tomorrowYmd}`;
+  }
+  return null;
 }

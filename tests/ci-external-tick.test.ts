@@ -48,4 +48,15 @@ describe("external tick mode", () => {
     const mode = resolveCiRunModeFromWallClock(idle, {});
     expect(mode.run_pipeline).toBe("0");
   });
+
+  it("tip-window UTC tick with stuck rollover runs pipeline", () => {
+    const at = new Date("2026-12-07T22:17:00.000Z");
+    const mode = resolveCiRunModeFromWallClock(at, {
+      stuckRolloverPipeline: true,
+      stuckRolloverReason: "index lags Sydney",
+      priorSlate: [],
+    });
+    expect(mode.run_pipeline).toBe("1");
+    expect(mode.skip_odds).toBe("0");
+  });
 });

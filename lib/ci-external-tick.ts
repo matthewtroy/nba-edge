@@ -114,7 +114,33 @@ export type ExternalTickContext = {
   priorSlateTipDate?: string;
   targetSlateDate?: string;
   scoutWindowOpenAt?: string;
+  /** Prior slate final / index lag — tip-window ticks must run pipeline not sweep-only */
+  stuckRolloverPipeline?: boolean;
+  stuckRolloverReason?: string;
 };
+
+export function buildStuckRolloverRunMode(
+  now: Date,
+  ctx: ExternalTickContext
+): CiRunModeOutput {
+  const o = empty();
+  o.run_pipeline = TRUE;
+  o.skip_odds = FALSE;
+  if (isScoutWindowOpen(now, ctx.priorSlate ?? []) && ctx.scoutBudgetOk === true) {
+    o.scout_mode = TRUE;
+  }
+  return o;
+}
+
+function resolveTipWindowSweepMode(now: Date, ctx: ExternalTickContext): CiRunModeOutput {
+  if (ctx.stuckRolloverPipeline === true) {
+    return buildStuckRolloverRunMode(now, ctx);
+  }
+  const o = empty();
+  o.run_pipeline = FALSE;
+  o.skip_odds = TRUE;
+  return o;
+}
 
 /** After official publish Sydney until publish window ends, force publish when card still missing. */
 export function isMissedPublishSafetyWindow(now: Date, nextSlateMissingOfficial: boolean): boolean {
@@ -138,10 +164,7 @@ export function resolveCiRunModeFromWallClock(
   }
 
   if (cronMinuteHourMatches(now, TIP_WINDOW_SWEEP_CRON)) {
-    const o = empty();
-    o.run_pipeline = FALSE;
-    o.skip_odds = TRUE;
-    return o;
+    return resolveTipWindowSweepMode(now, ctx);
   }
 
   if (isMissedPublishSafetyWindow(now, ctx.nextSlateMissingOfficial === true)) {
@@ -192,6 +215,10 @@ export function resolveCiRunModeFromWallClock(
     o.skip_odds = FALSE;
     o.scheduled_950 = TRUE;
     return o;
+  }
+
+  if (ctx.stuckRolloverPipeline === true) {
+    return buildStuckRolloverRunMode(now, ctx);
   }
 
   if (isScoutWindowOpen(now, ctx.priorSlate ?? []) && ctx.scoutBudgetOk === true) {
