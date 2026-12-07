@@ -8,19 +8,22 @@
         "4278053-pts-15",
         "4395724-pts-15"
       ],
-      "combinedProbability": 0.17667919499999998,
-      "combinedFairPrice": 5.66,
-      "combinedTakeAt": 6.11,
+      "combinedProbability": 0.15457505,
+      "combinedFairPrice": 6.47,
+      "combinedTakeAt": 6.99,
       "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 7.31,
+      "buildBookieTotal": 7.12,
       "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 7.31,
+      "bestBookieTotal": 7.12,
       "bookieTotals": {
-        "Sportsbet": 6.9,
+        "Sportsbet": 6.93,
         "TAB": 5.78,
-        "Ladbrokes": 7.31,
-        "Neds": 7.31,
-        "PointsBet": 7.16
+        "Ladbrokes": 7.12,
+        "Neds": 7.12,
+        "PointsBet": 6.97,
+        "Betr": 6.87,
+        "Picklebet": 6.9,
+        "Bet Right": 6.9
       },
       "summary": "1 angle + 2 value @ Ladbrokes",
       "cardTier": "bronze"
@@ -31,23 +34,23 @@
       "legs": [
         "4278053-pts-15"
       ],
-      "combinedProbability": 0.627,
-      "combinedFairPrice": 1.59,
-      "combinedTakeAt": 1.72,
+      "combinedProbability": 0.595,
+      "combinedFairPrice": 1.68,
+      "combinedTakeAt": 1.81,
       "buildBookie": "Sportsbet",
-      "buildBookieTotal": 1.96,
+      "buildBookieTotal": 1.97,
       "bestBookie": "Sportsbet",
-      "bestBookieTotal": 1.96,
+      "bestBookieTotal": 1.97,
       "bookieTotals": {
-        "Sportsbet": 1.96,
+        "Sportsbet": 1.97,
         "TAB": 1.72,
-        "Ladbrokes": 1.91,
-        "Neds": 1.91,
-        "PointsBet": 1.95,
+        "Ladbrokes": 1.9,
+        "Neds": 1.9,
+        "PointsBet": 1.9,
         "Unibet": 1.88,
-        "Betr": 1.91,
-        "Picklebet": 1.94,
-        "Bet Right": 1.94
+        "Betr": 1.87,
+        "Picklebet": 1.88,
+        "Bet Right": 1.88
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
@@ -62,15 +65,14 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: MIA @ IND, CHA @ TOR, BKN @ CHI, GSW @ NOP"
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at PointsBet: MIA @ IND, CHA @ TOR, GSW @ NOP"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Gate: Matas Buzelis edge miss at PointsBet; Josh Giddey edge miss at PointsBet (legs: Matas Buzelis Over 19.5 pts, Josh Giddey Over 9.5 ast, Jalen Smith Over 2.5 3PM)",
+      "reason": "Gate: Buddy Hield edge miss at Ladbrokes (legs: Buddy Hield Over 2.5 3PM, Jalen Smith Over 1.5 3PM)",
       "players": [
-        "Matas Buzelis",
-        "Josh Giddey",
+        "Buddy Hield",
         "Jalen Smith"
       ]
     },
