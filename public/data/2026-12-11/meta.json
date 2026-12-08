@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T20:37:57.448Z",
+  "lastUpdated": "2026-12-08T21:04:34.406Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -55,15 +55,15 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%"
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%"
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 30,
-  "formGuardExcludedCount": 1379,
+  "formGuardExcludedCount": 1335,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -83,42 +83,42 @@
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
     "Caleb Martin out → Santi Aldama boards",
-    "Jaylin Williams out → Jared McCain boards"
+    "Jaylin Williams out → Isaiah Hartenstein boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30PM.pdf",
-    "reportTime": "2026-12-08T20:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_00PM.pdf",
+    "reportTime": "2026-12-08T21:00:00.000Z",
     "rowsParsed": 15,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1386,
+      "total": 1360,
       "priced": 0
     },
     "reb": {
-      "total": 931,
+      "total": 928,
       "priced": 0
     },
     "q1reb": {
       "total": 142,
       "priced": 0
     },
-    "3pm": {
-      "total": 877,
+    "ast": {
+      "total": 636,
       "priced": 0
     },
-    "ast": {
-      "total": 640,
+    "3pm": {
+      "total": 873,
       "priced": 0
     },
     "dd": {
-      "total": 122,
+      "total": 119,
       "priced": 0
     },
     "td": {
-      "total": 88,
+      "total": 84,
       "priced": 0
     },
     "q1pts": {
@@ -127,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-08T20:37:57.696Z",
+    "ranAt": "2026-12-08T21:04:34.644Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -145,11 +145,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=-0.2, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=14.8, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
