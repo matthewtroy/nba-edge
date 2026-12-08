@@ -1,24 +1,38 @@
 {
-  "generatedAt": "2026-12-08T09:03:37.051Z",
-  "today": "2026-12-08",
+  "generatedAt": "2026-12-08T13:04:11.746Z",
+  "today": "2026-12-09",
   "windows": [
     {
       "id": "7",
       "label": "Last 7 days",
       "rows": [
         {
-          "type": "Main Play",
-          "bets": 6,
+          "type": "R1-rate",
+          "bets": 13,
           "wins": 0,
-          "units": 5.5,
-          "pnl": -5.5,
-          "roi": -1,
-          "meanBetClv": 0.05105188426312639,
-          "beatClosePct": 0.6,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 1
+          "earlyCloseFallbacks": 0
+        },
+        {
+          "type": "Main Play",
+          "bets": 5,
+          "wins": 0,
+          "units": 4.5,
+          "pnl": -4.5,
+          "roi": -1,
+          "meanBetClv": 0.09489315203220466,
+          "beatClosePct": 0.75,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
         },
         {
           "type": "Best Double Up",
@@ -63,7 +77,7 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Q1 Multi",
+          "type": "Cross-Game SGM Multi",
           "bets": 1,
           "wins": 0,
           "units": 0,
@@ -77,18 +91,32 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Overall",
-          "bets": 12,
+          "type": "Q1 Multi",
+          "bets": 2,
           "wins": 0,
-          "units": 9.6,
-          "pnl": -9.6,
-          "roi": -1,
-          "meanBetClv": 0.11335788760200613,
-          "beatClosePct": 0.6,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 1
+          "earlyCloseFallbacks": 0
+        },
+        {
+          "type": "Overall",
+          "bets": 26,
+          "wins": 0,
+          "units": 8.6,
+          "pnl": -8.6,
+          "roi": -1,
+          "meanBetClv": 0.13976578475924978,
+          "beatClosePct": 0.6666666666666666,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
         }
       ]
     },
@@ -96,6 +124,20 @@
       "id": "30",
       "label": "Last 30 days",
       "rows": [
+        {
+          "type": "R1-rate",
+          "bets": 13,
+          "wins": 0,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
+        },
         {
           "type": "Main Play",
           "bets": 10,
@@ -153,7 +195,7 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Q1 Multi",
+          "type": "Cross-Game SGM Multi",
           "bets": 1,
           "wins": 0,
           "units": 0,
@@ -167,8 +209,22 @@
           "earlyCloseFallbacks": 0
         },
         {
+          "type": "Q1 Multi",
+          "bets": 2,
+          "wins": 0,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
+        },
+        {
           "type": "Overall",
-          "bets": 16,
+          "bets": 31,
           "wins": 0,
           "units": 13.6,
           "pnl": -13.6,
@@ -187,6 +243,20 @@
       "label": "All",
       "rows": [
         {
+          "type": "R1-rate",
+          "bets": 13,
+          "wins": 0,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
+        },
+        {
           "type": "Main Play",
           "bets": 10,
           "wins": 0,
@@ -243,7 +313,7 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Q1 Multi",
+          "type": "Cross-Game SGM Multi",
           "bets": 1,
           "wins": 0,
           "units": 0,
@@ -257,8 +327,22 @@
           "earlyCloseFallbacks": 0
         },
         {
+          "type": "Q1 Multi",
+          "bets": 2,
+          "wins": 0,
+          "units": 0,
+          "pnl": 0,
+          "roi": null,
+          "meanBetClv": null,
+          "beatClosePct": null,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 0
+        },
+        {
           "type": "Overall",
-          "bets": 16,
+          "bets": 31,
           "wins": 0,
           "units": 13.6,
           "pnl": -13.6,
@@ -279,10 +363,10 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 12,
-          "hitRate": 0.16666666666666666,
-          "meanClv": 0.008104232971728343,
-          "roi": -0.7083333333333334,
+          "legs": 10,
+          "hitRate": 0.2,
+          "meanClv": 0.024099312826251624,
+          "roi": -0.65,
           "suspectCloses": 0
         },
         {
@@ -338,7 +422,7 @@
       ]
     }
   ],
-  "bets": 17,
-  "draftBets": 1,
+  "bets": 42,
+  "draftBets": 0,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }

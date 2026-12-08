@@ -1,26 +1,52 @@
 {
   "bets": [
     {
-      "type": "doubleUp",
-      "label": "Best Double Up",
+      "type": "q1Multi",
+      "label": "Q1 Multi",
       "legs": [
-        "5104157-pts-32"
+        "4594326-q1reb-1",
+        "5149077-q1reb-1"
       ],
-      "combinedProbability": 0.641,
-      "combinedFairPrice": 1.56,
-      "combinedTakeAt": 1.68,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 2.1,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 2.1,
+      "combinedProbability": 0.429444,
+      "combinedFairPrice": 2.33,
+      "combinedTakeAt": 2.52,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "variant": "BOS @ ATL",
+      "legs": [
+        "4869342-reb-6",
+        "4431680-pts-10"
+      ],
+      "combinedProbability": 0.5976,
+      "combinedFairPrice": 1.67,
+      "combinedTakeAt": 1.8,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 1.61,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 1.61,
       "bookieTotals": {
-        "Sportsbet": 2.1,
-        "TABtouch": 2.18,
-        "PointsBet": 2,
-        "Unibet": 2.17
+        "Sportsbet": 1.49,
+        "TABtouch": 1.69,
+        "Ladbrokes": 1.61,
+        "Neds": 1.61,
+        "PointsBet": 1.61,
+        "Unibet": 1.63
       },
-      "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "radiant"
+      "crossGameGroups": [
+        {
+          "gameId": "401937079",
+          "status": "included",
+          "legs": [
+            "4869342-reb-6",
+            "4431680-pts-10"
+          ]
+        }
+      ],
+      "summary": "2-leg BOS @ ATL @ PointsBet"
     }
   ],
   "notBuilt": [
@@ -30,14 +56,14 @@
       "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
     },
     {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No Double Up legs at builder strength (best =0)"
+    },
+    {
       "type": "booster",
       "label": "Booster",
       "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at PointsBet: BOS @ ATL"
     },
     {
       "type": "boostSgm",
@@ -48,11 +74,6 @@
       "type": "longshot",
       "label": "Longshot",
       "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 9 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }
