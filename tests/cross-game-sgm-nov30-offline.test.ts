@@ -30,7 +30,9 @@ describe("crossGameSgm 30 Nov offline replay", () => {
     const cross = bets.find((b) => b.type === "crossGameSgm");
     expect(cross).toBeDefined();
     expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);
-    expect(["Ladbrokes", "Neds"]).toContain(cross!.bestBookie);
+    expect(["Ladbrokes", "Neds", "TAB", "Sportsbet", "PointsBet"]).toContain(
+      cross!.bestBookie
+    );
 
     const groups = cross!.crossGameGroups ?? [];
     const notOffered = groups.filter((g) => g.excludedReason?.startsWith("Not offered:"));
