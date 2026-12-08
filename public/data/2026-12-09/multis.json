@@ -8,9 +8,9 @@
         "4845367-3pm-2",
         "4397424-pts-10"
       ],
-      "combinedProbability": 0.18442886999999997,
-      "combinedFairPrice": 5.42,
-      "combinedTakeAt": 5.85,
+      "combinedProbability": 0.17444926500000002,
+      "combinedFairPrice": 5.73,
+      "combinedTakeAt": 6.19,
       "buildBookie": "Dabble",
       "buildBookieTotal": 6.91,
       "bestBookie": "Dabble",
@@ -26,7 +26,8 @@
         "Picklebet": 7.33,
         "Bet Right": 7.33
       },
-      "summary": "0 angle + 3 value @ Dabble · same-game SGM proxy"
+      "summary": "0 angle + 3 value @ Dabble · same-game SGM proxy",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
@@ -47,7 +48,8 @@
         "PointsBet": 2,
         "Unibet": 2.17
       },
-      "summary": "1 leg · aim ~$2 @ one bookie"
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "q1Multi",
@@ -56,34 +58,31 @@
         "4701230-q1reb-1",
         "4395630-q1reb-1"
       ],
-      "combinedProbability": 0.471262,
-      "combinedFairPrice": 2.12,
-      "combinedTakeAt": 2.29,
+      "combinedProbability": 0.5210480000000001,
+      "combinedFairPrice": 1.92,
+      "combinedTakeAt": 2.07,
       "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
+      "cardTier": "diamond"
     },
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
       "legs": [
         "4431680-pts-10",
+        "4433083-pts-13",
         "4684806-3pm-1",
-        "5037871-pts-12"
+        "5037871-pts-10"
       ],
-      "combinedProbability": 0.511024488,
-      "combinedFairPrice": 1.96,
-      "combinedTakeAt": 2.12,
-      "buildBookie": "Neds",
-      "buildBookieTotal": 2.38,
-      "bestBookie": "Neds",
-      "bestBookieTotal": 2.38,
+      "combinedProbability": 0.38617916628200005,
+      "combinedFairPrice": 2.59,
+      "combinedTakeAt": 2.8,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 3.26,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 3.26,
       "bookieTotals": {
-        "Sportsbet": 2.05,
-        "TABtouch": 2.36,
-        "Ladbrokes": 2.38,
-        "Neds": 2.38,
-        "PointsBet": 2.16,
-        "Unibet": 2.27
+        "PointsBet": 3.26
       },
       "crossGameGroups": [
         {
@@ -97,12 +96,13 @@
           "gameId": "401937080",
           "status": "included",
           "legs": [
+            "4433083-pts-13",
             "4684806-3pm-1",
-            "5037871-pts-12"
+            "5037871-pts-10"
           ]
         }
       ],
-      "summary": "2 games @ Neds (1 game @ 1 leg — no clash-free pair)"
+      "summary": "2 games @ PointsBet (1 game @ 1 leg — no clash-free pair)"
     }
   ],
   "notBuilt": [
