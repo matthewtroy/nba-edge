@@ -13,8 +13,9 @@ import {
   oddsStaleVsPrepublishWindow,
   resolveSlateOddsPulledAt,
 } from "../lib/publish-odds-freshness";
-import type { PickLeg, SlateGame } from "../lib/types";
+import type { PickLeg, PlayerGameLog, SlateGame } from "../lib/types";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
+import type { Market } from "../lib/types";
 
 const slate: SlateGame[] = [
   {
@@ -77,6 +78,64 @@ describe("strongest build bookie", () => {
 });
 
 describe("pre-publish audit", () => {
+  it("flags non-monotonic fair ladder as red", () => {
+    const picks = [
+      leg({ id: "a", market: "pts", line: 10, probability: 0.65, fairPrice: 1.54 }),
+      leg({ id: "b", market: "pts", line: 11, probability: 0.65, fairPrice: 1.4 }),
+    ];
+    const report = runPrePublishAudit({
+      now: new Date("2026-12-09T08:00:00.000Z"),
+      slateDate: "2026-12-09",
+      slate,
+      picks,
+      multis: [],
+      notBuilt: [],
+      injuries: [],
+      meta: { lastUpdated: "t", sources: {} },
+    });
+    expect(report.checks.find((c) => c.id === "pricing_fair_ladder")?.severity).toBe("red");
+    expect(prePublishAuditBlocksPublish(report)).toBe(true);
+  });
+
+  it("flags model vs L10 hit-rate gap >25pp", () => {
+    const logsByPlayer = new Map<string, PlayerGameLog[]>([
+      [
+        "p1",
+        Array.from({ length: 10 }, (_, i) => ({
+          gameId: `g${i}`,
+          date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+          opponent: "X",
+          minutes: 30,
+          pts: 8,
+          reb: 4,
+          ast: 2,
+          threes: 1,
+        })),
+      ],
+    ]);
+    const picks = [
+      leg({
+        id: "hr",
+        market: "pts" as Market,
+        line: 10,
+        probability: 0.7,
+        playerId: "p1",
+      }),
+    ];
+    const report = runPrePublishAudit({
+      now: new Date("2026-12-09T08:00:00.000Z"),
+      slateDate: "2026-12-09",
+      slate,
+      picks,
+      multis: [],
+      notBuilt: [],
+      injuries: [],
+      meta: { lastUpdated: "t", sources: {} },
+      logsByPlayer,
+    });
+    expect(report.checks.find((c) => c.id === "pricing_hit_rate_gap")?.severity).toBe("red");
+  });
+
   it("emits ::error:: on red checks", () => {
     const report = runPrePublishAudit({
       now: new Date("2026-12-07T10:00:00.000Z"),

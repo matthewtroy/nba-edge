@@ -3,9 +3,13 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import type { PickLeg } from "../lib/types";
 import {
+  capModelToLastTenHitRate,
   enforceMonotonicModelProbabilities,
+  fairLadderViolations,
   probabilityLadderViolations,
 } from "../lib/model-probability-ladder";
+import type { PlayerGameLog } from "../lib/types";
+import { syncLegFairTakeAt } from "../lib/fair-price-sync";
 
 function legsForPlayer(picks: PickLeg[], name: string): PickLeg[] {
   return picks.filter((p) => p.playerName === name);
@@ -104,5 +108,86 @@ describe("model probability ladder (overs)", () => {
     ];
     enforceMonotonicModelProbabilities(bad);
     expect(probabilityLadderViolations(bad)).toEqual([]);
+  });
+
+  it("syncs fair upward when higher line had higher P then repaired", () => {
+    const bad: PickLeg[] = [
+      {
+        id: "1-pts-10",
+        playerId: "1",
+        playerName: "Test",
+        gameId: "g",
+        team: "T",
+        opponent: "O",
+        headshotUrl: "",
+        market: "pts",
+        line: 10,
+        probability: 0.65,
+        modelProbability: 0.65,
+        fairPrice: 1.54,
+        takeAt: 1.66,
+        tags: [],
+        reasons: [],
+      },
+      {
+        id: "1-pts-11",
+        playerId: "1",
+        playerName: "Test",
+        gameId: "g",
+        team: "T",
+        opponent: "O",
+        headshotUrl: "",
+        market: "pts",
+        line: 11,
+        probability: 0.65,
+        modelProbability: 0.65,
+        fairPrice: 1.4,
+        takeAt: 1.51,
+        tags: [],
+        reasons: [],
+      },
+    ];
+    expect(fairLadderViolations(bad)).toHaveLength(1);
+    enforceMonotonicModelProbabilities(bad, { syncFair: true });
+    expect(fairLadderViolations(bad)).toEqual([]);
+    expect(bad[1]!.fairPrice).toBe(1.54);
+  });
+
+  it("capModelToLastTenHitRate pulls hot model toward L10 sample", () => {
+    const logs: PlayerGameLog[] = Array.from({ length: 10 }, (_, i) => ({
+      gameId: `g${i}`,
+      date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+      opponent: "X",
+      minutes: 30,
+      pts: i < 6 ? 8 : 2,
+      reb: 4,
+      ast: 2,
+      threes: 1,
+    }));
+    const capped = capModelToLastTenHitRate(0.92, "pts", 3, logs);
+    expect(capped).toBeLessThan(0.92);
+    expect(capped).toBeLessThanOrEqual(0.6 + 0.15 + 1e-6);
+  });
+
+  it("syncLegFairTakeAt matches probability", () => {
+    const leg: PickLeg = {
+      id: "x",
+      playerId: "1",
+      playerName: "T",
+      gameId: "g",
+      team: "T",
+      opponent: "O",
+      headshotUrl: "",
+      market: "pts",
+      line: 15,
+      probability: 0.5,
+      fairPrice: 1,
+      takeAt: 1,
+      tags: [],
+      reasons: [],
+    };
+    syncLegFairTakeAt(leg, 1.08);
+    expect(leg.fairPrice).toBe(2);
+    expect(leg.takeAt).toBe(2.16);
   });
 });

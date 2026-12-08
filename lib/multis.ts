@@ -726,6 +726,15 @@ function crossGameMinCovered(slateLength: number): number {
   return CROSS_SGM_MIN_GAMES;
 }
 
+const CROSS_GAME_PREFERRED_BOOKIES = ["Sportsbet", "PointsBet", "Neds"] as const;
+
+function crossGameBookieOrder(picks: PickLeg[]): string[] {
+  const scored = bookiesByCoverage(picks, CARD_FEED_BOOKIES);
+  const preferred = CROSS_GAME_PREFERRED_BOOKIES.filter((b) => scored.includes(b));
+  const rest = scored.filter((b) => !preferred.includes(b as (typeof CROSS_GAME_PREFERRED_BOOKIES)[number]));
+  return [...preferred, ...rest];
+}
+
 function mainPlayLegNeed(): { min: number; max: number } {
   return { min: PLAYBOOK_MAIN_LEGS_MIN, max: PLAYBOOK_MAIN_LEGS_MAX };
 }
@@ -2013,7 +2022,7 @@ function buildCrossGameSgm(
   let maxPool = 0;
   let maxPoolBookie = "";
 
-  for (const bookie of bookiesByCoverage(structural, CARD_FEED_BOOKIES)) {
+  for (const bookie of crossGameBookieOrder(structural)) {
     const byGame = new Map<string, PickLeg[]>();
     for (const l of structural) {
       const priced = priceCrossGameLegAtBookie(l, bookie, catalog, index);

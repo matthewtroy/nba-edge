@@ -41,7 +41,7 @@ export function applyLegRules(input: LegRulesInput): void {
   applyPeckingDiscountRules(input);
   applyBookieDisagreementRules(input.picks);
   applyReturningTeammateExclusions(input.picks);
-  enforceMonotonicModelProbabilities(input.picks);
+  enforceMonotonicModelProbabilities(input.picks, { syncFair: true });
 }
 
 export {

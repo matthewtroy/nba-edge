@@ -47,7 +47,10 @@ import {
   reweightedLogsForPlayer,
   type PlayerReturnContext,
 } from "./returning-teammate.js";
-import { enforceMonotonicModelProbabilities } from "./model-probability-ladder.js";
+import {
+  capModelToLastTenHitRate,
+  enforceMonotonicModelProbabilities,
+} from "./model-probability-ladder.js";
 import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 import { applyMarketPlattCalibration } from "./market-probability-calibrate.js";
 import {
@@ -183,7 +186,7 @@ export function buildLegsForPlayer(
     }
   }
 
-  const addLeg = (market: Market, line: number, rawModelP: number) => {
+  const distributionModelP = (market: Market, line: number, rawModelP: number): number => {
     let modelP = rawModelP;
     if (market === "reb") {
       modelP = rebBlendedModelP({
@@ -209,10 +212,6 @@ export function buildLegsForPlayer(
       MATCHUP_ENABLED && ctx.matchupSignalsEnabled !== false
         ? matchupDeltaFromRank(mRank)
         : 0;
-    const probabilityMatchupShadow =
-      MATCHUP_SHADOW_ENABLED && !MATCHUP_ENABLED
-        ? probabilityWithMatchupShadow(modelP, mRank)
-        : undefined;
     if (delta !== 0) {
       modelP = applyMatchupToModelP(modelP, delta);
       ctx.matchupLog?.push({
@@ -222,8 +221,22 @@ export function buildLegsForPlayer(
         deltaPp: Math.round(delta * 1000) / 10,
       });
     }
+    return modelP;
+  };
+
+  const modelPsForMarketLadder = (
+    market: Market,
+    rungs: { line: number; distributionP: number }[]
+  ): Map<number, number> => {
     const milestone = market === "dd" || market === "td";
-    if (!milestone) {
+    const sorted = [...rungs].sort((a, b) => a.line - b.line);
+    const out = new Map<number, number>();
+    for (const { line, distributionP } of sorted) {
+      let modelP = distributionModelP(market, line, distributionP);
+      if (milestone) {
+        out.set(line, Math.min(PROBABILITY_CAP, Math.max(0, modelP)));
+        continue;
+      }
       modelP = shrinkModelProbability({
         sampleP: modelP,
         market,
@@ -231,10 +244,80 @@ export function buildLegsForPlayer(
         position: ctx.playerPosition,
         logs: ctx.logs,
       });
-      modelP = applyMarketPlattCalibration(modelP, market);
-    } else {
-      modelP = Math.min(PROBABILITY_CAP, Math.max(0, modelP));
+      out.set(line, modelP);
     }
+    if (!milestone) {
+      let prev = 1;
+      for (const { line } of sorted) {
+        const fixed = Math.min(out.get(line) ?? 0, prev);
+        out.set(line, Math.round(fixed * 1000) / 1000);
+        prev = fixed;
+      }
+      for (const { line } of sorted) {
+        out.set(
+          line,
+          applyMarketPlattCalibration(out.get(line) ?? 0, market)
+        );
+      }
+      let prevPlatt = 1;
+      for (const { line } of sorted) {
+        const fixed = Math.min(out.get(line) ?? 0, prevPlatt);
+        out.set(line, fixed);
+        prevPlatt = fixed;
+      }
+      for (const { line } of sorted) {
+        out.set(
+          line,
+          capModelToLastTenHitRate(out.get(line) ?? 0, market, line, ctx.logs)
+        );
+      }
+      let prevHit = 1;
+      for (const { line } of sorted) {
+        const fixed = Math.min(out.get(line) ?? 0, prevHit);
+        out.set(line, Math.round(fixed * 1000) / 1000);
+        prevHit = fixed;
+      }
+    }
+    return out;
+  };
+
+  const addLeg = (
+    market: Market,
+    line: number,
+    _rawModelP: number,
+    ladderModelP?: number
+  ) => {
+    const mRank =
+      ctx.matchupSignalsEnabled !== false && ctx.defense && ctx.defendingTeamId
+        ? defenseRankFor(ctx.defense, ctx.defendingTeamId, ctx.playerPosition, market)
+        : undefined;
+    const probabilityMatchupShadow =
+      MATCHUP_SHADOW_ENABLED && !MATCHUP_ENABLED
+        ? probabilityWithMatchupShadow(ladderModelP ?? _rawModelP, mRank)
+        : undefined;
+    const delta =
+      MATCHUP_ENABLED && ctx.matchupSignalsEnabled !== false
+        ? matchupDeltaFromRank(mRank)
+        : 0;
+    const milestone = market === "dd" || market === "td";
+    let modelP =
+      ladderModelP ??
+      (() => {
+        let p = distributionModelP(market, line, _rawModelP);
+        if (!milestone) {
+          p = shrinkModelProbability({
+            sampleP: p,
+            market,
+            line,
+            position: ctx.playerPosition,
+            logs: ctx.logs,
+          });
+          p = applyMarketPlattCalibration(p, market);
+        } else {
+          p = Math.min(PROBABILITY_CAP, Math.max(0, p));
+        }
+        return p;
+      })();
     const oddKeyEarly = legOddsLookupKey(ctx.playerName, market, line);
     const bookEarly =
       ctx.bestOdds?.get(oddKeyEarly) ??
@@ -420,12 +503,20 @@ export function buildLegsForPlayer(
           );
     const mkt = market === "3pm" ? "3pm" : market;
     const apiLines = apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, mkt);
-    for (const line of unionPricingLines(mkt, apiLines)) {
-      const p = probMarketOver(market, mean, line, {
+    const lines = unionPricingLines(mkt, apiLines);
+    const distRungs = lines.map((line) => ({
+      line,
+      distributionP: probMarketOver(market, mean, line, {
         pointsSd: market === "pts" ? ptsSd : undefined,
         dispersion,
-      });
-      addLeg(market === "3pm" ? "3pm" : market, line, p);
+      }),
+    }));
+    const legMarket = market === "3pm" ? "3pm" : market;
+    const modelMap = modelPsForMarketLadder(legMarket, distRungs);
+    for (const { line, distributionP } of distRungs) {
+      const ladderP = modelMap.get(line);
+      if (ladderP == null) continue;
+      addLeg(legMarket, line, distributionP, ladderP);
     }
   }
 
@@ -441,21 +532,25 @@ export function buildLegsForPlayer(
     const q1DispPts = effectiveNbDispersion("q1pts", modelLogs);
     const q1DispReb = effectiveNbDispersion("q1reb", modelLogs);
     const q1DispAst = effectiveNbDispersion("q1ast", modelLogs);
-    for (const line of unionPricingLines(
-      "q1pts",
-      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1pts")
-    ))
-      addLeg("q1pts", line, probMarketOver("q1pts", q1p, line, { dispersion: q1DispPts }));
-    for (const line of unionPricingLines(
-      "q1reb",
-      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1reb")
-    ))
-      addLeg("q1reb", line, probMarketOver("q1reb", q1r, line, { dispersion: q1DispReb }));
-    for (const line of unionPricingLines(
-      "q1ast",
-      apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, "q1ast")
-    ))
-      addLeg("q1ast", line, probMarketOver("q1ast", q1a, line, { dispersion: q1DispAst }));
+    for (const q1Market of ["q1pts", "q1reb", "q1ast"] as const) {
+      const mean = q1Market === "q1pts" ? q1p : q1Market === "q1reb" ? q1r : q1a;
+      const dispersion =
+        q1Market === "q1pts" ? q1DispPts : q1Market === "q1reb" ? q1DispReb : q1DispAst;
+      const lines = unionPricingLines(
+        q1Market,
+        apiLinesForPlayerMarket(ctx.allOdds, ctx.playerName, q1Market)
+      );
+      const distRungs = lines.map((line) => ({
+        line,
+        distributionP: probMarketOver(q1Market, mean, line, { dispersion }),
+      }));
+      const modelMap = modelPsForMarketLadder(q1Market, distRungs);
+      for (const { line, distributionP } of distRungs) {
+        const ladderP = modelMap.get(line);
+        if (ladderP == null) continue;
+        addLeg(q1Market, line, distributionP, ladderP);
+      }
+    }
   }
 
   const comboMeans = { pts: means.pts, reb: means.reb, ast: means.ast };
@@ -470,7 +565,10 @@ export function buildLegsForPlayer(
   if (pDd >= 0.03 || ddQuoted) addLeg("dd", 1, pDd);
   if (pTd >= 0.03 || tdQuoted) addLeg("td", 1, pTd);
 
-  enforceMonotonicModelProbabilities(legs);
+  enforceMonotonicModelProbabilities(legs, {
+    minEdge: ctx.minEdge,
+    syncFair: true,
+  });
 
   return legs.filter(
     (l) =>

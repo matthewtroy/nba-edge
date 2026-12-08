@@ -9,6 +9,7 @@ import type {
   HistoryLeg,
   InjuryEntry,
   MultiBet,
+  MultiNotBuilt,
   PickLeg,
   PlayerGameLog,
   SlateGame,
@@ -209,6 +210,7 @@ export function runOfflineSlate(
 ): {
   picks: PickLeg[];
   multis: MultiBet[];
+  multisPayload: { bets: MultiBet[]; notBuilt: MultiNotBuilt[] };
   slate: SlateGame[];
 } {
   const dataRoot = opts?.dataRoot ?? ROOT;
@@ -288,7 +290,13 @@ export function runOfflineSlate(
     persistInjuryCombineLog: false,
   });
 
-  return { picks: modelOut.picks, multis: modelOut.multis, slate };
+  const notBuilt = modelOut.multisPayload?.notBuilt ?? [];
+  return {
+    picks: modelOut.picks,
+    multis: modelOut.multis,
+    multisPayload: { bets: modelOut.multis, notBuilt },
+    slate,
+  };
 }
 
 export function repricedProbabilityByLegId(dates: string[], cache: GameLogCacheFile): Map<string, number> {

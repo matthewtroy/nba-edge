@@ -22,6 +22,10 @@ import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
 import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
 import { buildLegsForPlayer, fairAndTakeAt } from "../lib/pricing.js";
+import {
+  capModelToLastTenHitRate,
+  enforceMonotonicModelProbabilities,
+} from "../lib/model-probability-ladder.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
 import { assessR1Rate, r1RateOverProbability, R1_RATE_TAG, type R1RateAssessment } from "../lib/r1-rate.js";
 import { filterCardLegsToLatestPull } from "../lib/latest-pull.js";
@@ -692,18 +696,21 @@ export function runModel(input: ModelRunInput): {
         });
       const absenceMeta = absenceMetaByPlayer.get(p.id);
       if (r1) {
+        const r1Touched: PickLeg[] = [];
         for (const leg of newLegs) {
           const stat = r1.stats.find((row) => row.stat === leg.market);
           if (!stat) continue;
           const mixed = r1RateOverProbability(stat.stat, leg.line, stat.perMinute, r1.projectedMinutes);
-          const rounded = Math.round(mixed * 1000) / 1000;
+          let rounded = Math.round(mixed * 1000) / 1000;
+          rounded = capModelToLastTenHitRate(rounded, leg.market, leg.line, p.gameLogs);
           leg.probability = rounded;
           leg.modelProbability = rounded;
           leg.preBlendModelProbability = rounded;
-          const priced = fairAndTakeAt(Math.max(0.001, rounded), minEdge);
-          leg.fairPrice = priced.fair;
-          leg.takeAt = priced.takeAt;
           leg.projectedMinutes = r1.projectedMinutes;
+          r1Touched.push(leg);
+        }
+        if (r1Touched.length) {
+          enforceMonotonicModelProbabilities(r1Touched, { minEdge, syncFair: true });
         }
       }
       for (const leg of newLegs) {
@@ -906,6 +913,7 @@ export function runModel(input: ModelRunInput): {
     for (const line of alerts) console.log(`::warning::${line}`);
   }
   const formGuardPicks = eligiblePicks.filter(passesFormGuard);
+  const smallSlateForCards = input.smallSlate ?? input.slate.length <= 4;
   let multisPicks = formGuardPicks;
   if (playbookEngineEnabled()) {
     const playbook = filterPlaybookPool(formGuardPicks);
@@ -917,6 +925,9 @@ export function runModel(input: ModelRunInput): {
           qualifiesDoubleUpEvValueFill(p, p.bestBookie ?? undefined))
     );
     multisPicks = [...playbook, ...valueFill];
+    if (smallSlateForCards && multisPicks.length < 80) {
+      multisPicks = formGuardPicks;
+    }
   }
   multisPicks = filterCardLegsToLatestPull(
     multisPicks,

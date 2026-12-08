@@ -8,6 +8,11 @@ import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
 import { oddsStaleVsPrepublishWindow } from "./publish-odds-freshness.js";
 import { publishAtForNextSlate } from "./index-schedule.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
+import {
+  fairLadderViolations,
+  modelHitRateGapViolations,
+  probabilityLadderViolations,
+} from "./model-probability-ladder.js";
 
 export type AuditSeverity = "ok" | "warn" | "red";
 
@@ -186,6 +191,54 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
     detail:
       input.oddsCoverage?.note ??
       `pricedLegCounts ${pricedTotal} · probed ${input.oddsCoverage?.eventsProbed ?? 0} events`,
+  });
+
+  const ladderViolations = probabilityLadderViolations(picks);
+  checks.push({
+    id: "pricing_ladder_monotonic",
+    label: "Pricing ladder (P)",
+    severity: ladderViolations.length ? "red" : "ok",
+    detail: ladderViolations.length
+      ? ladderViolations
+          .slice(0, 3)
+          .map(
+            (v) =>
+              `${v.playerName} ${v.market} ${v.lowerLine}+→${v.higherLine}+ (${(v.lowerP * 100).toFixed(0)}% > ${(v.higherP * 100).toFixed(0)}%)`
+          )
+          .join("; ")
+      : "model P non-increasing on every player-market ladder",
+  });
+
+  const fairViolations = fairLadderViolations(picks);
+  checks.push({
+    id: "pricing_fair_ladder",
+    label: "Fair ladder",
+    severity: fairViolations.length ? "red" : "ok",
+    detail: fairViolations.length
+      ? fairViolations
+          .slice(0, 3)
+          .map(
+            (v) =>
+              `${v.playerName} ${v.market} fair $${v.lowerFair}@${v.lowerLine}+ > $${v.higherFair}@${v.higherLine}+`
+          )
+          .join("; ")
+      : "fair non-decreasing on every player-market ladder",
+  });
+
+  const hitGapViolations = modelHitRateGapViolations(picks, input.logsByPlayer);
+  checks.push({
+    id: "pricing_hit_rate_gap",
+    label: "Model vs L10 hit rate",
+    severity: hitGapViolations.length ? "red" : "ok",
+    detail: hitGapViolations.length
+      ? hitGapViolations
+          .slice(0, 3)
+          .map(
+            (v) =>
+              `${v.playerName} ${v.market} ${v.line}+ ${(v.probability * 100).toFixed(0)}% vs L10 ${(v.hitRateLast10 * 100).toFixed(0)}% (+${v.gapPp}pp)`
+          )
+          .join("; ")
+      : "no leg >25pp above last-10 hit rate (n≥8)",
   });
 
   const playbookTagged = picks.filter((p) =>
