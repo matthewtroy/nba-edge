@@ -537,10 +537,10 @@ export function gateMulti(
     if (
       bookieForLegs &&
       multi.type !== "q1Multi" &&
-      multi.type !== "boostSgm" &&
       (multi.type === "mainPlay" ||
         multi.type === "doubleUp" ||
         multi.type === "booster" ||
+        multi.type === "boostSgm" ||
         multi.type === "longshot")
     ) {
       const edgeBookie = bookieForLegs;

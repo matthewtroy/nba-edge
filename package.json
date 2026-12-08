@@ -27,7 +27,8 @@
     "screenshots:run44": "npm run build && tsx scripts/capture-run44-screenshots.ts",
     "screenshots:bookie-switch": "npm run build && tsx scripts/capture-bookie-switch-screenshots.ts",
     "test:watch": "vitest",
-    "verify:push": "bash scripts/pre-push-verify.sh",
+    "verify:push": "bash scripts/pre-push-verify.sh main",
+    "prepare": "husky",
     "check:tracked-data": "bash scripts/check-tracked-data.sh",
     "check:secrets": "tsx scripts/secret-scan-repo.ts",
     "vapid:generate": "tsx scripts/vapid-generate.ts",
@@ -69,6 +70,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
+    "husky": "^9.1.7",
     "vitest": "^2.1.6"
   }
 }

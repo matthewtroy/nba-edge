@@ -4,11 +4,7 @@ import { fileURLToPath } from "url";
 import { readSweepMeta } from "../lib/sweep-meta.js";
 import { formatSweepWatchdogCiWarning } from "../lib/sweep-watchdog.js";
 import type { InjuryEntry, SlateGame } from "../lib/types.js";
-import {
-  maxInjuryRecencyMs,
-  viewerInjuriesLagVsBranch,
-} from "../lib/injuries-freshness-audit.js";
-import { PAGES_DATA_BASE } from "./fetch-published-data.js";
+import { injuriesBranchLagVsOfficialReport } from "../lib/injuries-freshness-audit.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -27,7 +23,7 @@ function upcomingSlateFromDisk(now: Date): SlateGame[] {
   return JSON.parse(fs.readFileSync(slatePath, "utf8")) as SlateGame[];
 }
 
-async function injuriesViewerLagWarning(now: Date): Promise<string | null> {
+function injuriesBranchLagWarning(): string | null {
   const indexPath = path.join(outDir, "index.json");
   if (!fs.existsSync(indexPath)) return null;
   const index = JSON.parse(fs.readFileSync(indexPath, "utf8")) as { defaultDate?: string };
@@ -35,26 +31,9 @@ async function injuriesViewerLagWarning(now: Date): Promise<string | null> {
   if (!date) return null;
   const branchPath = path.join(outDir, date, "injuries.json");
   if (!fs.existsSync(branchPath)) return null;
-  const branchRows = JSON.parse(fs.readFileSync(branchPath, "utf8")) as InjuryEntry[];
-  const branchMs = maxInjuryRecencyMs(branchRows);
-  if (branchMs == null) return null;
-
-  let viewerMs: number | null = null;
-  try {
-    const res = await fetch(`${PAGES_DATA_BASE}${date}/injuries.json`, { cache: "no-store" });
-    if (res.ok) {
-      const published = (await res.json()) as InjuryEntry[];
-      viewerMs = maxInjuryRecencyMs(published);
-    }
-  } catch {
-    return null;
-  }
-  const lag = viewerInjuriesLagVsBranch({
-    viewerInjuriesMs: viewerMs,
-    branchInjuriesMs: branchMs,
-    now,
-  });
-  return lag.warn ? `injuries viewer lag: ${lag.detail}` : null;
+  const rows = JSON.parse(fs.readFileSync(branchPath, "utf8")) as InjuryEntry[];
+  const lag = injuriesBranchLagVsOfficialReport({ entries: rows });
+  return lag.warn ? `injuries branch lag: ${lag.detail}` : null;
 }
 
 const now = new Date();
@@ -69,7 +48,7 @@ if (line) {
   );
 }
 
-const lagLine = await injuriesViewerLagWarning(now);
+const lagLine = injuriesBranchLagWarning();
 if (lagLine) {
   console.log(`::warning::${lagLine}`);
 }

@@ -1,8 +1,5 @@
 import type { InjuryEntry, MultiBet, MultiNotBuilt, PickLeg, SlateGame } from "./types.js";
-import {
-  maxInjuryRecencyMs,
-  viewerInjuriesLagVsBranch,
-} from "./injuries-freshness-audit.js";
+import { injuriesBranchLagVsOfficialReport } from "./injuries-freshness-audit.js";
 import type { OddsCoverageJson } from "./odds-coverage.js";
 import type { MetaJson } from "./types.js";
 import type { PricedLegCounts } from "./odds-attach.js";
@@ -67,10 +64,6 @@ export interface PrePublishAuditInput {
     angleLegs: number;
     mainPlayBuilt: boolean;
   }[];
-  /** GitHub Pages bundle injuries max recency (viewer), when known. */
-  pagesInjuriesMaxMs?: number | null;
-  /** Data branch / disk injuries max recency for the slate. */
-  branchInjuriesMaxMs?: number | null;
 }
 
 export function playersWithDuplicateGameLogIds(
@@ -291,18 +284,11 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published",
   });
 
-  const branchMs =
-    input.branchInjuriesMaxMs ?? maxInjuryRecencyMs(injuries);
-  const viewerMs = input.pagesInjuriesMaxMs ?? null;
-  if (viewerMs != null && branchMs != null) {
-    const lag = viewerInjuriesLagVsBranch({
-      viewerInjuriesMs: viewerMs,
-      branchInjuriesMs: branchMs,
-      now,
-    });
+  if (injuries.length) {
+    const lag = injuriesBranchLagVsOfficialReport({ entries: injuries });
     checks.push({
-      id: "injuries_viewer_lag",
-      label: "Injuries live vs branch",
+      id: "injuries_branch_vs_official",
+      label: "Injuries branch vs NBA report",
       severity: lag.warn ? "warn" : "ok",
       detail: lag.detail,
     });

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")"
+if [[ "$branch" == "main" ]]; then
+  bash scripts/pre-push-verify.sh main
+fi
