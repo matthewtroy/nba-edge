@@ -1,6 +1,6 @@
 {
   "slateDate": "2026-12-09",
-  "generatedAt": "2026-12-08T05:24:21.157Z",
+  "generatedAt": "2026-12-08T06:38:27.115Z",
   "checks": [
     {
       "id": "slate",
@@ -39,16 +39,28 @@
       "detail": "2 playbook-tagged legs"
     },
     {
+      "id": "angle_rotation_gap",
+      "label": "Rotation outs vs angle tags",
+      "severity": "red",
+      "detail": "2026-12-09 rotation outs but zero angle tags: Boston Celtics@Atlanta Hawks, San Antonio Spurs@Memphis Grizzlies"
+    },
+    {
+      "id": "card_leg_price_vs_fair",
+      "label": "Card leg price vs fair",
+      "severity": "ok",
+      "detail": "every published card leg ≥ 90% of fair at build bookie"
+    },
+    {
       "id": "injuries_qdeps",
       "label": "Injuries Q-deps",
-      "severity": "warn",
-      "detail": "1 card leg(s) flagged for questionable usage"
+      "severity": "ok",
+      "detail": "no Q-usage blocks on card legs"
     },
     {
       "id": "cards_main_play",
       "label": "Main Play",
       "severity": "ok",
-      "detail": "3 legs @ Dabble $6.91"
+      "detail": "3 legs @ Neds $9.93"
     },
     {
       "id": "publish_window",
@@ -67,6 +79,12 @@
       "label": "Phone at publish",
       "severity": "ok",
       "detail": "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published"
+    },
+    {
+      "id": "injuries_branch_vs_official",
+      "label": "Injuries branch vs NBA report",
+      "severity": "ok",
+      "detail": "persist 2026-12-08T06:15:00.000Z · NBA report 2026-12-08T06:15:00.000Z"
     }
   ],
   "coverageTable": [
@@ -78,9 +96,9 @@
     },
     {
       "market": "ast",
-      "legsBefore": 137,
-      "legsAfter": 137,
-      "pricedAfter": 105
+      "legsBefore": 136,
+      "legsAfter": 136,
+      "pricedAfter": 104
     },
     {
       "market": "dd",
@@ -102,9 +120,9 @@
     },
     {
       "market": "reb",
-      "legsBefore": 165,
-      "legsAfter": 165,
-      "pricedAfter": 141
+      "legsBefore": 166,
+      "legsAfter": 166,
+      "pricedAfter": 142
     },
     {
       "market": "td",
@@ -136,8 +154,9 @@
     }
   ],
   "ciLines": [
-    "::warning::2026-12-09 pre-publish audit injuries_qdeps: 1 card leg(s) flagged for questionable usage",
+    "::error::2026-12-09 pre-publish audit angle_rotation_gap: 2026-12-09 rotation outs but zero angle tags: Boston Celtics@Atlanta Hawks, San Antonio Spurs@Memphis Grizzlies",
     "::warning::2026-12-09 pre-publish audit publish_window: closed",
-    "::error::2026-12-09 pre-publish audit odds_freshness: card odds 2026-12-08T05:01:06.147Z"
+    "::error::2026-12-09 pre-publish audit odds_freshness: card odds 2026-12-08T05:01:06.147Z",
+    "::error::2026-12-09 rotation outs but zero angle tags: Boston Celtics@Atlanta Hawks, San Antonio Spurs@Memphis Grizzlies"
   ]
 }
