@@ -161,7 +161,17 @@ export function passesAbsenceRotationGate(
   const top = isTopMinutesOnTeam(logs, ctx);
   const minSeasonGames =
     seasonTest && avg + 1e-9 >= ABSENCE_SEASON_MIN_MPG ? 2 : 3;
-  if (recent.length > 0 && recent.length < 3) return false;
+  if (recent.length > 0 && recent.length < 3) {
+    if (
+      seasonTest &&
+      top &&
+      season.length >= 5 &&
+      avg + 1e-9 >= ABSENCE_SEASON_MIN_MPG
+    ) {
+      return true;
+    }
+    return false;
+  }
   if (recent.length === 0) {
     if (season.length >= 1 && season.length < minSeasonGames && seasonTest && top) {
       return avg + 1e-9 >= ABSENCE_ROTATION_MIN_MPG;

@@ -105,6 +105,26 @@ describe("4 Dec absence rotation", () => {
     const mates = [log({ gameId: "c", date: "2026-12-02", minutes: 30, teamId: "t" })];
     expect(passesAbsenceRotationGate(thin, { teamId: "t", teammateLogs: [mates] })).toBe(false);
 
+    const twoRecentStrongSeason = [
+      ...Array.from({ length: 7 }, (_, i) =>
+        log({
+          gameId: `s${i}`,
+          date: `2026-11-${String(3 + i).padStart(2, "0")}`,
+          minutes: 28,
+          started: true,
+          teamId: "t",
+        })
+      ),
+      log({ gameId: "r1", date: "2026-11-28", minutes: 32, started: true, teamId: "t" }),
+      log({ gameId: "r2", date: "2026-12-01", minutes: 30, started: true, teamId: "t" }),
+    ];
+    expect(
+      passesAbsenceRotationGate(twoRecentStrongSeason, {
+        teamId: "t",
+        teammateLogs: [mates],
+      })
+    ).toBe(true);
+
     const seasonLong = Array.from({ length: 8 }, (_, i) =>
       log({
         gameId: `s${i}`,

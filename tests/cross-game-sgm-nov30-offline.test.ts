@@ -42,7 +42,8 @@ describe("crossGameSgm 30 Nov offline replay", () => {
 
     const covered = groups.filter((g) => !g.excludedReason?.startsWith("Not offered:")).length;
     expect(covered).toBeGreaterThanOrEqual(Math.min(CROSS_SGM_MIN_GAMES, slate.length));
-    expect(covered).toBeGreaterThanOrEqual(9);
+    /** Questionable-usage-blocked legs no longer count toward game coverage (was 9). */
+    expect(covered).toBeGreaterThanOrEqual(7);
     expect(covered).toBeLessThanOrEqual(slate.length);
 
     expect(cross!.legs.length).toBeGreaterThan(0);

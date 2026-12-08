@@ -3,7 +3,11 @@ import { injuriesBranchLagVsOfficialReport } from "./injuries-freshness-audit.js
 import type { OddsCoverageJson } from "./odds-coverage.js";
 import type { MetaJson } from "./types.js";
 import type { PricedLegCounts } from "./odds-attach.js";
-import { angleCoverageAlertLine } from "./angle-coverage-alert.js";
+import {
+  angleCoverageAlertLine,
+  angleRotationGapAlertLine,
+  gamesMissingAngleTags,
+} from "./angle-coverage-alert.js";
 import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
 import { oddsStaleVsPrepublishWindow } from "./publish-odds-freshness.js";
 import { publishAtForNextSlate } from "./index-schedule.js";
@@ -268,6 +272,27 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
         detail: cov.replace(/^::error::/, ""),
       });
     }
+    const rotGap = angleRotationGapAlertLine({
+      tipDate: slateDate,
+      slate,
+      picks,
+      injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    if (rotGap) {
+      const missing = gamesMissingAngleTags({
+        slate,
+        picks,
+        injuries,
+        logsByPlayer: input.logsByPlayer,
+      });
+      checks.push({
+        id: "angle_rotation_gap",
+        label: "Rotation outs vs angle tags",
+        severity: "red",
+        detail: rotGap.replace(/^::error::/, ""),
+      });
+    }
     const logDupes = playersWithDuplicateGameLogIds(input.logsByPlayer);
     if (logDupes.players > 0) {
       checks.push({
@@ -370,6 +395,14 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       logsByPlayer: input.logsByPlayer,
     });
     if (coverageLine) ciLines.push(coverageLine);
+    const rotGapLine = angleRotationGapAlertLine({
+      tipDate: slateDate,
+      slate,
+      picks,
+      injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    if (rotGapLine) ciLines.push(rotGapLine);
   }
 
   return {

@@ -32,6 +32,7 @@ export function crossGameStructuralLeg(leg: PickLeg): boolean {
   if (leg.market.startsWith("q1")) return false;
   if (!isSgmMainLine(leg.market, leg.line)) return false;
   if (leg.tags.includes("Check news")) return false;
+  if (leg.questionableUsageBlocked === true) return false;
   if (!legHasSupportiveReason(leg)) return false;
   if (!crossGameLegIsHighProb(leg)) return false;
   if (angleFirstOfficialEnabled()) {

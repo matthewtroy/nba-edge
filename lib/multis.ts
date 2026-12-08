@@ -739,9 +739,20 @@ function mainPlayLegNeed(): { min: number; max: number } {
   return { min: PLAYBOOK_MAIN_LEGS_MIN, max: PLAYBOOK_MAIN_LEGS_MAX };
 }
 
+function mainPlayScoringMarket(market: string): boolean {
+  const core = market.startsWith("q1") ? market.slice(2) : market;
+  return core === "pts" || core === "3pm";
+}
+
+/** Same game + team: at most one pts/3pm scorer leg. */
+function sameTeamMainPlayScorersCompete(a: PickLeg, b: PickLeg): boolean {
+  if (a.gameId !== b.gameId || a.team !== b.team) return false;
+  return mainPlayScoringMarket(a.market) && mainPlayScoringMarket(b.market);
+}
+
 /**
  * Main Play pairing:
- * - slate ≤2 games: max 2 non-competing legs per game
+ * - slate ≤2 games: max 2 non-competing legs per game, one scorer per team
  * - slate 3+ games: max 1 leg per team
  */
 function canAddMainPlayLeg(
@@ -749,6 +760,9 @@ function canAddMainPlayLeg(
   leg: PickLeg,
   slateSize: number
 ): boolean {
+  for (const mate of chosen) {
+    if (sameTeamMainPlayScorersCompete(mate, leg)) return false;
+  }
   if (slateSize > 0 && slateSize <= 2) {
     const mates = chosen.filter((p) => p.gameId === leg.gameId);
     if (mates.length >= 2) return false;
@@ -757,7 +771,6 @@ function canAddMainPlayLeg(
     }
     return true;
   }
-  if (chosen.some((p) => p.team === leg.team)) return false;
   for (const mate of chosen.filter((p) => p.gameId === leg.gameId)) {
     if (sameGameLegsCompete(mate, leg)) return false;
   }

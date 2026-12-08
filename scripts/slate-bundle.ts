@@ -63,7 +63,10 @@ import {
   shouldFreezeOfficialSlatePicks,
 } from "../lib/official-slate-freeze.js";
 import { buildPitLogsMap } from "../lib/point-in-time-audit.js";
-import { angleCoverageAlertLine } from "../lib/angle-coverage-alert.js";
+import {
+  angleCoverageAlertLine,
+  angleRotationGapAlertLine,
+} from "../lib/angle-coverage-alert.js";
 import {
   prePublishAuditBlocksPublish,
   runPrePublishAudit,
@@ -629,6 +632,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
       logsByPlayer,
     });
     if (coverageLine) console.error(coverageLine);
+    const rotGapLine = angleRotationGapAlertLine({
+      tipDate,
+      slate: input.slate,
+      picks: picksOut,
+      injuries,
+      logsByPlayer,
+    });
+    if (rotGapLine) console.error(rotGapLine);
   }
 
   const playbookTagged = picksOut.filter((p) =>

@@ -461,6 +461,42 @@ function teammateLogsFor(
   return mates;
 }
 
+function absentQualifiesFlatLongTermOut(
+  absentLogs: PlayerGameLog[],
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  rosterIds: string[],
+  slateDate?: string
+): boolean {
+  const missed = absentMissedGames(absentLogs, logsByPlayer, rosterIds);
+  if (missed >= LONG_ABSENCE_MISSED_GAMES) return true;
+  const played = logsForModelRates(absentLogs);
+  const last = played
+    .map((g) => g.date.slice(0, 10))
+    .filter(Boolean)
+    .sort()
+    .pop();
+  if (!last || !slateDate) return false;
+  const gapDays =
+    (Date.parse(slateDate.slice(0, 10)) - Date.parse(last)) / (24 * 60 * 60 * 1000);
+  return gapDays >= 14 && missed >= 6;
+}
+
+function teammateLogsForRoster(
+  playerId: string,
+  teamId: string,
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  rosterIds: string[]
+): PlayerGameLog[][] {
+  const mates: PlayerGameLog[][] = [];
+  for (const id of rosterIds) {
+    if (id === playerId) continue;
+    const logs = logsByPlayer.get(id) ?? [];
+    const onTeam = logs.filter((g) => !g.teamId || g.teamId === teamId);
+    if (onTeam.some((g) => g.minutes >= 1)) mates.push(onTeam);
+  }
+  return mates;
+}
+
 export type RankedAbsence = {
   injury: InjuryEntry;
   score: number;
@@ -791,6 +827,10 @@ export function statMatchedAngles(input: {
   absentMins?: number;
   /** Games with the absent player. A short with-sample is not an angle. */
   withSample?: number;
+  /** Usual minutes for the absentee on this team (gates flat long-term outs). */
+  absentUsualMinutes?: number;
+  /** PIT has no with-sample for a rotation-level long-term out. */
+  allowFlatLongTermOut?: boolean;
 }): StatMatchedAngle[] {
   const headlineFor = (stat: HeadlineStat) =>
     formatHeadlineAbsence({
@@ -835,6 +875,24 @@ export function statMatchedAngles(input: {
     if ((input.withSample ?? 0) > 0) return [];
     const stat = headlineAbsenceMarket(input.headline);
     if (!stat) return [];
+    if (absenceHeadlineIsFlat(input.headline)) {
+      const play = stat === "reb" ? "R2" : stat === "ast" ? "R4" : "R1";
+      const usageAngle = keep({ play, market: stat, headline: input.headline });
+      if (usageAngle) return [usageAngle];
+      if (stat !== "pts" && stat !== "3pm") return [];
+      if (!input.allowFlatLongTermOut) return [];
+      const minsQuoted = input.headline.match(/, (\d+(?:\.\d+)?) min\b/);
+      const mins = minsQuoted
+        ? Number(minsQuoted[1])
+        : meanStat(input.without, "minutes");
+      if (
+        mins + 1e-9 >= T.minBeneficiaryMinutesWithout &&
+        input.without.length >= LIFT_SAMPLE_MIN
+      ) {
+        return [{ play, market: stat, headline: input.headline }];
+      }
+      return [];
+    }
     const angle = keep({ play: "R1", market: stat, headline: input.headline });
     return angle ? [angle] : [];
   }
@@ -1387,6 +1445,15 @@ export function detectEngineAbsenceSituations(input: {
       };
       const absentUsageShare = seasonUsageShare(absentLogs, rotationCtx);
       const highUsage = absentPlayerHighUsage(absentLogs, rotationCtx);
+      const slateUsageShare = seasonUsageShare(absentLogs, {
+        teamId,
+        teammateLogs: teammateLogsForRoster(
+          ranked.injury.playerId,
+          teamId,
+          input.logsByPlayer,
+          rosterIds
+        ),
+      });
       const angles = statMatchedAngles({
         lifts: ranked.lifts,
         headline: ranked.headline,
@@ -1397,6 +1464,19 @@ export function detectEngineAbsenceSituations(input: {
         absentRebPerMin: absentRates?.reb,
         absentMins,
         withSample: ranked.withGames.length,
+        absentUsualMinutes: usualMinutes(logsForModelRates(absentLogs)),
+        allowFlatLongTermOut:
+          ranked.withGames.length === 0 &&
+          passesAbsenceRotationGate(absentLogs, rotationCtx) &&
+          usualMinutes(logsForModelRates(absentLogs)) + 1e-9 >= 20 &&
+          absentQualifiesFlatLongTermOut(
+            absentLogs,
+            input.logsByPlayer,
+            rosterIds,
+            input.slateDate
+          ) &&
+          (slateUsageShare + 1e-9 >= CO_ABSENT_MIN_USAGE_SHARE ||
+            absentPlayerHighUsage(absentLogs, rotationCtx)),
       }).filter((angle) => {
         if (highUsage) return true;
         if (lowUsageMinutesAngle(angle.market, ranked.without, baseline)) return true;

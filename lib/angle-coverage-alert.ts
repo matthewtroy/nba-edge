@@ -74,7 +74,23 @@ function gameIdForTeam(team: string, slate: SlateGame[]): string | undefined {
   return undefined;
 }
 
-/** Games with ≥1 angle-tagged leg (playbook absence plays). */
+const ABSENCE_ANGLE_PLAY = /^playbook:R[1-4]$/;
+
+function isAbsenceAngleTaggedLeg(leg: PickLeg): boolean {
+  return (leg.tags ?? []).some((t) => ABSENCE_ANGLE_PLAY.test(t));
+}
+
+/** Games with ≥1 absence-angle leg (playbook R1–R4). */
+export function absenceAngleTaggedLegsByGame(picks: PickLeg[]): Map<string, number> {
+  const byGame = new Map<string, number>();
+  for (const leg of picks) {
+    if (!isAbsenceAngleTaggedLeg(leg)) continue;
+    byGame.set(leg.gameId, (byGame.get(leg.gameId) ?? 0) + 1);
+  }
+  return byGame;
+}
+
+/** Games with ≥1 angle-tagged leg (any playbook tag). */
 export function angleTaggedLegsByGame(picks: PickLeg[]): Map<string, number> {
   const byGame = new Map<string, number>();
   for (const leg of picks) {
@@ -83,6 +99,34 @@ export function angleTaggedLegsByGame(picks: PickLeg[]): Map<string, number> {
     byGame.set(leg.gameId, (byGame.get(leg.gameId) ?? 0) + 1);
   }
   return byGame;
+}
+
+/** Games with rotation outs but no playbook-tagged legs. */
+export function gamesMissingAngleTags(input: {
+  slate: SlateGame[];
+  picks: PickLeg[];
+  injuries: InjuryEntry[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+}): SlateGame[] {
+  const tagged = absenceAngleTaggedLegsByGame(input.picks);
+  return input.slate.filter(
+    (g) =>
+      (tagged.get(g.id) ?? 0) === 0 &&
+      gameHasRotationOut(g, input.injuries, input.picks, input.logsByPlayer)
+  );
+}
+
+export function angleRotationGapAlertLine(input: {
+  tipDate: string;
+  slate: SlateGame[];
+  picks: PickLeg[];
+  injuries: InjuryEntry[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+}): string | null {
+  const missing = gamesMissingAngleTags(input);
+  if (!missing.length) return null;
+  const labels = missing.map((g) => `${g.awayTeam}@${g.homeTeam}`).join(", ");
+  return `::error::${input.tipDate} rotation outs but zero angle tags: ${labels}`;
 }
 
 /**
