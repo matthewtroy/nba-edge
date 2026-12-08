@@ -1,15 +1,33 @@
 {
-  "bets": [],
+  "bets": [
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "5104157-pts-32"
+      ],
+      "combinedProbability": 0.641,
+      "combinedFairPrice": 1.56,
+      "combinedTakeAt": 1.68,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.1,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.1,
+      "bookieTotals": {
+        "Sportsbet": 2.1,
+        "TABtouch": 2.18,
+        "PointsBet": 2,
+        "Unibet": 2.17
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
+    }
+  ],
   "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after 1-per-team and rung gates (most at : 0)."
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+      "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
     },
     {
       "type": "booster",
@@ -19,7 +37,7 @@
     {
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Sportsbet: BOS @ ATL, SAS @ MEM"
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: BOS @ ATL"
     },
     {
       "type": "boostSgm",
@@ -34,7 +52,7 @@
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 22 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 19 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }

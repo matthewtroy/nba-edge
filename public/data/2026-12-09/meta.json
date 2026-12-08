@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T05:02:09.308Z",
+  "lastUpdated": "2026-12-08T05:08:06.801Z",
   "oddsLastPulled": "2026-12-08T05:01:06.147Z",
   "sources": {
     "espn": "ok",
@@ -23,30 +23,29 @@
     "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
+    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 24%",
     "Dyson Daniels q1pts 3+: last-10 Q1 0% vs model 39%",
     "Dyson Daniels q1pts 5+: last-10 Q1 0% vs model 22%",
     "Dyson Daniels q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Jalen Johnson q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Johnson q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Onyeka Okongwu q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Onyeka Okongwu q1ast 1+: last-10 Q1 0% vs model 24%",
     "Nickeil Alexander-Walker q1pts 3+: last-10 Q1 0% vs model 39%",
     "Nickeil Alexander-Walker q1pts 5+: last-10 Q1 0% vs model 22%",
     "Nickeil Alexander-Walker q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Cedric Coward q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Cedric Coward q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Kris Murray q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Kris Murray q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jalen Johnson q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Johnson q1ast 1+: last-10 Q1 0% vs model 24%",
     "Ty Jerome q1pts 3+: last-10 Q1 0% vs model 39%",
     "Ty Jerome q1pts 5+: last-10 Q1 0% vs model 22%",
     "Ty Jerome q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Cam Spencer q1pts 3+: last-10 Q1 0% vs model 39%",
-    "Cam Spencer q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Cam Spencer q1ast 1+: last-10 Q1 0% vs model 39%"
+    "Cedric Coward q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Cedric Coward q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jaylen Wells q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jaylen Wells q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Kris Murray q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Kris Murray q1ast 1+: last-10 Q1 0% vs model 24%"
   ],
-  "modelSanityChecked": 1,
+  "modelSanityChecked": 25,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 69,
+  "formGuardExcludedCount": 126,
   "gameOddsPriceAge": {
     "401937079": "Prices from 4:01 pm",
     "401937080": "Prices from 4:01 pm"
@@ -62,36 +61,36 @@
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 196,
-      "priced": 179
+      "total": 407,
+      "priced": 382
     },
     "reb": {
-      "total": 90,
-      "priced": 79
+      "total": 195,
+      "priced": 166
     },
     "ast": {
-      "total": 60,
-      "priced": 52
+      "total": 130,
+      "priced": 111
+    },
+    "3pm": {
+      "total": 98,
+      "priced": 84
     },
     "q1reb": {
-      "total": 12,
+      "total": 25,
       "priced": 0
     },
     "dd": {
-      "total": 6,
-      "priced": 6
-    },
-    "3pm": {
-      "total": 58,
-      "priced": 40
+      "total": 12,
+      "priced": 12
     },
     "td": {
-      "total": 1,
-      "priced": 1
+      "total": 2,
+      "priced": 2
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-08T05:02:09.345Z",
+    "ranAt": "2026-12-08T05:08:06.843Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
