@@ -1,7 +1,10 @@
 import type { InjuryEntry, PickLeg, SlateGame } from "../types.js";
 import type { PlayerGameLog } from "../types.js";
 import type { GameLogCacheFile } from "../game-log-cache.js";
-import { enforceMonotonicModelProbabilities } from "../model-probability-ladder.js";
+import {
+  enforceMonotonicModelProbabilities,
+  reapplyLastTenSanityOnPickLegs,
+} from "../model-probability-ladder.js";
 import { applyStarterReplacedRules } from "./starter-replaced.js";
 import { applyOpponentSizeRules } from "./opponent-size.js";
 import { applyBookieDisagreementRules } from "./bookie-disagreement.js";
@@ -42,6 +45,7 @@ export function applyLegRules(input: LegRulesInput): void {
   applyBookieDisagreementRules(input.picks);
   applyReturningTeammateExclusions(input.picks);
   enforceMonotonicModelProbabilities(input.picks, { syncFair: true });
+  reapplyLastTenSanityOnPickLegs(input.picks, input.logsByPlayer);
 }
 
 export {

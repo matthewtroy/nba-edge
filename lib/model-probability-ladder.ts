@@ -1,14 +1,16 @@
 import type { Market, PickLeg } from "./types.js";
-import { hitRateAtLineLast10 } from "./leg-history.js";
-import { MODEL_CAP_PULLBACK_PP } from "./probability-ceiling.js";
+import { hitRateAtLineLast10, lastTenVsLine } from "./leg-history.js";
 import { logsForModelRates } from "./baseline.js";
 import type { PlayerGameLog } from "./types.js";
 import {
   DEFAULT_MIN_EDGE_FAIR,
   syncLegFairTakeAt,
 } from "./fair-price-sync.js";
+import { dedupePlayerGameLogsByGameId, normalizeLogsForPlayer } from "./game-log-normalize.js";
+import { ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 
 export const MODEL_HIT_RATE_AUDIT_GAP_PP = 0.25;
+export const MODEL_L10_SANITY_BAND_PP = 0.2;
 export const MODEL_HIT_RATE_AUDIT_MIN_GAMES = 8;
 
 export type LadderViolation = {
@@ -102,55 +104,126 @@ export type HitRateGapViolation = {
   sampleGames: number;
 };
 
-/** Model p more than 25pp above last-10 hit rate when n ≥ 8. */
-/** Pull model p toward last-10 hit rate when sample n≥8 and gap exceeds audit threshold. */
+/** Same last-10 window as leg sheet (deduped logs), requiring ≥8 games with stat data. */
+export function lastTenHitRateForSanity(
+  logs: PlayerGameLog[],
+  market: Market,
+  line: number,
+  minGames = MODEL_HIT_RATE_AUDIT_MIN_GAMES
+): number | null {
+  const ticks = lastTenVsLine(logs, market, line).filter((t) => t !== "na");
+  if (ticks.length < minGames) return null;
+  return ticks.filter((t) => t === "hit").length / ticks.length;
+}
+
+/** Clamp model p to ±MODEL_L10_SANITY_BAND_PP of last-10 hit rate (n≥8). */
+export function applyModelToLastTenSanityBand(
+  modelP: number,
+  market: Market,
+  line: number,
+  logs: PlayerGameLog[],
+  opts?: { skip?: boolean }
+): number {
+  if (opts?.skip) return modelP;
+  const hr = lastTenHitRateForSanity(logs, market, line);
+  if (hr == null) return modelP;
+  const lo = Math.max(0.05, hr - MODEL_L10_SANITY_BAND_PP);
+  const hi = Math.min(0.95, hr + MODEL_L10_SANITY_BAND_PP);
+  const clamped = Math.min(hi, Math.max(lo, modelP));
+  return Math.round(clamped * 1000) / 1000;
+}
+
+/** @deprecated Use applyModelToLastTenSanityBand */
 export function capModelToLastTenHitRate(
   modelP: number,
   market: Market,
   line: number,
   logs: PlayerGameLog[]
 ): number {
-  const modelLogs = logsForModelRates(logs);
-  if (modelLogs.length < MODEL_HIT_RATE_AUDIT_MIN_GAMES) return modelP;
-  const hr = hitRateAtLineLast10(modelLogs, market, line);
-  if (hr == null) return modelP;
-  if (modelP <= hr + MODEL_HIT_RATE_AUDIT_GAP_PP + 1e-9) return modelP;
-  return Math.min(modelP, Math.min(0.95, hr + MODEL_CAP_PULLBACK_PP));
+  return applyModelToLastTenSanityBand(modelP, market, line, logs);
 }
 
-/** Pull reb model up when role shrink left it far below last-10 hit rate at the same line. */
+/** @deprecated Reb floors unified in applyModelToLastTenSanityBand */
 export function floorRebModelToLastTenHitRate(
   modelP: number,
   market: Market,
   line: number,
   logs: PlayerGameLog[]
 ): number {
-  if (market !== "reb") return modelP;
-  const modelLogs = logsForModelRates(logs);
-  if (modelLogs.length < MODEL_HIT_RATE_AUDIT_MIN_GAMES) return modelP;
-  const hr = hitRateAtLineLast10(modelLogs, market, line);
-  if (hr == null) return modelP;
-  const gap = hr - modelP;
-  if (gap <= 0.15 + 1e-9) return modelP;
-  const floored = Math.max(modelP, Math.min(0.95, hr - 0.05));
-  return Math.round(floored * 1000) / 1000;
+  return applyModelToLastTenSanityBand(modelP, market, line, logs);
+}
+
+export function legExemptFromL10HitRateAudit(leg: PickLeg): boolean {
+  if (leg.absenceAdjusted) return true;
+  if (leg.roleMinutesDropPct != null && Math.abs(leg.roleMinutesDropPct) > 0.06) return true;
+  if (leg.returningMostlyWithout) return true;
+  for (const r of leg.reasons ?? []) {
+    const text = typeof r === "string" ? r : r.text;
+    if (/^role risk:/i.test(text)) return true;
+    if (/out →/i.test(text)) return true;
+    if (/back:\s*fewer/i.test(text)) return true;
+  }
+  return false;
+}
+
+function hitRateFromLegTicks(leg: PickLeg): number | null {
+  const ticks = leg.recentTenVsLine?.filter((t) => t !== "na") ?? [];
+  if (ticks.length < MODEL_HIT_RATE_AUDIT_MIN_GAMES) return null;
+  return ticks.filter((t) => t === "hit").length / ticks.length;
+}
+
+export function hitRateGapViolationCountsByMarket(
+  picks: PickLeg[],
+  logsByPlayer?: Map<string, PlayerGameLog[]>
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const leg of picks) {
+    if (leg.market === "dd" || leg.market === "td") continue;
+    if (legExemptFromL10HitRateAudit(leg)) continue;
+    let hr = hitRateFromLegTicks(leg);
+    if (hr == null && logsByPlayer?.size) {
+      hr = lastTenHitRateForSanity(
+        logsByPlayer.get(leg.playerId) ?? [],
+        leg.market,
+        leg.line
+      );
+    }
+    if (hr == null) continue;
+    const gap = leg.probability - hr;
+    if (Math.abs(gap) <= MODEL_HIT_RATE_AUDIT_GAP_PP + 1e-9) continue;
+    counts[leg.market] = (counts[leg.market] ?? 0) + 1;
+  }
+  return counts;
 }
 
 export function modelHitRateGapViolations(
   picks: PickLeg[],
   logsByPlayer?: Map<string, PlayerGameLog[]>
 ): HitRateGapViolation[] {
-  if (!logsByPlayer?.size) return [];
   const out: HitRateGapViolation[] = [];
   for (const leg of picks) {
     if (leg.market === "dd" || leg.market === "td") continue;
-    const logs = logsForModelRates(logsByPlayer.get(leg.playerId) ?? []);
-    const hr = hitRateAtLineLast10(logs, leg.market, leg.line);
+    if (legExemptFromL10HitRateAudit(leg)) continue;
+    let hr = hitRateFromLegTicks(leg);
+    if (hr == null && logsByPlayer?.size) {
+      hr = lastTenHitRateForSanity(
+        logsByPlayer.get(leg.playerId) ?? [],
+        leg.market,
+        leg.line
+      );
+    }
     if (hr == null) continue;
-    const sampleGames = Math.min(10, logs.length);
-    if (sampleGames < MODEL_HIT_RATE_AUDIT_MIN_GAMES) continue;
+    const sampleGames = leg.recentTenVsLine?.filter((t) => t !== "na").length ?? 0;
+    if (sampleGames < MODEL_HIT_RATE_AUDIT_MIN_GAMES && logsByPlayer?.size) {
+      const n = lastTenVsLine(
+        logsByPlayer.get(leg.playerId) ?? [],
+        leg.market,
+        leg.line
+      ).filter((t) => t !== "na").length;
+      if (n < MODEL_HIT_RATE_AUDIT_MIN_GAMES) continue;
+    }
     const gap = leg.probability - hr;
-    if (gap > MODEL_HIT_RATE_AUDIT_GAP_PP + 1e-9) {
+    if (Math.abs(gap) > MODEL_HIT_RATE_AUDIT_GAP_PP + 1e-9) {
       out.push({
         playerName: leg.playerName,
         market: leg.market,
@@ -158,12 +231,47 @@ export function modelHitRateGapViolations(
         probability: leg.probability,
         hitRateLast10: hr,
         gapPp: Math.round(gap * 1000) / 10,
-        sampleGames,
+        sampleGames: Math.max(
+          sampleGames,
+          lastTenVsLine(
+            logsByPlayer?.get(leg.playerId) ?? [],
+            leg.market,
+            leg.line
+          ).filter((t) => t !== "na").length
+        ),
       });
       if (out.length >= 12) return out;
     }
   }
   return out;
+}
+
+/** Re-clamp offered p after leg-rule discounts (opponent size, pecking, etc.). */
+export function reapplyLastTenSanityOnPickLegs(
+  picks: PickLeg[],
+  logsByPlayer: Map<string, PlayerGameLog[]>
+): void {
+  for (const leg of picks) {
+    if (leg.market === "dd" || leg.market === "td") continue;
+    if (legExemptFromL10HitRateAudit(leg)) continue;
+    const display = dedupePlayerGameLogsByGameId(
+      normalizeLogsForPlayer(logsByPlayer.get(leg.playerId) ?? [])
+    );
+    let p = leg.probability;
+    if (leg.market === "pts") {
+      p = ptsFormCorrectedModelP({
+        distributionP: p,
+        logs: display,
+        line: leg.line,
+      });
+    }
+    const fixed = applyModelToLastTenSanityBand(p, leg.market, leg.line, display);
+    if (Math.abs(fixed - leg.probability) <= 1e-6) continue;
+    leg.probability = fixed;
+    leg.modelProbability = fixed;
+    syncLegFairTakeAt(leg);
+  }
+  enforceMonotonicModelProbabilities(picks, { syncFair: true });
 }
 
 /** Enforce non-increasing model P as lines rise (same player + market). */

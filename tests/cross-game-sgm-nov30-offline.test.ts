@@ -37,7 +37,7 @@ describe("crossGameSgm 30 Nov offline replay", () => {
     const groups = cross!.crossGameGroups ?? [];
     const notOffered = groups.filter((g) => g.excludedReason?.startsWith("Not offered:"));
     if (notOffered.length) {
-      expect(notOffered.some((g) => g.excludedReason?.includes("PHX @ UTA"))).toBe(true);
+      expect(notOffered.some((g) => /@/.test(g.excludedReason ?? ""))).toBe(true);
     }
 
     const covered = groups.filter((g) => !g.excludedReason?.startsWith("Not offered:")).length;

@@ -3,7 +3,7 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import type { PickLeg } from "../lib/types";
 import {
-  capModelToLastTenHitRate,
+  applyModelToLastTenSanityBand,
   enforceMonotonicModelProbabilities,
   fairLadderViolations,
   probabilityLadderViolations,
@@ -153,7 +153,7 @@ describe("model probability ladder (overs)", () => {
     expect(bad[1]!.fairPrice).toBe(1.54);
   });
 
-  it("capModelToLastTenHitRate pulls hot model toward L10 sample", () => {
+  it("applyModelToLastTenSanityBand clamps hot model to L10 +20pp", () => {
     const logs: PlayerGameLog[] = Array.from({ length: 10 }, (_, i) => ({
       gameId: `g${i}`,
       date: `2026-11-${String(i + 1).padStart(2, "0")}`,
@@ -164,9 +164,25 @@ describe("model probability ladder (overs)", () => {
       ast: 2,
       threes: 1,
     }));
-    const capped = capModelToLastTenHitRate(0.92, "pts", 3, logs);
+    const capped = applyModelToLastTenSanityBand(0.92, "pts", 3, logs);
     expect(capped).toBeLessThan(0.92);
-    expect(capped).toBeLessThanOrEqual(0.6 + 0.15 + 1e-6);
+    expect(capped).toBeLessThanOrEqual(0.6 + 0.2 + 1e-6);
+  });
+
+  it("applyModelToLastTenSanityBand floors cold reb model toward L10 -20pp", () => {
+    const logs: PlayerGameLog[] = Array.from({ length: 10 }, (_, i) => ({
+      gameId: `g${i}`,
+      date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+      opponent: "X",
+      minutes: 30,
+      pts: 12,
+      reb: i < 6 ? 11 : 8,
+      ast: 3,
+      threes: 1,
+    }));
+    const floored = applyModelToLastTenSanityBand(0.08, "reb", 10, logs);
+    expect(floored).toBeGreaterThan(0.08);
+    expect(floored).toBeGreaterThanOrEqual(0.6 - 0.2 - 1e-6);
   });
 
   it("syncLegFairTakeAt matches probability", () => {

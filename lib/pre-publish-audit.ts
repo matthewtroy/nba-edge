@@ -245,7 +245,7 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
               `${v.playerName} ${v.market} ${v.line}+ ${(v.probability * 100).toFixed(0)}% vs L10 ${(v.hitRateLast10 * 100).toFixed(0)}% (+${v.gapPp}pp)`
           )
           .join("; ")
-      : "no leg >25pp above last-10 hit rate (n≥8)",
+      : "no leg >25pp from last-10 hit rate (n≥8, unflagged)",
   });
 
   const playbookTagged = picks.filter((p) =>

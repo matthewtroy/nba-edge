@@ -23,7 +23,7 @@ import { applyContextAdjustments } from "../lib/context.js";
 import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
 import { buildLegsForPlayer, fairAndTakeAt } from "../lib/pricing.js";
 import {
-  capModelToLastTenHitRate,
+  applyModelToLastTenSanityBand,
   enforceMonotonicModelProbabilities,
 } from "../lib/model-probability-ladder.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
@@ -702,7 +702,9 @@ export function runModel(input: ModelRunInput): {
           if (!stat) continue;
           const mixed = r1RateOverProbability(stat.stat, leg.line, stat.perMinute, r1.projectedMinutes);
           let rounded = Math.round(mixed * 1000) / 1000;
-          rounded = capModelToLastTenHitRate(rounded, leg.market, leg.line, p.gameLogs);
+          rounded = applyModelToLastTenSanityBand(rounded, leg.market, leg.line, p.gameLogs, {
+            skip: true,
+          });
           leg.probability = rounded;
           leg.modelProbability = rounded;
           leg.preBlendModelProbability = rounded;

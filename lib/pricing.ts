@@ -48,10 +48,10 @@ import {
   type PlayerReturnContext,
 } from "./returning-teammate.js";
 import {
-  capModelToLastTenHitRate,
-  floorRebModelToLastTenHitRate,
+  applyModelToLastTenSanityBand,
   enforceMonotonicModelProbabilities,
 } from "./model-probability-ladder.js";
+import { skipL10SanityBandFromPricingCtx } from "./l10-sanity-exempt.js";
 import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 import { applyMarketPlattCalibration } from "./market-probability-calibrate.js";
 import {
@@ -172,6 +172,11 @@ export function buildLegsForPlayer(
   const seasonAvg = avgFrom(modelLogs);
   const lastFiveAvg = avgFrom(modelLogs.slice(0, 5));
 
+  const skipL10Sanity = skipL10SanityBandFromPricingCtx({
+    reasons: ctx.reasons,
+    returnContext: ctx.returnContext,
+  });
+
   const pricedByMarket = new Map<string, PricedRung[]>();
   if (ctx.bestOdds) {
     for (const [key, val] of ctx.bestOdds) {
@@ -235,6 +240,9 @@ export function buildLegsForPlayer(
     for (const { line, distributionP } of sorted) {
       let modelP = distributionModelP(market, line, distributionP);
       if (milestone) {
+        modelP = applyModelToLastTenSanityBand(modelP, market, line, displayLogs, {
+          skip: skipL10Sanity,
+        });
         out.set(line, Math.min(PROBABILITY_CAP, Math.max(0, modelP)));
         continue;
       }
@@ -269,13 +277,9 @@ export function buildLegsForPlayer(
       for (const { line } of sorted) {
         out.set(
           line,
-          capModelToLastTenHitRate(out.get(line) ?? 0, market, line, ctx.logs)
-        );
-      }
-      for (const { line } of sorted) {
-        out.set(
-          line,
-          floorRebModelToLastTenHitRate(out.get(line) ?? 0, market, line, ctx.logs)
+          applyModelToLastTenSanityBand(out.get(line) ?? 0, market, line, displayLogs, {
+            skip: skipL10Sanity,
+          })
         );
       }
       let prevHit = 1;
@@ -384,7 +388,12 @@ export function buildLegsForPlayer(
     const modelCapped = capped.capped;
 
     const blended = marketP != null ? blendProbability(modelP, marketP) : modelP;
-    const finalP = Math.min(PROBABILITY_CAP, blended);
+    let finalP = Math.min(PROBABILITY_CAP, blended);
+    if (!milestone) {
+      finalP = applyModelToLastTenSanityBand(finalP, market, line, displayLogs, {
+        skip: skipL10Sanity,
+      });
+    }
     if (!milestone && finalP < 0.05) return;
     if (milestone && finalP < 0.01 && !book) return;
 
@@ -561,8 +570,20 @@ export function buildLegsForPlayer(
   }
 
   const comboMeans = { pts: means.pts, reb: means.reb, ast: means.ast };
-  const pDd = probDoubleDouble(comboMeans);
-  const pTd = probTripleDouble(comboMeans);
+  const pDd = applyModelToLastTenSanityBand(
+    probDoubleDouble(comboMeans),
+    "dd",
+    1,
+    displayLogs,
+    { skip: skipL10Sanity }
+  );
+  const pTd = applyModelToLastTenSanityBand(
+    probTripleDouble(comboMeans),
+    "td",
+    1,
+    displayLogs,
+    { skip: skipL10Sanity }
+  );
   const ddQuoted =
     ctx.bestOdds?.has(legOddsLookupKey(ctx.playerName, "dd", 1)) ||
     ctx.bestOdds?.has(`${normalizePlayerName(ctx.playerName)}|dd|1`);
