@@ -9,7 +9,7 @@
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
     },
     {
       "type": "booster",
@@ -29,12 +29,12 @@
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
     },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 2–6) · 19 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 22 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }
