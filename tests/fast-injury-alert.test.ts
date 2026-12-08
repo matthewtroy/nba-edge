@@ -49,7 +49,7 @@ describe("formatFastInjuryAlertBody", () => {
       contingent,
       cardAffected: true,
     });
-    expect(body).toContain("Giannis → DOUBTFUL");
+    expect(body).toContain("Antetokounmpo → DOUBTFUL");
     expect(body).toContain("Beneficiaries:");
     expect(body).toContain("Contingent plays:");
     expect(body).toContain("Card affected");

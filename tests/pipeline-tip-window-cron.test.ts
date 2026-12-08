@@ -34,13 +34,20 @@ describe("pipeline tip-window sweep crons", () => {
     expect(mode.skip_odds).toBe("1");
   });
 
-  it("injury sweep piggyback step is not build-gated", () => {
-    expect(yml).toMatch(/- name: Injury sweep \(piggyback\)/);
-    const block = yml.slice(
-      yml.indexOf("- name: Injury sweep (piggyback)"),
-      yml.indexOf("- name: Typecheck pipeline")
-    );
-    expect(block).not.toMatch(/\n\s+if:/);
+  it("fast injury lane and pipeline injury sweep steps exist and are mode-gated (not build-gated)", () => {
+    expect(yml).toMatch(/- name: Fast injury lane \(piggyback when pipeline idle\)/);
+    expect(yml).toMatch(/- name: Injury sweep \(piggyback with full pipeline\)/);
+    for (const stepName of [
+      "Fast injury lane (piggyback when pipeline idle)",
+      "Injury sweep (piggyback with full pipeline)",
+    ]) {
+      const block = yml.slice(
+        yml.indexOf(`- name: ${stepName}`),
+        yml.indexOf("- name: Typecheck pipeline")
+      );
+      expect(block).toMatch(/\n\s+if: steps\.mode\.outputs\.run_pipeline/);
+      expect(block).not.toMatch(/\n\s+if:.*needs\.build/);
+    }
   });
 
   it("pipeline shares injury-sweep concurrency group", () => {

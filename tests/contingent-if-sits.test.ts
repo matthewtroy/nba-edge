@@ -51,7 +51,7 @@ describe("contingentPlaysForInjury", () => {
       absenceAdjusted: true,
       fairPrice: 2.86,
       takeAt: 3,
-      reasons: [{ type: "injury", text: "Giannis out → usage" }],
+      reasons: [{ type: "injury", text: "Antetokounmpo out → usage" }],
     } as PickLeg,
   ];
 
@@ -61,22 +61,30 @@ describe("contingentPlaysForInjury", () => {
         "star",
         Array.from({ length: 12 }, (_, i) => ({
           gameId: `s${i}`,
+          date: `2026-11-${String(i + 1).padStart(2, "0")}`,
           minutes: 34,
           pts: 30,
           reb: 10,
           ast: 5,
+          threes: 2,
           teamId: "t1",
+          fga: 22,
+          fta: 8,
         })),
       ],
       [
         "bam",
         Array.from({ length: 12 }, (_, i) => ({
           gameId: `b${i}`,
+          date: `2026-11-${String(i + 1).padStart(2, "0")}`,
           minutes: 33,
           pts: 18,
           reb: 9,
           ast: 4,
+          threes: 1,
           teamId: "t1",
+          fga: 14,
+          fta: 4,
         })),
       ],
     ]);
@@ -88,6 +96,10 @@ describe("contingentPlaysForInjury", () => {
       nameByPlayer: new Map([
         ["star", inj.playerName],
         ["bam", "Bam Adebayo"],
+      ]),
+      positionByPlayer: new Map([
+        ["star", "F"],
+        ["bam", "C"],
       ]),
     });
     expect(rows.length).toBeGreaterThan(0);

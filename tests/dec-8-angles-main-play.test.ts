@@ -16,9 +16,11 @@ import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk"
 
 const REPO = path.resolve(import.meta.dirname, "..");
 const SLATE_DATE = "2026-12-08";
+/** Pinned `data` branch — live HEAD moves (e.g. Butler → Available) but angle replay is stable here. */
+const DATA_BRANCH_REF = "60781504";
 
 function loadFromDataBranch(rel: string): string {
-  return execFileSync("git", ["show", `origin/data:public/data/${rel}`], {
+  return execFileSync("git", ["show", `${DATA_BRANCH_REF}:public/data/${rel}`], {
     cwd: REPO,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,

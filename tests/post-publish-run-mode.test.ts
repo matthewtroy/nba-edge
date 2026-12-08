@@ -36,6 +36,7 @@ describe("post-publish dispatcher", () => {
     const mode = resolveCiRunModeFromWallClock(now, {
       dataRoot: "/nonexistent",
     });
-    expect(mode.run_pipeline).toBe("1");
+    expect(mode.run_pipeline).toBe("0");
+    expect(mode.skip_odds).toBe("1");
   });
 });

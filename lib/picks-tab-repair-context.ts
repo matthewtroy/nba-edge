@@ -1,3 +1,4 @@
+import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import type { GameLogCacheFile } from "./game-log-cache.js";
@@ -6,9 +7,26 @@ import { buildPitLogsMap } from "./point-in-time-audit.js";
 import { applyLegRules } from "./leg-rules/index.js";
 import { OPPONENT_SIZE_TAG } from "./leg-rules/opponent-size.js";
 
+const DEFAULT_DATA_GIT_REF = "origin/data";
+
+function readJsonFromDataPath(
+  rootDir: string,
+  relFromRepoRoot: string,
+  dataGitRef = DEFAULT_DATA_GIT_REF
+): string {
+  const disk = path.join(rootDir, relFromRepoRoot);
+  if (fs.existsSync(disk)) return fs.readFileSync(disk, "utf8");
+  return execFileSync("git", ["show", `${dataGitRef}:${relFromRepoRoot}`], {
+    cwd: rootDir,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+}
+
 export function loadSlateRepairBundle(
   rootDir: string,
-  slateDate: string
+  slateDate: string,
+  opts?: { dataGitRef?: string }
 ): {
   slate: SlateGame[];
   injuries: InjuryEntry[];
@@ -17,18 +35,15 @@ export function loadSlateRepairBundle(
   cache: GameLogCacheFile;
   logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
 } {
-  const dir = path.join(rootDir, "public/data", slateDate);
-  const slate = JSON.parse(fs.readFileSync(path.join(dir, "slate.json"), "utf8")) as SlateGame[];
-  const injuries = JSON.parse(
-    fs.readFileSync(path.join(dir, "injuries.json"), "utf8")
-  ) as InjuryEntry[];
-  const picks = JSON.parse(fs.readFileSync(path.join(dir, "picks.json"), "utf8")) as PickLeg[];
-  const multisRaw = JSON.parse(fs.readFileSync(path.join(dir, "multis.json"), "utf8")) as {
+  const ref = opts?.dataGitRef ?? DEFAULT_DATA_GIT_REF;
+  const read = (rel: string) => readJsonFromDataPath(rootDir, rel, ref);
+  const slate = JSON.parse(read(`public/data/${slateDate}/slate.json`)) as SlateGame[];
+  const injuries = JSON.parse(read(`public/data/${slateDate}/injuries.json`)) as InjuryEntry[];
+  const picks = JSON.parse(read(`public/data/${slateDate}/picks.json`)) as PickLeg[];
+  const multisRaw = JSON.parse(read(`public/data/${slateDate}/multis.json`)) as {
     bets?: MultiBet[];
   };
-  const cache = JSON.parse(
-    fs.readFileSync(path.join(rootDir, "public/data/game-log-cache.json"), "utf8")
-  ) as GameLogCacheFile;
+  const cache = JSON.parse(read("public/data/game-log-cache.json")) as GameLogCacheFile;
   const logsFromCache = new Map<string, import("./types.js").PlayerGameLog[]>();
   for (const [id, row] of Object.entries(cache)) {
     if (row?.logs?.length) logsFromCache.set(id, row.logs);
