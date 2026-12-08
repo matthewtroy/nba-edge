@@ -25,8 +25,9 @@ import {
 } from "../playbook-official-eligibility.js";
 import { isQualifyingMainPlayAngleLeg } from "../main-play-angle-lift.js";
 import { mainPlayAngleRankKey } from "../main-play-angle-lift.js";
+import { CARD_PUBLISHED_MIN_FAIR_MULTIPLIER } from "../card-published-price-floor.js";
 
-const PRICE_VS_FAIR_MIN = 0.9;
+const PRICE_VS_FAIR_MIN = CARD_PUBLISHED_MIN_FAIR_MULTIPLIER;
 const COLD_LINE_FRACTION = 0.75;
 const CORE_MARKETS = new Set(["pts", "reb", "ast", "3pm"]);
 
@@ -124,7 +125,11 @@ export function passesBuilderRungGates(
   opts?: { mutateColdNote?: boolean }
 ): boolean {
   if (!CORE_MARKETS.has(leg.market)) return true;
-  if (!playbookAbsencePlay(leg) && !isQualifyingMainPlayAngleLeg(leg)) {
+  const priceGated =
+    playbookAbsencePlay(leg) ||
+    isQualifyingMainPlayAngleLeg(leg) ||
+    (leg.tags ?? []).includes("R1-rate");
+  if (!priceGated) {
     return true;
   }
   if (lineAboveAbsenceSampleAvg(leg)) return false;

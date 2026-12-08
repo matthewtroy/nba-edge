@@ -3,6 +3,7 @@ import { passesFormGuard } from "./form-guard.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { MAIN_PLAY_HIGH_PROB_P } from "./pricing-config.js";
 import { asBookieLeg } from "./bookie-edge-pool.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { isSgmMainLine } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
@@ -64,14 +65,14 @@ export function crossGameHasBookieCoverage(
   const fairRef = priced.id !== leg.id ? priced : leg;
   if (contingentOk && contMeta) {
     const price = priced.bestPrice ?? legPriceAtBookie(priced, bookie) ?? 0;
-    return price + 1e-9 >= contMeta.blendedFair * 0.95;
+    return publishedLegMeetsMinFair(price, contMeta.blendedFair);
   }
   if (playbookPlayFromLeg(leg)) {
     return playbookOfficialLegMeetsEdge(priced, bookie);
   }
   const price = priced.bestPrice ?? 0;
   const fair = edgeFairPrice(fairRef);
-  return price >= fair * 0.95 - 1e-9;
+  return publishedLegMeetsMinFair(price, fair);
 }
 
 /** Cross-Game SGM leg: high prob, priced ≥ fair at bookie, supportive reason, no Check news. */

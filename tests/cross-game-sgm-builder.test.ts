@@ -63,14 +63,14 @@ describe("crossGameSgm leg gate", () => {
     expect(qualifiesCrossGameSgmLeg(l, "Sportsbet", catalog)).toBe(false);
   });
 
-  it("excludes more than 5% below fair at bookie", () => {
+  it("excludes more than 10% below fair at bookie", () => {
     const l = leg({
       id: "b",
       gameId: "g1",
       playerId: "pb",
       fairPrice: 2,
-      bookiePrices: { Sportsbet: 1.85 },
-      bestPrice: 1.85,
+      bookiePrices: { Sportsbet: 1.78 },
+      bestPrice: 1.78,
     });
     expect(qualifiesCrossGameSgmLeg(l, "Sportsbet", [l])).toBe(false);
   });

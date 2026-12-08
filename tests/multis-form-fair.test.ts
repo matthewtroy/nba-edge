@@ -30,8 +30,8 @@ describe("edge at bet bookie", () => {
     tags: ["High probability"],
     reasons: [{ type: "form", text: "8/10 at this line" }],
     starterEligible: true,
-    bookiePrices: { Ladbrokes: 1.25 },
-    bestPrice: 1.25,
+    bookiePrices: { Ladbrokes: 1.2 },
+    bestPrice: 1.2,
     bestBookie: "Ladbrokes",
   };
 

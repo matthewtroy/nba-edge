@@ -12,6 +12,7 @@ import { LEG_TIER_STRENGTH_THRESHOLDS } from "./leg-tier.js";
 import {
   builderLegHasAntiBet,
   builderLegHasMyBookiePrice,
+  builderLegMeetsCardPrice,
   compareCardBuilderLegs,
   qualifiesCardBuilderLeg,
 } from "./builder-leg-eligibility.js";
@@ -64,13 +65,9 @@ function legBookieDecimal(leg: PickLeg, bookie?: string): number | null {
   return price != null && price > 1 ? price : null;
 }
 
-/** Playbook card price floor (−5% vs fair at shown bookie). */
+/** Playbook card price floor (≥90% of fair at shown bookie). */
 export function playbookOfficialLegMeetsEdge(leg: PickLeg, bookie?: string): boolean {
-  const price = legBookieDecimal(leg, bookie);
-  if (price == null) return false;
-  const fair = edgeFairPrice(leg);
-  if (fair <= 1) return false;
-  return price + 1e-9 >= fair * (1 + LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair);
+  return builderLegMeetsCardPrice(leg, bookie);
 }
 
 export function playbookOfficialLegInBand(leg: PickLeg, bookie?: string): boolean {
@@ -166,14 +163,15 @@ export function qualifiesPlaybookMainLeg(
     if (rate != null && !meetsAbsenceSampleHitRate(rate)) return false;
   }
   const cardOk =
-    qualifiesCardBuilderLeg(leg, bookie, undefined, { priceVsFair: false }) ||
+    qualifiesCardBuilderLeg(leg, bookie) ||
     (cappedStarterProductionOk(leg) &&
       builderLegHasMyBookiePrice(leg, bookie) &&
-      !builderLegHasAntiBet(leg)) ||
-    // Meaningful without-sample lift is the Main Play angle bar (not bronze strength).
+      !builderLegHasAntiBet(leg) &&
+      builderLegMeetsCardPrice(leg, bookie)) ||
     (isQualifyingMainPlayAngleLeg(leg) &&
       builderLegHasMyBookiePrice(leg, bookie) &&
-      !builderLegHasAntiBet(leg));
+      !builderLegHasAntiBet(leg) &&
+      builderLegMeetsCardPrice(leg, bookie));
   if (!cardOk) return false;
   if (leg.tags.includes("Price only")) return false;
   // L10 includes with-absentee games; meaningful without-sample angles use that sample instead.

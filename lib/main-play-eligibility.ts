@@ -12,6 +12,7 @@ import {
 import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { cappedStarterProductionOk, clearsMinutesFloor } from "./capped-starter-minutes.js";
 import { qualifiesPlaybookMainStarterSlot } from "./playbook-official-eligibility.js";
@@ -136,10 +137,12 @@ export function mainPlayHasValueOrHighProb(leg: PickLeg, bookie?: string): boole
   const edgeFair = edgeFairPrice(leg);
   const high =
     leg.probability >= MAIN_PLAY_HIGH_PROB_P || leg.tags.includes("High probability");
-  if (high && price != null && price >= edgeFair - 1e-9) return true;
+  if (high && price != null && publishedLegMeetsMinFair(price, edgeFair)) return true;
   if (!bookie) {
-    if (leg.tags.includes("Value")) return true;
-    if (high && leg.bestPrice != null && leg.bestPrice >= edgeFair - 1e-9) return true;
+    if (leg.tags.includes("Value") && leg.bestPrice != null && publishedLegMeetsMinFair(leg.bestPrice, edgeFair)) {
+      return true;
+    }
+    if (high && leg.bestPrice != null && publishedLegMeetsMinFair(leg.bestPrice, edgeFair)) return true;
   }
   return false;
 }

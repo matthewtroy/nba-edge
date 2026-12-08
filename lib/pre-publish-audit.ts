@@ -17,6 +17,9 @@ import {
   modelHitRateGapViolations,
   probabilityLadderViolations,
 } from "./model-probability-ladder.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
+import { edgeFairPrice } from "./leg-edge-fair.js";
+import { legPriceAtBookie } from "./single-bookie.js";
 
 export type AuditSeverity = "ok" | "warn" | "red";
 
@@ -306,6 +309,32 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
 
   const cardLegIds = new Set<string>();
   for (const m of multis) for (const id of m.legs) cardLegIds.add(id);
+  const picksById = new Map(picks.map((p) => [p.id, p]));
+  const underFairCardLegs: string[] = [];
+  for (const multi of multis) {
+    const bookie = multi.buildBookie ?? multi.bestBookie;
+    for (const id of multi.legs) {
+      const leg = picksById.get(id);
+      if (!leg) continue;
+      const price = bookie ? legPriceAtBookie(leg, bookie) : leg.bestPrice;
+      if (price == null || price <= 1) continue;
+      const fair = edgeFairPrice(leg);
+      if (!publishedLegMeetsMinFair(price, fair)) {
+        underFairCardLegs.push(
+          `${leg.playerName} ${leg.market} ${leg.line}+ $${(price ?? 0).toFixed(2)} < 90% fair $${fair.toFixed(2)} (${multi.type})`
+        );
+      }
+    }
+  }
+  checks.push({
+    id: "card_leg_price_vs_fair",
+    label: "Card leg price vs fair",
+    severity: input.publishTick && underFairCardLegs.length ? "red" : "ok",
+    detail: underFairCardLegs.length
+      ? underFairCardLegs.slice(0, 4).join("; ")
+      : "every published card leg ≥ 90% of fair at build bookie",
+  });
+
   const qBlocked = picks.filter(
     (p) => cardLegIds.has(p.id) && p.questionableUsageBlocked
   );

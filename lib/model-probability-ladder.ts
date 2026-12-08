@@ -118,6 +118,24 @@ export function capModelToLastTenHitRate(
   return Math.min(modelP, Math.min(0.95, hr + MODEL_CAP_PULLBACK_PP));
 }
 
+/** Pull reb model up when role shrink left it far below last-10 hit rate at the same line. */
+export function floorRebModelToLastTenHitRate(
+  modelP: number,
+  market: Market,
+  line: number,
+  logs: PlayerGameLog[]
+): number {
+  if (market !== "reb") return modelP;
+  const modelLogs = logsForModelRates(logs);
+  if (modelLogs.length < MODEL_HIT_RATE_AUDIT_MIN_GAMES) return modelP;
+  const hr = hitRateAtLineLast10(modelLogs, market, line);
+  if (hr == null) return modelP;
+  const gap = hr - modelP;
+  if (gap <= 0.15 + 1e-9) return modelP;
+  const floored = Math.max(modelP, Math.min(0.95, hr - 0.05));
+  return Math.round(floored * 1000) / 1000;
+}
+
 export function modelHitRateGapViolations(
   picks: PickLeg[],
   logsByPlayer?: Map<string, PlayerGameLog[]>

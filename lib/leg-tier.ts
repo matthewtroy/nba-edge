@@ -24,8 +24,8 @@ export const LEG_TIER_STRENGTH_THRESHOLDS = {
   priceAboveFairFraction: 0.08,
   radiantMinModelP: 0.45,
   longshotPriceCap: 5,
-  /** Builder inclusion: price ≥ fair × (1 + this); −0.05 allows 5% under fair. */
-  cardMinPriceVsFair: -0.05,
+  /** Builder inclusion: price ≥ fair × (1 + this); −0.10 allows 10% under fair. */
+  cardMinPriceVsFair: -0.1,
 } as const;
 
 /** @deprecated EV thresholds removed from tiering; kept for compat readers only. */

@@ -8,6 +8,7 @@ import { fairPriceFromProbability } from "./injury-status-out-weight.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { playerLastName } from "./player-last-name.js";
 import { usageRedistributionForInjury } from "./absence-angle-engine.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 
 const MAIN_PLAY_CONTINGENT_EDGE_PCT = 15;
 const BUILDER_CONTINGENT_EDGE_PCT = 5;
@@ -107,7 +108,7 @@ export function contingentBlendedMeetsCardPrice(
 ): boolean {
   const price = legPriceAtBookie(leg, bookie) ?? leg.bestPrice;
   if (price == null || meta.blendedFair <= 1) return false;
-  return price + 1e-9 >= meta.blendedFair * 0.95;
+  return publishedLegMeetsMinFair(price, meta.blendedFair);
 }
 
 export function contingentLabelForLegs(

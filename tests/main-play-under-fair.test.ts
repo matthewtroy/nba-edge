@@ -34,13 +34,13 @@ function angleLeg(price: number, fair: number): PickLeg {
 }
 
 describe("Main Play price vs fair", () => {
-  it("an angle leg 15% under fair is a Main Play leg and not a Double Up leg", () => {
+  it("an angle leg 15% under fair fails Main Play and official pool", () => {
     const fair = 2;
     const price = Math.round(fair * 0.85 * 100) / 100;
     const leg = angleLeg(price, fair);
     expect(price / fair - 1).toBeCloseTo(-0.15, 2);
     expect(builderLegMeetsCardPrice(leg, "PointsBet")).toBe(false);
-    expect(qualifiesPlaybookMainLeg(leg, "PointsBet")).toBe(true);
+    expect(qualifiesPlaybookMainLeg(leg, "PointsBet")).toBe(false);
     expect(qualifiesPlaybookOfficialLeg(leg, "PointsBet")).toBe(false);
   });
 });

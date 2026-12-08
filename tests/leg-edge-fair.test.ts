@@ -39,7 +39,7 @@ describe("hitFair / edgeFair", () => {
     const leg = baseLeg({
       playerName: "Keldon Johnson",
       fairPrice: 1.39,
-      bookiePrices: { Sportsbet: 1.57, SportsBet: 1.57 },
+      bookiePrices: { Sportsbet: 1.5, SportsBet: 1.5 },
     });
     expect(hitFairAtLine(leg)).toBeCloseTo(1 / 0.6, 2);
     expect(edgeFairPrice(leg)).toBeCloseTo(1.67, 2);

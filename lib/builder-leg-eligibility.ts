@@ -19,6 +19,7 @@ import {
   getAngleFirstContext,
   officialAngleGate,
 } from "./angle-first-official.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
 
@@ -41,7 +42,7 @@ export function builderLegMeetsCardPrice(leg: PickLeg, bookie?: string): boolean
   if (price == null || price <= 1) return false;
   const fair = edgeFairPrice(leg);
   if (fair <= 1) return false;
-  return price + 1e-9 >= fair * cardBuilderMinFairMultiplier();
+  return publishedLegMeetsMinFair(price, fair);
 }
 
 export function bookieIsOnMyCardFeed(bookie: string): boolean {
@@ -97,7 +98,9 @@ export function qualifiesCardBuilderLeg(
   if (!playbookPlayFromLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) return false;
   if ((leg.tags ?? []).includes(R1_RATE_TAG)) {
     if (builderLegHasAntiBet(leg)) return false;
-    return builderLegHasMyBookiePrice(leg, bookie);
+    if (!builderLegHasMyBookiePrice(leg, bookie)) return false;
+    if (opts?.priceVsFair !== false && !builderLegMeetsCardPrice(leg, bookie)) return false;
+    return true;
   }
   if (legHasWeakAbsence(leg)) return false;
   if (builderLegHasAntiBet(leg)) return false;

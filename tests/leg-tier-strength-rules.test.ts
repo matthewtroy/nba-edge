@@ -45,7 +45,7 @@ function withStrength(l: PickLeg, score: number, play = "R3"): PickLeg {
 describe("strength-based leg tiers", () => {
   it("exports strength tier config", () => {
     expect(LEG_TIER_STRENGTH_THRESHOLDS.bronzeMinStrength).toBe(28);
-    expect(LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair).toBe(-0.05);
+    expect(LEG_TIER_STRENGTH_THRESHOLDS.cardMinPriceVsFair).toBe(-0.1);
     expect(LEG_TIER_STRENGTH_THRESHOLDS.radiantMinModelP).toBe(0.45);
   });
 

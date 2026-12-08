@@ -49,6 +49,7 @@ import {
 } from "./returning-teammate.js";
 import {
   capModelToLastTenHitRate,
+  floorRebModelToLastTenHitRate,
   enforceMonotonicModelProbabilities,
 } from "./model-probability-ladder.js";
 import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
@@ -269,6 +270,12 @@ export function buildLegsForPlayer(
         out.set(
           line,
           capModelToLastTenHitRate(out.get(line) ?? 0, market, line, ctx.logs)
+        );
+      }
+      for (const { line } of sorted) {
+        out.set(
+          line,
+          floorRebModelToLastTenHitRate(out.get(line) ?? 0, market, line, ctx.logs)
         );
       }
       let prevHit = 1;

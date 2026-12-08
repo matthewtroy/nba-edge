@@ -56,14 +56,24 @@ describe("card builder eligibility", () => {
     expect(qualifiesCardBuilderLeg(l, "Sportsbet")).toBe(false);
   });
 
-  it("excludes price more than 5% under fair", () => {
+  it("excludes price more than 10% under fair", () => {
     const l = leg({
       fairPrice: 2,
-      bestPrice: 1.87,
-      bookiePrices: { Sportsbet: 1.87 },
+      bestPrice: 1.79,
+      bookiePrices: { Sportsbet: 1.79 },
     });
     expect(builderLegMeetsCardPrice(l, "Sportsbet")).toBe(false);
     expect(qualifiesCardBuilderLeg(l, "Sportsbet")).toBe(false);
+  });
+
+  it("R1-rate legs must meet the same 90% fair floor", () => {
+    const l = leg({
+      tags: ["R1-rate"],
+      fairPrice: 9,
+      bestPrice: 2.08,
+      bookiePrices: { "Dabble AU": 2.08 },
+    });
+    expect(qualifiesCardBuilderLeg(l, "Dabble AU")).toBe(false);
   });
 
   it("main play pool has no tier rank gate", () => {

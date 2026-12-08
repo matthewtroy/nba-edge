@@ -7,6 +7,7 @@ import {
 } from "./main-play-eligibility.js";
 import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import { PLAYBOOK_OFFICIAL_PRICE_MIN, PLAYBOOK_OFFICIAL_PRICE_MAX } from "./playbook-official-eligibility.js";
+import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 
 export const MAIN_PLAY_VALUE_FILL_MIN_P = 0.5;
 export const DOUBLE_UP_VALUE_FILL_MIN_P = 0.55;
@@ -33,7 +34,7 @@ export function qualifiesMainPlayEvValueFill(leg: PickLeg, bookie?: string): boo
   }
   if (leg.probability + 1e-12 < MAIN_PLAY_VALUE_FILL_MIN_P) return false;
   const fair = edgeFairPrice(leg);
-  if (!(fair > 1) || price + 1e-9 < fair) return false;
+  if (!(fair > 1) || !publishedLegMeetsMinFair(price, fair)) return false;
   return true;
 }
 
@@ -49,7 +50,7 @@ export function qualifiesDoubleUpEvValueFill(leg: PickLeg, bookie?: string): boo
   }
   if (leg.probability + 1e-12 < DOUBLE_UP_VALUE_FILL_MIN_P) return false;
   const fair = edgeFairPrice(leg);
-  if (!(fair > 1) || price + 1e-9 < fair) return false;
+  if (!(fair > 1) || !publishedLegMeetsMinFair(price, fair)) return false;
   return true;
 }
 
