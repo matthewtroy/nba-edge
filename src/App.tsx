@@ -95,7 +95,6 @@ export default function App() {
   const {
     count: injuriesUnseenCount,
     highlightByKey: injuriesUnseenByKey,
-    whatsNew: injuriesWhatsNew,
   } = useInjuriesTabUnseen({
       today: injuriesTodayData,
       next: injuriesNextData,
@@ -271,7 +270,6 @@ export default function App() {
             onSlateDateChange={setSlateDate}
             viewerEmail={accountEmail || null}
             unseenByKey={injuriesUnseenByKey}
-            whatsNew={injuriesWhatsNew}
           />
         </ErrorBoundary>
       )}

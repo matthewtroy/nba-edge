@@ -188,33 +188,23 @@ export function unseenInjuryHighlights(
   ctx: InjuryPanelContext
 ): UnseenInjuryHighlight[] {
   if (!snapshot) return [];
-  const priorBeneficiaries = new Set(snapshot.beneficiaries);
   const out: UnseenInjuryHighlight[] = [];
   const blocks = injuryBlocksForPanel(ctx);
   for (const block of blocks) {
     for (const inj of block.injuries) {
       const key = injuryRowKey(inj);
       const prev = snapshot.rows[key];
-      const newlyListed = !prev;
-      const statusChange = !!(
-        prev &&
-        (prev.status !== inj.status ||
-          (inj.statusChangedAt && inj.statusChangedAt !== prev.statusChangedAt))
-      );
-      const currentBeneficiaryKeys = beneficiaryIdsForInjury(inj, ctx).map((benId) =>
-        beneficiaryPairKey(inj.playerId, benId)
-      );
-      const newBeneficiary = currentBeneficiaryKeys.some((k) => !priorBeneficiaries.has(k));
-      if (!newlyListed && !statusChange && !newBeneficiary) continue;
+      const statusChange = !!(prev && prev.status !== inj.status);
+      if (!statusChange) continue;
       out.push({
         injuryKey: key,
         injury: inj,
         slateDate: injurySlateDate(inj, ctx),
         atMs: injuryActivityMs(inj),
-        statusChange,
-        newBeneficiary,
-        newlyListed,
-        fromStatus: prev?.status,
+        statusChange: true,
+        newBeneficiary: false,
+        newlyListed: false,
+        fromStatus: prev!.status,
       });
     }
   }

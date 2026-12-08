@@ -14,6 +14,7 @@ import {
 import { filterAndSortPicks, marketsOnSlate } from "../lib/picks-list";
 import { ui } from "../lib/card-type-scale";
 import { injuriesForBadges } from "@lib/injury-display";
+import { legRowReasonInjuryOpts } from "@lib/game-log-cache-ui";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { PRICES_PENDING_LABEL, slateAwaitingPrices } from "@lib/slate-odds-ui";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
@@ -99,6 +100,15 @@ export function PicksScreen({
     now: new Date(),
     previous: data.meta.injuriesAtTip,
   });
+  const legReasonInjuryOpts = useMemo(
+    () =>
+      legRowReasonInjuryOpts(
+        badgeInjuries,
+        data.meta.injuriesAtTip,
+        data.gameLogCache
+      ),
+    [badgeInjuries, data.meta.injuriesAtTip, data.gameLogCache]
+  );
   const [filters, patch, toggleSortDir] = usePicksFilters();
   const markets = useMemo(() => marketsOnSlate(data.picks), [data.picks]);
   const useOfficial = viewerUsesOfficialCard({
@@ -293,6 +303,7 @@ export function PicksScreen({
                 liveBoard={board}
                 trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
+                legReasonInjuryOpts={legReasonInjuryOpts}
                 pricesPending={awaitingPrices}
               />
             );

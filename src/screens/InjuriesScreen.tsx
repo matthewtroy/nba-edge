@@ -22,8 +22,11 @@ import {
   teamPlayerIdsByTeamFromCache,
 } from "@lib/game-log-cache-ui";
 import { injuryRowKey, type UnseenInjuryHighlight } from "@lib/injuries-tab-seen";
-import type { InjuryWhatsNewItem } from "@lib/injuries-whats-new";
-import { InjuriesWhatsNew } from "../components/InjuriesWhatsNew";
+import {
+  injuryUnseenBadgeClass,
+  injuryUnseenBadgeLabel,
+  injuryUnseenChangeTone,
+} from "@lib/injuries-unseen-badge";
 import {
   injuriesTabNbaReportIso,
   injuriesTabUpdatedIso,
@@ -40,7 +43,6 @@ interface Props {
   onSlateDateChange: (d: string) => void;
   viewerEmail?: string | null;
   unseenByKey?: Map<string, UnseenInjuryHighlight>;
-  whatsNew?: InjuryWhatsNewItem[];
 }
 
 function teamAbbr(name: string): string {
@@ -59,7 +61,6 @@ export function InjuriesScreen({
   onSlateDateChange,
   viewerEmail,
   unseenByKey,
-  whatsNew = [],
 }: Props) {
   useEffect(() => {
     clearQuestionableAsOutStorage();
@@ -67,7 +68,6 @@ export function InjuriesScreen({
 
   const now = useMemo(() => new Date(), []);
   const [search, setSearch] = useState("");
-  const [pendingScrollKey, setPendingScrollKey] = useState<string | null>(null);
   const isAdmin = useAdminMode(viewerEmail);
 
   const logsByPlayer = useMemo(
@@ -120,22 +120,6 @@ export function InjuriesScreen({
     [data.injuries]
   );
 
-  const handleWhatsNewSelect = (item: InjuryWhatsNewItem) => {
-    if (item.slateDate !== slateDate) onSlateDateChange(item.slateDate);
-    setPendingScrollKey(item.injuryKey);
-  };
-
-  useEffect(() => {
-    if (!pendingScrollKey) return;
-    const el = document.querySelector(
-      `[data-injury-row-key="${CSS.escape(pendingScrollKey)}"]`
-    );
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      setPendingScrollKey(null);
-    }
-  }, [pendingScrollKey, slateDate, gameGroups]);
-
   return (
     <div className="pb-24">
       <DateSwitcher
@@ -164,7 +148,6 @@ export function InjuriesScreen({
           "Selected slate · Out / Doubtful / Questionable"
         )}
       </p>
-      <InjuriesWhatsNew items={whatsNew} onSelect={handleWhatsNewSelect} />
       <div className="relative mb-4">
         <input
           type="search"
@@ -249,8 +232,13 @@ export function InjuriesScreen({
                             <span className="shrink-0 inline-flex items-center gap-1">
                               {unseen ? (
                                 <>
-                                  <span className="rounded-full bg-accent-high/35 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                    NEW
+                                  <span
+                                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${injuryUnseenBadgeClass(
+                                      injuryUnseenChangeTone(unseen.fromStatus, unseen.injury.status)
+                                    )}`}
+                                    data-testid="injury-unseen-change"
+                                  >
+                                    {injuryUnseenBadgeLabel(unseen)}
                                   </span>
                                   <span className="text-[10px] text-white/55 tabular-nums">
                                     {viewerTimeFromIso(new Date(unseen.atMs).toISOString())}

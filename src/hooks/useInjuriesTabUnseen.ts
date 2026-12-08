@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { injuryWhatsNewItems } from "@lib/injuries-whats-new";
-import { viewerTimeZone } from "@lib/viewer-slate";
 import type { DataBundle } from "./useData";
 import {
   buildInjuriesTabSeenSnapshot,
@@ -111,11 +109,5 @@ export function useInjuriesTabUnseen(input: {
     }
   }, [input.injuriesTabOpen, markSeen]);
 
-  const timeZone = viewerTimeZone();
-  const whatsNew = useMemo(
-    () => injuryWhatsNewItems(highlights, ctx, timeZone),
-    [highlights, ctx, timeZone]
-  );
-
-  return { count, highlights, highlightByKey, whatsNew, markSeen };
+  return { count, highlights, highlightByKey, markSeen };
 }

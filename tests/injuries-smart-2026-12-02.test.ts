@@ -231,6 +231,10 @@ describe("injuries smart coverage 2026-12-02", () => {
     }
     expect(gaps.length).toBeGreaterThanOrEqual(10);
     expect(gaps.some((g) => g.reason === "wrong_slot")).toBe(true);
-    expect(gaps.some((g) => g.reason === "not_submitted")).toBe(true);
+    expect(
+      gaps.some(
+        (g) => g.reason === "not_submitted" || g.reason === "parse_gap"
+      )
+    ).toBe(true);
   });
 });

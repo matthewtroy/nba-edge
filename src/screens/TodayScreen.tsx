@@ -11,6 +11,7 @@ import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
 import { slateHasFeedOdds, slateOddsAvailabilityNote } from "@lib/slate-odds-ui";
 import { picksByIdFromOfficialSnapshots } from "@lib/official-leg-snapshot";
 import { injuriesForBadges } from "@lib/injury-display";
+import { legRowReasonInjuryOpts } from "@lib/game-log-cache-ui";
 import { adminDraftPreviewActive } from "@lib/admin-draft-preview";
 import { shouldShowSlateBuildingScreen } from "@lib/slate-building-mode";
 import { viewerUsesOfficialCard } from "@lib/slate-viewer-official";
@@ -94,6 +95,15 @@ export function TodayScreen({
     now: new Date(),
     previous: data.meta.injuriesAtTip,
   });
+  const legReasonInjuryOpts = useMemo(
+    () =>
+      legRowReasonInjuryOpts(
+        badgeInjuries,
+        data.meta.injuriesAtTip,
+        data.gameLogCache
+      ),
+    [badgeInjuries, data.meta.injuriesAtTip, data.gameLogCache]
+  );
 
   const slateFairOnly = !slateHasFeedOdds(data.picks);
   const slateOddsNote = slateOddsAvailabilityNote(data.meta, data.picks);
@@ -243,6 +253,7 @@ export function TodayScreen({
                   liveBetView={liveTracking.betViews.get(liveMultiKey(m))}
                   liveSnapshot={liveTracking.snapshot}
                   reasonsAtTip={data.meta.reasonsAtTip}
+                  legReasonInjuryOpts={legReasonInjuryOpts}
                   legSnapshots={legSnapshots}
                   clvStore={clvStore}
                 />

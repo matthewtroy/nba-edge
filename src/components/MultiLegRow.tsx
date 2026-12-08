@@ -10,7 +10,7 @@ import type { BookiePriceOpts } from "@lib/single-bookie";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { LegRowMeta } from "./LegRowMeta";
 import { legReasonBulletClass, legReasonLineUi } from "../lib/leg-reason-ui";
-import { legRowReasonLines } from "@lib/leg-row-reasons";
+import { legRowReasonLines, type LegRowReasonOpts } from "@lib/leg-row-reasons";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { reasonsAtTipByLegId } from "@lib/reasons-at-tip";
 import { ui } from "../lib/card-type-scale";
@@ -50,6 +50,7 @@ interface Props {
   liveView?: LiveLegView;
   liveBoard?: LiveGameBoard;
   reasonsAtTip?: ReasonAtTipSnapshot[];
+  legReasonInjuryOpts?: LegRowReasonOpts;
   legSnapshot?: OfficialLegSnapshot;
   clvStore?: ClvStoreFile | null;
   lineMovement?: boolean;
@@ -77,13 +78,18 @@ export function MultiLegRow({
   liveView,
   liveBoard,
   reasonsAtTip,
+  legReasonInjuryOpts,
   legSnapshot,
   clvStore = null,
   lineMovement = true,
 }: Props) {
   const pool = catalog ?? picks;
   const badgeLabels = legRowBadgeLabels(leg, bookie, edited ? ["Edited"] : []);
-  const reasonLines = legRowReasonLines(leg, reasonsAtTipByLegId(reasonsAtTip));
+  const reasonLines = legRowReasonLines(
+    leg,
+    reasonsAtTipByLegId(reasonsAtTip),
+    legReasonInjuryOpts
+  );
   const quoteView =
     bookie && !fairPriceInSlot
       ? legBookieQuoteView(leg, bookie, pool, priceOpts)

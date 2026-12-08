@@ -12,7 +12,7 @@ import { legRuleChipFromLeg } from "@lib/leg-display";
 import { legPriceAtBookie } from "@lib/single-bookie";
 import { legGameTipSubtitle } from "@lib/leg-game-label";
 import { legReasonBulletClass, legReasonLineUi } from "../lib/leg-reason-ui";
-import { legRowReasonLines } from "@lib/leg-row-reasons";
+import { legRowReasonLines, type LegRowReasonOpts } from "@lib/leg-row-reasons";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { reasonsAtTipByLegId } from "@lib/reasons-at-tip";
 import { legRowLiveTrackingClass, legTitleShowsLiveDot } from "@lib/live-leg-ui";
@@ -41,6 +41,7 @@ interface Props {
   liveBoard?: LiveGameBoard;
   trackPlaceholder?: boolean;
   reasonsAtTip?: ReasonAtTipSnapshot[];
+  legReasonInjuryOpts?: LegRowReasonOpts;
   /** Slate built before its odds pull: model fair/probability only. */
   pricesPending?: boolean;
   hideRuleChip?: boolean;
@@ -73,12 +74,17 @@ export function PickLegRow({
   liveBoard,
   trackPlaceholder = false,
   reasonsAtTip,
+  legReasonInjuryOpts,
   pricesPending = false,
   hideRuleChip = false,
 }: Props) {
   const badgeLabels = legRowBadgeLabels(leg, myBookie);
   const ruleChip = legRuleChipFromLeg(leg);
-  const reasonLines = legRowReasonLines(leg, reasonsAtTipByLegId(reasonsAtTip));
+  const reasonLines = legRowReasonLines(
+    leg,
+    reasonsAtTipByLegId(reasonsAtTip),
+    legReasonInjuryOpts
+  );
   const price = legPriceAtBookie(leg, myBookie);
   const subtitle = slate ? legGameTipSubtitle(leg, slate) : null;
   const ticks = leg.recentVsLine ?? [];

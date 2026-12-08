@@ -1,5 +1,6 @@
-import type { PlayerGameLog } from "./types.js";
+import type { InjuryEntry, PlayerGameLog } from "./types.js";
 import { stampLegacyLogSources } from "./game-log-normalize.js";
+import type { LegRowReasonOpts } from "./leg-row-reasons.js";
 
 export interface CachedGameLogUi {
   fetchedAt: string;
@@ -64,4 +65,15 @@ export function positionsByPlayerFromCache(
     if (row?.position) map.set(id, row.position);
   }
   return map;
+}
+
+export function legRowReasonInjuryOpts(
+  liveInjuries: InjuryEntry[],
+  injuriesAtTip: InjuryEntry[] | undefined,
+  cache: GameLogCacheFile | null | undefined
+): LegRowReasonOpts | undefined {
+  if (!injuriesAtTip?.length || !cache) return undefined;
+  const logsByPlayer = logsByPlayerFromCache(cache);
+  if (!logsByPlayer.size) return undefined;
+  return { liveInjuries, injuriesAtTip, logsByPlayer, cache };
 }

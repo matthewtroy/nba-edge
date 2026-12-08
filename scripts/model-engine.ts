@@ -95,6 +95,7 @@ import {
 } from "../lib/main-play-ev-value-fill.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
 import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk.js";
+import { applyTeammateContingentBuildReasons } from "../lib/teammate-contingent-leg-reason.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
 import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 import {
@@ -827,6 +828,12 @@ export function runModel(input: ModelRunInput): {
     }
     sanitizePlaybookTagsAfterRules(eligiblePicks, logsByPlayer);
     applyQuestionableUsageRiskRules({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+      cache: loadGameLogCache(input.rootDir),
+    });
+    applyTeammateContingentBuildReasons({
       picks: eligiblePicks,
       injuries: input.injuries,
       logsByPlayer,

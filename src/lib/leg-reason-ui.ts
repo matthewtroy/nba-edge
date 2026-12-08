@@ -15,9 +15,13 @@ export function legReasonTone(reasonLine: string): LegReasonTone {
     isNegativeCardReason(t) ||
     /^risk:/i.test(t) ||
     /^role risk:/i.test(t) ||
-    /back:\s*fewer/i.test(t)
+    /back:\s*fewer/i.test(t) ||
+    /playing — angle off$/i.test(t)
   ) {
     return "risk";
+  }
+  if (/^if .+ sits:/i.test(t)) {
+    return "neutral";
   }
   if (
     /with .+ out| out\s*(?:→|:|[-—])|without him|without .+ →|→ \+|questionable →|doubtful →|probable →|steps into the starting role/i.test(
@@ -51,9 +55,12 @@ export function legReasonLineUi(reasonLine: string): {
       prefix: "",
     };
   }
+  const className = /^if .+ sits:/i.test(reasonLine.trim())
+    ? `${base} text-white/45`
+    : `${base} text-sky-300/80`;
   return {
     tone,
-    className: `${base} text-sky-300/80`,
+    className,
     prefix: "",
   };
 }

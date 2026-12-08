@@ -93,7 +93,7 @@ describe("injuries tab seen", () => {
     expect(unseenInjuryCount(readInjuriesTabSeenSnapshot(scope), ctx2)).toBe(0);
   });
 
-  it("counts new beneficiary since last snapshot", () => {
+  it("ignores beneficiary-only updates when status unchanged", () => {
     const scope = injuriesTabScopeKey("2026-12-05", null);
     const ctx1 = emptyCtx([
       baseInj({ status: "Questionable", teammateEffects: [], statusChangedAt: "2026-12-05T01:00:00.000Z" }),
@@ -109,7 +109,7 @@ describe("injuries tab seen", () => {
         teammateEffects: [{ playerId: "b1", playerName: "Ben", stat: "pts", delta: 4 }],
       }),
     ]);
-    expect(unseenInjuryCount(readInjuriesTabSeenSnapshot(scope), ctx2)).toBe(1);
+    expect(unseenInjuryCount(readInjuriesTabSeenSnapshot(scope), ctx2)).toBe(0);
   });
 
   it("reads and writes localStorage with try/catch safety", () => {

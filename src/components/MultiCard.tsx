@@ -75,6 +75,7 @@ interface Props {
   liveBetView?: LiveBetView;
   liveSnapshot?: LiveSourceSnapshot | null;
   reasonsAtTip?: ReasonAtTipSnapshot[];
+  legReasonInjuryOpts?: import("@lib/leg-row-reasons").LegRowReasonOpts;
   legSnapshots?: Record<string, OfficialLegSnapshot>;
   clvStore?: ClvStoreFile | null;
 }
@@ -127,6 +128,7 @@ export function MultiCard({
   liveBetView: liveBetViewProp,
   liveSnapshot,
   reasonsAtTip,
+  legReasonInjuryOpts,
   legSnapshots,
   clvStore = null,
 }: Props) {
@@ -395,6 +397,7 @@ export function MultiCard({
                   liveView={legViews?.get(anchorId)}
                   liveBoard={liveBoardByGame.get(leg.gameId)}
                   reasonsAtTip={reasonsAtTip}
+                  legReasonInjuryOpts={legReasonInjuryOpts}
                   legSnapshot={legSnapshots?.[anchorId]}
                   clvStore={clvStore}
                 />

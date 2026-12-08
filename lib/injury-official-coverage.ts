@@ -25,7 +25,7 @@ export interface OfficialGapRow {
   fixApplied?: string;
 }
 
-const LONG_TERM_ESPN_MS = 5 * 24 * 60 * 60 * 1000;
+const ESPN_RECENT_FOR_AWAITING_MS = 24 * 60 * 60 * 1000;
 
 function expectedGameForTeam(teamId: string, slate: SlateGame[]): string | undefined {
   for (const g of slate) {
@@ -69,20 +69,19 @@ export function classifyOfficialReportGap(
     };
   }
 
-  const firstMs = row.firstObservedAt ? Date.parse(row.firstObservedAt) : NaN;
   const recency = injuryEntryRecencyMs(row);
-  const stale =
-    Number.isFinite(firstMs) &&
+  const espnRecent =
+    row.source === "ESPN" &&
     Number.isFinite(recency) &&
-    recency - firstMs > LONG_TERM_ESPN_MS;
-  if (stale || row.status === "Out") {
+    Date.now() - recency <= ESPN_RECENT_FOR_AWAITING_MS;
+  if (espnRecent) {
     return {
       playerName: row.playerName,
       playerId: row.playerId,
       teamName: row.teamName,
       status: row.status,
       reason: "not_submitted",
-      detail: "ESPN-only; not on latest official PDF for this slate",
+      detail: "ESPN-only update in last 24h; not on latest official PDF for this slate",
       fixApplied: `Replace flag with "${AWAITING_OFFICIAL_REPORT_FLAG}"`,
     };
   }

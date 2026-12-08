@@ -543,16 +543,12 @@ export function gateMulti(
         multi.type === "booster" ||
         multi.type === "longshot")
     ) {
-      const edgeBookie =
-        multi.type === "boostSgm" && buildBookie ? buildBookie : bookieForLegs;
+      const edgeBookie = bookieForLegs;
       const contMeta = contingentIndex.get(leg.id);
       const contingentOk =
         contMeta?.meetsBuilder &&
         contingentBlendedMeetsCardPrice(leg, edgeBookie, contMeta);
-      const buildEdgeOk =
-        multi.type === "boostSgm" &&
-        buildBookie &&
-        builderLegMeetsCardPrice(leg, buildBookie);
+      const buildEdgeOk = false;
       const edgeOk =
         multi.type === "mainPlay"
           ? true

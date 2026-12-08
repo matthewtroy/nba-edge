@@ -10,6 +10,7 @@ import { injuriesForBadges } from "@lib/injury-display";
 import { ui } from "../lib/card-type-scale";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
+import { legRowReasonInjuryOpts } from "@lib/game-log-cache-ui";
 
 type Props = {
   data: DataBundle;
@@ -66,6 +67,15 @@ export function AngleBoard({
     now: new Date(),
     previous: data.meta.injuriesAtTip,
   });
+  const legReasonInjuryOpts = useMemo(
+    () =>
+      legRowReasonInjuryOpts(
+        badgeInjuries,
+        data.meta.injuriesAtTip,
+        data.gameLogCache
+      ),
+    [badgeInjuries, data.meta.injuriesAtTip, data.gameLogCache]
+  );
 
   const legsById = useMemo(() => {
     const m = new Map<string, PickLeg>();
@@ -145,6 +155,7 @@ export function AngleBoard({
                 liveBoard={board}
                 trackPlaceholder={trackPlaceholder}
                 reasonsAtTip={reasonsAtTip}
+                legReasonInjuryOpts={legReasonInjuryOpts}
                 pricesPending={pricesPending}
                 hideRuleChip
               />

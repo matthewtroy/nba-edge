@@ -51,6 +51,17 @@ export function writeInjuryStatusHistoryFile(
   fs.writeFileSync(filePath, `${JSON.stringify(file, null, 2)}\n`);
 }
 
+/** Remove no-op transitions (including spurious Out→Out) before persist. */
+export function sanitizeInjuryStatusHistory(
+  file: InjuryStatusHistoryFile
+): InjuryStatusHistoryFile {
+  const changes = file.changes.filter(
+    (c) => c.fromStatus !== c.toStatus && !(c.fromStatus === "Out" && c.toStatus === "Out")
+  );
+  if (changes.length === file.changes.length) return file;
+  return { version: 1, changes };
+}
+
 export function injuryStatusHistoryEntryCount(
   file: InjuryStatusHistoryFile | null | undefined
 ): number {
@@ -109,6 +120,7 @@ export function recordInjuryStatusChanges(
     const fromStatus: InjuryStatus = baseline;
     const toStatus = entry.status;
     if (fromStatus === toStatus) continue;
+    if (fromStatus === "Out" && toStatus === "Out") continue;
     const row: InjuryStatusChange = {
       playerId: entry.playerId,
       playerName: entry.playerName,
@@ -127,10 +139,10 @@ export function recordInjuryStatusChanges(
   }
 
   if (!additions.length) return history;
-  return {
+  return sanitizeInjuryStatusHistory({
     version: 1,
     changes: [...history.changes, ...additions],
-  };
+  });
 }
 
 export function pruneInjuryStatusHistory(
