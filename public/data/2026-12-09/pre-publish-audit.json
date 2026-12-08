@@ -1,0 +1,143 @@
+{
+  "slateDate": "2026-12-09",
+  "generatedAt": "2026-12-08T05:24:21.157Z",
+  "checks": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "severity": "ok",
+      "detail": "2 game(s) on 2026-12-09"
+    },
+    {
+      "id": "odds_coverage",
+      "label": "Odds coverage",
+      "severity": "ok",
+      "detail": "pricedLegCounts 0 · probed 0 events"
+    },
+    {
+      "id": "pricing_ladder_monotonic",
+      "label": "Pricing ladder (P)",
+      "severity": "ok",
+      "detail": "model P non-increasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_fair_ladder",
+      "label": "Fair ladder",
+      "severity": "ok",
+      "detail": "fair non-decreasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_hit_rate_gap",
+      "label": "Model vs L10 hit rate",
+      "severity": "ok",
+      "detail": "no leg >25pp above last-10 hit rate (n≥8)"
+    },
+    {
+      "id": "angles",
+      "label": "Angles",
+      "severity": "ok",
+      "detail": "2 playbook-tagged legs"
+    },
+    {
+      "id": "injuries_qdeps",
+      "label": "Injuries Q-deps",
+      "severity": "warn",
+      "detail": "1 card leg(s) flagged for questionable usage"
+    },
+    {
+      "id": "cards_main_play",
+      "label": "Main Play",
+      "severity": "ok",
+      "detail": "3 legs @ Dabble $6.91"
+    },
+    {
+      "id": "publish_window",
+      "label": "Publish window",
+      "severity": "warn",
+      "detail": "closed"
+    },
+    {
+      "id": "odds_freshness",
+      "label": "Scout / prepublish prices",
+      "severity": "red",
+      "detail": "card odds 2026-12-08T05:01:06.147Z"
+    },
+    {
+      "id": "phone_publish",
+      "label": "Phone at publish",
+      "severity": "ok",
+      "detail": "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published"
+    }
+  ],
+  "coverageTable": [
+    {
+      "market": "3pm",
+      "legsBefore": 107,
+      "legsAfter": 107,
+      "pricedAfter": 76
+    },
+    {
+      "market": "ast",
+      "legsBefore": 137,
+      "legsAfter": 137,
+      "pricedAfter": 105
+    },
+    {
+      "market": "dd",
+      "legsBefore": 11,
+      "legsAfter": 11,
+      "pricedAfter": 11
+    },
+    {
+      "market": "pts",
+      "legsBefore": 389,
+      "legsAfter": 389,
+      "pricedAfter": 362
+    },
+    {
+      "market": "q1reb",
+      "legsBefore": 27,
+      "legsAfter": 27,
+      "pricedAfter": 0
+    },
+    {
+      "market": "reb",
+      "legsBefore": 165,
+      "legsAfter": 165,
+      "pricedAfter": 141
+    },
+    {
+      "market": "td",
+      "legsBefore": 1,
+      "legsAfter": 1,
+      "pricedAfter": 1
+    }
+  ],
+  "genericVsLast5": [
+    {
+      "metric": "legCount",
+      "current": 837,
+      "medianLast5": 0
+    },
+    {
+      "metric": "pricedLegs",
+      "current": 696,
+      "medianLast5": 0
+    },
+    {
+      "metric": "angleLegs",
+      "current": 2,
+      "medianLast5": 0
+    },
+    {
+      "metric": "mainPlayBuilt",
+      "current": 1,
+      "medianLast5": 0
+    }
+  ],
+  "ciLines": [
+    "::warning::2026-12-09 pre-publish audit injuries_qdeps: 1 card leg(s) flagged for questionable usage",
+    "::warning::2026-12-09 pre-publish audit publish_window: closed",
+    "::error::2026-12-09 pre-publish audit odds_freshness: card odds 2026-12-08T05:01:06.147Z"
+  ]
+}
