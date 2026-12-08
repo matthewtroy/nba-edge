@@ -1,35 +1,6 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "legs": [
-        "4592479-pts-10",
-        "4845367-3pm-2",
-        "4397424-pts-10"
-      ],
-      "combinedProbability": 0.17444926500000002,
-      "combinedFairPrice": 5.73,
-      "combinedTakeAt": 6.19,
-      "buildBookie": "Dabble",
-      "buildBookieTotal": 6.91,
-      "bestBookie": "Dabble",
-      "bestBookieTotal": 6.91,
-      "bookieTotals": {
-        "Sportsbet": 6.92,
-        "TABtouch": 6.23,
-        "Ladbrokes": 6.36,
-        "Neds": 6.36,
-        "PointsBet": 6.3,
-        "Unibet": 5.93,
-        "Betr": 7.18,
-        "Picklebet": 7.33,
-        "Bet Right": 7.33
-      },
-      "summary": "0 angle + 3 value @ Dabble · same-game SGM proxy",
-      "cardTier": "bronze"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -50,76 +21,38 @@
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
-    },
-    {
-      "type": "q1Multi",
-      "label": "Q1 Multi",
-      "legs": [
-        "4701230-q1reb-1",
-        "4395630-q1reb-1"
-      ],
-      "combinedProbability": 0.5210480000000001,
-      "combinedFairPrice": 1.92,
-      "combinedTakeAt": 2.07,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08",
-      "cardTier": "diamond"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "legs": [
-        "4431680-pts-10",
-        "4433083-pts-13",
-        "4684806-3pm-1",
-        "5037871-pts-10"
-      ],
-      "combinedProbability": 0.38617916628200005,
-      "combinedFairPrice": 2.59,
-      "combinedTakeAt": 2.8,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 3.26,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 3.26,
-      "bookieTotals": {
-        "PointsBet": 3.26
-      },
-      "crossGameGroups": [
-        {
-          "gameId": "401937079",
-          "status": "included",
-          "legs": [
-            "4431680-pts-10"
-          ]
-        },
-        {
-          "gameId": "401937080",
-          "status": "included",
-          "legs": [
-            "4433083-pts-13",
-            "4684806-3pm-1",
-            "5037871-pts-10"
-          ]
-        }
-      ],
-      "summary": "2 games @ PointsBet (1 game @ 1 leg — no clash-free pair)"
     }
   ],
   "notBuilt": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
+    },
+    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster not built: no bookie with 1+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, PointsBet, Betr, Dabble, TAB). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Neds: BOS @ ATL"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 1 built)"
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
     },
     {
       "type": "longshot",
       "label": "Longshot",
       "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 22 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }
