@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T19:37:41.458Z",
+  "lastUpdated": "2026-12-08T20:06:00.252Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -40,10 +40,10 @@
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
     "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
     "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -83,12 +83,12 @@
   "whatChanged": [
     "Caleb Martin out → Santi Aldama boards",
     "Cade Cunningham out → Isaiah Joe boards",
-    "Jaylin Williams out → Jared McCain boards"
+    "Jaylin Williams out → Isaiah Hartenstein boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_30PM.pdf",
-    "reportTime": "2026-12-08T19:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_00PM.pdf",
+    "reportTime": "2026-12-08T20:00:00.000Z",
     "rowsParsed": 15,
     "rowsMatchedToSlate": 0
   },
@@ -127,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-08T19:37:41.650Z",
+    "ranAt": "2026-12-08T20:06:00.571Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -145,7 +145,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
