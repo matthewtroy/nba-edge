@@ -97,7 +97,7 @@
     "source": "ESPN",
     "updatedAt": "2026-12-07T17:36Z",
     "adminFlags": [
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
     "firstObservedAt": "2026-12-07T17:36:00.000Z",
     "statusChangedAt": "2026-12-07T17:36:00.000Z"
@@ -187,7 +187,7 @@
     "source": "ESPN",
     "updatedAt": "2026-12-07T15:11Z",
     "adminFlags": [
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
     "firstObservedAt": "2026-12-07T15:11:00.000Z",
     "statusChangedAt": "2026-12-07T15:11:00.000Z"
@@ -363,14 +363,14 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401937114",
-    "status": "Out",
+    "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-12-07T14:59Z",
+    "updatedAt": "2026-12-08T15:41Z",
     "adminFlags": [
       "Awaiting official report"
     ],
     "firstObservedAt": "2026-12-07T14:59:00.000Z",
-    "statusChangedAt": "2026-12-07T14:59:00.000Z"
+    "statusChangedAt": "2026-12-08T15:41:00.000Z"
   },
   {
     "playerId": "3102531",
@@ -641,34 +641,14 @@
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "gameId": "401937110",
-    "status": "Out",
+    "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-12-07T17:38Z",
+    "updatedAt": "2026-12-08T15:13Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3442",
-        "playerName": "DeAndre Jordan",
-        "stat": "reb",
-        "delta": 1.2
-      },
-      {
-        "playerId": "4703115",
-        "playerName": "Jaron Pierre Jr.",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "4683634",
-        "playerName": "Bennedict Mathurin",
-        "stat": "pts",
-        "delta": 0.6
-      }
-    ],
     "firstObservedAt": "2026-12-07T17:38:00.000Z",
-    "statusChangedAt": "2026-12-07T17:38:00.000Z"
+    "statusChangedAt": "2026-12-08T15:13:00.000Z"
   },
   {
     "playerId": "4683634",
@@ -676,22 +656,14 @@
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "gameId": "401937110",
-    "status": "Out",
+    "status": "Questionable",
     "source": "ESPN",
-    "updatedAt": "2026-12-07T17:38Z",
+    "updatedAt": "2026-12-08T15:13Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3442",
-        "playerName": "DeAndre Jordan",
-        "stat": "pts",
-        "delta": 0.9
-      }
-    ],
     "firstObservedAt": "2026-12-07T17:38:00.000Z",
-    "statusChangedAt": "2026-12-07T17:38:00.000Z"
+    "statusChangedAt": "2026-12-08T15:13:00.000Z"
   },
   {
     "playerId": "4683742",
@@ -718,7 +690,7 @@
     "source": "ESPN",
     "updatedAt": "2026-12-07T16:31Z",
     "adminFlags": [
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
     "firstObservedAt": "2026-12-07T16:31:00.000Z",
     "statusChangedAt": "2026-12-07T16:31:00.000Z"
@@ -780,6 +752,26 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "4433255",
+        "playerName": "Chet Holmgren",
+        "stat": "pts",
+        "delta": 2.9
+      },
+      {
+        "playerId": "4433255",
+        "playerName": "Chet Holmgren",
+        "stat": "reb",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4683692",
+        "playerName": "Cason Wallace",
+        "stat": "pts",
+        "delta": 1.5
+      }
+    ],
     "firstObservedAt": "2026-11-23T18:43:00.000Z",
     "statusChangedAt": "2026-11-23T18:43:00.000Z"
   },
@@ -810,6 +802,26 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "4433255",
+        "playerName": "Chet Holmgren",
+        "stat": "pts",
+        "delta": 2.5
+      },
+      {
+        "playerId": "4593803",
+        "playerName": "Jalen Williams",
+        "stat": "pts",
+        "delta": 2.1
+      },
+      {
+        "playerId": "4433255",
+        "playerName": "Chet Holmgren",
+        "stat": "reb",
+        "delta": 1.4
+      }
+    ],
     "firstObservedAt": "2026-10-31T01:16:00.000Z",
     "statusChangedAt": "2026-10-31T01:16:00.000Z"
   },
@@ -824,6 +836,26 @@
     "updatedAt": "2026-10-31T01:02Z",
     "adminFlags": [
       "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4593803",
+        "playerName": "Jalen Williams",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4683692",
+        "playerName": "Cason Wallace",
+        "stat": "pts",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4593803",
+        "playerName": "Jalen Williams",
+        "stat": "reb",
+        "delta": 1
+      }
     ],
     "firstObservedAt": "2026-10-31T01:02:00.000Z",
     "statusChangedAt": "2026-10-31T01:02:00.000Z"
@@ -896,7 +928,7 @@
     "gameId": "401938680",
     "status": "Out",
     "source": "ESPN",
-    "updatedAt": "2026-12-07T17:57Z",
+    "updatedAt": "2026-12-08T17:50Z",
     "adminFlags": [
       "Awaiting official report"
     ],
@@ -911,7 +943,7 @@
     "gameId": "401938680",
     "status": "Out",
     "source": "ESPN",
-    "updatedAt": "2026-12-07T17:56Z",
+    "updatedAt": "2026-12-08T17:45Z",
     "adminFlags": [
       "Awaiting official report"
     ],
@@ -1093,7 +1125,7 @@
     "source": "ESPN",
     "updatedAt": "2026-12-07T15:38Z",
     "adminFlags": [
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
     "firstObservedAt": "2026-12-07T15:38:00.000Z",
     "statusChangedAt": "2026-12-07T15:38:00.000Z"
