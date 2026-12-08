@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-08T07:19:07.122Z",
+  "lastUpdated": "2026-12-08T07:34:28.251Z",
   "oddsLastPulled": "2026-12-08T05:01:06.147Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "ok"
+    "odds": "stale"
   },
   "slateSize": 2,
   "smallSlate": true,
@@ -23,15 +23,15 @@
     "Karim Lopez (Memphis Grizzlies): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Kris Murray q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Kris Murray q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Cedric Coward q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Cedric Coward q1ast 1+: last-10 Q1 0% vs model 24%",
     "Ty Jerome q1pts 3+: last-10 Q1 0% vs model 38%",
     "Ty Jerome q1pts 5+: last-10 Q1 0% vs model 22%",
     "Ty Jerome q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Kris Murray q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Kris Murray q1ast 1+: last-10 Q1 0% vs model 24%",
     "Jaylen Wells q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jaylen Wells q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Cedric Coward q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Cedric Coward q1ast 1+: last-10 Q1 0% vs model 24%"
+    "Jaylen Wells q1ast 1+: last-10 Q1 0% vs model 24%"
   ],
   "modelSanityChecked": 25,
   "modelSanityFailures": 0,
@@ -42,10 +42,10 @@
   },
   "slateTipDate": "2026-12-09",
   "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_15AM.pdf",
-    "reportTime": "2026-12-08T07:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_30AM.pdf",
+    "reportTime": "2026-12-08T07:30:00.000Z",
     "rowsParsed": 14,
     "rowsMatchedToSlate": 13
   },
@@ -62,13 +62,13 @@
       "total": 149,
       "priced": 113
     },
-    "3pm": {
-      "total": 103,
-      "priced": 84
-    },
     "q1reb": {
       "total": 26,
       "priced": 0
+    },
+    "3pm": {
+      "total": 103,
+      "priced": 84
     },
     "dd": {
       "total": 19,
@@ -80,7 +80,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-08T07:19:07.180Z",
+    "ranAt": "2026-12-08T07:34:28.310Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
