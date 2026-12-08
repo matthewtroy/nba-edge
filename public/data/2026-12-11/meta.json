@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T20:06:00.252Z",
+  "lastUpdated": "2026-12-08T20:37:57.448Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -20,13 +20,13 @@
     "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
     "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
     "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
+    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
     "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
-    "Quenton Jackson (Indiana Pacers): no redistribution reasons on slate legs",
     "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
     "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
     "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
@@ -40,10 +40,10 @@
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -63,7 +63,7 @@
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 30,
-  "formGuardExcludedCount": 1370,
+  "formGuardExcludedCount": 1379,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -81,44 +81,44 @@
   },
   "slateTipDate": "2026-12-11",
   "whatChanged": [
+    "Quenton Jackson out → Ivica Zubac +2.8 pts",
     "Caleb Martin out → Santi Aldama boards",
-    "Cade Cunningham out → Isaiah Joe boards",
-    "Jaylin Williams out → Isaiah Hartenstein boards"
+    "Jaylin Williams out → Jared McCain boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_00PM.pdf",
-    "reportTime": "2026-12-08T20:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30PM.pdf",
+    "reportTime": "2026-12-08T20:30:00.000Z",
     "rowsParsed": 15,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1352,
+      "total": 1386,
       "priced": 0
     },
     "reb": {
-      "total": 917,
+      "total": 931,
       "priced": 0
     },
     "q1reb": {
       "total": 142,
       "priced": 0
     },
-    "ast": {
-      "total": 621,
+    "3pm": {
+      "total": 877,
       "priced": 0
     },
-    "3pm": {
-      "total": 868,
+    "ast": {
+      "total": 640,
       "priced": 0
     },
     "dd": {
-      "total": 120,
+      "total": 122,
       "priced": 0
     },
     "td": {
-      "total": 82,
+      "total": 88,
       "priced": 0
     },
     "q1pts": {
@@ -127,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-08T20:06:00.571Z",
+    "ranAt": "2026-12-08T20:37:57.696Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -137,7 +137,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
       },
       "lac_beal": {
         "pass": true,
