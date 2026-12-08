@@ -42,7 +42,7 @@ export const PLAYBOOK_MAIN_LEGS_MIN = 3;
 export const PLAYBOOK_MAIN_LEGS_MAX = 3;
 
 export const LONGSHOT_LEG_PRICE_MIN = 4.01;
-export const LONGSHOT_LEG_PRICE_MAX = 5;
+export const LONGSHOT_LEG_PRICE_MAX = 15;
 export const LONGSHOT_COMBINED_MIN = MAIN_PLAY_COMBINED_MIN;
 
 /** Main Play has no combined floor. The product of the three legs is capped here. */

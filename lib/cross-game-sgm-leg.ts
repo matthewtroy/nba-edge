@@ -3,11 +3,19 @@ import { passesFormGuard } from "./form-guard.js";
 import { legHasSupportiveReason } from "./picks-supportive-filter.js";
 import { MAIN_PLAY_HIGH_PROB_P } from "./pricing-config.js";
 import { asBookieLeg } from "./bookie-edge-pool.js";
+import { legPriceAtBookie } from "./single-bookie.js";
 import { isSgmMainLine } from "./main-play-eligibility.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { playbookOfficialLegMeetsEdge } from "./playbook-official-eligibility.js";
-import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
+import {
+  builderLegHasMyBookiePrice,
+  qualifiesCardBuilderLeg,
+} from "./builder-leg-eligibility.js";
+import {
+  buildContingentLegIndex,
+  contingentBlendedMeetsCardPrice,
+} from "./contingent-card-build.js";
 import type { CatalogMarketIndex } from "./catalog-index.js";
 import {
   getAngleFirstContext,
@@ -41,15 +49,28 @@ export function crossGameHasBookieCoverage(
   index?: CatalogMarketIndex
 ): boolean {
   if (!crossGameStructuralLeg(leg)) return false;
-  if (!qualifiesCardBuilderLeg(leg, bookie)) return false;
+  const contingent = buildContingentLegIndex(getAngleFirstContext());
+  const contMeta = contingent.get(leg.id);
+  const contingentOk =
+    contMeta?.meetsBuilder && contingentBlendedMeetsCardPrice(leg, bookie, contMeta);
+  if (playbookPlayFromLeg(leg)) {
+    if (!qualifiesCardBuilderLeg(leg, bookie) && !contingentOk) return false;
+  } else if (!builderLegHasMyBookiePrice(leg, bookie) && !contingentOk) {
+    return false;
+  }
   const priced = asBookieLeg(leg, bookie, catalog, index);
   if (!priced) return false;
   const fairRef = priced.id !== leg.id ? priced : leg;
+  if (contingentOk && contMeta) {
+    const price = priced.bestPrice ?? legPriceAtBookie(priced, bookie) ?? 0;
+    return price + 1e-9 >= contMeta.blendedFair * 0.95;
+  }
   if (playbookPlayFromLeg(leg)) {
     return playbookOfficialLegMeetsEdge(priced, bookie);
   }
   const price = priced.bestPrice ?? 0;
-  return price >= edgeFairPrice(fairRef) - 1e-9;
+  const fair = edgeFairPrice(fairRef);
+  return price >= fair * 0.95 - 1e-9;
 }
 
 /** Cross-Game SGM leg: high prob, priced ≥ fair at bookie, supportive reason, no Check news. */

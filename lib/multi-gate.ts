@@ -52,6 +52,10 @@ import {
 } from "./playbook/builder-rung-gates.js";
 import { getAngleFirstContext } from "./angle-first-official.js";
 import {
+  buildContingentLegIndex,
+  contingentBlendedMeetsCardPrice,
+} from "./contingent-card-build.js";
+import {
   qualifiesPlaybookOfficialLeg,
   playbookOfficialLegMeetsEdge,
 } from "./playbook-official-eligibility.js";
@@ -398,7 +402,13 @@ function checkTypeRules(
           : band
       );
     }
-    if (legs.some((l) => l.market === "3pm")) {
+    const bad3pm = legs.filter(
+      (l) =>
+        l.market === "3pm" &&
+        !isQualifyingMainPlayAngleLeg(l) &&
+        !playbookPlayFromLeg(l)
+    );
+    if (bad3pm.length) {
       issues.push("Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)");
     }
     if (!playbook) {
@@ -424,6 +434,7 @@ function checkTypeRules(
     }
   }
   if (type === "crossGameSgm") {
+    const perGameSgm = Boolean(multi.variant);
     const byGame = new Map<string, number>();
     for (const l of legs) {
       byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
@@ -435,9 +446,21 @@ function checkTypeRules(
           ).length
         : byGame.size;
     const slateGames = multi.crossGameGroups?.length ?? byGame.size;
-    const crossNeed = slateGames > 0 && slateGames <= 4 ? 2 : CROSS_SGM_MIN_GAMES;
+    const crossNeed = perGameSgm
+      ? 1
+      : slateGames > 0 && slateGames <= 4
+        ? 2
+        : CROSS_SGM_MIN_GAMES;
     if (covered < crossNeed) {
       issues.push(`Cross-Game: ${covered} games covered (need ${crossNeed}+)`);
+    }
+    if (perGameSgm) {
+      if (legs.length !== 2) {
+        issues.push(`Cross-Game: per-game SGM needs 2 legs (has ${legs.length})`);
+      }
+      if (byGame.size !== 1) {
+        issues.push("Cross-Game: per-game SGM legs must share one game");
+      }
     }
     if (legs.length > CROSS_SGM_MAX_LEGS) {
       issues.push(`Cross-Game: ${legs.length} legs (max ${CROSS_SGM_MAX_LEGS})`);
@@ -499,6 +522,7 @@ export function gateMulti(
     null;
 
   const bookieForLegs = shownBookie;
+  const contingentIndex = buildContingentLegIndex(getAngleFirstContext());
   for (const leg of legs) {
     if (
       multi.type !== "crossGameSgm" &&
@@ -513,18 +537,32 @@ export function gateMulti(
     if (
       bookieForLegs &&
       multi.type !== "q1Multi" &&
+      multi.type !== "boostSgm" &&
       (multi.type === "mainPlay" ||
         multi.type === "doubleUp" ||
         multi.type === "booster" ||
-        multi.type === "boostSgm" ||
         multi.type === "longshot")
     ) {
+      const edgeBookie =
+        multi.type === "boostSgm" && buildBookie ? buildBookie : bookieForLegs;
+      const contMeta = contingentIndex.get(leg.id);
+      const contingentOk =
+        contMeta?.meetsBuilder &&
+        contingentBlendedMeetsCardPrice(leg, edgeBookie, contMeta);
+      const buildEdgeOk =
+        multi.type === "boostSgm" &&
+        buildBookie &&
+        builderLegMeetsCardPrice(leg, buildBookie);
       const edgeOk =
         multi.type === "mainPlay"
           ? true
-          : playbookPlayFromLeg(leg)
-            ? builderLegMeetsCardPrice(leg, bookieForLegs)
-            : playbookOfficialLegMeetsEdge(leg, bookieForLegs);
+          : buildEdgeOk
+            ? true
+            : contingentOk
+              ? true
+              : playbookPlayFromLeg(leg)
+                ? builderLegMeetsCardPrice(leg, edgeBookie)
+                : playbookOfficialLegMeetsEdge(leg, edgeBookie);
       if (!edgeOk) {
         violations.push(`${label}: ${leg.playerName} edge miss at ${bookieForLegs}`);
       }
@@ -550,7 +588,12 @@ export function gateMulti(
     )
   );
 
-  if (multi.type === "booster" && mainPlay && picksById) {
+  if (
+    multi.type === "booster" &&
+    mainPlay &&
+    picksById &&
+    multi.variant !== "slateAngle"
+  ) {
     violations.push(...checkBoosterSteps(mainPlay, legs, picksById, rungCache));
   }
 
