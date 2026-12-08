@@ -51,7 +51,7 @@ describe("fixture card coverage — 2026-12-02", () => {
   if (long) {
       expect(long.legs.length).toBeGreaterThanOrEqual(2);
     } else {
-      expect(reason).toMatch(/\$2–\$5|angle legs/i);
+      expect(reason).toMatch(/\$2–\$5|angle legs|no angle combo/i);
     }
   });
 

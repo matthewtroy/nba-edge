@@ -1,5 +1,5 @@
-import { isInjuryRedistributionReason } from "./injury-reason.js";
 import type { PlayerReturnContext } from "./returning-teammate.js";
+import { reasonSkipsL10SanityBand } from "./absence-angle-leg-sanitize.js";
 
 /** Skip ±20pp L10 band when minutes/role shift is already modeled in reasons or return context. */
 export function skipL10SanityBandFromPricingCtx(input: {
@@ -12,9 +12,7 @@ export function skipL10SanityBandFromPricingCtx(input: {
     if (minutesDropPct != null && Math.abs(minutesDropPct) > 0.06) return true;
   }
   for (const text of input.reasons ?? []) {
-    if (isInjuryRedistributionReason(text)) return true;
-    if (/^role risk:/i.test(text)) return true;
-    if (/back:\s*fewer/i.test(text)) return true;
+    if (reasonSkipsL10SanityBand(text)) return true;
   }
   return false;
 }

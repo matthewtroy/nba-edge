@@ -431,6 +431,28 @@ function numbersLift(withoutAvg: number, baseAvg: number): boolean {
   return withoutAvg > baseAvg && withoutAvg.toFixed(1) !== baseAvg.toFixed(1);
 }
 
+/** Headline quoted sample must clear Main Play lift gate (no import from main-play-angle-lift — breaks cycle). */
+function absenceHeadlinePassesMainPlayLiftGate(headline: string): boolean {
+  if (absenceHeadlineIsFlat(headline)) return false;
+  const t = canonicalizeAbsenceHeadline(headline.trim());
+  const m = t.match(
+    /(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+(\d+)\s+games?\s+without him\s+\(vs\s+(\d+\.\d+)\s+avg\)/i
+  );
+  if (!m) return true;
+  const without = Number(m[1]);
+  const stat = m[2]!.toLowerCase();
+  const games = Number(m[3]);
+  const season = Number(m[4]);
+  if (!(season > 0) || !(games > 0) || !(without > season)) return false;
+  const raw = without - season;
+  const shrunk = raw * (games / (games + 5));
+  const absMin =
+    stat === "pts" ? 2 : stat === "reb" ? 1.5 : stat === "ast" ? 1.5 : 0.7;
+  if (shrunk + 1e-12 < absMin) return false;
+  if (shrunk / season + 1e-12 < 0.2) return false;
+  return true;
+}
+
 export function absenceHeadlineIsFlat(snippet: string): boolean {
   const canonical = canonicalizeAbsenceHeadline(snippet);
   const arrow = canonical.match(
@@ -879,18 +901,6 @@ export function statMatchedAngles(input: {
       const play = stat === "reb" ? "R2" : stat === "ast" ? "R4" : "R1";
       const usageAngle = keep({ play, market: stat, headline: input.headline });
       if (usageAngle) return [usageAngle];
-      if (stat !== "pts" && stat !== "3pm") return [];
-      if (!input.allowFlatLongTermOut) return [];
-      const minsQuoted = input.headline.match(/, (\d+(?:\.\d+)?) min\b/);
-      const mins = minsQuoted
-        ? Number(minsQuoted[1])
-        : meanStat(input.without, "minutes");
-      if (
-        mins + 1e-9 >= T.minBeneficiaryMinutesWithout &&
-        input.without.length >= LIFT_SAMPLE_MIN
-      ) {
-        return [{ play, market: stat, headline: input.headline }];
-      }
       return [];
     }
     const angle = keep({ play: "R1", market: stat, headline: input.headline });
@@ -1328,12 +1338,14 @@ export function applyRankedAbsenceHeadlines(
     if (meta?.quoteOnLegs === false && !named) continue;
     const snippet = meta?.reasonSnippet;
     if (!snippet || absenceHeadlineIsFlat(snippet)) continue;
+    if (!absenceHeadlinePassesMainPlayLiftGate(snippet)) continue;
     const stat = headlineAbsenceMarket(snippet);
     if (stat && leg.market !== stat) continue;
     const playForStat =
       stat === "reb" ? "R2" : stat === "ast" ? "R4" : stat === "pts" || stat === "3pm" ? "R3" : null;
     if (
       playForStat &&
+      absenceHeadlinePassesMainPlayLiftGate(snippet) &&
       !(leg.tags ?? []).some((tag) => tag.startsWith(`${PLAYBOOK_TAG_PREFIX}R`))
     ) {
       leg.tags = [...(leg.tags ?? []), `${PLAYBOOK_TAG_PREFIX}${playForStat}`];
@@ -1477,7 +1489,9 @@ export function detectEngineAbsenceSituations(input: {
           ) &&
           (slateUsageShare + 1e-9 >= CO_ABSENT_MIN_USAGE_SHARE ||
             absentPlayerHighUsage(absentLogs, rotationCtx)),
-      }).filter((angle) => {
+      })
+        .filter((angle) => absenceHeadlinePassesMainPlayLiftGate(angle.headline))
+        .filter((angle) => {
         if (highUsage) return true;
         if (lowUsageMinutesAngle(angle.market, ranked.without, baseline)) return true;
         return (

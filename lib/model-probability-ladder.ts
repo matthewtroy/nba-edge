@@ -8,6 +8,14 @@ import {
 } from "./fair-price-sync.js";
 import { dedupePlayerGameLogsByGameId, normalizeLogsForPlayer } from "./game-log-normalize.js";
 import { ptsFormCorrectedModelP } from "./reb-probability-blend.js";
+import {
+  isZeroLiftAbsenceHeadline,
+  reasonSkipsL10SanityBand,
+} from "./absence-angle-leg-sanitize.js";
+import {
+  meaningfulMainPlayAngleLift,
+  parseAbsenceStatSample,
+} from "./main-play-angle-lift.js";
 
 export const MODEL_HIT_RATE_AUDIT_GAP_PP = 0.25;
 export const MODEL_L10_SANITY_BAND_PP = 0.2;
@@ -159,9 +167,10 @@ export function legExemptFromL10HitRateAudit(leg: PickLeg): boolean {
   if (leg.returningMostlyWithout) return true;
   for (const r of leg.reasons ?? []) {
     const text = typeof r === "string" ? r : r.text;
-    if (/^role risk:/i.test(text)) return true;
-    if (/out →/i.test(text)) return true;
-    if (/back:\s*fewer/i.test(text)) return true;
+    if (isZeroLiftAbsenceHeadline(text)) continue;
+    const sample = parseAbsenceStatSample(text);
+    if (sample && meaningfulMainPlayAngleLift(sample)) return true;
+    if (reasonSkipsL10SanityBand(text)) return true;
   }
   return false;
 }

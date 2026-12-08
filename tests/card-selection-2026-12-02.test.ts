@@ -84,7 +84,7 @@ describe("official card selection — 2026-12-02 fixtures", () => {
         expect(playFrom(leg!)).not.toBeNull();
       }
     } else {
-      expect(longshotReason).toMatch(/\$2–\$5|angle legs/i);
+      expect(longshotReason).toMatch(/\$2–\$5|angle legs|no angle combo/i);
     }
   });
 

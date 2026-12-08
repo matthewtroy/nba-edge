@@ -101,6 +101,10 @@ import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/
 import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk.js";
 import { applyTeammateContingentBuildReasons } from "../lib/teammate-contingent-leg-reason.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
+import {
+  attachThinWithoutRedistributionReasons,
+  sanitizeZeroLiftAbsenceAngles,
+} from "../lib/absence-angle-leg-sanitize.js";
 import { enrichLegStrengthOnPicks } from "../lib/leg-strength.js";
 import {
   applyTeamAbsenceProjection,
@@ -848,8 +852,15 @@ export function runModel(input: ModelRunInput): {
       logsByPlayer,
       cache: loadGameLogCache(input.rootDir),
     });
-    refreshLegReasonLinesAfterRules(eligiblePicks);
     applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
+    sanitizeZeroLiftAbsenceAngles(eligiblePicks);
+    attachThinWithoutRedistributionReasons({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+      slate: input.slate,
+    });
+    refreshLegReasonLinesAfterRules(eligiblePicks);
     enrichLegStrengthOnPicks({
       picks: eligiblePicks,
       injuries: input.injuries,
