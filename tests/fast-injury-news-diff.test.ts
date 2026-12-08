@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diffNewsEvents } from "../lib/news-events";
+import { injuryChangeIsUpgrade } from "../lib/fast-injury-alert-copy";
+import { detectFastInjuryChanges } from "../lib/fast-injury-notify";
 import type { InjuryEntry, PlayerGameLog } from "../lib/types";
 
 function inj(status: string): InjuryEntry {
@@ -43,5 +45,15 @@ describe("news diff for fast injury lane", () => {
     });
     expect(events).toHaveLength(1);
     expect(events[0]!.toStatus).toBe("Doubtful");
+  });
+
+  it("treats cleared official absence as upgrade in fast diff", () => {
+    expect(injuryChangeIsUpgrade("Questionable", "Available")).toBe(true);
+    const changes = detectFastInjuryChanges({
+      priorByPlayer: { p1: "Questionable" },
+      current: [inj("Available")],
+    });
+    expect(changes).toHaveLength(1);
+    expect(changes[0]!.injury.status).toBe("Available");
   });
 });

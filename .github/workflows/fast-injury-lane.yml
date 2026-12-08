@@ -59,34 +59,5 @@ jobs:
       - name: Persist history to data branch
         run: bash scripts/persist-data-branch.sh
 
-      - name: Sweep heartbeat watchdog
+      - name: Sweep heartbeat watchdog + injuries viewer lag
         run: npx tsx scripts/sweep-watchdog-ci.ts
-
-      - name: Build site (injury JSON changed only)
-        if: steps.lane.outputs.injury_changed == '1'
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.NBA_EDGE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.NBA_EDGE_SUPABASE_ANON_KEY }}
-          VITE_VAPID_PUBLIC_KEY: ${{ secrets.NBA_EDGE_VAPID_PUBLIC_KEY }}
-        run: npm run build
-
-      - name: Upload Pages artifact
-        if: steps.lane.outputs.injury_changed == '1'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: fast-injury
-    if: needs.fast-injury.result == 'success' && needs.fast-injury.outputs.injury_changed == '1'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

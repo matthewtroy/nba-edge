@@ -12,7 +12,12 @@ import {
   officialReportUnappliedAdminLine,
   shouldWarnOfficialReportUnapplied,
   slateUsEtGameDates,
+  type OfficialPdfRow,
 } from "../lib/official-injury-report.js";
+import {
+  clearInjuriesAbsentFromOfficialReport,
+  officialNormalizedNamesFromRows,
+} from "../lib/official-report-absences.js";
 import {
   createB2bScoreboardParser,
   formatYyyymmddInZone,
@@ -189,15 +194,21 @@ async function fetchInjuriesForSlate(
   }
   injuries = injuries.filter((i) => teamIds.includes(i.teamId));
 
+  let officialParsedOk = false;
+  let officialNames = new Set<string>();
+  let officialReportTime = now.toISOString();
+
   try {
     const pdfOutcome = await fetchLatestInjuryPdf(now, {
       slateEtYmds: slateUsEtGameDates(slate),
     });
     if (pdfOutcome.ok) {
       const pdf = pdfOutcome.result;
+      const officialRows: OfficialPdfRow[] = parsePdfInjuries(pdf.text);
+      officialNames = officialNormalizedNamesFromRows(officialRows);
       const merged = mergeOfficialPdfIntoInjuries({
         injuries,
-        officialRows: parsePdfInjuries(pdf.text),
+        officialRows,
         slate,
         slateByTeam,
         playerTeamLookup,
@@ -205,6 +216,8 @@ async function fetchInjuriesForSlate(
         fallbackReportTime: now.toISOString(),
       });
       injuries = merged.injuries;
+      officialParsedOk = merged.officialReport.rowsParsed > 0;
+      officialReportTime = merged.officialReport.reportTime;
       if (shouldWarnOfficialReportUnapplied(slate, merged.officialReport, now)) {
         console.warn(`injury-sweep: ${officialReportUnappliedAdminLine(merged.officialReport)}`);
       }
@@ -212,6 +225,14 @@ async function fetchInjuriesForSlate(
   } catch {
     /* NBA PDF optional */
   }
+
+  injuries = clearInjuriesAbsentFromOfficialReport({
+    injuries,
+    officialNormalizedNames: officialNames,
+    slate,
+    reportTime: officialReportTime,
+    officialParsedOk,
+  });
   return injuries;
 }
 

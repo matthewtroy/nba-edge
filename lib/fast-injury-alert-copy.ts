@@ -34,6 +34,13 @@ export function injuryChangeIsAlertWorthy(prev: string | undefined, next: string
   return notifyStatusRank(next) > notifyStatusRank(prev);
 }
 
+/** Cleared from official report (e.g. Q → Available) — upgrade, not a downgrade push. */
+export function injuryChangeIsUpgrade(prev: string | undefined, next: string): boolean {
+  if (next !== "Available" && next !== "Probable") return false;
+  if (!prev || prev === "Available") return false;
+  return notifyStatusRank(prev) >= 2;
+}
+
 export function officialCardLegHit(
   cardLegs: PickLeg[],
   injury: InjuryEntry,

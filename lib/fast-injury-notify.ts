@@ -6,6 +6,7 @@ import { contingentPlaysForInjury } from "./contingent-if-sits.js";
 import {
   formatFastInjuryAlertBody,
   injuryChangeIsAlertWorthy,
+  injuryChangeIsUpgrade,
   officialCardLegHit,
   type FastInjuryChange,
 } from "./fast-injury-alert-copy.js";
@@ -19,7 +20,12 @@ export function detectFastInjuryChanges(input: {
   const out: FastInjuryChange[] = [];
   for (const injury of input.current) {
     const prev = input.priorByPlayer[injury.playerId];
-    if (!injuryChangeIsAlertWorthy(prev, injury.status)) continue;
+    if (
+      !injuryChangeIsAlertWorthy(prev, injury.status) &&
+      !injuryChangeIsUpgrade(prev, injury.status)
+    ) {
+      continue;
+    }
     out.push({ injury, previousStatus: prev });
   }
   return out;
@@ -54,6 +60,7 @@ export function buildFastInjuryReportPushes(input: {
 
   const pushes: NotifyPushPayload[] = [];
   for (const change of changes) {
+    if (!injuryChangeIsAlertWorthy(change.previousStatus, change.injury.status)) continue;
     const teamIds = input.teamPlayerIdsByTeam.get(change.injury.teamId) ?? [];
     const contingent = contingentPlaysForInjury(change.injury, {
       injuries: input.current,

@@ -24,6 +24,10 @@ import {
 import { injuryRowKey, type UnseenInjuryHighlight } from "@lib/injuries-tab-seen";
 import type { InjuryWhatsNewItem } from "@lib/injuries-whats-new";
 import { InjuriesWhatsNew } from "../components/InjuriesWhatsNew";
+import {
+  injuriesTabNbaReportIso,
+  injuriesTabUpdatedIso,
+} from "@lib/injuries-tab-header";
 
 interface Props {
   data: DataBundle;
@@ -107,6 +111,15 @@ export function InjuriesScreen({
     [visibleBlocks, data.slate]
   );
 
+  const injuriesUpdatedIso = useMemo(
+    () => injuriesTabUpdatedIso(data.injuries),
+    [data.injuries]
+  );
+  const nbaReportIso = useMemo(
+    () => injuriesTabNbaReportIso(data.injuries),
+    [data.injuries]
+  );
+
   const handleWhatsNewSelect = (item: InjuryWhatsNewItem) => {
     if (item.slateDate !== slateDate) onSlateDateChange(item.slateDate);
     setPendingScrollKey(item.injuryKey);
@@ -136,8 +149,20 @@ export function InjuriesScreen({
         className="mb-3"
       />
       <h1 className="text-xl font-bold mb-1">Injuries</h1>
-      <p className="text-xs text-white/45 mb-3">
-        Selected slate · Out / Doubtful / Questionable
+      <p
+        className="text-xs text-white/45 mb-3"
+        data-testid="injuries-tab-freshness"
+      >
+        {injuriesUpdatedIso ? (
+          <>
+            Updated {viewerTimeFromIso(injuriesUpdatedIso)}
+            {nbaReportIso ? (
+              <> · NBA report {viewerTimeFromIso(nbaReportIso)}</>
+            ) : null}
+          </>
+        ) : (
+          "Selected slate · Out / Doubtful / Questionable"
+        )}
       </p>
       <InjuriesWhatsNew items={whatsNew} onSelect={handleWhatsNewSelect} />
       <div className="relative mb-4">

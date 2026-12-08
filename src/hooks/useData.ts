@@ -31,6 +31,13 @@ import type { BetScorecard } from "@lib/bet-scorecard";
 import type { BreakingAngle } from "@lib/breaking-angles";
 import type { LikelyAbsence } from "@lib/likely-absences";
 import type { PrePublishAuditReport } from "@lib/pre-publish-audit";
+import {
+  LIVE_DATA_CACHE_TTL_MS,
+  fetchLiveIndex,
+  fetchLiveInjuriesForSlate,
+  fetchLiveNewsEventsForSlate,
+} from "@lib/live-data-source";
+import type { NewsEvent } from "@lib/news-events";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -59,6 +66,8 @@ export interface DataBundle {
   /** Index forward games only — slate folder not on disk yet. */
   previewSlate?: boolean;
   prePublishAudit?: PrePublishAuditReport | null;
+  newsEvents?: NewsEvent[];
+  injuriesFromDataBranch?: boolean;
 }
 
 function parseMultisJson(raw: unknown): { bets: MultiBet[]; notBuilt: MultiNotBuilt[] } {
@@ -85,6 +94,15 @@ async function fetchDataJson<T>(file: string, version: string): Promise<T> {
 }
 
 export function useData(selectedDate: string, includeAdminExtras = false): DataBundle {
+  const [liveRefreshTick, setLiveRefreshTick] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setLiveRefreshTick((n) => n + 1),
+      LIVE_DATA_CACHE_TTL_MS
+    );
+    return () => window.clearInterval(id);
+  }, []);
+
   const lastBundleRef = useRef<{
     date: string;
     slate: SlateGame[];
@@ -115,16 +133,21 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      setState((s) => ({ ...s, loading: true, selectedDate, error: undefined }));
+      setState((s) => ({
+        ...s,
+        loading: s.index == null && s.slate.length === 0,
+        selectedDate,
+        error: undefined,
+      }));
       let index: DataIndexFile | null = null;
       try {
-        try {
-          index = await fetchDataJson<DataIndexFile>(
-            "index.json",
-            String(Date.now())
-          );
-        } catch {
-          /* legacy flat layout */
+        index = await fetchLiveIndex();
+        if (!index) {
+          try {
+            index = await fetchDataJson<DataIndexFile>("index.json", String(Date.now()));
+          } catch {
+            index = null;
+          }
         }
 
         const dateKey = selectedDate || index?.defaultDate;
@@ -135,8 +158,23 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           dateKey || "bootstrap"
         );
         const v = meta.lastUpdated || "0";
-        const [slate, injuries, picks, multisRaw, history, injuryStatusHistory, gameLogCache] =
-          await Promise.all([
+        const liveInjuries =
+          dateKey != null && dateKey.length > 0
+            ? await fetchLiveInjuriesForSlate(dateKey)
+            : null;
+        const liveNews =
+          dateKey != null && dateKey.length > 0
+            ? await fetchLiveNewsEventsForSlate(dateKey)
+            : null;
+        const [
+          slate,
+          bundledInjuries,
+          picks,
+          multisRaw,
+          history,
+          injuryStatusHistory,
+          gameLogCache,
+        ] = await Promise.all([
           fetchDataJson<SlateGame[]>(`${prefix}slate.json`, v),
           fetchDataJson<InjuryEntry[]>(`${prefix}injuries.json`, v),
           fetchDataJson<PickLeg[]>(`${prefix}picks.json`, v),
@@ -147,6 +185,9 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           ),
           fetchDataJson<GameLogCacheFile>("game-log-cache.json", v).catch(() => null),
         ]);
+        const injuries = liveInjuries ?? bundledInjuries;
+        const injuriesFromDataBranch = liveInjuries != null;
+        const newsEvents = liveNews ?? undefined;
         let results: ResultsJson | null = null;
         try {
           results = await fetchDataJson<ResultsJson>("results.json", v);
@@ -291,6 +332,8 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             gameLogCache,
             oddsCacheCreditsRemaining,
             prePublishAudit,
+            newsEvents,
+            injuriesFromDataBranch,
             loading: false,
           });
         }
@@ -348,12 +391,14 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
     return () => {
       cancelled = true;
     };
-  }, [selectedDate, includeAdminExtras]);
+  }, [selectedDate, includeAdminExtras, liveRefreshTick]);
 
   return state;
 }
 
 export async function loadDataIndex(): Promise<DataIndexFile | null> {
+  const live = await fetchLiveIndex();
+  if (live) return live;
   try {
     return await fetchDataJson<DataIndexFile>("index.json", String(Date.now()));
   } catch {
