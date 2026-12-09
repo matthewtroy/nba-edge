@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T20:19:12.460Z",
+  "lastUpdated": "2026-12-09T20:35:01.571Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -42,9 +42,6 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -53,6 +50,9 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -82,13 +82,13 @@
   "slateTipDate": "2026-12-11",
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
-    "Jaylin Williams out → Jared McCain boards",
-    "Jalen Williams out → Jared McCain boards"
+    "Jaylin Williams out → Isaiah Hartenstein boards",
+    "Jalen Williams out → Isaiah Hartenstein boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_15PM.pdf",
-    "reportTime": "2026-12-09T20:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_30PM.pdf",
+    "reportTime": "2026-12-09T20:30:00.000Z",
     "rowsParsed": 11,
     "rowsMatchedToSlate": 11
   },
@@ -102,7 +102,7 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 139,
+      "total": 138,
       "priced": 0
     },
     "ast": {
@@ -127,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T20:19:12.689Z",
+    "ranAt": "2026-12-09T20:35:01.821Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -145,7 +145,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
       },
       "grimes_reaves": {
         "pass": false,
