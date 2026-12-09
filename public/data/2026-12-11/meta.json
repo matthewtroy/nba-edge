@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T16:20:11.122Z",
+  "lastUpdated": "2026-12-09T16:34:52.482Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -85,14 +85,14 @@
     "Anthony Edwards out → Rudy Gobert boards",
     "Jaylin Williams out → Jared McCain boards"
   ],
-  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_09_30AM.pdf",
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_09_45AM.pdf",
   "pricedLegCounts": {
-    "pts": {
-      "total": 1451,
-      "priced": 0
-    },
     "reb": {
       "total": 850,
+      "priced": 0
+    },
+    "pts": {
+      "total": 1451,
       "priced": 0
     },
     "ast": {
@@ -121,7 +121,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T16:20:11.556Z",
+    "ranAt": "2026-12-09T16:34:52.751Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -139,7 +139,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Tyler Kolek Δ=0.4"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
