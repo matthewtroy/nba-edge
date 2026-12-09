@@ -236,39 +236,6 @@
     ]
   },
   {
-    "playerId": "3945274",
-    "playerName": "Luka Doncic",
-    "teamId": "13",
-    "teamName": "Los Angeles Lakers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4066457",
-        "playerName": "Austin Reaves",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Doncic sits: Austin Reaves 23.9 pts/game, 36 min"
-      },
-      {
-        "playerId": "4433136",
-        "playerName": "Walker Kessler",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Doncic sits: Walker Kessler 13.0 pts/game, 32 min"
-      },
-      {
-        "playerId": "4397014",
-        "playerName": "Quentin Grimes",
-        "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "If Doncic sits: Quentin Grimes 11.9 pts/game, 28 min"
-      }
-    ]
-  },
-  {
     "playerId": "4066457",
     "playerName": "Austin Reaves",
     "teamId": "13",
@@ -298,6 +265,39 @@
         "rung": "pts 5+",
         "fair": 1.25,
         "evidence": "If Reaves sits: Quentin Grimes 11.9 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3945274",
+    "playerName": "Luka Doncic",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Doncic sits: Austin Reaves 23.9 pts/game, 36 min"
+      },
+      {
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Doncic sits: Walker Kessler 13.0 pts/game, 32 min"
+      },
+      {
+        "playerId": "4397014",
+        "playerName": "Quentin Grimes",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "If Doncic sits: Quentin Grimes 11.9 pts/game, 28 min"
       }
     ]
   },
