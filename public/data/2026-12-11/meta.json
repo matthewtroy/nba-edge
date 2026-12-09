@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T18:35:20.571Z",
+  "lastUpdated": "2026-12-09T18:50:26.630Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -41,10 +41,10 @@
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -56,11 +56,11 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%"
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%"
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 30,
@@ -86,7 +86,7 @@
     "Jaylin Williams out → Jared McCain boards",
     "Jalen Williams out → Jared McCain boards"
   ],
-  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_11_45AM.pdf",
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_12_00PM.pdf",
   "pricedLegCounts": {
     "pts": {
       "total": 1451,
@@ -96,16 +96,16 @@
       "total": 850,
       "priced": 0
     },
-    "q1reb": {
-      "total": 141,
-      "priced": 0
-    },
     "ast": {
       "total": 642,
       "priced": 0
     },
     "3pm": {
       "total": 847,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 141,
       "priced": 0
     },
     "dd": {
@@ -122,7 +122,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T18:35:20.980Z",
+    "ranAt": "2026-12-09T18:50:26.957Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -140,7 +140,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
