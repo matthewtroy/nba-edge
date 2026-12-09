@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T05:50:29.744Z",
+  "lastUpdated": "2026-12-09T06:05:45.001Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -35,9 +35,7 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
-    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
@@ -55,11 +53,11 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%"
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%"
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 30,
@@ -83,7 +81,7 @@
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
     "Caleb Martin out → Santi Aldama boards",
-    "Jaylin Williams out → Jared McCain boards"
+    "Anthony Edwards out → Rudy Gobert boards"
   ],
   "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_11_30PM.pdf",
   "pricedLegCounts": {
@@ -121,7 +119,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T05:50:30.061Z",
+    "ranAt": "2026-12-09T06:05:45.305Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -131,7 +129,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=34"
       },
       "lac_beal": {
         "pass": true,
@@ -139,7 +137,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
