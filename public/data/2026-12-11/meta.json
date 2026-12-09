@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T19:35:13.781Z",
+  "lastUpdated": "2026-12-09T19:49:54.971Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -11,7 +11,6 @@
     "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
     "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Norman Powell (Chicago Bulls): no redistribution reasons on slate legs",
     "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
     "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
     "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
@@ -43,8 +42,6 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -60,11 +57,13 @@
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
     "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%"
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Bam Adebayo q1pts 3+: last-10 Q1 0% vs model 31%"
   ],
-  "modelSanityChecked": 195,
-  "modelSanityFailures": 30,
-  "formGuardExcludedCount": 1270,
+  "modelSanityChecked": 196,
+  "modelSanityFailures": 29,
+  "formGuardExcludedCount": 1282,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -86,40 +85,40 @@
     "Jaylin Williams out → Jared McCain boards",
     "Jalen Williams out → Jared McCain boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_02_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_02_30PM.pdf",
-    "reportTime": "2026-12-09T19:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_02_45PM.pdf",
+    "reportTime": "2026-12-09T19:45:00.000Z",
     "rowsParsed": 11,
     "rowsMatchedToSlate": 11
   },
   "pricedLegCounts": {
-    "pts": {
-      "total": 1451,
-      "priced": 0
-    },
     "reb": {
-      "total": 850,
+      "total": 849,
       "priced": 0
     },
-    "q1reb": {
-      "total": 141,
+    "pts": {
+      "total": 1460,
       "priced": 0
     },
     "ast": {
-      "total": 642,
+      "total": 647,
       "priced": 0
     },
     "3pm": {
-      "total": 847,
+      "total": 851,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 139,
       "priced": 0
     },
     "dd": {
-      "total": 124,
+      "total": 125,
       "priced": 0
     },
     "td": {
-      "total": 89,
+      "total": 90,
       "priced": 0
     },
     "q1pts": {
@@ -128,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T19:35:14.198Z",
+    "ranAt": "2026-12-09T19:49:55.317Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
