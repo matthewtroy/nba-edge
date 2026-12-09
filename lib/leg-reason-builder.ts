@@ -216,6 +216,7 @@ export function buildLegReasons(input: {
   seasonAvg?: { pts: number; reb: number; ast: number; threes: number };
   /** Full ESPN logs (incl. prior seasons) for H2H context. */
   h2hLogs?: PlayerGameLog[];
+  h2hLineup?: import("./h2h-leg.js").H2hLineupContext;
   /** Slate date (YYYY-MM-DD) for season ceiling copy. */
   slateDate?: string;
   slateGame?: SlateGame;
@@ -290,6 +291,7 @@ export function buildLegReasons(input: {
       opponentName: input.opponentName,
       seasonAvg: input.seasonAvg,
       slateDate: input.slateDate,
+      lineup: input.h2hLineup,
     });
     if (h2h) put("h2h", h2h);
 

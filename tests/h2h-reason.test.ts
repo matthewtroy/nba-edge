@@ -43,7 +43,7 @@ describe("h2h reasons", () => {
       seasonAvg: { pts: 20, reb: 8, ast: 7, threes: 1 },
       slateDate: "2026-11-26",
     });
-    expect(text).toMatch(/vs Suns: \d+\/3 at 6\+ ast/);
+    expect(text).toMatch(/H2H: \d+\/3 at this line vs/);
     expect(filterH2hLogs(logs, "phx").length).toBe(3);
   });
 });

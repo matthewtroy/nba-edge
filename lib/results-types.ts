@@ -1,3 +1,4 @@
+import type { H2hCalibrationBucketRow } from "./h2h-calibration.js";
 import type { CalibrationBucket } from "./types.js";
 import type { SettledLegRow } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
@@ -43,6 +44,7 @@ export interface ResultsSlice {
     brierLive: number | null;
     brierShadow: number | null;
     tagHitRates: Record<string, { hits: number; total: number }>;
+    h2hCalibration?: H2hCalibrationBucketRow[];
   };
   gradedLegs: GradedProjectionLeg[];
   /** Games-tab SGMs frozen at publish, settled per price filter. */

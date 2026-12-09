@@ -39,6 +39,7 @@ export interface OfficialLegSnapshot {
   questionable?: boolean;
   tags?: string[];
   legTier?: StoredLegTier;
+  h2hSnapshot?: import("./h2h-leg.js").H2hPublishSnapshot;
 }
 
 export interface OfficialCardMeta {

@@ -471,6 +471,11 @@ async function main() {
     );
   }
 
+  if (aggregate.model.h2hCalibration?.length) {
+    const { formatH2hCalibrationTable } = await import("../lib/h2h-calibration.js");
+    console.log("settle: H2H calibration vs model p\n" + formatH2hCalibrationTable(aggregate.model.h2hCalibration));
+  }
+
   try {
     const { loadScorecardBets } = await import("../lib/bet-scorecard-load.js");
     const { buildBetScorecard } = await import("../lib/bet-scorecard.js");

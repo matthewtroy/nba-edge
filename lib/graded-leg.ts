@@ -1,3 +1,4 @@
+import type { H2hPublishSnapshot } from "./h2h-leg.js";
 import type { PickLeg } from "./types.js";
 import { gradeLegFromBox } from "./grading.js";
 import { boxStatForMarket, finalPlayerBox, type CardLegResult } from "./settle-core.js";
@@ -19,6 +20,7 @@ export interface GradedProjectionLeg {
   bestPrice?: number;
   bestBookie?: string;
   tags: string[];
+  h2hSnapshot?: H2hPublishSnapshot;
 }
 
 function hasPublishedPrice(leg: PickLeg): boolean {
@@ -51,6 +53,7 @@ export function gradePickLeg(
       bestPrice: leg.bestPrice,
       bestBookie: leg.bestBookie,
       tags: leg.tags ?? [],
+      ...(leg.h2hSnapshot ? { h2hSnapshot: leg.h2hSnapshot } : {}),
     };
   }
   const graded = gradeLegFromBox(leg, box);
@@ -76,6 +79,7 @@ export function gradePickLeg(
     bestPrice: leg.bestPrice,
     bestBookie: leg.bestBookie,
     tags: leg.tags ?? [],
+    ...(leg.h2hSnapshot ? { h2hSnapshot: leg.h2hSnapshot } : {}),
   };
 }
 

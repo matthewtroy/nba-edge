@@ -1,3 +1,4 @@
+import type { H2hLineupContext } from "./h2h-leg.js";
 import type { Market, PlayerGameLog } from "./types.js";
 import type { H2hMeetingSummary } from "./h2h-cache-types.js";
 import {
@@ -38,6 +39,7 @@ export function h2hReasonPhrase(input: {
   opponentName?: string;
   seasonAvg?: { pts: number; reb: number; ast: number; threes: number };
   slateDate?: string;
+  lineup?: H2hLineupContext;
 }): string | undefined {
   const { defendingTeamId } = input;
   if (!defendingTeamId) return undefined;
@@ -49,6 +51,7 @@ export function h2hReasonPhrase(input: {
     market: input.market,
     line: input.line,
     asOf,
+    lineup: input.lineup,
   });
   if (!summary || summary.meetings < H2H_MIN_MEETINGS_REASON) return undefined;
   return h2hReasonLine({
@@ -57,6 +60,7 @@ export function h2hReasonPhrase(input: {
     line: input.line,
     opponentName: input.opponentName,
     defendingTeamId,
+    asOf,
   });
 }
 

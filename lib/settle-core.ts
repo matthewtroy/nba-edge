@@ -118,6 +118,7 @@ export interface SettledLegRow {
   bestPrice?: number;
   tags: string[];
   legTier?: import("./leg-tier.js").LegTier;
+  h2hSnapshot?: import("./h2h-leg.js").H2hPublishSnapshot;
 }
 
 export function settleOfficialCard(
@@ -152,6 +153,7 @@ export function settleOfficialCard(
       tags: snap.tags ?? [],
       betType: "mainPlay",
       ...(snap.legTier ? { legTier: normalizeLegTier(snap.legTier) } : {}),
+      ...(snap.h2hSnapshot ? { h2hSnapshot: snap.h2hSnapshot } : {}),
     });
   }
 

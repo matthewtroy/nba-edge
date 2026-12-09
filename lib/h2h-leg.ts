@@ -1,19 +1,14 @@
 import type { Market, PickLeg, PlayerGameLog } from "./types.js";
 import type { H2hMeetingSummary } from "./h2h-cache-types.js";
 import { statValue } from "./leg-history.js";
-import { shortTeamName } from "./ordinal.js";
-import { normalizeLegReasons } from "./leg-reason-types.js";
-import { isInjuryRedistributionReason } from "./injury-reason.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
-import { STARTER_REPLACED_TAG } from "./leg-rules/starter-replaced.js";
-import { R1_RATE_TAG } from "./r1-rate.js";
+import { teamTricode } from "./team-abbrev.js";
+import { espnSeasonYearForDate } from "./h2h-season-label.js";
 
-export const H2H_CAUTION_TAG = "H2H caution";
-export const H2H_BLEND_MAX = 0.15;
+export const H2H_BLEND_MAX = 0.05;
 export const H2H_MIN_MEETINGS_REASON = 2;
-export const H2H_MIN_MEETINGS_CARD_BLOCK = 3;
+export const H2H_MIN_MEETINGS_PRICING = 3;
 
-/** Regular-season games vs this opponent (current + prior two seasons). */
+/** Regular-season games vs this opponent (current + prior two seasons) — cache window only. */
 export const H2H_SEASON_FLOOR = "2023-10-01";
 
 /** ESPN `season` query param (end year): Oct–Dec uses Y+1, else Y. */
@@ -22,6 +17,41 @@ export function espnSeasonYearsForH2h(asOf: Date): [number, number, number] {
   const current = asOf.getUTCMonth() >= 9 ? y + 1 : y;
   return [current, current - 1, current - 2];
 }
+
+export function espnCurrentAndPriorSeasonYears(asOf: Date): [number, number] {
+  const [current, prior] = espnSeasonYearsForH2h(asOf);
+  return [current, prior];
+}
+
+export type H2hLineupContext = {
+  playerTeamStartersTonight: string[];
+  opponentStartersTonight: string[];
+  playerTeamGameStarters: Map<string, Set<string>>;
+  opponentTeamGameStarters: Map<string, Set<string>>;
+};
+
+export type H2hPublishSnapshot = {
+  n: number;
+  nDisplay: number;
+  hits: number;
+  qualifyingSeasons: number[];
+  appliedWeight: number;
+  lineupDiscountedGames: number;
+};
+
+export type H2hVsOpponent = {
+  /** Raw meeting count for display copy. */
+  meetings: number;
+  hits: number;
+  statAvg: number;
+  minutesAvg: number;
+  /** Weighted meeting count for pricing (lineup-discounted games = 0.5). */
+  effectiveMeetings: number;
+  weightedHits: number;
+  qualifyingSeasons: number[];
+  blendWeight: number;
+  lineupDiscountedGames: number;
+};
 
 function normOpp(name: string): string {
   return name.toLowerCase().replace(/\s+/g, " ").trim();
@@ -83,20 +113,30 @@ export function summarizeH2hMeetings(
   };
 }
 
-export type H2hVsOpponent = {
-  meetings: number;
-  hits: number;
-  statAvg: number;
-  minutesAvg: number;
-};
+function lineupMismatchCount(then: Set<string> | undefined, tonight: string[]): number {
+  if (!then?.size || !tonight.length) return 0;
+  const t = new Set(tonight);
+  let diff = 0;
+  for (const id of then) if (!t.has(id)) diff += 1;
+  for (const id of t) if (!then.has(id)) diff += 1;
+  return diff;
+}
 
-function marketStatWord(market: Market): string {
-  if (market === "3pm") return "3pm";
-  const s = market.replace(/^q1/, "");
-  if (s === "reb") return "reb";
-  if (s === "ast") return "ast";
-  if (s === "threes") return "3pm";
-  return "pts";
+function gameLineupWeight(
+  gameId: string,
+  lineup: H2hLineupContext | undefined
+): number {
+  if (!lineup) return 1;
+  const playerDiff = lineupMismatchCount(
+    lineup.playerTeamGameStarters.get(gameId),
+    lineup.playerTeamStartersTonight
+  );
+  const oppDiff = lineupMismatchCount(
+    lineup.opponentTeamGameStarters.get(gameId),
+    lineup.opponentStartersTonight
+  );
+  if (playerDiff >= 2 || oppDiff >= 2) return 0.5;
+  return 1;
 }
 
 /** H2H games vs opponent in the current and prior ESPN season through `asOf`. */
@@ -106,13 +146,23 @@ export function filterH2hLogsTwoSeasons(
   opponentName: string | undefined,
   asOf: Date
 ): PlayerGameLog[] {
-  const [current, prior] = espnSeasonYearsForH2h(asOf);
+  const [current, prior] = espnCurrentAndPriorSeasonYears(asOf);
   const floor = `${prior - 1}-10-01`;
   const asOfYmd = asOf.toISOString().slice(0, 10);
   return filterH2hLogs(logs, opponentTeamId, opponentName).filter((g) => {
     const d = g.date.slice(0, 10);
     return d >= floor && d <= asOfYmd;
   });
+}
+
+function h2hSeasonsLabel(seasons: number[], asOf: Date): string {
+  const [current, prior] = espnCurrentAndPriorSeasonYears(asOf);
+  const hasCurrent = seasons.includes(current);
+  const hasPrior = seasons.includes(prior);
+  if (hasCurrent && hasPrior) return "this + last season";
+  if (hasCurrent) return "this season";
+  if (hasPrior) return "last season";
+  return "recent seasons";
 }
 
 export function computeH2hVsOpponent(input: {
@@ -122,6 +172,7 @@ export function computeH2hVsOpponent(input: {
   market: Market;
   line: number;
   asOf: Date;
+  lineup?: H2hLineupContext;
 }): H2hVsOpponent | null {
   const vs = filterH2hLogsTwoSeasons(
     input.logs,
@@ -130,43 +181,78 @@ export function computeH2hVsOpponent(input: {
     input.asOf
   );
   if (!vs.length) return null;
+
   let hits = 0;
+  let weightedHits = 0;
+  let effectiveMeetings = 0;
   let statSum = 0;
   let minSum = 0;
   let statN = 0;
+  let lineupDiscountedGames = 0;
+  const seasonSet = new Set<number>();
+
   for (const g of vs) {
+    const weight = gameLineupWeight(g.gameId, input.lineup);
+    if (weight < 1) lineupDiscountedGames += 1;
+    effectiveMeetings += weight;
+    seasonSet.add(espnSeasonYearForDate(g.date.slice(0, 10)));
+
     const v = statValue(g, input.market);
     if (v != null) {
       statSum += v;
       statN += 1;
-      if (v >= input.line) hits += 1;
+      if (v >= input.line) {
+        hits += 1;
+        weightedHits += weight;
+      }
     }
     minSum += g.minutes;
   }
+
   const meetings = vs.length;
+  const qualifyingSeasons = [...seasonSet].sort((a, b) => b - a);
+  const blendWeight = h2hModelBlendWeight(effectiveMeetings);
+
   return {
     meetings,
     hits,
     statAvg: statN ? statSum / statN : 0,
     minutesAvg: meetings ? minSum / meetings : 0,
+    effectiveMeetings,
+    weightedHits,
+    qualifyingSeasons,
+    blendWeight,
+    lineupDiscountedGames,
+  };
+}
+
+export function h2hPublishSnapshot(summary: H2hVsOpponent | null): H2hPublishSnapshot | undefined {
+  if (!summary) return undefined;
+  return {
+    n: summary.effectiveMeetings,
+    nDisplay: summary.meetings,
+    hits: summary.hits,
+    qualifyingSeasons: summary.qualifyingSeasons,
+    appliedWeight: summary.blendWeight,
+    lineupDiscountedGames: summary.lineupDiscountedGames,
   };
 }
 
 export function h2hHitRate(summary: H2hVsOpponent): number {
-  if (summary.meetings < 1) return 0;
-  return summary.hits / summary.meetings;
+  if (summary.effectiveMeetings < 1e-9) return 0;
+  return summary.weightedHits / summary.effectiveMeetings;
 }
 
-/** Blend weight grows with sample size; capped at 15%. Requires n ≥ 2. */
-export function h2hModelBlendWeight(meetings: number): number {
-  if (meetings < H2H_MIN_MEETINGS_REASON) return 0;
-  const extra = Math.max(0, meetings - 2);
-  return Math.min(H2H_BLEND_MAX, 0.08 + extra * 0.025);
+/** Blend weight is zero below 3 effective meetings; capped at 5%. */
+export function h2hModelBlendWeight(effectiveMeetings: number): number {
+  if (effectiveMeetings < H2H_MIN_MEETINGS_PRICING) return 0;
+  const extra = Math.max(0, effectiveMeetings - H2H_MIN_MEETINGS_PRICING);
+  return Math.min(H2H_BLEND_MAX, 0.03 + extra * 0.0075);
 }
 
 export function applyH2hBlendToModelP(modelP: number, summary: H2hVsOpponent | null): number {
-  if (!summary || summary.meetings < H2H_MIN_MEETINGS_REASON) return modelP;
-  const w = h2hModelBlendWeight(summary.meetings);
+  if (!summary || summary.effectiveMeetings < H2H_MIN_MEETINGS_PRICING) return modelP;
+  const w = summary.blendWeight;
   if (w <= 0) return modelP;
   const h2hP = h2hHitRate(summary);
   const blended = (1 - w) * modelP + w * h2hP;
@@ -179,14 +265,15 @@ export function h2hReasonLine(input: {
   line: number;
   opponentName?: string;
   defendingTeamId?: string;
+  asOf?: Date;
 }): string {
-  const opp = shortTeamName(input.opponentName ?? input.defendingTeamId ?? "opp");
-  const statWord = marketStatWord(input.market);
-  const { meetings, hits, statAvg } = input.summary;
-  const avgStr = statAvg.toFixed(1);
-  const lineStr =
-    Number.isInteger(input.line) ? String(input.line) : input.line.toFixed(1);
-  return `vs ${opp}: ${hits}/${meetings} at ${lineStr}+ ${statWord} (avg ${avgStr})`;
+  const opp = teamTricode(input.opponentName ?? input.defendingTeamId ?? "opp");
+  const { meetings, hits } = input.summary;
+  const seasonLabel = h2hSeasonsLabel(
+    input.summary.qualifyingSeasons,
+    input.asOf ?? new Date()
+  );
+  return `H2H: ${hits}/${meetings} at this line vs ${opp} (${seasonLabel})`;
 }
 
 export function h2hSheetLineFromSummary(
@@ -194,7 +281,8 @@ export function h2hSheetLineFromSummary(
   market: Market,
   line: number,
   opponentName?: string,
-  defendingTeamId?: string
+  defendingTeamId?: string,
+  asOf?: Date
 ): string {
   const reason = h2hReasonLine({
     summary,
@@ -202,12 +290,14 @@ export function h2hSheetLineFromSummary(
     line,
     opponentName,
     defendingTeamId,
+    asOf,
   });
   const minStr =
     summary.minutesAvg > 0
-      ? ` · ${summary.minutesAvg.toFixed(0)} min`
+      ? ` · ${summary.minutesAvg.toFixed(0)} min avg`
       : "";
-  return `${reason}${minStr}`;
+  const avgStr = summary.statAvg > 0 ? ` · stat avg ${summary.statAvg.toFixed(1)}` : "";
+  return `${reason}${avgStr}${minStr}`;
 }
 
 export function h2hIsSupportive(summary: H2hVsOpponent, line: number): boolean {
@@ -220,6 +310,28 @@ export function h2hIsSupportive(summary: H2hVsOpponent, line: number): boolean {
 
 export function h2hReasonSupportive(text: string, leg: PickLeg): boolean {
   if (/^best this season:/i.test(text)) return (leg.probability ?? 1) < 0.25;
+  const neutral = text.match(
+    /^H2H:\s*(\d+)\/(\d+)\s+at this line vs /i
+  );
+  if (neutral) {
+    const hits = Number(neutral[1]);
+    const total = Number(neutral[2]);
+    if (!Number.isFinite(hits) || !Number.isFinite(total) || total < 2) return false;
+    return h2hIsSupportive(
+      {
+        meetings: total,
+        hits,
+        statAvg: 0,
+        minutesAvg: 0,
+        effectiveMeetings: total,
+        weightedHits: hits,
+        qualifyingSeasons: [],
+        blendWeight: 0,
+        lineupDiscountedGames: 0,
+      },
+      leg.line
+    );
+  }
   const m = text.match(
     /^vs .+:\s*(\d+)\/(\d+)\s+at\s+([\d.]+)\+\s+\S+\s+\(avg\s+([\d.]+)\)/i
   );
@@ -232,40 +344,20 @@ export function h2hReasonSupportive(text: string, leg: PickLeg): boolean {
   const line = Number(m[3]);
   const avg = Number(m[4]);
   if (!Number.isFinite(hits) || !Number.isFinite(total) || total < 2) return false;
-  return h2hIsSupportive({ meetings: total, hits, statAvg: avg, minutesAvg: 0 }, line);
-}
-
-/** Role or injury shift since prior meetings — do not block Main Play / Double Up. */
-export function h2hRoleOrInjuryExempt(leg: PickLeg): boolean {
-  if (leg.absenceAdjusted) return true;
-  if ((leg.tags ?? []).includes(STARTER_REPLACED_TAG)) return true;
-  if ((leg.tags ?? []).includes(R1_RATE_TAG)) return true;
-  if ((leg.tags ?? []).includes("former_team")) return true;
-  const play = playbookPlayFromLeg(leg);
-  if (play === "R1" || play === "R2" || play === "R3" || play === "R4") return true;
-  for (const r of normalizeLegReasons(leg.reasons ?? [])) {
-    if (r.type === "injury" && isInjuryRedistributionReason(r.text)) return true;
-    if (/^role risk:/i.test(r.text)) return true;
-  }
-  return false;
-}
-
-export function h2hZeroHitsAtLine(summary: H2hVsOpponent | null): boolean {
-  return summary != null && summary.meetings >= H2H_MIN_MEETINGS_CARD_BLOCK && summary.hits === 0;
-}
-
-export function h2hBlocksMainPlayDoubleUp(leg: PickLeg, summary: H2hVsOpponent | null): boolean {
-  if (!h2hZeroHitsAtLine(summary)) return false;
-  return !h2hRoleOrInjuryExempt(leg);
-}
-
-export function h2hBlocksMainPlayDoubleUpFromLeg(leg: PickLeg): boolean {
-  if (!leg.h2hVsOpp) return false;
-  return h2hBlocksMainPlayDoubleUp(leg, leg.h2hVsOpp);
-}
-
-export function h2hWarnsSgm(summary: H2hVsOpponent | null): boolean {
-  return h2hZeroHitsAtLine(summary);
+  return h2hIsSupportive(
+    {
+      meetings: total,
+      hits,
+      statAvg: avg,
+      minutesAvg: 0,
+      effectiveMeetings: total,
+      weightedHits: hits,
+      qualifyingSeasons: [],
+      blendWeight: 0,
+      lineupDiscountedGames: 0,
+    },
+    line
+  );
 }
 
 export function h2hAsOfFromSlateDate(slateDate?: string): Date {

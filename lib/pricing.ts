@@ -61,10 +61,10 @@ import {
 import {
   applyH2hBlendToModelP,
   computeH2hVsOpponent,
-  H2H_CAUTION_TAG,
   h2hAsOfFromSlateDate,
+  h2hPublishSnapshot,
   h2hSheetLineFromSummary,
-  h2hWarnsSgm,
+  type H2hLineupContext,
 } from "./h2h-leg.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
@@ -140,6 +140,7 @@ export function buildLegsForPlayer(
     slateDate?: string;
     playerHome?: boolean;
     teamSeasonPpg?: number;
+    h2hLineup?: H2hLineupContext;
   }
 ): PickLeg[] {
   const legs: PickLeg[] = [];
@@ -244,6 +245,7 @@ export function buildLegsForPlayer(
         market,
         line,
         asOf: h2hAsOfFromSlateDate(ctx.slateDate),
+        lineup: ctx.h2hLineup,
       });
       modelP = applyH2hBlendToModelP(modelP, h2hSummary);
     }
@@ -422,6 +424,8 @@ export function buildLegsForPlayer(
     const tags: string[] = [...(ctx.tags ?? [])];
     let h2hVsOpp: PickLeg["h2hVsOpp"];
     let h2hSheetLine: string | undefined;
+    let h2hSnapshot: PickLeg["h2hSnapshot"];
+    const h2hAsOf = h2hAsOfFromSlateDate(ctx.slateDate);
     if (ctx.defendingTeamId && (ctx.h2hLogs ?? ctx.logs)) {
       const h2hSummary = computeH2hVsOpponent({
         logs: ctx.h2hLogs ?? ctx.logs,
@@ -429,7 +433,8 @@ export function buildLegsForPlayer(
         opponentName: ctx.opponent,
         market,
         line,
-        asOf: h2hAsOfFromSlateDate(ctx.slateDate),
+        asOf: h2hAsOf,
+        lineup: ctx.h2hLineup,
       });
       if (h2hSummary && h2hSummary.meetings >= 2) {
         h2hVsOpp = {
@@ -443,9 +448,10 @@ export function buildLegsForPlayer(
           market,
           line,
           ctx.opponent,
-          ctx.defendingTeamId
+          ctx.defendingTeamId,
+          h2hAsOf
         );
-        if (h2hWarnsSgm(h2hSummary)) tags.push(H2H_CAUTION_TAG);
+        h2hSnapshot = h2hPublishSnapshot(h2hSummary);
       }
     }
     if (modelCapped) tags.push("Model capped");
@@ -532,11 +538,13 @@ export function buildLegsForPlayer(
       ...(lastFiveAvg ? { lastFiveAvg } : {}),
       ...(h2hVsOpp ? { h2hVsOpp } : {}),
       ...(h2hSheetLine ? { h2hSheetLine } : {}),
+      ...(h2hSnapshot ? { h2hSnapshot } : {}),
     };
     leg.reasons = buildLegReasons({
       leg,
       logs: displayLogs,
       h2hLogs: ctx.h2hLogs ?? ctx.logs,
+      h2hLineup: ctx.h2hLineup,
       seasonAvg,
       defense: ctx.defense,
       defendingTeamId: ctx.defendingTeamId,

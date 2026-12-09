@@ -52,6 +52,7 @@ export function freezeOfficialLegSnapshots(
         questionable: leg.questionable,
         tags: leg.tags ? [...leg.tags] : undefined,
         legTier: freezeLegTier(leg, bookie),
+        ...(leg.h2hSnapshot ? { h2hSnapshot: leg.h2hSnapshot } : {}),
       };
     }
   }
@@ -116,6 +117,7 @@ function pickLegFromSnapshotInner(
     questionable: snap.questionable,
     starterEligible: true,
     ...(snap.legTier ? { legTier: normalizeLegTier(snap.legTier) } : {}),
+    ...(snap.h2hSnapshot ? { h2hSnapshot: snap.h2hSnapshot } : {}),
   };
 }
 

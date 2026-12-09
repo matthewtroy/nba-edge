@@ -117,6 +117,15 @@ export function startedLastThreePlayed(logs: PlayerGameLog[]): boolean {
   return known.length >= 3 && known.slice(0, 3).every((g) => g.started === true);
 }
 
+export function teamGameStarterSets(
+  players: RosterPlayer[]
+): Map<string, Set<string>> {
+  const flagged = flaggedTeamGames(players);
+  const out = new Map<string, Set<string>>();
+  for (const [gameId, row] of flagged) out.set(gameId, new Set(row.starterIds));
+  return out;
+}
+
 function flaggedTeamGames(players: RosterPlayer[]): Map<string, { date: string; starterIds: Set<string> }> {
   const byGame = new Map<string, { date: string; starterIds: Set<string> }>();
   for (const p of players) {

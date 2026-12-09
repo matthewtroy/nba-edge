@@ -6,7 +6,6 @@ import { MAIN_PLAY_COMBINED_MIN } from "./pricing-config.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { PlaybookPlayId } from "./playbook/types.js";
 import { STARTER_REPLACED_TAG } from "./leg-rules/starter-replaced.js";
-import { h2hBlocksMainPlayDoubleUpFromLeg } from "./h2h-leg.js";
 import { supportiveReasons } from "./leg-reason-supportive.js";
 import { normalizeLegReasons } from "./leg-reason-types.js";
 import { LEG_TIER_STRENGTH_THRESHOLDS } from "./leg-tier.js";
@@ -124,7 +123,6 @@ export function qualifiesPlaybookDoubleUpStructural(leg: PickLeg): boolean {
     !leg.tags.includes("Check news") &&
     !legHasNegativeRoleRisk(leg) &&
     leg.questionableUsageBlocked !== true &&
-    !h2hBlocksMainPlayDoubleUpFromLeg(leg) &&
     legHasPlaybookAngleReason(leg)
   );
 }

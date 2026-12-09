@@ -170,6 +170,8 @@ export interface PickLeg {
   h2hVsOpp?: { meetings: number; hits: number; statAvg: number; minutesAvg: number };
   /** Leg sheet one-liner for H2H (includes average minutes). */
   h2hSheetLine?: string;
+  /** Frozen at pricing for calibration (effective n, weight). */
+  h2hSnapshot?: import("./h2h-leg.js").H2hPublishSnapshot;
 }
 
 export type MultiType =

@@ -1,3 +1,4 @@
+import { aggregateH2hCalibrationBuckets } from "./h2h-calibration.js";
 import { computeCalibration } from "./grading.js";
 import type { HistoryLeg } from "./types.js";
 import type { ResultsSlice, StatRow } from "./results-types.js";
@@ -195,11 +196,20 @@ function modelBlock(graded: GradedProjectionLeg[]): ResultsSlice["model"] {
     }
   }
 
+  const h2hCalibration = aggregateH2hCalibrationBuckets(
+    resolved.map((l) => ({
+      probability: l.probability,
+      result: l.result,
+      h2hSnapshot: l.h2hSnapshot,
+    }))
+  );
+
   return {
     calibration: computeCalibration(historyLegs),
     brierLive,
     brierShadow,
     tagHitRates,
+    h2hCalibration,
   };
 }
 

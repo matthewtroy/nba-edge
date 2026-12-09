@@ -69,7 +69,9 @@ import {
   loadStoredConfirmedLineups,
   loadStoredDepthChartStarters,
   projectTeamStarters,
+  teamGameStarterSets,
 } from "../lib/projected-starters.js";
+import type { H2hLineupContext } from "../lib/h2h-leg.js";
 import type { DefenseRatingsBundle } from "../lib/defense-ratings.js";
 import type { PlayerPositionRankMap } from "../lib/player-position-rank.js";
 import { applyFormGuardExclusions, passesFormGuard } from "../lib/form-guard.js";
@@ -345,6 +347,32 @@ export function runModel(input: ModelRunInput): {
   );
   const storedConfirmed = loadStoredConfirmedLineups(input.rootDir, input.slateTipDate);
   const confirmedByTeam = new Map<string, Set<string>>();
+  const h2hLineupByTeam = new Map<
+    string,
+    { tonightStarters: string[]; gameStarters: Map<string, Set<string>> }
+  >();
+  for (const [teamId, players] of byTeam) {
+    const teamInjuries = injuriesByTeam.get(teamId) ?? [];
+    const rosterPlayers = players.map((p) => ({ id: p.id, logs: p.gameLogs }));
+    const teamGame = input.slate.find((g) => g.homeTeamId === teamId || g.awayTeamId === teamId);
+    const depthChart = loadStoredDepthChartStarters(input.rootDir, teamId);
+    const starterProjection = projectTeamStarters({
+      teamId,
+      players: rosterPlayers,
+      injuries: teamInjuries,
+      depthChartStarterIds: depthChart,
+    });
+    const storedFive = storedConfirmed.get(teamId);
+    const useConfirmed = Boolean(
+      teamGame && storedFive?.length && confirmedLineupDue(teamGame.startTime, clock)
+    );
+  h2hLineupByTeam.set(teamId, {
+      tonightStarters: useConfirmed && storedFive?.length
+        ? [...storedFive]
+        : [...starterProjection.playerIds],
+      gameStarters: teamGameStarterSets(rosterPlayers),
+    });
+  }
 
   for (const [teamId, players] of byTeam) {
     const teamInjuries = injuriesByTeam.get(teamId) ?? [];
@@ -656,6 +684,18 @@ export function runModel(input: ModelRunInput): {
       slatePlayerCount += 1;
       if (starter) starterFlagCount += 1;
       const retCtx = returnContextByPlayer.get(p.id);
+      const playerH2h = h2hLineupByTeam.get(p.teamId);
+      const oppTeamId = p.opponentTeamId ?? "";
+      const oppH2h = oppTeamId ? h2hLineupByTeam.get(oppTeamId) : undefined;
+      const h2hLineup: H2hLineupContext | undefined =
+        playerH2h && oppH2h
+          ? {
+              playerTeamStartersTonight: playerH2h.tonightStarters,
+              opponentStartersTonight: oppH2h.tonightStarters,
+              playerTeamGameStarters: playerH2h.gameStarters,
+              opponentTeamGameStarters: oppH2h.gameStarters,
+            }
+          : undefined;
       const newLegs = buildLegsForPlayer({
           gameId: p.gameId,
           team: p.teamName,
@@ -698,6 +738,7 @@ export function runModel(input: ModelRunInput): {
           slateDate: input.slateTipDate,
           playerHome: home,
           teamSeasonPpg: input.teamSeasonPpgByTeamId?.get(teamId),
+          h2hLineup,
         });
       const absenceMeta = absenceMetaByPlayer.get(p.id);
       if (r1) {
