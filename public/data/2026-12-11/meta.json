@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T13:20:16.715Z",
+  "lastUpdated": "2026-12-09T13:34:37.965Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -36,15 +36,14 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -83,29 +82,29 @@
   "slateTipDate": "2026-12-11",
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
-    "Jaylin Williams out → Kenrich Williams boards",
-    "Jalen Williams out → Kenrich Williams boards"
+    "Anthony Edwards out → Rudy Gobert boards",
+    "Jaylin Williams out → Jared McCain boards"
   ],
-  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_30AM.pdf",
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_45AM.pdf",
   "pricedLegCounts": {
+    "pts": {
+      "total": 1451,
+      "priced": 0
+    },
     "reb": {
       "total": 850,
+      "priced": 0
+    },
+    "ast": {
+      "total": 642,
       "priced": 0
     },
     "3pm": {
       "total": 847,
       "priced": 0
     },
-    "pts": {
-      "total": 1451,
-      "priced": 0
-    },
     "q1reb": {
-      "total": 141,
-      "priced": 0
-    },
-    "ast": {
-      "total": 642,
+      "total": 140,
       "priced": 0
     },
     "dd": {
@@ -122,7 +121,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T13:20:16.895Z",
+    "ranAt": "2026-12-09T13:34:38.243Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -140,7 +139,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
+        "why": "NYK Hart out=false; guard Miles McBride Δ=0.8"
       },
       "grimes_reaves": {
         "pass": false,
