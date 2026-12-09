@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T14:19:58.761Z",
+  "lastUpdated": "2026-12-09T14:34:07.081Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -36,6 +36,7 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
@@ -82,10 +83,10 @@
   "slateTipDate": "2026-12-11",
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
-    "Anthony Edwards out → Rudy Gobert boards",
-    "Jaylin Williams out → Isaiah Hartenstein boards"
+    "Jaylin Williams out → Jared McCain boards",
+    "Jalen Williams out → Jared McCain boards"
   ],
-  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_07_30AM.pdf",
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_07_45AM.pdf",
   "pricedLegCounts": {
     "reb": {
       "total": 850,
@@ -95,16 +96,16 @@
       "total": 1451,
       "priced": 0
     },
-    "q1reb": {
-      "total": 140,
-      "priced": 0
-    },
     "ast": {
       "total": 642,
       "priced": 0
     },
     "3pm": {
       "total": 847,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 141,
       "priced": 0
     },
     "dd": {
@@ -121,7 +122,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T14:19:59.101Z",
+    "ranAt": "2026-12-09T14:34:07.315Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -139,7 +140,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,

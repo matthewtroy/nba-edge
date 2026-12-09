@@ -1,5 +1,24 @@
 [
   {
+    "playerId": "3934719",
+    "playerName": "OG Anunoby",
+    "teamId": "18",
+    "teamName": "New York Knicks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3062679",
+        "playerName": "Josh Hart",
+        "rung": "pts 5+",
+        "fair": 1.39,
+        "evidence": "Anunoby out → Hart 7.8 ast in 5 games without him (vs 3.3 avg), 35 min"
+      }
+    ]
+  },
+  {
     "playerId": "4871145",
     "playerName": "Josh Giddey",
     "teamId": "4",
@@ -29,25 +48,6 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "If Giddey sits: Tre Jones 11.7 pts/game, 20 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3934719",
-    "playerName": "OG Anunoby",
-    "teamId": "18",
-    "teamName": "New York Knicks",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3062679",
-        "playerName": "Josh Hart",
-        "rung": "pts 5+",
-        "fair": 1.39,
-        "evidence": "Anunoby out → Hart 7.8 ast in 5 games without him (vs 3.3 avg), 35 min"
       }
     ]
   },
@@ -236,6 +236,39 @@
     ]
   },
   {
+    "playerId": "3945274",
+    "playerName": "Luka Doncic",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Doncic sits: Austin Reaves 23.9 pts/game, 36 min"
+      },
+      {
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Doncic sits: Walker Kessler 13.0 pts/game, 32 min"
+      },
+      {
+        "playerId": "4397014",
+        "playerName": "Quentin Grimes",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "If Doncic sits: Quentin Grimes 11.9 pts/game, 28 min"
+      }
+    ]
+  },
+  {
     "playerId": "4066457",
     "playerName": "Austin Reaves",
     "teamId": "13",
@@ -298,39 +331,6 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "If McDaniels sits: Terrence Shannon Jr. 13.7 pts/game, 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3945274",
-    "playerName": "Luka Doncic",
-    "teamId": "13",
-    "teamName": "Los Angeles Lakers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4066457",
-        "playerName": "Austin Reaves",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Doncic sits: Austin Reaves 23.9 pts/game, 36 min"
-      },
-      {
-        "playerId": "4433136",
-        "playerName": "Walker Kessler",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Doncic sits: Walker Kessler 13.0 pts/game, 32 min"
-      },
-      {
-        "playerId": "4397014",
-        "playerName": "Quentin Grimes",
-        "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "If Doncic sits: Quentin Grimes 11.9 pts/game, 28 min"
       }
     ]
   }
