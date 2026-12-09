@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T05:06:19.431Z",
+  "lastUpdated": "2026-12-09T05:19:21.886Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -40,10 +40,10 @@
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -95,16 +95,16 @@
       "total": 928,
       "priced": 0
     },
+    "q1reb": {
+      "total": 142,
+      "priced": 0
+    },
     "ast": {
       "total": 636,
       "priced": 0
     },
     "3pm": {
       "total": 871,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 142,
       "priced": 0
     },
     "dd": {
@@ -121,7 +121,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T05:06:19.645Z",
+    "ranAt": "2026-12-09T05:19:22.110Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -131,7 +131,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=34"
       },
       "lac_beal": {
         "pass": true,
@@ -139,7 +139,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
       },
       "grimes_reaves": {
         "pass": false,
