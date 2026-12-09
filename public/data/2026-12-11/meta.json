@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T06:05:45.001Z",
+  "lastUpdated": "2026-12-09T06:19:23.598Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -35,7 +35,9 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs"
+    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
+    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
@@ -53,11 +55,11 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
-    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
     "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%"
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
+    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%"
   ],
   "modelSanityChecked": 195,
   "modelSanityFailures": 30,
@@ -81,7 +83,7 @@
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
     "Caleb Martin out → Santi Aldama boards",
-    "Anthony Edwards out → Rudy Gobert boards"
+    "Jaylin Williams out → Isaiah Hartenstein boards"
   ],
   "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_11_30PM.pdf",
   "pricedLegCounts": {
@@ -93,16 +95,16 @@
       "total": 928,
       "priced": 0
     },
-    "q1reb": {
-      "total": 141,
-      "priced": 0
-    },
     "ast": {
       "total": 636,
       "priced": 0
     },
     "3pm": {
       "total": 871,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 140,
       "priced": 0
     },
     "dd": {
@@ -119,7 +121,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T06:05:45.305Z",
+    "ranAt": "2026-12-09T06:19:23.821Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
