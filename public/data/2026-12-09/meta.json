@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-09T04:08:00.520Z",
+  "lastUpdated": "2026-12-09T05:04:29.646Z",
   "sources": {
     "espn": "ok",
-    "nbaOfficial": "ok",
+    "nbaOfficial": "stale",
     "odds": "ok"
   },
   "whatChanged": [],
@@ -13,13 +13,7 @@
     "401937080": "Prices from 4:01 pm"
   },
   "slateTipDate": "2026-12-09",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_11_00PM.pdf",
-  "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_11_00PM.pdf",
-    "reportTime": "2026-12-09T04:00:00.000Z",
-    "rowsParsed": 16,
-    "rowsMatchedToSlate": 15
-  },
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_11_30PM.pdf",
   "pricedLegCounts": {
     "pts": {
       "total": 201,
@@ -51,9 +45,9 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T04:09:00.619Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-09T05:05:18.545Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -76,8 +70,8 @@
         "why": "no Quentin Grimes ast leg"
       },
       "coward_edey_boozer": {
-        "pass": false,
-        "why": "pool=true Δ=0.0 p=0.85 reb line 3"
+        "pass": true,
+        "why": "pool=true Δ=5.8 p=0.85 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
@@ -240,6 +234,84 @@
       "reportTime": "2026-12-09T02:15:00.000Z",
       "firstObservedAt": "2026-12-07T23:15:00.000Z",
       "statusChangedAt": "2026-12-07T23:15:00.000Z"
+    },
+    {
+      "playerId": "4397020",
+      "playerName": "Luguentz Dort",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401937079",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-07T16:08Z",
+      "teammateEffects": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4397183",
+          "playerName": "Aaron Wiggins",
+          "stat": "pts",
+          "delta": 0.9
+        },
+        {
+          "playerId": "4278039",
+          "playerName": "Nickeil Alexander-Walker",
+          "stat": "pts",
+          "delta": 0.9
+        },
+        {
+          "playerId": "4431680",
+          "playerName": "Onyeka Okongwu",
+          "stat": "pts",
+          "delta": 0.7
+        },
+        {
+          "playerId": "2490149",
+          "playerName": "CJ McCollum",
+          "stat": "pts",
+          "delta": 0.7
+        },
+        {
+          "playerId": "4869342",
+          "playerName": "Dyson Daniels",
+          "stat": "pts",
+          "delta": 0.6
+        }
+      ]
+    },
+    {
+      "playerId": "4873201",
+      "playerName": "Asa Newell",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401937079",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-17T21:16Z"
+    },
+    {
+      "playerId": "4712863",
+      "playerName": "Mouhamed Gueye",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401937079",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-13T00:06Z"
+    },
+    {
+      "playerId": "5105571",
+      "playerName": "Henri Veesaar",
+      "teamId": "1",
+      "teamName": "Atlanta Hawks",
+      "gameId": "401937079",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-09-21T19:50Z"
     }
   ],
   "reasonsAtTip": [
