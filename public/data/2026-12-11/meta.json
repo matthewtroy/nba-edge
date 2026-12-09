@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T17:20:16.438Z",
+  "lastUpdated": "2026-12-09T17:34:15.500Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "stale",
@@ -44,17 +44,17 @@
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
     "Jalen Smith q1pts 3+: last-10 Q1 0% vs model 35%",
     "Jalen Smith q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
     "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
     "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -85,7 +85,7 @@
     "Anthony Edwards out → Rudy Gobert boards",
     "Jaylin Williams out → Jared McCain boards"
   ],
-  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_10_30AM.pdf",
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_10_45AM.pdf",
   "pricedLegCounts": {
     "pts": {
       "total": 1451,
@@ -96,7 +96,7 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 141,
+      "total": 140,
       "priced": 0
     },
     "ast": {
@@ -121,7 +121,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T17:20:16.836Z",
+    "ranAt": "2026-12-09T17:34:15.818Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -131,7 +131,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=34"
+        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
       },
       "lac_beal": {
         "pass": true,
@@ -139,7 +139,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
