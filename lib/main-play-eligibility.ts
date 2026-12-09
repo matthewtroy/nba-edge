@@ -16,6 +16,7 @@ import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { cappedStarterProductionOk, clearsMinutesFloor } from "./capped-starter-minutes.js";
 import { qualifiesPlaybookMainStarterSlot } from "./playbook-official-eligibility.js";
+import { h2hBlocksMainPlayDoubleUpFromLeg } from "./h2h-leg.js";
 
 const ABSENCE_MAIN_PLAYS = new Set(["R1", "R4", "R2"]);
 
@@ -109,7 +110,8 @@ export function mainPlayStructuralOk(leg: PickLeg): boolean {
     !leg.ageB2B &&
     !hasCheckNews(leg) &&
     !legHasNegativeRoleRisk(leg) &&
-    leg.questionableUsageBlocked !== true
+    leg.questionableUsageBlocked !== true &&
+    !h2hBlocksMainPlayDoubleUpFromLeg(leg)
   );
 }
 

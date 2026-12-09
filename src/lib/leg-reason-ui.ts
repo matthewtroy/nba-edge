@@ -20,6 +20,19 @@ export function legReasonTone(reasonLine: string): LegReasonTone {
   ) {
     return "risk";
   }
+  if (/^vs .+:\s*\d+\/\d+ at /i.test(t)) {
+    if (/^vs .+:\s*0\/\d+ at /i.test(t)) return "risk";
+    const supportive = /^vs .+:\s*(\d+)\/(\d+) at /i.exec(t);
+    if (supportive) {
+      const hits = Number(supportive[1]);
+      const total = Number(supportive[2]);
+      if (total >= 2 && hits >= Math.ceil(total * 0.5)) return "help";
+      const avgM = /\(avg\s+([\d.]+)\)/i.exec(t);
+      const lineM = /at\s+([\d.]+)\+/i.exec(t);
+      if (avgM && lineM && Number(avgM[1]) + 1e-9 >= Number(lineM[1])) return "help";
+      return "risk";
+    }
+  }
   if (/^if .+ sits:/i.test(t)) {
     return "neutral";
   }

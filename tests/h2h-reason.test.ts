@@ -16,8 +16,8 @@ function oppLogs(ast: number[]): PlayerGameLog[] {
 }
 
 describe("h2h reasons", () => {
-  it("needs at least 3 meetings", () => {
-    const logs = oppLogs([7, 8]);
+  it("needs at least 2 meetings", () => {
+    const logs = oppLogs([7]);
     expect(
       h2hReasonPhrase({
         logs,
@@ -26,12 +26,13 @@ describe("h2h reasons", () => {
         market: "ast",
         line: 6,
         opponentName: "Phoenix Suns",
+        slateDate: "2026-11-26",
       })
     ).toBeUndefined();
   });
 
-  it("emits standout h2h copy", () => {
-    const logs = oppLogs([8, 9, 7, 10, 8]);
+  it("emits h2h copy at n≥2", () => {
+    const logs = oppLogs([8, 9, 7]);
     const text = h2hReasonPhrase({
       logs,
       playerId: "p1",
@@ -40,8 +41,9 @@ describe("h2h reasons", () => {
       line: 6,
       opponentName: "Phoenix Suns",
       seasonAvg: { pts: 20, reb: 8, ast: 7, threes: 1 },
+      slateDate: "2026-11-26",
     });
-    expect(text).toMatch(/vs Suns|vs Phoenix|of 5|Hit 6\+/);
-    expect(filterH2hLogs(logs, "phx").length).toBe(5);
+    expect(text).toMatch(/vs Suns: \d+\/3 at 6\+ ast/);
+    expect(filterH2hLogs(logs, "phx").length).toBe(3);
   });
 });

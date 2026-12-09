@@ -78,11 +78,21 @@ export function LegSheetStats({
     return null;
   }
 
+  const h2hLine = modelLeg.h2hSheetLine ?? leg.h2hSheetLine;
+
   return (
     <div
       className={part === "all" ? "space-y-4" : "space-y-3"}
       data-testid={part === "all" ? "leg-sheet-stats-panel" : undefined}
     >
+      {showTables && h2hLine ? (
+        <p
+          className="text-[11px] text-white/55 leading-snug px-0.5"
+          data-testid="leg-sheet-h2h"
+        >
+          {h2hLine}
+        </p>
+      ) : null}
       {showLast10 && view.last10.length > 0 ? (
         <section className={last10Card} data-testid="leg-sheet-last10">
           <div className="flex items-baseline justify-between gap-2 mb-2">

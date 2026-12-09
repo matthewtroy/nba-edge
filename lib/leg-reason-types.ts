@@ -94,6 +94,7 @@ export function inferReasonType(text: string): LegReasonType {
   if (/allow [\d.]+\s+(pts|points|reb|rebounds|ast|assists|threes)/i.test(t)) return "matchup";
   if (/^best this season:/i.test(t)) return "h2h";
   if (/^former team vs /i.test(t)) return "angle";
+  if (/^vs .+:\s*\d+\/\d+ at /i.test(t)) return "h2h";
   if (/vs .+ in \d+ meetings|\/\d+ .+ vs /i.test(t)) return "h2h";
   if (/^averages [\d.]+\s+(pts|reb|ast)/i.test(t)) return "rank";
   if (/rank \d|worst defending|pace ·/i.test(t)) return "matchup";

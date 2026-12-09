@@ -232,9 +232,10 @@ export function buildLegReasons(input: {
 
   const byType = new Map<string, LegReason>();
 
-  const put = (type: LegReason["type"], text: string) => {
+  const put = (type: LegReason["type"], text: string, opts?: { replace?: boolean }) => {
     const t = houseReasonText(text.trim());
-    if (!t || byType.has(type) || reasonTextHasBannedPhrase(t)) return;
+    if (!t || reasonTextHasBannedPhrase(t)) return;
+    if (byType.has(type) && !opts?.replace) return;
     byType.set(type, { type, text: t });
   };
 
@@ -288,6 +289,7 @@ export function buildLegReasons(input: {
       line: input.leg.line,
       opponentName: input.opponentName,
       seasonAvg: input.seasonAvg,
+      slateDate: input.slateDate,
     });
     if (h2h) put("h2h", h2h);
 
@@ -350,7 +352,7 @@ export function buildLegReasons(input: {
       line: input.leg.line,
       slateDate: input.slateDate,
     });
-    if (ceiling) put("h2h", ceiling);
+    if (ceiling) put("h2h", ceiling, { replace: true });
     const former = formerTeamReasonPhrase(
       input.leg.tags,
       input.opponentName ?? input.leg.opponent

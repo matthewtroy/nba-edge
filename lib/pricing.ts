@@ -58,6 +58,14 @@ import {
   apiLinesForPlayerMarket,
   unionPricingLines,
 } from "./api-rung-ingest.js";
+import {
+  applyH2hBlendToModelP,
+  computeH2hVsOpponent,
+  H2H_CAUTION_TAG,
+  h2hAsOfFromSlateDate,
+  h2hSheetLineFromSummary,
+  h2hWarnsSgm,
+} from "./h2h-leg.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -129,6 +137,7 @@ export function buildLegsForPlayer(
     positionRanks?: PlayerPositionRankMap;
     returnContext?: PlayerReturnContext;
     slateGame?: import("./types.js").SlateGame;
+    slateDate?: string;
     playerHome?: boolean;
     teamSeasonPpg?: number;
   }
@@ -226,6 +235,17 @@ export function buildLegsForPlayer(
         line,
         deltaPp: Math.round(delta * 1000) / 10,
       });
+    }
+    if (ctx.defendingTeamId && ctx.h2hLogs?.length) {
+      const h2hSummary = computeH2hVsOpponent({
+        logs: ctx.h2hLogs,
+        defendingTeamId: ctx.defendingTeamId,
+        opponentName: ctx.opponent,
+        market,
+        line,
+        asOf: h2hAsOfFromSlateDate(ctx.slateDate),
+      });
+      modelP = applyH2hBlendToModelP(modelP, h2hSummary);
     }
     return modelP;
   };
@@ -400,6 +420,34 @@ export function buildLegsForPlayer(
     const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
     const id = `${ctx.playerId}-${market}-${line}`;
     const tags: string[] = [...(ctx.tags ?? [])];
+    let h2hVsOpp: PickLeg["h2hVsOpp"];
+    let h2hSheetLine: string | undefined;
+    if (ctx.defendingTeamId && (ctx.h2hLogs ?? ctx.logs)) {
+      const h2hSummary = computeH2hVsOpponent({
+        logs: ctx.h2hLogs ?? ctx.logs,
+        defendingTeamId: ctx.defendingTeamId,
+        opponentName: ctx.opponent,
+        market,
+        line,
+        asOf: h2hAsOfFromSlateDate(ctx.slateDate),
+      });
+      if (h2hSummary && h2hSummary.meetings >= 2) {
+        h2hVsOpp = {
+          meetings: h2hSummary.meetings,
+          hits: h2hSummary.hits,
+          statAvg: h2hSummary.statAvg,
+          minutesAvg: h2hSummary.minutesAvg,
+        };
+        h2hSheetLine = h2hSheetLineFromSummary(
+          h2hSummary,
+          market,
+          line,
+          ctx.opponent,
+          ctx.defendingTeamId
+        );
+        if (h2hWarnsSgm(h2hSummary)) tags.push(H2H_CAUTION_TAG);
+      }
+    }
     if (modelCapped) tags.push("Model capped");
     if (finalP >= 0.72) tags.push("High probability");
     if (
@@ -482,6 +530,8 @@ export function buildLegsForPlayer(
       ...ctx.flags,
       ...(seasonAvg ? { seasonAvg } : {}),
       ...(lastFiveAvg ? { lastFiveAvg } : {}),
+      ...(h2hVsOpp ? { h2hVsOpp } : {}),
+      ...(h2hSheetLine ? { h2hSheetLine } : {}),
     };
     leg.reasons = buildLegReasons({
       leg,
@@ -499,6 +549,7 @@ export function buildLegsForPlayer(
       playerId: ctx.playerId,
       positionRanks: ctx.positionRanks,
       slateGame: ctx.slateGame,
+      slateDate: ctx.slateDate,
       playerHome: ctx.playerHome,
       teamSeasonPpg: ctx.teamSeasonPpg,
     });

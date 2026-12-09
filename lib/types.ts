@@ -166,6 +166,10 @@ export interface PickLeg {
   withoutSampleGames?: number;
   /** Q/D/GTD usage-sharer blocks Main Play / Double Up / Booster unless priced for them playing. */
   questionableUsageBlocked?: boolean;
+  /** Head-to-head vs tonight's opponent (current + prior season). */
+  h2hVsOpp?: { meetings: number; hits: number; statAvg: number; minutesAvg: number };
+  /** Leg sheet one-liner for H2H (includes average minutes). */
+  h2hSheetLine?: string;
 }
 
 export type MultiType =

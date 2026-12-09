@@ -155,6 +155,13 @@ export function PickLegRow({
               (leg.reasonLine?.includes("Minutes ramp:") ? leg.reasonLine : "Minutes ramp")}
           </p>
         ) : null}
+        {leg.tags?.includes("H2H caution") ? (
+          <p className="mt-1 text-xs text-amber-200/90" data-testid="h2h-caution">
+            {leg.h2hSheetLine ??
+              leg.reasons.find((r) => r.type === "h2h")?.text ??
+              "H2H weak vs this opponent"}
+          </p>
+        ) : null}
         {reasonLines.length > 0 && (
           <ul className="mt-1 space-y-px">
             {reasonLines.map((r) => {

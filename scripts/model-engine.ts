@@ -695,6 +695,7 @@ export function runModel(input: ModelRunInput): {
           positionRanks: input.positionRanks,
           returnContext: retCtx,
           slateGame: game,
+          slateDate: input.slateTipDate,
           playerHome: home,
           teamSeasonPpg: input.teamSeasonPpgByTeamId?.get(teamId),
         });

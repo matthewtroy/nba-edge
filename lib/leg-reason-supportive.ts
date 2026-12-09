@@ -2,6 +2,7 @@ import type { PickLeg } from "./types.js";
 import type { LegReason } from "./leg-reason-types.js";
 import { reasonTextHasBannedPhrase } from "./reason-ban.js";
 import { formReasonFromLeg, avgReasonFromLeg } from "./leg-reason-minimum.js";
+import { h2hReasonSupportive } from "./h2h-leg.js";
 
 const LONG_SHOT_P = 0.25;
 
@@ -103,9 +104,9 @@ export function isSupportiveReason(reason: LegReason, leg: PickLeg): boolean {
       return injurySupportive(reason.text);
     case "tracking":
     case "matchup":
-    case "h2h":
-      if (/^best this season:/i.test(reason.text)) return p < LONG_SHOT_P;
       return true;
+    case "h2h":
+      return h2hReasonSupportive(reason.text, leg);
     case "pace":
     case "min":
       return true;
