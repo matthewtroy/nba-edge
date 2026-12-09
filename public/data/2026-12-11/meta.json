@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T21:49:58.391Z",
+  "lastUpdated": "2026-12-09T22:23:32.313Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,40 +8,14 @@
   "slateSize": 13,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Caleb Wilson (Chicago Bulls): no redistribution reasons on slate legs",
-    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Caleb Martin (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
-    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
-    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
-    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Johnny Furphy (Indiana Pacers): no redistribution reasons on slate legs",
-    "Ben Sheppard (Indiana Pacers): no redistribution reasons on slate legs",
-    "Yanic Konan Niederhauser (LA Clippers): no redistribution reasons on slate legs",
-    "Bradley Beal (LA Clippers): no redistribution reasons on slate legs",
-    "Jordan Miller (LA Clippers): no redistribution reasons on slate legs",
-    "Myles Turner (Milwaukee Bucks): top modeled delta +1.2 pts on Jaime Jaquez Jr. (below display threshold)",
-    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Julian Reese (New Orleans Pelicans): no redistribution reasons on slate legs",
-    "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
-    "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
+    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -50,9 +24,6 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
     "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
     "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -61,9 +32,9 @@
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
     "Bam Adebayo q1pts 3+: last-10 Q1 0% vs model 31%"
   ],
-  "modelSanityChecked": 196,
-  "modelSanityFailures": 30,
-  "formGuardExcludedCount": 1288,
+  "modelSanityChecked": 194,
+  "modelSanityFailures": 34,
+  "formGuardExcludedCount": 1300,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -83,34 +54,34 @@
   "whatChanged": [
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
-    "Jaylin Williams out → Aday Mara boards"
+    "Paul Reed out → John Collins +1.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_45PM.pdf",
-    "reportTime": "2026-12-09T21:45:00.000Z",
-    "rowsParsed": 40,
-    "rowsMatchedToSlate": 38
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_15PM.pdf",
+    "reportTime": "2026-12-09T22:15:00.000Z",
+    "rowsParsed": 65,
+    "rowsMatchedToSlate": 60
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1425,
+      "total": 1430,
       "priced": 0
     },
     "reb": {
-      "total": 848,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 141,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 855,
+      "total": 840,
       "priced": 0
     },
     "ast": {
-      "total": 630,
+      "total": 633,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 858,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 140,
       "priced": 0
     },
     "dd": {
@@ -127,7 +98,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T21:49:58.735Z",
+    "ranAt": "2026-12-09T22:23:32.521Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -137,7 +108,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+10.8 fc=36"
       },
       "lac_beal": {
         "pass": true,
@@ -145,7 +116,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
       },
       "grimes_reaves": {
         "pass": false,
