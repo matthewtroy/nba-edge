@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T20:35:01.571Z",
+  "lastUpdated": "2026-12-09T20:49:43.807Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -42,6 +42,9 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -50,9 +53,6 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -61,9 +61,9 @@
     "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "Bam Adebayo q1pts 3+: last-10 Q1 0% vs model 31%"
   ],
-  "modelSanityChecked": 196,
+  "modelSanityChecked": 197,
   "modelSanityFailures": 29,
-  "formGuardExcludedCount": 1282,
+  "formGuardExcludedCount": 1300,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -85,40 +85,40 @@
     "Jaylin Williams out → Isaiah Hartenstein boards",
     "Jalen Williams out → Isaiah Hartenstein boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_30PM.pdf",
-    "reportTime": "2026-12-09T20:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_45PM.pdf",
+    "reportTime": "2026-12-09T20:45:00.000Z",
     "rowsParsed": 11,
     "rowsMatchedToSlate": 11
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1460,
+      "total": 1470,
       "priced": 0
     },
     "reb": {
-      "total": 849,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 138,
+      "total": 855,
       "priced": 0
     },
     "ast": {
-      "total": 647,
+      "total": 652,
       "priced": 0
     },
     "3pm": {
-      "total": 851,
+      "total": 856,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 140,
       "priced": 0
     },
     "dd": {
-      "total": 125,
+      "total": 126,
       "priced": 0
     },
     "td": {
-      "total": 90,
+      "total": 91,
       "priced": 0
     },
     "q1pts": {
@@ -127,7 +127,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T20:35:01.821Z",
+    "ranAt": "2026-12-09T20:49:44.000Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -137,7 +137,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Paul Reed) minutes Δup + ABSENCE within ceiling: Δ+2.9 fc=27"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=34"
       },
       "lac_beal": {
         "pass": true,
@@ -145,7 +145,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,
