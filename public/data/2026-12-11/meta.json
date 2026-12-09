@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T21:05:10.836Z",
+  "lastUpdated": "2026-12-09T21:19:25.808Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -35,13 +35,15 @@
     "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jaylen Clark (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "LaMelo Ball (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Anthony Edwards (Minnesota Timberwolves): no redistribution reasons on slate legs",
     "Jordan Clarkson (New York Knicks): no redistribution reasons on slate legs",
     "Thomas Sorber (Oklahoma City Thunder): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -50,15 +52,12 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "Bam Adebayo q1pts 3+: last-10 Q1 0% vs model 31%"
   ],
   "modelSanityChecked": 197,
@@ -82,15 +81,15 @@
   "slateTipDate": "2026-12-11",
   "whatChanged": [
     "Quenton Jackson out → Ivica Zubac +2.8 pts",
-    "Jaylin Williams out → Jared McCain boards",
-    "Jalen Williams out → Jared McCain boards"
+    "Anthony Edwards out → Rudy Gobert boards",
+    "Jaylin Williams out → Jared McCain boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_00PM.pdf",
-    "reportTime": "2026-12-09T21:00:00.000Z",
-    "rowsParsed": 11,
-    "rowsMatchedToSlate": 11
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_15PM.pdf",
+    "reportTime": "2026-12-09T21:15:00.000Z",
+    "rowsParsed": 15,
+    "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
     "pts": {
@@ -101,16 +100,16 @@
       "total": 855,
       "priced": 0
     },
-    "q1reb": {
-      "total": 140,
-      "priced": 0
-    },
     "ast": {
       "total": 652,
       "priced": 0
     },
     "3pm": {
       "total": 856,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 140,
       "priced": 0
     },
     "dd": {
@@ -127,7 +126,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-09T21:05:11.166Z",
+    "ranAt": "2026-12-09T21:19:26.079Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -145,7 +144,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.8"
+        "why": "NYK Hart out=false; guard Tyler Kolek Δ=0.4"
       },
       "grimes_reaves": {
         "pass": false,
