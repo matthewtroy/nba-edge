@@ -118,6 +118,25 @@
     ]
   },
   {
+    "playerId": "5041951",
+    "playerName": "Meleek Thomas",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3992",
+        "playerName": "James Harden",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "Thomas out: Harden 3PA 2.8 (season 0.4), 34 min in 4 games without him"
+      }
+    ]
+  },
+  {
     "playerId": "3032977",
     "playerName": "Giannis Antetokounmpo",
     "teamId": "14",
@@ -147,25 +166,6 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "If Antetokounmpo sits: Klay Thompson 14.5 pts/game, 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5041951",
-    "playerName": "Meleek Thomas",
-    "teamId": "5",
-    "teamName": "Cleveland Cavaliers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3992",
-        "playerName": "James Harden",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "Thomas out: Harden 3PA 2.8 (season 0.4), 34 min in 4 games without him"
       }
     ]
   },
