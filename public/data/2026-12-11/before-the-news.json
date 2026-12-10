@@ -104,25 +104,6 @@
     ]
   },
   {
-    "playerId": "4395625",
-    "playerName": "RJ Barrett",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
-      }
-    ]
-  },
-  {
     "playerId": "4278078",
     "playerName": "P.J. Washington",
     "teamId": "6",
@@ -152,6 +133,25 @@
         "rung": "pts 5+",
         "fair": 1.28,
         "evidence": "If Washington sits: Naji Marshall 10.0 pts/game, 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4395625",
+    "playerName": "RJ Barrett",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
       }
     ]
   },

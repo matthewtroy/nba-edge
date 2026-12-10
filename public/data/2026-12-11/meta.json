@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T06:04:38.425Z",
+  "lastUpdated": "2026-12-10T06:19:42.954Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -19,11 +19,11 @@
     "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
     "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -34,7 +34,7 @@
   ],
   "modelSanityChecked": 193,
   "modelSanityFailures": 37,
-  "formGuardExcludedCount": 1332,
+  "formGuardExcludedCount": 1333,
   "gameOddsPriceAge": {
     "401937107": "Prices from 4:33 pm",
     "401937108": "Prices from 4:33 pm",
@@ -56,10 +56,10 @@
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Jrue Holiday out → Ja Morant +5.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_00AM.pdf",
-    "reportTime": "2026-12-10T06:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_15AM.pdf",
+    "reportTime": "2026-12-10T06:15:00.000Z",
     "rowsParsed": 108,
     "rowsMatchedToSlate": 96
   },
@@ -72,16 +72,16 @@
       "total": 831,
       "priced": 0
     },
+    "q1reb": {
+      "total": 140,
+      "priced": 0
+    },
     "ast": {
       "total": 612,
       "priced": 0
     },
     "3pm": {
-      "total": 853,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 141,
+      "total": 851,
       "priced": 0
     },
     "dd": {
@@ -98,7 +98,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-10T06:04:38.753Z",
+    "ranAt": "2026-12-10T06:19:43.219Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -120,7 +120,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=3.1, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=2.9, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,
