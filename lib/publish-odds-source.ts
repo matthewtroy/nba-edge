@@ -1,4 +1,7 @@
-/** Publish (official time, publish_now, missed-publish guard) reads the stored odds pull. It does not call the Odds API unless force_odds. */
+/**
+ * Official 7pm / missed-publish guard reads the stored scout/prepublish pull.
+ * `publish_now` pulls (matches workflow input + skip_odds=0) unless force_odds already forces a pull.
+ */
 export function publishReadsCacheOnly(opts: {
   publishNow?: boolean;
   scheduled950?: boolean;
@@ -6,5 +9,6 @@ export function publishReadsCacheOnly(opts: {
   forceOdds?: boolean;
 }): boolean {
   if (opts.forceOdds) return false;
-  return Boolean(opts.publishNow || opts.scheduled950 || opts.missedPublishSafety);
+  if (opts.publishNow) return false;
+  return Boolean(opts.scheduled950 || opts.missedPublishSafety);
 }

@@ -241,14 +241,15 @@ describe("6 Dec publish fixes", () => {
     expect(blocks[0]?.sgmLegs.some((l) => l.market === "dd")).toBe(true);
   });
 
-  it("does not call the Odds API on a publish-only run", () => {
+  it("publish_now pulls odds; scheduled 7pm / missed-guard stay cache-only", () => {
     expect(
       publishReadsCacheOnly({ publishNow: true, scheduled950: false, missedPublishSafety: false })
-    ).toBe(true);
+    ).toBe(false);
     expect(
       publishReadsCacheOnly({ publishNow: true, forceOdds: true })
     ).toBe(false);
     expect(publishReadsCacheOnly({ scheduled950: true })).toBe(true);
+    expect(publishReadsCacheOnly({ missedPublishSafety: true })).toBe(true);
     expect(publishReadsCacheOnly({})).toBe(false);
   });
 });
