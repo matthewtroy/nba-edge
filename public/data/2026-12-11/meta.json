@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T05:34:31.832Z",
+  "lastUpdated": "2026-12-10T05:49:24.312Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,6 +13,9 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -21,9 +24,6 @@
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
     "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
@@ -56,10 +56,10 @@
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Jrue Holiday out → Ja Morant +5.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_45AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_30AM.pdf",
-    "reportTime": "2026-12-10T05:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_45AM.pdf",
+    "reportTime": "2026-12-10T05:45:00.000Z",
     "rowsParsed": 108,
     "rowsMatchedToSlate": 96
   },
@@ -72,16 +72,16 @@
       "total": 831,
       "priced": 0
     },
+    "q1reb": {
+      "total": 140,
+      "priced": 0
+    },
     "ast": {
       "total": 612,
       "priced": 0
     },
     "3pm": {
       "total": 851,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 140,
       "priced": 0
     },
     "dd": {
@@ -98,7 +98,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-10T05:34:32.176Z",
+    "ranAt": "2026-12-10T05:49:24.548Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -108,7 +108,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+8.0 fc=40"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+10.8 fc=36"
       },
       "lac_beal": {
         "pass": true,
@@ -116,11 +116,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=2.1"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=2.8, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=2.9, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,
