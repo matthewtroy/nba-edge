@@ -19,15 +19,10 @@ function mainPlayBookiePreferenceScore(bookie: string): number {
   return (MAIN_PLAY_BUILD_BOOKIE_ORDER.length - rank) * 100;
 }
 import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
-import { passesFormGuard } from "./form-guard.js";
-import { mainPlayL10Within10pp } from "./main-play-eligibility.js";
-import {
-  mainPlayAngleLegPriceOk,
-  qualifiesPlaybookMainStructural,
-} from "./playbook-official-eligibility.js";
+import { qualifiesPlaybookMainStructural } from "./playbook-official-eligibility.js";
 import {
   builderRungContextFromAngleFirst,
-  passesBuilderRungGates,
+  legPassesBuilderRungPickGates,
   type BuilderRungContext,
 } from "./playbook/builder-rung-gates.js";
 
@@ -54,10 +49,7 @@ function angleLegStructuralAtBookie(
 ): boolean {
   if (!isQualifyingMainPlayAngleLeg(leg)) return false;
   if (!qualifiesPlaybookMainStructural(leg)) return false;
-  if (!passesFormGuard(leg)) return false;
-  if (!mainPlayL10Within10pp(leg)) return false;
-  if (!mainPlayAngleLegPriceOk(leg, bookie)) return false;
-  return passesBuilderRungGates(leg, bookie, ctx, { mutateColdNote: false });
+  return legPassesBuilderRungPickGates(leg, bookie, ctx, { mutateColdNote: false });
 }
 
 /** Distinct teams with a Main Play angle leg priced at this bookie (for pre-publish audit). */

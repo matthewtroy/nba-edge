@@ -29,8 +29,11 @@ import { isQualifyingMainPlayAngleLeg } from "../main-play-angle-lift.js";
 import { mainPlayAngleRankKey } from "../main-play-angle-lift.js";
 import { compareMainPlayPreference } from "../main-play-preference.js";
 import { CARD_PUBLISHED_MIN_FAIR_MULTIPLIER } from "../card-published-price-floor.js";
+import { mainPlayL10Within10pp } from "../main-play-eligibility.js";
 
 const PRICE_VS_FAIR_MIN = CARD_PUBLISHED_MIN_FAIR_MULTIPLIER;
+/** Same floor as `MIN_LEG_FAIR` in multis / multi-gate — legs must pass before pick. */
+export const BUILDER_MIN_LEG_FAIR = 1.3;
 const COLD_LINE_FRACTION = 0.75;
 const CORE_MARKETS = new Set(["pts", "reb", "ast", "3pm"]);
 
@@ -122,6 +125,87 @@ export function lineAboveAbsenceSampleAvg(leg: PickLeg): boolean {
   return leg.line > avg + 1e-9;
 }
 
+export function legMeetsBuilderFairFloor(leg: PickLeg): boolean {
+  const fair = edgeFairPrice(leg);
+  return fair + 1e-9 >= BUILDER_MIN_LEG_FAIR;
+}
+
+/** Per-leg rules before a rung enters card builder pools (price, fair, angle, L10, structural). */
+export function legPassesBuilderRungPickGates(
+  leg: PickLeg,
+  bookie: string,
+  ctx: BuilderRungContext,
+  opts?: { mutateColdNote?: boolean }
+): boolean {
+  if (!legMeetsBuilderFairFloor(leg)) return false;
+  if (isQualifyingMainPlayAngleLeg(leg) && !mainPlayL10Within10pp(leg)) {
+    return false;
+  }
+  return qualifiesOfficialLegWithRungGatesInner(
+    leg,
+    bookie,
+    ctx,
+    opts?.mutateColdNote ?? false
+  );
+}
+
+function qualifiesOfficialLegWithRungGatesInner(
+  leg: PickLeg,
+  bookie: string | undefined,
+  ctx: BuilderRungContext,
+  mutateColdNote: boolean
+): boolean {
+  if (
+    !qualifiesPlaybookMainLeg(leg, bookie, {
+      injuries: ctx.injuries,
+      logsByPlayer: ctx.logsByPlayer,
+    })
+  ) {
+    return false;
+  }
+  return passesBuilderRungGates(leg, bookie, ctx, { mutateColdNote });
+}
+
+export function builderRungPickBlockReason(
+  leg: PickLeg,
+  bookie: string,
+  ctx: BuilderRungContext
+): string | null {
+  if (!legMeetsBuilderFairFloor(leg)) {
+    return `fair ${edgeFairPrice(leg).toFixed(2)} < ${BUILDER_MIN_LEG_FAIR}`;
+  }
+  if (isQualifyingMainPlayAngleLeg(leg) && !mainPlayL10Within10pp(leg)) {
+    return "L10 tail gap > 10pp";
+  }
+  const price = legPriceAtBookie(leg, bookie);
+  if (price == null) return "no price at bookie";
+  if (isQualifyingMainPlayAngleLeg(leg)) {
+    if (!mainPlayAngleLegPriceOk(leg, bookie)) {
+      return `price $${price.toFixed(2)} below $${PLAYBOOK_OFFICIAL_PRICE_MIN} band`;
+    }
+  } else if (price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) {
+    return `price $${price.toFixed(2)} < $${PLAYBOOK_OFFICIAL_PRICE_MIN}`;
+  }
+  if (
+    !qualifiesPlaybookMainLeg(leg, bookie, {
+      injuries: ctx.injuries,
+      logsByPlayer: ctx.logsByPlayer,
+    })
+  ) {
+    return "playbook main leg eligibility";
+  }
+  if (lineAboveAbsenceSampleAvg(leg) && !isQualifyingMainPlayAngleLeg(leg)) {
+    return "line above absence without-sample avg";
+  }
+  if (priceMoreThan10PctUnderFair(leg, bookie)) {
+    return "price >10% under fair";
+  }
+  if (!passesBuilderRungGates(leg, bookie, ctx, { mutateColdNote: false })) {
+    return "builder rung gate (sample rate, cold without, or fair band)";
+  }
+  return null;
+}
+
 export function passesBuilderRungGates(
   leg: PickLeg,
   bookie: string | undefined,
@@ -156,6 +240,37 @@ export function passesBuilderRungGates(
   return true;
 }
 
+export function validBuilderRungsAtBookie(
+  seed: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex,
+  ctx: BuilderRungContext,
+  opts?: { mutateColdNote?: boolean }
+): PickLeg[] {
+  const rungs = siblingRungs(catalog, seed).filter((r) =>
+    qualifiesPlaybookMainStructural(r)
+  );
+  const valid: PickLeg[] = [];
+  for (const rung of rungs) {
+    const p = asBookieLeg(rung, bookie, catalog, index);
+    if (!p) continue;
+    const price = legPriceAtBookie(p, bookie);
+    if (price == null) continue;
+    if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) continue;
+    if (
+      !legPassesBuilderRungPickGates(p, bookie, ctx, {
+        mutateColdNote: opts?.mutateColdNote,
+      })
+    ) {
+      continue;
+    }
+    valid.push(p);
+  }
+  valid.sort((a, b) => compareTeamSlotCandidate(a, b, bookie));
+  return valid;
+}
+
 export function selectBuilderRungAtBookie(
   seed: PickLeg,
   bookie: string,
@@ -163,26 +278,31 @@ export function selectBuilderRungAtBookie(
   index: CatalogMarketIndex,
   ctx: BuilderRungContext
 ): PickLeg | null {
-  const rungs = siblingRungs(catalog, seed)
-    .filter((r) => qualifiesPlaybookMainStructural(r))
-  const priced: PickLeg[] = [];
+  const valid = validBuilderRungsAtBookie(seed, bookie, catalog, index, ctx, {
+    mutateColdNote: true,
+  });
+  const angle = valid.find((r) => isQualifyingMainPlayAngleLeg(r));
+  return angle ?? null;
+}
+
+/** Next higher line with price at bookie that passes all builder pick gates. */
+export function selectNextValidBuilderRungAtBookie(
+  mainLeg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex,
+  ctx: BuilderRungContext
+): PickLeg | null {
+  const rungs = siblingRungs(catalog, mainLeg)
+    .filter((r) => r.line > mainLeg.line && qualifiesPlaybookMainStructural(r))
+    .sort((a, b) => a.line - b.line);
   for (const rung of rungs) {
     const p = asBookieLeg(rung, bookie, catalog, index);
     if (!p) continue;
-    const price = legPriceAtBookie(p, bookie);
-    if (price == null) continue;
-    const minOk = isQualifyingMainPlayAngleLeg(p)
-      ? mainPlayAngleLegPriceOk(p, bookie)
-      : price + 1e-9 >= PLAYBOOK_OFFICIAL_PRICE_MIN;
-    if (!minOk) continue;
-    if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) continue;
-    priced.push(p);
-  }
-  if (!priced.length) return null;
-  priced.sort((a, b) => a.line - b.line);
-  for (const rung of priced) {
-    if (!isQualifyingMainPlayAngleLeg(rung)) continue;
-    if (passesBuilderRungGates(rung, bookie, ctx, { mutateColdNote: true })) return rung;
+    if (legPriceAtBookie(p, bookie) == null) continue;
+    if (legPassesBuilderRungPickGates(p, bookie, ctx, { mutateColdNote: true })) {
+      return p;
+    }
   }
   return null;
 }
@@ -225,15 +345,11 @@ export function builderRungContextFromAngleFirst(
 export function qualifiesOfficialLegWithRungGates(
   leg: PickLeg,
   bookie: string | undefined,
-  ctx: BuilderRungContext
+  ctx: BuilderRungContext,
+  mutateColdNote = true
 ): boolean {
-  if (!qualifiesPlaybookMainLeg(leg, bookie, {
-    injuries: ctx.injuries,
-    logsByPlayer: ctx.logsByPlayer,
-  })) {
-    return false;
-  }
-  return passesBuilderRungGates(leg, bookie, ctx, { mutateColdNote: true });
+  if (bookie == null) return false;
+  return qualifiesOfficialLegWithRungGatesInner(leg, bookie, ctx, mutateColdNote);
 }
 
 /** Parse absence sample from reasons (for tests without game logs). */

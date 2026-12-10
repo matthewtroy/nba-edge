@@ -165,7 +165,9 @@ import {
   passesBuilderRungGates,
   pruneOneLegPerTeam,
   qualifiesOfficialLegWithRungGates,
+  legPassesBuilderRungPickGates,
   selectBuilderRungAtBookie,
+  selectNextValidBuilderRungAtBookie,
 } from "./playbook/builder-rung-gates.js";
 import { compareStrongestBuildBookie } from "./build-bookie-selection.js";
 
@@ -773,8 +775,8 @@ function hasQuestionableAnchor(legs: PickLeg[]): boolean {
 }
 
 /**
- * Prefer the lowest in-band rung for an angle player; when lower lines sit under
- * $1.50 at this bookie, step up within $1.50–4 before dropping the angle.
+ * Pick the strongest angle rung at this bookie among lines that pass all per-leg gates
+ * (fair ≥1.30, $1.50+ band, L10, absence / fair-vs-price rung rules).
  */
 function angleRungsAtBookie(
   seed: PickLeg,
@@ -786,7 +788,6 @@ function angleRungsAtBookie(
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const selected = selectBuilderRungAtBookie(seed, bookie, catalog, index, ctx);
   if (!selected || !isQualifyingMainPlayAngleLeg(selected)) return [];
-  if (!qualifiesOfficialLegWithRungGates(selected, bookie, ctx)) return [];
   return [selected];
 }
 
@@ -814,15 +815,15 @@ function mainPlayPoolAtBookie(
 
   for (const leg of eligible) {
     if (isQualifyingMainPlayAngleLeg(leg)) continue;
-    const ok =
-      qualifiesOfficialLegWithRungGates(leg, bookie, ctx) ||
-      qualifiesMainPlayValueFillLeg(leg, bookie);
-    if (!ok) continue;
+    const valueFill = qualifiesMainPlayValueFillLeg(leg, bookie);
+    if (!valueFill && !legPassesBuilderRungPickGates(leg, bookie, ctx, { mutateColdNote: true })) {
+      continue;
+    }
     const priced = asBookieLeg(leg, bookie, catalog, index);
     if (!priced) continue;
     if (
       !qualifiesMainPlayValueFillLeg(priced, bookie) &&
-      !passesBuilderRungGates(priced, bookie, ctx, { mutateColdNote: true })
+      !legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true })
     ) {
       continue;
     }
@@ -896,24 +897,41 @@ function buildDoubleUp(
 
   const duCtx = builderRungContextFromAngleFirst(getAngleFirstContext());
   for (const bookie of bookiesByCoverage(structural, CARD_FEED_BOOKIES)) {
-    const pool = structural
-      .filter(
-        (l) =>
-          (qualifiesPlaybookOfficialLeg(l, bookie) ||
-            qualifiesDoubleUpEvValueFill(l, bookie)) &&
-          passesBuilderRungGates(l, bookie, duCtx, { mutateColdNote: true })
-      )
-      .map((l) => asBookieLeg(l, bookie, catalog, index))
-      .filter((l): l is PickLeg => l != null)
-      .sort(sortLegs)
-      .slice(0, 24);
-    if (pool.length > maxEdgePool) {
-      maxEdgePool = pool.length;
+    const seenDuPlayerMarket = new Set<string>();
+    const pool: PickLeg[] = [];
+    for (const seed of structural) {
+      const key = `${seed.playerId}:${seed.market}`;
+      if (seenDuPlayerMarket.has(key)) continue;
+      if (isQualifyingMainPlayAngleLeg(seed)) {
+        const picked = selectBuilderRungAtBookie(seed, bookie, catalog, index, duCtx);
+        if (!picked) continue;
+        seenDuPlayerMarket.add(key);
+        pool.push(picked);
+        continue;
+      }
+      if (qualifiesDoubleUpEvValueFill(seed, bookie)) {
+        const priced = asBookieLeg(seed, bookie, catalog, index);
+        if (priced) pool.push(priced);
+        continue;
+      }
+      if (
+        !qualifiesPlaybookOfficialLeg(seed, bookie) ||
+        !legPassesBuilderRungPickGates(seed, bookie, duCtx, { mutateColdNote: true })
+      ) {
+        continue;
+      }
+      const priced = asBookieLeg(seed, bookie, catalog, index);
+      if (priced) pool.push(priced);
+    }
+    pool.sort(sortLegs);
+    const limited = pool.slice(0, 24);
+    if (limited.length > maxEdgePool) {
+      maxEdgePool = limited.length;
       maxEdgeBookie = bookie;
     }
-    if (!pool.length) continue;
+    if (!limited.length) continue;
 
-    for (const leg of pool) {
+    for (const leg of limited) {
       const price = legPriceAtBookie(leg, bookie) ?? leg.bestPrice ?? 0;
       if (price + 1e-9 < DOUBLE_UP_MIN || price > DOUBLE_UP_MAX) continue;
       maxRange += 1;
@@ -925,11 +943,11 @@ function buildDoubleUp(
       });
     }
 
-    if (pool.length < 2) continue;
-    for (let i = 0; i < pool.length; i++) {
-      for (let j = i + 1; j < pool.length; j++) {
-        if (pool[i].gameId === pool[j].gameId) continue;
-        const chosen = [pool[i], pool[j]];
+    if (limited.length < 2) continue;
+    for (let i = 0; i < limited.length; i++) {
+      for (let j = i + 1; j < limited.length; j++) {
+        if (limited[i].gameId === limited[j].gameId) continue;
+        const chosen = [limited[i], limited[j]];
         if (multiHasClash(chosen)) {
           clashSkipped += 1;
           continue;
@@ -1374,8 +1392,16 @@ function pricedNextRungAtBookie(
   index: CatalogMarketIndex
 ): PickLeg | null {
   if (!meetsFloor(mainLeg)) return null;
+  const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
+  const fromCatalog = selectNextValidBuilderRungAtBookie(
+    mainLeg,
+    bookie,
+    catalog,
+    index,
+    ctx
+  );
+  if (fromCatalog) return fromCatalog;
   const ladder = ladderForPlayerMarket(index, mainLeg.playerId, mainLeg.market);
-  const pricedAbove: PickLeg[] = [];
   for (const p of ladder) {
     if (p.line <= mainLeg.line || !meetsFloor(p)) continue;
     let raw = legPriceAtBookie(p, bookie) ?? bookiePriceFromOfferedMap(p.bookiePrices, bookie);
@@ -1384,10 +1410,12 @@ function pricedNextRungAtBookie(
       raw = bookiePriceFromOfferedMap(prices, bookie);
     }
     if (raw == null) continue;
-    pricedAbove.push(asBookieLegOnDemand(p, bookie, raw));
+    const priced = asBookieLegOnDemand(p, bookie, raw);
+    if (legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true })) {
+      return priced;
+    }
   }
-  pricedAbove.sort((a, b) => a.line - b.line);
-  return pricedAbove[0] ?? null;
+  return null;
 }
 
 function boosterLegChoices(
@@ -1404,10 +1432,7 @@ function boosterLegChoices(
   const higher = ladder.filter((p) => p.line > mainLeg.line && meetsFloor(p));
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const stepped = pricedNextRungAtBookie(mainLeg, bookie, catalog, index);
-  if (
-    stepped &&
-    passesBuilderRungGates(stepped, bookie, ctx, { mutateColdNote: true })
-  ) {
+  if (stepped) {
     choices.push({ leg: stepped, stepped: true });
   }
 
@@ -1551,7 +1576,9 @@ function buildBoosterSlateAngleFallback(
       const raw = legPriceAtBookie(leg, bookie);
       if (raw == null) continue;
       const priced = asBookieLegOnDemand(leg, bookie, raw);
-      if (!passesBuilderRungGates(priced, bookie, ctx, { mutateColdNote: true })) continue;
+      if (!legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true })) {
+        continue;
+      }
       if (!qualifiesBuilderLegWithContingent(priced, bookie, contingentIndex)) continue;
       stepped.push(priced);
     }
