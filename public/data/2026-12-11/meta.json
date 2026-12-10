@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-10T07:22:59.850Z",
+  "lastUpdated": "2026-12-10T07:37:33.500Z",
   "oddsLastPulled": "2026-12-10T06:33:49.613Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "ok"
+    "odds": "stale"
   },
   "slateSize": 13,
   "smallSlate": false,
@@ -14,24 +14,24 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
-    "Pascal Siakam q1pts 4+: last-10 Q1 0% vs model 26%",
-    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
-    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
-    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Pascal Siakam q1pts 4+: last-10 Q1 0% vs model 26%",
+    "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
     "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
     "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%"
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
+    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%"
   ],
   "modelSanityChecked": 193,
   "modelSanityFailures": 37,
@@ -57,10 +57,10 @@
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Jrue Holiday out → Ja Morant +5.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_15AM.pdf",
-    "reportTime": "2026-12-10T07:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_30AM.pdf",
+    "reportTime": "2026-12-10T07:30:00.000Z",
     "rowsParsed": 108,
     "rowsMatchedToSlate": 96
   },
@@ -98,8 +98,11 @@
       "priced": 1
     }
   },
+  "gateViolations": [
+    "Main Play: Isaiah Hartenstein fair 1.19 < 1.3"
+  ],
   "spotCheck": {
-    "ranAt": "2026-12-10T07:23:00.405Z",
+    "ranAt": "2026-12-10T07:37:34.087Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -109,7 +112,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+10.8 fc=36"
+        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+8.0 fc=40"
       },
       "lac_beal": {
         "pass": true,

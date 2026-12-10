@@ -1,34 +1,6 @@
 {
   "bets": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "legs": [
-        "1966-pts-18",
-        "4601025-pts-12",
-        "3149673-3pm-2"
-      ],
-      "combinedProbability": 0.15754762800000002,
-      "combinedFairPrice": 6.35,
-      "combinedTakeAt": 6.86,
-      "buildBookie": "Betr",
-      "buildBookieTotal": 7.5,
-      "bestBookie": "Betr",
-      "bestBookieTotal": 7.5,
-      "bookieTotals": {
-        "TABtouch": 8.06,
-        "Ladbrokes": 7.15,
-        "Neds": 7.15,
-        "PointsBet": 6.93,
-        "Unibet": 7.86,
-        "Betr": 7.5,
-        "Picklebet": 7.54,
-        "Bet Right": 7.54
-      },
-      "summary": "0 angle + 3 value @ Betr",
-      "cardTier": "diamond"
-    },
-    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -52,32 +24,6 @@
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "variant": "slateAngle",
-      "legs": [
-        "5142620-pts-30",
-        "3059318-ast-7",
-        "3975-pts-30"
-      ],
-      "combinedProbability": 0.0296418,
-      "combinedFairPrice": 33.74,
-      "combinedTakeAt": 36.44,
-      "buildBookie": "Betr",
-      "buildBookieTotal": 39.52,
-      "bestBookie": "Betr",
-      "bestBookieTotal": 39.52,
-      "bookieTotals": {
-        "Ladbrokes": 31.57,
-        "Neds": 31.57,
-        "Betr": 39.52,
-        "Picklebet": 42.43,
-        "Bet Right": 40.56
-      },
-      "stakeUnits": 0.1,
-      "summary": "3 higher-rung angle legs slate-wide @ Betr"
     },
     {
       "type": "boostSgm",
@@ -228,10 +174,9 @@
         },
         {
           "gameId": "401937116",
-          "status": "included",
-          "legs": [
-            "5142620-pts-13"
-          ]
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: MIN @ SAC"
         },
         {
           "gameId": "401937117",
@@ -241,11 +186,26 @@
           ]
         }
       ],
-      "summary": "10 games @ PointsBet (7 games @ 1 leg — no clash-free pair)",
+      "summary": "9 games @ PointsBet (6 games @ 1 leg — no clash-free pair)",
       "cardTier": "diamond"
     }
   ],
   "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster leg missing"
+    },
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Gate: Isaiah Hartenstein fair 1.19 < 1.3 (legs: Isaiah Hartenstein Over 7.5 reb, Joel Embiid Over 5.5 ast, Josh Hart Over 5.5 ast)",
+      "players": [
+        "Isaiah Hartenstein",
+        "Joel Embiid",
+        "Josh Hart"
+      ]
+    },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
