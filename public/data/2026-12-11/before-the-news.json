@@ -19,39 +19,6 @@
     ]
   },
   {
-    "playerId": "3032977",
-    "playerName": "Giannis Antetokounmpo",
-    "teamId": "14",
-    "teamName": "Miami Heat",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4066261",
-        "playerName": "Bam Adebayo",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Antetokounmpo sits: Bam Adebayo 19.0 pts/game, 34 min"
-      },
-      {
-        "playerId": "4278053",
-        "playerName": "Davion Mitchell",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Antetokounmpo sits: Davion Mitchell 16.4 pts/game, 36 min"
-      },
-      {
-        "playerId": "6475",
-        "playerName": "Klay Thompson",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Antetokounmpo sits: Klay Thompson 14.5 pts/game, 25 min"
-      }
-    ]
-  },
-  {
     "playerId": "6475",
     "playerName": "Klay Thompson",
     "teamId": "14",
@@ -85,6 +52,39 @@
     ]
   },
   {
+    "playerId": "3032977",
+    "playerName": "Giannis Antetokounmpo",
+    "teamId": "14",
+    "teamName": "Miami Heat",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066261",
+        "playerName": "Bam Adebayo",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Antetokounmpo sits: Bam Adebayo 19.0 pts/game, 34 min"
+      },
+      {
+        "playerId": "4278053",
+        "playerName": "Davion Mitchell",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Antetokounmpo sits: Davion Mitchell 16.4 pts/game, 36 min"
+      },
+      {
+        "playerId": "6475",
+        "playerName": "Klay Thompson",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Antetokounmpo sits: Klay Thompson 14.5 pts/game, 25 min"
+      }
+    ]
+  },
+  {
     "playerId": "5041951",
     "playerName": "Meleek Thomas",
     "teamId": "5",
@@ -100,6 +100,25 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "Thomas out: Harden 3PA 2.8 (season 0.4), 34 min in 4 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4395625",
+    "playerName": "RJ Barrett",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
       }
     ]
   },
@@ -133,25 +152,6 @@
         "rung": "pts 5+",
         "fair": 1.28,
         "evidence": "If Washington sits: Naji Marshall 10.0 pts/game, 23 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395625",
-    "playerName": "RJ Barrett",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
       }
     ]
   },
