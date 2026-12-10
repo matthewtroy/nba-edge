@@ -7,6 +7,7 @@ import {
   pOutWeightForStatus,
 } from "./injury-status-out-weight.js";
 import { playerLastName } from "./player-last-name.js";
+import { contingentIfSitRungEligible } from "./l10-band-clamp.js";
 
 export type ContingentPlay = {
   playerId: string;
@@ -88,6 +89,14 @@ export function contingentPlaysForInjury(
   for (const leg of input.picks) {
     if (!beneficiaryIds.has(leg.playerId)) continue;
     if (!CONTINGENT_MARKETS.has(leg.market)) continue;
+    if (
+      !contingentIfSitRungEligible(leg, {
+        injuries: input.injuries,
+        logsByPlayer: input.logsByPlayer,
+      })
+    ) {
+      continue;
+    }
     const probs = probabilitiesForLeg(leg, injury);
     if (!probs) continue;
     const blendedP = blendedSitProbability(pOut, probs.pIfOut, probs.pIfPlays);

@@ -160,6 +160,8 @@ export interface PickLeg {
   returningMostlyWithout?: boolean;
   /** Model p before teammate-absence projection (same line). */
   preAbsenceProbability?: number;
+  /** Published p moved by L10 sanity band clamp/floor (suppress value + contingent alerts). */
+  l10BandClampDriven?: boolean;
   /** Log-based with/without blend applied for tonight's outs. */
   absenceAdjusted?: boolean;
   /** Count of beneficiary games without the absent teammate(s). */

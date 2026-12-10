@@ -2,6 +2,7 @@ import type { PickLeg } from "./types.js";
 import { bestPriceAtMyBookie, myFeedBookies } from "./my-bookies.js";
 import type { NewsBeneficiary } from "./absence-angle-engine.js";
 import type { NewsEvent } from "./news-events.js";
+import { legEligibleForPublishedValue } from "./l10-band-clamp.js";
 
 export type BreakingAngle = {
   at: string;
@@ -48,6 +49,7 @@ export function breakingAnglesFromPicks(input: {
     if (!event) continue;
     for (const leg of input.picks) {
       if (leg.playerId !== ben.playerId || !MARKETS.has(leg.market)) continue;
+      if (!legEligibleForPublishedValue(leg)) continue;
       const quote = bestMyBookiePrice(leg);
       if (!quote || !(leg.fairPrice > 1)) continue;
       if (quote.price + 1e-9 < leg.fairPrice) continue;

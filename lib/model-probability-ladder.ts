@@ -6,6 +6,7 @@ import {
   DEFAULT_MIN_EDGE_FAIR,
   syncLegFairTakeAt,
 } from "./fair-price-sync.js";
+import { legEligibleForPublishedValue, stripPublishedValueFromLeg } from "./l10-band-clamp.js";
 import { dedupePlayerGameLogsByGameId, normalizeLogsForPlayer } from "./game-log-normalize.js";
 import { ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 import {
@@ -124,6 +125,12 @@ export function lastTenHitRateForSanity(
   return ticks.filter((t) => t === "hit").length / ticks.length;
 }
 
+export type L10SanityBandResult = {
+  p: number;
+  /** True when band clamp/floor changed p (not pass-through). */
+  clampDriven: boolean;
+};
+
 /** Clamp model p to ±MODEL_L10_SANITY_BAND_PP of last-10 hit rate (n≥8). */
 export function applyModelToLastTenSanityBand(
   modelP: number,
@@ -131,14 +138,19 @@ export function applyModelToLastTenSanityBand(
   line: number,
   logs: PlayerGameLog[],
   opts?: { skip?: boolean }
-): number {
-  if (opts?.skip) return modelP;
+): L10SanityBandResult {
+  if (opts?.skip) return { p: modelP, clampDriven: false };
   const hr = lastTenHitRateForSanity(logs, market, line);
-  if (hr == null) return modelP;
-  const lo = Math.max(0.05, hr - MODEL_L10_SANITY_BAND_PP);
+  if (hr == null) return { p: modelP, clampDriven: false };
+  const lo = Math.max(0, hr - MODEL_L10_SANITY_BAND_PP);
   const hi = Math.min(0.95, hr + MODEL_L10_SANITY_BAND_PP);
-  const clamped = Math.min(hi, Math.max(lo, modelP));
-  return Math.round(clamped * 1000) / 1000;
+  const clampedRaw =
+    lo <= 0 + 1e-12
+      ? Math.min(hi, modelP)
+      : Math.min(hi, Math.max(lo, modelP));
+  const clampDriven = Math.abs(clampedRaw - modelP) > 1e-6;
+  const clamped = Math.round(clampedRaw * 1000) / 1000;
+  return { p: clamped, clampDriven };
 }
 
 /** @deprecated Use applyModelToLastTenSanityBand */
@@ -148,7 +160,7 @@ export function capModelToLastTenHitRate(
   line: number,
   logs: PlayerGameLog[]
 ): number {
-  return applyModelToLastTenSanityBand(modelP, market, line, logs);
+  return applyModelToLastTenSanityBand(modelP, market, line, logs).p;
 }
 
 /** @deprecated Reb floors unified in applyModelToLastTenSanityBand */
@@ -158,7 +170,7 @@ export function floorRebModelToLastTenHitRate(
   line: number,
   logs: PlayerGameLog[]
 ): number {
-  return applyModelToLastTenSanityBand(modelP, market, line, logs);
+  return applyModelToLastTenSanityBand(modelP, market, line, logs).p;
 }
 
 export function legExemptFromL10HitRateAudit(leg: PickLeg): boolean {
@@ -274,10 +286,14 @@ export function reapplyLastTenSanityOnPickLegs(
         line: leg.line,
       });
     }
-    const fixed = applyModelToLastTenSanityBand(p, leg.market, leg.line, display);
-    if (Math.abs(fixed - leg.probability) <= 1e-6) continue;
-    leg.probability = fixed;
-    leg.modelProbability = fixed;
+    const band = applyModelToLastTenSanityBand(p, leg.market, leg.line, display);
+    if (Math.abs(band.p - leg.probability) <= 1e-6 && !band.clampDriven) continue;
+    leg.probability = band.p;
+    leg.modelProbability = band.p;
+    if (band.clampDriven) {
+      leg.l10BandClampDriven = true;
+      leg.tags = (leg.tags ?? []).filter((t) => t !== "Value");
+    }
     syncLegFairTakeAt(leg);
   }
   enforceMonotonicModelProbabilities(picks, { syncFair: true });
@@ -310,6 +326,12 @@ export function enforceMonotonicModelProbabilities(
       prevP = leg.probability;
       if (opts?.syncFair !== false) {
         syncLegFairTakeAt(leg, opts?.minEdge ?? DEFAULT_MIN_EDGE_FAIR);
+      }
+      if (!legEligibleForPublishedValue(leg)) {
+        stripPublishedValueFromLeg(leg);
+      } else if (leg.bestPrice == null || leg.bestPrice + 1e-9 < leg.takeAt) {
+        stripPublishedValueFromLeg(leg);
+        leg.tags = (leg.tags ?? []).filter((t) => t !== "Check prices");
       }
     }
   }

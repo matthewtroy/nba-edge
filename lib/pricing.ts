@@ -264,7 +264,7 @@ export function buildLegsForPlayer(
       if (milestone) {
         modelP = applyModelToLastTenSanityBand(modelP, market, line, displayLogs, {
           skip: skipL10Sanity,
-        });
+        }).p;
         out.set(line, Math.min(PROBABILITY_CAP, Math.max(0, modelP)));
         continue;
       }
@@ -301,7 +301,7 @@ export function buildLegsForPlayer(
           line,
           applyModelToLastTenSanityBand(out.get(line) ?? 0, market, line, displayLogs, {
             skip: skipL10Sanity,
-          })
+          }).p
         );
       }
       let prevHit = 1;
@@ -356,7 +356,7 @@ export function buildLegsForPlayer(
       ctx.bestOdds?.get(oddKeyEarly) ??
       ctx.bestOdds?.get(`${ctx.playerName}|${market}|${line}`) ??
       ctx.bestOdds?.get(`${normalizePlayerName(ctx.playerName)}|${market}|${line}`);
-    if (!milestone && modelP < 0.05) return;
+    if (!milestone && modelP < 0.05 && !bookEarly) return;
     if (milestone && modelP < 0.01 && !bookEarly) return;
     if (market.startsWith("q1")) {
       const hr = q1HitRateLast10(
@@ -411,12 +411,15 @@ export function buildLegsForPlayer(
 
     const blended = marketP != null ? blendProbability(modelP, marketP) : modelP;
     let finalP = Math.min(PROBABILITY_CAP, blended);
+    let l10BandClampDriven = false;
     if (!milestone) {
-      finalP = applyModelToLastTenSanityBand(finalP, market, line, displayLogs, {
+      const band = applyModelToLastTenSanityBand(finalP, market, line, displayLogs, {
         skip: skipL10Sanity,
       });
+      finalP = band.p;
+      l10BandClampDriven = band.clampDriven;
     }
-    if (!milestone && finalP < 0.05) return;
+    if (!milestone && finalP < 0.05 && !book) return;
     if (milestone && finalP < 0.01 && !book) return;
 
     const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
@@ -466,7 +469,7 @@ export function buildLegsForPlayer(
       tags.push("former_team");
     }
     if (ctx.flags.boardsShared && market === "reb") tags.push("boards shared");
-    if (book) {
+    if (book && !l10BandClampDriven) {
       if (book.price > fair * 1.6) tags.push("Check prices");
       if (book.price >= takeAt) {
         const implied = impliedFromDecimalPrice(book.price);
@@ -495,8 +498,9 @@ export function buildLegsForPlayer(
       market,
       line,
       probability: Math.round(finalP * 1000) / 1000,
-      modelProbability: Math.round(modelP * 1000) / 1000,
-      preBlendModelProbability: Math.round(modelP * 1000) / 1000,
+      ...(l10BandClampDriven ? { l10BandClampDriven: true } : {}),
+      modelProbability: Math.round(Math.min(PROBABILITY_CAP, modelP) * 1000) / 1000,
+      preBlendModelProbability: Math.round(Math.min(PROBABILITY_CAP, modelP) * 1000) / 1000,
       probabilityMatchupShadow,
       matchupDeltaPp: delta !== 0 ? Math.round(delta * 1000) / 10 : undefined,
       marketProbability:
@@ -635,14 +639,14 @@ export function buildLegsForPlayer(
     1,
     displayLogs,
     { skip: skipL10Sanity }
-  );
+  ).p;
   const pTd = applyModelToLastTenSanityBand(
     probTripleDouble(comboMeans),
     "td",
     1,
     displayLogs,
     { skip: skipL10Sanity }
-  );
+  ).p;
   const ddQuoted =
     ctx.bestOdds?.has(legOddsLookupKey(ctx.playerName, "dd", 1)) ||
     ctx.bestOdds?.has(`${normalizePlayerName(ctx.playerName)}|dd|1`);
@@ -660,6 +664,7 @@ export function buildLegsForPlayer(
   return legs.filter(
     (l) =>
       ((l.market === "dd" || l.market === "td") && (l.bestPrice ?? 0) > 1) ||
+      (l.bestPrice != null && l.bestPrice > 1) ||
       (l.reasons?.length ?? 0) > 0 ||
       Boolean(l.reasonLine?.trim())
   );

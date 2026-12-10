@@ -750,7 +750,7 @@ export function runModel(input: ModelRunInput): {
           let rounded = Math.round(mixed * 1000) / 1000;
           rounded = applyModelToLastTenSanityBand(rounded, leg.market, leg.line, p.gameLogs, {
             skip: true,
-          });
+          }).p;
           leg.probability = rounded;
           leg.modelProbability = rounded;
           leg.preBlendModelProbability = rounded;

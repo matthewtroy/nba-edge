@@ -1,5 +1,6 @@
 import type { PickLeg } from "./types.js";
 import { LEG_BOOK_MIN_EDGE } from "./pricing-config.js";
+import { legL10BandClampDriven } from "./l10-band-clamp.js";
 
 /** Hits at this line in recentTenVsLine (up to 10 games, or fewer if logged). */
 export function hitsAtLineSample(leg: PickLeg): { hits: number; n: number } | null {
@@ -20,6 +21,7 @@ export function hitFairAtLine(leg: PickLeg): number | null {
 
 /** max(model fair, hit-implied fair) — eligibility only; display stays model fair. */
 export function edgeFairPrice(leg: PickLeg): number {
+  if (legL10BandClampDriven(leg)) return leg.fairPrice;
   const hitFair = hitFairAtLine(leg);
   if (hitFair == null) return leg.fairPrice;
   return Math.max(leg.fairPrice, hitFair);

@@ -60,7 +60,7 @@ function leg(partial: Partial<PickLeg>): PickLeg {
 describe("L10 ±20pp band on star pts", () => {
   it("clamps cold model up toward L10 −20pp (7/10 → floor 50%)", () => {
     const logs = starPtsLogs();
-    const clamped = applyModelToLastTenSanityBand(0.29, "pts", 20, logs);
+    const clamped = applyModelToLastTenSanityBand(0.29, "pts", 20, logs).p;
     expect(clamped).toBeGreaterThanOrEqual(0.5);
     const probe = leg({ probability: clamped, modelProbability: clamped });
     syncLegFairTakeAt(probe);

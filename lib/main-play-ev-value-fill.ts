@@ -8,6 +8,7 @@ import {
 import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import { PLAYBOOK_OFFICIAL_PRICE_MIN, PLAYBOOK_OFFICIAL_PRICE_MAX } from "./playbook-official-eligibility.js";
 import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
+import { legEligibleForPublishedValue } from "./l10-band-clamp.js";
 
 export const MAIN_PLAY_VALUE_FILL_MIN_P = 0.5;
 export const DOUBLE_UP_VALUE_FILL_MIN_P = 0.55;
@@ -23,6 +24,7 @@ export function mainPlayEvValueRank(leg: PickLeg, bookie?: string): number {
 
 /** +EV stat-line filler when fewer than 3 angle teams qualify for Main Play. */
 export function qualifiesMainPlayEvValueFill(leg: PickLeg, bookie?: string): boolean {
+  if (!legEligibleForPublishedValue(leg)) return false;
   if (isQualifyingMainPlayAngleLeg(leg)) return false;
   if (leg.tags?.includes("Check news")) return false;
   if (!isMainPlayCoreMarket(leg.market)) return false;
@@ -39,6 +41,7 @@ export function qualifiesMainPlayEvValueFill(leg: PickLeg, bookie?: string): boo
 }
 
 export function qualifiesDoubleUpEvValueFill(leg: PickLeg, bookie?: string): boolean {
+  if (!legEligibleForPublishedValue(leg)) return false;
   if (isQualifyingMainPlayAngleLeg(leg)) return false;
   if (leg.tags?.includes("Check news")) return false;
   if (!isMainPlayCoreMarket(leg.market)) return false;
@@ -56,6 +59,7 @@ export function qualifiesDoubleUpEvValueFill(leg: PickLeg, bookie?: string): boo
 
 export function stampValueFillTag(legs: PickLeg[]): void {
   for (const leg of legs) {
+    if (!legEligibleForPublishedValue(leg)) continue;
     if (!leg.tags) leg.tags = [];
     if (!leg.tags.includes("Value")) leg.tags.push("Value");
   }

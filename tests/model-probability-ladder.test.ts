@@ -164,7 +164,7 @@ describe("model probability ladder (overs)", () => {
       ast: 2,
       threes: 1,
     }));
-    const capped = applyModelToLastTenSanityBand(0.92, "pts", 3, logs);
+    const capped = applyModelToLastTenSanityBand(0.92, "pts", 3, logs).p;
     expect(capped).toBeLessThan(0.92);
     expect(capped).toBeLessThanOrEqual(0.6 + 0.2 + 1e-6);
   });
@@ -180,9 +180,28 @@ describe("model probability ladder (overs)", () => {
       ast: 3,
       threes: 1,
     }));
-    const floored = applyModelToLastTenSanityBand(0.08, "reb", 10, logs);
+    const floored = applyModelToLastTenSanityBand(0.08, "reb", 10, logs).p;
     expect(floored).toBeGreaterThan(0.08);
     expect(floored).toBeGreaterThanOrEqual(0.6 - 0.2 - 1e-6);
+  });
+
+  it("does not floor deep tails to 5% when L10 hit rate is 0", () => {
+    const logs: PlayerGameLog[] = [37, 13, 27, 20, 27, 19, 22, 30, 21, 31].map(
+      (pts, i) => ({
+        gameId: `g${i}`,
+        date: `2026-11-${String(i + 1).padStart(2, "0")}`,
+        opponent: "X",
+        minutes: 34,
+        pts,
+        reb: 3,
+        ast: 7,
+        threes: 2,
+      })
+    );
+    const band = applyModelToLastTenSanityBand(0.02, "pts", 50, logs);
+    expect(band.p).toBeLessThan(0.05);
+    expect(band.p).toBe(0.02);
+    expect(band.clampDriven).toBe(false);
   });
 
   it("syncLegFairTakeAt matches probability", () => {

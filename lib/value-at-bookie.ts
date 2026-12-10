@@ -6,11 +6,13 @@ import {
   visibleLegTags,
 } from "./leg-display.js";
 import { passesFormGuard } from "./form-guard.js";
+import { legEligibleForPublishedValue } from "./l10-band-clamp.js";
 import { edgeFairTakeAt } from "./leg-edge-fair.js";
 import { PRICE_ONLY_TAG } from "./angle-first-official.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 
 export function hasValueAtBookie(leg: PickLeg, bookie: string): boolean {
+  if (!legEligibleForPublishedValue(leg)) return false;
   if (!passesFormGuard(leg)) return false;
   const p = legPriceAtBookie(leg, bookie);
   return p != null && p >= edgeFairTakeAt(leg);
