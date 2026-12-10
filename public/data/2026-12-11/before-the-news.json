@@ -13,6 +13,8 @@
         "playerId": "3062679",
         "playerName": "Josh Hart",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.13,
         "fair": 1.39,
         "evidence": "Anunoby out → Hart 7.8 ast in 5 games without him (vs 3.3 avg), 35 min"
       }
@@ -46,6 +48,8 @@
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.12,
         "evidence": "If Thompson sits: Davion Mitchell 16.4 pts/game, 36 min"
       }
@@ -72,6 +76,8 @@
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.12,
         "evidence": "If Antetokounmpo sits: Davion Mitchell 16.4 pts/game, 36 min"
       },
@@ -79,6 +85,8 @@
         "playerId": "6475",
         "playerName": "Klay Thompson",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.12,
         "evidence": "If Antetokounmpo sits: Klay Thompson 14.5 pts/game, 25 min"
       }
@@ -100,6 +108,25 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "Thomas out: Harden 3PA 2.8 (season 0.4), 34 min in 4 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4395625",
+    "playerName": "RJ Barrett",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
       }
     ]
   },
@@ -137,25 +164,6 @@
     ]
   },
   {
-    "playerId": "4395625",
-    "playerName": "RJ Barrett",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 5.8 avg), 34 min"
-      }
-    ]
-  },
-  {
     "playerId": "3138160",
     "playerName": "Caleb Martin",
     "teamId": "6",
@@ -169,6 +177,8 @@
         "playerId": "4278078",
         "playerName": "P.J. Washington",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
         "fair": 1.12,
         "evidence": "Martin out → Washington 2.9 3pm in 8 games without him (vs 1.8 avg), 35 min"
       },
@@ -202,6 +212,8 @@
         "playerId": "4433136",
         "playerName": "Walker Kessler",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.16,
         "evidence": "If Grimes sits: Walker Kessler 13.0 pts/game, 32 min"
       },
@@ -209,6 +221,8 @@
         "playerId": "4277811",
         "playerName": "Collin Sexton",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
         "fair": 1.32,
         "evidence": "If Grimes sits: Collin Sexton 10.0 pts/game, 18 min"
       }
@@ -242,41 +256,10 @@
         "playerId": "4873138",
         "playerName": "Ace Bailey",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
         "fair": 1.12,
         "evidence": "If Markkanen sits: Ace Bailey 14.2 pts/game, 31 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5279133",
-    "playerName": "Joan Beringer",
-    "teamId": "16",
-    "teamName": "Minnesota Timberwolves",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4397002",
-        "playerName": "Ayo Dosunmu",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Beringer sits: Ayo Dosunmu 17.9 pts/game, 33 min"
-      },
-      {
-        "playerId": "4431671",
-        "playerName": "Jaden McDaniels",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Beringer sits: Jaden McDaniels 17.9 pts/game, 34 min"
-      },
-      {
-        "playerId": "4433247",
-        "playerName": "Jonathan Kuminga",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Beringer sits: Jonathan Kuminga 14.1 pts/game, 32 min"
       }
     ]
   },
@@ -310,6 +293,39 @@
         "rung": "pts 5+",
         "fair": 1.12,
         "evidence": "If Jr. sits: Jonathan Kuminga 14.1 pts/game, 32 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5279133",
+    "playerName": "Joan Beringer",
+    "teamId": "16",
+    "teamName": "Minnesota Timberwolves",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4397002",
+        "playerName": "Ayo Dosunmu",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Beringer sits: Ayo Dosunmu 17.9 pts/game, 33 min"
+      },
+      {
+        "playerId": "4431671",
+        "playerName": "Jaden McDaniels",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Beringer sits: Jaden McDaniels 17.9 pts/game, 34 min"
+      },
+      {
+        "playerId": "4433247",
+        "playerName": "Jonathan Kuminga",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Beringer sits: Jonathan Kuminga 14.1 pts/game, 32 min"
       }
     ]
   }

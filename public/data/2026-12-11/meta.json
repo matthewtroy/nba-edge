@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-10T06:19:42.954Z",
+  "lastUpdated": "2026-12-10T06:37:39.648Z",
+  "oddsLastPulled": "2026-12-10T06:33:49.613Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 13,
   "smallSlate": false,
@@ -13,42 +14,42 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
     "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
     "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
     "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
     "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
     "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
+    "Pascal Siakam q1pts 4+: last-10 Q1 0% vs model 26%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
-    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
-    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
-    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
     "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
     "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
     "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Bam Adebayo q1pts 3+: last-10 Q1 0% vs model 31%"
+    "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
+    "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%"
   ],
   "modelSanityChecked": 193,
   "modelSanityFailures": 37,
-  "formGuardExcludedCount": 1333,
+  "formGuardExcludedCount": 1830,
   "gameOddsPriceAge": {
-    "401937107": "Prices from 4:33 pm",
-    "401937108": "Prices from 4:33 pm",
-    "401937109": "Prices from 4:33 pm",
-    "401937110": "Prices from 4:33 pm",
-    "401937111": "Prices from 4:33 pm",
-    "401937112": "Prices from 4:33 pm",
-    "401937113": "Prices from 4:33 pm",
-    "401937114": "Prices from 4:33 pm",
-    "401937115": "Prices from 4:33 pm",
-    "401937116": "Prices from 4:33 pm",
-    "401937117": "Prices from 4:33 pm",
-    "401938680": "Prices from 4:33 pm",
-    "401938765": "Prices from 4:33 pm"
+    "401937107": "Prices from 5:33 pm",
+    "401937108": "Prices from 5:33 pm",
+    "401937109": "Prices from 5:33 pm",
+    "401937110": "Prices from 5:33 pm",
+    "401937111": "Prices from 5:33 pm",
+    "401937112": "Prices from 5:33 pm",
+    "401937113": "Prices from 5:33 pm",
+    "401937114": "Prices from 5:33 pm",
+    "401937115": "Prices from 5:33 pm",
+    "401937116": "Prices from 5:33 pm",
+    "401937117": "Prices from 5:33 pm",
+    "401938680": "Prices from 5:33 pm",
+    "401938765": "Prices from 5:33 pm"
   },
   "slateTipDate": "2026-12-11",
   "whatChanged": [
@@ -56,49 +57,54 @@
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Jrue Holiday out → Ja Morant +5.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_15AM.pdf",
-    "reportTime": "2026-12-10T06:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_30AM.pdf",
+    "reportTime": "2026-12-10T06:30:00.000Z",
     "rowsParsed": 108,
     "rowsMatchedToSlate": 96
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1408,
-      "priced": 0
+      "total": 3500,
+      "priced": 2732
     },
     "reb": {
-      "total": 831,
-      "priced": 0
+      "total": 1432,
+      "priced": 981
+    },
+    "ast": {
+      "total": 1088,
+      "priced": 750
+    },
+    "3pm": {
+      "total": 913,
+      "priced": 548
     },
     "q1reb": {
       "total": 140,
       "priced": 0
     },
-    "ast": {
-      "total": 612,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 851,
-      "priced": 0
-    },
     "dd": {
-      "total": 121,
-      "priced": 0
+      "total": 185,
+      "priced": 147
     },
     "td": {
-      "total": 81,
-      "priced": 0
+      "total": 106,
+      "priced": 45
     },
     "q1pts": {
       "total": 2,
-      "priced": 0
+      "priced": 1
     }
   },
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-10T06:19:43.219Z",
+    "ranAt": "2026-12-10T06:37:39.990Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -112,7 +118,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -132,7 +138,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "24 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
