@@ -1,4 +1,5 @@
 import type { InjuryEntry, InjuryStatus, PlayerGameLog, PlayerProfile } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { logsForModelRates } from "./baseline.js";
 import { isMeaningfulRotation } from "./rotation.js";
@@ -111,7 +112,9 @@ export function detectReturningPlayerIds(
 
 function avgGameStat(games: PlayerGameLog[], key: "pts" | "reb" | "ast" | "minutes"): number {
   if (!games.length) return 0;
-  return games.reduce((s, g) => s + g[key], 0) / games.length;
+  return (
+    games.reduce((s, g) => s + (key === "pts" ? coalescePts(g.pts) : g[key]), 0) / games.length
+  );
 }
 
 function applyEvStatAdj(

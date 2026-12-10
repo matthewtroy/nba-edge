@@ -1,5 +1,6 @@
 import type { PlayerGameLog } from "./types.js";
 import { logsForModelRates } from "./baseline.js";
+import { finalizeSuspectLogs } from "./game-log-suspect.js";
 
 function preferPlayerGameLog(a: PlayerGameLog, b: PlayerGameLog): PlayerGameLog {
   const sourceRank = (g: PlayerGameLog) =>
@@ -40,5 +41,5 @@ export function modelRatesLogCount(logs: PlayerGameLog[]): number {
 }
 
 export function normalizeLogsForPlayer(logs: PlayerGameLog[]): PlayerGameLog[] {
-  return dedupePlayerGameLogsByGameId(stampLegacyLogSources(logs));
+  return finalizeSuspectLogs(dedupePlayerGameLogsByGameId(stampLegacyLogSources(logs)));
 }

@@ -13,13 +13,13 @@ export interface LegSheetBoxScore {
   date: string;
   opp: string;
   minutes?: number;
-  pts?: number;
+  pts?: number | null;
   reb?: number;
   ast?: number;
   threes?: number;
-  q1Pts?: number;
-  q1Reb?: number;
-  q1Ast?: number;
+  q1Pts?: number | null;
+  q1Reb?: number | null;
+  q1Ast?: number | null;
   isHome?: boolean;
 }
 

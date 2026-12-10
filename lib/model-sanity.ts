@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates, type ProjectedStats } from "./baseline.js";
 
 const MAX_DEVIATION = 0.35;
@@ -25,7 +26,7 @@ export function checkModelSanity(
     checked += 1;
     const mins = logs.reduce((s, g) => s + g.minutes, 0);
     if (mins <= 0) continue;
-    const ratePts = logs.reduce((s, g) => s + g.pts, 0) / mins;
+    const ratePts = logs.reduce((s, g) => s + coalescePts(g.pts), 0) / mins;
     const rateReb = logs.reduce((s, g) => s + g.reb, 0) / mins;
     const rateAst = logs.reduce((s, g) => s + g.ast, 0) / mins;
     const projMins = p.projected.minutes;

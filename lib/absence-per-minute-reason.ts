@@ -1,4 +1,5 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates, perMinuteRates } from "./baseline.js";
 import { playerLastName } from "./player-last-name.js";
 import { isOutOrDoubtful } from "./injury-match.js";
@@ -23,7 +24,7 @@ function perMinuteFromGames(games: PlayerGameLog[], key: "pts" | "reb" | "ast" |
   if (minutes < 1) return 0;
   const total = games.reduce((s, g) => {
     if (key === "threes") return s + (g.threes ?? 0);
-    return s + g[key];
+    return s + (key === "pts" ? coalescePts(g.pts) : g[key]);
   }, 0);
   return total / minutes;
 }

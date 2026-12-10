@@ -351,16 +351,24 @@ export interface HistoryJson {
 
 export type GameLogSource = "espn" | "boxscore";
 
+export type GameLogSuspectStat = "pts" | "q1pts" | "q1reb" | "q1ast";
+
+/** Rate / display math only — use statValue for L10 and model samples. */
+export function coalescePts(pts: number | null | undefined): number {
+  return pts ?? 0;
+}
+
 export interface PlayerGameLog {
   gameId: string;
   minutes: number;
-  pts: number;
+  /** null when boxscore ingest missing or unresolved suspect pts */
+  pts: number | null;
   reb: number;
   ast: number;
   threes: number;
-  q1Pts?: number;
-  q1Reb?: number;
-  q1Ast?: number;
+  q1Pts?: number | null;
+  q1Reb?: number | null;
+  q1Ast?: number | null;
   date: string;
   teamId?: string;
   opponentTeamId?: string;
@@ -374,6 +382,8 @@ export interface PlayerGameLog {
   source?: GameLogSource;
   /** ESPN game-summary boxscore `starter` flag when known. */
   started?: boolean;
+  /** Stats excluded from L10 / model after ingest validation */
+  suspectStats?: GameLogSuspectStat[];
 }
 
 export interface PlayerProfile {

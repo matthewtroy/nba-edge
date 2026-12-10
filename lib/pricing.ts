@@ -170,14 +170,21 @@ export function buildLegsForPlayer(
   /** Hit rates / leg sheet use one row per game; reweight copies are model-only. */
   const displayLogs = dedupedLogs;
   const avgFrom = (slice: PlayerGameLog[]) => {
-    if (!slice.length) return undefined;
-    const n = slice.length;
-    return {
-      pts: slice.reduce((s, g) => s + g.pts, 0) / n,
-      reb: slice.reduce((s, g) => s + g.reb, 0) / n,
-      ast: slice.reduce((s, g) => s + g.ast, 0) / n,
-      threes: slice.reduce((s, g) => s + g.threes, 0) / n,
+    const avgCol = (pick: (g: PlayerGameLog) => number | null) => {
+      const vals = slice.map(pick).filter((v): v is number => v != null && Number.isFinite(v));
+      if (!vals.length) return undefined;
+      return vals.reduce((a, b) => a + b,  0) / vals.length;
     };
+    const pts = avgCol((g) =>
+      g.suspectStats?.includes("pts") || g.pts == null ? null : g.pts
+    );
+    const reb = avgCol((g) => g.reb);
+    const ast = avgCol((g) => g.ast);
+    const threes = avgCol((g) => g.threes);
+    if (pts === undefined && reb === undefined && ast === undefined && threes === undefined) {
+      return undefined;
+    }
+    return { pts: pts ?? 0, reb: reb ?? 0, ast: ast ?? 0, threes: threes ?? 0 };
   };
   const seasonAvg = avgFrom(modelLogs);
   const lastFiveAvg = avgFrom(modelLogs.slice(0, 5));

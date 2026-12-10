@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import { positionBucket } from "./position-bucket.js";
 
@@ -28,6 +29,7 @@ export interface DefenseRatingsBundle {
 
 function statFromLog(log: PlayerGameLog, stat: "pts" | "reb" | "ast" | "3pm"): number {
   if (stat === "3pm") return log.threes;
+  if (stat === "pts") return coalescePts(log.pts);
   return log[stat];
 }
 
@@ -102,7 +104,7 @@ export function buildDefenseRatings(
         const paceKey = `${defTeam}|season`;
         const p = paceAcc.get(paceKey) ?? { minutes: 0, poss: 0 };
         p.minutes += log.minutes;
-        p.poss += log.pts + log.reb + log.ast + (log.turnovers ?? 0);
+        p.poss += coalescePts(log.pts) + log.reb + log.ast + (log.turnovers ?? 0);
         paceAcc.set(paceKey, p);
       }
     }

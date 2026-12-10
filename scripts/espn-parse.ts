@@ -305,7 +305,7 @@ export function parseGameLogsFromEspn(
       ix && ix.threes >= 0 ? parseAttempted(stats[ix.threes]) : parseAttempted(stats[3]);
     const reb = num(ix ? stats[ix.reb] : stats[7]);
     const ast = num(ix ? stats[ix.ast] : stats[8]);
-    const pts = num(ix ? stats[ix.pts] : stats[13]);
+    const pts = numOrNull(ix ? stats[ix.pts] : stats[13]);
     const fga =
       ix && ix.fg >= 0 ? parseAttempted(stats[ix.fg]) : parseAttempted(stats[1]);
     const fta =
@@ -387,6 +387,14 @@ function num(s: string | undefined): number {
   return Number(s) || 0;
 }
 
+export function numOrNull(s: string | undefined): number | null {
+  if (s == null) return null;
+  const t = s.trim();
+  if (!t || t === "-" || t === "--") return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
 export interface GamogStatIdx {
   min: number;
   fg: number;
@@ -464,17 +472,35 @@ export function boxStatIndices(keys: string[] | undefined): BoxStatIdx | null {
   };
 }
 
+export function q1FromPlaysOrNull(
+  pbp: Parameters<typeof parseQ1FromPlays>[0] | undefined,
+  athleteId: string,
+  ctx: { minutes: number; pts: number | null; fga?: number; fta?: number; source?: PlayerGameLog["source"] }
+): { pts: number; reb: number; ast: number } | undefined {
+  if (!pbp?.length) return undefined;
+  const q1 = parseQ1FromPlays(pbp, athleteId);
+  const allZero = q1.pts === 0 && q1.reb === 0 && q1.ast === 0;
+  const fga = ctx.fga ?? 0;
+  const fta = ctx.fta ?? 0;
+  const fullGame = (ctx.pts ?? 0) >= 3 || fga + fta >= 3;
+  if (ctx.source === "boxscore" && ctx.minutes >= 15 && allZero && fullGame) {
+    return undefined;
+  }
+  return q1;
+}
+
 function lineFromBoxStats(stats: string[], ix: BoxStatIdx): Omit<BoxLine, "playerId" | "q1"> | null {
   if (!stats.length) return null;
   const minutes = parseMinutes(stats[ix.min]);
   if (minutes < 0.01) return null;
-  const pts = num(stats[ix.pts]);
+  const pts = numOrNull(stats[ix.pts]);
   const reb = num(stats[ix.reb]);
   const ast = num(stats[ix.ast]);
   const threes = parseMade(stats[ix.threes]);
   const stl = ix.stl >= 0 ? num(stats[ix.stl]) : undefined;
   const blk = ix.blk >= 0 ? num(stats[ix.blk]) : undefined;
-  if (pts === 0 && reb === 0 && ast === 0 && threes === 0 && minutes < 1) return null;
+  const ptsN = pts ?? 0;
+  if (ptsN === 0 && reb === 0 && ast === 0 && threes === 0 && minutes < 1) return null;
   return {
     minutes,
     pts,
@@ -512,7 +538,7 @@ export function parseQ1FromPlays(
 export interface BoxLine {
   playerId: string;
   minutes: number;
-  pts: number;
+  pts: number | null;
   reb: number;
   ast: number;
   threes: number;
@@ -556,7 +582,14 @@ export function parseBoxscore(summary: unknown, plays?: unknown): Map<string, Bo
         playerId: id,
         ...parsed,
       };
-      if (pbp) line.q1 = parseQ1FromPlays(pbp, id);
+      if (pbp) {
+        const q1 = q1FromPlaysOrNull(pbp, id, {
+          minutes: line.minutes,
+          pts: line.pts,
+          source: "boxscore",
+        });
+        if (q1) line.q1 = q1;
+      }
       map.set(id, line);
     }
   }
@@ -608,7 +641,15 @@ export function parseBoxscorePlayerLogs(
       const stats = row.stats ?? [];
       const parsed = lineFromBoxStats(stats, ix);
       if (!parsed) continue;
-      const q1 = pbp ? parseQ1FromPlays(pbp, id) : undefined;
+      const fgaVal = ix.fga >= 0 ? parseAttempted(stats[ix.fga]) : undefined;
+      const ftaVal = ix.fta >= 0 ? parseAttempted(stats[ix.fta]) : undefined;
+      const q1 = q1FromPlaysOrNull(pbp, id, {
+        minutes: parsed.minutes,
+        pts: parsed.pts,
+        fga: fgaVal,
+        fta: ftaVal,
+        source: "boxscore",
+      });
       logs.push({
         playerId: id,
         log: {
@@ -623,12 +664,12 @@ export function parseBoxscorePlayerLogs(
           opponent,
           opponentTeamId,
           isHome,
-          fga: ix.fga >= 0 ? parseAttempted(stats[ix.fga]) : undefined,
-          fta: ix.fta >= 0 ? parseAttempted(stats[ix.fta]) : undefined,
+          fga: fgaVal,
+          fta: ftaVal,
           turnovers: ix.to >= 0 ? num(stats[ix.to]) : undefined,
-          q1Pts: q1?.pts,
-          q1Reb: q1?.reb,
-          q1Ast: q1?.ast,
+          ...(q1
+            ? { q1Pts: q1.pts, q1Reb: q1.reb, q1Ast: q1.ast }
+            : {}),
           source: "boxscore",
           started:
             row.starter === true ? true : row.starter === false ? false : undefined,

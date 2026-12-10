@@ -1,4 +1,5 @@
 import type { LegSignalDetail, LegSignals, Market, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import type { DefenseRatingsBundle } from "./defense-ratings.js";
 import { defenseRankFor, paceRank } from "./defense-ratings.js";
@@ -10,7 +11,10 @@ function hitRateL10(logs: PlayerGameLog[], market: Market, line: number): number
   for (const g of sorted.slice(0, 10)) {
     let v: number | null = null;
     if (market === "3pm") v = g.threes;
-    else if (market === "pts" || market === "reb" || market === "ast") v = g[market];
+    else if (market === "pts") {
+      if (g.suspectStats?.includes("pts") || g.pts == null) continue;
+      v = g.pts;
+    } else if (market === "reb" || market === "ast") v = g[market];
     else continue;
     n += 1;
     if (v >= line) hits += 1;
@@ -120,7 +124,7 @@ export function buildLegSignals(input: {
       input.leg.market === "3pm"
         ? vsOpp.reduce((s, g) => s + g.threes, 0) / vsOpp.length
         : input.leg.market === "pts"
-          ? vsOpp.reduce((s, g) => s + g.pts, 0) / vsOpp.length
+          ? vsOpp.reduce((s, g) => s + coalescePts(g.pts), 0) / vsOpp.length
           : input.leg.market === "reb"
             ? vsOpp.reduce((s, g) => s + g.reb, 0) / vsOpp.length
             : input.leg.market === "ast"

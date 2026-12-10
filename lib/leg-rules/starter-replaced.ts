@@ -1,4 +1,5 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog } from "../types.js";
+import { coalescePts } from "../types.js";
 import { isOutOrDoubtful } from "../injury-match.js";
 import { projectedMinutes, logsForModelRates } from "../baseline.js";
 import { qualifiesStarter } from "../starter-eligibility.js";
@@ -31,8 +32,8 @@ function bestStarterLikeGameLine(
   let best: PlayerGameLog | null = null;
   for (const g of played) {
     if (g.minutes < minMinutes) continue;
-    const stat = market === "reb" ? g.reb : g.pts;
-    if (!best || stat > (market === "reb" ? best.reb : best.pts)) best = g;
+    const stat = market === "reb" ? g.reb : coalescePts(g.pts);
+    if (!best || stat > (market === "reb" ? best.reb : coalescePts(best.pts))) best = g;
   }
   if (!best) return null;
   const iso = best.date.slice(0, 10);

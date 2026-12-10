@@ -24,6 +24,8 @@ import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import { maxMainPlayAngleTeamsAtAnyBookie } from "./main-play-build-rank.js";
 import { builderRungContextFromAngleFirst } from "./playbook/builder-rung-gates.js";
 import { CARD_FEED_BOOKIES } from "./card-bookie.js";
+import { legLastTenIncludesSuspect } from "./game-log-suspect.js";
+import type { Market } from "./types.js";
 
 export type AuditSeverity = "ok" | "warn" | "red";
 
@@ -309,6 +311,31 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
         detail: `${logDupes.players} player log(s) contain duplicate gameId (${logDupes.extraRows} extra row(s))`,
       });
     }
+
+    const slateGameIds = new Set(slate.map((g) => g.id));
+    const suspectWarnings: string[] = [];
+    const seenLeg = new Set<string>();
+    for (const leg of picks) {
+      if (!slateGameIds.has(leg.gameId)) continue;
+      const key = `${leg.playerId}|${leg.market}`;
+      if (seenLeg.has(key)) continue;
+      seenLeg.add(key);
+      const logs = input.logsByPlayer.get(leg.playerId);
+      if (!logs?.length) continue;
+      const hit = legLastTenIncludesSuspect(logs, leg.market as Market);
+      if (!hit) continue;
+      suspectWarnings.push(
+        `${leg.playerName} ${leg.market} L10 includes suspect ${hit.date} (${hit.stats.join(",")})`
+      );
+    }
+    checks.push({
+      id: "game_log_suspect",
+      label: "Game log suspect",
+      severity: suspectWarnings.length ? "warn" : "ok",
+      detail: suspectWarnings.length
+        ? suspectWarnings.slice(0, 5).join("; ")
+        : "no slate leg L10 includes unresolved suspect game log stats",
+    });
   }
 
   const cardLegIds = new Set<string>();

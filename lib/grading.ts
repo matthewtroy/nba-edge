@@ -1,8 +1,9 @@
 import type { PickLeg, HistoryJson, HistoryLeg, CalibrationBucket } from "./types.js";
+import { coalescePts } from "./types.js";
 
 export type MilestoneBox = {
   minutes: number;
-  pts: number;
+  pts: number | null;
   reb: number;
   ast: number;
   threes: number;
@@ -12,18 +13,19 @@ export type MilestoneBox = {
 };
 
 export function milestoneStatCount(box: MilestoneBox): number {
-  const cats = [box.pts, box.reb, box.ast, box.stl ?? 0, box.blk ?? 0];
+  const cats = [coalescePts(box.pts), box.reb, box.ast, box.stl ?? 0, box.blk ?? 0];
   return cats.filter((v) => v >= 10).length;
 }
 
 export function milestoneStatLine(box: MilestoneBox): string {
   const parts: string[] = [];
-  if (box.pts >= 10) parts.push(`${box.pts} pts`);
+  const pts = coalescePts(box.pts);
+  if (pts >= 10) parts.push(`${pts} pts`);
   if (box.reb >= 10) parts.push(`${box.reb} reb`);
   if (box.ast >= 10) parts.push(`${box.ast} ast`);
   if ((box.stl ?? 0) >= 10) parts.push(`${box.stl} stl`);
   if ((box.blk ?? 0) >= 10) parts.push(`${box.blk} blk`);
-  return parts.join(" · ") || `${box.pts}/${box.reb}/${box.ast}`;
+  return parts.join(" · ") || `${pts}/${box.reb}/${box.ast}`;
 }
 
 export function gradeLegFromBox(
@@ -34,7 +36,7 @@ export function gradeLegFromBox(
   let val = 0;
   switch (leg.market) {
     case "pts":
-      val = box.pts;
+      val = coalescePts(box.pts);
       break;
     case "reb":
       val = box.reb;

@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { ProjectedStats } from "./baseline.js";
 import type { PerMinuteRates } from "./baseline.js";
 import type { PlayerMinutesForecast } from "./minutes-forecast.js";
@@ -15,7 +16,7 @@ export function isHubPasser(logs: PlayerGameLog[], position: string): boolean {
   let played = logsForModelRates(logs);
   // Return sample may be thin — fall back to any ≥1 min logs with stats.
   if (played.length < 2) {
-    played = logs.filter((g) => g.minutes >= 1 && g.pts + g.reb + g.ast > 0);
+    played = logs.filter((g) => g.minutes >= 1 && coalescePts(g.pts) + g.reb + g.ast > 0);
   }
   if (played.length < 1) return false;
   const astPm =
@@ -40,7 +41,7 @@ export interface UsageOutContext {
 function usageShareFromLogs(logs: PlayerGameLog[]): number {
   const played = logsForModelRates(logs).slice(0, 10);
   if (!played.length) return 0;
-  const fga = played.reduce((s, g) => s + (g.fga ?? g.pts * 0.4), 0);
+  const fga = played.reduce((s, g) => s + (g.fga ?? coalescePts(g.pts) * 0.4), 0);
   const mins = played.reduce((s, g) => s + g.minutes, 0);
   return fga / Math.max(1, mins);
 }

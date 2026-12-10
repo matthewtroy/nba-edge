@@ -1,33 +1,9 @@
 import type { Market, PlayerGameLog } from "./types.js";
 import { teamTricode } from "./team-abbrev.js";
+import { statValueRespectingSuspect } from "./game-log-suspect.js";
 
 export function statValue(log: PlayerGameLog, market: Market): number | null {
-  switch (market) {
-    case "pts":
-      return log.pts;
-    case "reb":
-      return log.reb;
-    case "ast":
-      return log.ast;
-    case "3pm":
-      return log.threes;
-    case "q1pts":
-      return log.q1Pts ?? null;
-    case "q1reb":
-      return log.q1Reb ?? null;
-    case "q1ast":
-      return log.q1Ast ?? null;
-    case "dd": {
-      const cats = [log.pts >= 10, log.reb >= 10, log.ast >= 10].filter(Boolean).length;
-      return cats >= 2 ? 1 : 0;
-    }
-    case "td": {
-      const cats = [log.pts >= 10, log.reb >= 10, log.ast >= 10].filter(Boolean).length;
-      return cats >= 3 ? 1 : 0;
-    }
-    default:
-      return null;
-  }
+  return statValueRespectingSuspect(log, market);
 }
 
 /** Last up to 10 games with Q1 stat present: fraction clearing the line. */

@@ -1,5 +1,6 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import type { HistoryLeg, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates, perMinuteRates, projectBaseline, projectedMinutes } from "./baseline.js";
 import { computeCalibration } from "./grading.js";
 import { isInjuryRedistributionReason } from "./injury-reason.js";
@@ -23,7 +24,8 @@ function modelDispersion(market: string): number {
 
 function gameStat(g: PlayerGameLog, market: StatMarket): number {
   if (market === "3pm") return g.threes;
-  if (market === "q1") return g.q1Pts ?? g.pts * 0.26;
+  if (market === "q1") return g.q1Pts ?? coalescePts(g.pts) * 0.26;
+  if (market === "pts") return coalescePts(g.pts);
   return g[market];
 }
 
@@ -101,7 +103,7 @@ export function meanMedianGrimes(
   }
   if (!target?.logs?.length) return null;
   const logs = logsForModelRates(target.logs);
-  const pts = logs.map((g) => g.pts);
+  const pts = logs.map((g) => coalescePts(g.pts));
   const meanPts = pts.reduce((s, v) => s + v, 0) / pts.length;
   const sorted = [...pts].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);

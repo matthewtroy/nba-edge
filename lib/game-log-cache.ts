@@ -17,7 +17,7 @@ export {
 } from "./game-log-normalize.js";
 
 /** Bump when ESPN parse mapping changes (invalidates stale cached rows). */
-export const GAME_LOG_CACHE_VERSION = 5;
+export const GAME_LOG_CACHE_VERSION = 6;
 
 export interface CachedGameLog {
   fetchedAt: string;

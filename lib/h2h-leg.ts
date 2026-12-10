@@ -1,4 +1,5 @@
 import type { Market, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { H2hMeetingSummary } from "./h2h-cache-types.js";
 import { statValue } from "./leg-history.js";
 import { teamTricode } from "./team-abbrev.js";
@@ -105,7 +106,7 @@ export function summarizeH2hMeetings(
     opponentTeamId,
     meetings: n,
     dates: vs.map((g) => g.date.slice(0, 10)),
-    ptsAvg: sum((g) => g.pts),
+    ptsAvg: sum((g) => coalescePts(g.pts)),
     rebAvg: sum((g) => g.reb),
     astAvg: sum((g) => g.ast),
     threesAvg: sum((g) => g.threes),

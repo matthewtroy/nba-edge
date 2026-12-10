@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates, perMinuteRates } from "./baseline.js";
 import { probMarketOver } from "./distributions.js";
 import { effectiveNbDispersion } from "./observed-dispersion.js";
@@ -42,7 +43,7 @@ export function rebBlendedModelP(input: {
 function seasonPtsAvg(logs: PlayerGameLog[]): number | null {
   const modelLogs = logsForModelRates(logs);
   if (!modelLogs.length) return null;
-  return modelLogs.reduce((s, g) => s + g.pts, 0) / modelLogs.length;
+  return modelLogs.reduce((s, g) => s + coalescePts(g.pts), 0) / modelLogs.length;
 }
 
 /** Usage band: low scorers stay tied to L10; stars tolerate wider model–form gap. */

@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates } from "./baseline.js";
 
 type RateStat = "pts" | "reb" | "ast" | "threes";
@@ -14,7 +15,9 @@ function percentile(values: number[], p: number): number {
 }
 
 function statValue(g: PlayerGameLog, stat: RateStat): number {
-  return stat === "threes" ? g.threes : g[stat];
+  if (stat === "threes") return g.threes;
+  if (stat === "pts") return coalescePts(g.pts);
+  return g[stat];
 }
 
 /** Cap single-game stat at the player's 90th percentile (season logs used for rates). */
@@ -23,7 +26,7 @@ export function winsorizedModelLogs(logs: PlayerGameLog[]): PlayerGameLog[] {
   if (played.length < 3) return played;
   const caps: Record<RateStat, number> = {
     pts: percentile(
-      played.map((g) => g.pts),
+      played.map((g) => coalescePts(g.pts)),
       WINSOR_PERCENTILE
     ),
     reb: percentile(
@@ -41,7 +44,7 @@ export function winsorizedModelLogs(logs: PlayerGameLog[]): PlayerGameLog[] {
   };
   return played.map((g) => ({
     ...g,
-    pts: Math.min(g.pts, caps.pts),
+    pts: Math.min(coalescePts(g.pts), caps.pts),
     reb: Math.min(g.reb, caps.reb),
     ast: Math.min(g.ast, caps.ast),
     threes: Math.min(g.threes, caps.threes),

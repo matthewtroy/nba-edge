@@ -1,4 +1,5 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, PlayerProfile, SlateGame } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { logsForModelRates, perMinuteRates, projectBaseline, projectedMinutes } from "./baseline.js";
 import { isOutOrDoubtful } from "./injury-match.js";
@@ -266,14 +267,19 @@ function liftDelta(without: PlayerGameLog[], withG: PlayerGameLog[]): number {
   return a - b;
 }
 
+function logStatPerMin(g: PlayerGameLog, key: "reb" | "ast" | "pts"): number {
+  const v = key === "pts" ? coalescePts(g.pts) : g[key];
+  return v / Math.max(g.minutes, 0.5);
+}
+
 function consistencyScore(without: PlayerGameLog[], withG: PlayerGameLog[], key: "reb" | "ast" | "pts"): number {
   if (without.length < 2) return 0.3;
-  const vals = without.map((g) => g[key] / Math.max(g.minutes, 0.5));
+  const vals = without.map((g) => logStatPerMin(g, key));
   const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
   const var_ = vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length;
   const withMean =
     withG.length > 0
-      ? withG.reduce((s, g) => s + g[key] / Math.max(g.minutes, 0.5), 0) / withG.length
+      ? withG.reduce((s, g) => s + logStatPerMin(g, key), 0) / withG.length
       : mean;
   const signal = mean - withMean;
   return signal > 0 ? Math.max(0, 1 - Math.sqrt(var_) / (Math.abs(mean) + 0.05)) : 0;
@@ -330,7 +336,7 @@ export function computeVolumeLifts(input: {
     fg3a: perMinutePick(without, (g) => g.fg3a ?? 0) - perMinutePick(compareWith, (g) => g.fg3a ?? 0),
     fta: perMinutePick(without, (g) => g.fta ?? 0) - perMinutePick(compareWith, (g) => g.fta ?? 0),
     usage: perMinutePick(without, usagePerMin) - perMinutePick(compareWith, usagePerMin),
-    pts: perMinutePick(without, (g) => g.pts) - perMinutePick(compareWith, (g) => g.pts),
+    pts: perMinutePick(without, (g) => coalescePts(g.pts)) - perMinutePick(compareWith, (g) => coalescePts(g.pts)),
     reb: perMinutePick(without, (g) => g.reb) - perMinutePick(compareWith, (g) => g.reb),
     ast: perMinutePick(without, (g) => g.ast) - perMinutePick(compareWith, (g) => g.ast),
     threes: perMinutePick(without, (g) => g.threes ?? 0) - perMinutePick(compareWith, (g) => g.threes ?? 0),
@@ -369,6 +375,7 @@ export function meanStat(
     games.reduce((s, g) => {
       if (stat === "minutes") return s + g.minutes;
       if (stat === "threes") return s + (g.threes ?? 0);
+      if (stat === "pts") return s + coalescePts(g.pts);
       return s + g[stat];
     }, 0) / games.length
   );
@@ -780,7 +787,7 @@ function playedUsageVolume(logs: PlayerGameLog[], teamId?: string): number {
     if (day && day < NBA_SEASON_OPENING_UTC) continue;
     if (teamId && game.teamId !== teamId) continue;
     const attempts = (game.fga ?? 0) + 0.44 * (game.fta ?? 0);
-    volume += attempts > 0 ? attempts : (game.pts ?? 0) * 0.45;
+    volume += attempts > 0 ? attempts : (coalescePts(game.pts) ?? 0) * 0.45;
   }
   return volume;
 }
@@ -818,7 +825,18 @@ export function lowUsageMinutesAngle(
   const rate = (rows: PlayerGameLog[]) => {
     const mins = rows.reduce((sum, game) => sum + game.minutes, 0);
     if (mins <= 0) return 0;
-    return rows.reduce((sum, game) => sum + (field === "threes" ? game.threes ?? 0 : game[field]), 0) / mins;
+    return (
+      rows.reduce(
+        (sum, game) =>
+          sum +
+          (field === "threes"
+            ? game.threes ?? 0
+            : field === "pts"
+              ? coalescePts(game.pts)
+              : game[field]),
+        0
+      ) / mins
+    );
   };
   if (rate(without) + 1e-9 < rate(baseline)) return false;
   const n = Math.min(without.length, baseline.length);
@@ -1185,7 +1203,7 @@ export function applyTeamAbsenceProjection(
     newMin = Math.min(T.maxBeneficiaryMinutes, Math.max(seasonMin, newMin));
 
     const withoutRates: PerMinuteRates = {
-      pts: perMinutePick(without, (g) => g.pts),
+      pts: perMinutePick(without, (g) => coalescePts(g.pts)),
       reb: perMinutePick(without, (g) => g.reb),
       ast: perMinutePick(without, (g) => g.ast),
       threes: perMinutePick(without, (g) => g.threes ?? 0),
@@ -1679,7 +1697,7 @@ function meanOf(games: PlayerGameLog[], pick: (g: PlayerGameLog) => number): num
 
 function usagePerGame(g: PlayerGameLog): number {
   const attempts = (g.fga ?? 0) + 0.44 * (g.fta ?? 0);
-  return attempts > 0 ? attempts : (g.pts ?? 0) * 0.45;
+  return attempts > 0 ? attempts : (coalescePts(g.pts) ?? 0) * 0.45;
 }
 
 /**
@@ -1740,7 +1758,7 @@ export function rankNewsBeneficiaries(input: {
       lifts?.confidence ?? confidenceFromSample(samples.without.length)
     );
     const minutes = meanOf(samples.without, (g) => g.minutes);
-    const pts = meanOf(samples.without, (g) => g.pts);
+    const pts = meanOf(samples.without, (g) => coalescePts(g.pts));
     const ast = meanOf(samples.without, (g) => g.ast);
     const reb = meanOf(samples.without, (g) => g.reb);
     const fg3a = meanOf(samples.without, (g) => g.fg3a ?? 0);
@@ -1770,7 +1788,7 @@ export function rankNewsBeneficiaries(input: {
     .filter((mate) => mate.playerId !== input.absentId && isRotationRelevantForAbsenceAngle(mate.logs))
     .map((mate) => {
       const played = mate.logs.filter((game) => (game.minutes ?? 0) >= 1);
-      const pts = played.length ? played.reduce((sum, game) => sum + game.pts, 0) / played.length : 0;
+      const pts = played.length ? played.reduce((sum, game) => sum + coalescePts(game.pts), 0) / played.length : 0;
       const minutes = played.length
         ? played.reduce((sum, game) => sum + game.minutes, 0) / played.length
         : 0;
@@ -1864,7 +1882,7 @@ function perGameUsage(logs: PlayerGameLog[], teamId?: string): number {
   let volume = 0;
   for (const game of played) {
     const attempts = (game.fga ?? 0) + 0.44 * (game.fta ?? 0);
-    volume += attempts > 0 ? attempts : (game.pts ?? 0) * 0.45;
+    volume += attempts > 0 ? attempts : (coalescePts(game.pts) ?? 0) * 0.45;
   }
   return volume / played.length;
 }
@@ -1901,7 +1919,7 @@ function roleWeights(position: string | undefined, logs: PlayerGameLog[]): Recor
   for (const game of played) {
     ast += game.ast;
     reb += game.reb;
-    pts += game.pts;
+    pts += coalescePts(game.pts);
   }
   const wing = pts * 0.25;
   const sum = ast + reb + wing;
@@ -2090,7 +2108,7 @@ export function usageRedistributionForInjury(
   const available = mates.filter((mate) => !mate.out && usualMinutes(mate.logs) >= REDISTRIBUTION_ROTATION_MIN);
   const absentMinutes = perGameAverage(absentLogs, (game) => game.minutes);
   const absentUsage = perGameAverage(absentLogs, usagePerGame);
-  const absentPts = perGameAverage(absentLogs, (game) => game.pts);
+  const absentPts = perGameAverage(absentLogs, (game) => coalescePts(game.pts));
   const absentReb = perGameAverage(absentLogs, (game) => game.reb);
   const absentAst = perGameAverage(absentLogs, (game) => game.ast);
 

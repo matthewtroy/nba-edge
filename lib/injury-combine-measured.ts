@@ -1,4 +1,5 @@
 import type { InjuryEntry, PlayerGameLog, PlayerProfile } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { playerLastName } from "./player-last-name.js";
 import { isMeaningfulRotation } from "./rotation.js";
@@ -64,7 +65,7 @@ function jointWithGames(
 function perMinuteAvg(games: PlayerGameLog[], key: MeasuredStat | "threes"): number {
   if (!games.length) return 0;
   return (
-    games.reduce((s, g) => s + g[key], 0) /
+    games.reduce((s, g) => s + (key === "pts" ? coalescePts(g.pts) : g[key]), 0) /
     Math.max(1, games.reduce((s, g) => s + g.minutes, 0))
   );
 }

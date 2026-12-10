@@ -1,4 +1,5 @@
 import type { PlayerProfile, InjuryEntry, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { shortTeamName } from "./ordinal.js";
 import { playerLastName } from "./player-last-name.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
@@ -305,11 +306,14 @@ function applyWithWithoutSplits(
     for (const key of statKeys) {
       const rateWith =
         withGames.length > 0
-          ? withGames.reduce((s, g) => s + g[key], 0) /
+          ? withGames.reduce(
+              (s, g) => s + (key === "pts" ? coalescePts(g.pts) : g[key]),
+              0
+            ) /
             Math.max(1, withGames.reduce((s, g) => s + g.minutes, 0))
           : r[key === "threes" ? "threes" : key];
       const rateWithout =
-        withoutGames.reduce((s, g) => s + g[key], 0) /
+        withoutGames.reduce((s, g) => s + (key === "pts" ? coalescePts(g.pts) : g[key]), 0) /
         Math.max(1, withoutGames.reduce((s, g) => s + g.minutes, 0));
       const diff = rateWithout - rateWith;
       const shrink = (diff * n) / (n + 5);

@@ -1,4 +1,5 @@
 import type { PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { absenceSamples, computeVolumeLifts, type VolumeLifts } from "./absence-angle-engine.js";
 import { ABSENCE_ANGLE_THRESHOLDS as T } from "./absence-angle-config.js";
 
@@ -6,7 +7,12 @@ export const DD_ANGLE_TAG = "dd-angle";
 
 function meanOf(games: PlayerGameLog[], stat: "minutes" | "pts" | "reb" | "ast"): number {
   if (!games.length) return 0;
-  return games.reduce((sum, g) => sum + (stat === "minutes" ? g.minutes : g[stat]), 0) / games.length;
+  return (
+    games.reduce(
+      (sum, g) => sum + (stat === "minutes" ? g.minutes : stat === "pts" ? coalescePts(g.pts) : g[stat]),
+      0
+    ) / games.length
+  );
 }
 
 /** Tag only when two of the stats a double-double needs both lift. */

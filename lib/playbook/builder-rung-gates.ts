@@ -1,4 +1,5 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog } from "../types.js";
+import { coalescePts } from "../types.js";
 import { absenceSamples } from "../absence-angle-engine.js";
 import { isOutOrDoubtful } from "../injury-match.js";
 import { edgeFairPrice } from "../leg-edge-fair.js";
@@ -40,7 +41,8 @@ export type BuilderRungContext = {
 
 function statValue(g: PlayerGameLog, market: PickLeg["market"]): number {
   if (market === "3pm") return g.threes ?? 0;
-  if (market === "pts" || market === "reb" || market === "ast") return g[market];
+  if (market === "pts") return coalescePts(g.pts);
+  if (market === "reb" || market === "ast") return g[market];
   return 0;
 }
 

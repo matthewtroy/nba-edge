@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { logsForModelRates } from "./baseline.js";
 import {
   AST_DISPERSION,
@@ -24,7 +25,9 @@ function playedLogs(logs: PlayerGameLog[]): PlayerGameLog[] {
 }
 
 function statValues(logs: PlayerGameLog[], stat: RateStat): number[] {
-  return logs.map((g) => (stat === "threes" ? g.threes : g[stat]));
+  return logs.map((g) =>
+    stat === "threes" ? g.threes : stat === "pts" ? coalescePts(g.pts) : g[stat]
+  );
 }
 
 export function observedCoefficientOfVariation(

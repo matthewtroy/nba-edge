@@ -186,6 +186,7 @@ import {
   normalizeLogsForPlayer,
   saveGameLogCache,
 } from "../lib/game-log-cache.js";
+import { validateGameLogCacheSuspects } from "../lib/game-log-ingest.js";
 import {
   playersFromEspnRosters,
   writeRostersFile,
@@ -790,6 +791,24 @@ export async function runLivePipeline(
     injuries = enrichInjuriesWithRoster(injuries, rostersFileForSlate, rosterMissLog);
     if (rosterMissLog.length) {
       console.log(`rosters: ${rosterMissLog.length} injuries without roster id`);
+    }
+
+    if (!cacheOnly) {
+      const slatePlayerIds = new Set(players.map((p) => p.id));
+      const suspectReport = await validateGameLogCacheSuspects(outDir, gameLogCache, {
+        playerIds: slatePlayerIds,
+        concurrency: 3,
+        now,
+      });
+      if (suspectReport.suspectCount > 0) {
+        console.log(
+          `game-log suspect: ${suspectReport.suspectCount} unresolved row(s) across slate (${suspectReport.repairedPlayers} players touched)`
+        );
+      }
+      for (const p of players) {
+        const cached = gameLogCache[p.id]?.logs;
+        if (cached?.length) p.gameLogs = normalizeLogsForPlayer(cached);
+      }
     }
 
     const nextGameLogKeys = recordKeyCount(gameLogCache);

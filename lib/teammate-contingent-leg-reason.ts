@@ -1,5 +1,6 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import type { InjuryEntry, Market, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { absenceSamples } from "./absence-angle-engine.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import {
@@ -35,7 +36,11 @@ function statField(market: Market): "pts" | "reb" | "ast" | "threes" | null {
 function meanStat(games: PlayerGameLog[], field: "pts" | "reb" | "ast" | "threes"): number {
   if (!games.length) return 0;
   return (
-    games.reduce((s, g) => s + (field === "threes" ? (g.threes ?? 0) : g[field]), 0) /
+    games.reduce(
+      (s, g) =>
+        s + (field === "threes" ? (g.threes ?? 0) : field === "pts" ? coalescePts(g.pts) : g[field]),
+      0
+    ) /
     games.length
   );
 }

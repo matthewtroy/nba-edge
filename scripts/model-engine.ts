@@ -7,6 +7,7 @@ import type {
   MultiBet,
   MetaJson,
 } from "../lib/types.js";
+import { coalescePts } from "../lib/types.js";
 import { appendInjuryCombineLog } from "../lib/injury-combine-log.js";
 import { logsForModelRates, perMinuteRates, projectedMinutes, projectBaseline } from "../lib/baseline.js";
 import {
@@ -294,7 +295,7 @@ export function runModel(input: ModelRunInput): {
         players: input.players.map((p) => {
           const season = logsForModelRates(p.gameLogs);
           const ppg = season.length
-            ? season.reduce((sum, g) => sum + g.pts, 0) / season.length
+            ? season.reduce((sum, g) => sum + coalescePts(g.pts), 0) / season.length
             : 0;
           const mpg = season.length
             ? season.reduce((sum, g) => sum + g.minutes, 0) / season.length
@@ -554,7 +555,7 @@ export function runModel(input: ModelRunInput): {
           const plogs = gameLogsByPlayer.get(i.playerId) ?? [];
           const fga = plogs
             .slice(0, 10)
-            .reduce((s, g) => s + (g.fga ?? g.pts * 0.45), 0);
+            .reduce((s, g) => s + (g.fga ?? coalescePts(g.pts) * 0.45), 0);
           const mins = plogs.slice(0, 10).reduce((s, g) => s + g.minutes, 0);
           return {
             absentPlayerId: i.playerId,

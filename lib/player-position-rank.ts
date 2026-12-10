@@ -1,4 +1,5 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
+import { coalescePts } from "./types.js";
 import { positionBucketLabel } from "./position-label.js";
 import { positionBucket } from "./position-bucket.js";
 import { logsForModelRates } from "./baseline.js";
@@ -29,7 +30,7 @@ export function buildPlayerPositionRanks(
     const slice = logs.slice(0, n);
     const sums = { pts: 0, reb: 0, ast: 0 };
     for (const g of slice) {
-      sums.pts += g.pts;
+      sums.pts += coalescePts(g.pts);
       sums.reb += g.reb;
       sums.ast += g.ast;
     }

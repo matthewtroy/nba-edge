@@ -1,4 +1,5 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { projectedMinutes, logsForModelRates } from "./baseline.js";
 import {
@@ -78,7 +79,7 @@ function avgSplit(games: PlayerGameLog[]): StatSplit {
   const sum = games.reduce(
     (s, g) => ({
       mins: s.mins + g.minutes,
-      pts: s.pts + g.pts,
+      pts: s.pts + coalescePts(g.pts),
       reb: s.reb + g.reb,
       ast: s.ast + g.ast,
       threes: s.threes + (g.threes ?? 0),

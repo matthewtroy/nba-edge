@@ -1,5 +1,6 @@
 import type { GameLogCacheFile } from "./game-log-cache.js";
 import type { InjuryEntry, InjuryStatus, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import {
   absenceSamples,
   computeVolumeLifts,
@@ -83,7 +84,13 @@ function positionsCompeteForMarket(
 
 function meanStat(games: PlayerGameLog[], field: "pts" | "reb" | "ast" | "threes"): number {
   if (!games.length) return 0;
-  return games.reduce((s, g) => s + (field === "threes" ? (g.threes ?? 0) : g[field]), 0) / games.length;
+  return (
+    games.reduce(
+      (s, g) =>
+        s + (field === "threes" ? (g.threes ?? 0) : field === "pts" ? coalescePts(g.pts) : g[field]),
+      0
+    ) / games.length
+  );
 }
 
 function statAtLine(g: PlayerGameLog, market: PickLeg["market"], line: number): number {

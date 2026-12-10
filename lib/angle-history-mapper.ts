@@ -1,4 +1,5 @@
 import type { HistoryLeg, PickLeg, PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { gradeLegFromBox } from "./grading.js";
 import {
   buildAngleFirstContext,
@@ -96,7 +97,7 @@ function gameLogToBox(log: PlayerGameLog): {
 } {
   return {
     minutes: log.minutes,
-    pts: log.pts,
+    pts: coalescePts(log.pts),
     reb: log.reb,
     ast: log.ast,
     threes: log.threes ?? 0,

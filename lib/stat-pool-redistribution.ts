@@ -1,4 +1,5 @@
 import type { InjuryEntry, PlayerGameLog, PlayerProfile } from "./types.js";
+import { coalescePts } from "./types.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import { logsForModelRates, perMinuteRates } from "./baseline.js";
 import { WINSOR_PERCENTILE } from "./rate-window.js";
@@ -35,7 +36,7 @@ function capRatePerMin(
 ): number {
   const played = logsForModelRates(logs);
   if (played.length < 3) return proposedRate;
-  const perGame = played.map((g) => (stat === "pts" ? g.pts : stat === "reb" ? g.reb : g.ast) / Math.max(1, g.minutes));
+  const perGame = played.map((g) => (stat === "pts" ? coalescePts(g.pts) : stat === "reb" ? g.reb : g.ast) / Math.max(1, g.minutes));
   const cap = percentile(perGame, WINSOR_PERCENTILE) * RATE_CAP_MULT;
   return Math.min(proposedRate, cap);
 }
@@ -125,7 +126,7 @@ export function applyCombinedAbsentStatPools(input: {
       if (stat === "ast") pool += r.ast * mins;
       else {
         const fgaPm =
-          logs.slice(0, 10).reduce((s, g) => s + (g.fga ?? g.pts * 0.45), 0) /
+          logs.slice(0, 10).reduce((s, g) => s + (g.fga ?? coalescePts(g.pts) * 0.45), 0) /
           Math.max(1, logs.slice(0, 10).reduce((s, g) => s + g.minutes, 0));
         pool += fgaPm * mins;
       }

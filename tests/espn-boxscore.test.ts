@@ -79,8 +79,8 @@ describe("espn boxscore parser", () => {
       awayTeamId: "a1",
     });
     expect(rows).toHaveLength(1);
+    expect(rows[0].log.pts).toBe(18);
     expect(rows[0].log).toMatchObject({
-      pts: 18,
       reb: 6,
       ast: 5,
       threes: 2,

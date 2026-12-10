@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { coalescePts } from "./types.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import { winsorizedModelLogs } from "./rate-window.js";
 
@@ -12,7 +13,7 @@ function logSeasonDate(date: string | undefined): string {
 function seasonPlayedLog(g: PlayerGameLog): boolean {
   const d = logSeasonDate(g.date);
   if (d && d < NBA_SEASON_OPENING_UTC) return false;
-  return g.minutes >= 1 && g.pts + g.reb + g.ast + g.threes > 0;
+  return g.minutes >= 1 && (g.pts ?? 0) + g.reb + g.ast + g.threes > 0;
 }
 
 /**
@@ -47,9 +48,16 @@ export function perMinuteRates(logs: PlayerGameLog[]): PerMinuteRates | null {
     const last10 = played.slice(0, 10);
     const season = played;
     const rate = (arr: PlayerGameLog[]) => {
-      const mins = arr.reduce((s, g) => s + g.minutes, 0);
+      let mins = 0;
+      let statSum = 0;
+      for (const g of arr) {
+        const v = getter(g);
+        if (v == null || !Number.isFinite(v)) continue;
+        mins += g.minutes;
+        statSum += v;
+      }
       if (mins === 0) return 0;
-      return arr.reduce((s, g) => s + getter(g), 0) / mins;
+      return statSum / mins;
     };
     return (
       WEIGHTS.season * rate(season) +
@@ -59,7 +67,10 @@ export function perMinuteRates(logs: PlayerGameLog[]): PerMinuteRates | null {
   };
 
   return {
-    pts: blend((g) => g.pts),
+    pts: blend((g): number => {
+      if (g.suspectStats?.includes("pts") || g.pts == null) return 0;
+      return g.pts;
+    }),
     reb: blend((g) => g.reb),
     ast: blend((g) => g.ast),
     threes: blend((g) => g.threes),
@@ -103,11 +114,18 @@ export function projectBaseline(
 }
 
 function logsWithQ1Stat(logs: PlayerGameLog[], stat: "pts" | "reb" | "ast"): PlayerGameLog[] {
+  const suspect: Record<typeof stat, "q1pts" | "q1reb" | "q1ast"> = {
+    pts: "q1pts",
+    reb: "q1reb",
+    ast: "q1ast",
+  };
+  const suspectStat = suspect[stat];
   return logs.filter((g) => {
-    if (g.minutes < 1 || g.pts <= 0) return false;
-    if (stat === "pts") return g.q1Pts !== undefined;
-    if (stat === "reb") return g.q1Reb !== undefined;
-    return g.q1Ast !== undefined;
+    if (g.minutes < 1 || (g.pts ?? 0) <= 0) return false;
+    if (g.suspectStats?.includes(suspectStat)) return false;
+    if (stat === "pts") return g.q1Pts != null;
+    if (stat === "reb") return g.q1Reb != null;
+    return g.q1Ast != null;
   });
 }
 
@@ -119,7 +137,7 @@ export function q1Share(logs: PlayerGameLog[], stat: "pts" | "reb" | "ast"): num
   for (const g of withQ1.slice(0, 10)) {
     if (stat === "pts") {
       q1 += g.q1Pts ?? 0;
-      full += g.pts;
+      full += coalescePts(g.pts);
     } else if (stat === "reb") {
       q1 += g.q1Reb ?? 0;
       full += g.reb;
