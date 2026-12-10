@@ -644,6 +644,67 @@
       "combinedBoost": 2.4,
       "appliedBoost": 1.8,
       "loggedAt": "2026-12-02T10:58:34.948Z"
+    },
+    {
+      "slateDate": "2026-12-11",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432811",
+          "playerName": "Josh Green",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-12-10T11:51:53.254Z",
+      "actualStat": 22
+    },
+    {
+      "slateDate": "2026-12-11",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432811",
+          "playerName": "Josh Green",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 2.1,
+      "appliedBoost": 2.1,
+      "loggedAt": "2026-12-10T11:51:53.254Z",
+      "actualStat": 18
+    },
+    {
+      "slateDate": "2026-12-11",
+      "playerId": "4683766",
+      "playerName": "Isaiah Collier",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432811",
+          "playerName": "Josh Green",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-10T11:51:53.256Z",
+      "actualStat": 11
     }
   ]
 }

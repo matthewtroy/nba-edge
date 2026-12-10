@@ -1,6 +1,27 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "4222252-reb-11",
+        "3062679-ast-6",
+        "4351851-pts-10"
+      ],
+      "combinedProbability": 0.13850226599999999,
+      "combinedFairPrice": 7.22,
+      "combinedTakeAt": 7.8,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 9.96,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 9.96,
+      "bookieTotals": {
+        "PointsBet": 9.96
+      },
+      "summary": "3 angle legs @ PointsBet",
+      "cardTier": "bronze"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
@@ -9,42 +30,71 @@
       "combinedProbability": 0.56,
       "combinedFairPrice": 1.79,
       "combinedTakeAt": 1.93,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 2.02,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 2.02,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.05,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.05,
       "bookieTotals": {
-        "Sportsbet": 2.02,
-        "Ladbrokes": 1.98,
-        "Neds": 1.98,
-        "PointsBet": 1.95,
-        "Betr": 2,
-        "Picklebet": 2,
-        "Bet Right": 2
+        "Sportsbet": 2,
+        "TAB": 1.58,
+        "Ladbrokes": 1.92,
+        "Neds": 1.92,
+        "PointsBet": 2.05,
+        "Betr": 2.05,
+        "Picklebet": 2.05,
+        "Bet Right": 2.05
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
     },
     {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "legs": [
+        "3062679-ast-7",
+        "3059318-ast-7",
+        "3975-pts-30"
+      ],
+      "combinedProbability": 0.04499039999999999,
+      "combinedFairPrice": 22.23,
+      "combinedTakeAt": 24.01,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 34.65,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 34.65,
+      "bookieTotals": {
+        "Ladbrokes": 29.76,
+        "Neds": 29.76,
+        "Betr": 34.65,
+        "Picklebet": 39.38,
+        "Bet Right": 34.65
+      },
+      "stakeUnits": 0.1,
+      "summary": "3 higher-rung angle legs slate-wide @ Betr",
+      "cardTier": "bronze"
+    },
+    {
       "type": "boostSgm",
       "label": "Best SGM",
       "legs": [
-        "3147657-pts-14",
-        "3135045-pts-10"
+        "3136195-ast-5",
+        "3914044-pts-10"
       ],
-      "combinedProbability": 0.38481,
-      "combinedFairPrice": 2.6,
-      "combinedTakeAt": 2.81,
-      "buildBookie": "TABtouch",
-      "buildBookieTotal": 3.6,
-      "bestBookie": "TABtouch",
-      "bestBookieTotal": 3.6,
+      "combinedProbability": 0.37037,
+      "combinedFairPrice": 2.7,
+      "combinedTakeAt": 2.92,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 3.51,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 3.51,
       "bookieTotals": {
-        "TABtouch": 3.6,
-        "Ladbrokes": 3.14,
-        "Neds": 3.14,
-        "PointsBet": 3.31,
-        "Unibet": 3.55
+        "Sportsbet": 3.51,
+        "Ladbrokes": 3.45,
+        "Neds": 3.45,
+        "Betr": 3.38,
+        "Picklebet": 3.57,
+        "Bet Right": 3.38
       },
       "cardTier": "radiant",
       "summary": "Knicks @ Hornets · Value · bookie total $1.5–4"
@@ -54,21 +104,23 @@
       "label": "Longshot",
       "legs": [
         "3062679-ast-8",
-        "3032976-pts-15",
-        "3059318-ast-8"
+        "3059318-ast-8",
+        "4222252-reb-16"
       ],
-      "combinedProbability": 0.023645100000000002,
-      "combinedFairPrice": 42.29,
-      "combinedTakeAt": 45.67,
+      "combinedProbability": 0.01809563,
+      "combinedFairPrice": 55.26,
+      "combinedTakeAt": 59.68,
       "buildBookie": "Sportsbet",
-      "buildBookieTotal": 164.61,
+      "buildBookieTotal": 212.4,
       "bestBookie": "Sportsbet",
-      "bestBookieTotal": 164.61,
+      "bestBookieTotal": 212.4,
       "bookieTotals": {
-        "Sportsbet": 164.61,
-        "Ladbrokes": 82.98,
-        "Neds": 82.98,
-        "PointsBet": 155.25
+        "Sportsbet": 212.4,
+        "TABtouch": 128.3,
+        "Ladbrokes": 93.1,
+        "Neds": 93.1,
+        "PointsBet": 181.13,
+        "Unibet": 128.3
       },
       "summary": "3 legs · EV-ranked @ Sportsbet",
       "cardTier": "bronze"
@@ -77,52 +129,50 @@
       "type": "crossGameSgm",
       "label": "Cross-Game SGM Multi",
       "legs": [
-        "3135045-pts-10",
-        "3147657-pts-11",
-        "2595516-pts-10",
-        "3133603-pts-11",
+        "4396971-3pm-1",
+        "4066320-pts-10",
+        "4397189-pts-11",
         "5124612-pts-12",
-        "4684742-pts-11"
+        "4437244-pts-12",
+        "5174983-reb-6"
       ],
-      "combinedProbability": 0.20895434938917,
-      "combinedFairPrice": 4.79,
-      "combinedTakeAt": 5.17,
+      "combinedProbability": 0.24808990380595197,
+      "combinedFairPrice": 4.03,
+      "combinedTakeAt": 4.35,
       "buildBookie": "PointsBet",
-      "buildBookieTotal": 9.82,
+      "buildBookieTotal": 5.4,
       "bestBookie": "PointsBet",
-      "bestBookieTotal": 9.82,
+      "bestBookieTotal": 5.4,
       "bookieTotals": {
-        "PointsBet": 9.82
+        "PointsBet": 5.4
       },
       "crossGameGroups": [
         {
           "gameId": "401937107",
           "status": "included",
           "legs": [
-            "3135045-pts-10",
-            "3147657-pts-11"
+            "4396971-3pm-1"
           ]
         },
         {
           "gameId": "401937108",
           "status": "included",
           "legs": [
-            "2595516-pts-10"
+            "4066320-pts-10",
+            "4397189-pts-11"
           ]
         },
         {
           "gameId": "401937109",
-          "status": "included",
-          "legs": [
-            "3133603-pts-11"
-          ]
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: IND @ WAS"
         },
         {
           "gameId": "401938680",
           "status": "included",
           "legs": [
-            "5124612-pts-12",
-            "4684742-pts-11"
+            "5124612-pts-12"
           ]
         },
         {
@@ -134,10 +184,9 @@
         },
         {
           "gameId": "401937111",
-          "status": "included",
-          "legs": [
-            "4576087-pts-11"
-          ]
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: CLE @ MIA"
         },
         {
           "gameId": "401937112",
@@ -155,8 +204,8 @@
           "gameId": "401937113",
           "status": "included",
           "legs": [
-            "4222252-reb-6",
-            "4683778-pts-10"
+            "5174983-reb-6",
+            "4222252-reb-6"
           ]
         },
         {
@@ -186,30 +235,15 @@
           ]
         }
       ],
-      "summary": "9 games @ PointsBet (6 games @ 1 leg — no clash-free pair)",
-      "cardTier": "diamond"
+      "summary": "7 games @ PointsBet (5 games @ 1 leg — no clash-free pair)",
+      "cardTier": "bronze"
     }
   ],
   "notBuilt": [
     {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Booster leg missing"
-    },
-    {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "Gate: Isaiah Hartenstein fair 1.19 < 1.3 (legs: Isaiah Hartenstein Over 7.5 reb, Joel Embiid Over 5.5 ast, Josh Hart Over 5.5 ast)",
-      "players": [
-        "Isaiah Hartenstein",
-        "Joel Embiid",
-        "Josh Hart"
-      ]
-    },
-    {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 71 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 5 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }
