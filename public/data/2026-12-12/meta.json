@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T13:04:33.819Z",
+  "lastUpdated": "2026-12-10T19:05:24.585Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -14,36 +14,39 @@
   "q1ExclusionLog": [
     "Julian Champagnie q1pts 3+: last-10 Q1 0% vs model 31%"
   ],
-  "modelSanityChecked": 21,
+  "modelSanityChecked": 19,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 62,
+  "formGuardExcludedCount": 52,
   "gameOddsPriceAge": {
     "401909456": "Prices from 4:33 pm"
   },
   "slateTipDate": "2026-12-12",
-  "whatChanged": [],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_08_00AM.pdf",
+  "whatChanged": [
+    "Keldon Johnson out → Victor Wembanyama +2.0 pts",
+    "Luke Kornet out → Devin Vassell +1.6 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_08_00AM.pdf",
-    "reportTime": "2026-12-10T13:00:00.000Z",
-    "rowsParsed": 108,
-    "rowsMatchedToSlate": 0
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_00PM.pdf",
+    "reportTime": "2026-12-10T19:00:00.000Z",
+    "rowsParsed": 116,
+    "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
-    "reb": {
-      "total": 77,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 51,
-      "priced": 0
-    },
     "pts": {
-      "total": 60,
+      "total": 57,
+      "priced": 0
+    },
+    "reb": {
+      "total": 73,
       "priced": 0
     },
     "ast": {
-      "total": 29,
+      "total": 27,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 48,
       "priced": 0
     },
     "dd": {
@@ -60,7 +63,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-10T13:04:33.829Z",
+    "ranAt": "2026-12-10T19:05:24.602Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
