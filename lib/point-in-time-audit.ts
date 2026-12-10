@@ -96,3 +96,29 @@ export function pitScopedGameLogCache(
   }
   return out;
 }
+
+/**
+ * PIT logs for playbook + rotation audits: full game-log-cache slice, with live
+ * roster rows overlaid when the pipeline fetched fresher logs for priced players.
+ * Priced legs alone omit Out/Doubtful absentees — guardrails need their logs too.
+ */
+export function playbookLogsByPlayer(input: {
+  cache: GameLogCacheFile;
+  slateDate: string;
+  slateGameIds: Set<string>;
+  liveByPlayer?: Iterable<readonly [string, PlayerGameLog[]]>;
+}): Map<string, PlayerGameLog[]> {
+  const fromCache = buildPitLogsMap(
+    new Map(
+      Object.entries(input.cache).map(([id, row]) => [id, stampLegacyLogSources(row?.logs ?? [])])
+    ),
+    input.slateDate,
+    input.slateGameIds
+  );
+  if (!input.liveByPlayer) return fromCache;
+  for (const [id, logs] of input.liveByPlayer) {
+    const pit = filterLogsPointInTime(logs, input.slateDate, input.slateGameIds);
+    if (pit.length) fromCache.set(id, pit);
+  }
+  return fromCache;
+}

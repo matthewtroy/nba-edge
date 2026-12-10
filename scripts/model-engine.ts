@@ -28,6 +28,7 @@ import {
   enforceMonotonicModelProbabilities,
 } from "../lib/model-probability-ladder.js";
 import { loadGameLogCache } from "../lib/game-log-cache.js";
+import { playbookLogsByPlayer } from "../lib/point-in-time-audit.js";
 import { assessR1Rate, r1RateOverProbability, R1_RATE_TAG, type R1RateAssessment } from "../lib/r1-rate.js";
 import { filterCardLegsToLatestPull } from "../lib/latest-pull.js";
 import { ensureOfferedBookieCacheLoaded } from "../lib/offered-bookie-lines-node.js";
@@ -240,9 +241,12 @@ export function runModel(input: ModelRunInput): {
       teamId: p.teamId,
       logs: p.gameLogs,
     }));
+  const slateGameIds = new Set(input.slate.map((g) => g.id));
+  const slateDate = input.slateTipDate ?? "";
+  const dataRoot = path.join(input.rootDir, "public/data");
+  let gameLogCacheFile = loadGameLogCache(dataRoot);
   try {
-    const cache = loadGameLogCache(input.rootDir);
-    const fromCache = Object.entries(cache)
+    const fromCache = Object.entries(gameLogCacheFile)
       .filter(([, row]) => row.logs?.length)
       .map(([id, row]) => ({
         id,
@@ -254,6 +258,12 @@ export function runModel(input: ModelRunInput): {
   } catch {
     /* slate logs still rank a player when the cache is missing */
   }
+  const pitLogsByPlayer = playbookLogsByPlayer({
+    cache: gameLogCacheFile,
+    slateDate,
+    slateGameIds,
+    liveByPlayer: input.players.map((p) => [p.id, p.gameLogs] as const),
+  });
   const logsByPlayerAll = new Map(input.players.map((p) => [p.id, p.gameLogs]));
   const teamOfPlayer = new Map(input.players.map((p) => [p.id, p.teamId]));
   const newsEvents = diffNewsEvents({
@@ -396,7 +406,7 @@ export function runModel(input: ModelRunInput): {
       gameLogs: p.gameLogs,
     }));
 
-    const gameLogsByPlayer = new Map(profiles.map((p) => [p.id, p.gameLogs]));
+    const gameLogsByPlayer = pitLogsByPlayer;
     const rates = new Map<string, ReturnType<typeof perMinuteRates>>();
     const base = new Map<string, ReturnType<typeof projectBaseline>>();
 
@@ -809,7 +819,6 @@ export function runModel(input: ModelRunInput): {
 
   applyInjuryStatusLegTags(picks, input.injuries, rosterIndex);
 
-  const slateGameIds = new Set(input.slate.map((g) => g.id));
   const slatePicks = picks.filter((leg) => slateGameIds.has(leg.gameId));
 
   let eligiblePicks = slatePicks.filter((leg) => {
@@ -859,7 +868,7 @@ export function runModel(input: ModelRunInput): {
       );
     }
   }
-  const logsByPlayer = new Map(input.players.map((p) => [p.id, p.gameLogs]));
+  const logsByPlayer = pitLogsByPlayer;
   const formGuardExcludedCount = applyFormGuardExclusions(eligiblePicks, logsByPlayer);
   if (playbookEngineEnabled()) {
     applyLegRules({
@@ -868,7 +877,7 @@ export function runModel(input: ModelRunInput): {
       logsByPlayer,
       slate: input.slate,
       slateDate: input.slateTipDate ?? "",
-      cache: loadGameLogCache(input.rootDir),
+      cache: gameLogCacheFile,
     });
     applyPlaybookToPicks({
       picks: eligiblePicks,
@@ -887,13 +896,13 @@ export function runModel(input: ModelRunInput): {
       picks: eligiblePicks,
       injuries: input.injuries,
       logsByPlayer,
-      cache: loadGameLogCache(input.rootDir),
+      cache: gameLogCacheFile,
     });
     applyTeammateContingentBuildReasons({
       picks: eligiblePicks,
       injuries: input.injuries,
       logsByPlayer,
-      cache: loadGameLogCache(input.rootDir),
+      cache: gameLogCacheFile,
     });
     applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
     sanitizeZeroLiftAbsenceAngles(eligiblePicks);
