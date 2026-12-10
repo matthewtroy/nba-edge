@@ -10,10 +10,31 @@ function logSeasonDate(date: string | undefined): string {
   return date.slice(0, 10);
 }
 
-function seasonPlayedLog(g: PlayerGameLog): boolean {
+function seasonOnOrAfterOpen(g: PlayerGameLog): boolean {
   const d = logSeasonDate(g.date);
-  if (d && d < NBA_SEASON_OPENING_UTC) return false;
+  return !(d && d < NBA_SEASON_OPENING_UTC);
+}
+
+function seasonPlayedLog(g: PlayerGameLog): boolean {
+  if (!seasonOnOrAfterOpen(g)) return false;
   return g.minutes >= 1 && (g.pts ?? 0) + g.reb + g.ast + g.threes > 0;
+}
+
+/** Played minutes this season — for with/without game lists (no boxscore stat-total gate). */
+function absenceSplitPlayedLog(g: PlayerGameLog): boolean {
+  if (!seasonOnOrAfterOpen(g)) return false;
+  return g.minutes >= 1;
+}
+
+/**
+ * Same ESPN-preference as model rates, but keeps minutes-only rows (e.g. suspect
+ * pts) in with/without sample counts.
+ */
+export function logsForAbsenceSplits(logs: PlayerGameLog[]): PlayerGameLog[] {
+  const season = logs.filter(absenceSplitPlayedLog);
+  const espn = season.filter((g) => g.source !== "boxscore");
+  if (espn.length >= 3) return espn;
+  return season;
 }
 
 /**

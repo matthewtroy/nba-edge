@@ -1,7 +1,14 @@
 import type { InjuryEntry, PickLeg, PlayerGameLog, PlayerProfile, SlateGame } from "./types.js";
 import { coalescePts } from "./types.js";
 import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
-import { logsForModelRates, perMinuteRates, projectBaseline, projectedMinutes } from "./baseline.js";
+import {
+  logsForAbsenceSplits,
+  logsForModelRates,
+  perMinuteRates,
+  projectBaseline,
+  projectedMinutes,
+} from "./baseline.js";
+import { statValueRespectingSuspect } from "./game-log-suspect.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 import { playerLastName } from "./player-last-name.js";
 import {
@@ -128,7 +135,7 @@ export function withoutGamesForSingleAbsent(
   absentId: string,
   logsByPlayer: Map<string, PlayerGameLog[]>
 ): PlayerGameLog[] {
-  const played = logsForModelRates(beneficiaryLogs);
+  const played = logsForAbsenceSplits(beneficiaryLogs);
   const absentLogs = logsByPlayer.get(absentId) ?? [];
   return played.filter((g) => absentInGame(absentLogs, g.gameId));
 }
@@ -138,7 +145,7 @@ export function withGamesForSingleAbsent(
   absentId: string,
   logsByPlayer: Map<string, PlayerGameLog[]>
 ): PlayerGameLog[] {
-  const played = logsForModelRates(beneficiaryLogs);
+  const played = logsForAbsenceSplits(beneficiaryLogs);
   const absentLogs = logsByPlayer.get(absentId) ?? [];
   return played.filter((g) => !absentInGame(absentLogs, g.gameId));
 }
@@ -157,7 +164,7 @@ function withoutGamesForAbsentIds(
   logsByPlayer: Map<string, PlayerGameLog[]>
 ): PlayerGameLog[] {
   if (!absentIds.length) return [];
-  const played = logsForModelRates(beneficiaryLogs);
+  const played = logsForAbsenceSplits(beneficiaryLogs);
   return played.filter((g) => coAbsentStillOut(absentIds, logsByPlayer, g.gameId));
 }
 
@@ -167,7 +174,7 @@ function withGamesForAbsentIds(
   logsByPlayer: Map<string, PlayerGameLog[]>
 ): PlayerGameLog[] {
   if (!absentIds.length) return [];
-  const played = logsForModelRates(beneficiaryLogs);
+  const played = logsForAbsenceSplits(beneficiaryLogs);
   return played.filter((g) => !coAbsentStillOut(absentIds, logsByPlayer, g.gameId));
 }
 
@@ -191,7 +198,7 @@ export function comparisonBaselineForAbsence(
   const missed = absentMissedGames(absentLogs, logsByPlayer, teamPlayerIds);
   if (withG.length >= LIFT_SAMPLE_MIN) return withG;
   if (missed >= LONG_ABSENCE_MISSED_GAMES && withG.length > 0) return withG;
-  return logsForModelRates(beneficiaryLogs);
+  return logsForAbsenceSplits(beneficiaryLogs);
 }
 
 function highUsageCoAbsentIds(
@@ -240,6 +247,23 @@ function perMinutePick(games: PlayerGameLog[], pick: (g: PlayerGameLog) => numbe
   return games.reduce((s, g) => s + pick(g), 0) / mins;
 }
 
+function perMinuteMarketPick(
+  games: PlayerGameLog[],
+  market: "pts" | "reb" | "ast" | "3pm"
+): number {
+  let mins = 0;
+  let statSum = 0;
+  for (const g of games) {
+    const v = statValueRespectingSuspect(g, market);
+    if (v == null || !Number.isFinite(v)) continue;
+    const m = Math.max(g.minutes, 0.5);
+    mins += m;
+    statSum += v;
+  }
+  if (mins < 1) return 0;
+  return statSum / mins;
+}
+
 function usagePerMin(g: PlayerGameLog): number {
   const fga = g.fga ?? 0;
   const fta = g.fta ?? 0;
@@ -267,19 +291,22 @@ function liftDelta(without: PlayerGameLog[], withG: PlayerGameLog[]): number {
   return a - b;
 }
 
-function logStatPerMin(g: PlayerGameLog, key: "reb" | "ast" | "pts"): number {
-  const v = key === "pts" ? coalescePts(g.pts) : g[key];
+function logStatPerMin(g: PlayerGameLog, key: "reb" | "ast" | "pts"): number | null {
+  const v = statValueRespectingSuspect(g, key);
+  if (v == null || !Number.isFinite(v)) return null;
   return v / Math.max(g.minutes, 0.5);
 }
 
 function consistencyScore(without: PlayerGameLog[], withG: PlayerGameLog[], key: "reb" | "ast" | "pts"): number {
   if (without.length < 2) return 0.3;
-  const vals = without.map((g) => logStatPerMin(g, key));
+  const vals = without.map((g) => logStatPerMin(g, key)).filter((v): v is number => v != null);
+  if (vals.length < 2) return 0.3;
   const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
   const var_ = vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length;
+  const withRates = withG.map((g) => logStatPerMin(g, key)).filter((v): v is number => v != null);
   const withMean =
-    withG.length > 0
-      ? withG.reduce((s, g) => s + logStatPerMin(g, key), 0) / withG.length
+    withRates.length > 0
+      ? withRates.reduce((s, v) => s + v, 0) / withRates.length
       : mean;
   const signal = mean - withMean;
   return signal > 0 ? Math.max(0, 1 - Math.sqrt(var_) / (Math.abs(mean) + 0.05)) : 0;
@@ -336,10 +363,10 @@ export function computeVolumeLifts(input: {
     fg3a: perMinutePick(without, (g) => g.fg3a ?? 0) - perMinutePick(compareWith, (g) => g.fg3a ?? 0),
     fta: perMinutePick(without, (g) => g.fta ?? 0) - perMinutePick(compareWith, (g) => g.fta ?? 0),
     usage: perMinutePick(without, usagePerMin) - perMinutePick(compareWith, usagePerMin),
-    pts: perMinutePick(without, (g) => coalescePts(g.pts)) - perMinutePick(compareWith, (g) => coalescePts(g.pts)),
-    reb: perMinutePick(without, (g) => g.reb) - perMinutePick(compareWith, (g) => g.reb),
-    ast: perMinutePick(without, (g) => g.ast) - perMinutePick(compareWith, (g) => g.ast),
-    threes: perMinutePick(without, (g) => g.threes ?? 0) - perMinutePick(compareWith, (g) => g.threes ?? 0),
+    pts: perMinuteMarketPick(without, "pts") - perMinuteMarketPick(compareWith, "pts"),
+    reb: perMinuteMarketPick(without, "reb") - perMinuteMarketPick(compareWith, "reb"),
+    ast: perMinuteMarketPick(without, "ast") - perMinuteMarketPick(compareWith, "ast"),
+    threes: perMinuteMarketPick(without, "3pm") - perMinuteMarketPick(compareWith, "3pm"),
     q1pts: q1Avg(without, "q1Pts") - q1Avg(compareWith, "q1Pts"),
     q1reb: q1Avg(without, "q1Reb") - q1Avg(compareWith, "q1Reb"),
     q1ast: q1Avg(without, "q1Ast") - q1Avg(compareWith, "q1Ast"),
@@ -371,14 +398,19 @@ export function meanStat(
   stat: "minutes" | "pts" | "reb" | "ast" | "threes"
 ): number {
   if (!games.length) return 0;
-  return (
-    games.reduce((s, g) => {
-      if (stat === "minutes") return s + g.minutes;
-      if (stat === "threes") return s + (g.threes ?? 0);
-      if (stat === "pts") return s + coalescePts(g.pts);
-      return s + g[stat];
-    }, 0) / games.length
-  );
+  if (stat === "minutes") {
+    return games.reduce((s, g) => s + g.minutes, 0) / games.length;
+  }
+  const market = stat === "threes" ? "3pm" : stat;
+  let sum = 0;
+  let n = 0;
+  for (const g of games) {
+    const v = statValueRespectingSuspect(g, market);
+    if (v == null || !Number.isFinite(v)) continue;
+    sum += v;
+    n += 1;
+  }
+  return n > 0 ? sum / n : 0;
 }
 
 export type HeadlineStat = "pts" | "reb" | "ast" | "3pm";
@@ -832,8 +864,10 @@ export function lowUsageMinutesAngle(
           (field === "threes"
             ? game.threes ?? 0
             : field === "pts"
-              ? coalescePts(game.pts)
-              : game[field]),
+              ? (statValueRespectingSuspect(game, "pts") ?? 0)
+              : field === "reb" || field === "ast"
+                ? (statValueRespectingSuspect(game, field) ?? 0)
+                : game[field]),
         0
       ) / mins
     );
@@ -1203,7 +1237,7 @@ export function applyTeamAbsenceProjection(
     newMin = Math.min(T.maxBeneficiaryMinutes, Math.max(seasonMin, newMin));
 
     const withoutRates: PerMinuteRates = {
-      pts: perMinutePick(without, (g) => coalescePts(g.pts)),
+      pts: perMinuteMarketPick(without, "pts"),
       reb: perMinutePick(without, (g) => g.reb),
       ast: perMinutePick(without, (g) => g.ast),
       threes: perMinutePick(without, (g) => g.threes ?? 0),
