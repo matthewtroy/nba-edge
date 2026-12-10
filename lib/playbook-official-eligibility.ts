@@ -36,6 +36,8 @@ const MAIN_PLAY_ANGLE_MINUTES_FLOOR = 24;
 
 /** Playbook official single-leg decimal band (exact line at shown bookie). */
 export const PLAYBOOK_OFFICIAL_PRICE_MIN = 1.5;
+/** Main Play angle legs may price below $1.50 when still ≥ this × fair at the build bookie. */
+export const MAIN_PLAY_ANGLE_MIN_FAIR_MULTIPLIER = 0.97;
 /** Main / Double Up / Booster leg band at the shown bookie. */
 export const PLAYBOOK_OFFICIAL_PRICE_MAX = 4;
 
@@ -70,9 +72,27 @@ export function playbookOfficialLegMeetsEdge(leg: PickLeg, bookie?: string): boo
   return builderLegMeetsCardPrice(leg, bookie);
 }
 
+export function mainPlayAngleLegPriceOk(leg: PickLeg, bookie?: string): boolean {
+  const price = legBookieDecimal(leg, bookie);
+  if (price == null) return false;
+  if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) return false;
+  if (
+    price + 1e-9 >= PLAYBOOK_OFFICIAL_PRICE_MIN &&
+    price <= PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9
+  ) {
+    return true;
+  }
+  return (
+    price + 1e-9 >= edgeFairPrice(leg) * MAIN_PLAY_ANGLE_MIN_FAIR_MULTIPLIER
+  );
+}
+
 export function playbookOfficialLegInBand(leg: PickLeg, bookie?: string): boolean {
   const price = legBookieDecimal(leg, bookie);
   if (price == null) return false;
+  if (isQualifyingMainPlayAngleLeg(leg) && mainPlayAngleLegPriceOk(leg, bookie)) {
+    return true;
+  }
   return price + 1e-9 >= PLAYBOOK_OFFICIAL_PRICE_MIN && price <= PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9;
 }
 
@@ -148,8 +168,13 @@ export function qualifiesPlaybookMainLeg(
   }
 ): boolean {
   const price = legBookieDecimal(leg, bookie);
-  if (price == null || price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
-  if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) return false;
+  if (price == null) return false;
+  if (isQualifyingMainPlayAngleLeg(leg)) {
+    if (!mainPlayAngleLegPriceOk(leg, bookie)) return false;
+  } else {
+    if (price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) return false;
+    if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) return false;
+  }
   if (!playbookCoreMarketLineOk(leg)) return false;
   if (!playbookAbsencePlay(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) {
     return false;

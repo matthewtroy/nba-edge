@@ -146,6 +146,7 @@ import {
   isQualifyingMainPlayAngleLeg,
   mainPlayAngleRankKey,
 } from "./main-play-angle-lift.js";
+import { mainPlayBuildBookieRank } from "./main-play-build-rank.js";
 import {
   mainPlayEvValueRank,
   qualifiesDoubleUpEvValueFill,
@@ -282,21 +283,9 @@ function legStrengthFromSignals(leg: PickLeg): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Angle count, then shrunk lift × probability. Price ÷ fair only breaks ties. */
 function mainPlayRankScore(legs: PickLeg[], bookie: string): number {
-  let angleCount = 0;
-  let liftProb = 0;
-  let priceVsFair = 0;
-  for (const leg of legs) {
-    if (isQualifyingMainPlayAngleLeg(leg)) {
-      angleCount += 1;
-      liftProb += mainPlayAngleRankKey(leg);
-    }
-    const price = legPriceAtBookie(leg, bookie) ?? leg.bestPrice ?? 0;
-    const fair = edgeFairPrice(leg);
-    priceVsFair += fair > 1 ? price / fair : 0;
-  }
-  return angleCount * 1_000_000 + liftProb * 1000 + priceVsFair;
+  const total = comboProduct(legs, bookie);
+  return mainPlayBuildBookieRank(legs, total, bookie);
 }
 
 function sortMainPlayPoolLegs(a: PickLeg, b: PickLeg): number {
@@ -1118,8 +1107,8 @@ function buildMainPlay(
     };
     if (best) {
       const cmp = compareStrongestBuildBookie(
-        { bookie: cand.bookie, legs: cand.legs, rank: cand.rank, buildTotal: cand.buildTotal },
-        { bookie: best.bookie, legs: best.legs, rank: best.rank, buildTotal: best.total }
+        { bookie: best.bookie, legs: best.legs, rank: best.rank, buildTotal: best.total },
+        { bookie: cand.bookie, legs: cand.legs, rank: cand.rank, buildTotal: cand.buildTotal }
       );
       if (cmp <= 0) continue;
     }
@@ -1239,6 +1228,17 @@ function findMainPlaySubset(
     const arr = byGame.get(leg.gameId) ?? [];
     arr.push(leg);
     byGame.set(leg.gameId, arr);
+  }
+  for (const [gid, legs] of byGame) {
+    byGame.set(
+      gid,
+      [...legs].sort((a, b) => {
+        const angA = isQualifyingMainPlayAngleLeg(a) ? 1 : 0;
+        const angB = isQualifyingMainPlayAngleLeg(b) ? 1 : 0;
+        if (angB !== angA) return angB - angA;
+        return sortMainPlayPoolLegs(a, b);
+      })
+    );
   }
   const gameIds = [...byGame.keys()];
   let rangeCandidates = 0;

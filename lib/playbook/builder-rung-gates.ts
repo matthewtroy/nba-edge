@@ -18,6 +18,7 @@ import { siblingRungs } from "../leg-rungs.js";
 import type { CatalogMarketIndex } from "../catalog-index.js";
 import { asBookieLeg } from "../bookie-edge-pool.js";
 import {
+  mainPlayAngleLegPriceOk,
   PLAYBOOK_OFFICIAL_PRICE_MAX,
   PLAYBOOK_OFFICIAL_PRICE_MIN,
   qualifiesPlaybookMainLeg,
@@ -25,6 +26,7 @@ import {
 } from "../playbook-official-eligibility.js";
 import { isQualifyingMainPlayAngleLeg } from "../main-play-angle-lift.js";
 import { mainPlayAngleRankKey } from "../main-play-angle-lift.js";
+import { compareMainPlayPreference } from "../main-play-preference.js";
 import { CARD_PUBLISHED_MIN_FAIR_MULTIPLIER } from "../card-published-price-floor.js";
 
 const PRICE_VS_FAIR_MIN = CARD_PUBLISHED_MIN_FAIR_MULTIPLIER;
@@ -132,7 +134,9 @@ export function passesBuilderRungGates(
   if (!priceGated) {
     return true;
   }
-  if (lineAboveAbsenceSampleAvg(leg)) return false;
+  if (lineAboveAbsenceSampleAvg(leg) && !isQualifyingMainPlayAngleLeg(leg)) {
+    return false;
+  }
   if (ctx.injuries?.length && ctx.logsByPlayer) {
     const rate = absenceSampleHitRateAtLine({
       leg,
@@ -165,12 +169,15 @@ export function selectBuilderRungAtBookie(
     if (!p) continue;
     const price = legPriceAtBookie(p, bookie);
     if (price == null) continue;
-    if (price + 1e-9 < PLAYBOOK_OFFICIAL_PRICE_MIN) continue;
+    const minOk = isQualifyingMainPlayAngleLeg(p)
+      ? mainPlayAngleLegPriceOk(p, bookie)
+      : price + 1e-9 >= PLAYBOOK_OFFICIAL_PRICE_MIN;
+    if (!minOk) continue;
     if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9) continue;
     priced.push(p);
   }
   if (!priced.length) return null;
-  priced.sort((a, b) => b.line - a.line);
+  priced.sort((a, b) => a.line - b.line);
   for (const rung of priced) {
     if (!isQualifyingMainPlayAngleLeg(rung)) continue;
     if (passesBuilderRungGates(rung, bookie, ctx, { mutateColdNote: true })) return rung;
@@ -179,6 +186,8 @@ export function selectBuilderRungAtBookie(
 }
 
 export function compareTeamSlotCandidate(a: PickLeg, b: PickLeg, bookie?: string): number {
+  const pref = compareMainPlayPreference(b, a, bookie);
+  if (pref !== 0) return pref;
   const rankA = mainPlayAngleRankKey(a);
   const rankB = mainPlayAngleRankKey(b);
   if (Math.abs(rankB - rankA) > 1e-12) return rankB - rankA;

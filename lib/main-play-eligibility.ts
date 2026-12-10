@@ -10,6 +10,7 @@ import {
   MAIN_PLAY_L10_GAP_PP,
 } from "./pricing-config.js";
 import { qualifiesCardBuilderLeg } from "./builder-leg-eligibility.js";
+import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import { legHasNegativeRoleRisk } from "./role-risk.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
@@ -148,10 +149,11 @@ export function mainPlayHasValueOrHighProb(leg: PickLeg, bookie?: string): boole
 }
 
 export function mainPlayQualifiersOk(leg: PickLeg, bookie?: string): boolean {
+  const angle = isQualifyingMainPlayAngleLeg(leg);
   return (
     mainPlayStructuralOk(leg) &&
     passesFormGuard(leg) &&
-    mainPlayHasValueOrHighProb(leg, bookie) &&
+    (angle || mainPlayHasValueOrHighProb(leg, bookie)) &&
     mainPlayL10Within10pp(leg) &&
     mainPlayReasonBeyondRankAvg(leg)
   );

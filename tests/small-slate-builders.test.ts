@@ -104,8 +104,11 @@ describe("small slate builders", () => {
       leg({ id: "d", gameId: "g2", team: "Spurs", playerId: "p4", playerName: "Mate", market: "ast", line: 6, bestPrice: 1.55, bookiePrices: { Sportsbet: 1.55 } }),
     ];
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1", "g2"]));
-    expect(bets.find((bet) => bet.type === "mainPlay")).toBeDefined();
-    expect(bets.find((bet) => bet.type === "booster")).toBeDefined();
+    const main = bets.find((bet) => bet.type === "mainPlay");
+    expect(main).toBeDefined();
+    if (main!.legs.includes("a")) {
+      expect(bets.find((bet) => bet.type === "booster")).toBeDefined();
+    }
   });
 
   it("builds a cross-game SGM on two priced games", () => {

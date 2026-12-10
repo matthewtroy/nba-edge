@@ -63,7 +63,7 @@ describe("Booster Sportsbet leg walk", () => {
     const main = bets.find((b) => b.type === "mainPlay");
     const booster = bets.find((b) => b.type === "booster");
     const buildBookie = main?.buildBookie ?? main?.bestBookie;
-    expect(buildBookie).toBe("TAB");
+    expect(buildBookie).toBe("Sportsbet");
     if (booster) {
       expect(booster.buildBookie ?? booster.bestBookie).toBe("Sportsbet");
       const byId = new Map(picks.map((p) => [p.id, p]));

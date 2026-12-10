@@ -20,6 +20,10 @@ import {
 import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
 import { legPriceAtBookie } from "./single-bookie.js";
+import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
+import { maxMainPlayAngleTeamsAtAnyBookie } from "./main-play-build-rank.js";
+import { builderRungContextFromAngleFirst } from "./playbook/builder-rung-gates.js";
+import { CARD_FEED_BOOKIES } from "./card-bookie.js";
 
 export type AuditSeverity = "ok" | "warn" | "red";
 
@@ -358,6 +362,30 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       ? `${main.legs.length} legs @ ${main.buildBookie ?? main.bestBookie} $${(main.buildBookieTotal ?? main.bestBookieTotal ?? 0).toFixed(2)}`
       : mainMissing?.reason ?? "not built",
   });
+
+  if (main) {
+    const mainLegs = main.legs
+      .map((id) => picksById.get(id))
+      .filter((l): l is PickLeg => l != null);
+    const angleOnCard = mainLegs.filter((l) => isQualifyingMainPlayAngleLeg(l)).length;
+  const anglePoolCtx = builderRungContextFromAngleFirst({
+      injuries: input.injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    const { bookie: altBookie, teams: altTeams } = maxMainPlayAngleTeamsAtAnyBookie(
+      picks,
+      CARD_FEED_BOOKIES,
+      anglePoolCtx
+    );
+    if (angleOnCard === 0 && altTeams >= 3) {
+      checks.push({
+        id: "main_play_zero_angles",
+        label: "Main Play angle-first",
+        severity: "warn",
+        detail: `Main Play has 0 angle legs but ${altTeams} teams with angle legs @ ${altBookie}`,
+      });
+    }
+  }
 
   const windowOpen = slateOfficialPublishWindowOpen(slate, now);
   checks.push({
