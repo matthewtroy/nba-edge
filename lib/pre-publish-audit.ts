@@ -5,8 +5,8 @@ import type { MetaJson } from "./types.js";
 import type { PricedLegCounts } from "./odds-attach.js";
 import {
   angleCoverageAlertLine,
-  angleRotationGapAlertLine,
-  gamesMissingAngleTags,
+  angleRotationGapCiLines,
+  evaluateAngleRotationGap,
 } from "./angle-coverage-alert.js";
 import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
 import { oddsStaleVsPrepublishWindow } from "./publish-odds-freshness.js";
@@ -281,7 +281,7 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
         detail: cov.replace(/^::error::/, ""),
       });
     }
-    const rotGap = angleRotationGapAlertLine({
+    const rotGap = evaluateAngleRotationGap({
       tipDate: slateDate,
       slate,
       picks,
@@ -289,17 +289,11 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       logsByPlayer: input.logsByPlayer,
     });
     if (rotGap) {
-      const missing = gamesMissingAngleTags({
-        slate,
-        picks,
-        injuries,
-        logsByPlayer: input.logsByPlayer,
-      });
       checks.push({
         id: "angle_rotation_gap",
         label: "Rotation outs vs angle tags",
-        severity: "red",
-        detail: rotGap.replace(/^::error::/, ""),
+        severity: rotGap.severity === "error" ? "red" : "warn",
+        detail: rotGap.detail,
       });
     }
     const logDupes = playersWithDuplicateGameLogIds(input.logsByPlayer);
@@ -479,14 +473,15 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       logsByPlayer: input.logsByPlayer,
     });
     if (coverageLine) ciLines.push(coverageLine);
-    const rotGapLine = angleRotationGapAlertLine({
-      tipDate: slateDate,
-      slate,
-      picks,
-      injuries,
-      logsByPlayer: input.logsByPlayer,
-    });
-    if (rotGapLine) ciLines.push(rotGapLine);
+    ciLines.push(
+      ...angleRotationGapCiLines({
+        tipDate: slateDate,
+        slate,
+        picks,
+        injuries,
+        logsByPlayer: input.logsByPlayer,
+      })
+    );
   }
 
   return {

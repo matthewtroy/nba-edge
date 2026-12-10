@@ -62,10 +62,10 @@ import {
   refreshFrozenPickPrices,
   shouldFreezeOfficialSlatePicks,
 } from "../lib/official-slate-freeze.js";
-import { buildPitLogsMap } from "../lib/point-in-time-audit.js";
+import { buildPitLogsMap, playbookLogsByPlayer } from "../lib/point-in-time-audit.js";
 import {
   angleCoverageAlertLine,
-  angleRotationGapAlertLine,
+  angleRotationGapCiLines,
 } from "../lib/angle-coverage-alert.js";
 import {
   prePublishAuditBlocksPublish,
@@ -615,15 +615,11 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     writeClvStore(dataRoot, clvStore);
   }
   if (input.gameLogCache) {
-    const logsFromCache = new Map<string, import("../lib/types.js").PlayerGameLog[]>();
-    for (const [id, row] of Object.entries(input.gameLogCache)) {
-      if (row?.logs?.length) logsFromCache.set(id, row.logs);
-    }
-    const logsByPlayer = buildPitLogsMap(
-      logsFromCache,
-      tipDate,
-      new Set(input.slate.map((g) => g.id))
-    );
+    const logsByPlayer = playbookLogsByPlayer({
+      cache: input.gameLogCache,
+      slateDate: tipDate,
+      slateGameIds: new Set(input.slate.map((g) => g.id)),
+    });
     const coverageLine = angleCoverageAlertLine({
       tipDate,
       slate: input.slate,
@@ -632,14 +628,16 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
       logsByPlayer,
     });
     if (coverageLine) console.error(coverageLine);
-    const rotGapLine = angleRotationGapAlertLine({
+    for (const rotGapLine of angleRotationGapCiLines({
       tipDate,
       slate: input.slate,
       picks: picksOut,
       injuries,
       logsByPlayer,
-    });
-    if (rotGapLine) console.error(rotGapLine);
+    })) {
+      if (rotGapLine.startsWith("::error::")) console.error(rotGapLine);
+      else console.warn(rotGapLine);
+    }
   }
 
   const playbookTagged = picksOut.filter((p) =>
@@ -686,16 +684,11 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
   if (publishIntent || input.scoutDraft) {
     const logsByPlayer =
       input.gameLogCache != null
-        ? buildPitLogsMap(
-            new Map(
-              Object.entries(input.gameLogCache).map(([id, row]) => [
-                id,
-                row.logs ?? [],
-              ])
-            ),
-            tipDate,
-            new Set(input.slate.map((g) => g.id))
-          )
+        ? playbookLogsByPlayer({
+            cache: input.gameLogCache,
+            slateDate: tipDate,
+            slateGameIds: new Set(input.slate.map((g) => g.id)),
+          })
         : undefined;
     prePublishAudit = runPrePublishAudit({
       now: input.now,

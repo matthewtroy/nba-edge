@@ -1,6 +1,6 @@
 import type { InjuryEntry, PlayerGameLog } from "./types.js";
 import type { Market } from "./types.js";
-import { logsForModelRates } from "./baseline.js";
+import { logsForModelRates, projectedMinutes } from "./baseline.js";
 import { isOutOrDoubtful } from "./injury-match.js";
 
 const START_MINUTES = 20;
@@ -13,6 +13,8 @@ const ABSENCE_SEASON_MIN_MPG = 20;
 const ABSENCE_SEASON_STARTS = 5;
 /** Meaningful usage: top 7 on the team by minutes per game. */
 const ABSENCE_TOP_BY_MINUTES = 7;
+/** Pre-publish rotation-gap: top N by season usage volume on the team. */
+const ANGLE_GAP_TOP_USAGE_RANK = 3;
 /** Games inside this window before the team's latest game are "recent". */
 const RECENT_WINDOW_MS = 21 * 24 * 60 * 60 * 1000;
 
@@ -134,6 +136,47 @@ export function startsInLastTen(logs: PlayerGameLog[]): number {
   ).length;
 }
 
+/** True when this player's season usage volume ranks in the team's top three. */
+export function isTop3UsageOnTeam(logs: PlayerGameLog[], ctx?: AbsenceRotationContext): boolean {
+  const mates = ctx?.teammateLogs;
+  const self = seasonUsageVolume(logs, ctx?.teamId);
+  if (self <= 0) return false;
+  if (!mates?.length) return true;
+  let ahead = 0;
+  for (const mate of mates) {
+    if (seasonUsageVolume(mate, ctx?.teamId) > self + 1e-9) ahead += 1;
+  }
+  return ahead < ANGLE_GAP_TOP_USAGE_RANK;
+}
+
+export type RotationOutGapReason = "projected_minutes" | "top3_usage";
+
+/** Rotation out for angle_gap audit: 15+ projected minutes or top-3 team usage. */
+export function rotationOutReasonsForAngleGap(
+  inj: InjuryEntry,
+  logs: PlayerGameLog[],
+  ctx?: AbsenceRotationContext
+): RotationOutGapReason[] {
+  if (!isOutOrDoubtful(inj.status)) return [];
+  const reasons: RotationOutGapReason[] = [];
+  const rateLogs = logsForModelRates(logs);
+  if (projectedMinutes(rateLogs) + 1e-9 >= ABSENCE_ROTATION_MIN_MPG) {
+    reasons.push("projected_minutes");
+  }
+  if (rateLogs.length > 0 && isTop3UsageOnTeam(logs, ctx)) {
+    reasons.push("top3_usage");
+  }
+  return reasons;
+}
+
+export function isRotationOutForAngleGap(
+  inj: InjuryEntry,
+  logs: PlayerGameLog[],
+  ctx?: AbsenceRotationContext
+): boolean {
+  return rotationOutReasonsForAngleGap(inj, logs, ctx).length > 0;
+}
+
 /** Absence angle: 15+ mpg in last 10 played, or 3+ starts in last 10. */
 export function isRotationRelevantForAbsenceAngle(logs: PlayerGameLog[]): boolean {
   const recent = recentTenPlayed(logs);
@@ -181,7 +224,7 @@ export function passesAbsenceRotationGate(
   return seasonTest && top;
 }
 
-/** Rotation gate or a confirmed-out inj listing with no season logs in cache yet. */
+/** Rotation gate or an official Out listing with no cache logs yet (roster id required). */
 export function passesAbsenceRotationGateForInjury(
   inj: InjuryEntry,
   logs: PlayerGameLog[],
@@ -190,7 +233,16 @@ export function passesAbsenceRotationGateForInjury(
   if (passesAbsenceRotationGate(logs, ctx)) return true;
   if (!isOutOrDoubtful(inj.status)) return false;
   if (logsForModelRates(logs).length > 0) return false;
-  return Boolean(inj.playerId?.trim() || inj.playerName?.trim());
+  if (!/official|nba/i.test(inj.source ?? "")) return false;
+  return Boolean(inj.playerId?.trim() && resolveTeamNameForInjuryOnCtx(inj, ctx));
+}
+
+function resolveTeamNameForInjuryOnCtx(
+  inj: InjuryEntry,
+  ctx?: AbsenceRotationContext
+): boolean {
+  if (inj.teamName?.trim()) return true;
+  return Boolean(ctx?.teamId && inj.teamId === ctx.teamId);
 }
 
 /**

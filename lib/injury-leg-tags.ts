@@ -13,7 +13,13 @@ export function indexInjuriesForRoster(
 ): Map<string, InjuryEntry> {
   const map = new Map<string, InjuryEntry>();
   for (const raw of injuries) {
-    const id = resolveInjuryPlayerId(raw, roster);
+    let id =
+      raw.playerId && roster.byId.has(raw.playerId)
+        ? raw.playerId
+        : resolveInjuryPlayerId(raw, roster);
+    if (!id && raw.playerId && /official|nba/i.test(raw.source ?? "")) {
+      id = raw.playerId;
+    }
     if (!id) {
       unmatchedLog?.push(
         `injury: unmatched ${raw.playerName} team ${raw.teamId ?? "?"} (${raw.source})`

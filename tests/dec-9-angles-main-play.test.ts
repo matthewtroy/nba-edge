@@ -10,7 +10,7 @@ import type { GameLogCacheFile } from "../lib/game-log-cache";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types";
 import type { RostersFile } from "../lib/rosters-file";
 import {
-  angleRotationGapAlertLine,
+  evaluateAngleRotationGap,
   gamesMissingAngleTags,
 } from "../lib/angle-coverage-alert";
 import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk";
@@ -110,7 +110,7 @@ describe("2026-12-09 absence angles and cards", () => {
       ).toBe(false);
     }
 
-    const gap = angleRotationGapAlertLine({
+    const gap = evaluateAngleRotationGap({
       tipDate: SLATE_DATE,
       slate: bundle.slate,
       picks: tagged,
@@ -124,7 +124,8 @@ describe("2026-12-09 absence angles and cards", () => {
       logsByPlayer: bundle.logsByPlayer,
     }).some((g) => g.id === "401937079")) {
       expect(gap).toBeTruthy();
-      expect(String(gap)).toMatch(/rotation outs but zero angle tags.*Atlanta Hawks/);
+      expect(gap?.detail).toMatch(/R1–R4|rotation/i);
+      expect(gap?.detail).toMatch(/Atlanta Hawks/);
     }
   }, 120_000);
 

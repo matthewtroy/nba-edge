@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import {
-  angleRotationGapAlertLine,
+  evaluateAngleRotationGap,
   gamesMissingAngleTags,
 } from "../lib/angle-coverage-alert";
 import { runOfflineSlate } from "../lib/model-calibration-offline";
@@ -33,30 +33,30 @@ function loadRealBundle(): {
 describe("real cached 2026-12-11 pipeline angles", () => {
   const { cache, slate, injuries } = loadRealBundle();
 
-  it("runModel tags R1–R4 and angle_rotation_gap is not 12+ games", () => {
+  it("runModel tags R1–R4 and angle_rotation_gap is warning not publish-blocking error", () => {
     const { picks } = runOfflineSlate(DATE, cache, { injuries, dataRoot: DATA });
     const slateGameIds = new Set(slate.map((g) => g.id));
-    const logsByPlayer = buildPitLogsMap(
-      new Map(
-        Object.entries(cache).map(([id, row]) => [id, row?.logs ?? []])
-      ),
-      DATE,
-      slateGameIds
-    );
+    const logsByPlayer = playbookLogsByPlayer({
+      cache,
+      slateDate: DATE,
+      slateGameIds,
+    });
     const missing = gamesMissingAngleTags({
       slate,
       picks,
       injuries,
       logsByPlayer,
     });
-    const gap = angleRotationGapAlertLine({
+    const gap = evaluateAngleRotationGap({
       tipDate: DATE,
       slate,
       picks,
       injuries,
       logsByPlayer,
     });
+    expect(missing.length).toBeGreaterThan(0);
     expect(missing.length).toBeLessThan(12);
+    expect(gap?.severity).toBe("warn");
 
     const r14 = picks.filter((p) =>
       (p.tags ?? []).some((t) => /^playbook:R[1-4]$/.test(t))
