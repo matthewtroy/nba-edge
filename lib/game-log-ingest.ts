@@ -14,7 +14,11 @@ import {
   suspectEntriesFromCache,
 } from "./game-log-suspect.js";
 import type { PlayerGameLog } from "./types.js";
-import { normalizeLogsForPlayer } from "./game-log-normalize.js";
+import { mergePlayerGameLogsPreferEspn } from "./baseline.js";
+import {
+  normalizeLogsForPlayer,
+  stampLegacyLogSources,
+} from "./game-log-normalize.js";
 
 export function gameLogSuspectPath(outDir: string): string {
   return path.join(outDir, "game-log-suspect.json");
@@ -49,17 +53,37 @@ function mergeEspnRowIntoLog(log: PlayerGameLog, espn: PlayerGameLog): PlayerGam
   return stampSuspectStatsOnLog(next);
 }
 
+async function fetchAndMergeEspnPlayerLogs(
+  playerId: string,
+  logs: PlayerGameLog[],
+  teamId?: string
+): Promise<PlayerGameLog[]> {
+  try {
+    const raw = await fetchPlayerGameLog(playerId);
+    const espnRows = parseGameLogsFromEspn(raw, "", teamId).map((g) => ({
+      ...g,
+      source: "espn" as const,
+    }));
+    return mergePlayerGameLogsPreferEspn([...stampLegacyLogSources(logs), ...espnRows]);
+  } catch {
+    return logs;
+  }
+}
+
 async function tryResolveFromEspnPlayerLog(
   playerId: string,
   log: PlayerGameLog,
-  teamId?: string
+  teamId?: string,
+  mergedHistory?: PlayerGameLog[]
 ): Promise<PlayerGameLog> {
   const suspects = detectSuspectStats(log);
   if (!suspects.length) return log;
   try {
-    const raw = await fetchPlayerGameLog(playerId);
-    const espnRows = parseGameLogsFromEspn(raw, "", teamId);
-    const match = espnRows.find((g) => g.gameId === log.gameId);
+    const match =
+      mergedHistory?.find((g) => g.gameId === log.gameId) ??
+      parseGameLogsFromEspn(await fetchPlayerGameLog(playerId), "", teamId).find(
+        (g) => g.gameId === log.gameId
+      );
     if (!match) return log;
     return mergeEspnRowIntoLog(log, match);
   } catch {
@@ -103,22 +127,40 @@ export async function validateAndRepairPlayerLogs(
   opts?: { teamId?: string; network?: boolean }
 ): Promise<PlayerGameLog[]> {
   const network = opts?.network !== false;
-  let rows = normalizeLogsForPlayer(logs);
+  let rows = mergePlayerGameLogsPreferEspn(stampLegacyLogSources(logs));
   rows = rows.map((g) => stampSuspectStatsOnLog(g));
   if (!network) return finalizeSuspectLogs(rows);
+
+  const needsEspnFetch = rows.some((g) => detectSuspectStats(g).includes("pts"));
+  const mergedHistory = needsEspnFetch
+    ? await fetchAndMergeEspnPlayerLogs(playerId, rows, opts?.teamId)
+    : rows;
+  if (needsEspnFetch) {
+    const byGame = new Map(mergedHistory.map((g) => [g.gameId, g]));
+    rows = rows.map((g) => byGame.get(g.gameId) ?? g);
+    for (const g of mergedHistory) {
+      if (!rows.some((r) => r.gameId === g.gameId)) rows.push(g);
+    }
+    rows.sort((a, b) => b.date.localeCompare(a.date));
+  }
 
   const repaired: PlayerGameLog[] = [];
   for (const log of rows) {
     let next = log;
     if (detectSuspectStats(next).includes("pts")) {
-      next = await tryResolveFromEspnPlayerLog(playerId, next, opts?.teamId);
+      next = await tryResolveFromEspnPlayerLog(
+        playerId,
+        next,
+        opts?.teamId,
+        mergedHistory
+      );
     }
     if (detectSuspectStats(next).some((s) => s.startsWith("q1"))) {
       next = await tryResolveQ1FromSummaryForPlayer(playerId, next);
     }
     repaired.push(applyUnresolvedSuspectNulls(stampSuspectStatsOnLog(next)));
   }
-  return repaired;
+  return mergePlayerGameLogsPreferEspn(repaired);
 }
 
 export async function validateGameLogCacheSuspects(

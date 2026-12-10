@@ -66,15 +66,16 @@ export function detectSuspectStats(log: PlayerGameLog): GameLogSuspectStat[] {
   }
 
   if (log.source === "boxscore" && log.minutes >= 15) {
-    const fullGameScoring = (pts ?? 0) >= 3 || fga + fta >= 3;
-    for (const key of ["q1Pts", "q1Reb", "q1Ast"] as const) {
-      const market = Q1_KEY_TO_MARKET[key];
-      const v = log[key];
-      if (v == null && fullGameScoring) {
-        out.push(market);
-      } else if (v === 0 && fullGameScoring) {
-        out.push(market);
-      }
+    const fullGameData = (pts ?? 0) >= 3 || fga + fta >= 3;
+    const zeroOrNull = (v: number | null | undefined) => v == null || v === 0;
+    const allQ1ZeroOrNull =
+      zeroOrNull(log.q1Pts) && zeroOrNull(log.q1Reb) && zeroOrNull(log.q1Ast);
+    if (allQ1ZeroOrNull && (pts ?? 0) >= 8) {
+      out.push("q1pts", "q1reb", "q1ast");
+    } else if (fullGameData) {
+      if (log.q1Pts == null || log.q1Pts === 0) out.push("q1pts");
+      if (log.q1Reb == null) out.push("q1reb");
+      if (log.q1Ast == null) out.push("q1ast");
     }
   }
   return out;

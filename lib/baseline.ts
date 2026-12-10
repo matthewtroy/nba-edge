@@ -26,27 +26,64 @@ function absenceSplitPlayedLog(g: PlayerGameLog): boolean {
   return g.minutes >= 1;
 }
 
-/**
- * Same ESPN-preference as model rates, but keeps minutes-only rows (e.g. suspect
- * pts) in with/without sample counts.
- */
-export function logsForAbsenceSplits(logs: PlayerGameLog[]): PlayerGameLog[] {
-  const season = logs.filter(absenceSplitPlayedLog);
-  const espn = season.filter((g) => g.source !== "boxscore");
-  if (espn.length >= 3) return espn;
-  return season;
+function stampLegacyLogSourcesForMerge(logs: PlayerGameLog[]): PlayerGameLog[] {
+  return logs.map((g) => {
+    if (g.source === "boxscore") return g;
+    if (g.source === "espn") return g;
+    return { ...g, source: "espn" as const };
+  });
+}
+
+function enrichEspnWithBoxscore(espn: PlayerGameLog, box: PlayerGameLog): PlayerGameLog {
+  const next: PlayerGameLog = { ...espn, source: "espn" };
+  if (next.q1Pts == null && box.q1Pts != null) next.q1Pts = box.q1Pts;
+  if (next.q1Reb == null && box.q1Reb != null) next.q1Reb = box.q1Reb;
+  if (next.q1Ast == null && box.q1Ast != null) next.q1Ast = box.q1Ast;
+  if (!next.opponentTeamId && box.opponentTeamId) next.opponentTeamId = box.opponentTeamId;
+  if (next.fga == null && box.fga != null) next.fga = box.fga;
+  if (next.fta == null && box.fta != null) next.fta = box.fta;
+  if (next.fg3a == null && box.fg3a != null) next.fg3a = box.fg3a;
+  return next;
 }
 
 /**
- * Prefer this-season ESPN player logs. When that sample is under 3 (league
- * backfill stored the rest as boxscore), use those game logs so a priced
- * player is not dropped for an empty ESPN slice.
+ * Per-game merge: dedupe by gameId, prefer ESPN row when both exist (enrich
+ * ESPN with boxscore Q1 / opponent), never drop a game for source alone.
  */
+export function mergePlayerGameLogsPreferEspn(logs: PlayerGameLog[]): PlayerGameLog[] {
+  const stamped = stampLegacyLogSourcesForMerge(logs);
+  const byId = new Map<string, PlayerGameLog[]>();
+  const withoutId: PlayerGameLog[] = [];
+  for (const g of stamped) {
+    const id = g.gameId?.trim();
+    if (!id) {
+      withoutId.push(g);
+      continue;
+    }
+    const group = byId.get(id) ?? [];
+    group.push(g);
+    byId.set(id, group);
+  }
+  const merged: PlayerGameLog[] = [];
+  for (const group of byId.values()) {
+    const espn = group.find((g) => g.source !== "boxscore");
+    const box = group.find((g) => g.source === "boxscore");
+    if (espn && box) merged.push(enrichEspnWithBoxscore(espn, box));
+    else merged.push(espn ?? box ?? group[0]!);
+  }
+  return [...merged, ...withoutId].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Keeps minutes-only rows (e.g. suspect pts) in with/without sample counts. */
+export function logsForAbsenceSplits(logs: PlayerGameLog[]): PlayerGameLog[] {
+  const season = logs.filter(absenceSplitPlayedLog);
+  return mergePlayerGameLogsPreferEspn(season);
+}
+
+/** Season played games with per-game ESPN preference (no wholesale source drop). */
 export function logsForModelRates(logs: PlayerGameLog[]): PlayerGameLog[] {
   const season = logs.filter(seasonPlayedLog);
-  const espn = season.filter((g) => g.source !== "boxscore");
-  if (espn.length >= 3) return espn;
-  return season;
+  return mergePlayerGameLogsPreferEspn(season);
 }
 
 export interface PerMinuteRates {

@@ -163,7 +163,9 @@ describe("4 Dec absence rotation", () => {
     expect(passesAbsenceRotationGate(player(JOHNSON).logs, { teamId: "14", teammateLogs: matesFor("14", JOHNSON) })).toBe(false);
     expect(passesAbsenceRotationGate(player(SELLERS).logs, { teamId: "4", teammateLogs: matesFor("4", SELLERS) })).toBe(false);
     expect(passesAbsenceRotationGate(player(SHARPE).logs, { teamId: "22", teammateLogs: matesFor("22", SHARPE) })).toBe(false);
-    expect(passesAbsenceRotationGate(player(WILSON).logs, { teamId: "4", teammateLogs: matesFor("4", WILSON) })).toBe(false);
+    expect(passesAbsenceRotationGate(player(WILSON).logs, { teamId: "4", teammateLogs: matesFor("4", WILSON) })).toBe(
+      true
+    );
     expect(passesAbsenceRotationGate(player(POWELL).logs, { teamId: "4", teammateLogs: matesFor("4", POWELL) })).toBe(true);
     expect(passesAbsenceRotationGate(player(LILLARD).logs, { teamId: "22", teammateLogs: matesFor("22", LILLARD) })).toBe(true);
     expect(

@@ -37,7 +37,7 @@ describe("game log normalize", () => {
     expect(dedupePlayerGameLogsByGameId(logs)[0]?.pts).toBe(99);
   });
 
-  it("uses boxscore rows when the ESPN sample is under 3", () => {
+  it("merges espn and boxscore per game without dropping boxscore-only rows", () => {
     const logs = [0, 1, 2].map((i) => ({
       ...legacyRow(i),
       source: "boxscore" as const,
@@ -47,6 +47,8 @@ describe("game log normalize", () => {
       ...logs,
       ...[0, 1, 2].map((i) => ({ ...legacyRow(i + 10), source: "espn" as const })),
     ];
-    expect(logsForModelRates(mixed).every((g) => g.source !== "boxscore")).toBe(true);
+    expect(logsForModelRates(mixed)).toHaveLength(6);
+    expect(logsForModelRates(mixed).filter((g) => g.source === "boxscore")).toHaveLength(3);
+    expect(logsForModelRates(mixed).filter((g) => g.source !== "boxscore")).toHaveLength(3);
   });
 });

@@ -4,6 +4,7 @@ import type { PerMinuteRates, ProjectedStats } from "./baseline.js";
 import {
   logsForAbsenceSplits,
   logsForModelRates,
+  mergePlayerGameLogsPreferEspn,
   perMinuteRates,
   projectBaseline,
   projectedMinutes,
@@ -118,12 +119,20 @@ function usualMinutes(logs: PlayerGameLog[]): number {
   return played.reduce((s, g) => s + g.minutes, 0) / played.length;
 }
 
+type AbsentInGameStatus = "played" | "absent" | "unknown";
+
+function absentStatusInGame(teammateLogs: PlayerGameLog[], gameId: string): AbsentInGameStatus {
+  const merged = mergePlayerGameLogsPreferEspn(teammateLogs);
+  const row = merged.find((g) => g.gameId === gameId);
+  if (!row) return "unknown";
+  if (row.minutes < 1) return "absent";
+  const usual = usualMinutes(merged);
+  if (usual < 1) return row.minutes < 10 ? "absent" : "played";
+  return row.minutes < usual * T.minAbsentPlayShare ? "absent" : "played";
+}
+
 function teammateAbsentInGame(teammateLogs: PlayerGameLog[], gameId: string): boolean {
-  const row = teammateLogs.find((g) => g.gameId === gameId);
-  if (!row || row.minutes < 1) return true;
-  const usual = usualMinutes(teammateLogs);
-  if (usual < 1) return row.minutes < 10;
-  return row.minutes < usual * T.minAbsentPlayShare;
+  return absentStatusInGame(teammateLogs, gameId) === "absent";
 }
 
 function absentInGame(logs: PlayerGameLog[], gameId: string): boolean {
@@ -137,7 +146,9 @@ export function withoutGamesForSingleAbsent(
 ): PlayerGameLog[] {
   const played = logsForAbsenceSplits(beneficiaryLogs);
   const absentLogs = logsByPlayer.get(absentId) ?? [];
-  return played.filter((g) => absentInGame(absentLogs, g.gameId));
+  return played.filter(
+    (g) => absentStatusInGame(absentLogs, g.gameId) !== "played"
+  );
 }
 
 export function withGamesForSingleAbsent(
@@ -147,7 +158,9 @@ export function withGamesForSingleAbsent(
 ): PlayerGameLog[] {
   const played = logsForAbsenceSplits(beneficiaryLogs);
   const absentLogs = logsByPlayer.get(absentId) ?? [];
-  return played.filter((g) => !absentInGame(absentLogs, g.gameId));
+  return played.filter(
+    (g) => absentStatusInGame(absentLogs, g.gameId) === "played"
+  );
 }
 
 function coAbsentStillOut(
@@ -607,7 +620,11 @@ export function rankAbsencesForBeneficiary(input: {
       teammateLogs: teammateLogsFor(inj.playerId, input.teamId, input.logsByPlayer),
     };
     if (!passesAbsenceRotationGate(absentLogs, ctx)) continue;
-    const without = withoutGamesForSingleAbsent(input.beneficiaryLogs, inj.playerId, input.logsByPlayer);
+    const without = withoutGamesForSingleAbsent(
+      input.beneficiaryLogs,
+      inj.playerId,
+      input.logsByPlayer
+    );
     const withG = withGamesForSingleAbsent(input.beneficiaryLogs, inj.playerId, input.logsByPlayer);
     if (without.length < LIFT_SAMPLE_MIN) continue;
     if (meanStat(without, "minutes") < T.minBeneficiaryMinutesWithout) continue;
@@ -2178,7 +2195,11 @@ export function usageRedistributionForInjury(
   }[] = [];
 
   prepared.forEach((row, index) => {
-    const without = withoutGamesForSingleAbsent(row.mate.logs, injury.playerId, input.logsByPlayer);
+    const without = withoutGamesForSingleAbsent(
+      row.mate.logs,
+      injury.playerId,
+      input.logsByPlayer
+    );
     const withGames = withGamesForSingleAbsent(row.mate.logs, injury.playerId, input.logsByPlayer);
     const hasContrast = without.length > 0 && withGames.length > 0;
     const sampleGames = without.length;

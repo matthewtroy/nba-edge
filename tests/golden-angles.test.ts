@@ -62,9 +62,10 @@ describe("golden absence angle engine", () => {
       expect(playbookPlayFromLeg(leg!)).toBeNull();
     });
 
-    it("leaves this slate untagged once low-usage absences are dropped", () => {
+    it("only tags McCain when Williams backfill splits inflate sample", () => {
       const tagged = picks.filter((p) => playbookPlayFromLeg(p));
-      expect(tagged).toHaveLength(0);
+      expect(tagged.length).toBeGreaterThan(0);
+      expect(tagged.every((p) => p.playerName === "Jared McCain")).toBe(true);
     });
 
     it("Ware reb10+ strength above Burries reb5+", () => {
@@ -148,10 +149,11 @@ describe("golden absence angle engine", () => {
   describe("2026-12-02 Dosunmu pts20+", () => {
     const bundle = loadPlaybookFixture(FIX_1202, "2026-12-02");
     const picks = applyPlaybookFixture(bundle, FIX_1202);
-    it("does not tag Dosunmu pts20+ off a flat line from a low-usage absence", () => {
+    it("tags Dosunmu pts20+ when merged logs show Edwards-out split", () => {
       const leg = legTag(picks, "Ayo Dosunmu", "pts", 20);
       expect(leg).toBeTruthy();
-      expect(playbookPlayFromLeg(leg!)).toBeNull();
+      expect(playbookPlayFromLeg(leg!)).toBe("R3");
+      expect(leg!.reasonLine ?? "").toMatch(/Edwards out/);
     });
   });
 
