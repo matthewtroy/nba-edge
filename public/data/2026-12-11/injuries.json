@@ -10,7 +10,21 @@
     "updatedAt": "2026-12-10T05:00:00.000Z",
     "reportTime": "2026-12-10T05:00:00.000Z",
     "statusChangedAt": "2026-12-06T20:36:00.000Z",
-    "firstObservedAt": "2026-12-06T20:36:00.000Z"
+    "firstObservedAt": "2026-12-06T20:36:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5279130",
+        "playerName": "Nolan Traore",
+        "stat": "pts",
+        "delta": 3.2
+      },
+      {
+        "playerId": "5174655",
+        "playerName": "Chaney Johnson",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "5279130",
@@ -65,16 +79,19 @@
     "firstObservedAt": "2026-11-12T21:35:00.000Z"
   },
   {
+    "playerId": "4701233",
     "playerName": "Craig Porter Jr.",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
     "gameId": "401937111",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-09T22:09Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-09T22:09:00.000Z",
+    "statusChangedAt": "2026-12-09T22:09:00.000Z"
   },
   {
     "playerId": "5041951",
@@ -103,16 +120,19 @@
     "firstObservedAt": "2026-11-30T18:11:00.000Z"
   },
   {
+    "playerId": "4702134",
     "playerName": "Norchad Omier",
     "teamId": "5",
     "teamName": "Cleveland Cavaliers",
     "gameId": "401937111",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-01T19:07Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-01T19:07:00.000Z",
+    "statusChangedAt": "2026-12-01T19:07:00.000Z"
   },
   {
     "playerId": "5106268",
@@ -128,16 +148,19 @@
     "firstObservedAt": "2026-11-30T18:16:00.000Z"
   },
   {
+    "playerId": "4896372",
     "playerName": "Walter Clayton Jr.",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401938765",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-09T22:21Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-09T22:21:00.000Z",
+    "statusChangedAt": "2026-12-09T22:21:00.000Z"
   },
   {
     "playerId": "4278078",
@@ -153,16 +176,19 @@
     "firstObservedAt": "2026-12-09T22:15:00.000Z"
   },
   {
+    "playerId": "4683688",
     "playerName": "Dereck Lively II",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401938765",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-07T15:11Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-07T15:11:00.000Z",
+    "statusChangedAt": "2026-12-07T15:11:00.000Z"
   },
   {
     "playerId": "5148538",
@@ -178,16 +204,19 @@
     "firstObservedAt": "2026-12-09T22:15:00.000Z"
   },
   {
+    "playerId": "5279129",
     "playerName": "Sergio de Larrea",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401938765",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-26T23:59Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-26T23:59:00.000Z",
+    "statusChangedAt": "2026-11-26T23:59:00.000Z"
   },
   {
     "playerId": "4592427",
@@ -268,16 +297,19 @@
     "firstObservedAt": "2026-11-24T18:33:00.000Z"
   },
   {
+    "playerId": "3134903",
     "playerName": "Gary Payton II",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401937114",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-09T21:32Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-09T21:32:00.000Z",
+    "statusChangedAt": "2026-12-09T21:32:00.000Z"
   },
   {
     "playerId": "3102531",
@@ -306,16 +338,19 @@
     "firstObservedAt": "2026-10-16T16:14:00.000Z"
   },
   {
+    "playerId": "6430",
     "playerName": "Jimmy Butler III",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401937114",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-10-16T16:11Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-10-16T16:11:00.000Z",
+    "statusChangedAt": "2026-10-16T16:11:00.000Z"
   },
   {
     "playerId": "5157066",
@@ -357,16 +392,19 @@
     "firstObservedAt": "2026-10-28T21:41:00.000Z"
   },
   {
+    "playerId": "5108024",
     "playerName": "Yanic Konan Niederhauser",
     "teamId": "12",
     "teamName": "LA Clippers",
     "gameId": "401937117",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T01:26Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-10T01:26:00.000Z",
+    "statusChangedAt": "2026-12-10T01:26:00.000Z"
   },
   {
     "playerId": "6580",
@@ -457,7 +495,15 @@
     "updatedAt": "2026-12-10T05:00:00.000Z",
     "reportTime": "2026-12-10T05:00:00.000Z",
     "statusChangedAt": "2026-12-09T22:15:00.000Z",
-    "firstObservedAt": "2026-12-09T22:15:00.000Z"
+    "firstObservedAt": "2026-12-09T22:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4277843",
+        "playerName": "Gary Trent Jr.",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "5279133",
@@ -473,16 +519,19 @@
     "firstObservedAt": "2026-12-10T01:00:00.000Z"
   },
   {
+    "playerId": "4432847",
     "playerName": "Terrence Shannon Jr.",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401937116",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-10T01:45:00.000Z",
-    "statusChangedAt": "2026-12-10T01:45:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T01:39Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-10T01:39:00.000Z",
+    "statusChangedAt": "2026-12-10T01:39:00.000Z"
   },
   {
     "playerId": "4432247",
@@ -511,16 +560,19 @@
     "firstObservedAt": "2026-12-10T01:00:00.000Z"
   },
   {
+    "playerId": "3934673",
     "playerName": "Donte DiVincenzo",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401937116",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-07T20:00Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-07T20:00:00.000Z",
+    "statusChangedAt": "2026-12-07T20:00:00.000Z"
   },
   {
     "playerId": "4594268",
@@ -601,16 +653,19 @@
     "firstObservedAt": "2026-12-09T17:55:00.000Z"
   },
   {
+    "playerId": "4897943",
     "playerName": "Dalton Knecht",
     "teamId": "18",
     "teamName": "New York Knicks",
     "gameId": "401937107",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-07T16:31Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-07T16:31:00.000Z",
+    "statusChangedAt": "2026-12-07T16:31:00.000Z"
   },
   {
     "playerId": "4432823",
@@ -821,16 +876,19 @@
     "firstObservedAt": "2026-12-09T23:00:00.000Z"
   },
   {
+    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401938765",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-05T01:11Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-05T01:11:00.000Z",
+    "statusChangedAt": "2026-12-05T01:11:00.000Z"
   },
   {
     "playerId": "4578893",
@@ -859,16 +917,19 @@
     "firstObservedAt": "2026-12-09T23:00:00.000Z"
   },
   {
+    "playerId": "3064440",
     "playerName": "Zach LaVine",
     "teamId": "23",
     "teamName": "Sacramento Kings",
     "gameId": "401937116",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-02T22:46Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-02T22:46:00.000Z",
+    "statusChangedAt": "2026-12-02T22:46:00.000Z"
   },
   {
     "playerId": "3907387",
@@ -910,16 +971,19 @@
     "firstObservedAt": "2026-12-09T19:14:00.000Z"
   },
   {
+    "playerId": "4431684",
     "playerName": "Trayce Jackson-Davis",
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401937112",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-07T15:38Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-07T15:38:00.000Z",
+    "statusChangedAt": "2026-12-07T15:38:00.000Z"
   },
   {
     "playerId": "4066336",
@@ -948,16 +1012,19 @@
     "firstObservedAt": "2026-12-10T01:15:00.000Z"
   },
   {
+    "playerId": "4277961",
     "playerName": "Jaren Jackson Jr.",
     "teamId": "26",
     "teamName": "Utah Jazz",
     "gameId": "401937115",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-10T05:00:00.000Z",
-    "reportTime": "2026-12-10T05:00:00.000Z",
-    "firstObservedAt": "2026-12-09T22:30:00.000Z",
-    "statusChangedAt": "2026-12-09T22:30:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-08T19:08Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-08T19:08:00.000Z",
+    "statusChangedAt": "2026-12-08T19:08:00.000Z"
   },
   {
     "playerId": "4432811",
