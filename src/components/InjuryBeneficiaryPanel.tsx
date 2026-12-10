@@ -14,6 +14,7 @@ import {
 } from "@lib/absence-angle-engine";
 import { contingentPlaysForInjury } from "@lib/contingent-if-sits";
 import { fairPriceFromProbability } from "@lib/injury-status-out-weight";
+import { buildSplitBeneficiaryRowsForInjury } from "@lib/injury-split-beneficiaries";
 
 type Props = {
   injury: InjuryEntry;
@@ -134,18 +135,34 @@ function computeBeneficiaryPanelState(props: Props) {
     logsByPlayer,
     teamPlayerIdsByTeam,
   });
+  const splitRows = buildSplitBeneficiaryRowsForInjury(injury, {
+    injuries,
+    picks,
+    logsByPlayer,
+    teamPlayerIds: teamIds,
+    nameByPlayer,
+    max: MAX_BENEFICIARIES,
+  });
   const engineRows = redistribution?.beneficiaries ?? [];
-  const useEngine = engineRows.length > 0;
+  const useEngine = splitRows.length === 0 && engineRows.length > 0;
   const logs = logsForModelRates(logsByPlayer.get(injury.playerId) ?? []);
   const seasonMin = logs.reduce((sum, game) => sum + game.minutes, 0) / Math.max(1, logs.length);
   const genericMissing = missingBeneficiaryReason(injury, seasonMin);
 
-  const compactLines = buildCompactLines({
-    useEngine,
-    engineRows,
-    measured,
-    picks,
-  });
+  const compactLines =
+    splitRows.length > 0
+      ? splitRows.map((row) => ({
+          key: row.playerId,
+          line: row.line,
+          legId: row.legId ?? legIdFor(row.playerId, measured, picks),
+          riskLine: measured.find((m) => m.beneficiaryId === row.playerId)?.riskLine,
+        }))
+      : buildCompactLines({
+          useEngine,
+          engineRows,
+          measured,
+          picks,
+        });
 
   const emptyLine =
     !compactLines.length ? redistribution?.emptyLine ?? null : null;
@@ -291,6 +308,11 @@ export function compactLiftSegments(
   if (lifts.ast >= 1) {
     const v = Math.round(lifts.ast * 10) / 10;
     all.push(`+${formatCompactStat(v)} ast`);
+  }
+  const threes = (lifts as { threes?: number }).threes;
+  if (threes != null && threes >= 0.8) {
+    const v = Math.round(threes * 10) / 10;
+    all.push(`+${formatCompactStat(v)} 3pm`);
   }
   const mentionedPts = all.some((seg) => seg.endsWith("pts"));
   if (!mentionedPts && lifts.usage >= 1.2) {

@@ -122,7 +122,7 @@ function absentInGame(logs: PlayerGameLog[], gameId: string): boolean {
   return teammateAbsentInGame(logs, gameId);
 }
 
-function withoutGamesForSingleAbsent(
+export function withoutGamesForSingleAbsent(
   beneficiaryLogs: PlayerGameLog[],
   absentId: string,
   logsByPlayer: Map<string, PlayerGameLog[]>
@@ -132,7 +132,7 @@ function withoutGamesForSingleAbsent(
   return played.filter((g) => absentInGame(absentLogs, g.gameId));
 }
 
-function withGamesForSingleAbsent(
+export function withGamesForSingleAbsent(
   beneficiaryLogs: PlayerGameLog[],
   absentId: string,
   logsByPlayer: Map<string, PlayerGameLog[]>
@@ -180,7 +180,7 @@ function absentMissedGames(
   return consecutiveMissedFromPlayerLog(absentLogs);
 }
 
-function comparisonBaselineForAbsence(
+export function comparisonBaselineForAbsence(
   beneficiaryLogs: PlayerGameLog[],
   withG: PlayerGameLog[],
   absentLogs: PlayerGameLog[],
@@ -360,7 +360,7 @@ export function absenceRankScore(usageShare: number, shrunkLift: number, confide
   return Math.max(0, usageShare) * Math.max(0, shrunkLift) * Math.max(0, confidence);
 }
 
-function meanStat(
+export function meanStat(
   games: PlayerGameLog[],
   stat: "minutes" | "pts" | "reb" | "ast" | "threes"
 ): number {
