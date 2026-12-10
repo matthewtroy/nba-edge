@@ -66,6 +66,7 @@ import { buildPitLogsMap, playbookLogsByPlayer } from "../lib/point-in-time-audi
 import {
   angleCoverageAlertLine,
   angleRotationGapCiLines,
+  rotationOutDiagnosticLines,
 } from "../lib/angle-coverage-alert.js";
 import {
   prePublishAuditBlocksPublish,
@@ -620,6 +621,14 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
       slateDate: tipDate,
       slateGameIds: new Set(input.slate.map((g) => g.id)),
     });
+    for (const diag of rotationOutDiagnosticLines({
+      slate: input.slate,
+      picks: picksOut,
+      injuries,
+      logsByPlayer,
+    })) {
+      console.log(diag);
+    }
     const coverageLine = angleCoverageAlertLine({
       tipDate,
       slate: input.slate,

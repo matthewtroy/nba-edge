@@ -7,6 +7,7 @@ import {
 import { logsForModelRates, projectedMinutes } from "./baseline.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
 import { alignInjuryEntriesToSlateRoster } from "./injury-roster-align.js";
+import { buildSplitBeneficiaryRowsForInjury } from "./injury-split-beneficiaries.js";
 
 export function resolveTeamNameForInjury(
   inj: InjuryEntry,
@@ -187,6 +188,109 @@ function formatPerGameWarning(game: SlateGame, outs: RotationOutOnGame[]): strin
   const label = `${game.awayTeam}@${game.homeTeam}`;
   if (!primary) return `${label}: ${ANGLE_GAP_BLOCK_TAG}`;
   return `${label}: ${primary.playerName} (${primary.rotationGate}, ${primary.projectedMinutes.toFixed(0)} min, ${(primary.usageShare * 100).toFixed(0)}% usg) · ${ANGLE_GAP_BLOCK_TAG}`;
+}
+
+function teamPlayerIdsForGame(
+  game: SlateGame,
+  teamName: string,
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  picks: PickLeg[]
+): string[] {
+  const teamId = game.homeTeam === teamName ? game.homeTeamId : game.awayTeamId;
+  const ids = new Set<string>();
+  for (const p of picks) {
+    if (p.gameId === game.id && p.team === teamName) ids.add(p.playerId);
+  }
+  for (const [id, logs] of logsByPlayer) {
+    if (logs.some((g) => g.teamId === teamId && g.minutes >= 1)) ids.add(id);
+  }
+  return [...ids];
+}
+
+function r14TagForPlayer(picks: PickLeg[], gameId: string, playerId: string): string | undefined {
+  for (const leg of picks) {
+    if (leg.gameId !== gameId || leg.playerId !== playerId) continue;
+    const tag = (leg.tags ?? []).find((t) => ABSENCE_ANGLE_PLAY.test(t));
+    if (tag) return tag;
+  }
+  return undefined;
+}
+
+/**
+ * One short diagnostic line per rotation-out game: out player, roster match,
+ * best without-sample beneficiary, and R1–R4 tag or blocking gate.
+ */
+export function rotationOutDiagnosticLines(input: {
+  slate: SlateGame[];
+  picks: PickLeg[];
+  injuries: InjuryEntry[];
+  logsByPlayer: Map<string, PlayerGameLog[]>;
+}): string[] {
+  const injuries = alignInjuryEntriesToSlateRoster(input.injuries, input.slate, undefined);
+  const nameByPlayer = new Map<string, string>();
+  for (const p of input.picks) nameByPlayer.set(p.playerId, p.playerName);
+  for (const inj of injuries) {
+    if (inj.playerId) nameByPlayer.set(inj.playerId, inj.playerName);
+  }
+  const lines: string[] = [];
+  for (const game of rotationOutGames({
+    slate: input.slate,
+    injuries,
+    picks: input.picks,
+    logsByPlayer: input.logsByPlayer,
+  })) {
+    const label = `${game.awayTeam}@${game.homeTeam}`;
+    const outs = rotationOutsForGame({
+      game,
+      injuries,
+      picks: input.picks,
+      logsByPlayer: input.logsByPlayer,
+    });
+    const primary = outs[0];
+    if (!primary) {
+      lines.push(`rotation-out ${label}: (none) · ${ANGLE_GAP_BLOCK_TAG}`);
+      continue;
+    }
+    const inj =
+      injuries.find((i) => i.playerId && i.playerId === primary.playerId) ??
+      injuries.find((i) => i.playerName === primary.playerName);
+    const team = inj
+      ? resolveTeamNameForInjury(inj, input.picks, [game])
+      : game.homeTeam;
+    const rosterMatch = Boolean(primary.playerId && input.logsByPlayer.has(primary.playerId));
+    const logCount = primary.playerId
+      ? (input.logsByPlayer.get(primary.playerId) ?? []).length
+      : 0;
+    let beneficiary = "none";
+    let withoutSample = "n=0";
+    let tagOrGate = ANGLE_GAP_BLOCK_TAG;
+    if (inj?.playerId) {
+      const teamIds = teamPlayerIdsForGame(game, team, input.logsByPlayer, input.picks);
+      const rows = buildSplitBeneficiaryRowsForInjury(inj, {
+        injuries,
+        picks: input.picks,
+        logsByPlayer: input.logsByPlayer,
+        teamPlayerIds: teamIds,
+        nameByPlayer,
+        max: 1,
+      });
+      const best = rows[0];
+      if (best) {
+        beneficiary = `${best.playerName} (${best.line})`;
+        withoutSample = `n=${best.sampleGames}`;
+        const tag = r14TagForPlayer(input.picks, game.id, best.playerId);
+        tagOrGate = tag ?? ANGLE_GAP_BLOCK_TAG;
+      } else if ((absenceAngleTaggedLegsByGame(input.picks).get(game.id) ?? 0) > 0) {
+        tagOrGate = "playbook:R1-4";
+      }
+    }
+    lines.push(
+      `rotation-out ${label}: out=${primary.playerName} (${primary.status}, ${primary.rotationGate})` +
+        ` roster=${rosterMatch ? `yes/${logCount}logs` : "no"}` +
+        ` best=${beneficiary} without=${withoutSample} tag=${tagOrGate}`
+    );
+  }
+  return lines;
 }
 
 export function evaluateAngleRotationGap(input: {

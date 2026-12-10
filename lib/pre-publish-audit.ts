@@ -10,7 +10,7 @@ import {
 } from "./angle-coverage-alert.js";
 import { slateOfficialPublishWindowOpen } from "./publish-slate-target.js";
 import { oddsStaleVsPrepublishWindow } from "./publish-odds-freshness.js";
-import { publishAtForNextSlate } from "./index-schedule.js";
+import { nextSydneyPublishIsoBeforeSlate } from "./index-schedule.js";
 import { PLAYBOOK_TAG_PREFIX } from "./playbook/apply.js";
 import {
   fairLadderViolations,
@@ -417,7 +417,9 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
   });
 
   if (input.publishTick && input.oddsPulledAt) {
-    const pubAt = new Date(publishAtForNextSlate(slateDate, now));
+    // Bound freshness to this slate's official eve publish — not the next
+    // upcoming slot after a late publish_now / missed-publish run.
+    const pubAt = new Date(nextSydneyPublishIsoBeforeSlate(slateDate));
     const stale = oddsStaleVsPrepublishWindow({
       oddsPulledAt: input.oddsPulledAt,
       publishAt: pubAt,

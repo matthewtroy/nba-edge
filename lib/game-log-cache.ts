@@ -2,6 +2,7 @@ import path from "path";
 import { atomicWriteJsonSync, readJsonFile } from "./atomic-json.js";
 import type { PlayerGameLog } from "./types.js";
 import { parseGameLogsFromEspn } from "../scripts/espn-parse.js";
+import { mergePlayerGameLogsPreferEspn } from "./baseline.js";
 import {
   modelRatesLogCount,
   dedupePlayerGameLogsByGameId,
@@ -81,20 +82,26 @@ export function cacheLogsFromRaw(
   playerTeamId?: string,
   meta?: { playerName?: string; position?: string }
 ): PlayerGameLog[] {
-  const logs = dedupePlayerGameLogsByGameId(
+  const espnLogs = dedupePlayerGameLogsByGameId(
     parseGameLogsFromEspn(logRaw, headshot, playerTeamId).map((g) => ({
       ...g,
       source: "espn" as const,
     }))
   );
+  const prior = stampLegacyLogSources(cache[athleteId]?.logs ?? []);
+  // Version/age refresh must not wipe boxscore-only season games — merge per gameId.
+  const logs = normalizeLogsForPlayer(
+    mergePlayerGameLogsPreferEspn([...prior, ...espnLogs])
+  );
+  const prev = cache[athleteId];
   cache[athleteId] = {
     fetchedAt: now.toISOString(),
-    headshot,
+    headshot: headshot || prev?.headshot || "",
     logs,
     version: GAME_LOG_CACHE_VERSION,
-    teamId: playerTeamId,
-    playerName: meta?.playerName,
-    position: meta?.position,
+    teamId: playerTeamId ?? prev?.teamId,
+    playerName: meta?.playerName ?? prev?.playerName,
+    position: meta?.position ?? prev?.position,
   };
   return logs;
 }

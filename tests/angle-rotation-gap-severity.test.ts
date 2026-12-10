@@ -3,6 +3,7 @@ import type { InjuryEntry, PickLeg, PlayerGameLog, SlateGame } from "../lib/type
 import {
   evaluateAngleRotationGap,
   gamesMissingAngleTags,
+  rotationOutDiagnosticLines,
 } from "../lib/angle-coverage-alert";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 
@@ -130,6 +131,15 @@ describe("angle_rotation_gap severity", () => {
     expect(ev?.perGameLines.length).toBe(2);
     expect(ev?.perGameLines[0]).toMatch(/r14_gap/);
     expect(prePublishBlocks(ev)).toBe(false);
+  });
+
+  it("rotationOutDiagnosticLines include out, roster, beneficiary, and gate", () => {
+    const b = bundleForRotationGames(2, 1);
+    const lines = rotationOutDiagnosticLines({ ...b });
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^rotation-out /);
+    expect(lines.some((l) => l.includes("roster=yes"))).toBe(true);
+    expect(lines.some((l) => /tag=(playbook:R\d|r14_gap)/.test(l))).toBe(true);
   });
 
   it("gamesMissingAngleTags uses rotation-out filter not thin outs", () => {
