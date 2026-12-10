@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T06:51:39.292Z",
+  "lastUpdated": "2026-12-10T07:22:59.850Z",
   "oddsLastPulled": "2026-12-10T06:33:49.613Z",
   "sources": {
     "espn": "ok",
@@ -14,28 +14,28 @@
   "q1ExclusionLog": [
     "Matas Buzelis q1pts 3+: last-10 Q1 0% vs model 35%",
     "Matas Buzelis q1ast 1+: last-10 Q1 0% vs model 24%",
-    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
     "Pascal Siakam q1pts 3+: last-10 Q1 0% vs model 35%",
     "Pascal Siakam q1pts 4+: last-10 Q1 0% vs model 26%",
     "Pascal Siakam q1ast 1+: last-10 Q1 0% vs model 24%",
+    "Kelly Oubre Jr. q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Kelly Oubre Jr. q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Kelly Oubre Jr. q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Aaron Nesmith q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Aaron Nesmith q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Aaron Nesmith q1ast 1+: last-10 Q1 0% vs model 39%",
     "Andrew Nembhard q1pts 3+: last-10 Q1 0% vs model 38%",
     "Andrew Nembhard q1pts 5+: last-10 Q1 0% vs model 22%",
     "Andrew Nembhard q1ast 1+: last-10 Q1 0% vs model 39%",
-    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
-    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
-    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%",
     "VJ Edgecombe q1pts 3+: last-10 Q1 0% vs model 38%",
     "VJ Edgecombe q1pts 5+: last-10 Q1 0% vs model 22%",
-    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%"
+    "VJ Edgecombe q1ast 1+: last-10 Q1 0% vs model 39%",
+    "Tyrese Maxey q1pts 3+: last-10 Q1 0% vs model 38%",
+    "Tyrese Maxey q1pts 5+: last-10 Q1 0% vs model 22%",
+    "Tyrese Maxey q1ast 1+: last-10 Q1 0% vs model 39%"
   ],
   "modelSanityChecked": 193,
   "modelSanityFailures": 37,
-  "formGuardExcludedCount": 1830,
+  "formGuardExcludedCount": 1828,
   "gameOddsPriceAge": {
     "401937107": "Prices from 5:33 pm",
     "401937108": "Prices from 5:33 pm",
@@ -57,10 +57,10 @@
     "OG Anunoby out → Jalen Brunson +7.9 pts",
     "Jrue Holiday out → Ja Morant +5.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_45AM.pdf",
-    "reportTime": "2026-12-10T06:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_15AM.pdf",
+    "reportTime": "2026-12-10T07:15:00.000Z",
     "rowsParsed": 108,
     "rowsMatchedToSlate": 96
   },
@@ -77,17 +77,17 @@
       "total": 1088,
       "priced": 750
     },
+    "3pm": {
+      "total": 914,
+      "priced": 549
+    },
     "q1reb": {
-      "total": 140,
+      "total": 141,
       "priced": 0
     },
     "dd": {
       "total": 185,
       "priced": 147
-    },
-    "3pm": {
-      "total": 913,
-      "priced": 548
     },
     "td": {
       "total": 106,
@@ -98,13 +98,8 @@
       "priced": 1
     }
   },
-  "gateViolations": [
-    "Booster (slateAngle): Norman Powell edge miss at Ladbrokes",
-    "Booster (slateAngle): Kenrich Williams: not a starter (24+ min, 4/5 ESPN starts)",
-    "Booster (slateAngle): Norman Powell: forbidden 3+ ast (need 5+)"
-  ],
   "spotCheck": {
-    "ranAt": "2026-12-10T06:51:39.770Z",
+    "ranAt": "2026-12-10T07:23:00.405Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -114,7 +109,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+8.0 fc=40"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+10.8 fc=36"
       },
       "lac_beal": {
         "pass": true,
@@ -122,11 +117,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Landry Shamet Δ=2.0"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.0"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=2.9, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=3.1, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,

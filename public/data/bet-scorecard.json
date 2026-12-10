@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T07:03:38.715Z",
+  "generatedAt": "2026-12-10T07:23:26.027Z",
   "today": "2026-12-10",
   "windows": [
     {
@@ -380,7 +380,7 @@
       ]
     }
   ],
-  "bets": 23,
-  "draftBets": 5,
+  "bets": 183,
+  "draftBets": 6,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }

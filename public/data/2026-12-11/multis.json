@@ -54,6 +54,32 @@
       "cardTier": "radiant"
     },
     {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "legs": [
+        "5142620-pts-30",
+        "3059318-ast-7",
+        "3975-pts-30"
+      ],
+      "combinedProbability": 0.0296418,
+      "combinedFairPrice": 33.74,
+      "combinedTakeAt": 36.44,
+      "buildBookie": "Betr",
+      "buildBookieTotal": 39.52,
+      "bestBookie": "Betr",
+      "bestBookieTotal": 39.52,
+      "bookieTotals": {
+        "Ladbrokes": 31.57,
+        "Neds": 31.57,
+        "Betr": 39.52,
+        "Picklebet": 42.43,
+        "Bet Right": 40.56
+      },
+      "stakeUnits": 0.1,
+      "summary": "3 higher-rung angle legs slate-wide @ Betr"
+    },
+    {
       "type": "boostSgm",
       "label": "Best SGM",
       "legs": [
@@ -82,23 +108,21 @@
       "label": "Longshot",
       "legs": [
         "3062679-ast-8",
-        "4222252-reb-16",
+        "3032976-pts-15",
         "3059318-ast-8"
       ],
-      "combinedProbability": 0.017103289,
-      "combinedFairPrice": 58.47,
-      "combinedTakeAt": 63.15,
+      "combinedProbability": 0.023645100000000002,
+      "combinedFairPrice": 42.29,
+      "combinedTakeAt": 45.67,
       "buildBookie": "Sportsbet",
-      "buildBookieTotal": 208.86,
+      "buildBookieTotal": 164.61,
       "bestBookie": "Sportsbet",
-      "bestBookieTotal": 208.86,
+      "bestBookieTotal": 164.61,
       "bookieTotals": {
-        "Sportsbet": 208.86,
-        "TABtouch": 133.1,
-        "Ladbrokes": 91.08,
-        "Neds": 91.08,
-        "PointsBet": 172.5,
-        "Unibet": 133.1
+        "Sportsbet": 164.61,
+        "Ladbrokes": 82.98,
+        "Neds": 82.98,
+        "PointsBet": 155.25
       },
       "summary": "3 legs · EV-ranked @ Sportsbet",
       "cardTier": "bronze"
@@ -204,9 +228,10 @@
         },
         {
           "gameId": "401937116",
-          "status": "excluded",
-          "legs": [],
-          "excludedReason": "Not offered: MIN @ SAC"
+          "status": "included",
+          "legs": [
+            "5142620-pts-13"
+          ]
         },
         {
           "gameId": "401937117",
@@ -216,22 +241,11 @@
           ]
         }
       ],
-      "summary": "9 games @ PointsBet (6 games @ 1 leg — no clash-free pair)",
+      "summary": "10 games @ PointsBet (7 games @ 1 leg — no clash-free pair)",
       "cardTier": "diamond"
     }
   ],
   "notBuilt": [
-    {
-      "type": "booster",
-      "label": "Booster",
-      "variant": "slateAngle",
-      "reason": "Gate: Norman Powell edge miss at Ladbrokes; Kenrich Williams: not a starter (24+ min, 4/5 ESPN starts); Norman Powell: forbidden 3+ ast (need 5+) (legs: Kenrich Williams Over 3.5 reb, Norman Powell Over 2.5 ast, Stephen Curry Over 39.5 pts)",
-      "players": [
-        "Kenrich Williams",
-        "Norman Powell",
-        "Stephen Curry"
-      ]
-    },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
