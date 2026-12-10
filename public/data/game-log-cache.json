@@ -407,7 +407,7 @@
     "logs": []
   },
   "3195": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3195.png",
     "logs": [
       {
@@ -488,11 +488,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -509,11 +511,13 @@
         "fga": 7,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909949",
@@ -600,7 +604,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Mike Conley",
     "position": "G"
@@ -3956,7 +3960,7 @@
     "logs": []
   },
   "4251": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
     "logs": [
       {
@@ -4037,11 +4041,13 @@
         "fga": 13,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909330",
@@ -4058,11 +4064,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 6,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909315",
@@ -4079,11 +4087,13 @@
         "fga": 20,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910028",
@@ -4100,11 +4110,13 @@
         "fga": 21,
         "fta": 6,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -4121,11 +4133,13 @@
         "fga": 12,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909994",
@@ -4142,11 +4156,13 @@
         "fga": 13,
         "fta": 6,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -4163,11 +4179,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -4184,11 +4202,13 @@
         "fga": 22,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909949",
@@ -4205,11 +4225,13 @@
         "fga": 18,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -4226,11 +4248,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -4247,11 +4271,13 @@
         "fga": 18,
         "fta": 7,
         "turnovers": 6,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -4268,11 +4294,13 @@
         "fga": 14,
         "fta": 2,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -4289,11 +4317,13 @@
         "fga": 15,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -4310,11 +4340,13 @@
         "fga": 16,
         "fta": 3,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -4331,11 +4363,13 @@
         "fga": 14,
         "fta": 4,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -4352,14 +4386,16 @@
         "fga": 15,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Paul George",
     "position": "F"
@@ -4370,7 +4406,7 @@
     "logs": []
   },
   "6430": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6430.png",
     "logs": [],
     "version": 6,
@@ -4379,11 +4415,13 @@
     "position": "F"
   },
   "6440": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
     "logs": [],
-    "version": 5,
-    "teamId": "24"
+    "version": 6,
+    "teamId": "24",
+    "playerName": "Tobias Harris",
+    "position": "F"
   },
   "6442": {
     "fetchedAt": "2026-12-10T11:48:48.662Z",
@@ -4806,7 +4844,7 @@
     "position": "G"
   },
   "6450": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
     "logs": [
       {
@@ -5752,29 +5790,29 @@
     "position": "C"
   },
   "6578": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6578.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 11,
         "pts": 0,
         "reb": 2,
         "ast": 3,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 3,
+        "fg3a": 3,
         "fta": 2,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401910088",
@@ -5875,11 +5913,13 @@
         "fga": 2,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910045",
@@ -5896,11 +5936,13 @@
         "fga": 10,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -5917,11 +5959,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910022",
@@ -5938,11 +5982,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910004",
@@ -6001,11 +6047,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -6043,11 +6091,13 @@
         "fga": 8,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909944",
@@ -6064,11 +6114,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -6085,11 +6137,13 @@
         "fga": 7,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909933",
@@ -6127,11 +6181,13 @@
         "fga": 4,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909879",
@@ -6197,13 +6253,13 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Harrison Barnes",
     "position": "F"
   },
   "6580": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6580.png",
     "logs": [],
     "version": 6,
@@ -20922,7 +20978,7 @@
     "position": "F"
   },
   "3064560": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
     "logs": [
       {
@@ -20982,11 +21038,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -21066,11 +21124,13 @@
         "fga": 10,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -21108,11 +21168,13 @@
         "fga": 1,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910004",
@@ -21171,11 +21233,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -21234,11 +21298,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -21255,11 +21321,13 @@
         "fga": 2,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -21297,11 +21365,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
@@ -21402,14 +21472,16 @@
         "fga": 3,
         "fta": 5,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Luke Kornet",
     "position": "C"
@@ -21420,7 +21492,7 @@
     "logs": []
   },
   "3078576": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png",
     "logs": [
       {
@@ -21501,11 +21573,13 @@
         "fga": 12,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910052",
@@ -21522,11 +21596,13 @@
         "fga": 9,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -21543,11 +21619,13 @@
         "fga": 8,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909315",
@@ -21564,11 +21642,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -21585,11 +21665,13 @@
         "fga": 21,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -21606,11 +21688,13 @@
         "fga": 16,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909994",
@@ -21627,11 +21711,13 @@
         "fga": 12,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -21648,11 +21734,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909968",
@@ -21669,11 +21757,13 @@
         "fga": 15,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -21690,11 +21780,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -21711,11 +21803,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909288",
@@ -21732,11 +21826,13 @@
         "fga": 10,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -21753,11 +21849,13 @@
         "fga": 18,
         "fta": 9,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -21774,11 +21872,13 @@
         "fga": 12,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -21795,11 +21895,13 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -21816,11 +21918,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909877",
@@ -21837,11 +21941,13 @@
         "fga": 15,
         "fta": 5,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909870",
@@ -21858,11 +21964,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 6,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -21879,14 +21987,16 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Derrick White",
     "position": "G"
@@ -22193,7 +22303,7 @@
     "position": "C"
   },
   "3102531": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3102531.png",
     "logs": [],
     "version": 6,
@@ -26311,29 +26421,29 @@
     "position": "C"
   },
   "3134916": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3134916.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 11,
         "pts": 8,
         "reb": 1,
         "ast": 0,
         "threes": 2,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 3,
+        "fg3a": 2,
         "fta": 0,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401910088",
@@ -26413,11 +26523,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910045",
@@ -26455,11 +26567,14 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "pts",
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910022",
@@ -26501,7 +26616,10 @@
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -26672,7 +26790,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Jordan McLaughlin",
     "position": "G"
@@ -33615,7 +33733,7 @@
     "logs": []
   },
   "3907387": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3907387.png",
     "logs": [],
     "version": 6,
@@ -37950,7 +38068,7 @@
     "position": "G"
   },
   "3934673": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934673.png",
     "logs": [],
     "version": 6,
@@ -40607,7 +40725,7 @@
     "logs": []
   },
   "4065648": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
     "logs": [
       {
@@ -40688,11 +40806,13 @@
         "fga": 19,
         "fta": 10,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -40709,11 +40829,13 @@
         "fga": 18,
         "fta": 6,
         "turnovers": 5,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -40730,11 +40852,13 @@
         "fga": 22,
         "fta": 4,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909315",
@@ -40751,11 +40875,13 @@
         "fga": 25,
         "fta": 14,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -40772,11 +40898,13 @@
         "fga": 20,
         "fta": 8,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -40793,11 +40921,13 @@
         "fga": 22,
         "fta": 2,
         "turnovers": 6,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909994",
@@ -40814,11 +40944,13 @@
         "fga": 23,
         "fta": 5,
         "turnovers": 5,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -40835,11 +40967,13 @@
         "fga": 18,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909968",
@@ -40856,11 +40990,13 @@
         "fga": 21,
         "fta": 12,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -40877,11 +41013,13 @@
         "fga": 17,
         "fta": 2,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -40898,11 +41036,13 @@
         "fga": 18,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -40919,11 +41059,13 @@
         "fga": 16,
         "fta": 11,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -40940,11 +41082,13 @@
         "fga": 16,
         "fta": 8,
         "turnovers": 5,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -40961,11 +41105,13 @@
         "fga": 19,
         "fta": 17,
         "turnovers": 4,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909278",
@@ -40982,11 +41128,13 @@
         "fga": 20,
         "fta": 8,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -41003,11 +41151,13 @@
         "fga": 20,
         "fta": 22,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -41024,11 +41174,13 @@
         "fga": 17,
         "fta": 8,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -41045,20 +41197,22 @@
         "fga": 26,
         "fta": 5,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Jayson Tatum",
     "position": "F"
   },
   "4065654": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065654.png",
     "logs": [],
     "version": 6,
@@ -43446,7 +43600,7 @@
     "position": "G"
   },
   "4065804": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065804.png",
     "logs": [
       {
@@ -43548,11 +43702,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -43569,11 +43725,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909315",
@@ -43590,11 +43748,13 @@
         "fga": 4,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -43611,11 +43771,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -43632,11 +43794,13 @@
         "fga": 13,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -43653,11 +43817,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909994",
@@ -43674,11 +43840,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909989",
@@ -43716,11 +43884,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -43737,11 +43907,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -43758,11 +43930,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -43779,11 +43953,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909924",
@@ -43800,11 +43976,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -43821,11 +43999,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -43842,11 +44022,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -43863,11 +44045,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -43884,11 +44068,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -43905,11 +44091,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -43926,14 +44114,16 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Sam Hauser",
     "position": "F"
@@ -44688,29 +44878,29 @@
     "position": "F"
   },
   "4066259": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 32,
         "pts": 13,
         "reb": 4,
         "ast": 7,
         "threes": 2,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 8,
+        "fg3a": 2,
         "fta": 4,
         "turnovers": 2,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 1,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": true
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -44769,11 +44959,13 @@
         "fga": 21,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -44790,11 +44982,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -44811,11 +45005,13 @@
         "fga": 10,
         "fta": 3,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910027",
@@ -44832,11 +45028,13 @@
         "fga": 4,
         "fta": 3,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910022",
@@ -44853,11 +45051,13 @@
         "fga": 5,
         "fta": 6,
         "turnovers": 4,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910004",
@@ -44874,11 +45074,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -44895,11 +45097,13 @@
         "fga": 6,
         "fta": 5,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -44916,11 +45120,13 @@
         "fga": 17,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909958",
@@ -44937,11 +45143,13 @@
         "fga": 8,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -44958,11 +45166,13 @@
         "fga": 3,
         "fta": 6,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909295",
@@ -44979,11 +45189,13 @@
         "fga": 6,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909933",
@@ -45000,11 +45212,13 @@
         "fga": 10,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909917",
@@ -45021,11 +45235,13 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909901",
@@ -45042,11 +45258,13 @@
         "fga": 10,
         "fta": 7,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -45063,11 +45281,13 @@
         "fga": 12,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909879",
@@ -45084,11 +45304,13 @@
         "fga": 6,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -45105,11 +45327,13 @@
         "fga": 11,
         "fta": 7,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -45126,14 +45350,16 @@
         "fga": 11,
         "fta": 5,
         "turnovers": 5,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "De'Aaron Fox",
     "position": "G"
@@ -47334,7 +47560,7 @@
     "position": "F"
   },
   "4066354": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png",
     "logs": [
       {
@@ -47415,11 +47641,13 @@
         "fga": 10,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -47436,11 +47664,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -47457,11 +47687,13 @@
         "fga": 12,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909315",
@@ -47478,11 +47710,13 @@
         "fga": 14,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -47499,11 +47733,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -47520,11 +47756,13 @@
         "fga": 17,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -47541,11 +47779,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909994",
@@ -47562,11 +47802,13 @@
         "fga": 16,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909989",
@@ -47583,11 +47825,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909968",
@@ -47604,11 +47848,13 @@
         "fga": 13,
         "fta": 2,
         "turnovers": 5,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909961",
@@ -47625,11 +47871,13 @@
         "fga": 15,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -47646,11 +47894,13 @@
         "fga": 12,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -47667,11 +47917,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -47688,11 +47940,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909916",
@@ -47709,11 +47963,13 @@
         "fga": 7,
         "fta": 6,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -47730,11 +47986,13 @@
         "fga": 11,
         "fta": 1,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -47751,11 +48009,13 @@
         "fga": 17,
         "fta": 9,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -47772,11 +48032,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -47793,11 +48055,13 @@
         "fga": 16,
         "fta": 1,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909095",
@@ -47814,14 +48078,16 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Payton Pritchard",
     "position": "G"
@@ -55596,7 +55862,7 @@
     "position": "C"
   },
   "4277951": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277951.png",
     "logs": [
       {
@@ -55677,11 +55943,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -55698,11 +55966,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909315",
@@ -55719,11 +55989,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -55740,11 +56012,13 @@
         "fga": 5,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910028",
@@ -55761,11 +56035,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -55803,11 +56079,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -55908,11 +56186,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -55929,11 +56209,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -55950,11 +56232,13 @@
         "fga": 9,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -55971,11 +56255,13 @@
         "fga": 7,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -56062,7 +56348,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Luka Garza",
     "position": "C"
@@ -66122,7 +66408,7 @@
     "position": "G"
   },
   "4351852": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
     "logs": [
       {
@@ -66203,11 +66489,13 @@
         "fga": 2,
         "fta": 6,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -66224,11 +66512,13 @@
         "fga": 2,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909994",
@@ -66245,11 +66535,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -66308,11 +66600,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -66329,11 +66623,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -66350,11 +66646,13 @@
         "fga": 5,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -66371,11 +66669,13 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 7,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -66392,11 +66692,13 @@
         "fga": 2,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -66413,11 +66715,13 @@
         "fga": 4,
         "fta": 5,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909877",
@@ -66434,11 +66738,13 @@
         "fga": 4,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -66455,11 +66761,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -66476,14 +66784,16 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Mitchell Robinson",
     "position": "C"
@@ -67806,29 +68116,29 @@
     "position": "F"
   },
   "4395630": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 35,
         "pts": 16,
         "reb": 3,
         "ast": 5,
         "threes": 3,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 11,
+        "fg3a": 8,
         "fta": 1,
         "turnovers": 3,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 1,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": true
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -67887,11 +68197,13 @@
         "fga": 11,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -67908,11 +68220,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -67929,11 +68243,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909325",
@@ -67950,11 +68266,13 @@
         "fga": 16,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910045",
@@ -67971,11 +68289,13 @@
         "fga": 15,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -67992,11 +68312,13 @@
         "fga": 7,
         "fta": 5,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910022",
@@ -68013,11 +68335,13 @@
         "fga": 12,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910004",
@@ -68034,11 +68358,13 @@
         "fga": 10,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -68055,11 +68381,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -68076,11 +68404,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -68097,11 +68427,13 @@
         "fga": 8,
         "fta": 5,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909295",
@@ -68118,11 +68450,13 @@
         "fga": 10,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -68139,11 +68473,13 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -68160,11 +68496,13 @@
         "fga": 9,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909901",
@@ -68181,11 +68519,13 @@
         "fga": 6,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -68202,11 +68542,13 @@
         "fga": 18,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -68223,11 +68565,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909858",
@@ -68244,11 +68588,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -68265,14 +68611,16 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 5,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Devin Vassell",
     "position": "G"
@@ -69688,29 +70036,29 @@
     "position": "G"
   },
   "4395723": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395723.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 16,
         "pts": 6,
         "reb": 2,
         "ast": 1,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 8,
+        "fg3a": 2,
         "fta": 2,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -69769,11 +70117,13 @@
         "fga": 11,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910052",
@@ -69790,11 +70140,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -69811,11 +70163,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909325",
@@ -69832,11 +70186,13 @@
         "fga": 3,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910045",
@@ -69853,11 +70209,13 @@
         "fga": 10,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -69874,11 +70232,13 @@
         "fga": 8,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910022",
@@ -69895,11 +70255,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910004",
@@ -69916,11 +70278,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -69937,11 +70301,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -69958,11 +70324,13 @@
         "fga": 11,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -69979,11 +70347,13 @@
         "fga": 6,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909958",
@@ -70000,11 +70370,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -70021,11 +70393,13 @@
         "fga": 10,
         "fta": 4,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -70042,11 +70416,13 @@
         "fga": 3,
         "fta": 3,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -70063,11 +70439,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -70084,11 +70462,13 @@
         "fga": 12,
         "fta": 6,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
@@ -70105,11 +70485,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -70126,11 +70508,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -70147,11 +70531,13 @@
         "fga": 11,
         "fta": 5,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -70168,11 +70554,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -70189,14 +70577,16 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Keldon Johnson",
     "position": "F"
@@ -71157,7 +71547,7 @@
     "position": "G"
   },
   "4396818": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4396818.png",
     "logs": [],
     "version": 6,
@@ -75177,7 +75567,7 @@
     "position": "C"
   },
   "4397114": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
     "logs": [],
     "version": 6,
@@ -75744,7 +76134,7 @@
     "position": "F"
   },
   "4397140": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png",
     "logs": [
       {
@@ -76995,7 +77385,7 @@
     "position": "F"
   },
   "4397251": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397251.png",
     "logs": [
       {
@@ -77293,13 +77683,13 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Ron Harper Jr.",
     "position": "G"
   },
   "4397424": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
     "logs": [
       {
@@ -77380,11 +77770,13 @@
         "fga": 8,
         "fta": 3,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -77401,11 +77793,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -77422,11 +77816,13 @@
         "fga": 8,
         "fta": 6,
         "turnovers": 7,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909315",
@@ -77443,11 +77839,13 @@
         "fga": 11,
         "fta": 3,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910035",
@@ -77464,11 +77862,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -77485,11 +77885,13 @@
         "fga": 9,
         "fta": 10,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -77506,11 +77908,13 @@
         "fga": 14,
         "fta": 1,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -77527,11 +77931,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909968",
@@ -77548,11 +77954,13 @@
         "fga": 4,
         "fta": 8,
         "turnovers": 5,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -77569,11 +77977,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -77590,11 +78000,13 @@
         "fga": 11,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909288",
@@ -77611,11 +78023,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -77632,11 +78046,13 @@
         "fga": 8,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -77653,11 +78069,13 @@
         "fga": 7,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -77674,11 +78092,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909278",
@@ -77695,11 +78115,13 @@
         "fga": 5,
         "fta": 10,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -77716,11 +78138,13 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -77737,11 +78161,13 @@
         "fga": 5,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -77758,14 +78184,16 @@
         "fga": 8,
         "fta": 9,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Neemias Queta",
     "position": "C"
@@ -80304,7 +80732,7 @@
     "position": "G"
   },
   "4411057": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4411057.png",
     "logs": [],
     "version": 6,
@@ -83337,7 +83765,7 @@
     "position": "F"
   },
   "4431695": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431695.png",
     "logs": [],
     "version": 6,
@@ -85190,7 +85618,7 @@
     "position": "G"
   },
   "4431786": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431786.png",
     "logs": [
       {
@@ -87951,7 +88379,7 @@
     "position": "F"
   },
   "4432171": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
     "logs": [],
     "version": 6,
@@ -90311,7 +90739,7 @@
     "position": "F"
   },
   "4432573": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432573.png",
     "logs": [
       {
@@ -90794,7 +91222,7 @@
     "position": "G"
   },
   "4432586": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432586.png",
     "logs": [
       {
@@ -95478,7 +95906,7 @@
     "position": "F"
   },
   "4433076": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433076.png",
     "logs": [
       {
@@ -98222,7 +98650,7 @@
     "position": "C"
   },
   "4433188": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433188.png",
     "logs": [
       {
@@ -98268,7 +98696,7 @@
         "q1Ast": 0
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Devin Carter",
     "position": "G"
@@ -100763,7 +101191,7 @@
     "version": 5
   },
   "4433599": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433599.png",
     "logs": [],
     "version": 6,
@@ -100908,7 +101336,7 @@
     "position": "F"
   },
   "4433618": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433618.png",
     "logs": [
       {
@@ -100939,7 +101367,7 @@
     "position": "F"
   },
   "4433621": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
     "logs": [
       {
@@ -105347,29 +105775,29 @@
     "logs": []
   },
   "4592479": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4592479.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 32,
         "pts": 6,
         "reb": 7,
         "ast": 2,
         "threes": 2,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 10,
+        "fg3a": 9,
         "fta": 0,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 1,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -105395,7 +105823,7 @@
       {
         "gameId": "401910088",
         "minutes": 28,
-        "pts": 0,
+        "pts": null,
         "reb": 5,
         "ast": 2,
         "threes": 0,
@@ -105411,7 +105839,10 @@
         "source": "espn",
         "q1Pts": 0,
         "q1Reb": 4,
-        "q1Ast": 0
+        "q1Ast": 0,
+        "suspectStats": [
+          "pts"
+        ]
       },
       {
         "gameId": "401910066",
@@ -105428,11 +105859,13 @@
         "fga": 14,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910052",
@@ -105449,11 +105882,13 @@
         "fga": 9,
         "fta": 3,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -105470,11 +105905,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909325",
@@ -105491,11 +105928,13 @@
         "fga": 12,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910045",
@@ -105512,11 +105951,13 @@
         "fga": 14,
         "fta": 3,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -105533,11 +105974,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910022",
@@ -105554,11 +105997,13 @@
         "fga": 14,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910004",
@@ -105575,11 +106020,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -105596,11 +106043,13 @@
         "fga": 6,
         "fta": 1,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -105617,11 +106066,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -105638,11 +106089,13 @@
         "fga": 7,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909958",
@@ -105659,11 +106112,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -105680,11 +106135,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -105701,17 +106158,19 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
         "date": "2026-11-05",
         "minutes": 21,
-        "pts": 0,
+        "pts": null,
         "reb": 4,
         "ast": 3,
         "threes": 0,
@@ -105722,11 +106181,14 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "pts",
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -105743,11 +106205,13 @@
         "fga": 5,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
@@ -105764,11 +106228,13 @@
         "fga": 7,
         "fta": 3,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -105785,11 +106251,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -105806,11 +106274,13 @@
         "fga": 14,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909858",
@@ -105827,11 +106297,13 @@
         "fga": 8,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -105848,14 +106320,16 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Julian Champagnie",
     "position": "F"
@@ -108731,7 +109205,7 @@
     "position": "F"
   },
   "4593049": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4593049.png",
     "logs": [],
     "version": 6,
@@ -109106,7 +109580,7 @@
     "position": "G"
   },
   "4593841": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4593841.png",
     "logs": [
       {
@@ -109187,11 +109661,13 @@
         "fga": 10,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -109208,11 +109684,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -109250,11 +109728,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910035",
@@ -109271,11 +109751,13 @@
         "fga": 2,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -109292,11 +109774,13 @@
         "fga": 11,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -109355,11 +109839,13 @@
         "fga": 6,
         "fta": 4,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909968",
@@ -109376,11 +109862,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -109397,11 +109885,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -109418,11 +109908,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909288",
@@ -109439,11 +109931,13 @@
         "fga": 2,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -109460,11 +109954,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909916",
@@ -109481,11 +109977,13 @@
         "fga": 9,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -109502,11 +110000,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909278",
@@ -109523,11 +110023,13 @@
         "fga": 3,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909877",
@@ -109544,11 +110046,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -109565,11 +110069,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -109593,7 +110099,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Baylor Scheierman",
     "position": "G"
@@ -112850,7 +113356,7 @@
     "position": "G"
   },
   "4606840": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4606840.png",
     "logs": [],
     "version": 6,
@@ -114182,7 +114688,7 @@
     "logs": []
   },
   "4683688": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683688.png",
     "logs": [],
     "version": 6,
@@ -114191,7 +114697,7 @@
     "position": "C"
   },
   "4683689": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png",
     "logs": [
       {
@@ -114272,11 +114778,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909315",
@@ -114377,11 +114885,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909989",
@@ -114398,11 +114908,13 @@
         "fga": 9,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909968",
@@ -114419,11 +114931,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909961",
@@ -114440,11 +114954,13 @@
         "fga": 7,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909949",
@@ -114482,11 +114998,13 @@
         "fga": 4,
         "fta": 1,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909924",
@@ -114587,11 +115105,13 @@
         "fga": 8,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909870",
@@ -114608,11 +115128,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -114629,14 +115151,16 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Jordan Walsh",
     "position": "G"
@@ -114715,7 +115239,7 @@
     "position": "G"
   },
   "4683730": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683730.png",
     "logs": [
       {
@@ -114746,7 +115270,7 @@
     "position": "G"
   },
   "4683736": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683736.png",
     "logs": [
       {
@@ -117021,7 +117545,7 @@
     "logs": []
   },
   "4683860": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683860.png",
     "logs": [],
     "version": 6,
@@ -117318,7 +117842,7 @@
     "position": "G"
   },
   "4683935": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683935.png",
     "logs": [
       {
@@ -117635,7 +118159,7 @@
     "position": "F"
   },
   "4684269": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684269.png",
     "logs": [],
     "version": 6,
@@ -118166,7 +118690,7 @@
     "teamId": "1"
   },
   "4684682": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684682.png",
     "logs": [
       {
@@ -120232,7 +120756,7 @@
     "logs": []
   },
   "4697268": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4697268.png",
     "logs": [],
     "version": 6,
@@ -120714,7 +121238,7 @@
     "position": "F"
   },
   "4700818": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4700818.png",
     "logs": [],
     "version": 6,
@@ -121232,7 +121756,7 @@
     "position": "C"
   },
   "4701225": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701225.png",
     "logs": [
       {
@@ -121714,7 +122238,7 @@
     "position": "F"
   },
   "4701232": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701232.png",
     "logs": [],
     "version": 6,
@@ -122081,7 +122605,7 @@
     "logs": []
   },
   "4702099": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702099.png",
     "logs": [
       {
@@ -124768,11 +125292,13 @@
     "position": "F"
   },
   "4702745": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702745.png",
     "logs": [],
-    "version": 5,
-    "teamId": "2"
+    "version": 6,
+    "teamId": "2",
+    "playerName": "Amari Williams",
+    "position": "F"
   },
   "4702785": {
     "fetchedAt": "2026-11-25T06:47:42.382Z",
@@ -124780,7 +125306,7 @@
     "logs": []
   },
   "4702972": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702972.png",
     "logs": [
       {
@@ -125762,7 +126288,7 @@
     "position": "G"
   },
   "4709131": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4709131.png",
     "logs": [],
     "version": 6,
@@ -127848,7 +128374,7 @@
     "position": "G"
   },
   "4712862": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
     "logs": [
       {
@@ -128418,29 +128944,29 @@
     "position": "F"
   },
   "4713010": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4713010.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 1,
         "pts": 0,
         "reb": 2,
         "ast": 0,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 1,
+        "fg3a": 0,
         "fta": 0,
         "turnovers": 1,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401910045",
@@ -128548,7 +129074,7 @@
         "q1Ast": 0
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "David Jones Garcia",
     "position": "F"
@@ -128921,7 +129447,7 @@
     "position": "G"
   },
   "4837356": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4837356.png",
     "logs": [
       {
@@ -128994,7 +129520,7 @@
     "position": "G"
   },
   "4838721": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4838721.png",
     "logs": [
       {
@@ -129266,29 +129792,29 @@
     "position": "G"
   },
   "4845367": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 32,
         "pts": 20,
         "reb": 4,
         "ast": 4,
         "threes": 2,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 12,
+        "fg3a": 6,
         "fta": 11,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": true
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -129326,11 +129852,13 @@
         "fga": 22,
         "fta": 3,
         "turnovers": 4,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
@@ -129347,11 +129875,13 @@
         "fga": 11,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -129368,11 +129898,13 @@
         "fga": 15,
         "fta": 3,
         "turnovers": 6,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909325",
@@ -129389,11 +129921,13 @@
         "fga": 18,
         "fta": 6,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910045",
@@ -129410,11 +129944,13 @@
         "fga": 23,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -129431,11 +129967,13 @@
         "fga": 12,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910022",
@@ -129452,11 +129990,13 @@
         "fga": 12,
         "fta": 5,
         "turnovers": 8,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910004",
@@ -129473,11 +130013,13 @@
         "fga": 11,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -129494,11 +130036,13 @@
         "fga": 11,
         "fta": 9,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -129515,11 +130059,13 @@
         "fga": 18,
         "fta": 3,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -129536,11 +130082,13 @@
         "fga": 13,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909958",
@@ -129557,11 +130105,13 @@
         "fga": 9,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -129578,11 +130128,13 @@
         "fga": 12,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 6,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -129599,11 +130151,13 @@
         "fga": 13,
         "fta": 5,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -129620,11 +130174,13 @@
         "fga": 20,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -129641,17 +130197,19 @@
         "fga": 16,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
         "date": "2026-11-01",
         "minutes": 22,
-        "pts": 0,
+        "pts": null,
         "reb": 5,
         "ast": 4,
         "threes": 0,
@@ -129662,11 +130220,14 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "pts",
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -129683,11 +130244,13 @@
         "fga": 13,
         "fta": 2,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -129704,11 +130267,13 @@
         "fga": 11,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -129725,11 +130290,13 @@
         "fga": 18,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -129746,14 +130313,16 @@
         "fga": 15,
         "fta": 1,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Stephon Castle",
     "position": "G"
@@ -131705,7 +132274,7 @@
     "position": "F"
   },
   "4870564": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4870564.png",
     "logs": [
       {
@@ -131736,7 +132305,7 @@
     "position": "F"
   },
   "4871141": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4871141.png",
     "logs": [],
     "version": 6,
@@ -136171,7 +136740,7 @@
     "position": "F"
   },
   "4897943": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4897943.png",
     "logs": [
       {
@@ -136450,7 +137019,7 @@
     "logs": []
   },
   "4898371": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4898371.png",
     "logs": [
       {
@@ -137487,7 +138056,7 @@
     "logs": []
   },
   "4914336": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4914336.png",
     "logs": [],
     "version": 6,
@@ -138306,7 +138875,7 @@
     "position": "F"
   },
   "4997530": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997530.png",
     "logs": [
       {
@@ -138793,7 +139362,7 @@
     "position": "F"
   },
   "4997537": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997537.png",
     "logs": [],
     "version": 6,
@@ -139747,29 +140316,29 @@
     "position": "G"
   },
   "5037871": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 8,
         "pts": 5,
         "reb": 1,
         "ast": 0,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 3,
+        "fg3a": 1,
         "fta": 1,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 1,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": true
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -139828,11 +140397,13 @@
         "fga": 15,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909333",
@@ -139849,11 +140420,13 @@
         "fga": 11,
         "fta": 2,
         "turnovers": 4,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910004",
@@ -139870,11 +140443,13 @@
         "fga": 14,
         "fta": 5,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -139891,11 +140466,13 @@
         "fga": 23,
         "fta": 5,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -139912,11 +140489,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909969",
@@ -139933,11 +140512,13 @@
         "fga": 18,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909958",
@@ -139954,11 +140535,13 @@
         "fga": 10,
         "fta": 5,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -139975,11 +140558,13 @@
         "fga": 13,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -139996,11 +140581,13 @@
         "fga": 10,
         "fta": 9,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -140017,11 +140604,13 @@
         "fga": 15,
         "fta": 2,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -140038,11 +140627,13 @@
         "fga": 10,
         "fta": 5,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
@@ -140059,11 +140650,13 @@
         "fga": 17,
         "fta": 6,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909890",
@@ -140080,11 +140673,13 @@
         "fga": 17,
         "fta": 3,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -140101,11 +140696,13 @@
         "fga": 7,
         "fta": 1,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -140122,11 +140719,13 @@
         "fga": 18,
         "fta": 1,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -140143,14 +140742,16 @@
         "fga": 15,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Dylan Harper",
     "position": "G"
@@ -140271,7 +140872,7 @@
     "position": "G"
   },
   "5037878": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5037878.png",
     "logs": [],
     "version": 6,
@@ -143320,29 +143921,29 @@
     "position": "G"
   },
   "5061568": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061568.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 17,
         "pts": 0,
         "reb": 2,
         "ast": 1,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 1,
+        "fg3a": 1,
         "fta": 0,
         "turnovers": 0,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 0,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -143401,11 +144002,13 @@
         "fga": 7,
         "fta": 2,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910052",
@@ -143422,11 +144025,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -143506,11 +144111,13 @@
         "fga": 8,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401910022",
@@ -143590,11 +144197,13 @@
         "fga": 10,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909969",
@@ -143611,11 +144220,13 @@
         "fga": 7,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909958",
@@ -143653,11 +144264,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -143758,11 +144371,13 @@
         "fga": 2,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -143807,13 +144422,13 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Carter Bryant",
     "position": "F"
   },
   "5061575": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
     "logs": [
       {
@@ -144300,7 +144915,7 @@
     "position": "C"
   },
   "5061603": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061603.png",
     "logs": [],
     "version": 6,
@@ -146959,11 +147574,13 @@
     "position": "G"
   },
   "5101845": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
     "logs": [],
-    "version": 5,
-    "teamId": "24"
+    "version": 6,
+    "teamId": "24",
+    "playerName": "Jayden Quaintance",
+    "position": "F"
   },
   "5104155": {
     "fetchedAt": "2026-12-10T11:48:48.662Z",
@@ -147477,29 +148094,29 @@
     "position": "G"
   },
   "5104157": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 35,
         "pts": 35,
         "reb": 14,
         "ast": 1,
         "threes": 4,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 24,
+        "fg3a": 9,
         "fta": 11,
         "turnovers": 4,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 3,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": true
+        "q1Ast": 0
       },
       {
         "gameId": "401909451",
@@ -147558,11 +148175,13 @@
         "fga": 23,
         "fta": 15,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909333",
@@ -147579,11 +148198,13 @@
         "fga": 25,
         "fta": 8,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909325",
@@ -147600,11 +148221,13 @@
         "fga": 30,
         "fta": 10,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910027",
@@ -147621,11 +148244,13 @@
         "fga": 29,
         "fta": 6,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910022",
@@ -147642,11 +148267,13 @@
         "fga": 26,
         "fta": 4,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910004",
@@ -147663,11 +148290,13 @@
         "fga": 23,
         "fta": 2,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909988",
@@ -147684,11 +148313,13 @@
         "fga": 21,
         "fta": 3,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909302",
@@ -147705,11 +148336,13 @@
         "fga": 11,
         "fta": 3,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909969",
@@ -147726,11 +148359,13 @@
         "fga": 18,
         "fta": 5,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909958",
@@ -147747,11 +148382,13 @@
         "fga": 19,
         "fta": 10,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909944",
@@ -147768,11 +148405,13 @@
         "fga": 13,
         "fta": 9,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909295",
@@ -147789,11 +148428,13 @@
         "fga": 18,
         "fta": 9,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 5,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909933",
@@ -147810,11 +148451,13 @@
         "fga": 28,
         "fta": 23,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 9,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909917",
@@ -147831,11 +148474,13 @@
         "fga": 15,
         "fta": 3,
         "turnovers": 5,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909901",
@@ -147852,11 +148497,13 @@
         "fga": 34,
         "fta": 9,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909890",
@@ -147873,11 +148520,13 @@
         "fga": 25,
         "fta": 4,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909879",
@@ -147894,11 +148543,13 @@
         "fga": 21,
         "fta": 1,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909858",
@@ -147915,11 +148566,13 @@
         "fga": 18,
         "fta": 5,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 3,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909096",
@@ -147936,20 +148589,22 @@
         "fga": 21,
         "fta": 8,
         "turnovers": 2,
-        "q1Pts": 0,
         "q1Reb": 4,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Victor Wembanyama",
     "position": "F"
   },
   "5105337": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105337.png",
     "logs": [
       {
@@ -147974,7 +148629,7 @@
         "q1Ast": 0
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Maliq Brown",
     "position": "F"
@@ -148249,7 +148904,7 @@
     "position": "F"
   },
   "5105553": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105553.png",
     "logs": [],
     "version": 6,
@@ -149517,7 +150172,7 @@
     "position": "C"
   },
   "5105626": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105626.png",
     "logs": [
       {
@@ -150290,29 +150945,29 @@
     "position": "G"
   },
   "5105809": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105809.png",
     "logs": [
       {
         "gameId": "401937080",
-        "date": "2026-12-09",
         "minutes": 11,
         "pts": 0,
         "reb": 6,
         "ast": 0,
         "threes": 0,
+        "date": "2026-12-09T02:30:00.000+00:00",
         "teamId": "24",
         "opponent": "Memphis Grizzlies",
         "opponentTeamId": "29",
         "isHome": false,
         "fga": 3,
+        "fg3a": 0,
         "fta": 0,
         "turnovers": 2,
+        "source": "espn",
         "q1Pts": 0,
         "q1Reb": 3,
-        "q1Ast": 0,
-        "source": "boxscore",
-        "started": false
+        "q1Ast": 0
       },
       {
         "gameId": "401910066",
@@ -150567,7 +151222,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Tarris Reed Jr.",
     "position": "C"
@@ -153658,7 +154313,7 @@
     "position": "G"
   },
   "5106261": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106261.png",
     "logs": [
       {
@@ -154056,7 +154711,7 @@
     "position": "F"
   },
   "5106268": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106268.png",
     "logs": [],
     "version": 6,
@@ -154109,7 +154764,7 @@
     ]
   },
   "5106283": {
-    "fetchedAt": "2026-12-09T08:00:51.173Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106283.png",
     "logs": [
       {
@@ -154134,13 +154789,13 @@
         "q1Ast": 0
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Dillon Mitchell",
     "position": "F"
   },
   "5106708": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106708.png",
     "logs": [],
     "version": 6,
@@ -155486,7 +156141,7 @@
     "position": "G"
   },
   "5107251": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107251.png",
     "logs": [],
     "version": 6,
@@ -155731,7 +156386,7 @@
     "position": "F"
   },
   "5107968": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107968.png",
     "logs": [
       {
@@ -155819,7 +156474,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "24",
     "playerName": "Ja'Kobi Gillespie",
     "position": "G"
@@ -156653,7 +157308,7 @@
     "position": "G"
   },
   "5114350": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5114350.png",
     "logs": [],
     "version": 6,
@@ -157684,7 +158339,7 @@
     "position": "G"
   },
   "5142621": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5142621.png",
     "logs": [
       {
@@ -157898,7 +158553,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Chris Cenac Jr.",
     "position": "F"
@@ -159345,7 +160000,7 @@
     "position": "G"
   },
   "5148538": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
     "logs": [],
     "version": 6,
@@ -160257,7 +160912,7 @@
     "position": "F"
   },
   "5157066": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5157066.png",
     "logs": [],
     "version": 6,
@@ -160266,7 +160921,7 @@
     "position": "G"
   },
   "5157587": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5157587.png",
     "logs": [
       {
@@ -163185,7 +163840,7 @@
     "position": "G"
   },
   "5175647": {
-    "fetchedAt": "2026-12-09T04:08:00.520Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5175647.png",
     "logs": [
       {
@@ -163266,17 +163921,19 @@
         "fga": 3,
         "fta": 2,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910052",
         "date": "2026-11-29",
         "minutes": 17,
-        "pts": 0,
+        "pts": null,
         "reb": 0,
         "ast": 1,
         "threes": 0,
@@ -163287,11 +163944,14 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 3,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "pts",
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909330",
@@ -163308,11 +163968,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909315",
@@ -163350,11 +164012,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 0,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910028",
@@ -163371,11 +164035,13 @@
         "fga": 4,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401910015",
@@ -163392,11 +164058,13 @@
         "fga": 5,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
         "q1Reb": 1,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909994",
@@ -163434,11 +164102,13 @@
         "fga": 6,
         "fta": 2,
         "turnovers": 4,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909968",
@@ -163476,11 +164146,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909949",
@@ -163518,11 +164190,13 @@
         "fga": 5,
         "fta": 4,
         "turnovers": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
       },
       {
         "gameId": "401909924",
@@ -163560,11 +164234,13 @@
         "fga": 6,
         "fta": 0,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": true
+        "started": true,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909903",
@@ -163644,11 +164320,13 @@
         "fga": 6,
         "fta": 6,
         "turnovers": 0,
-        "q1Pts": 0,
         "q1Reb": 2,
         "q1Ast": 0,
         "source": "boxscore",
-        "started": false
+        "started": false,
+        "suspectStats": [
+          "q1pts"
+        ]
       },
       {
         "gameId": "401909095",
@@ -163672,7 +164350,7 @@
         "started": false
       }
     ],
-    "version": 5,
+    "version": 6,
     "teamId": "2",
     "playerName": "Hugo Gonzalez",
     "position": "G"
@@ -164190,7 +164868,7 @@
     "position": "F"
   },
   "5176517": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5176517.png",
     "logs": [],
     "version": 6,
@@ -165954,7 +166632,7 @@
     "position": "F"
   },
   "5214637": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5214637.png",
     "logs": [],
     "version": 6,
@@ -166394,7 +167072,7 @@
     "position": "G"
   },
   "5214989": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5214989.png",
     "logs": [
       {
@@ -168877,7 +169555,7 @@
     "position": "F"
   },
   "5242502": {
-    "fetchedAt": "2026-12-10T11:48:48.662Z",
+    "fetchedAt": "2026-12-10T13:02:53.834Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5242502.png",
     "logs": [
       {

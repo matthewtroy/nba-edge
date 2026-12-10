@@ -1,0 +1,104 @@
+{
+  "lastUpdated": "2026-12-10T13:04:33.819Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 1,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Julian Champagnie q1pts 3+: last-10 Q1 0% vs model 31%"
+  ],
+  "modelSanityChecked": 21,
+  "modelSanityFailures": 0,
+  "formGuardExcludedCount": 62,
+  "gameOddsPriceAge": {
+    "401909456": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-12",
+  "whatChanged": [],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_08_00AM.pdf",
+    "reportTime": "2026-12-10T13:00:00.000Z",
+    "rowsParsed": 108,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "reb": {
+      "total": 77,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 51,
+      "priced": 0
+    },
+    "pts": {
+      "total": 60,
+      "priced": 0
+    },
+    "ast": {
+      "total": 29,
+      "priced": 0
+    },
+    "dd": {
+      "total": 3,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 14,
+      "priced": 0
+    },
+    "td": {
+      "total": 1,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-10T13:04:33.829Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
