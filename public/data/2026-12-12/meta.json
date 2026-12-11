@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2026-12-11T06:38:18.227Z",
+  "lastUpdated": "2026-12-11T06:49:59.833Z",
+  "oddsLastPulled": "2026-12-11T06:46:55.362Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -16,54 +17,59 @@
   ],
   "modelSanityChecked": 19,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 40,
+  "formGuardExcludedCount": 79,
   "gameOddsPriceAge": {
-    "401909456": "Prices from 4:33 pm"
+    "401909456": "Prices from 5:46 pm"
   },
   "slateTipDate": "2026-12-12",
   "whatChanged": [
     "Keldon Johnson out → Victor Wembanyama +2.0 pts",
     "Luke Kornet out → Devin Vassell +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_45AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_30AM.pdf",
-    "reportTime": "2026-12-11T06:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_45AM.pdf",
+    "reportTime": "2026-12-11T06:45:00.000Z",
     "rowsParsed": 6,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 59,
-      "priced": 0
+      "total": 197,
+      "priced": 184
     },
     "reb": {
-      "total": 55,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 47,
-      "priced": 0
-    },
-    "dd": {
-      "total": 3,
-      "priced": 0
+      "total": 111,
+      "priced": 85
     },
     "ast": {
-      "total": 27,
-      "priced": 0
+      "total": 64,
+      "priced": 58
+    },
+    "3pm": {
+      "total": 50,
+      "priced": 37
     },
     "q1reb": {
       "total": 14,
       "priced": 0
     },
+    "dd": {
+      "total": 3,
+      "priced": 3
+    },
     "td": {
       "total": 1,
-      "priced": 0
+      "priced": 1
     }
   },
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-11T06:38:18.246Z",
+    "ranAt": "2026-12-11T06:49:59.877Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {

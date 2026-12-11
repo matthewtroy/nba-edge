@@ -514,6 +514,20 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
+    "teammateEffects": [
+      {
+        "playerId": "4594268",
+        "playerName": "Anthony Edwards",
+        "stat": "pts",
+        "delta": 4.1
+      },
+      {
+        "playerId": "4432247",
+        "playerName": "Jaylen Clark",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ],
     "firstObservedAt": "2026-12-10T01:21:00.000Z",
     "statusChangedAt": "2026-12-10T01:21:00.000Z"
   },
@@ -791,6 +805,14 @@
     "updatedAt": "2026-12-10T22:32Z",
     "adminFlags": [
       "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
+        "stat": "pts",
+        "delta": 0.9
+      }
     ],
     "firstObservedAt": "2026-12-10T22:32:00.000Z",
     "statusChangedAt": "2026-12-10T22:32:00.000Z"
