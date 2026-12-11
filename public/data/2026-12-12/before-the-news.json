@@ -1,38 +1,5 @@
 [
   {
-    "playerId": "5104157",
-    "playerName": "Victor Wembanyama",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5037871",
-        "playerName": "Dylan Harper",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Wembanyama sits: Dylan Harper 18.9 pts/game, 30 min"
-      },
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Wembanyama sits: Stephon Castle 17.3 pts/game, 31 min"
-      },
-      {
-        "playerId": "4066259",
-        "playerName": "De'Aaron Fox",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Wembanyama sits: De'Aaron Fox 12.7 pts/game, 30 min"
-      }
-    ]
-  },
-  {
     "playerId": "5037871",
     "playerName": "Dylan Harper",
     "teamId": "24",
@@ -62,6 +29,39 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If Harper sits: De'Aaron Fox 12.7 pts/game, 30 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5104157",
+    "playerName": "Victor Wembanyama",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Wembanyama sits: Dylan Harper 18.9 pts/game, 30 min"
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Wembanyama sits: Stephon Castle 17.3 pts/game, 31 min"
+      },
+      {
+        "playerId": "4066259",
+        "playerName": "De'Aaron Fox",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Wembanyama sits: De'Aaron Fox 12.7 pts/game, 30 min"
       }
     ]
   }

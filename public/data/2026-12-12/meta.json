@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T05:50:43.940Z",
+  "lastUpdated": "2026-12-11T06:06:54.508Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -16,7 +16,7 @@
   ],
   "modelSanityChecked": 19,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 42,
+  "formGuardExcludedCount": 40,
   "gameOddsPriceAge": {
     "401909456": "Prices from 4:33 pm"
   },
@@ -25,36 +25,36 @@
     "Keldon Johnson out → Victor Wembanyama +2.0 pts",
     "Luke Kornet out → Devin Vassell +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_45AM.pdf",
-    "reportTime": "2026-12-11T05:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_01_00AM.pdf",
+    "reportTime": "2026-12-11T06:00:00.000Z",
     "rowsParsed": 6,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
-    "pts": {
-      "total": 59,
+    "reb": {
+      "total": 55,
       "priced": 0
     },
-    "reb": {
-      "total": 56,
+    "3pm": {
+      "total": 47,
+      "priced": 0
+    },
+    "pts": {
+      "total": 59,
       "priced": 0
     },
     "ast": {
       "total": 27,
       "priced": 0
     },
-    "3pm": {
-      "total": 48,
+    "dd": {
+      "total": 3,
       "priced": 0
     },
     "q1reb": {
       "total": 14,
-      "priced": 0
-    },
-    "dd": {
-      "total": 3,
       "priced": 0
     },
     "td": {
@@ -63,7 +63,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T05:50:43.953Z",
+    "ranAt": "2026-12-11T06:06:54.528Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
