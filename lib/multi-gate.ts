@@ -245,8 +245,16 @@ function checkTypeRules(
         `Main Play: ${legs.length} legs (need at least ${PLAYBOOK_MAIN_LEGS_MIN})`
       );
     }
-    const smallSlate = slateSize != null && slateSize > 0 && slateSize <= 2;
-    if (!smallSlate) {
+    const singleGame = slateSize === 1;
+    const twoGame = slateSize === 2;
+    if (singleGame) {
+      for (const [team, n] of perTeam) {
+        if (n > 2) {
+          issues.push(`Main Play: more than 2 legs from ${team}`);
+          break;
+        }
+      }
+    } else if (!twoGame) {
       for (const [team, n] of perTeam) {
         if (n > 1) {
           issues.push(`Main Play: more than 1 leg from ${team}`);
@@ -254,9 +262,12 @@ function checkTypeRules(
         }
       }
     }
+    const maxLegsPerGame = singleGame ? 3 : 2;
     for (const group of perGame.values()) {
-      if (group.length > 2) {
-        issues.push(`Main Play: more than 2 legs from one game`);
+      if (group.length > maxLegsPerGame) {
+        issues.push(
+          `Main Play: more than ${maxLegsPerGame} legs from one game`
+        );
         break;
       }
       for (let i = 0; i < group.length; i++) {
@@ -424,12 +435,30 @@ function checkTypeRules(
       issues.push("Longshot: leg missing supportive reason");
     }
     const byGame = new Map<string, number>();
+    const byTeam = new Map<string, number>();
     for (const l of legs) {
       byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
+      byTeam.set(l.team, (byTeam.get(l.team) ?? 0) + 1);
     }
+    const maxPerGame = slateSize === 1 ? 3 : 2;
     for (const [gid, n] of byGame) {
-      if (n > 2) {
-        issues.push(`Longshot: game ${gid} has ${n} legs (max 2)`);
+      if (n > maxPerGame) {
+        issues.push(`Longshot: game ${gid} has ${n} legs (max ${maxPerGame})`);
+      }
+    }
+    if (slateSize === 1) {
+      for (const [team, n] of byTeam) {
+        if (n > 2) {
+          issues.push(`Longshot: more than 2 legs from ${team}`);
+          break;
+        }
+      }
+      for (let i = 0; i < legs.length; i++) {
+        for (let j = i + 1; j < legs.length; j++) {
+          if (sameGameLegsCompete(legs[i]!, legs[j]!)) {
+            issues.push("Longshot: competing same-game legs");
+          }
+        }
       }
     }
   }

@@ -15,7 +15,7 @@ Templates the app shows on legs, cards, the leg sheet, Injuries beneficiaries, a
 - **Reason order:** absence/angle first; supporting (form, minutes, matchup) after; risk last. Never lead with “Playing more” when an angle reason exists.
 - **Awaiting odds:** **`Prices not out yet`** on picks / draft slates.
 - **notBuilt:** plain `Main Play not built: …` / `Booster not built: …` (no builder jargon).
-- **Main Play:** min 3 legs, $1.50+ each, combined ≤ $25. Slate **3+** games → max **1 leg per team**. Slate **≤2** games → max **2 non-competing legs per game**.
+- **Main Play:** min 3 legs, $1.50+ each, combined ≤ $25. Slate **3+** games → max **1 leg per team**. Slate **2** games → max **2 non-competing legs per game**. Slate **1** game → **3** legs from that game, max **2 per team**, no competing legs (e.g. scorer pts vs opposing big reb). Same 1-game allowance for Booster / Double Up / Longshot; Cross-Game SGM not built (`single-game slate`).
 
 | # | Rule / source | When | Template | Examples |
 |---|----------------|------|----------|----------|

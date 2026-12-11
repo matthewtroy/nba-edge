@@ -305,7 +305,13 @@ describe("crossGameSgm builder", () => {
       notBuilt.some(
         (n) =>
           n.type === "crossGameSgm" &&
-          (/covers all|fewer|games/i.test(n.reason) || n.reason.includes(`${CROSS_SGM_MIN_GAMES}`))
+          (/single-game slate|covers all|fewer|games/i.test(n.reason) ||
+            n.reason.includes(`${CROSS_SGM_MIN_GAMES}`))
+      )
+    ).toBe(true);
+    expect(
+      notBuilt.some(
+        (n) => n.type === "crossGameSgm" && /single-game slate/i.test(n.reason)
       )
     ).toBe(true);
   });

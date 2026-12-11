@@ -125,4 +125,152 @@ describe("Main Play structure (all slate sizes)", () => {
     expect(gated.ok).toBe(false);
     expect(gated.violations.some((v) => /more than 1 leg from/i.test(v))).toBe(true);
   });
+
+  it("1-game slate: 3-leg Main Play (max 2/team, no competing) + Booster; Cross SGM not built", () => {
+    const picks = [
+      leg({
+        id: "sas-pts",
+        gameId: "nba-cup-final",
+        team: "SAS",
+        playerId: "p1",
+        playerName: "Wemby",
+        market: "pts",
+        line: 22,
+        bestPrice: 1.85,
+        bookiePrices: { Sportsbet: 1.85, TAB: 1.85 },
+      }),
+      leg({
+        id: "sas-pts-boost",
+        gameId: "nba-cup-final",
+        team: "SAS",
+        playerId: "p1",
+        playerName: "Wemby",
+        market: "pts",
+        line: 27,
+        bestPrice: 2.4,
+        fairPrice: 1.9,
+        bookiePrices: { Sportsbet: 2.4, TAB: 2.4 },
+      }),
+      leg({
+        id: "sas-ast",
+        gameId: "nba-cup-final",
+        team: "SAS",
+        playerId: "p2",
+        playerName: "Castle",
+        market: "ast",
+        line: 5,
+        bestPrice: 1.75,
+        bookiePrices: { Sportsbet: 1.75, TAB: 1.75 },
+      }),
+      leg({
+        id: "sas-ast-boost",
+        gameId: "nba-cup-final",
+        team: "SAS",
+        playerId: "p2",
+        playerName: "Castle",
+        market: "ast",
+        line: 7,
+        bestPrice: 2.3,
+        fairPrice: 1.85,
+        bookiePrices: { Sportsbet: 2.3, TAB: 2.3 },
+      }),
+      leg({
+        id: "bos-reb",
+        gameId: "nba-cup-final",
+        team: "BOS",
+        playerId: "p3",
+        playerName: "Horford",
+        market: "reb",
+        line: 7,
+        bestPrice: 1.7,
+        bookiePrices: { Sportsbet: 1.7, TAB: 1.7 },
+      }),
+      leg({
+        id: "bos-reb-boost",
+        gameId: "nba-cup-final",
+        team: "BOS",
+        playerId: "p3",
+        playerName: "Horford",
+        market: "reb",
+        line: 9,
+        bestPrice: 2.2,
+        fairPrice: 1.8,
+        bookiePrices: { Sportsbet: 2.2, TAB: 2.2 },
+      }),
+      leg({
+        id: "bos-ast",
+        gameId: "nba-cup-final",
+        team: "BOS",
+        playerId: "p4",
+        playerName: "White",
+        market: "ast",
+        line: 5,
+        bestPrice: 1.65,
+        bookiePrices: { Sportsbet: 1.65, TAB: 1.65 },
+      }),
+      leg({
+        id: "bos-ast-boost",
+        gameId: "nba-cup-final",
+        team: "BOS",
+        playerId: "p4",
+        playerName: "White",
+        market: "ast",
+        line: 7,
+        bestPrice: 2.15,
+        fairPrice: 1.75,
+        bookiePrices: { Sportsbet: 2.15, TAB: 2.15 },
+      }),
+      leg({
+        id: "contingent-q",
+        gameId: "nba-cup-final",
+        team: "BOS",
+        playerId: "p5",
+        playerName: "Backup",
+        market: "pts",
+        line: 12,
+        bestPrice: 1.9,
+        bookiePrices: { Sportsbet: 1.9, TAB: 1.9 },
+        questionableUsageBlocked: true,
+        reasons: [{ type: "injury", text: "If Tatum sits: Backup 18.0 pts in 4 games without him" }],
+      }),
+    ];
+    expect(sameGameLegsCompete(picks[0]!, picks[4]!)).toBe(true);
+    expect(sameGameLegsCompete(picks[0]!, picks[2]!)).toBe(false);
+    expect(sameGameLegsCompete(picks[0]!, picks[6]!)).toBe(false);
+
+    const cup = slate(["nba-cup-final"]);
+    cup[0]!.awayTeam = "San Antonio Spurs";
+    cup[0]!.homeTeam = "Boston Celtics";
+    const { bets, notBuilt } = buildMultis(picks, 1, 300, undefined, [], undefined, cup);
+    const main = bets.find((b) => b.type === "mainPlay");
+    expect(main?.legs).toHaveLength(3);
+    expect(main!.legs.every((id) => picks.find((p) => p.id === id)!.gameId === "nba-cup-final")).toBe(
+      true
+    );
+    expect(main!.legs).not.toContain("contingent-q");
+    const teams = main!.legs.map((id) => picks.find((p) => p.id === id)!.team);
+    const perTeam = new Map<string, number>();
+    for (const t of teams) perTeam.set(t, (perTeam.get(t) ?? 0) + 1);
+    expect([...perTeam.values()].every((n) => n <= 2)).toBe(true);
+    expect(Math.max(...perTeam.values())).toBeGreaterThanOrEqual(1);
+    const mainLegs = main!.legs.map((id) => picks.find((p) => p.id === id)!);
+    for (let i = 0; i < mainLegs.length; i++) {
+      for (let j = i + 1; j < mainLegs.length; j++) {
+        expect(sameGameLegsCompete(mainLegs[i]!, mainLegs[j]!)).toBe(false);
+      }
+    }
+    const gated = gateMulti(main!, mainLegs, undefined, undefined, undefined, 1);
+    expect(gated.ok).toBe(true);
+
+    const booster = bets.find((b) => b.type === "booster");
+    expect(booster).toBeDefined();
+    expect(booster!.legs.length).toBeGreaterThanOrEqual(3);
+
+    expect(bets.find((b) => b.type === "crossGameSgm")).toBeUndefined();
+    expect(
+      notBuilt.some(
+        (n) => n.type === "crossGameSgm" && /single-game slate/i.test(n.reason)
+      )
+    ).toBe(true);
+  });
 });
