@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T09:43:24.396Z",
+  "lastUpdated": "2026-12-11T13:04:23.577Z",
   "oddsLastPulled": "2026-12-11T06:46:55.362Z",
   "sources": {
     "espn": "ok",
@@ -17,7 +17,7 @@
   ],
   "modelSanityChecked": 19,
   "modelSanityFailures": 0,
-  "formGuardExcludedCount": 79,
+  "formGuardExcludedCount": 94,
   "gameOddsPriceAge": {
     "401909456": "Prices from 5:46 pm"
   },
@@ -26,37 +26,37 @@
     "Keldon Johnson out → Victor Wembanyama +2.0 pts",
     "Luke Kornet out → Devin Vassell +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30AM.pdf",
-    "reportTime": "2026-12-11T09:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00AM.pdf",
+    "reportTime": "2026-12-11T13:00:00.000Z",
     "rowsParsed": 6,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
+    "reb": {
+      "total": 130,
+      "priced": 103
+    },
+    "ast": {
+      "total": 66,
+      "priced": 56
+    },
+    "3pm": {
+      "total": 66,
+      "priced": 49
+    },
     "pts": {
       "total": 197,
       "priced": 184
     },
-    "reb": {
-      "total": 111,
-      "priced": 85
-    },
-    "ast": {
-      "total": 64,
-      "priced": 58
-    },
-    "3pm": {
-      "total": 50,
-      "priced": 37
+    "dd": {
+      "total": 3,
+      "priced": 3
     },
     "q1reb": {
       "total": 14,
       "priced": 0
-    },
-    "dd": {
-      "total": 3,
-      "priced": 3
     },
     "td": {
       "total": 1,
@@ -64,7 +64,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T09:43:24.418Z",
+    "ranAt": "2026-12-11T13:04:23.600Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -102,7 +102,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-11T13:03:08.782Z",
+    "publishedAt": "2026-12-11T13:03:08.782Z",
+    "slateDate": "2026-12-12",
+    "bookie": ""
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 12:03am",
   "injuriesAtTip": []
 }

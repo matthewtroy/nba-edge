@@ -1,0 +1,767 @@
+{
+  "lockedAt": "2026-12-11T13:03:08.782Z",
+  "publishedAt": "2026-12-11T13:03:08.782Z",
+  "slateDate": "2026-12-12",
+  "bookie": "",
+  "legSnapshots": {},
+  "multis": [],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "Only 0 playbook angle legs for Double Up (need 1+)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: single-game slate"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 1 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "reason": "Only 1 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+    }
+  ],
+  "whatChanged": [
+    "Keldon Johnson out → Victor Wembanyama +2.0 pts",
+    "Luke Kornet out → Devin Vassell +1.6 pts"
+  ],
+  "injuries": [
+    {
+      "playerId": "3064560",
+      "playerName": "Luke Kornet",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "5104157",
+          "playerName": "Victor Wembanyama",
+          "stat": "pts",
+          "delta": 0.8
+        }
+      ]
+    },
+    {
+      "playerId": "6440",
+      "playerName": "Tobias Harris",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z"
+    },
+    {
+      "playerId": "5037871",
+      "playerName": "Dylan Harper",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z"
+    },
+    {
+      "playerId": "5104157",
+      "playerName": "Victor Wembanyama",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z"
+    },
+    {
+      "playerId": "4395723",
+      "playerName": "Keldon Johnson",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "5104157",
+          "playerName": "Victor Wembanyama",
+          "stat": "pts",
+          "delta": 2.1
+        },
+        {
+          "playerId": "5037871",
+          "playerName": "Dylan Harper",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4845367",
+          "playerName": "Stephon Castle",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "5104157",
+          "playerName": "Victor Wembanyama",
+          "stat": "reb",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4066259",
+          "playerName": "De'Aaron Fox",
+          "stat": "pts",
+          "delta": 0.8
+        },
+        {
+          "playerId": "4395630",
+          "playerName": "Devin Vassell",
+          "stat": "pts",
+          "delta": 0.8
+        },
+        {
+          "playerId": "4592479",
+          "playerName": "Julian Champagnie",
+          "stat": "pts",
+          "delta": 0.7
+        }
+      ]
+    },
+    {
+      "playerId": "5101845",
+      "playerName": "Jayden Quaintance",
+      "teamId": "24",
+      "teamName": "San Antonio Spurs",
+      "gameId": "401909456",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-11T13:00:00.000Z",
+      "reportTime": "2026-12-11T13:00:00.000Z"
+    }
+  ],
+  "oddsLastPulled": "2026-12-11T06:46:55.362Z",
+  "gamesSgms": {
+    "bets": [],
+    "notBuilt": [
+      {
+        "gameId": "401909456",
+        "filter": "1.5–4",
+        "reason": "Spurs @ Celtics: nothing fits $1.5–4 after form and clash rules.",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "1.5–4",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "3–6",
+        "reason": "Spurs @ Celtics: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "3–6",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "4–10",
+        "reason": "Spurs @ Celtics: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "4–10",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "10–20",
+        "reason": "Spurs @ Celtics: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "10–20",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "20–50",
+        "reason": "Spurs @ Celtics: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "20–50",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "50+",
+        "reason": "Spurs @ Celtics: Only 2 legs are paying fair or better at one bookie (need 3).",
+        "style": "value"
+      },
+      {
+        "gameId": "401909456",
+        "filter": "50+",
+        "reason": "Spurs @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+        "style": "highProbability"
+      }
+    ],
+    "legSnapshots": {}
+  },
+  "valueSingles": [],
+  "picksTabLegs": [
+    {
+      "id": "4593841-pts-4",
+      "playerId": "4593841",
+      "playerName": "Baylor Scheierman",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 4,
+      "price": 1.8,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4593841-reb-3",
+      "playerId": "4593841",
+      "playerName": "Baylor Scheierman",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 3,
+      "price": 1.64,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4593841-3pm-2",
+      "playerId": "4593841",
+      "playerName": "Baylor Scheierman",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 2,
+      "price": 3.7,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4066354-pts-20",
+      "playerId": "4066354",
+      "playerName": "Payton Pritchard",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 20,
+      "price": 5.4,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4066354-reb-3",
+      "playerId": "4066354",
+      "playerName": "Payton Pritchard",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 3,
+      "price": 1.58,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4066354-ast-8",
+      "playerId": "4066354",
+      "playerName": "Payton Pritchard",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 8,
+      "price": 9.5,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4066354-3pm-4",
+      "playerId": "4066354",
+      "playerName": "Payton Pritchard",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 4,
+      "price": 4.7,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4397424-pts-10",
+      "playerId": "4397424",
+      "playerName": "Neemias Queta",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 10,
+      "price": 1.86,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4397424-ast-2",
+      "playerId": "4397424",
+      "playerName": "Neemias Queta",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 2,
+      "price": 1.69,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4065648-pts-24",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 24,
+      "price": 1.64,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4065648-reb-8",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 8,
+      "price": 2.05,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4065648-3pm-6",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 6,
+      "price": 13,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4065648-dd-1",
+      "playerId": "4065648",
+      "playerName": "Jayson Tatum",
+      "gameId": "401909456",
+      "market": "dd",
+      "line": 1,
+      "price": 2.63,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "3078576-pts-12",
+      "playerId": "3078576",
+      "playerName": "Derrick White",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 12,
+      "price": 1.72,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "3078576-reb-6",
+      "playerId": "3078576",
+      "playerName": "Derrick White",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 6,
+      "price": 5.4,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "3078576-ast-8",
+      "playerId": "3078576",
+      "playerName": "Derrick White",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 8,
+      "price": 8.5,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "3078576-3pm-2",
+      "playerId": "3078576",
+      "playerName": "Derrick White",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 2,
+      "price": 1.56,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4351852-pts-5",
+      "playerId": "4351852",
+      "playerName": "Mitchell Robinson",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 5,
+      "price": 1.58,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4351852-reb-14",
+      "playerId": "4351852",
+      "playerName": "Mitchell Robinson",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 14,
+      "price": 8.5,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4683689-pts-15",
+      "playerId": "4683689",
+      "playerName": "Jordan Walsh",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 15,
+      "price": 17,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4683689-reb-5",
+      "playerId": "4683689",
+      "playerName": "Jordan Walsh",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 5,
+      "price": 3.4,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4683689-3pm-2",
+      "playerId": "4683689",
+      "playerName": "Jordan Walsh",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 2,
+      "price": 4.6,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4251-pts-21",
+      "playerId": "4251",
+      "playerName": "Paul George",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 21,
+      "price": 3.1,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4251-reb-8",
+      "playerId": "4251",
+      "playerName": "Paul George",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 8,
+      "price": 5.2,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "4251-ast-4",
+      "playerId": "4251",
+      "playerName": "Paul George",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 4,
+      "price": 1.98,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "5037871-pts-19",
+      "playerId": "5037871",
+      "playerName": "Dylan Harper",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 19,
+      "price": 1.84,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "5037871-reb-5",
+      "playerId": "5037871",
+      "playerName": "Dylan Harper",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 5,
+      "price": 1.72,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "5037871-ast-4",
+      "playerId": "5037871",
+      "playerName": "Dylan Harper",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 4,
+      "price": 1.56,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4845367-pts-20",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 20,
+      "price": 2.44,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4845367-reb-8",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 8,
+      "price": 4.2,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4845367-ast-8",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 8,
+      "price": 2.81,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4845367-3pm-5",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 5,
+      "price": 8.75,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4066259-pts-13",
+      "playerId": "4066259",
+      "playerName": "De'Aaron Fox",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 13,
+      "price": 1.8,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4066259-reb-8",
+      "playerId": "4066259",
+      "playerName": "De'Aaron Fox",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 8,
+      "price": 10,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4066259-ast-10",
+      "playerId": "4066259",
+      "playerName": "De'Aaron Fox",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 10,
+      "price": 8.5,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "4395630-pts-12",
+      "playerId": "4395630",
+      "playerName": "Devin Vassell",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 12,
+      "price": 1.76,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4395630-reb-4",
+      "playerId": "4395630",
+      "playerName": "Devin Vassell",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 4,
+      "price": 1.64,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4395630-ast-3",
+      "playerId": "4395630",
+      "playerName": "Devin Vassell",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 3,
+      "price": 2.15,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Other"
+    },
+    {
+      "id": "4395630-3pm-4",
+      "playerId": "4395630",
+      "playerName": "Devin Vassell",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 4,
+      "price": 6,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Other"
+    },
+    {
+      "id": "5104157-pts-40",
+      "playerId": "5104157",
+      "playerName": "Victor Wembanyama",
+      "gameId": "401909456",
+      "market": "pts",
+      "line": 40,
+      "price": 5.2,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "5104157-reb-16",
+      "playerId": "5104157",
+      "playerName": "Victor Wembanyama",
+      "gameId": "401909456",
+      "market": "reb",
+      "line": 16,
+      "price": 4.6,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    },
+    {
+      "id": "5104157-ast-3",
+      "playerId": "5104157",
+      "playerName": "Victor Wembanyama",
+      "gameId": "401909456",
+      "market": "ast",
+      "line": 3,
+      "price": 1.5,
+      "bookie": "SportsBet",
+      "rung": "lowest",
+      "angle": "Before the news"
+    },
+    {
+      "id": "5104157-3pm-4",
+      "playerId": "5104157",
+      "playerName": "Victor Wembanyama",
+      "gameId": "401909456",
+      "market": "3pm",
+      "line": 4,
+      "price": 4.2,
+      "bookie": "SportsBet",
+      "rung": "higher",
+      "angle": "Before the news"
+    }
+  ]
+}

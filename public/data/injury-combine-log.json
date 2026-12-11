@@ -705,6 +705,146 @@
       "appliedBoost": 0.5,
       "loggedAt": "2026-12-10T11:51:53.256Z",
       "actualStat": 11
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4684806",
+      "playerName": "Taylor Hendricks",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.4,
+      "appliedBoost": 2.4,
+      "loggedAt": "2026-12-11T13:04:24.162Z",
+      "actualStat": 10
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4594326",
+      "playerName": "Kris Murray",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-12-11T13:04:24.163Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4903027",
+      "playerName": "Cedric Coward",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.1,
+      "appliedBoost": 2.1,
+      "loggedAt": "2026-12-11T13:04:24.163Z",
+      "actualStat": 17
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-11T13:04:24.163Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "ast",
+          "n": 4,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-11T13:04:24.163Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4432810",
+      "playerName": "Isaiah Stewart",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 2.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.1,
+      "appliedBoost": 2.1,
+      "loggedAt": "2026-12-11T13:04:24.163Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-13",
+      "playerId": "4683766",
+      "playerName": "Isaiah Collier",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432811",
+          "playerName": "Josh Green",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-11T13:04:28.330Z",
+      "actualStat": 11
     }
   ]
 }

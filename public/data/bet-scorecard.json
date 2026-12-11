@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T09:43:59.879Z",
-  "today": "2026-12-11",
+  "generatedAt": "2026-12-11T13:04:55.087Z",
+  "today": "2026-12-12",
   "windows": [
     {
       "id": "7",
@@ -8,13 +8,13 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 5,
+          "bets": 4,
           "wins": 0,
-          "units": 4.5,
-          "pnl": -4.5,
+          "units": 4,
+          "pnl": -4,
           "roi": -1,
-          "meanBetClv": 0.012845072180275668,
-          "beatClosePct": 0.5,
+          "meanBetClv": 0.039281079178997515,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -106,13 +106,13 @@
         },
         {
           "type": "Overall",
-          "bets": 18,
+          "bets": 17,
           "wins": 3,
-          "units": 11.75,
-          "pnl": -5.385,
-          "roi": -0.4582978723404255,
-          "meanBetClv": 0.12925380664354771,
-          "beatClosePct": 0.5454545454545454,
+          "units": 11.25,
+          "pnl": -4.885,
+          "roi": -0.4342222222222222,
+          "meanBetClv": 0.1488254821894915,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -363,18 +363,18 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 11,
-          "hitRate": 0.2727272727272727,
-          "meanClv": -0.008953990819436564,
-          "roi": -0.520909090909091,
+          "legs": 9,
+          "hitRate": 0.2222222222222222,
+          "meanClv": -0.011860937722156642,
+          "roi": -0.6233333333333333,
           "suspectCloses": 0
         },
         {
           "side": "Under fair",
-          "legs": 4,
-          "hitRate": 0.75,
-          "meanClv": 0.007395382395382427,
-          "roi": 0.3075000000000001,
+          "legs": 3,
+          "hitRate": 0.6666666666666666,
+          "meanClv": 0.033670033670033704,
+          "roi": 0.13666666666666671,
           "suspectCloses": 0
         }
       ]
@@ -422,7 +422,7 @@
       ]
     }
   ],
-  "bets": 24,
+  "bets": 76,
   "draftBets": 0,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
