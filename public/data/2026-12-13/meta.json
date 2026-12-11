@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T21:05:19.912Z",
+  "lastUpdated": "2026-12-11T21:34:28.123Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,28 +8,16 @@
   "slateSize": 8,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
-    "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
-    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jerami Grant (Memphis Grizzlies): no redistribution reasons on slate legs",
-    "GG Jackson (Memphis Grizzlies): no redistribution reasons on slate legs"
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Dejounte Murray q1pts 3+: last-10 Q1 0% vs model 21%",
     "Lauri Markkanen q1pts 3+: last-10 Q1 0% vs model 20%",
     "Ja Morant q1pts 3+: last-10 Q1 0% vs model 22%"
   ],
-  "modelSanityChecked": 170,
+  "modelSanityChecked": 168,
   "modelSanityFailures": 32,
-  "formGuardExcludedCount": 532,
+  "formGuardExcludedCount": 530,
   "gameOddsPriceAge": {
     "401910090": "Prices from 4:33 pm",
     "401910091": "Prices from 4:33 pm",
@@ -44,30 +32,30 @@
   "whatChanged": [
     "Ty Jerome out → Taylor Hendricks +2.4 pts",
     "Luguentz Dort out → Dyson Daniels +2.1 pts",
-    "Cameron Boozer out → Kris Murray boards"
+    "Kyle Kuzma out → Tyler Herro +2.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_00PM.pdf",
-    "reportTime": "2026-12-11T21:00:00.000Z",
-    "rowsParsed": 20,
-    "rowsMatchedToSlate": 13
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30PM.pdf",
+    "reportTime": "2026-12-11T21:30:00.000Z",
+    "rowsParsed": 28,
+    "rowsMatchedToSlate": 21
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 578,
+      "total": 571,
       "priced": 0
     },
     "reb": {
-      "total": 442,
+      "total": 440,
       "priced": 0
     },
     "ast": {
-      "total": 284,
+      "total": 282,
       "priced": 0
     },
     "3pm": {
-      "total": 434,
+      "total": 428,
       "priced": 0
     },
     "q1pts": {
@@ -92,7 +80,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T21:05:20.089Z",
+    "ranAt": "2026-12-11T21:34:28.295Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -110,7 +98,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Tyler Kolek Δ=0.5"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.1"
       },
       "grimes_reaves": {
         "pass": false,
