@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T20:05:55.742Z",
+  "lastUpdated": "2026-12-11T20:34:38.118Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,9 +8,9 @@
   "slateSize": 8,
   "smallSlate": false,
   "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
     "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
     "CJ McCollum (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
     "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs",
     "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
@@ -46,10 +46,10 @@
     "Luguentz Dort out → Dyson Daniels +2.1 pts",
     "Cameron Boozer out → Kris Murray boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_00PM.pdf",
-    "reportTime": "2026-12-11T20:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_30PM.pdf",
+    "reportTime": "2026-12-11T20:30:00.000Z",
     "rowsParsed": 20,
     "rowsMatchedToSlate": 13
   },
@@ -66,10 +66,6 @@
       "total": 284,
       "priced": 0
     },
-    "dd": {
-      "total": 60,
-      "priced": 0
-    },
     "3pm": {
       "total": 434,
       "priced": 0
@@ -82,6 +78,10 @@
       "total": 96,
       "priced": 0
     },
+    "dd": {
+      "total": 60,
+      "priced": 0
+    },
     "q1ast": {
       "total": 1,
       "priced": 0
@@ -92,7 +92,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T20:05:55.970Z",
+    "ranAt": "2026-12-11T20:34:38.248Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -110,7 +110,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.1"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=0.9"
       },
       "grimes_reaves": {
         "pass": false,
