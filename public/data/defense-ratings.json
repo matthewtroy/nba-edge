@@ -21,8 +21,16 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 25,
+      "allowedPer48": 25.25,
       "rank": 3
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 24.86,
+      "rank": 4
     },
     {
       "teamId": "21",
@@ -30,7 +38,7 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 24.47,
-      "rank": 4
+      "rank": 5
     },
     {
       "teamId": "4",
@@ -38,14 +46,6 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 24.45,
-      "rank": 5
-    },
-    {
-      "teamId": "26",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 24.43,
       "rank": 6
     },
     {
@@ -89,20 +89,12 @@
       "rank": 11
     },
     {
-      "teamId": "13",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 23.69,
-      "rank": 12
-    },
-    {
       "teamId": "29",
       "positionBucket": "G",
       "window": "season",
       "stat": "pts",
       "allowedPer48": 23.58,
-      "rank": 13
+      "rank": 12
     },
     {
       "teamId": "5",
@@ -110,7 +102,7 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 23.56,
-      "rank": 14
+      "rank": 13
     },
     {
       "teamId": "28",
@@ -118,6 +110,14 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 23.52,
+      "rank": 14
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 23.51,
       "rank": 15
     },
     {
@@ -205,7 +205,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 21.42,
+      "allowedPer48": 21.53,
       "rank": 26
     },
     {
@@ -313,20 +313,12 @@
       "rank": 9
     },
     {
-      "teamId": "23",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 23.76,
-      "rank": 10
-    },
-    {
       "teamId": "25",
       "positionBucket": "F",
       "window": "season",
       "stat": "pts",
       "allowedPer48": 23.72,
-      "rank": 11
+      "rank": 10
     },
     {
       "teamId": "1",
@@ -334,6 +326,14 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 23.62,
+      "rank": 11
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 23.28,
       "rank": 12
     },
     {
@@ -377,27 +377,27 @@
       "rank": 17
     },
     {
+      "teamId": "3",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 22.06,
+      "rank": 18
+    },
+    {
       "teamId": "26",
       "positionBucket": "F",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 22.26,
-      "rank": 18
+      "allowedPer48": 22,
+      "rank": 19
     },
     {
       "teamId": "16",
       "positionBucket": "F",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 22.18,
-      "rank": 19
-    },
-    {
-      "teamId": "3",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 22.06,
+      "allowedPer48": 21.97,
       "rank": 20
     },
     {
@@ -425,19 +425,19 @@
       "rank": 23
     },
     {
+      "teamId": "13",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 21.63,
+      "rank": 24
+    },
+    {
       "teamId": "2",
       "positionBucket": "F",
       "window": "season",
       "stat": "pts",
       "allowedPer48": 21.31,
-      "rank": 24
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 21.27,
       "rank": 25
     },
     {
@@ -485,7 +485,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 24.55,
+      "allowedPer48": 24.57,
       "rank": 1
     },
     {
@@ -597,16 +597,8 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 21.28,
+      "allowedPer48": 21.08,
       "rank": 15
-    },
-    {
-      "teamId": "23",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 20.59,
-      "rank": 16
     },
     {
       "teamId": "20",
@@ -614,6 +606,14 @@
       "window": "season",
       "stat": "pts",
       "allowedPer48": 20.48,
+      "rank": 16
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 20.27,
       "rank": 17
     },
     {
@@ -625,19 +625,19 @@
       "rank": 18
     },
     {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "pts",
+      "allowedPer48": 20.24,
+      "rank": 19
+    },
+    {
       "teamId": "10",
       "positionBucket": "C",
       "window": "season",
       "stat": "pts",
       "allowedPer48": 19.98,
-      "rank": 19
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "pts",
-      "allowedPer48": 19.69,
       "rank": 20
     },
     {
@@ -653,7 +653,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 19.64,
+      "allowedPer48": 19.47,
       "rank": 22
     },
     {
@@ -669,7 +669,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "pts",
-      "allowedPer48": 19.12,
+      "allowedPer48": 19.35,
       "rank": 24
     },
     {
@@ -733,7 +733,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "pts",
-      "allowedPer48": 25.13,
+      "allowedPer48": 25.19,
       "rank": 2
     },
     {
@@ -753,7 +753,7 @@
       "rank": 4
     },
     {
-      "teamId": "21",
+      "teamId": "26",
       "positionBucket": "G",
       "window": "last15",
       "stat": "pts",
@@ -761,19 +761,19 @@
       "rank": 5
     },
     {
+      "teamId": "21",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 24.37,
+      "rank": 6
+    },
+    {
       "teamId": "4",
       "positionBucket": "G",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 24.24,
-      "rank": 6
-    },
-    {
-      "teamId": "26",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 24.17,
       "rank": 7
     },
     {
@@ -801,20 +801,12 @@
       "rank": 10
     },
     {
-      "teamId": "13",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 23.45,
-      "rank": 11
-    },
-    {
       "teamId": "22",
       "positionBucket": "G",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.44,
-      "rank": 12
+      "rank": 11
     },
     {
       "teamId": "29",
@@ -822,7 +814,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.4,
-      "rank": 13
+      "rank": 12
     },
     {
       "teamId": "20",
@@ -830,7 +822,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.24,
-      "rank": 14
+      "rank": 13
     },
     {
       "teamId": "30",
@@ -838,7 +830,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.16,
-      "rank": 15
+      "rank": 14
     },
     {
       "teamId": "12",
@@ -846,7 +838,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.16,
-      "rank": 16
+      "rank": 15
     },
     {
       "teamId": "25",
@@ -854,7 +846,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.16,
-      "rank": 17
+      "rank": 16
     },
     {
       "teamId": "28",
@@ -862,6 +854,14 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.13,
+      "rank": 17
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 23.08,
       "rank": 18
     },
     {
@@ -937,19 +937,19 @@
       "rank": 27
     },
     {
+      "teamId": "16",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 21.32,
+      "rank": 28
+    },
+    {
       "teamId": "9",
       "positionBucket": "G",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 21.19,
-      "rank": 28
-    },
-    {
-      "teamId": "16",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 21.08,
       "rank": 29
     },
     {
@@ -1049,20 +1049,12 @@
       "rank": 11
     },
     {
-      "teamId": "23",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 23.14,
-      "rank": 12
-    },
-    {
       "teamId": "12",
       "positionBucket": "F",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 23.12,
-      "rank": 13
+      "rank": 12
     },
     {
       "teamId": "8",
@@ -1070,7 +1062,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 22.92,
-      "rank": 14
+      "rank": 13
     },
     {
       "teamId": "11",
@@ -1078,6 +1070,14 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 22.91,
+      "rank": 14
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 22.82,
       "rank": 15
     },
     {
@@ -1097,19 +1097,19 @@
       "rank": 17
     },
     {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 22.68,
-      "rank": 18
-    },
-    {
       "teamId": "18",
       "positionBucket": "F",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 22.59,
+      "rank": 18
+    },
+    {
+      "teamId": "16",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 22.32,
       "rank": 19
     },
     {
@@ -1133,7 +1133,7 @@
       "positionBucket": "F",
       "window": "last15",
       "stat": "pts",
-      "allowedPer48": 21.78,
+      "allowedPer48": 21.74,
       "rank": 22
     },
     {
@@ -1153,12 +1153,20 @@
       "rank": 24
     },
     {
+      "teamId": "13",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 21.33,
+      "rank": 25
+    },
+    {
       "teamId": "22",
       "positionBucket": "F",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 21.22,
-      "rank": 25
+      "rank": 26
     },
     {
       "teamId": "10",
@@ -1166,7 +1174,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 20.77,
-      "rank": 26
+      "rank": 27
     },
     {
       "teamId": "29",
@@ -1174,7 +1182,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 20.62,
-      "rank": 27
+      "rank": 28
     },
     {
       "teamId": "24",
@@ -1182,14 +1190,6 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 20.6,
-      "rank": 28
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 20.29,
       "rank": 29
     },
     {
@@ -1237,7 +1237,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "pts",
-      "allowedPer48": 22.63,
+      "allowedPer48": 22.72,
       "rank": 5
     },
     {
@@ -1257,20 +1257,12 @@
       "rank": 7
     },
     {
-      "teamId": "7",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 21.85,
-      "rank": 8
-    },
-    {
       "teamId": "25",
       "positionBucket": "C",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 21.76,
-      "rank": 9
+      "rank": 8
     },
     {
       "teamId": "9",
@@ -1278,6 +1270,14 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 21.56,
+      "rank": 9
+    },
+    {
+      "teamId": "7",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 21.49,
       "rank": 10
     },
     {
@@ -1313,28 +1313,20 @@
       "rank": 14
     },
     {
-      "teamId": "23",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 20.42,
-      "rank": 15
-    },
-    {
       "teamId": "26",
       "positionBucket": "C",
       "window": "last15",
       "stat": "pts",
-      "allowedPer48": 20.34,
-      "rank": 16
+      "allowedPer48": 20.38,
+      "rank": 15
     },
     {
       "teamId": "16",
       "positionBucket": "C",
       "window": "last15",
       "stat": "pts",
-      "allowedPer48": 20.2,
-      "rank": 17
+      "allowedPer48": 20.35,
+      "rank": 16
     },
     {
       "teamId": "11",
@@ -1342,6 +1334,14 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.95,
+      "rank": 17
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 19.94,
       "rank": 18
     },
     {
@@ -1353,12 +1353,20 @@
       "rank": 19
     },
     {
+      "teamId": "23",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "pts",
+      "allowedPer48": 19.79,
+      "rank": 20
+    },
+    {
       "teamId": "30",
       "positionBucket": "C",
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.76,
-      "rank": 20
+      "rank": 21
     },
     {
       "teamId": "6",
@@ -1366,7 +1374,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.63,
-      "rank": 21
+      "rank": 22
     },
     {
       "teamId": "1",
@@ -1374,7 +1382,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.58,
-      "rank": 22
+      "rank": 23
     },
     {
       "teamId": "18",
@@ -1382,7 +1390,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.45,
-      "rank": 23
+      "rank": 24
     },
     {
       "teamId": "29",
@@ -1390,7 +1398,7 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19.22,
-      "rank": 24
+      "rank": 25
     },
     {
       "teamId": "20",
@@ -1398,14 +1406,6 @@
       "window": "last15",
       "stat": "pts",
       "allowedPer48": 19,
-      "rank": 25
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "pts",
-      "allowedPer48": 18.94,
       "rank": 26
     },
     {
@@ -1501,7 +1501,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 6.42,
+      "allowedPer48": 6.41,
       "rank": 8
     },
     {
@@ -1521,19 +1521,19 @@
       "rank": 10
     },
     {
-      "teamId": "23",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "reb",
-      "allowedPer48": 6.38,
-      "rank": 11
-    },
-    {
       "teamId": "30",
       "positionBucket": "G",
       "window": "season",
       "stat": "reb",
       "allowedPer48": 6.35,
+      "rank": 11
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "reb",
+      "allowedPer48": 6.31,
       "rank": 12
     },
     {
@@ -1541,7 +1541,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 6.33,
+      "allowedPer48": 6.3,
       "rank": 13
     },
     {
@@ -1557,7 +1557,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 6.25,
+      "allowedPer48": 6.22,
       "rank": 15
     },
     {
@@ -1801,28 +1801,36 @@
       "rank": 15
     },
     {
-      "teamId": "26",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "reb",
-      "allowedPer48": 9.33,
-      "rank": 16
-    },
-    {
       "teamId": "18",
       "positionBucket": "F",
       "window": "season",
       "stat": "reb",
       "allowedPer48": 9.31,
-      "rank": 17
+      "rank": 16
     },
     {
       "teamId": "9",
       "positionBucket": "F",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 9.28,
+      "allowedPer48": 9.3,
+      "rank": 17
+    },
+    {
+      "teamId": "16",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "reb",
+      "allowedPer48": 9.27,
       "rank": 18
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "reb",
+      "allowedPer48": 9.22,
+      "rank": 19
     },
     {
       "teamId": "20",
@@ -1830,15 +1838,15 @@
       "window": "season",
       "stat": "reb",
       "allowedPer48": 9.19,
-      "rank": 19
+      "rank": 20
     },
     {
       "teamId": "13",
       "positionBucket": "F",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 9.13,
-      "rank": 20
+      "allowedPer48": 9.08,
+      "rank": 21
     },
     {
       "teamId": "10",
@@ -1846,14 +1854,6 @@
       "window": "season",
       "stat": "reb",
       "allowedPer48": 9.07,
-      "rank": 21
-    },
-    {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "reb",
-      "allowedPer48": 9.05,
       "rank": 22
     },
     {
@@ -1861,7 +1861,7 @@
       "positionBucket": "F",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 9.01,
+      "allowedPer48": 8.98,
       "rank": 23
     },
     {
@@ -1925,7 +1925,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 17.54,
+      "allowedPer48": 17.41,
       "rank": 1
     },
     {
@@ -1941,7 +1941,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 17.18,
+      "allowedPer48": 16.92,
       "rank": 3
     },
     {
@@ -1997,7 +1997,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 15.6,
+      "allowedPer48": 15.69,
       "rank": 10
     },
     {
@@ -2009,19 +2009,19 @@
       "rank": 11
     },
     {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "reb",
-      "allowedPer48": 15.38,
-      "rank": 12
-    },
-    {
       "teamId": "12",
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
       "allowedPer48": 15.21,
+      "rank": 12
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "reb",
+      "allowedPer48": 15.2,
       "rank": 13
     },
     {
@@ -2029,7 +2029,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 15.2,
+      "allowedPer48": 15.12,
       "rank": 14
     },
     {
@@ -2037,7 +2037,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 14.97,
+      "allowedPer48": 14.98,
       "rank": 15
     },
     {
@@ -2053,7 +2053,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "reb",
-      "allowedPer48": 14.62,
+      "allowedPer48": 14.43,
       "rank": 17
     },
     {
@@ -2253,7 +2253,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 6.29,
+      "allowedPer48": 6.25,
       "rank": 12
     },
     {
@@ -2261,7 +2261,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 6.25,
+      "allowedPer48": 6.19,
       "rank": 13
     },
     {
@@ -2301,7 +2301,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 6,
+      "allowedPer48": 6.03,
       "rank": 18
     },
     {
@@ -2333,7 +2333,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 5.68,
+      "allowedPer48": 5.77,
       "rank": 22
     },
     {
@@ -2473,11 +2473,11 @@
       "rank": 9
     },
     {
-      "teamId": "13",
+      "teamId": "16",
       "positionBucket": "F",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 9.72,
+      "allowedPer48": 9.85,
       "rank": 10
     },
     {
@@ -2497,19 +2497,19 @@
       "rank": 12
     },
     {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 9.5,
-      "rank": 13
-    },
-    {
       "teamId": "28",
       "positionBucket": "F",
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 9.46,
+      "rank": 13
+    },
+    {
+      "teamId": "9",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 9.45,
       "rank": 14
     },
     {
@@ -2521,27 +2521,27 @@
       "rank": 15
     },
     {
-      "teamId": "23",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 9.42,
-      "rank": 16
-    },
-    {
-      "teamId": "9",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 9.41,
-      "rank": 17
-    },
-    {
       "teamId": "18",
       "positionBucket": "F",
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 9.37,
+      "rank": 16
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 9.37,
+      "rank": 17
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 9.33,
       "rank": 18
     },
     {
@@ -2561,19 +2561,19 @@
       "rank": 20
     },
     {
-      "teamId": "26",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 9.14,
-      "rank": 21
-    },
-    {
       "teamId": "29",
       "positionBucket": "F",
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 9.08,
+      "rank": 21
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 9.07,
       "rank": 22
     },
     {
@@ -2653,7 +2653,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 17.26,
+      "allowedPer48": 17.06,
       "rank": 2
     },
     {
@@ -2669,16 +2669,8 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 16.25,
+      "allowedPer48": 16.14,
       "rank": 4
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 16.24,
-      "rank": 5
     },
     {
       "teamId": "5",
@@ -2686,15 +2678,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 16.1,
-      "rank": 6
-    },
-    {
-      "teamId": "7",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 16.09,
-      "rank": 7
+      "rank": 5
     },
     {
       "teamId": "4",
@@ -2702,7 +2686,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 16.06,
-      "rank": 8
+      "rank": 6
     },
     {
       "teamId": "1",
@@ -2710,7 +2694,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.95,
-      "rank": 9
+      "rank": 7
     },
     {
       "teamId": "27",
@@ -2718,7 +2702,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.94,
-      "rank": 10
+      "rank": 8
     },
     {
       "teamId": "22",
@@ -2726,23 +2710,31 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.92,
-      "rank": 11
-    },
-    {
-      "teamId": "16",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "reb",
-      "allowedPer48": 15.74,
-      "rank": 12
+      "rank": 9
     },
     {
       "teamId": "23",
       "positionBucket": "C",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 15.61,
-      "rank": 13
+      "allowedPer48": 15.85,
+      "rank": 10
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 15.71,
+      "rank": 11
+    },
+    {
+      "teamId": "7",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 15.7,
+      "rank": 12
     },
     {
       "teamId": "11",
@@ -2750,7 +2742,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.36,
-      "rank": 14
+      "rank": 13
     },
     {
       "teamId": "8",
@@ -2758,7 +2750,7 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.33,
-      "rank": 15
+      "rank": 14
     },
     {
       "teamId": "12",
@@ -2766,15 +2758,15 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 15.33,
-      "rank": 16
+      "rank": 15
     },
     {
-      "teamId": "26",
+      "teamId": "16",
       "positionBucket": "C",
       "window": "last15",
       "stat": "reb",
-      "allowedPer48": 15.05,
-      "rank": 17
+      "allowedPer48": 15.23,
+      "rank": 16
     },
     {
       "teamId": "3",
@@ -2782,6 +2774,14 @@
       "window": "last15",
       "stat": "reb",
       "allowedPer48": 14.91,
+      "rank": 17
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "reb",
+      "allowedPer48": 14.49,
       "rank": 18
     },
     {
@@ -2889,11 +2889,11 @@
       "rank": 1
     },
     {
-      "teamId": "23",
+      "teamId": "13",
       "positionBucket": "G",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 6.89,
+      "allowedPer48": 6.85,
       "rank": 2
     },
     {
@@ -2913,11 +2913,11 @@
       "rank": 4
     },
     {
-      "teamId": "13",
+      "teamId": "23",
       "positionBucket": "G",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 6.79,
+      "allowedPer48": 6.74,
       "rank": 5
     },
     {
@@ -3085,7 +3085,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 5.76,
+      "allowedPer48": 5.77,
       "rank": 26
     },
     {
@@ -3093,7 +3093,7 @@
       "positionBucket": "G",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 5.71,
+      "allowedPer48": 5.74,
       "rank": 27
     },
     {
@@ -3209,12 +3209,20 @@
       "rank": 11
     },
     {
+      "teamId": "23",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "ast",
+      "allowedPer48": 4.5,
+      "rank": 12
+    },
+    {
       "teamId": "12",
       "positionBucket": "F",
       "window": "season",
       "stat": "ast",
       "allowedPer48": 4.49,
-      "rank": 12
+      "rank": 13
     },
     {
       "teamId": "5",
@@ -3222,14 +3230,6 @@
       "window": "season",
       "stat": "ast",
       "allowedPer48": 4.48,
-      "rank": 13
-    },
-    {
-      "teamId": "23",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "ast",
-      "allowedPer48": 4.46,
       "rank": 14
     },
     {
@@ -3305,19 +3305,19 @@
       "rank": 23
     },
     {
-      "teamId": "13",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "ast",
-      "allowedPer48": 3.92,
-      "rank": 24
-    },
-    {
       "teamId": "1",
       "positionBucket": "F",
       "window": "season",
       "stat": "ast",
       "allowedPer48": 3.9,
+      "rank": 24
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "ast",
+      "allowedPer48": 3.88,
       "rank": 25
     },
     {
@@ -3337,19 +3337,19 @@
       "rank": 27
     },
     {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "ast",
-      "allowedPer48": 3.84,
-      "rank": 28
-    },
-    {
       "teamId": "26",
       "positionBucket": "F",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 3.8,
+      "allowedPer48": 3.76,
+      "rank": 28
+    },
+    {
+      "teamId": "16",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "ast",
+      "allowedPer48": 3.68,
       "rank": 29
     },
     {
@@ -3361,19 +3361,19 @@
       "rank": 30
     },
     {
+      "teamId": "7",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "ast",
+      "allowedPer48": 5.92,
+      "rank": 1
+    },
+    {
       "teamId": "1",
       "positionBucket": "C",
       "window": "season",
       "stat": "ast",
       "allowedPer48": 5.69,
-      "rank": 1
-    },
-    {
-      "teamId": "7",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "ast",
-      "allowedPer48": 5.67,
       "rank": 2
     },
     {
@@ -3381,7 +3381,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 5.59,
+      "allowedPer48": 5.64,
       "rank": 3
     },
     {
@@ -3453,7 +3453,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 4.5,
+      "allowedPer48": 4.51,
       "rank": 12
     },
     {
@@ -3493,7 +3493,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 4.28,
+      "allowedPer48": 4.34,
       "rank": 17
     },
     {
@@ -3553,12 +3553,20 @@
       "rank": 24
     },
     {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "ast",
+      "allowedPer48": 3.76,
+      "rank": 25
+    },
+    {
       "teamId": "23",
       "positionBucket": "C",
       "window": "season",
       "stat": "ast",
-      "allowedPer48": 3.79,
-      "rank": 25
+      "allowedPer48": 3.65,
+      "rank": 26
     },
     {
       "teamId": "18",
@@ -3566,7 +3574,7 @@
       "window": "season",
       "stat": "ast",
       "allowedPer48": 3.6,
-      "rank": 26
+      "rank": 27
     },
     {
       "teamId": "17",
@@ -3574,14 +3582,6 @@
       "window": "season",
       "stat": "ast",
       "allowedPer48": 3.39,
-      "rank": 27
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "ast",
-      "allowedPer48": 3.25,
       "rank": 28
     },
     {
@@ -3617,19 +3617,19 @@
       "rank": 2
     },
     {
+      "teamId": "13",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "ast",
+      "allowedPer48": 7.03,
+      "rank": 3
+    },
+    {
       "teamId": "27",
       "positionBucket": "G",
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 6.99,
-      "rank": 3
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "ast",
-      "allowedPer48": 6.98,
       "rank": 4
     },
     {
@@ -3681,19 +3681,19 @@
       "rank": 10
     },
     {
-      "teamId": "23",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "ast",
-      "allowedPer48": 6.42,
-      "rank": 11
-    },
-    {
       "teamId": "15",
       "positionBucket": "G",
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 6.35,
+      "rank": 11
+    },
+    {
+      "teamId": "23",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "ast",
+      "allowedPer48": 6.34,
       "rank": 12
     },
     {
@@ -3789,7 +3789,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 5.87,
+      "allowedPer48": 5.94,
       "rank": 24
     },
     {
@@ -3813,7 +3813,7 @@
       "positionBucket": "G",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 5.59,
+      "allowedPer48": 5.64,
       "rank": 27
     },
     {
@@ -3881,7 +3881,7 @@
       "rank": 5
     },
     {
-      "teamId": "24",
+      "teamId": "23",
       "positionBucket": "F",
       "window": "last15",
       "stat": "ast",
@@ -3889,11 +3889,11 @@
       "rank": 6
     },
     {
-      "teamId": "23",
+      "teamId": "24",
       "positionBucket": "F",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 4.71,
+      "allowedPer48": 4.84,
       "rank": 7
     },
     {
@@ -3997,7 +3997,7 @@
       "positionBucket": "F",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 4.12,
+      "allowedPer48": 4.15,
       "rank": 20
     },
     {
@@ -4025,20 +4025,12 @@
       "rank": 23
     },
     {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "ast",
-      "allowedPer48": 4,
-      "rank": 24
-    },
-    {
       "teamId": "28",
       "positionBucket": "F",
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.97,
-      "rank": 25
+      "rank": 24
     },
     {
       "teamId": "2",
@@ -4046,7 +4038,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.89,
-      "rank": 26
+      "rank": 25
     },
     {
       "teamId": "29",
@@ -4054,7 +4046,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.72,
-      "rank": 27
+      "rank": 26
     },
     {
       "teamId": "22",
@@ -4062,7 +4054,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.7,
-      "rank": 28
+      "rank": 27
     },
     {
       "teamId": "18",
@@ -4070,14 +4062,22 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.69,
-      "rank": 29
+      "rank": 28
     },
     {
       "teamId": "13",
       "positionBucket": "F",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 3.51,
+      "allowedPer48": 3.62,
+      "rank": 29
+    },
+    {
+      "teamId": "16",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "ast",
+      "allowedPer48": 3.59,
       "rank": 30
     },
     {
@@ -4085,7 +4085,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 7.64,
+      "allowedPer48": 7.98,
       "rank": 1
     },
     {
@@ -4101,7 +4101,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 6.11,
+      "allowedPer48": 6.17,
       "rank": 3
     },
     {
@@ -4133,7 +4133,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 5.11,
+      "allowedPer48": 5.12,
       "rank": 7
     },
     {
@@ -4201,12 +4201,20 @@
       "rank": 15
     },
     {
+      "teamId": "26",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "ast",
+      "allowedPer48": 4.62,
+      "rank": 16
+    },
+    {
       "teamId": "2",
       "positionBucket": "C",
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 4.57,
-      "rank": 16
+      "rank": 17
     },
     {
       "teamId": "25",
@@ -4214,14 +4222,6 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 4.47,
-      "rank": 17
-    },
-    {
-      "teamId": "26",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "ast",
-      "allowedPer48": 4.45,
       "rank": 18
     },
     {
@@ -4249,12 +4249,20 @@
       "rank": 21
     },
     {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "ast",
+      "allowedPer48": 4.01,
+      "rank": 22
+    },
+    {
       "teamId": "23",
       "positionBucket": "C",
       "window": "last15",
       "stat": "ast",
-      "allowedPer48": 3.81,
-      "rank": 22
+      "allowedPer48": 3.85,
+      "rank": 23
     },
     {
       "teamId": "24",
@@ -4262,7 +4270,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.79,
-      "rank": 23
+      "rank": 24
     },
     {
       "teamId": "28",
@@ -4270,7 +4278,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.76,
-      "rank": 24
+      "rank": 25
     },
     {
       "teamId": "14",
@@ -4278,7 +4286,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.72,
-      "rank": 25
+      "rank": 26
     },
     {
       "teamId": "6",
@@ -4286,7 +4294,7 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.51,
-      "rank": 26
+      "rank": 27
     },
     {
       "teamId": "8",
@@ -4294,14 +4302,6 @@
       "window": "last15",
       "stat": "ast",
       "allowedPer48": 3.31,
-      "rank": 27
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "ast",
-      "allowedPer48": 3.18,
       "rank": 28
     },
     {
@@ -4345,19 +4345,19 @@
       "rank": 3
     },
     {
+      "teamId": "23",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 3.56,
+      "rank": 4
+    },
+    {
       "teamId": "21",
       "positionBucket": "G",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 3.5,
-      "rank": 4
-    },
-    {
-      "teamId": "23",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 3.48,
       "rank": 5
     },
     {
@@ -4385,19 +4385,19 @@
       "rank": 8
     },
     {
-      "teamId": "13",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 3.32,
-      "rank": 9
-    },
-    {
       "teamId": "17",
       "positionBucket": "G",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 3.29,
+      "rank": 9
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 3.27,
       "rank": 10
     },
     {
@@ -4505,19 +4505,19 @@
       "rank": 23
     },
     {
-      "teamId": "26",
-      "positionBucket": "G",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 2.96,
-      "rank": 24
-    },
-    {
       "teamId": "22",
       "positionBucket": "G",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 2.94,
+      "rank": 24
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "G",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 2.89,
       "rank": 25
     },
     {
@@ -4665,19 +4665,19 @@
       "rank": 13
     },
     {
+      "teamId": "13",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 2.68,
+      "rank": 14
+    },
+    {
       "teamId": "18",
       "positionBucket": "F",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 2.6,
-      "rank": 14
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 2.59,
       "rank": 15
     },
     {
@@ -4689,23 +4689,23 @@
       "rank": 16
     },
     {
-      "teamId": "23",
-      "positionBucket": "F",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 2.45,
-      "rank": 17
-    },
-    {
       "teamId": "3",
       "positionBucket": "F",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 2.43,
-      "rank": 18
+      "rank": 17
     },
     {
       "teamId": "11",
+      "positionBucket": "F",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 2.41,
+      "rank": 18
+    },
+    {
+      "teamId": "23",
       "positionBucket": "F",
       "window": "season",
       "stat": "3pm",
@@ -4773,7 +4773,7 @@
       "positionBucket": "F",
       "window": "season",
       "stat": "3pm",
-      "allowedPer48": 2.13,
+      "allowedPer48": 2.1,
       "rank": 27
     },
     {
@@ -4853,7 +4853,7 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "3pm",
-      "allowedPer48": 1.41,
+      "allowedPer48": 1.37,
       "rank": 7
     },
     {
@@ -4909,16 +4909,8 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "3pm",
-      "allowedPer48": 1.16,
-      "rank": 14
-    },
-    {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "3pm",
       "allowedPer48": 1.14,
-      "rank": 15
+      "rank": 14
     },
     {
       "teamId": "19",
@@ -4926,7 +4918,7 @@
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 1.09,
-      "rank": 16
+      "rank": 15
     },
     {
       "teamId": "25",
@@ -4934,6 +4926,14 @@
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 1.07,
+      "rank": 16
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 1.05,
       "rank": 17
     },
     {
@@ -4945,19 +4945,19 @@
       "rank": 18
     },
     {
-      "teamId": "7",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 1.02,
-      "rank": 19
-    },
-    {
       "teamId": "8",
       "positionBucket": "C",
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 1.01,
+      "rank": 19
+    },
+    {
+      "teamId": "7",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 1,
       "rank": 20
     },
     {
@@ -5013,16 +5013,8 @@
       "positionBucket": "C",
       "window": "season",
       "stat": "3pm",
-      "allowedPer48": 0.76,
+      "allowedPer48": 0.72,
       "rank": 27
-    },
-    {
-      "teamId": "26",
-      "positionBucket": "C",
-      "window": "season",
-      "stat": "3pm",
-      "allowedPer48": 0.71,
-      "rank": 28
     },
     {
       "teamId": "22",
@@ -5030,6 +5022,14 @@
       "window": "season",
       "stat": "3pm",
       "allowedPer48": 0.71,
+      "rank": 28
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "C",
+      "window": "season",
+      "stat": "3pm",
+      "allowedPer48": 0.67,
       "rank": 29
     },
     {
@@ -5065,12 +5065,20 @@
       "rank": 3
     },
     {
+      "teamId": "23",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 3.59,
+      "rank": 4
+    },
+    {
       "teamId": "30",
       "positionBucket": "G",
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.58,
-      "rank": 4
+      "rank": 5
     },
     {
       "teamId": "3",
@@ -5078,7 +5086,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.51,
-      "rank": 5
+      "rank": 6
     },
     {
       "teamId": "12",
@@ -5086,7 +5094,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.48,
-      "rank": 6
+      "rank": 7
     },
     {
       "teamId": "14",
@@ -5094,14 +5102,6 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.48,
-      "rank": 7
-    },
-    {
-      "teamId": "23",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 3.46,
       "rank": 8
     },
     {
@@ -5153,20 +5153,12 @@
       "rank": 14
     },
     {
-      "teamId": "13",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 3.25,
-      "rank": 15
-    },
-    {
       "teamId": "10",
       "positionBucket": "G",
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.24,
-      "rank": 16
+      "rank": 15
     },
     {
       "teamId": "22",
@@ -5174,15 +5166,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.21,
-      "rank": 17
-    },
-    {
-      "teamId": "26",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 3.2,
-      "rank": 18
+      "rank": 16
     },
     {
       "teamId": "7",
@@ -5190,7 +5174,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.18,
-      "rank": 19
+      "rank": 17
     },
     {
       "teamId": "20",
@@ -5198,7 +5182,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.18,
-      "rank": 20
+      "rank": 18
     },
     {
       "teamId": "2",
@@ -5206,6 +5190,22 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 3.14,
+      "rank": 19
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 3.1,
+      "rank": 20
+    },
+    {
+      "teamId": "26",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 3.04,
       "rank": 21
     },
     {
@@ -5233,7 +5233,7 @@
       "rank": 24
     },
     {
-      "teamId": "4",
+      "teamId": "16",
       "positionBucket": "G",
       "window": "last15",
       "stat": "3pm",
@@ -5241,12 +5241,20 @@
       "rank": 25
     },
     {
+      "teamId": "4",
+      "positionBucket": "G",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 2.91,
+      "rank": 26
+    },
+    {
       "teamId": "1",
       "positionBucket": "G",
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.89,
-      "rank": 26
+      "rank": 27
     },
     {
       "teamId": "27",
@@ -5254,14 +5262,6 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.87,
-      "rank": 27
-    },
-    {
-      "teamId": "16",
-      "positionBucket": "G",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 2.79,
       "rank": 28
     },
     {
@@ -5377,11 +5377,11 @@
       "rank": 12
     },
     {
-      "teamId": "23",
+      "teamId": "13",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 2.7,
+      "allowedPer48": 2.76,
       "rank": 13
     },
     {
@@ -5393,23 +5393,23 @@
       "rank": 14
     },
     {
+      "teamId": "23",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 2.64,
+      "rank": 15
+    },
+    {
       "teamId": "11",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.47,
-      "rank": 15
-    },
-    {
-      "teamId": "12",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 2.43,
       "rank": 16
     },
     {
-      "teamId": "13",
+      "teamId": "12",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
@@ -5433,7 +5433,7 @@
       "rank": 19
     },
     {
-      "teamId": "3",
+      "teamId": "26",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
@@ -5441,7 +5441,7 @@
       "rank": 20
     },
     {
-      "teamId": "4",
+      "teamId": "3",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
@@ -5449,20 +5449,12 @@
       "rank": 21
     },
     {
-      "teamId": "26",
+      "teamId": "4",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 2.31,
+      "allowedPer48": 2.37,
       "rank": 22
-    },
-    {
-      "teamId": "16",
-      "positionBucket": "F",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 2.27,
-      "rank": 23
     },
     {
       "teamId": "10",
@@ -5470,7 +5462,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.27,
-      "rank": 24
+      "rank": 23
     },
     {
       "teamId": "24",
@@ -5478,7 +5470,7 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.24,
-      "rank": 25
+      "rank": 24
     },
     {
       "teamId": "29",
@@ -5486,10 +5478,18 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 2.17,
-      "rank": 26
+      "rank": 25
     },
     {
       "teamId": "22",
+      "positionBucket": "F",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 2.12,
+      "rank": 26
+    },
+    {
+      "teamId": "16",
       "positionBucket": "F",
       "window": "last15",
       "stat": "3pm",
@@ -5589,7 +5589,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 1.26,
+      "allowedPer48": 1.23,
       "rank": 9
     },
     {
@@ -5597,7 +5597,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 1.21,
+      "allowedPer48": 1.16,
       "rank": 10
     },
     {
@@ -5633,7 +5633,7 @@
       "rank": 14
     },
     {
-      "teamId": "16",
+      "teamId": "8",
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
@@ -5641,11 +5641,11 @@
       "rank": 15
     },
     {
-      "teamId": "8",
+      "teamId": "16",
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 1.05,
+      "allowedPer48": 1.02,
       "rank": 16
     },
     {
@@ -5665,20 +5665,12 @@
       "rank": 18
     },
     {
-      "teamId": "13",
-      "positionBucket": "C",
-      "window": "last15",
-      "stat": "3pm",
-      "allowedPer48": 0.94,
-      "rank": 19
-    },
-    {
       "teamId": "17",
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 0.92,
-      "rank": 20
+      "rank": 19
     },
     {
       "teamId": "25",
@@ -5686,6 +5678,14 @@
       "window": "last15",
       "stat": "3pm",
       "allowedPer48": 0.92,
+      "rank": 20
+    },
+    {
+      "teamId": "13",
+      "positionBucket": "C",
+      "window": "last15",
+      "stat": "3pm",
+      "allowedPer48": 0.87,
       "rank": 21
     },
     {
@@ -5693,7 +5693,7 @@
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 0.85,
+      "allowedPer48": 0.84,
       "rank": 22
     },
     {
@@ -5729,15 +5729,15 @@
       "rank": 26
     },
     {
-      "teamId": "23",
+      "teamId": "14",
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
-      "allowedPer48": 0.73,
+      "allowedPer48": 0.72,
       "rank": 27
     },
     {
-      "teamId": "14",
+      "teamId": "23",
       "positionBucket": "C",
       "window": "last15",
       "stat": "3pm",
@@ -5787,14 +5787,14 @@
       "window": "season"
     },
     {
-      "teamId": "23",
-      "pacePer48": 40.73,
+      "teamId": "12",
+      "pacePer48": 40.71,
       "rank": 5,
       "window": "season"
     },
     {
-      "teamId": "12",
-      "pacePer48": 40.71,
+      "teamId": "23",
+      "pacePer48": 40.56,
       "rank": 6,
       "window": "season"
     },
@@ -5806,7 +5806,7 @@
     },
     {
       "teamId": "21",
-      "pacePer48": 40.34,
+      "pacePer48": 40.36,
       "rank": 8,
       "window": "season"
     },
@@ -5847,20 +5847,20 @@
       "window": "season"
     },
     {
+      "teamId": "13",
+      "pacePer48": 39.75,
+      "rank": 15,
+      "window": "season"
+    },
+    {
       "teamId": "27",
       "pacePer48": 39.59,
-      "rank": 15,
+      "rank": 16,
       "window": "season"
     },
     {
       "teamId": "17",
       "pacePer48": 39.54,
-      "rank": 16,
-      "window": "season"
-    },
-    {
-      "teamId": "13",
-      "pacePer48": 39.53,
       "rank": 17,
       "window": "season"
     },
@@ -5878,7 +5878,7 @@
     },
     {
       "teamId": "26",
-      "pacePer48": 38.95,
+      "pacePer48": 38.99,
       "rank": 20,
       "window": "season"
     },
@@ -5902,7 +5902,7 @@
     },
     {
       "teamId": "16",
-      "pacePer48": 37.87,
+      "pacePer48": 37.89,
       "rank": 24,
       "window": "season"
     },
