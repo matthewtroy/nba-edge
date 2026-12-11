@@ -1,36 +1,25 @@
 {
-  "lastUpdated": "2026-12-11T13:04:23.577Z",
-  "oddsLastPulled": "2026-12-11T06:46:55.362Z",
+  "lastUpdated": "2026-12-11T19:03:34.255Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
     "odds": "ok"
   },
-  "slateSize": 1,
-  "smallSlate": true,
-  "injuryImpactLog": [
-    "Tobias Harris (San Antonio Spurs): no redistribution reasons on slate legs",
-    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Julian Champagnie q1pts 3+: last-10 Q1 0% vs model 31%"
-  ],
-  "modelSanityChecked": 19,
-  "modelSanityFailures": 0,
-  "formGuardExcludedCount": 94,
-  "gameOddsPriceAge": {
-    "401909456": "Prices from 5:46 pm"
-  },
-  "slateTipDate": "2026-12-12",
   "whatChanged": [
     "Keldon Johnson out → Victor Wembanyama +2.0 pts",
     "Luke Kornet out → Devin Vassell +1.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00AM.pdf",
+  "oddsLastPulled": "2026-12-11T06:46:55.362Z",
+  "slateSize": 1,
+  "gameOddsPriceAge": {
+    "401909456": "Prices from 5:46 pm"
+  },
+  "slateTipDate": "2026-12-12",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00AM.pdf",
-    "reportTime": "2026-12-11T13:00:00.000Z",
-    "rowsParsed": 6,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_02_00PM.pdf",
+    "reportTime": "2026-12-11T19:00:00.000Z",
+    "rowsParsed": 12,
     "rowsMatchedToSlate": 6
   },
   "pricedLegCounts": {
@@ -64,7 +53,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T13:04:23.600Z",
+    "ranAt": "2026-12-11T19:04:43.370Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
