@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T21:34:28.123Z",
+  "lastUpdated": "2026-12-12T00:26:59.501Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,6 +8,7 @@
   "slateSize": 8,
   "smallSlate": false,
   "injuryImpactLog": [
+    "Bryce Hopkins (Denver Nuggets): injured player not meaningful rotation",
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
@@ -15,9 +16,9 @@
     "Lauri Markkanen q1pts 3+: last-10 Q1 0% vs model 20%",
     "Ja Morant q1pts 3+: last-10 Q1 0% vs model 22%"
   ],
-  "modelSanityChecked": 168,
-  "modelSanityFailures": 32,
-  "formGuardExcludedCount": 530,
+  "modelSanityChecked": 166,
+  "modelSanityFailures": 28,
+  "formGuardExcludedCount": 504,
   "gameOddsPriceAge": {
     "401910090": "Prices from 4:33 pm",
     "401910091": "Prices from 4:33 pm",
@@ -30,32 +31,32 @@
   },
   "slateTipDate": "2026-12-13",
   "whatChanged": [
+    "Luke Kennard out → Dillon Brooks +2.6 pts",
     "Ty Jerome out → Taylor Hendricks +2.4 pts",
-    "Luguentz Dort out → Dyson Daniels +2.1 pts",
-    "Kyle Kuzma out → Tyler Herro +2.0 pts"
+    "Luguentz Dort out → Dyson Daniels +2.1 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_07_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30PM.pdf",
-    "reportTime": "2026-12-11T21:30:00.000Z",
-    "rowsParsed": 28,
-    "rowsMatchedToSlate": 21
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_07_15PM.pdf",
+    "reportTime": "2026-12-12T00:15:00.000Z",
+    "rowsParsed": 68,
+    "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 571,
+      "total": 552,
       "priced": 0
     },
     "reb": {
-      "total": 440,
+      "total": 445,
       "priced": 0
     },
     "ast": {
-      "total": 282,
+      "total": 281,
       "priced": 0
     },
     "3pm": {
-      "total": 428,
+      "total": 437,
       "priced": 0
     },
     "q1pts": {
@@ -63,11 +64,11 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 96,
+      "total": 97,
       "priced": 0
     },
     "dd": {
-      "total": 60,
+      "total": 57,
       "priced": 0
     },
     "q1ast": {
@@ -75,12 +76,12 @@
       "priced": 0
     },
     "td": {
-      "total": 11,
+      "total": 10,
       "priced": 0
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-11T21:34:28.295Z",
+    "ranAt": "2026-12-12T00:26:59.626Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -98,7 +99,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=2.1"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=1.7"
       },
       "grimes_reaves": {
         "pass": false,
