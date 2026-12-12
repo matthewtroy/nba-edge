@@ -114,6 +114,8 @@ export interface SlateBundleInput {
   scoutDraft?: boolean;
   /** Official Sydney publish build. */
   speedAtPublish?: boolean;
+  /** Workflow republish_card / force_republish — remodeled picks, not price-only freeze. */
+  republishCard?: boolean;
   missedPublishSafety?: boolean;
   /** This tick is a scout odds pull. */
   speedScoutPull?: boolean;
@@ -181,6 +183,7 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     tipDate,
     scoutDraft: input.scoutDraft,
     publishNow: input.publishNow,
+    republishCard: input.republishCard,
     speedAtPublish: input.speedAtPublish,
   });
 

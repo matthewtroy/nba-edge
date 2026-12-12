@@ -67,6 +67,13 @@ describe("official slate freeze", () => {
         speedAtPublish: true,
       })
     ).toBe(false);
+    expect(
+      shouldFreezeOfficialSlatePicks({
+        card,
+        tipDate: "2026-12-06",
+        republishCard: true,
+      })
+    ).toBe(false);
   });
 
   it("refreshes prices without rebuilding leg ids", () => {

@@ -1619,6 +1619,7 @@ export async function runLivePipeline(
         !publishNowProbeOnly &&
         tip === nextSlateTip &&
         slateOfficialPublishWindowOpen(oneSlate, now, explicitPublishDate),
+      republishCard,
       explicitPublishDate,
       ...(tip === nextSlateTip && lastQ1MarketsNote
         ? {

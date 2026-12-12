@@ -19,11 +19,13 @@ export function shouldFreezeOfficialSlatePicks(input: {
   tipDate: string;
   scoutDraft?: boolean;
   publishNow?: boolean;
+  /** Explicit card rebuild (workflow republish_card / force_republish). */
+  republishCard?: boolean;
   speedAtPublish?: boolean;
 }): boolean {
   if (!officialSlateIsPublished(input.card, input.tipDate)) return false;
   if (input.scoutDraft) return false;
-  if (input.publishNow || input.speedAtPublish) return false;
+  if (input.publishNow || input.speedAtPublish || input.republishCard) return false;
   return true;
 }
 
