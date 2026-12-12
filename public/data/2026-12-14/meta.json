@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T21:35:33.480Z",
+  "lastUpdated": "2026-12-12T23:05:31.804Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,17 +8,16 @@
   "slateSize": 6,
   "smallSlate": false,
   "injuryImpactLog": [
+    "Grant Nelson (Brooklyn Nets): no redistribution reasons on slate legs",
     "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Norman Powell (Chicago Bulls): no redistribution reasons on slate legs",
-    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs"
+    "Javonte Green (Detroit Pistons): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
   ],
-  "modelSanityChecked": 131,
+  "modelSanityChecked": 130,
   "modelSanityFailures": 29,
-  "formGuardExcludedCount": 466,
+  "formGuardExcludedCount": 462,
   "gameOddsPriceAge": {
     "401910098": "Prices from 4:33 pm",
     "401910099": "Prices from 4:33 pm",
@@ -31,18 +30,18 @@
   "whatChanged": [
     "Luke Kornet out → Devin Vassell +1.9 pts",
     "Karlo Matkovic out → DeAndre Jordan +1.8 pts",
-    "Caleb Wilson out → Isaac Okoro boards"
+    "Nolan Traore out → Noah Clowney boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_06_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30PM.pdf",
-    "reportTime": "2026-12-12T21:30:00.000Z",
-    "rowsParsed": 89,
-    "rowsMatchedToSlate": 13
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_06_00PM.pdf",
+    "reportTime": "2026-12-12T23:00:00.000Z",
+    "rowsParsed": 106,
+    "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "reb": {
-      "total": 407,
+      "total": 403,
       "priced": 0
     },
     "pts": {
@@ -71,7 +70,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-12T21:35:33.566Z",
+    "ranAt": "2026-12-12T23:05:31.934Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
