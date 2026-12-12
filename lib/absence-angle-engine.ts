@@ -209,6 +209,10 @@ export function comparisonBaselineForAbsence(
   teamPlayerIds: string[]
 ): PlayerGameLog[] {
   const missed = absentMissedGames(absentLogs, logsByPlayer, teamPlayerIds);
+  // Prefer with-games at ≥10 min when the sample is large enough for a % lift.
+  const withMeaningful = meaningfulWithBaseline(withG);
+  if (withMeaningful.length >= LIFT_SAMPLE_MIN) return withMeaningful;
+  if (missed >= LONG_ABSENCE_MISSED_GAMES && withMeaningful.length > 0) return withMeaningful;
   if (withG.length >= LIFT_SAMPLE_MIN) return withG;
   if (missed >= LONG_ABSENCE_MISSED_GAMES && withG.length > 0) return withG;
   return logsForAbsenceSplits(beneficiaryLogs);
@@ -236,6 +240,73 @@ function highUsageCoAbsentIds(
   scored.sort((a, b) => b.share - a.share);
   if (scored.length < 2) return [];
   return scored.slice(0, Math.min(4, scored.length)).map((row) => row.id);
+}
+
+/** Rotation outs for combined any-out samples (usual ≥15 or rotation gate). */
+function rotationCoAbsentIds(
+  outs: InjuryEntry[],
+  logsByPlayer: Map<string, PlayerGameLog[]>,
+  teamId: string
+): string[] {
+  const scored: { id: string; usual: number }[] = [];
+  for (const inj of outs) {
+    if (inj.teamId !== teamId) continue;
+    const logs = logsByPlayer.get(inj.playerId) ?? [];
+    const usual = usualMinutes(logs);
+    const ctx = {
+      teamId,
+      teammateLogs: teammateLogsFor(inj.playerId, teamId, logsByPlayer),
+    };
+    if (!(passesAbsenceRotationGate(logs, ctx) || usual + 1e-9 >= T.minAbsentUsualMinutes)) {
+      continue;
+    }
+    scored.push({ id: inj.playerId, usual });
+  }
+  scored.sort((a, b) => b.usual - a.usual);
+  if (scored.length < 2) return [];
+  return scored.slice(0, Math.min(4, scored.length)).map((row) => row.id);
+}
+
+/** Games where any listed absentee was out. */
+function withoutGamesAnyAbsentIds(
+  beneficiaryLogs: PlayerGameLog[],
+  absentIds: string[],
+  logsByPlayer: Map<string, PlayerGameLog[]>
+): PlayerGameLog[] {
+  if (!absentIds.length) return [];
+  const played = logsForAbsenceSplits(beneficiaryLogs);
+  return played.filter((g) =>
+    absentIds.some((id) => absentStatusInGame(logsByPlayer.get(id) ?? [], g.gameId) !== "played")
+  );
+}
+
+/** Games where every listed absentee played. */
+function withGamesAllPresentIds(
+  beneficiaryLogs: PlayerGameLog[],
+  absentIds: string[],
+  logsByPlayer: Map<string, PlayerGameLog[]>
+): PlayerGameLog[] {
+  if (!absentIds.length) return [];
+  const played = logsForAbsenceSplits(beneficiaryLogs);
+  return played.filter((g) =>
+    absentIds.every((id) => absentStatusInGame(logsByPlayer.get(id) ?? [], g.gameId) === "played")
+  );
+}
+
+/** Drop sub-10-minute with rows from a baseline (DNPs / garbage). */
+function meaningfulWithBaseline(games: PlayerGameLog[]): PlayerGameLog[] {
+  return games.filter((g) => g.minutes + 1e-9 >= 10);
+}
+
+function combinedAbsentDisplayName(
+  ids: string[],
+  outs: InjuryEntry[]
+): string {
+  const names = ids
+    .map((id) => outs.find((o) => o.playerId === id)?.playerName)
+    .filter((n): n is string => Boolean(n))
+    .map((n) => playerLastName(n));
+  return names.join("/");
 }
 
 function recentWeightedAvg(
@@ -465,6 +536,7 @@ export function formatHeadlineAbsence(input: {
     mins: meanStat(input.without, "minutes"),
     season: meanStat(input.baseline, field),
     games: input.without.length,
+    pluralAbsent: absent.includes("/"),
   });
 }
 
@@ -488,7 +560,7 @@ function absenceHeadlinePassesMainPlayLiftGate(headline: string): boolean {
   if (absenceHeadlineIsFlat(headline)) return false;
   const t = canonicalizeAbsenceHeadline(headline.trim());
   const m = t.match(
-    /(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+(\d+)\s+games?\s+without him\s+\(vs\s+(\d+\.\d+)\s+avg\)/i
+    /(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+(\d+)\s+games?\s+without (?:him|them)\s+\(vs\s+(\d+\.\d+)\s+avg\)/i
   );
   if (!m) return true;
   const without = Number(m[1]);
@@ -508,7 +580,7 @@ function absenceHeadlinePassesMainPlayLiftGate(headline: string): boolean {
 export function absenceHeadlineIsFlat(snippet: string): boolean {
   const canonical = canonicalizeAbsenceHeadline(snippet);
   const arrow = canonical.match(
-    /(\d+\.\d+) (?:pts|reb|ast|3pm) in .+ without him \(vs (\d+\.\d+) avg\)/
+    /(\d+\.\d+) (?:pts|reb|ast|3pm) in .+ without (?:him|them) \(vs (\d+\.\d+) avg\)/
   );
   if (arrow && arrow[1] === arrow[2]) return true;
   const withAvg = snippet.match(
@@ -581,6 +653,9 @@ export type RankedAbsence = {
   without: PlayerGameLog[];
   withGames: PlayerGameLog[];
   headline: string;
+  /** When set, headline uses combined absentee last names. */
+  coAbsentIds?: string[];
+  roleChange?: boolean;
 };
 
 /**
@@ -601,6 +676,7 @@ export function rankAbsencesForBeneficiary(input: {
 }): RankedAbsence | null {
   const teamPlayerIds = input.teamPlayerIds ?? [];
   const coAbsentIds = highUsageCoAbsentIds(input.outs, input.logsByPlayer, input.teamId);
+  const rotationAbsentIds = rotationCoAbsentIds(input.outs, input.logsByPlayer, input.teamId);
 
   type Candidate = {
     injury: InjuryEntry;
@@ -609,6 +685,7 @@ export function rankAbsencesForBeneficiary(input: {
     withGames: PlayerGameLog[];
     baseline: PlayerGameLog[];
     coAbsentIds?: string[];
+    roleChange?: boolean;
   };
   const candidates: Candidate[] = [];
 
@@ -647,63 +724,104 @@ export function rankAbsencesForBeneficiary(input: {
   const maxSingleWithout = candidates.length
     ? Math.max(...candidates.map((row) => row.without.length))
     : 0;
-  if (coAbsentIds.length >= 2) {
-    const without = withoutGamesForAbsentIds(input.beneficiaryLogs, coAbsentIds, input.logsByPlayer);
+  const thinSingles = maxSingleWithout < LIFT_SAMPLE_MIN;
+
+  const pushCombinedCandidate = (
+    ids: string[],
+    withoutFn: typeof withoutGamesForAbsentIds,
+    withFn: typeof withGamesForAbsentIds,
+    anyOut: boolean
+  ) => {
+    if (ids.length < 2) return;
+    const without = anyOut
+      ? withoutGamesAnyAbsentIds(input.beneficiaryLogs, ids, input.logsByPlayer)
+      : withoutFn(input.beneficiaryLogs, ids, input.logsByPlayer);
     const richerCoSample =
       without.length >= LIFT_SAMPLE_MIN && without.length > maxSingleWithout;
-    const thinSingles = maxSingleWithout < LIFT_SAMPLE_MIN;
     if (
-      (richerCoSample || thinSingles) &&
-      meanStat(without, "minutes") >= T.minBeneficiaryMinutesWithout
+      !(richerCoSample || thinSingles) ||
+      meanStat(without, "minutes") < T.minBeneficiaryMinutesWithout
     ) {
-      const withG = withGamesForAbsentIds(input.beneficiaryLogs, coAbsentIds, input.logsByPlayer);
-      let primary = input.outs.find((row) => row.playerId === coAbsentIds[0]);
-      let topShare = -1;
-      for (const id of coAbsentIds) {
-        const inj = input.outs.find((row) => row.playerId === id);
-        if (!inj) continue;
-        const logs = input.logsByPlayer.get(id) ?? [];
-        const ctx = {
-          teamId: input.teamId,
-          teammateLogs: teammateLogsFor(id, input.teamId, input.logsByPlayer),
-        };
-        const share = seasonUsageShare(logs, ctx);
-        if (share > topShare) {
-          topShare = share;
-          primary = inj;
-        }
-      }
-      if (primary && primary.playerId !== input.playerId) {
-        const absentLogs = input.logsByPlayer.get(primary.playerId) ?? [];
-        const baseline = comparisonBaselineForAbsence(
-          input.beneficiaryLogs,
-          withG,
-          absentLogs,
-          input.logsByPlayer,
-          teamPlayerIds
-        );
-        candidates.push({
-          injury: primary,
-          usageShare: topShare,
-          without,
-          withGames: withG,
-          baseline,
-          coAbsentIds,
-        });
+      return;
+    }
+    const withG = anyOut
+      ? withGamesAllPresentIds(input.beneficiaryLogs, ids, input.logsByPlayer)
+      : withFn(input.beneficiaryLogs, ids, input.logsByPlayer);
+    let primary = input.outs.find((row) => row.playerId === ids[0]);
+    let topShare = -1;
+    for (const id of ids) {
+      const inj = input.outs.find((row) => row.playerId === id);
+      if (!inj) continue;
+      const logs = input.logsByPlayer.get(id) ?? [];
+      const ctx = {
+        teamId: input.teamId,
+        teammateLogs: teammateLogsFor(id, input.teamId, input.logsByPlayer),
+      };
+      const share = seasonUsageShare(logs, ctx);
+      if (share > topShare) {
+        topShare = share;
+        primary = inj;
       }
     }
+    if (!primary || primary.playerId === input.playerId) return;
+    const absentLogs = input.logsByPlayer.get(primary.playerId) ?? [];
+    const baseline = comparisonBaselineForAbsence(
+      input.beneficiaryLogs,
+      withG,
+      absentLogs,
+      input.logsByPlayer,
+      teamPlayerIds
+    );
+    candidates.push({
+      injury: primary,
+      usageShare: topShare,
+      without,
+      withGames: withG,
+      baseline,
+      coAbsentIds: ids,
+      // Shared SoT labels role-change when meaningful with (<10 min excluded) is thin.
+      roleChange: meaningfulWithBaseline(withG).length < LIFT_SAMPLE_MIN && withG.length > 0,
+    });
+  };
+
+  pushCombinedCandidate(coAbsentIds, withoutGamesForAbsentIds, withGamesForAbsentIds, false);
+  // Rotation multi-out any-absent sample only when no single absentee cleared the sample floor.
+  if (thinSingles && rotationAbsentIds.length >= 2) {
+    pushCombinedCandidate(
+      rotationAbsentIds,
+      withoutGamesForAbsentIds,
+      withGamesForAbsentIds,
+      true
+    );
   }
 
   let best: RankedAbsence | null = null;
   for (const cand of candidates) {
     const baseline = cand.baseline;
     const { injury: inj, without, withGames: withG, usageShare, coAbsentIds: coIds } = cand;
-    const headline = formatHeadlineAbsence({
-      absentName: inj.playerName,
-      beneficiaryName: input.beneficiaryName,
-      without,
-      baseline,
-    });
+    const absentDisplay =
+      coIds && coIds.length >= 2
+        ? combinedAbsentDisplayName(coIds, input.outs)
+        : inj.playerName;
+    const headline = cand.roleChange
+      ? `${
+          coIds && coIds.length >= 2
+            ? combinedAbsentDisplayName(coIds, input.outs)
+            : playerLastName(inj.playerName)
+        } out → ${playerLastName(input.beneficiaryName)} role change`
+      : formatHeadlineAbsence({
+          absentName: absentDisplay.includes("/")
+            ? absentDisplay
+            : inj.playerName,
+          beneficiaryName: input.beneficiaryName,
+          without,
+          baseline: baseline.length ? baseline : withG,
+        });
+    // Combined multi-name already uses last names joined by "/"; plural pronoun.
+    const headlineFinal =
+      coIds && coIds.length >= 2 && !cand.roleChange
+        ? headline.replace(/without him/i, "without them")
+        : headline;
     let lifts: VolumeLifts | null = null;
     let shrunkLift = 0;
     let confidence = 0;
@@ -768,7 +886,9 @@ export function rankAbsencesForBeneficiary(input: {
         lifts,
         without,
         withGames: withG,
-        headline,
+        headline: headlineFinal,
+        coAbsentIds: coIds,
+        roleChange: cand.roleChange,
       };
     }
   }
@@ -1219,8 +1339,10 @@ export function applyTeamAbsenceProjection(
       teamPlayerIds
     );
     const quoteAbsence =
-      highUsage ||
-      (quotedStat != null && lowUsageMinutesAngle(quotedStat, ranked.without, quoteBaseline));
+      !ranked.roleChange &&
+      (highUsage ||
+        absenceHeadlinePassesMainPlayLiftGate(snippet) ||
+        (quotedStat != null && lowUsageMinutesAngle(quotedStat, ranked.without, quoteBaseline)));
 
     if (!ranked.lifts) {
       if (quoteAbsence) {

@@ -58,7 +58,7 @@ export function meaningfulMainPlayAngleLift(input: {
 export function parseAbsenceStatSample(text: string): AbsenceStatSample | null {
   const t = canonicalizeAbsenceHeadline(text.trim());
   const arrow = t.match(
-    /(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+(\d+)\s+games?\s+without him\s+\(vs\s+(\d+\.\d+)\s+avg\)/i
+    /(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+(\d+)\s+games?\s+without (?:him|them)\s+\(vs\s+(\d+\.\d+)\s+avg\)/i
   );
   if (arrow) {
     return {
@@ -80,7 +80,7 @@ export function parseAbsenceStatSample(text: string): AbsenceStatSample | null {
     };
   }
   const colon = text.match(
-    /([\d.]+)\s+(pts|reb|ast|3pm),?\s+\d+\s+min\s+in\s+(\d+)\s+games?\s+without him\s+\(season\s+([\d.]+)\)/i
+    /([\d.]+)\s+(pts|reb|ast|3pm),?\s+\d+\s+min\s+in\s+(\d+)\s+games?\s+without (?:him|them)\s+\(season\s+([\d.]+)\)/i
   );
   if (colon) {
     return {

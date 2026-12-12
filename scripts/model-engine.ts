@@ -119,6 +119,7 @@ import {
   applyRankedAbsenceHeadlines,
   type AbsenceProjectionPlayerMeta,
 } from "../lib/absence-projection-adjust.js";
+import { applySharedBeneficiaryReasonsToPicks } from "../lib/injury-split-beneficiaries.js";
 import { absenceAngleEngineEnabled } from "../lib/absence-angle-config.js";
 import { rawModelProbability } from "../lib/model-prob-from-stats.js";
 import { attachDoubleDoubleAngleTag } from "../lib/dd-td-angle.js";
@@ -905,6 +906,11 @@ export function runModel(input: ModelRunInput): {
       cache: gameLogCacheFile,
     });
     applyRankedAbsenceHeadlines(eligiblePicks, absenceMetaByPlayer);
+    applySharedBeneficiaryReasonsToPicks({
+      picks: eligiblePicks,
+      injuries: input.injuries,
+      logsByPlayer,
+    });
     sanitizeZeroLiftAbsenceAngles(eligiblePicks);
     attachThinWithoutRedistributionReasons({
       picks: eligiblePicks,

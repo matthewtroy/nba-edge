@@ -26,6 +26,7 @@ import { builderRungContextFromAngleFirst } from "./playbook/builder-rung-gates.
 import { CARD_FEED_BOOKIES } from "./card-bookie.js";
 import { legLastTenIncludesSuspect } from "./game-log-suspect.js";
 import type { Market } from "./types.js";
+import { findBeneficiaryReasonMismatches } from "./injury-split-beneficiaries.js";
 
 export type AuditSeverity = "ok" | "warn" | "red";
 
@@ -449,6 +450,28 @@ export function runPrePublishAudit(input: PrePublishAuditInput): PrePublishAudit
       label: "Injuries branch vs NBA report",
       severity: lag.warn ? "warn" : "ok",
       detail: lag.detail,
+    });
+  }
+
+  if (input.logsByPlayer?.size && injuries.length) {
+    const mismatches = findBeneficiaryReasonMismatches({
+      picks,
+      injuries,
+      logsByPlayer: input.logsByPlayer,
+    });
+    checks.push({
+      id: "beneficiary_reason_mismatch",
+      label: "Beneficiary reason parity",
+      severity: mismatches.length ? "warn" : "ok",
+      detail: mismatches.length
+        ? mismatches
+            .slice(0, 4)
+            .map(
+              (m) =>
+                `${m.beneficiaryName} on Injuries (${m.injuryPlayerName}) but ${m.pricedLegIds.length} priced leg(s) lack injury reason`
+            )
+            .join("; ")
+        : "Injuries-tab beneficiaries have matching injury reasons on priced legs",
     });
   }
 
