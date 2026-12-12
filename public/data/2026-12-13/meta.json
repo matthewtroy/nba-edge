@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-12T07:35:57.290Z",
-  "oddsLastPulled": "2026-12-12T05:16:38.413Z",
+  "lastUpdated": "2026-12-12T08:11:10.776Z",
+  "oddsLastPulled": "2026-12-12T08:08:00.909Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 8,
   "smallSlate": false,
@@ -19,62 +19,62 @@
   ],
   "modelSanityChecked": 165,
   "modelSanityFailures": 31,
-  "formGuardExcludedCount": 991,
+  "formGuardExcludedCount": 1030,
   "gameOddsPriceAge": {
-    "401910090": "Prices from 4:16 pm",
-    "401910091": "Prices from 4:16 pm",
-    "401910092": "Prices from 4:16 pm",
-    "401910093": "Prices from 4:16 pm",
-    "401910094": "Prices from 4:16 pm",
-    "401910095": "Prices from 4:16 pm",
-    "401910096": "Prices from 4:16 pm",
-    "401910097": "Prices from 4:16 pm"
+    "401910090": "Prices from 7:08 pm",
+    "401910091": "Prices from 7:08 pm",
+    "401910092": "Prices from 7:08 pm",
+    "401910093": "Prices from 7:08 pm",
+    "401910094": "Prices from 7:08 pm",
+    "401910095": "Prices from 7:08 pm",
+    "401910096": "Prices from 7:08 pm",
+    "401910097": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-13",
   "whatChanged": [
     "Jrue Holiday out → Ja Morant +2.7 pts",
     "Ty Jerome out → Taylor Hendricks +2.4 pts",
-    "Luke Kennard out → Dillon Brooks +2.4 pts"
+    "Luke Kennard out → Dillon Brooks +2.3 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_30AM.pdf",
-    "reportTime": "2026-12-12T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00AM.pdf",
+    "reportTime": "2026-12-12T08:00:00.000Z",
     "rowsParsed": 74,
     "rowsMatchedToSlate": 67
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1845,
-      "priced": 1634
+      "total": 1908,
+      "priced": 1700
     },
     "reb": {
-      "total": 824,
-      "priced": 611
+      "total": 853,
+      "priced": 662
     },
     "ast": {
-      "total": 595,
-      "priced": 482
-    },
-    "dd": {
-      "total": 102,
-      "priced": 99
+      "total": 612,
+      "priced": 514
     },
     "3pm": {
       "total": 475,
-      "priced": 351
+      "priced": 352
     },
     "q1pts": {
-      "total": 66,
-      "priced": 60
+      "total": 84,
+      "priced": 79
     },
     "q1reb": {
       "total": 97,
       "priced": 0
     },
+    "dd": {
+      "total": 103,
+      "priced": 100
+    },
     "td": {
-      "total": 36,
-      "priced": 35
+      "total": 37,
+      "priced": 36
     },
     "q1ast": {
       "total": 1,
@@ -87,8 +87,13 @@
     "Booster (slateAngle): Tristan da Silva: not a starter (24+ min, 4/5 ESPN starts)",
     "Best SGM: Davion Mitchell edge miss at Dabble"
   ],
+  "q1MarketsEnabled": true,
+  "q1MarketsBookies": [
+    "SportsBet"
+  ],
+  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-12T07:35:57.560Z",
+    "ranAt": "2026-12-12T08:11:11.198Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -106,7 +111,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=6.4"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=1.7"
       },
       "grimes_reaves": {
         "pass": false,
@@ -122,11 +127,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "23 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "26 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-12T08:08:00.909Z",
+    "publishedAt": "2026-12-12T08:08:00.909Z",
+    "slateDate": "2026-12-13",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:08pm",
   "injuriesAtTip": []
 }
