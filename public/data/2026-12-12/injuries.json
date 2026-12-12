@@ -1,5 +1,6 @@
 [
   {
+    "playerId": "4066259",
     "playerName": "De'Aaron Fox",
     "teamId": "24",
     "teamName": "San Antonio Spurs",
@@ -7,9 +8,74 @@
     "status": "Available",
     "source": "NBA Official",
     "updatedAt": "2026-12-12T03:45:00.000Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "stat": "pts",
+        "delta": 3.6
+      },
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "stat": "pts",
+        "delta": 2.2
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "stat": "ast",
+        "delta": 1.6
+      },
+      {
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "stat": "ast",
+        "delta": 1.1
+      },
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4592479",
+        "playerName": "Julian Champagnie",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "4395723",
+        "playerName": "Keldon Johnson",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "5061568",
+        "playerName": "Carter Bryant",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ],
     "reportTime": "2026-12-12T03:45:00.000Z",
-    "firstObservedAt": "2026-12-12T02:45:00.000Z",
-    "statusChangedAt": "2026-12-12T02:45:00.000Z"
+    "firstObservedAt": "2026-12-12T03:45:00.000Z",
+    "statusChangedAt": "2026-12-12T03:45:00.000Z"
   },
   {
     "playerId": "3064560",
@@ -18,11 +84,21 @@
     "teamName": "San Antonio Spurs",
     "gameId": "401909456",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-12T03:45:00.000Z",
-    "reportTime": "2026-12-12T03:45:00.000Z",
-    "statusChangedAt": "2026-12-10T17:15:00.000Z",
-    "firstObservedAt": "2026-12-10T17:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T17:35Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ],
+    "firstObservedAt": "2026-12-10T17:15:00.000Z",
+    "statusChangedAt": "2026-12-10T17:15:00.000Z"
   },
   {
     "playerId": "6440",
@@ -31,11 +107,13 @@
     "teamName": "San Antonio Spurs",
     "gameId": "401909456",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-12T03:45:00.000Z",
-    "reportTime": "2026-12-12T03:45:00.000Z",
-    "statusChangedAt": "2026-12-10T17:15:00.000Z",
-    "firstObservedAt": "2026-12-10T17:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T17:28Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-10T17:15:00.000Z",
+    "statusChangedAt": "2026-12-10T17:15:00.000Z"
   },
   {
     "playerId": "4395723",
@@ -44,11 +122,57 @@
     "teamName": "San Antonio Spurs",
     "gameId": "401909456",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-12T03:45:00.000Z",
-    "reportTime": "2026-12-12T03:45:00.000Z",
-    "statusChangedAt": "2026-12-10T17:15:00.000Z",
-    "firstObservedAt": "2026-12-10T17:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T16:22Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "stat": "pts",
+        "delta": 2.1
+      },
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "stat": "reb",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4066259",
+        "playerName": "De'Aaron Fox",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "4592479",
+        "playerName": "Julian Champagnie",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ],
+    "firstObservedAt": "2026-12-10T17:15:00.000Z",
+    "statusChangedAt": "2026-12-10T17:15:00.000Z"
   },
   {
     "playerId": "5101845",
@@ -57,11 +181,13 @@
     "teamName": "San Antonio Spurs",
     "gameId": "401909456",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-12T03:45:00.000Z",
-    "reportTime": "2026-12-12T03:45:00.000Z",
-    "statusChangedAt": "2026-12-10T17:15:00.000Z",
-    "firstObservedAt": "2026-12-10T17:15:00.000Z"
+    "source": "ESPN",
+    "updatedAt": "2026-12-03T23:20Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-10T17:15:00.000Z",
+    "statusChangedAt": "2026-12-10T17:15:00.000Z"
   },
   {
     "playerId": "5037871",

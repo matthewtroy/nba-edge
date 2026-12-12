@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T00:26:59.501Z",
+  "lastUpdated": "2026-12-12T05:06:22.094Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -16,9 +16,9 @@
     "Lauri Markkanen q1pts 3+: last-10 Q1 0% vs model 20%",
     "Ja Morant q1pts 3+: last-10 Q1 0% vs model 22%"
   ],
-  "modelSanityChecked": 166,
-  "modelSanityFailures": 28,
-  "formGuardExcludedCount": 504,
+  "modelSanityChecked": 165,
+  "modelSanityFailures": 31,
+  "formGuardExcludedCount": 519,
   "gameOddsPriceAge": {
     "401910090": "Prices from 4:33 pm",
     "401910091": "Prices from 4:33 pm",
@@ -31,32 +31,36 @@
   },
   "slateTipDate": "2026-12-13",
   "whatChanged": [
+    "Jrue Holiday out → Ja Morant +2.7 pts",
     "Luke Kennard out → Dillon Brooks +2.6 pts",
-    "Ty Jerome out → Taylor Hendricks +2.4 pts",
-    "Luguentz Dort out → Dyson Daniels +2.1 pts"
+    "Ty Jerome out → Taylor Hendricks +2.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_07_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_07_15PM.pdf",
-    "reportTime": "2026-12-12T00:15:00.000Z",
-    "rowsParsed": 68,
-    "rowsMatchedToSlate": 57
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_12_00AM.pdf",
+    "reportTime": "2026-12-12T05:00:00.000Z",
+    "rowsParsed": 74,
+    "rowsMatchedToSlate": 67
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 552,
+      "total": 581,
       "priced": 0
     },
     "reb": {
-      "total": 445,
+      "total": 441,
       "priced": 0
     },
     "ast": {
-      "total": 281,
+      "total": 278,
       "priced": 0
     },
     "3pm": {
-      "total": 437,
+      "total": 424,
+      "priced": 0
+    },
+    "dd": {
+      "total": 56,
       "priced": 0
     },
     "q1pts": {
@@ -65,10 +69,6 @@
     },
     "q1reb": {
       "total": 97,
-      "priced": 0
-    },
-    "dd": {
-      "total": 57,
       "priced": 0
     },
     "q1ast": {
@@ -81,7 +81,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-12T00:26:59.626Z",
+    "ranAt": "2026-12-12T05:06:22.281Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -115,7 +115,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "15 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "11 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
