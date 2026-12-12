@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T21:05:09.791Z",
+  "lastUpdated": "2026-12-12T21:35:33.480Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -16,9 +16,9 @@
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
   ],
-  "modelSanityChecked": 133,
-  "modelSanityFailures": 25,
-  "formGuardExcludedCount": 454,
+  "modelSanityChecked": 131,
+  "modelSanityFailures": 29,
+  "formGuardExcludedCount": 466,
   "gameOddsPriceAge": {
     "401910098": "Prices from 4:33 pm",
     "401910099": "Prices from 4:33 pm",
@@ -33,28 +33,28 @@
     "Karlo Matkovic out → DeAndre Jordan +1.8 pts",
     "Caleb Wilson out → Isaac Okoro boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_00PM.pdf",
-    "reportTime": "2026-12-12T21:00:00.000Z",
-    "rowsParsed": 81,
-    "rowsMatchedToSlate": 5
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30PM.pdf",
+    "reportTime": "2026-12-12T21:30:00.000Z",
+    "rowsParsed": 89,
+    "rowsMatchedToSlate": 13
   },
   "pricedLegCounts": {
+    "reb": {
+      "total": 407,
+      "priced": 0
+    },
     "pts": {
-      "total": 475,
+      "total": 476,
       "priced": 0
     },
     "ast": {
-      "total": 209,
+      "total": 210,
       "priced": 0
     },
     "3pm": {
       "total": 364,
-      "priced": 0
-    },
-    "reb": {
-      "total": 414,
       "priced": 0
     },
     "q1reb": {
@@ -62,7 +62,7 @@
       "priced": 0
     },
     "dd": {
-      "total": 44,
+      "total": 45,
       "priced": 0
     },
     "td": {
@@ -71,7 +71,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-12T21:05:09.896Z",
+    "ranAt": "2026-12-12T21:35:33.566Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -81,7 +81,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+9.5 fc=34"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.5 fc=36"
       },
       "lac_beal": {
         "pass": true,
