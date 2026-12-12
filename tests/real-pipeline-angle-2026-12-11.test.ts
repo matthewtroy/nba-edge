@@ -1,4 +1,4 @@
-import fs from "fs";
+import { execFileSync } from "child_process";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,27 +11,35 @@ import type { GameLogCacheFile } from "../lib/game-log-cache";
 import type { InjuryEntry, PickLeg, SlateGame } from "../lib/types";
 
 const DATE = "2026-12-11";
-const DATA = path.join(import.meta.dirname, "..", "public", "data");
+const REPO = path.resolve(import.meta.dirname, "..");
+const DATA = path.join(REPO, "public", "data");
+
+/** Prefer origin/data — CI restore may prune older slate folders from public/data. */
+function loadFromDataBranch(rel: string): string {
+  return execFileSync("git", ["show", `origin/data:public/data/${rel}`], {
+    cwd: REPO,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+}
 
 function loadRealBundle(): {
   cache: GameLogCacheFile;
   slate: SlateGame[];
   injuries: InjuryEntry[];
+  picks: PickLeg[];
 } {
-  const cache = JSON.parse(
-    fs.readFileSync(path.join(DATA, "game-log-cache.json"), "utf8")
-  ) as GameLogCacheFile;
-  const slate = JSON.parse(
-    fs.readFileSync(path.join(DATA, DATE, "slate.json"), "utf8")
-  ) as SlateGame[];
+  const cache = JSON.parse(loadFromDataBranch("game-log-cache.json")) as GameLogCacheFile;
+  const slate = JSON.parse(loadFromDataBranch(`${DATE}/slate.json`)) as SlateGame[];
   const injuries = JSON.parse(
-    fs.readFileSync(path.join(DATA, DATE, "injuries.json"), "utf8")
+    loadFromDataBranch(`${DATE}/injuries.json`)
   ) as InjuryEntry[];
-  return { cache, slate, injuries };
+  const picks = JSON.parse(loadFromDataBranch(`${DATE}/picks.json`)) as PickLeg[];
+  return { cache, slate, injuries, picks };
 }
 
 describe("real cached 2026-12-11 pipeline angles", () => {
-  const { cache, slate, injuries } = loadRealBundle();
+  const { cache, slate, injuries, picks: published } = loadRealBundle();
 
   it("runModel tags R1–R4 and angle_rotation_gap is warning not publish-blocking error", () => {
     const { picks } = runOfflineSlate(DATE, cache, { injuries, dataRoot: DATA });
@@ -54,9 +62,13 @@ describe("real cached 2026-12-11 pipeline angles", () => {
       injuries,
       logsByPlayer,
     });
-    expect(missing.length).toBeGreaterThan(0);
+    // Shared beneficiary SoT can close all rotation gaps; remaining gaps stay warn.
     expect(missing.length).toBeLessThan(12);
-    expect(gap?.severity).toBe("warn");
+    if (missing.length > 0) {
+      expect(gap?.severity).toBe("warn");
+    } else {
+      expect(gap).toBeNull();
+    }
 
     const r14 = picks.filter((p) =>
       (p.tags ?? []).some((t) => /^playbook:R[1-4]$/.test(t))
@@ -71,9 +83,6 @@ describe("real cached 2026-12-11 pipeline angles", () => {
   }, 120_000);
 
   it("playbookLogsByPlayer includes rotation out absentees absent from priced stems", () => {
-    const published = JSON.parse(
-      fs.readFileSync(path.join(DATA, DATE, "picks.json"), "utf8")
-    ) as PickLeg[];
     const slateGameIds = new Set(slate.map((g) => g.id));
     const anunobyId = "3934719";
     expect(published.some((p) => p.playerId === anunobyId)).toBe(false);

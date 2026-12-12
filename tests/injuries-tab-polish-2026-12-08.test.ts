@@ -253,7 +253,11 @@ describe("injuries tab polish 2026-12-08", () => {
       updatedAt: "2026-12-08T08:00:00.000Z",
       statusChangedAt: "2026-12-08T08:00:00.000Z",
     };
-    bundle.injuries = [...bundle.injuries, barrettQ];
+    // Data branch may already list Barrett Out — replace so tip status is Q.
+    bundle.injuries = [
+      ...bundle.injuries.filter((i) => i.playerId !== barrettQ.playerId),
+      barrettQ,
+    ];
     const tagged = tagPlaybook(bundle.picks, bundle);
     const barnes = tagged.find(
       (p) => /scottie barnes/i.test(p.playerName) && p.market === "pts" && p.line >= 30
