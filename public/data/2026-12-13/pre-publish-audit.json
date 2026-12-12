@@ -1,6 +1,6 @@
 {
   "slateDate": "2026-12-13",
-  "generatedAt": "2026-12-12T08:08:00.909Z",
+  "generatedAt": "2026-12-12T08:18:01.150Z",
   "checks": [
     {
       "id": "slate",
@@ -12,7 +12,7 @@
       "id": "odds_coverage",
       "label": "Odds coverage",
       "severity": "ok",
-      "detail": "pricedLegCounts 3443 · probed 8 events"
+      "detail": "pricedLegCounts 3443 · probed 0 events"
     },
     {
       "id": "pricing_ladder_monotonic",
@@ -36,7 +36,7 @@
       "id": "angles",
       "label": "Angles",
       "severity": "ok",
-      "detail": "216 playbook-tagged legs"
+      "detail": "212 playbook-tagged legs"
     },
     {
       "id": "angle_rotation_gap",
@@ -48,7 +48,7 @@
       "id": "game_log_suspect",
       "label": "Game log suspect",
       "severity": "warn",
-      "detail": "Cedric Coward q1pts L10 includes suspect 2026-11-29 (q1pts); Cedric Coward q1reb L10 includes suspect 2026-11-28 (q1reb); Kris Murray q1pts L10 includes suspect 2026-11-29 (q1pts); Kris Murray q1reb L10 includes suspect 2026-11-29 (q1reb); Cam Spencer q1pts L10 includes suspect 2026-11-29 (q1pts)"
+      "detail": "Kris Murray q1pts L10 includes suspect 2026-11-29 (q1pts); Kris Murray q1reb L10 includes suspect 2026-11-29 (q1reb); Cam Spencer q1pts L10 includes suspect 2026-11-29 (q1pts); Cam Spencer q1reb L10 includes suspect 2026-11-28 (q1reb); Cam Spencer q1ast L10 includes suspect 2026-11-28 (q1ast)"
     },
     {
       "id": "card_leg_price_vs_fair",
@@ -90,7 +90,7 @@
       "id": "injuries_branch_vs_official",
       "label": "Injuries branch vs NBA report",
       "severity": "ok",
-      "detail": "persist 2026-12-12T08:00:00.000Z · NBA report 2026-12-12T08:00:00.000Z"
+      "detail": "persist 2026-12-12T08:15:00.000Z · NBA report 2026-12-12T08:15:00.000Z"
     }
   ],
   "coverageTable": [
@@ -162,7 +162,7 @@
     },
     {
       "metric": "angleLegs",
-      "current": 216,
+      "current": 212,
       "medianLast5": 0
     },
     {
@@ -173,7 +173,7 @@
   ],
   "ciLines": [
     "::warning::2026-12-13 pre-publish audit angle_rotation_gap: 2026-12-13 rotation-angle gap (warning) 3/7 rotation games missing R1–R4: Charlotte Hornets@Washington Wizards: Justin Champagnie (projected_minutes, 21 min, 1% usg) · r14_gap · New York Knicks@Miami Heat: Pelle Larsson (projected_minutes, 29 min, 7% usg) · r14_gap · Denver Nuggets@Utah Jazz: Jaren Jackson Jr. (projected_minutes, 29 min, 2% usg) · r14_gap",
-    "::warning::2026-12-13 pre-publish audit game_log_suspect: Cedric Coward q1pts L10 includes suspect 2026-11-29 (q1pts); Cedric Coward q1reb L10 includes suspect 2026-11-28 (q1reb); Kris Murray q1pts L10 includes suspect 2026-11-29 (q1pts); Kris Murray q1reb L10 includes suspect 2026-11-29 (q1reb); Cam Spencer q1pts L10 includes suspect 2026-11-29 (q1pts)",
+    "::warning::2026-12-13 pre-publish audit game_log_suspect: Kris Murray q1pts L10 includes suspect 2026-11-29 (q1pts); Kris Murray q1reb L10 includes suspect 2026-11-29 (q1reb); Cam Spencer q1pts L10 includes suspect 2026-11-29 (q1pts); Cam Spencer q1reb L10 includes suspect 2026-11-28 (q1reb); Cam Spencer q1ast L10 includes suspect 2026-11-28 (q1ast)",
     "::warning::2026-12-13 rotation-angle gap (warning) 3/7 rotation games missing R1–R4: Charlotte Hornets@Washington Wizards: Justin Champagnie (projected_minutes, 21 min, 1% usg) · r14_gap · New York Knicks@Miami Heat: Pelle Larsson (projected_minutes, 29 min, 7% usg) · r14_gap · Denver Nuggets@Utah Jazz: Jaren Jackson Jr. (projected_minutes, 29 min, 2% usg) · r14_gap"
   ]
 }

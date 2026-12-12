@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-12T08:11:10.776Z",
+  "lastUpdated": "2026-12-12T08:21:04.509Z",
   "oddsLastPulled": "2026-12-12T08:08:00.909Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "ok"
+    "odds": "stale"
   },
   "slateSize": 8,
   "smallSlate": false,
@@ -36,10 +36,10 @@
     "Ty Jerome out → Taylor Hendricks +2.4 pts",
     "Luke Kennard out → Dillon Brooks +2.3 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00AM.pdf",
-    "reportTime": "2026-12-12T08:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_15AM.pdf",
+    "reportTime": "2026-12-12T08:15:00.000Z",
     "rowsParsed": 74,
     "rowsMatchedToSlate": 67
   },
@@ -72,13 +72,13 @@
       "total": 103,
       "priced": 100
     },
-    "td": {
-      "total": 37,
-      "priced": 36
-    },
     "q1ast": {
       "total": 1,
       "priced": 0
+    },
+    "td": {
+      "total": 37,
+      "priced": 36
     }
   },
   "gateViolations": [
@@ -87,13 +87,8 @@
     "Booster (slateAngle): Tristan da Silva: not a starter (24+ min, 4/5 ESPN starts)",
     "Best SGM: Davion Mitchell edge miss at Dabble"
   ],
-  "q1MarketsEnabled": true,
-  "q1MarketsBookies": [
-    "SportsBet"
-  ],
-  "q1MarketsNote": "Q1 markets: on (SportsBet)",
   "spotCheck": {
-    "ranAt": "2026-12-12T08:11:11.198Z",
+    "ranAt": "2026-12-12T08:21:04.826Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
