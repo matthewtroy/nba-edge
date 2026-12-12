@@ -2,26 +2,6 @@
   "version": 1,
   "changes": [
     {
-      "playerName": "Damian Lillard",
-      "teamId": "22",
-      "gameId": "401938765",
-      "slateDate": "2026-12-11",
-      "fromStatus": "Available",
-      "toStatus": "Out",
-      "observedAt": "2026-12-05T01:06:00.000Z",
-      "source": "ESPN"
-    },
-    {
-      "playerName": "Yang Hansen",
-      "teamId": "22",
-      "gameId": "401938765",
-      "slateDate": "2026-12-11",
-      "fromStatus": "Available",
-      "toStatus": "Out",
-      "observedAt": "2026-12-05T01:11:00.000Z",
-      "source": "ESPN"
-    },
-    {
       "playerName": "Caleb Martin",
       "teamId": "6",
       "gameId": "401938765",
@@ -1163,6 +1143,17 @@
       "toStatus": "Questionable",
       "observedAt": "2026-12-11T05:55:00.000Z",
       "source": "ESPN"
+    },
+    {
+      "playerId": "6606",
+      "playerName": "Damian Lillard",
+      "teamId": "22",
+      "gameId": "401910097",
+      "slateDate": "2026-12-13",
+      "fromStatus": "Out",
+      "toStatus": "Doubtful",
+      "observedAt": "2026-12-12T01:15:00.000Z",
+      "source": "NBA Official"
     }
   ]
 }
