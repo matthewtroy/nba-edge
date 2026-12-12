@@ -140,22 +140,15 @@
     ]
   },
   {
-    "playerId": "3032977",
-    "playerName": "Giannis Antetokounmpo",
+    "playerId": "4601025",
+    "playerName": "Pelle Larsson",
     "teamId": "14",
     "teamName": "Miami Heat",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
-      {
-        "playerId": "4066261",
-        "playerName": "Bam Adebayo",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Antetokounmpo sits: Bam Adebayo 19.1 pts/game, 33 min"
-      },
       {
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
@@ -163,16 +156,7 @@
         "bookie": "Sportsbet",
         "price": 1.02,
         "fair": 1.11,
-        "evidence": "If Antetokounmpo sits: Davion Mitchell 16.0 pts/game, 35 min"
-      },
-      {
-        "playerId": "6475",
-        "playerName": "Klay Thompson",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.02,
-        "fair": 1.13,
-        "evidence": "If Antetokounmpo sits: Klay Thompson 14.4 pts/game, 25 min"
+        "evidence": "Larsson out → Mitchell 12.0 ast in 3 games without him (vs 8.2 avg), 35 min"
       }
     ]
   },
@@ -212,15 +196,22 @@
     ]
   },
   {
-    "playerId": "4601025",
-    "playerName": "Pelle Larsson",
+    "playerId": "3032977",
+    "playerName": "Giannis Antetokounmpo",
     "teamId": "14",
     "teamName": "Miami Heat",
     "reasons": [
-      "doubtful"
+      "questionable"
     ],
-    "detail": "doubtful",
+    "detail": "questionable",
     "beneficiaries": [
+      {
+        "playerId": "4066261",
+        "playerName": "Bam Adebayo",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Antetokounmpo sits: Bam Adebayo 19.1 pts/game, 33 min"
+      },
       {
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
@@ -228,7 +219,16 @@
         "bookie": "Sportsbet",
         "price": 1.02,
         "fair": 1.11,
-        "evidence": "Larsson out → Mitchell 12.0 ast in 3 games without him (vs 8.2 avg), 35 min"
+        "evidence": "If Antetokounmpo sits: Davion Mitchell 16.0 pts/game, 35 min"
+      },
+      {
+        "playerId": "6475",
+        "playerName": "Klay Thompson",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.13,
+        "evidence": "If Antetokounmpo sits: Klay Thompson 14.4 pts/game, 25 min"
       }
     ]
   },
@@ -250,6 +250,39 @@
         "price": 1.14,
         "fair": 1.25,
         "evidence": "Anunoby out → Hart 7.3 ast in 6 games without him (vs 3.3 avg), 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3102530",
+    "playerName": "Jusuf Nurkic",
+    "teamId": "26",
+    "teamName": "Utah Jazz",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4433627",
+        "playerName": "Keyonte George",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Nurkic sits: Keyonte George 21.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "4066336",
+        "playerName": "Lauri Markkanen",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Nurkic sits: Lauri Markkanen 18.7 pts/game, 31 min"
+      },
+      {
+        "playerId": "5041955",
+        "playerName": "Darryn Peterson",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Nurkic sits: Darryn Peterson 16.4 pts/game, 31 min"
       }
     ]
   },
@@ -285,39 +318,6 @@
         "price": 1.01,
         "fair": 1.11,
         "evidence": "Mykhailiuk out → Bailey 2.3 3pm in 7 games without him (vs 1.4 avg), 34 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3102530",
-    "playerName": "Jusuf Nurkic",
-    "teamId": "26",
-    "teamName": "Utah Jazz",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4433627",
-        "playerName": "Keyonte George",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Nurkic sits: Keyonte George 21.2 pts/game, 34 min"
-      },
-      {
-        "playerId": "4066336",
-        "playerName": "Lauri Markkanen",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Nurkic sits: Lauri Markkanen 18.7 pts/game, 31 min"
-      },
-      {
-        "playerId": "5041955",
-        "playerName": "Darryn Peterson",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Nurkic sits: Darryn Peterson 16.4 pts/game, 31 min"
       }
     ]
   },
