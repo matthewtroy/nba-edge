@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-12T07:20:48.029Z",
+  "lastUpdated": "2026-12-12T07:35:57.290Z",
   "oddsLastPulled": "2026-12-12T05:16:38.413Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "ok"
+    "odds": "stale"
   },
   "slateSize": 8,
   "smallSlate": false,
@@ -36,10 +36,10 @@
     "Ty Jerome out → Taylor Hendricks +2.4 pts",
     "Luke Kennard out → Dillon Brooks +2.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_15AM.pdf",
-    "reportTime": "2026-12-12T07:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_30AM.pdf",
+    "reportTime": "2026-12-12T07:30:00.000Z",
     "rowsParsed": 74,
     "rowsMatchedToSlate": 67
   },
@@ -56,6 +56,10 @@
       "total": 595,
       "priced": 482
     },
+    "dd": {
+      "total": 102,
+      "priced": 99
+    },
     "3pm": {
       "total": 475,
       "priced": 351
@@ -67,10 +71,6 @@
     "q1reb": {
       "total": 97,
       "priced": 0
-    },
-    "dd": {
-      "total": 102,
-      "priced": 99
     },
     "td": {
       "total": 36,
@@ -88,7 +88,7 @@
     "Best SGM: Davion Mitchell edge miss at Dabble"
   ],
   "spotCheck": {
-    "ranAt": "2026-12-12T07:20:48.339Z",
+    "ranAt": "2026-12-12T07:35:57.560Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -106,7 +106,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Landry Shamet Δ=5.9"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=6.4"
       },
       "grimes_reaves": {
         "pass": false,
