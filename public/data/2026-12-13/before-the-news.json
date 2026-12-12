@@ -105,6 +105,41 @@
     ]
   },
   {
+    "playerId": "6589",
+    "playerName": "Draymond Green",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Green out → Lendeborg 6.5 ast in 4 games without him (vs 3.2 avg), 34 min"
+      },
+      {
+        "playerId": "3213",
+        "playerName": "Al Horford",
+        "rung": "pts 5+",
+        "fair": 2.26,
+        "evidence": "Green out → Horford 2.3 3pm in 3 games without him (vs 0.7 avg), 20 min"
+      },
+      {
+        "playerId": "4709138",
+        "playerName": "Brandin Podziemski",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.11,
+        "evidence": "Green out → Podziemski 5.7 ast in 3 games without him (vs 3.4 avg), 34 min"
+      }
+    ]
+  },
+  {
     "playerId": "4601025",
     "playerName": "Pelle Larsson",
     "teamId": "14",
@@ -194,41 +229,6 @@
         "price": 1.02,
         "fair": 1.13,
         "evidence": "If Antetokounmpo sits: Klay Thompson 14.4 pts/game, 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6589",
-    "playerName": "Draymond Green",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Green out → Lendeborg 6.5 ast in 4 games without him (vs 3.2 avg), 34 min"
-      },
-      {
-        "playerId": "3213",
-        "playerName": "Al Horford",
-        "rung": "pts 5+",
-        "fair": 2.26,
-        "evidence": "Green out → Horford 2.3 3pm in 3 games without him (vs 0.7 avg), 20 min"
-      },
-      {
-        "playerId": "4709138",
-        "playerName": "Brandin Podziemski",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.11,
-        "evidence": "Green out → Podziemski 5.7 ast in 3 games without him (vs 3.4 avg), 34 min"
       }
     ]
   },
