@@ -27,6 +27,8 @@
         "playerId": "4576087",
         "playerName": "Peyton Watson",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.04,
         "fair": 1.14,
         "evidence": "Thomas out: Watson 3PA 2.2 (season 0.6), 27 min in 5 games without him"
       }
@@ -60,8 +62,45 @@
         "playerId": "4709138",
         "playerName": "Brandin Podziemski",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.11,
         "evidence": "If Bassey sits: Brandin Podziemski 16.6 pts/game, 33 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6589",
+    "playerName": "Draymond Green",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Green out → Lendeborg 6.5 ast in 4 games without him (vs 3.2 avg), 34 min"
+      },
+      {
+        "playerId": "3213",
+        "playerName": "Al Horford",
+        "rung": "pts 5+",
+        "fair": 2.26,
+        "evidence": "Green out → Horford 2.3 3pm in 3 games without him (vs 0.7 avg), 20 min"
+      },
+      {
+        "playerId": "4709138",
+        "playerName": "Brandin Podziemski",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.11,
+        "evidence": "Green out → Podziemski 5.7 ast in 3 games without him (vs 3.4 avg), 34 min"
       }
     ]
   },
@@ -93,60 +132,10 @@
         "playerId": "4709138",
         "playerName": "Brandin Podziemski",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.11,
         "evidence": "If Melton sits: Brandin Podziemski 16.6 pts/game, 33 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6589",
-    "playerName": "Draymond Green",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Green out → Lendeborg 6.5 ast in 4 games without him (vs 3.2 avg), 34 min"
-      },
-      {
-        "playerId": "3213",
-        "playerName": "Al Horford",
-        "rung": "pts 5+",
-        "fair": 2.25,
-        "evidence": "Green out → Horford 2.3 3pm in 3 games without him (vs 0.7 avg), 20 min"
-      },
-      {
-        "playerId": "4709138",
-        "playerName": "Brandin Podziemski",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Green out → Podziemski 5.7 ast in 3 games without him (vs 3.4 avg), 34 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4601025",
-    "playerName": "Pelle Larsson",
-    "teamId": "14",
-    "teamName": "Miami Heat",
-    "reasons": [
-      "doubtful"
-    ],
-    "detail": "doubtful",
-    "beneficiaries": [
-      {
-        "playerId": "4278053",
-        "playerName": "Davion Mitchell",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Larsson out → Mitchell 12.0 ast in 3 games without him (vs 8.2 avg), 35 min"
       }
     ]
   },
@@ -178,8 +167,31 @@
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "If Thompson sits: Davion Mitchell 16.0 pts/game, 35 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4601025",
+    "playerName": "Pelle Larsson",
+    "teamId": "14",
+    "teamName": "Miami Heat",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4278053",
+        "playerName": "Davion Mitchell",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.11,
+        "evidence": "Larsson out → Mitchell 12.0 ast in 3 games without him (vs 8.2 avg), 35 min"
       }
     ]
   },
@@ -204,6 +216,8 @@
         "playerId": "4278053",
         "playerName": "Davion Mitchell",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "If Antetokounmpo sits: Davion Mitchell 16.0 pts/game, 35 min"
       },
@@ -211,6 +225,8 @@
         "playerId": "6475",
         "playerName": "Klay Thompson",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.13,
         "evidence": "If Antetokounmpo sits: Klay Thompson 14.4 pts/game, 25 min"
       }
@@ -230,6 +246,8 @@
         "playerId": "3062679",
         "playerName": "Josh Hart",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.14,
         "fair": 1.25,
         "evidence": "Anunoby out → Hart 7.3 ast in 6 games without him (vs 3.3 avg), 34 min"
       }
@@ -315,6 +333,8 @@
         "playerId": "4683678",
         "playerName": "Scoot Henderson",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.14,
         "evidence": "Lillard out → Henderson 2.0 3pm in 6 games without him (vs 1.2 avg), 30 min"
       },
@@ -322,6 +342,8 @@
         "playerId": "5105565",
         "playerName": "Donovan Clingan",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
         "fair": 1.11,
         "evidence": "Lillard out: Clingan 3PA 2.0 (season 0.0), 31 min in 6 games without him"
       },
@@ -329,6 +351,8 @@
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "Lillard out → Camara 3.2 3pm in 6 games without him (vs 2.4 avg), 34 min"
       }

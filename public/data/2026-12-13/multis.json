@@ -1,35 +1,175 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "3059318-ast-6",
+        "4066320-3pm-4",
+        "4683678-pts-15"
+      ],
+      "combinedProbability": 0.128693064,
+      "combinedFairPrice": 7.77,
+      "combinedTakeAt": 8.39,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 9.25,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 9.25,
+      "bookieTotals": {
+        "Sportsbet": 9.25,
+        "TAB": 7.7,
+        "PointsBet": 8.53
+      },
+      "summary": "3 angle legs @ Sportsbet · same-game SGM proxy",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Sportsbet: MIL @ MEM, CHA @ WAS, ORL @ PHI, GSW @ CLE, NYK @ MIA, MIN @ PHX, DEN @ UTA, ATL @ POR"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 8 games, 0 built)"
+      "legs": [
+        "4278053-ast-9"
+      ],
+      "combinedProbability": 0.578,
+      "combinedFairPrice": 1.73,
+      "combinedTakeAt": 1.87,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.1,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.1,
+      "bookieTotals": {
+        "Sportsbet": 2.1,
+        "TABtouch": 2.08,
+        "Ladbrokes": 2.02,
+        "Neds": 2.02,
+        "PointsBet": 2.1,
+        "Unibet": 2.06
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+      "legs": [
+        "4594326-pts-14",
+        "3059318-ast-9"
+      ],
+      "combinedProbability": 0.035649,
+      "combinedFairPrice": 28.05,
+      "combinedTakeAt": 30.29,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 71.4,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 71.4,
+      "bookieTotals": {
+        "Ladbrokes": 71.4,
+        "Neds": 71.4
+      },
+      "summary": "2 legs · EV-ranked @ Ladbrokes",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "legs": [
+        "4395651-3pm-2",
+        "5124612-pts-12",
+        "4278053-pts-12",
+        "3136195-pts-11",
+        "4433247-pts-14",
+        "4432847-pts-13"
+      ],
+      "combinedProbability": 0.22941869297675332,
+      "combinedFairPrice": 4.36,
+      "combinedTakeAt": 4.71,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 7.63,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 7.63,
+      "bookieTotals": {
+        "PointsBet": 7.63
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910090",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: MIL @ MEM"
+        },
+        {
+          "gameId": "401910091",
+          "status": "included",
+          "legs": [
+            "4395651-3pm-2"
+          ]
+        },
+        {
+          "gameId": "401910092",
+          "status": "included",
+          "legs": [
+            "5124612-pts-12"
+          ]
+        },
+        {
+          "gameId": "401910093",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: GSW @ CLE"
+        },
+        {
+          "gameId": "401910094",
+          "status": "included",
+          "legs": [
+            "4278053-pts-12",
+            "3136195-pts-11"
+          ]
+        },
+        {
+          "gameId": "401910095",
+          "status": "included",
+          "legs": [
+            "4433247-pts-14",
+            "4432847-pts-13"
+          ]
+        },
+        {
+          "gameId": "401910096",
+          "status": "excluded",
+          "legs": [],
+          "excludedReason": "Not offered: DEN @ UTA"
+        },
+        {
+          "gameId": "401910097",
+          "status": "included",
+          "legs": [
+            "5105565-pts-10"
+          ]
+        }
+      ],
+      "summary": "5 games @ PointsBet (3 games @ 1 leg — no clash-free pair)",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "reason": "Gate: Tristan da Silva: not a starter (24+ min, 4/5 ESPN starts) (legs: Joel Embiid Over 6.5 ast, Tristan da Silva Over 14.5 pts, Desmond Bane Over 3.5 3PM)",
+      "players": [
+        "Joel Embiid",
+        "Tristan da Silva",
+        "Desmond Bane"
+      ]
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "Gate: Davion Mitchell edge miss at Dabble (legs: Davion Mitchell Over 13.5 pts, Karl-Anthony Towns Over 19.5 pts)",
+      "players": [
+        "Davion Mitchell",
+        "Karl-Anthony Towns"
+      ]
     },
     {
       "type": "q1Multi",
