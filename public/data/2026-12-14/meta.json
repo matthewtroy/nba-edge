@@ -1,0 +1,114 @@
+{
+  "lastUpdated": "2026-12-12T13:05:16.375Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 6,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
+    "Nolan Traore (Brooklyn Nets): no redistribution reasons on slate legs",
+    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
+  ],
+  "modelSanityChecked": 134,
+  "modelSanityFailures": 18,
+  "formGuardExcludedCount": 442,
+  "gameOddsPriceAge": {
+    "401910098": "Prices from 4:33 pm",
+    "401910099": "Prices from 4:33 pm",
+    "401910100": "Prices from 4:33 pm",
+    "401910101": "Prices from 4:33 pm",
+    "401910102": "Prices from 4:33 pm",
+    "401910103": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-14",
+  "whatChanged": [
+    "Luke Kornet out → Devin Vassell +1.9 pts",
+    "Karlo Matkovic out → DeAndre Jordan +1.8 pts",
+    "Caleb Wilson out → Buddy Hield boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_08_00AM.pdf",
+    "reportTime": "2026-12-12T13:00:00.000Z",
+    "rowsParsed": 74,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "reb": {
+      "total": 413,
+      "priced": 0
+    },
+    "pts": {
+      "total": 476,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 366,
+      "priced": 0
+    },
+    "ast": {
+      "total": 207,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 77,
+      "priced": 0
+    },
+    "dd": {
+      "total": 42,
+      "priced": 0
+    },
+    "td": {
+      "total": 5,
+      "priced": 0
+    }
+  },
+  "spotCheck": {
+    "ranAt": "2026-12-12T13:05:16.462Z",
+    "passCount": 4,
+    "failCount": 4,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 21→21 min (Δ+0.9)"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+9.5 fc=34"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
