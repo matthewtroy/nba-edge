@@ -1,25 +1,17 @@
 {
-  "lastUpdated": "2026-12-12T08:51:08.755Z",
-  "oddsLastPulled": "2026-12-12T08:08:00.909Z",
+  "lastUpdated": "2026-12-12T09:34:26.898Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "Jrue Holiday out → Ja Morant +2.7 pts",
+    "Ty Jerome out → Taylor Hendricks +2.4 pts",
+    "Luke Kennard out → Dillon Brooks +2.3 pts"
+  ],
+  "oddsLastPulled": "2026-12-12T08:08:00.909Z",
   "slateSize": 8,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Bryce Hopkins (Denver Nuggets): injured player not meaningful rotation",
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Dejounte Murray q1pts 3+: last-10 Q1 0% vs model 21%",
-    "Lauri Markkanen q1pts 3+: last-10 Q1 0% vs model 20%",
-    "Ja Morant q1pts 3+: last-10 Q1 0% vs model 22%"
-  ],
-  "modelSanityChecked": 165,
-  "modelSanityFailures": 31,
-  "formGuardExcludedCount": 1030,
   "gameOddsPriceAge": {
     "401910090": "Prices from 7:08 pm",
     "401910091": "Prices from 7:08 pm",
@@ -31,15 +23,10 @@
     "401910097": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-13",
-  "whatChanged": [
-    "Jrue Holiday out → Ja Morant +2.7 pts",
-    "Ty Jerome out → Taylor Hendricks +2.4 pts",
-    "Luke Kennard out → Dillon Brooks +2.3 pts"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45AM.pdf",
-    "reportTime": "2026-12-12T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_30AM.pdf",
+    "reportTime": "2026-12-12T09:30:00.000Z",
     "rowsParsed": 74,
     "rowsMatchedToSlate": 67
   },
@@ -81,14 +68,8 @@
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Best Double Up: Davion Mitchell edge miss at Dabble",
-    "Best Double Up: leg fails card builder eligibility at shown bookie",
-    "Booster (slateAngle): Tristan da Silva: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best SGM: Davion Mitchell edge miss at Dabble"
-  ],
   "spotCheck": {
-    "ranAt": "2026-12-12T08:51:09.184Z",
+    "ranAt": "2026-12-12T09:35:36.496Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
