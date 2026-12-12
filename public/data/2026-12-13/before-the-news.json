@@ -35,6 +35,41 @@
     ]
   },
   {
+    "playerId": "4066436",
+    "playerName": "De'Anthony Melton",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3975",
+        "playerName": "Stephen Curry",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Melton sits: Stephen Curry 29.0 pts/game, 27 min"
+      },
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Melton sits: Yaxel Lendeborg 19.2 pts/game, 32 min"
+      },
+      {
+        "playerId": "4709138",
+        "playerName": "Brandin Podziemski",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.11,
+        "evidence": "If Melton sits: Brandin Podziemski 16.6 pts/game, 33 min"
+      }
+    ]
+  },
+  {
     "playerId": "4397886",
     "playerName": "Charles Bassey",
     "teamId": "9",
@@ -161,41 +196,6 @@
     ]
   },
   {
-    "playerId": "4066436",
-    "playerName": "De'Anthony Melton",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3975",
-        "playerName": "Stephen Curry",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Melton sits: Stephen Curry 29.0 pts/game, 27 min"
-      },
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Melton sits: Yaxel Lendeborg 19.2 pts/game, 32 min"
-      },
-      {
-        "playerId": "4709138",
-        "playerName": "Brandin Podziemski",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.11,
-        "evidence": "If Melton sits: Brandin Podziemski 16.6 pts/game, 33 min"
-      }
-    ]
-  },
-  {
     "playerId": "3032977",
     "playerName": "Giannis Antetokounmpo",
     "teamId": "14",
@@ -254,39 +254,6 @@
     ]
   },
   {
-    "playerId": "3133602",
-    "playerName": "Svi Mykhailiuk",
-    "teamId": "26",
-    "teamName": "Utah Jazz",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5105839",
-        "playerName": "Brice Sensabaugh",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "Mykhailiuk out → Sensabaugh 2.1 3pm in 7 games without him (vs 1.9 avg), 27 min"
-      },
-      {
-        "playerId": "5041955",
-        "playerName": "Darryn Peterson",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Mykhailiuk out → Peterson 2.1 3pm in 7 games without him (vs 1.6 avg), 35 min"
-      },
-      {
-        "playerId": "4873138",
-        "playerName": "Ace Bailey",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Mykhailiuk out → Bailey 2.3 3pm in 7 games without him (vs 1.4 avg), 34 min"
-      }
-    ]
-  },
-  {
     "playerId": "3102530",
     "playerName": "Jusuf Nurkic",
     "teamId": "26",
@@ -316,6 +283,39 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If Nurkic sits: Darryn Peterson 16.4 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3133602",
+    "playerName": "Svi Mykhailiuk",
+    "teamId": "26",
+    "teamName": "Utah Jazz",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5105839",
+        "playerName": "Brice Sensabaugh",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Mykhailiuk out → Sensabaugh 2.1 3pm in 7 games without him (vs 1.9 avg), 27 min"
+      },
+      {
+        "playerId": "5041955",
+        "playerName": "Darryn Peterson",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Mykhailiuk out → Peterson 2.1 3pm in 7 games without him (vs 1.6 avg), 35 min"
+      },
+      {
+        "playerId": "4873138",
+        "playerName": "Ace Bailey",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Mykhailiuk out → Bailey 2.3 3pm in 7 games without him (vs 1.4 avg), 34 min"
       }
     ]
   },
