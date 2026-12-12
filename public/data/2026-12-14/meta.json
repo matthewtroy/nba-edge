@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T20:34:53.707Z",
+  "lastUpdated": "2026-12-12T20:42:11.385Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,9 +15,9 @@
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
   ],
-  "modelSanityChecked": 134,
-  "modelSanityFailures": 18,
-  "formGuardExcludedCount": 442,
+  "modelSanityChecked": 133,
+  "modelSanityFailures": 25,
+  "formGuardExcludedCount": 454,
   "gameOddsPriceAge": {
     "401910098": "Prices from 4:33 pm",
     "401910099": "Prices from 4:33 pm",
@@ -30,39 +30,38 @@
   "whatChanged": [
     "Luke Kornet out → Devin Vassell +1.9 pts",
     "Karlo Matkovic out → DeAndre Jordan +1.8 pts",
-    "Caleb Wilson out → Buddy Hield boards"
+    "Caleb Wilson out → Isaac Okoro boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00PM.pdf",
-    "reportTime": "2026-12-12T20:00:00.000Z",
-    "rowsParsed": 76,
-    "rowsMatchedToSlate": 0
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_30PM.pdf",
+    "reportTime": "2026-12-12T20:30:00.000Z",
+    "rowsParsed": 81,
+    "rowsMatchedToSlate": 5
   },
-  "officialReportUnapplied": "Official injury report not applied: parsed 76 rows, matched 0",
   "pricedLegCounts": {
     "reb": {
-      "total": 413,
+      "total": 414,
       "priced": 0
     },
     "pts": {
-      "total": 476,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 366,
+      "total": 475,
       "priced": 0
     },
     "ast": {
-      "total": 207,
+      "total": 209,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 364,
       "priced": 0
     },
     "q1reb": {
-      "total": 77,
+      "total": 79,
       "priced": 0
     },
     "dd": {
-      "total": 42,
+      "total": 44,
       "priced": 0
     },
     "td": {
@@ -71,7 +70,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-12T20:34:53.817Z",
+    "ranAt": "2026-12-12T20:42:11.516Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
