@@ -55,6 +55,10 @@ import { skipL10SanityBandFromPricingCtx } from "./l10-sanity-exempt.js";
 import { rebBlendedModelP, ptsFormCorrectedModelP } from "./reb-probability-blend.js";
 import { applyMarketPlattCalibration } from "./market-probability-calibrate.js";
 import {
+  applySettledLegModelCalibration,
+  settledLegCalibrationForModel,
+} from "./settled-leg-calibration-model.js";
+import {
   apiLinesForPlayerMarket,
   unionPricingLines,
 } from "./api-rung-ingest.js";
@@ -68,6 +72,17 @@ import {
 } from "./h2h-leg.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
+
+function calibrateModelProbability(
+  modelP: number,
+  market: Market,
+  legCtx: Pick<PickLeg, "market" | "line" | "seasonAvg" | "tags" | "reasons" | "playerId" | "team" | "opponent">
+): number {
+  if (settledLegCalibrationForModel()?.cells?.length) {
+    return applySettledLegModelCalibration(modelP, market, legCtx);
+  }
+  return applyMarketPlattCalibration(modelP, market);
+}
 
 function q1BlendedModelP(
   rawModelP: number,
@@ -294,7 +309,16 @@ export function buildLegsForPlayer(
       for (const { line } of sorted) {
         out.set(
           line,
-          applyMarketPlattCalibration(out.get(line) ?? 0, market)
+          calibrateModelProbability(out.get(line) ?? 0, market, {
+            market,
+            line,
+            seasonAvg,
+            tags: ctx.tags ?? [],
+            reasons: injurySeeds,
+            playerId: ctx.playerId,
+            team: ctx.team,
+            opponent: ctx.opponent,
+          })
         );
       }
       let prevPlatt = 1;
@@ -352,7 +376,16 @@ export function buildLegsForPlayer(
             position: ctx.playerPosition,
             logs: ctx.logs,
           });
-          p = applyMarketPlattCalibration(p, market);
+          p = calibrateModelProbability(p, market, {
+            market,
+            line,
+            seasonAvg,
+            tags: ctx.tags ?? [],
+            reasons: injurySeeds,
+            playerId: ctx.playerId,
+            team: ctx.team,
+            opponent: ctx.opponent,
+          });
         } else {
           p = Math.min(PROBABILITY_CAP, Math.max(0, p));
         }

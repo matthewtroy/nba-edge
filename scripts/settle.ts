@@ -48,6 +48,11 @@ import { loadClvStore } from "../lib/clv-store.js";
 import { aggregateClosingLine } from "../lib/clv-aggregate.js";
 import { appendNightlyEvidenceForSlate } from "../lib/evidence-nightly.js";
 import { appendMinutesEvidenceForSlate } from "../lib/minutes-evidence.js";
+import {
+  appendAndRefitSettledLegCalibration,
+  recordsFromSlateGrade,
+} from "../lib/settled-legs-pipeline.js";
+import { writeMarketPlattFile } from "./grading-run.js";
 
 const ET = "America/New_York";
 
@@ -193,6 +198,7 @@ async function main() {
   const allValue: ReturnType<typeof valueLegRowsFromSingles> = [];
   const allGamesSgmBets: GamesSgmBetRow[] = [];
   const allPicksTab: PicksTabLegRow[] = [];
+  const settledLegBatch: ReturnType<typeof recordsFromSlateGrade> = [];
 
   const extraBets = loadExtraOfficialBets(rootDir);
   for (const slateDate of slateDates) {
@@ -271,6 +277,9 @@ async function main() {
     const graded = frozen ? frozen.gradedLegs : gradePickCatalog(picks, slateDate, boxes);
     if (!frozen && boxes.size) {
       settleInjuryCombineForSlate(rootDir, slateDate, boxes);
+    }
+    if (!frozen && graded.length) {
+      settledLegBatch.push(...recordsFromSlateGrade(slateDate, picks, graded));
     }
     allGraded.push(...graded);
 
@@ -474,6 +483,22 @@ async function main() {
   if (aggregate.model.h2hCalibration?.length) {
     const { formatH2hCalibrationTable } = await import("../lib/h2h-calibration.js");
     console.log("settle: H2H calibration vs model p\n" + formatH2hCalibrationTable(aggregate.model.h2hCalibration));
+  }
+
+  try {
+    if (settledLegBatch.length) {
+      const cal = appendAndRefitSettledLegCalibration(rootDir, settledLegBatch);
+      console.log(
+        `settle: settled-legs +${cal.appended} · pool ${cal.legCount} · calibration refit`
+      );
+    }
+    const histPath = path.join(outDir, "history.json");
+    if (fs.existsSync(histPath)) {
+      const history = JSON.parse(fs.readFileSync(histPath, "utf8")) as { legs: unknown[] };
+      writeMarketPlattFile(outDir, history.legs as import("../lib/types.js").HistoryLeg[]);
+    }
+  } catch (e) {
+    console.warn("settle: settled-leg calibration skipped", e);
   }
 
   try {

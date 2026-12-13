@@ -1,4 +1,6 @@
+import { useEffect, useMemo, useState } from "react";
 import type { PickLeg } from "@lib/types";
+import type { SettledLegCalibrationTableRow } from "@lib/settled-leg-calibration";
 import { formatSydneyDdMmFromYmd } from "@lib/leg-sheet-date";
 import {
   formatLegSheetLastTenSummary,
@@ -178,7 +180,76 @@ export function LegSheetStats({
           </div>
         </section>
       ) : null}
+
+      {showTables ? <SettledLegCalibrationSnippet market={leg.market} /> : null}
     </div>
+  );
+}
+
+function SettledLegCalibrationSnippet({ market }: { market: PickLeg["market"] }) {
+  const [table, setTable] = useState<SettledLegCalibrationTableRow[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const url = `${import.meta.env.BASE_URL}data/calibration-latest.json`;
+    fetch(url, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: { table?: SettledLegCalibrationTableRow[] } | null) => {
+        if (!cancelled && json?.table?.length) setTable(json.table);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const rows = useMemo(() => {
+    if (!table) return [];
+    return table.filter((r) => r.market === market && r.angle === "plain" && r.n >= 20);
+  }, [table, market]);
+
+  if (!rows.length) return null;
+
+  return (
+    <section className={SECTION_CARD} data-testid="leg-sheet-calibration-table">
+      <p className="text-[10px] font-medium text-white/50 uppercase tracking-wide mb-2">
+        Model calibration (settled)
+      </p>
+      <div className="overflow-x-auto -mx-1 px-1">
+        <table className="w-full text-[10px] tabular-nums border-collapse min-w-[200px]">
+          <thead>
+            <tr className="text-white/40 text-left">
+              <th className="pb-1.5 pr-2 font-medium">Rung</th>
+              <th className="pb-1.5 px-1 font-medium text-right">n</th>
+              <th className="pb-1.5 px-1 font-medium text-right">Pred</th>
+              <th className="pb-1.5 px-1 font-medium text-right">Actual</th>
+              <th className="pb-1.5 pl-1 font-medium text-right">Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.rungBucket} className="border-t border-white/[0.06]">
+                <td className="py-1 pr-2 text-white/55">{r.rungBucket}</td>
+                <td className="py-1 px-1 text-right text-white/50">{r.n}</td>
+                <td className="py-1 px-1 text-right text-white/65">
+                  {(r.avgPredicted * 100).toFixed(0)}%
+                </td>
+                <td className="py-1 px-1 text-right text-white/65">
+                  {(r.avgActual * 100).toFixed(0)}%
+                </td>
+                <td
+                  className={`py-1 pl-1 text-right ${
+                    r.gapPp >= 0 ? "text-price-green" : "text-red-400/90"
+                  }`}
+                >
+                  {r.gapPp >= 0 ? "+" : ""}
+                  {r.gapPp.toFixed(1)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 

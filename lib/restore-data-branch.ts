@@ -19,6 +19,8 @@ export const DATA_BRANCH_ROOT_FILES = [
   "sweep-state.json",
   "sweep-meta.json",
   "scout-meta.json",
+  "market-platt.json",
+  "calibration-latest.json",
 ] as const;
 
 /** Nested config persisted on the data branch. */

@@ -8,6 +8,8 @@ import { isOutOrDoubtful } from "./injury-match.js";
 import { isNewAbsenceForBeneficiary } from "./absence-baked.js";
 import type { InjuryStatusHistoryFile } from "./injury-status-history-ui.js";
 import { resolveBaselineInjuryStatus } from "./injury-status-scope.js";
+import { injuryBoostScaleForMarket } from "./settled-leg-calibration-model.js";
+import type { Market } from "./types.js";
 
 export const POOL_THRESH_REB = 8;
 export const POOL_THRESH_REB_SINGLE_BIG = 6;
@@ -147,6 +149,7 @@ export function applyCombinedAbsentStatPools(input: {
     const logs = input.gameLogsByPlayer.get(p.id) ?? p.gameLogs;
     const cappedPm = capRatePerMin(market, logs, r[market] + boost / Math.max(1, cur.minutes));
     boost = Math.max(0, (cappedPm - r[market]) * cur.minutes);
+    boost *= injuryBoostScaleForMarket(market as Market);
     if (boost < 0.15) return;
     cur[market] += boost;
     input.adjusted.set(p.id, cur);

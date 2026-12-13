@@ -1744,6 +1744,19 @@ export async function runLivePipeline(
   }
   atomicWriteJsonSync(path.join(outDir, "history.json"), history);
   writeMarketPlattFile(outDir, history.legs);
+  try {
+    const { readAllSettledLegs } = await import("../lib/settled-legs-store.js");
+    const {
+      fitSettledLegCalibration,
+      writeCalibrationLatestFile,
+    } = await import("../lib/settled-leg-calibration.js");
+    const settled = readAllSettledLegs(rootDir);
+    if (settled.length) {
+      writeCalibrationLatestFile(rootDir, fitSettledLegCalibration(settled));
+    }
+  } catch {
+    /* optional */
+  }
   atomicWriteJsonSync(oddsCachePath, cache);
   console.log(oddsCreditsLogLine(cache));
   let scoutPricedLegs = 0;
