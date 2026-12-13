@@ -30,71 +30,6 @@
     ]
   },
   {
-    "playerId": "4397424",
-    "playerName": "Neemias Queta",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Queta sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "4251",
-        "playerName": "Paul George",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Queta sits: Paul George 17.8 pts/game, 31 min"
-      },
-      {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.01,
-        "fair": 1.15,
-        "evidence": "If Queta sits: Payton Pritchard 13.3 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5093267",
-    "playerName": "Collin Murray-Boyles",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4432241",
-        "playerName": "Jamal Shead",
-        "rung": "pts 5+",
-        "bookie": "Dabble",
-        "price": 1.22,
-        "fair": 1.41,
-        "evidence": "Murray-Boyles out → Shead 19.3 pts in 4 games without him (vs 6.8 avg), 28 min"
-      },
-      {
-        "playerId": "3134908",
-        "playerName": "Jakob Poeltl",
-        "rung": "pts 5+",
-        "bookie": "Ladbrokes/Neds",
-        "price": 1.1,
-        "fair": 1.12,
-        "evidence": "Murray-Boyles out → Poeltl 3.8 ast in 4 games without him (vs 1.5 avg), 31 min"
-      }
-    ]
-  },
-  {
     "playerId": "4251",
     "playerName": "Paul George",
     "teamId": "2",
@@ -132,6 +67,36 @@
     ]
   },
   {
+    "playerId": "5093267",
+    "playerName": "Collin Murray-Boyles",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4432241",
+        "playerName": "Jamal Shead",
+        "rung": "pts 5+",
+        "bookie": "Dabble",
+        "price": 1.22,
+        "fair": 1.41,
+        "evidence": "Murray-Boyles out → Shead 19.3 pts in 4 games without him (vs 6.8 avg), 28 min"
+      },
+      {
+        "playerId": "3134908",
+        "playerName": "Jakob Poeltl",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.1,
+        "fair": 1.12,
+        "evidence": "Murray-Boyles out → Poeltl 3.8 ast in 4 games without him (vs 1.5 avg), 31 min"
+      }
+    ]
+  },
+  {
     "playerId": "4396993",
     "playerName": "Tyrese Haliburton",
     "teamId": "11",
@@ -153,37 +118,37 @@
     ]
   },
   {
-    "playerId": "5037871",
-    "playerName": "Dylan Harper",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
+    "playerId": "4397424",
+    "playerName": "Neemias Queta",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "5104157",
-        "playerName": "Victor Wembanyama",
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
         "rung": "pts 5+",
         "fair": 1.11,
-        "evidence": "If Harper sits: Victor Wembanyama 32.3 pts/game, 32 min"
+        "evidence": "If Queta sits: Jayson Tatum 26.4 pts/game, 35 min"
       },
       {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
+        "playerId": "4251",
+        "playerName": "Paul George",
         "rung": "pts 5+",
         "fair": 1.11,
-        "evidence": "If Harper sits: Stephon Castle 17.2 pts/game, 31 min"
+        "evidence": "If Queta sits: Paul George 17.8 pts/game, 31 min"
       },
       {
-        "playerId": "4395630",
-        "playerName": "Devin Vassell",
+        "playerId": "4066354",
+        "playerName": "Payton Pritchard",
         "rung": "pts 5+",
         "bookie": "Sportsbet",
         "price": 1.01,
-        "fair": 1.11,
-        "evidence": "If Harper sits: Devin Vassell 12.1 pts/game, 31 min"
+        "fair": 1.15,
+        "evidence": "If Queta sits: Payton Pritchard 13.3 pts/game, 28 min"
       }
     ]
   },
@@ -219,6 +184,41 @@
         "price": 1.01,
         "fair": 1.11,
         "evidence": "If Wembanyama sits: Devin Vassell 12.1 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5037871",
+    "playerName": "Dylan Harper",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Harper sits: Victor Wembanyama 32.3 pts/game, 32 min"
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Harper sits: Stephon Castle 17.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.11,
+        "evidence": "If Harper sits: Devin Vassell 12.1 pts/game, 31 min"
       }
     ]
   },
