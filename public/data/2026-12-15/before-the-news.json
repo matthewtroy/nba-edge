@@ -1,5 +1,38 @@
 [
   {
+    "playerId": "4251",
+    "playerName": "Paul George",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
+        "rung": "pts 5+",
+        "fair": 1.07,
+        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
+      },
+      {
+        "playerId": "3078576",
+        "playerName": "Derrick White",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.79,
+        "evidence": "If George sits: Sam Hauser 7.3 pts/game, 20 min"
+      }
+    ]
+  },
+  {
     "playerId": "4277956",
     "playerName": "Jordan Poole",
     "teamId": "3",
@@ -21,24 +54,6 @@
         "playerName": "Jalen Green",
         "rung": "pts",
         "evidence": "Poole out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4397688",
-    "playerName": "Trey Murphy III",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4437244",
-        "playerName": "Jalen Green",
-        "rung": "pts",
-        "evidence": "Murphy out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
       }
     ]
   },
@@ -109,54 +124,20 @@
     ]
   },
   {
-    "playerId": "4251",
-    "playerName": "Paul George",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
+    "playerId": "4397688",
+    "playerName": "Trey Murphy III",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
     "reasons": [
       "b2b-rest"
     ],
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.07,
-        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
-      },
-      {
-        "playerId": "4065804",
-        "playerName": "Sam Hauser",
-        "rung": "pts 5+",
-        "fair": 1.79,
-        "evidence": "If George sits: Sam Hauser 7.3 pts/game, 20 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4433134",
-    "playerName": "Scottie Barnes",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.6 avg), 30 min"
+        "playerId": "4437244",
+        "playerName": "Jalen Green",
+        "rung": "pts",
+        "evidence": "Murphy out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
       }
     ]
   },
@@ -190,6 +171,25 @@
         "rung": "pts 5+",
         "fair": 1.95,
         "evidence": "Quickley out → Graves 1.3 3pm in 3 games without him (vs 0.9 avg), 22 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433134",
+    "playerName": "Scottie Barnes",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.6 avg), 30 min"
       }
     ]
   },
@@ -253,35 +253,21 @@
     ]
   },
   {
-    "playerId": "2595516",
-    "playerName": "Norman Powell",
-    "teamId": "4",
-    "teamName": "Chicago Bulls",
+    "playerId": "4871144",
+    "playerName": "Alperen Sengun",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
     "reasons": [
       "b2b-rest"
     ],
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "2990984",
-        "playerName": "Buddy Hield",
+        "playerId": "2991230",
+        "playerName": "Fred VanVleet",
         "rung": "pts 5+",
-        "fair": 1.21,
-        "evidence": "Powell out → Hield 4.1 3pm in 7 games without him (vs 1.7 avg), 27 min"
-      },
-      {
-        "playerId": "4683750",
-        "playerName": "Jordan Hawkins",
-        "rung": "pts 5+",
-        "fair": 1.23,
-        "evidence": "Powell out → Hawkins 1.9 3pm in 9 games without him (vs 0.0 avg), 19 min"
-      },
-      {
-        "playerId": "4397189",
-        "playerName": "Jalen Smith",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "Powell out → Smith 3.0 3pm in 8 games without him (vs 1.7 avg), 28 min"
+        "fair": 1.11,
+        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
       }
     ]
   },
@@ -319,21 +305,35 @@
     ]
   },
   {
-    "playerId": "4871144",
-    "playerName": "Alperen Sengun",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
+    "playerId": "2595516",
+    "playerName": "Norman Powell",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
     "reasons": [
       "b2b-rest"
     ],
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "2991230",
-        "playerName": "Fred VanVleet",
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
         "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
+        "fair": 1.21,
+        "evidence": "Powell out → Hield 4.1 3pm in 7 games without him (vs 1.7 avg), 27 min"
+      },
+      {
+        "playerId": "4683750",
+        "playerName": "Jordan Hawkins",
+        "rung": "pts 5+",
+        "fair": 1.23,
+        "evidence": "Powell out → Hawkins 1.9 3pm in 9 games without him (vs 0.0 avg), 19 min"
+      },
+      {
+        "playerId": "4397189",
+        "playerName": "Jalen Smith",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Powell out → Smith 3.0 3pm in 8 games without him (vs 1.7 avg), 28 min"
       }
     ]
   },
