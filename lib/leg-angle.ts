@@ -5,6 +5,7 @@ import { normalizeLegReasons } from "./leg-reason-types.js";
 import type { PickLeg } from "./types.js";
 import {
   combineTeammateInjuryReasonForMarket,
+  injuryHeadlineMatchesMarket,
   injuryReasonForMarket,
   isInjuryRedistributionReason,
   isOpponentBigInjuryLine,
@@ -237,7 +238,11 @@ export function unexplainedModelGap(leg: PickLeg, angles: LegAngle[]): boolean {
 }
 
 export function applyAngleFirstReasonOrder(leg: PickLeg, angles: LegAngle[]): void {
-  const top = strongestAngleText(angles);
+  const matched =
+    angles.find((a) => a.kind === "ABSENCE" && injuryHeadlineMatchesMarket(a.text, leg.market)) ??
+    angles.find((a) => a.kind !== "ABSENCE") ??
+    angles[0];
+  const top = matched?.text;
   if (!top) return;
   leg.reasonLine = top;
   const reasons = normalizeLegReasons(leg.reasons ?? []);

@@ -4,6 +4,10 @@ import { normalizeLegReasons, reasonTexts } from "./leg-reason-types.js";
 import { gateLegReasons } from "./reason-gate.js";
 import { backfillDisplayReasons } from "./leg-reason-display.js";
 import { filterRenderableReasonTexts, isProjectedTeamScoreReason } from "./reason-render-filter.js";
+import {
+  formatCrossStatInjuryAlso,
+  injuryHeadlineMatchesMarket,
+} from "./injury-reason.js";
 import { mergeTeammateContingentLiveReasons } from "./teammate-contingent-leg-reason.js";
 
 export type LegRowReasonOpts = {
@@ -23,10 +27,19 @@ export function legRowReasonLines(
   const src = snap?.reasons ?? leg.reasons ?? [];
   const normalized = normalizeLegReasons(src);
   const factual = normalized.filter((r) => r.type !== "price");
-  const filled = backfillDisplayReasons(
-    leg,
-    gateLegReasons(factual, leg.market, 3, leg.line)
-  );
+  const gated = gateLegReasons(factual, leg.market, 3, leg.line);
+  const displayGated = gated.filter((r) => {
+    if (r.type !== "injury") return true;
+    return injuryHeadlineMatchesMarket(r.text, leg.market);
+  });
+  const filled = backfillDisplayReasons(leg, displayGated.length ? displayGated : gated);
+  const injuryAlso = new Set<string>();
+  for (const r of normalized) {
+    if (r.type !== "injury" && !/out\s*→|out:/i.test(r.text)) continue;
+    if (injuryHeadlineMatchesMarket(r.text, leg.market)) continue;
+    const also = formatCrossStatInjuryAlso(r.text, leg.market);
+    if (also) injuryAlso.add(also);
+  }
   const texts = reasonTexts(filled);
   const seen = new Set<string>();
   const out: string[] = [];
@@ -36,6 +49,12 @@ export function legRowReasonLines(
     seen.add(key);
     out.push(t);
     if (out.length >= 3) break;
+  }
+  for (const also of injuryAlso) {
+    if (out.length >= 3) break;
+    if (seen.has(also.toLowerCase())) continue;
+    seen.add(also.toLowerCase());
+    out.push(also);
   }
   const filtered = filterRenderableReasonTexts(out);
   let rows: { text: string; injury: boolean; roleRisk: boolean }[] = filtered.map(

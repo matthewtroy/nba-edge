@@ -661,6 +661,38 @@ function isCountingStatMarket(market: Market): boolean {
 }
 
 /** Angle-tag markets that match the shared lift (not merely any counting stat). */
+function marketHeadlineStat(market: Market): "pts" | "reb" | "ast" | "threes" | null {
+  if (market === "pts" || market === "q1pts") return "pts";
+  if (market === "reb" || market === "q1reb") return "reb";
+  if (market === "ast" || market === "q1ast") return "ast";
+  if (market === "3pm") return "threes";
+  return null;
+}
+
+/** Stat-matched absence headline for a priced leg (not the injuries-tab ranking stat). */
+export function beneficiaryHeadlineForMarket(
+  ev: SharedBeneficiaryEvidence,
+  market: Market
+): string | null {
+  if (ev.roleChange) return ev.headlineLine;
+  if (!marketMatchesEvidence(market, ev)) return null;
+  const stat = marketHeadlineStat(market);
+  if (!stat) return null;
+  const field = stat === "threes" ? "threes" : stat;
+  const label = stat === "threes" ? "3pm" : stat;
+  const benLast = playerLastName(ev.beneficiaryName);
+  return formatAbsenceHeadlineParts({
+    absentLast: ev.absentLabel,
+    beneficiaryLast: benLast,
+    avg: meanStat(ev.without, field),
+    label,
+    mins: meanStat(ev.without, "minutes"),
+    season: meanStat(ev.withBaseline, field),
+    games: ev.sampleGames,
+    pluralAbsent: ev.absentIds.length > 1,
+  });
+}
+
 function marketMatchesEvidence(market: Market, ev: SharedBeneficiaryEvidence): boolean {
   if (ev.roleChange) return isCountingStatMarket(market);
   if (market === "pts" || market === "q1pts") return ev.markets.includes("pts") || ev.markets.includes("minutes");
@@ -762,7 +794,7 @@ export function applySharedBeneficiaryReasonsToPicks(input: {
 
 function stampBeneficiaryHeadlineOnLeg(
   leg: PickLeg,
-  headlineLine: string,
+  _headlineLine: string,
   ev: Pick<
     SharedBeneficiaryEvidence,
   | "headlineLine"
@@ -780,12 +812,20 @@ function stampBeneficiaryHeadlineOnLeg(
     | "rankRelativeLift"
   >
 ): void {
-  if (!leg.reasons.some((r) => (typeof r === "string" ? r : r.text) === headlineLine)) {
-    leg.reasons = [
-      { type: "injury" as const, text: headlineLine },
-      ...(leg.reasons ?? []),
-    ].slice(0, 5);
+  const headlineLine =
+    beneficiaryHeadlineForMarket(ev as SharedBeneficiaryEvidence, leg.market) ??
+    _headlineLine;
+  const tabHeadline = ev.headlineLine;
+  const reasons = [...(leg.reasons ?? [])];
+  const pushInjury = (text: string) => {
+    if (!text || reasons.some((r) => (typeof r === "string" ? r : r.text) === text)) return;
+    reasons.unshift({ type: "injury" as const, text });
+  };
+  pushInjury(headlineLine);
+  if (tabHeadline && tabHeadline !== headlineLine) {
+    pushInjury(tabHeadline);
   }
+  leg.reasons = reasons.slice(0, 5);
   if (
     !leg.reasonLine ||
     !/\bout\s*→/i.test(leg.reasonLine) ||

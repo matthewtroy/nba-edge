@@ -16,7 +16,7 @@ export function isInjuryRedistributionReason(text: string): boolean {
   );
 }
 
-function reasonStatMatchesMarket(reason: string, market: Market): boolean {
+export function reasonStatMatchesMarket(reason: string, market: Market): boolean {
   if (market === "q1pts" || market === "pts") {
     return /\+[\d.]+\s*pts\b|pts boost/i.test(reason);
   }
@@ -142,4 +142,64 @@ export function pickPrimaryInjuryReason(
 ): string | undefined {
   if (market) return injuryReasonForMarket(reasons, market);
   return asTexts(reasons).find(isInjuryRedistributionReason);
+}
+
+const ABSENCE_HEADLINE_STAT_RE =
+  /\bout\s*→.+?(\d+\.\d+)\s+(pts|reb|ast|3pm)\s+in\s+\d+\s+games?/i;
+
+/** Injury/absence copy safe to headline this leg's market. */
+export function injuryHeadlineMatchesMarket(text: string, market: Market): boolean {
+  const t = text.trim();
+  if (!isInjuryRedistributionReason(t)) return false;
+  const absence = ABSENCE_HEADLINE_STAT_RE.exec(t);
+  if (absence) {
+    const stat = absence[2]!.toLowerCase();
+    if (market === "q1pts" || market === "pts") return stat === "pts";
+    if (market === "q1reb" || market === "reb") return stat === "reb";
+    if (market === "q1ast" || market === "ast") return stat === "ast";
+    if (market === "3pm") return stat === "3pm";
+    return false;
+  }
+  return reasonStatMatchesMarket(t, market);
+}
+
+/** Secondary cross-stat teammate redistribution (never the main headline). */
+export function formatCrossStatInjuryAlso(text: string, market: Market): string | undefined {
+  const t = text.trim();
+  if (!isInjuryRedistributionReason(t)) return undefined;
+  if (injuryHeadlineMatchesMarket(t, market)) return undefined;
+  const boost = t.match(/\+\s*([\d.]+)\s*(pts|reb|ast)\b/i);
+  if (boost) {
+    return `also: +${boost[1]} ${boost[2]!.toLowerCase()}`;
+  }
+  const absence = ABSENCE_HEADLINE_STAT_RE.exec(t);
+  if (absence) {
+    return `also: ${absence[1]} ${absence[2]} avg without`;
+  }
+  if (/\bout\s*→/i.test(t)) return `also: ${t.replace(/\s+/g, " ").trim()}`;
+  return undefined;
+}
+
+/** Pick headline + secondary injury lines for a leg market. */
+export function orderedInjuryReasonTexts(
+  reasons: LegReason[] | string[],
+  market: Market
+): string[] {
+  const texts = asTexts(reasons).filter(isInjuryRedistributionReason);
+  const primary =
+    texts.find((t) => injuryHeadlineMatchesMarket(t, market)) ??
+    injuryReasonForMarket(reasons, market);
+  const out: string[] = [];
+  if (primary) out.push(formatInjuryReasonLine(primary));
+  for (const t of texts) {
+    if (t === primary) continue;
+    const also = formatCrossStatInjuryAlso(t, market);
+    if (also && !out.includes(also)) out.push(also);
+  }
+  const cross = teammateInjuryReasonForLeg(reasons, market);
+  if (cross) {
+    const also = formatCrossStatInjuryAlso(cross, market);
+    if (also && !out.includes(also)) out.push(also);
+  }
+  return out;
 }

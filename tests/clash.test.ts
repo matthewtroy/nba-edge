@@ -62,9 +62,25 @@ describe("same-game SGM clash", () => {
     expect(sameGameSgmLegsClash(a, b)).toBe(true);
   });
 
-  it("blocks teammates both 10+ reb", () => {
-    const a = leg({ id: "1", gameId: "g", team: "A", playerId: "p1", market: "reb", line: 10 });
-    const b = leg({ id: "2", gameId: "g", team: "A", playerId: "p2", market: "reb", line: 12 });
+  it("blocks competing teammate rebounders below 10+ rungs", () => {
+    const a = leg({
+      id: "1",
+      gameId: "g",
+      team: "A",
+      playerId: "p1",
+      market: "reb",
+      line: 10,
+      seasonAvg: { pts: 10, reb: 11, ast: 2, threes: 0 },
+    });
+    const b = leg({
+      id: "2",
+      gameId: "g",
+      team: "A",
+      playerId: "p2",
+      market: "reb",
+      line: 6,
+      seasonAvg: { pts: 6, reb: 7, ast: 1, threes: 0 },
+    });
     expect(sameGameSgmLegsClash(a, b)).toBe(true);
   });
 });

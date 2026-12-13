@@ -1,4 +1,9 @@
 import type { PickLeg } from "./types.js";
+import {
+  teammateAstLegsCompete,
+  teammateRebLegsCompete,
+  type CompetingLegsContext,
+} from "./competing-legs.js";
 
 function legGameTeam(leg: PickLeg) {
   return { gameId: leg.gameId, team: leg.team };
@@ -92,19 +97,28 @@ export function describeClash(a: PickLeg, b: PickLeg): string {
  * fine. The same stat on the same team is not, and neither is a scorer's
  * points against an opposing rebounder.
  */
-export function sameGameLegsCompete(a: PickLeg, b: PickLeg): boolean {
+export function sameGameLegsCompete(
+  a: PickLeg,
+  b: PickLeg,
+  ctx?: CompetingLegsContext
+): boolean {
   if (a.id === b.id) return true;
   if (a.gameId !== b.gameId) return false;
   if (a.playerId === b.playerId) return true;
   const family = (market: string) => (market.startsWith("q1") ? market.slice(2) : market);
   if (family(a.market) === family(b.market) && a.team === b.team) return true;
+  if (teammateRebLegsCompete(a, b, ctx) || teammateAstLegsCompete(a, b, ctx)) return true;
   if (isPts(a.market) && isReb(b.market) && a.team !== b.team) return true;
   if (isPts(b.market) && isReb(a.market) && a.team !== b.team) return true;
   return false;
 }
 
 /** Same-game SGM (Games tab + Best SGM): narrow rules only — no full multi clash set. */
-export function sameGameSgmLegsClash(a: PickLeg, b: PickLeg): boolean {
+export function sameGameSgmLegsClash(
+  a: PickLeg,
+  b: PickLeg,
+  ctx?: CompetingLegsContext
+): boolean {
   if (a.id === b.id) return true;
   if (a.gameId !== b.gameId) return false;
 
@@ -118,39 +132,40 @@ export function sameGameSgmLegsClash(a: PickLeg, b: PickLeg): boolean {
     return true;
   }
 
-  const reb = (m: string) => m === "reb" || m === "q1reb";
-  if (
-    reb(a.market) &&
-    reb(b.market) &&
-    a.team === b.team &&
-    a.line >= 10 &&
-    b.line >= 10
-  ) {
+  if (teammateRebLegsCompete(a, b, ctx) || teammateAstLegsCompete(a, b, ctx)) {
     return true;
   }
 
   return false;
 }
 
-export function sameGameSgmHasClash(legs: PickLeg[]): boolean {
+export function sameGameSgmHasClash(
+  legs: PickLeg[],
+  ctx?: CompetingLegsContext
+): boolean {
+  const withPicks: CompetingLegsContext = { picks: legs, ...ctx };
   for (let i = 0; i < legs.length; i++) {
     for (let j = i + 1; j < legs.length; j++) {
-      if (sameGameSgmLegsClash(legs[i], legs[j])) return true;
+      if (sameGameSgmLegsClash(legs[i], legs[j], withPicks)) return true;
     }
   }
   return false;
 }
 
 /** Cross-Game SGM: Best SGM clash rules within each game only. */
-export function crossGameMultiHasClash(legs: PickLeg[]): boolean {
+export function crossGameMultiHasClash(
+  legs: PickLeg[],
+  ctx?: CompetingLegsContext
+): boolean {
   const byGame = new Map<string, PickLeg[]>();
   for (const leg of legs) {
     const arr = byGame.get(leg.gameId) ?? [];
     arr.push(leg);
     byGame.set(leg.gameId, arr);
   }
+  const fullCtx: CompetingLegsContext = { picks: legs, ...ctx };
   for (const gameLegs of byGame.values()) {
-    if (sameGameSgmHasClash(gameLegs)) return true;
+    if (sameGameSgmHasClash(gameLegs, fullCtx)) return true;
   }
   return false;
 }
