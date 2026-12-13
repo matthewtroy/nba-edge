@@ -1,24 +1,17 @@
 {
-  "lastUpdated": "2026-12-13T08:51:27.916Z",
-  "oddsLastPulled": "2026-12-13T08:07:23.201Z",
+  "lastUpdated": "2026-12-13T09:34:10.608Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "De'Aaron Fox out → Victor Wembanyama +2.8 pts",
+    "Keldon Johnson out → Carter Bryant +1.3 pts",
+    "Nolan Traore out → Noah Clowney boards"
+  ],
+  "oddsLastPulled": "2026-12-13T08:07:23.201Z",
   "slateSize": 6,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Grant Nelson (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Moritz Wagner (Brooklyn Nets): no redistribution reasons on slate legs",
-    "Javonte Green (Detroit Pistons): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
-  ],
-  "modelSanityChecked": 132,
-  "modelSanityFailures": 30,
-  "formGuardExcludedCount": 836,
   "gameOddsPriceAge": {
     "401910098": "Prices from 7:07 pm",
     "401910099": "Prices from 7:07 pm",
@@ -28,15 +21,10 @@
     "401910103": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-14",
-  "whatChanged": [
-    "De'Aaron Fox out → Victor Wembanyama +2.8 pts",
-    "Keldon Johnson out → Carter Bryant +1.3 pts",
-    "Nolan Traore out → Noah Clowney boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_45AM.pdf",
-    "reportTime": "2026-12-13T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_30AM.pdf",
+    "reportTime": "2026-12-13T09:30:00.000Z",
     "rowsParsed": 56,
     "rowsMatchedToSlate": 52
   },
@@ -74,11 +62,8 @@
       "priced": 14
     }
   },
-  "gateViolations": [
-    "Booster (slateAngle): Jared McCain: not a starter (24+ min, 4/5 ESPN starts)"
-  ],
   "spotCheck": {
-    "ranAt": "2026-12-13T08:51:28.116Z",
+    "ranAt": "2026-12-13T09:35:45.251Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
