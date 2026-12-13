@@ -214,7 +214,8 @@
         "playbook:R2",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "none"
+      "legTier": "none",
+      "closingAt": "2026-12-13T19:31:20.236Z"
     },
     "2990984-3pm-3": {
       "id": "2990984-3pm-3",
@@ -1660,7 +1661,10 @@
         "absence-freshness:ESTABLISHED",
         "R1-rate"
       ],
-      "legTier": "bronze"
+      "legTier": "bronze",
+      "closingPrice": 2.91,
+      "closingBestPrice": 3.1,
+      "closingAt": "2026-12-13T19:31:20.236Z"
     },
     "4222252-reb-8": {
       "id": "4222252-reb-8",
@@ -1873,7 +1877,8 @@
         "playbook:R2",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "bronze"
+      "legTier": "bronze",
+      "closingAt": "2026-12-13T19:31:20.236Z"
     },
     "5174983-reb-6": {
       "id": "5174983-reb-6",
@@ -2090,7 +2095,10 @@
         "absence-freshness:ESTABLISHED",
         "R1-rate"
       ],
-      "legTier": "diamond"
+      "legTier": "diamond",
+      "closingPrice": 1.11,
+      "closingBestPrice": 1.13,
+      "closingAt": "2026-12-13T19:31:20.236Z"
     },
     "4395702-3pm-1": {
       "id": "4395702-3pm-1",
