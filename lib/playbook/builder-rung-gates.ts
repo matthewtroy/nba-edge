@@ -30,6 +30,10 @@ import { mainPlayAngleRankKey } from "../main-play-angle-lift.js";
 import { compareMainPlayPreference } from "../main-play-preference.js";
 import { CARD_PUBLISHED_MIN_FAIR_MULTIPLIER } from "../card-published-price-floor.js";
 import { mainPlayL10Within10pp } from "../main-play-eligibility.js";
+import {
+  legPassesNearLineCardRungLimit,
+  type NearLineCardRungPolicy,
+} from "./near-line-card-rung-limits.js";
 
 const PRICE_VS_FAIR_MIN = CARD_PUBLISHED_MIN_FAIR_MULTIPLIER;
 /** Same floor as `MIN_LEG_FAIR` in multis / multi-gate — legs must pass before pick. */
@@ -246,7 +250,7 @@ export function validBuilderRungsAtBookie(
   catalog: PickLeg[],
   index: CatalogMarketIndex,
   ctx: BuilderRungContext,
-  opts?: { mutateColdNote?: boolean }
+  opts?: { mutateColdNote?: boolean; nearLinePolicy?: NearLineCardRungPolicy }
 ): PickLeg[] {
   const rungs = siblingRungs(catalog, seed).filter((r) =>
     qualifiesPlaybookMainStructural(r)
@@ -265,6 +269,12 @@ export function validBuilderRungsAtBookie(
     ) {
       continue;
     }
+    if (
+      opts?.nearLinePolicy &&
+      !legPassesNearLineCardRungLimit(p, opts.nearLinePolicy, bookie, catalog, index)
+    ) {
+      continue;
+    }
     valid.push(p);
   }
   valid.sort((a, b) => compareTeamSlotCandidate(a, b, bookie));
@@ -276,10 +286,12 @@ export function selectBuilderRungAtBookie(
   bookie: string,
   catalog: PickLeg[],
   index: CatalogMarketIndex,
-  ctx: BuilderRungContext
+  ctx: BuilderRungContext,
+  opts?: { nearLinePolicy?: NearLineCardRungPolicy }
 ): PickLeg | null {
   const valid = validBuilderRungsAtBookie(seed, bookie, catalog, index, ctx, {
     mutateColdNote: true,
+    nearLinePolicy: opts?.nearLinePolicy,
   });
   const angle = valid.find((r) => isQualifyingMainPlayAngleLeg(r));
   return angle ?? null;
@@ -291,7 +303,8 @@ export function selectNextValidBuilderRungAtBookie(
   bookie: string,
   catalog: PickLeg[],
   index: CatalogMarketIndex,
-  ctx: BuilderRungContext
+  ctx: BuilderRungContext,
+  opts?: { nearLinePolicy?: NearLineCardRungPolicy }
 ): PickLeg | null {
   const rungs = siblingRungs(catalog, mainLeg)
     .filter((r) => r.line > mainLeg.line && qualifiesPlaybookMainStructural(r))
@@ -300,9 +313,16 @@ export function selectNextValidBuilderRungAtBookie(
     const p = asBookieLeg(rung, bookie, catalog, index);
     if (!p) continue;
     if (legPriceAtBookie(p, bookie) == null) continue;
-    if (legPassesBuilderRungPickGates(p, bookie, ctx, { mutateColdNote: true })) {
-      return p;
+    if (!legPassesBuilderRungPickGates(p, bookie, ctx, { mutateColdNote: true })) {
+      continue;
     }
+    if (
+      opts?.nearLinePolicy &&
+      !legPassesNearLineCardRungLimit(p, opts.nearLinePolicy, bookie, catalog, index)
+    ) {
+      continue;
+    }
+    return p;
   }
   return null;
 }

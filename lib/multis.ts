@@ -169,7 +169,17 @@ import {
   selectBuilderRungAtBookie,
   selectNextValidBuilderRungAtBookie,
 } from "./playbook/builder-rung-gates.js";
+import { legPassesNearLineCardRungLimit } from "./playbook/near-line-card-rung-limits.js";
 import { compareStrongestBuildBookie } from "./build-bookie-selection.js";
+
+function mainPlayNearLineOk(
+  leg: PickLeg,
+  bookie: string,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex
+) {
+  return legPassesNearLineCardRungLimit(leg, "mainPlayDoubleUp", bookie, catalog, index);
+}
 
 export interface MultiBuildResult {
   bets: MultiBet[];
@@ -790,7 +800,9 @@ function angleRungsAtBookie(
 ): PickLeg[] {
   if (!isQualifyingMainPlayAngleLeg(seed)) return [];
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
-  const selected = selectBuilderRungAtBookie(seed, bookie, catalog, index, ctx);
+  const selected = selectBuilderRungAtBookie(seed, bookie, catalog, index, ctx, {
+    nearLinePolicy: "mainPlayDoubleUp",
+  });
   if (!selected || !isQualifyingMainPlayAngleLeg(selected)) return [];
   return [selected];
 }
@@ -831,6 +843,7 @@ function mainPlayPoolAtBookie(
     ) {
       continue;
     }
+    if (!mainPlayNearLineOk(priced, bookie, catalog, index)) continue;
     byId.set(priced.id, priced);
   }
 
@@ -908,7 +921,9 @@ function buildDoubleUp(
       const key = `${seed.playerId}:${seed.market}`;
       if (seenDuPlayerMarket.has(key)) continue;
       if (isQualifyingMainPlayAngleLeg(seed)) {
-        const picked = selectBuilderRungAtBookie(seed, bookie, catalog, index, duCtx);
+        const picked = selectBuilderRungAtBookie(seed, bookie, catalog, index, duCtx, {
+          nearLinePolicy: "mainPlayDoubleUp",
+        });
         if (!picked) continue;
         seenDuPlayerMarket.add(key);
         pool.push(picked);
@@ -916,7 +931,7 @@ function buildDoubleUp(
       }
       if (qualifiesDoubleUpEvValueFill(seed, bookie)) {
         const priced = asBookieLeg(seed, bookie, catalog, index);
-        if (priced) pool.push(priced);
+        if (priced && mainPlayNearLineOk(priced, bookie, catalog, index)) pool.push(priced);
         continue;
       }
       if (
@@ -926,7 +941,7 @@ function buildDoubleUp(
         continue;
       }
       const priced = asBookieLeg(seed, bookie, catalog, index);
-      if (priced) pool.push(priced);
+      if (priced && mainPlayNearLineOk(priced, bookie, catalog, index)) pool.push(priced);
     }
     pool.sort(sortLegs);
     const limited = pool.slice(0, 24);
@@ -1410,7 +1425,8 @@ function pricedNextRungAtBookie(
     bookie,
     catalog,
     index,
-    ctx
+    ctx,
+    { nearLinePolicy: "boosterCrossSgm" }
   );
   if (fromCatalog) return fromCatalog;
   const ladder = ladderForPlayerMarket(index, mainLeg.playerId, mainLeg.market);
@@ -1423,7 +1439,10 @@ function pricedNextRungAtBookie(
     }
     if (raw == null) continue;
     const priced = asBookieLegOnDemand(p, bookie, raw);
-    if (legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true })) {
+    if (
+      legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true }) &&
+      legPassesNearLineCardRungLimit(priced, "boosterCrossSgm", bookie, catalog, index)
+    ) {
       return priced;
     }
   }
@@ -1592,6 +1611,11 @@ function buildBoosterSlateAngleFallback(
         continue;
       }
       if (!qualifiesBuilderLegWithContingent(priced, bookie, contingentIndex)) continue;
+      if (
+        !legPassesNearLineCardRungLimit(priced, "boosterCrossSgm", bookie, catalog, index)
+      ) {
+        continue;
+      }
       stepped.push(priced);
     }
     stepped.sort((a, b) => compareCardBuilderLegs(a, b, bookie));
@@ -2416,7 +2440,9 @@ function qualifiesLongshotBuildLegAt(
   l: PickLeg,
   bookie: string,
   _minEdgeFraction: number,
-  contingentIndex: Map<string, ContingentLegMeta>
+  contingentIndex: Map<string, ContingentLegMeta>,
+  catalog: PickLeg[],
+  index: CatalogMarketIndex
 ): boolean {
   const hasAngle =
     playbookPlayFromLeg(l) != null || isQualifyingMainPlayAngleLeg(l);
@@ -2435,7 +2461,7 @@ function qualifiesLongshotBuildLegAt(
   const price = legPriceAtBookie(l, bookie);
   if (price == null || price < LONGSHOT_LEG_PRICE_MIN || price > LONGSHOT_LEG_PRICE_MAX)
     return false;
-  return true;
+  return legPassesNearLineCardRungLimit(l, "longshotPerGameSgm", bookie, catalog, index);
 }
 
 function longshotComboEv(legs: PickLeg[], bookie: string, total: number): number {
@@ -2471,7 +2497,16 @@ function buildLongshot(
   for (const bookie of bookies) {
     const byGame = new Map<string, PickLeg[]>();
     for (const leg of pool) {
-      if (!qualifiesLongshotBuildLegAt(leg, bookie, minEdgeFraction, contingentIndex))
+      if (
+        !qualifiesLongshotBuildLegAt(
+          leg,
+          bookie,
+          minEdgeFraction,
+          contingentIndex,
+          catalog,
+          index
+        )
+      )
         continue;
       const priced = asBookieLeg(leg, bookie, catalog, index);
       if (!priced) continue;

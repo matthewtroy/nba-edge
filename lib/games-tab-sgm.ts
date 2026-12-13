@@ -11,6 +11,7 @@ import {
   isSgmMainLine,
   qualifiesCrossBoostLeg,
 } from "./main-play-eligibility.js";
+import { legPassesNearLineCardRungLimit } from "./playbook/near-line-card-rung-limits.js";
 import { passesFormGuard } from "./form-guard.js";
 import { hasValueAtBookie } from "./value-at-bookie.js";
 import { edgeFairPrice } from "./leg-edge-fair.js";
@@ -178,28 +179,38 @@ export function qualifiesGamesTabSgmLeg(
     return false;
   const priced = asBookieLeg(leg, bookie, pool);
   if (!priced) return false;
+  const nearLineOk = legPassesNearLineCardRungLimit(
+    priced,
+    "longshotPerGameSgm",
+    bookie,
+    pool
+  );
   const price = priced.bestPrice ?? 0;
   if (rules.roughie) {
     if (!roughieLegPriceQualifies(price, rules)) return false;
     if (!legHasRealReasons(leg)) return false;
-    return hasValueAtBookie(leg, bookie);
+    return nearLineOk && hasValueAtBookie(leg, bookie);
   }
   if (price < rules.minLegPrice) return false;
   if (rules.maxLegPrice != null && price > rules.maxLegPrice) return false;
   if (rules.style === "value") {
     return (
+      nearLineOk &&
       qualifiesSgmMainPlayRulesLeg(leg, bookie, pool) &&
       qualifiesValueStyleSgmLeg(leg, bookie, pool)
     );
   }
   if (rules.style) {
     return (
+      nearLineOk &&
       qualifiesSgmMainPlayRulesLeg(leg, bookie, pool) &&
       qualifiesStyleSgmLeg(leg, bookie, rules.style, pool)
     );
   }
-  if (legMeetsBookieEdge(leg, bookie, minEdgeFraction)) return true;
-  return bookieHighProbMeetsFair(price, edgeFairPrice(leg), leg.probability);
+  if (legMeetsBookieEdge(leg, bookie, minEdgeFraction)) return nearLineOk;
+  return (
+    nearLineOk && bookieHighProbMeetsFair(price, edgeFairPrice(leg), leg.probability)
+  );
 }
 
 export function gamesTabRulesForStyle(

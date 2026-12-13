@@ -23,6 +23,7 @@ import {
   qualifiesOfficialAngleLeg,
 } from "./angle-first-official.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
+import { legPassesNearLineCardRungLimit } from "./playbook/near-line-card-rung-limits.js";
 
 export function crossGameLegIsHighProb(leg: PickLeg): boolean {
   return leg.probability >= MAIN_PLAY_HIGH_PROB_P || leg.tags.includes("High probability");
@@ -62,6 +63,9 @@ export function crossGameHasBookieCoverage(
   }
   const priced = asBookieLeg(leg, bookie, catalog, index);
   if (!priced) return false;
+  if (!legPassesNearLineCardRungLimit(priced, "boosterCrossSgm", bookie, catalog, index)) {
+    return false;
+  }
   const fairRef = priced.id !== leg.id ? priced : leg;
   if (contingentOk && contMeta) {
     const price = priced.bestPrice ?? legPriceAtBookie(priced, bookie) ?? 0;
