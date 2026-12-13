@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T19:33:41.884Z",
+  "lastUpdated": "2026-12-13T20:03:50.367Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -21,10 +21,10 @@
     "401910103": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-14",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_02_30PM.pdf",
-    "reportTime": "2026-12-13T19:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_00PM.pdf",
+    "reportTime": "2026-12-13T20:00:00.000Z",
     "rowsParsed": 58,
     "rowsMatchedToSlate": 54
   },
@@ -63,7 +63,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-13T19:36:00.299Z",
+    "ranAt": "2026-12-13T20:05:29.744Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -109,5 +109,6207 @@
   },
   "slatePublicationStatus": "official",
   "slateStatusLabel": "Official · published 7:07pm",
-  "injuriesAtTip": []
+  "injuriesAtTip": [
+    {
+      "playerId": "4397424",
+      "playerName": "Neemias Queta",
+      "teamId": "2",
+      "teamName": "Boston Celtics",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4065648",
+          "playerName": "Jayson Tatum",
+          "stat": "pts",
+          "delta": 2.4
+        },
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "delta": 1.6
+        },
+        {
+          "playerId": "3078576",
+          "playerName": "Derrick White",
+          "stat": "pts",
+          "delta": 1.3
+        },
+        {
+          "playerId": "4065648",
+          "playerName": "Jayson Tatum",
+          "stat": "reb",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4066354",
+          "playerName": "Payton Pritchard",
+          "stat": "pts",
+          "delta": 1.2
+        },
+        {
+          "playerId": "4593841",
+          "playerName": "Baylor Scheierman",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "4683689",
+          "playerName": "Jordan Walsh",
+          "stat": "pts",
+          "delta": 0.6
+        }
+      ]
+    },
+    {
+      "playerId": "4251",
+      "playerName": "Paul George",
+      "teamId": "2",
+      "teamName": "Boston Celtics",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4277951",
+          "playerName": "Luka Garza",
+          "stat": "pts",
+          "delta": 0.8
+        },
+        {
+          "playerId": "4593841",
+          "playerName": "Baylor Scheierman",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "4066354",
+      "playerName": "Payton Pritchard",
+      "teamId": "2",
+      "teamName": "Boston Celtics",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4065648",
+          "playerName": "Jayson Tatum",
+          "stat": "pts",
+          "delta": 3.2
+        },
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "delta": 2.1
+        },
+        {
+          "playerId": "3078576",
+          "playerName": "Derrick White",
+          "stat": "pts",
+          "delta": 1.7
+        },
+        {
+          "playerId": "4065648",
+          "playerName": "Jayson Tatum",
+          "stat": "ast",
+          "delta": 1.1
+        },
+        {
+          "playerId": "4397424",
+          "playerName": "Neemias Queta",
+          "stat": "pts",
+          "delta": 1.1
+        },
+        {
+          "playerId": "4683689",
+          "playerName": "Jordan Walsh",
+          "stat": "pts",
+          "delta": 0.8
+        },
+        {
+          "playerId": "4593841",
+          "playerName": "Baylor Scheierman",
+          "stat": "pts",
+          "delta": 0.7
+        },
+        {
+          "playerId": "4065804",
+          "playerName": "Sam Hauser",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "4351852",
+          "playerName": "Mitchell Robinson",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "4277951",
+          "playerName": "Luka Garza",
+          "stat": "pts",
+          "delta": 0.6
+        },
+        {
+          "playerId": "5175647",
+          "playerName": "Hugo Gonzalez",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "4702670",
+      "playerName": "Grant Nelson",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z",
+      "teammateEffects": [
+        {
+          "playerId": "4278104",
+          "playerName": "Michael Porter Jr.",
+          "stat": "pts",
+          "delta": 2.5
+        },
+        {
+          "playerId": "4432194",
+          "playerName": "Day'Ron Sharpe",
+          "stat": "pts",
+          "delta": 0.8
+        }
+      ]
+    },
+    {
+      "playerId": "3150844",
+      "playerName": "Moritz Wagner",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "playerId": "5279130",
+      "playerName": "Nolan Traore",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "playerId": "4870564",
+      "playerName": "Joshua Jefferson",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "playerId": "4277956",
+      "playerName": "Jordan Poole",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Questionable",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "playerId": "5037873",
+      "playerName": "Drake Powell",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "playerId": "5242502",
+      "playerName": "Ben Saraf",
+      "teamId": "17",
+      "teamName": "Brooklyn Nets",
+      "gameId": "401910098",
+      "status": "Out",
+      "source": "NBA Official",
+      "updatedAt": "2026-12-13T20:00:00.000Z",
+      "reportTime": "2026-12-13T20:00:00.000Z"
+    }
+  ],
+  "reasonsAtTip": [
+    {
+      "id": "5101761-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 16.0 pts avg (season 13.6)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Last 10: 16.0 pts avg (season 13.6) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-21",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-22",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-23",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-24",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-25",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-26",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-pts-30",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.1 reb avg (season 2.0)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.1 reb avg (season 2.0) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.7 ast avg"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 3.7 ast avg · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 3.7 ast avg"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 3.7 ast avg · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-ast-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.7 3pm avg (season 2.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.7 3pm avg (season 2.3) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.7 3pm avg (season 2.3)"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 2.7 3pm avg (season 2.3) · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10 · Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-3pm-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5101761-q1pts-4",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "5101761-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "8/10 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 4: 1.5 Q1 reb avg (season 2.0)"
+        }
+      ],
+      "reasonLine": "8/10 Q1 at line · Last 4: 1.5 Q1 reb avg (season 2.0)"
+    },
+    {
+      "id": "5101761-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "min",
+          "text": "Playing more: 30 min last 5 (25 season)"
+        }
+      ],
+      "reasonLine": "Playing more: 30 min last 5 (25 season)"
+    },
+    {
+      "id": "5175643-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 9.9 pts avg (season 10.1)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 9.9 pts avg (season 10.1)"
+    },
+    {
+      "id": "5175643-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5175643-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.2 ast avg (season 2.9)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 3.2 ast avg (season 2.9)"
+    },
+    {
+      "id": "5175643-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 1.2 3pm avg (season 1.6)"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 1.2 3pm avg (season 1.6)"
+    },
+    {
+      "id": "5175643-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4702177-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.8 FGA last 5 (4.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 8"
+        },
+        {
+          "type": "avg",
+          "text": "Last 8: 5.4 pts avg (season 5.3)"
+        }
+      ],
+      "reasonLine": "More shots: 5.8 FGA last 5 (4.4 season) · Hit this line in 5 of last 8 · Last 8: 5.4 pts avg (season 5.3)"
+    },
+    {
+      "id": "4702177-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.8 FGA last 5 (4.4 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.8 FGA last 5 (4.4 season)"
+    },
+    {
+      "id": "4702177-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.8 FGA last 5 (4.4 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.8 FGA last 5 (4.4 season)"
+    },
+    {
+      "id": "4702177-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "tracking",
+          "text": "More shots: 5.8 FGA last 5 (4.4 season)"
+        }
+      ],
+      "reasonLine": "More shots: 5.8 FGA last 5 (4.4 season)"
+    },
+    {
+      "id": "4702177-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10"
+    },
+    {
+      "id": "4712896-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (6.3 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 9: 10.7 pts avg (season 8.5)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · More shots: 7.6 FGA last 5 (6.3 season) · Last 9: 10.7 pts avg (season 8.5)"
+    },
+    {
+      "id": "4712896-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (6.3 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 9: 10.7 pts avg (season 8.5)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · More shots: 7.6 FGA last 5 (6.3 season) · Last 9: 10.7 pts avg (season 8.5)"
+    },
+    {
+      "id": "4712896-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (6.3 season)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 9"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · More shots: 7.6 FGA last 5 (6.3 season) · Hit this line in 2 of last 9"
+    },
+    {
+      "id": "4712896-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 7.6 FGA last 5 (6.3 season)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · More shots: 7.6 FGA last 5 (6.3 season)"
+    },
+    {
+      "id": "4712896-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 7 of last 10"
+    },
+    {
+      "id": "4712896-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "4712896-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "4712896-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min · Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "4712896-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 1.8 3pm avg (season 1.3)"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+    },
+    {
+      "id": "4712896-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+    },
+    {
+      "id": "4712896-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Traore out → Clowney 2.0 3pm in 10 games without him (vs 0.8 avg), 24 min"
+    },
+    {
+      "id": "3064514-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-21",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-22",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-23",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-24",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 24.4 pts avg (season 22.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 24.4 pts avg (season 22.4) · Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-pts-25",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "3064514-pts-26",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "3064514-pts-27",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "3064514-pts-28",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "3064514-pts-29",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "3064514-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.7 reb avg (season 6.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Last 10: 5.7 reb avg (season 6.0)"
+    },
+    {
+      "id": "3064514-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.7 reb avg (season 6.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 9 of last 10 · Last 10: 5.7 reb avg (season 6.0)"
+    },
+    {
+      "id": "3064514-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.7 reb avg (season 6.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 8 of last 10 · Last 10: 5.7 reb avg (season 6.0)"
+    },
+    {
+      "id": "3064514-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-reb-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-reb-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "3064514-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 4.4 ast avg (season 4.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 4.4 ast, 12th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 4.4 ast avg (season 4.6) · Averages 4.4 ast, 12th of 119 forwards"
+    },
+    {
+      "id": "3064514-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 4.4 ast avg (season 4.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 4.4 ast, 12th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 4.4 ast avg (season 4.6) · Averages 4.4 ast, 12th of 119 forwards"
+    },
+    {
+      "id": "3064514-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 4.4 ast avg (season 4.6)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 4.4 ast, 12th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 4.4 ast avg (season 4.6) · Averages 4.4 ast, 12th of 119 forwards"
+    },
+    {
+      "id": "3064514-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 1.8 3pm avg (season 1.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 1.8 3pm avg (season 1.7)"
+    },
+    {
+      "id": "3064514-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10"
+    },
+    {
+      "id": "3064514-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "3064514-q1pts-5",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "3064514-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "20/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 8: 1.6 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "20/20 Q1 at line · Last 8: 1.6 Q1 reb avg"
+    },
+    {
+      "id": "3064514-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "3064514-td-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 24.4 pts, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Averages 24.4 pts, 7th of 119 forwards"
+    },
+    {
+      "id": "4432194-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.5 pts avg (season 9.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 9.5 pts avg (season 9.0)"
+    },
+    {
+      "id": "4432194-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 9.5 pts avg (season 9.0)"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 9.5 pts avg (season 9.0)"
+    },
+    {
+      "id": "4432194-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.5 pts avg (season 9.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 9.5 pts avg (season 9.0)"
+    },
+    {
+      "id": "4432194-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.5 pts avg (season 9.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 9.5 pts avg (season 9.0)"
+    },
+    {
+      "id": "4432194-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.5 pts avg (season 9.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 9.5 pts avg (season 9.0)"
+    },
+    {
+      "id": "4432194-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4432194-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4432194-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4432194-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4432194-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4432194-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4432194-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 8.2 reb avg (season 7.7)"
+        }
+      ],
+      "reasonLine": "Last 10: 8.2 reb avg (season 7.7)"
+    },
+    {
+      "id": "4432194-reb-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "4432194-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4432194-reb-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4432194-reb-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4432194-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 3.8 ast avg (season 4.0)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 3.8 ast, 7th of 53 centers"
+        }
+      ],
+      "reasonLine": "Last 10: 3.8 ast avg (season 4.0) · Averages 3.8 ast, 7th of 53 centers"
+    },
+    {
+      "id": "4432194-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 3.8 ast avg (season 4.0)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 3.8 ast, 7th of 53 centers"
+        }
+      ],
+      "reasonLine": "Last 10: 3.8 ast avg (season 4.0) · Averages 3.8 ast, 7th of 53 centers"
+    },
+    {
+      "id": "4432194-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "4432194-ast-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4432194-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "4432194-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "4432194-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #8 in allowing 3s to centers (avg. 1.0)"
+    },
+    {
+      "id": "4432194-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "22/23 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.6 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "22/23 Q1 at line · Last 10: 2.6 Q1 reb avg"
+    },
+    {
+      "id": "4432194-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4432194-td-1",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "5174655-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5174655-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5174655-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5174655-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5107173-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 10.7 pts avg (season 10.2)"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Last 10: 10.7 pts avg (season 10.2)"
+    },
+    {
+      "id": "5107173-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10"
+    },
+    {
+      "id": "5107173-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.9 reb avg (season 5.8)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Last 10: 5.9 reb avg (season 5.8)"
+    },
+    {
+      "id": "5107173-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.9 reb avg (season 5.8)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Last 10: 5.9 reb avg (season 5.8)"
+    },
+    {
+      "id": "5107173-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.9 reb avg (season 5.8)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Last 10: 5.9 reb avg (season 5.8)"
+    },
+    {
+      "id": "5107173-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5107173-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5107173-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-reb-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-reb-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "5107173-ast-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.5 ast avg (season 2.2)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.5 ast avg (season 2.2)"
+    },
+    {
+      "id": "5107173-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.5 ast avg (season 2.2)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 2.5 ast avg (season 2.2)"
+    },
+    {
+      "id": "5107173-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "5107173-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.6 3pm avg (season 2.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.6 3pm avg (season 2.3)"
+    },
+    {
+      "id": "5107173-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.6 3pm avg (season 2.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.6 3pm avg (season 2.3)"
+    },
+    {
+      "id": "5107173-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "5107173-3pm-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        },
+        {
+          "type": "price",
+          "text": "25% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5107173-3pm-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "price",
+          "text": "25% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "5107173-3pm-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "5107173-q1pts-3",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "5107173-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit Q1 line in 9 of last 15"
+        },
+        {
+          "type": "avg",
+          "text": "Last 9: 1.2 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "Hit Q1 line in 9 of last 15 · Last 9: 1.2 Q1 reb avg"
+    },
+    {
+      "id": "5107173-q1reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit Q1 line in 4 of last 15"
+        }
+      ],
+      "reasonLine": "Hit Q1 line in 4 of last 15"
+    },
+    {
+      "id": "5107173-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4278104-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 18.5 pts avg (season 20.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 18.5 pts avg (season 20.3)"
+    },
+    {
+      "id": "4278104-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 18.5 pts avg (season 20.3)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 18.5 pts avg (season 20.3)"
+    },
+    {
+      "id": "4278104-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 18.5 pts avg (season 20.3)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 18.5 pts avg (season 20.3)"
+    },
+    {
+      "id": "4278104-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.6 reb avg (season 7.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 9 of last 10 · Last 10: 6.6 reb avg (season 7.0)"
+    },
+    {
+      "id": "4278104-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.6 reb avg (season 7.0)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 7 of last 10 · Last 10: 6.6 reb avg (season 7.0)"
+    },
+    {
+      "id": "4278104-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "4278104-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6) · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4278104-reb-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+        }
+      ],
+      "reasonLine": "Celtics rank #2 in allowing reb to forwards (avg. 8.6)"
+    },
+    {
+      "id": "4278104-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4278104-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.3 3pm avg (season 3.4)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 3.3 3pm avg (season 3.4)"
+    },
+    {
+      "id": "4278104-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.3 3pm avg (season 3.4)"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 3.3 3pm avg (season 3.4)"
+    },
+    {
+      "id": "4278104-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.3 3pm avg (season 3.4)"
+        }
+      ],
+      "reasonLine": "Hit this line in 7 of last 10 · Last 10: 3.3 3pm avg (season 3.4)"
+    },
+    {
+      "id": "4278104-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "20/20 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.4 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "20/20 Q1 at line · Last 10: 2.4 Q1 reb avg"
+    },
+    {
+      "id": "4065804-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 5.9 pts avg (season 7.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 5.9 pts avg (season 7.3)"
+    },
+    {
+      "id": "4065804-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 1.6 3pm avg (season 2.0)"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 1.6 3pm avg (season 2.0)"
+    },
+    {
+      "id": "4065804-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4066354-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.0 pts avg (season 13.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season) · Last 10: 13.0 pts avg (season 13.3)"
+    },
+    {
+      "id": "4066354-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-21",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-22",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-23",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-24",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-25",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-26",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-27",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-28",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-pts-30",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 13.8 FGA last 5 (11.9 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 13.8 FGA last 5 (11.9 season)"
+    },
+    {
+      "id": "4066354-reb-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.4 reb avg (season 2.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0) · Last 10: 2.4 reb avg (season 2.8)"
+    },
+    {
+      "id": "4066354-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4066354-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "price",
+          "text": "15% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4066354-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4066354-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4066354-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4066354-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 4.6 ast avg (season 4.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Last 10: 4.6 ast avg (season 4.3)"
+    },
+    {
+      "id": "4066354-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 4.6 ast avg (season 4.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Last 10: 4.6 ast avg (season 4.3)"
+    },
+    {
+      "id": "4066354-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 4.6 ast avg (season 4.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Last 10: 4.6 ast avg (season 4.3)"
+    },
+    {
+      "id": "4066354-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066354-ast-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066354-ast-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066354-ast-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3) · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4066354-ast-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066354-ast-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4066354-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.0 3pm avg (season 2.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.0 3pm avg (season 2.3)"
+    },
+    {
+      "id": "4066354-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.0 3pm avg (season 2.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.0 3pm avg (season 2.3)"
+    },
+    {
+      "id": "4066354-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "4397424-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 11.4 pts avg (season 10.7)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Last 10: 11.4 pts avg (season 10.7)"
+    },
+    {
+      "id": "4397424-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 11.4 pts avg (season 10.7)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Last 10: 11.4 pts avg (season 10.7)"
+    },
+    {
+      "id": "4397424-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 9 of last 10"
+    },
+    {
+      "id": "4397424-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 8 of last 10"
+    },
+    {
+      "id": "4397424-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 7 of last 10"
+    },
+    {
+      "id": "4397424-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 7 of last 10"
+    },
+    {
+      "id": "4397424-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 6 of last 10"
+    },
+    {
+      "id": "4397424-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · Hit this line in 5 of last 10"
+    },
+    {
+      "id": "4397424-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4397424-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4397424-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 pts in 4 games without him · Nets rank #8 in allowing pts to centers (avg. 16.8) · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 7.6 reb avg (season 7.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · Last 10: 7.6 reb avg (season 7.3)"
+    },
+    {
+      "id": "4397424-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 7.6 reb avg (season 7.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · Last 10: 7.6 reb avg (season 7.3)"
+    },
+    {
+      "id": "4397424-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · Hit this line in 9 of last 10"
+    },
+    {
+      "id": "4397424-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 7.6 reb avg (season 7.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · Last 10: 7.6 reb avg (season 7.3)"
+    },
+    {
+      "id": "4397424-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 7.6 reb avg (season 7.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · Last 10: 7.6 reb avg (season 7.3)"
+    },
+    {
+      "id": "4397424-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4397424-reb-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4397424-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-reb-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-reb-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-reb-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-reb-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 reb in 4 games without him"
+        },
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "angle",
+          "text": "George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 reb in 4 games without him · Nets without Wagner (C) → +1.2 reb · George out — Queta steps into the starting role (~33 min), e.g. 28 Nov 33min 22reb"
+    },
+    {
+      "id": "4397424-ast-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 ast in 4 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.0 ast avg"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 ast in 4 games without him · Last 10: 2.0 ast avg"
+    },
+    {
+      "id": "4397424-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 ast in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.0 ast avg"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 ast in 4 games without him · Hit this line in 7 of last 10 · Last 10: 2.0 ast avg"
+    },
+    {
+      "id": "4397424-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Queta +1 ast in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Queta +1 ast in 4 games without him · Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4397424-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4397424-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4351852-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4351852-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4351852-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4351852-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.3 reb avg (season 6.2)"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb · Hit this line in 9 of last 10 · Last 10: 6.3 reb avg (season 6.2)"
+    },
+    {
+      "id": "4351852-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.3 reb avg (season 6.2)"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb · Hit this line in 8 of last 10 · Last 10: 6.3 reb avg (season 6.2)"
+    },
+    {
+      "id": "4351852-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4351852-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4351852-reb-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4351852-reb-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "Nets without Wagner (C) → +1.2 reb"
+        }
+      ],
+      "reasonLine": "Nets without Wagner (C) → +1.2 reb"
+    },
+    {
+      "id": "4593841-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +5 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.9 pts avg (season 6.1)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +5 pts in 4 games without him · Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 6.9 pts avg (season 6.1)"
+    },
+    {
+      "id": "4593841-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +5 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +5 pts in 4 games without him · Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "4593841-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +5 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +5 pts in 4 games without him · Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "4593841-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +5 pts in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +5 pts in 4 games without him · Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "4593841-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0) · Hit this line in 8 of last 10"
+    },
+    {
+      "id": "4593841-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4593841-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4593841-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4593841-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4593841-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4593841-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 3pm in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 1.3 3pm avg"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 3pm in 4 games without him · Hit this line in 6 of last 10 · Last 10: 1.3 3pm avg"
+    },
+    {
+      "id": "4593841-3pm-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Scheierman +2 3pm in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Scheierman +2 3pm in 4 games without him · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4065648-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-21",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-22",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-23",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-pts-24",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 24.8 pts avg (season 26.4)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 24.8 pts avg (season 26.4) · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10 · Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 9.2 reb avg (season 7.9)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 9.2 reb, 7th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Last 10: 9.2 reb avg (season 7.9) · Averages 9.2 reb, 7th of 119 forwards"
+    },
+    {
+      "id": "4065648-reb-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4065648-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Tatum +2 ast in 4 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.2 ast avg (season 6.5)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.2 ast, 4th of 119 forwards"
+        }
+      ],
+      "reasonLine": "If George sits: Tatum +2 ast in 4 games without him · Last 10: 6.2 ast avg (season 6.5) · Averages 6.2 ast, 4th of 119 forwards"
+    },
+    {
+      "id": "4065648-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Tatum +2 ast in 4 games without him"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.2 ast avg (season 6.5)"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 6.2 ast, 4th of 119 forwards"
+        }
+      ],
+      "reasonLine": "If George sits: Tatum +2 ast in 4 games without him · Last 10: 6.2 ast avg (season 6.5) · Averages 6.2 ast, 4th of 119 forwards"
+    },
+    {
+      "id": "4065648-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Tatum +2 ast in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.2 ast avg (season 6.5)"
+        }
+      ],
+      "reasonLine": "If George sits: Tatum +2 ast in 4 games without him · Hit this line in 8 of last 10 · Last 10: 6.2 ast avg (season 6.5)"
+    },
+    {
+      "id": "4065648-ast-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Tatum +2 ast in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 6.2 ast avg (season 6.5)"
+        }
+      ],
+      "reasonLine": "If George sits: Tatum +2 ast in 4 games without him · Hit this line in 7 of last 10 · Last 10: 6.2 ast avg (season 6.5)"
+    },
+    {
+      "id": "4065648-ast-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Tatum +2 ast in 4 games without him"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Tatum +2 ast in 4 games without him · Hit this line in 5 of last 10"
+    },
+    {
+      "id": "4065648-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.8 3pm avg"
+        }
+      ],
+      "reasonLine": "Last 10: 2.8 3pm avg"
+    },
+    {
+      "id": "4065648-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.8 3pm avg"
+        }
+      ],
+      "reasonLine": "Last 10: 2.8 3pm avg"
+    },
+    {
+      "id": "4065648-3pm-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4065648-3pm-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "price",
+          "text": "20% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4065648-3pm-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        },
+        {
+          "type": "price",
+          "text": "30% better price than any other bookie"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4065648-q1pts-9",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "4065648-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "21/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.4 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "21/21 Q1 at line · Last 10: 3.4 Q1 reb avg"
+    },
+    {
+      "id": "4065648-q1reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "17/21 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.4 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "17/21 Q1 at line · Last 10: 3.4 Q1 reb avg"
+    },
+    {
+      "id": "4065648-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 5 of last 10"
+        },
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Hit this line in 5 of last 10 · Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4065648-td-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "rank",
+          "text": "Averages 24.8 pts, 5th of 119 forwards"
+        }
+      ],
+      "reasonLine": "Averages 24.8 pts, 5th of 119 forwards"
+    },
+    {
+      "id": "4683689-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 5.2 FGA last 5 (4.4 season)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.0 pts avg (season 5.5)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 5.2 FGA last 5 (4.4 season) · Last 10: 5.0 pts avg (season 5.5)"
+    },
+    {
+      "id": "4683689-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 5.2 FGA last 5 (4.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 5.2 FGA last 5 (4.4 season) · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4683689-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 5.2 FGA last 5 (4.4 season)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 5.2 FGA last 5 (4.4 season) · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4683689-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "tracking",
+          "text": "More shots: 5.2 FGA last 5 (4.4 season)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · More shots: 5.2 FGA last 5 (4.4 season)"
+    },
+    {
+      "id": "4683689-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "4683689-ast-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4683689-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4683689-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4683689-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "4683689-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "3078576-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Hit this line in 9 of last 10 · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Hit this line in 9 of last 10 · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Hit this line in 9 of last 10 · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Hit this line in 9 of last 10 · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 13.6 pts avg (season 12.9)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0) · Last 10: 13.6 pts avg (season 12.9)"
+    },
+    {
+      "id": "3078576-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-17",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-18",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-19",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-21",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-22",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-23",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-24",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-25",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-26",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-28",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-pts-30",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "3078576-reb-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.5 reb avg (season 3.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0) · Last 10: 3.5 reb avg (season 3.3)"
+    },
+    {
+      "id": "3078576-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.5 reb avg (season 3.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0) · Hit this line in 7 of last 10 · Last 10: 3.5 reb avg (season 3.3)"
+    },
+    {
+      "id": "3078576-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "3078576-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "3078576-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0) · Hit this line in 2 of last 10"
+    },
+    {
+      "id": "3078576-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "3078576-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "3078576-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.0 ast avg (season 4.7)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3) · Last 10: 5.0 ast avg (season 4.7)"
+    },
+    {
+      "id": "3078576-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.0 ast avg (season 4.7)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3) · Last 10: 5.0 ast avg (season 4.7)"
+    },
+    {
+      "id": "3078576-ast-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3) · Hit this line in 8 of last 10"
+    },
+    {
+      "id": "3078576-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 7 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3) · Hit this line in 7 of last 10"
+    },
+    {
+      "id": "3078576-ast-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3078576-ast-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3078576-ast-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "3078576-ast-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3078576-ast-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: White +1 ast in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "If George sits: White +1 ast in 4 games without him · Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "3078576-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.2 3pm avg (season 2.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.2 3pm avg (season 2.0)"
+    },
+    {
+      "id": "3078576-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 2.2 3pm avg (season 2.0)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 2.2 3pm avg (season 2.0)"
+    },
+    {
+      "id": "3078576-q1pts-3",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "3078576-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "15/18 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 8: 1.1 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "15/18 Q1 at line · Last 8: 1.1 Q1 reb avg"
+    },
+    {
+      "id": "3078576-dd-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "4251-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-9",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-11",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-12",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-13",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-14",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-pts-16",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 16.7 pts avg (season 17.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 16.7 pts avg (season 17.8)"
+    },
+    {
+      "id": "4251-reb-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 5.2 reb avg (season 5.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 5.2 reb avg (season 5.3)"
+    },
+    {
+      "id": "4251-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 9 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 5.2 reb avg (season 5.3)"
+        }
+      ],
+      "reasonLine": "Hit this line in 9 of last 10 · Last 10: 5.2 reb avg (season 5.3)"
+    },
+    {
+      "id": "4251-reb-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 5.2 reb avg (season 5.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 5.2 reb avg (season 5.3)"
+    },
+    {
+      "id": "4251-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 5.2 reb avg (season 5.3)"
+        }
+      ],
+      "reasonLine": "Last 10: 5.2 reb avg (season 5.3)"
+    },
+    {
+      "id": "4251-reb-6",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4251-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4251-reb-8",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4251-ast-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 3.9 ast avg (season 4.0)"
+        }
+      ],
+      "reasonLine": "Last 10: 3.9 ast avg (season 4.0)"
+    },
+    {
+      "id": "4251-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 8 of last 10"
+        },
+        {
+          "type": "avg",
+          "text": "Last 10: 3.9 ast avg (season 4.0)"
+        }
+      ],
+      "reasonLine": "Hit this line in 8 of last 10 · Last 10: 3.9 ast avg (season 4.0)"
+    },
+    {
+      "id": "4251-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 4 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 4 of last 10"
+    },
+    {
+      "id": "4251-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.5 3pm avg (season 2.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.5 3pm avg (season 2.8)"
+    },
+    {
+      "id": "4251-3pm-2",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "avg",
+          "text": "Last 10: 2.5 3pm avg (season 2.8)"
+        }
+      ],
+      "reasonLine": "Last 10: 2.5 3pm avg (season 2.8)"
+    },
+    {
+      "id": "4251-3pm-4",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 3 of last 10"
+    },
+    {
+      "id": "4251-3pm-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 2 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 2 of last 10"
+    },
+    {
+      "id": "4251-q1reb-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "13/16 Q1 at line"
+        },
+        {
+          "type": "avg",
+          "text": "Last 7: 1.9 Q1 reb avg"
+        }
+      ],
+      "reasonLine": "13/16 Q1 at line · Last 7: 1.9 Q1 reb avg"
+    },
+    {
+      "id": "4251-dd-1",
+      "gameId": "401910098",
+      "reasons": []
+    },
+    {
+      "id": "5175647-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "5175647-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "5175647-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "5175647-pts-20",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+        }
+      ],
+      "reasonLine": "Nets rank #5 in allowing pts to guards (avg. 18.0)"
+    },
+    {
+      "id": "5175647-reb-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Gonzalez +1 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Gonzalez +1 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "5175647-reb-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Gonzalez +1 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        },
+        {
+          "type": "form",
+          "text": "Hit this line in 3 of last 10"
+        }
+      ],
+      "reasonLine": "If George sits: Gonzalez +1 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0) · Hit this line in 3 of last 10"
+    },
+    {
+      "id": "5175647-reb-7",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "injury",
+          "text": "If George sits: Gonzalez +1 reb in 4 games without him"
+        },
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing reb to guards (avg. 5.0)"
+        }
+      ],
+      "reasonLine": "If George sits: Gonzalez +1 reb in 4 games without him · Nets rank #4 in allowing reb to guards (avg. 5.0)"
+    },
+    {
+      "id": "5175647-ast-3",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5175647-ast-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+        }
+      ],
+      "reasonLine": "Nets rank #4 in allowing ast to guards (avg. 5.3)"
+    },
+    {
+      "id": "5175647-3pm-1",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "form",
+          "text": "Hit this line in 6 of last 10"
+        }
+      ],
+      "reasonLine": "Hit this line in 6 of last 10"
+    },
+    {
+      "id": "4277951-pts-5",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4277951-pts-10",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    },
+    {
+      "id": "4277951-pts-15",
+      "gameId": "401910098",
+      "reasons": [
+        {
+          "type": "matchup",
+          "text": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+        }
+      ],
+      "reasonLine": "Nets rank #8 in allowing pts to centers (avg. 16.8)"
+    }
+  ],
+  "reasonsFrozenFrom": {
+    "commit": "e2bf227ba8dd615aa90e2f001742c0e94159d036",
+    "committedAt": "2026-12-13T19:37:37Z",
+    "firstTipAt": "2026-12-13T20:00:00.000Z"
+  }
 }
