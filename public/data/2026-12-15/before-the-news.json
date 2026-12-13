@@ -43,39 +43,6 @@
     ]
   },
   {
-    "playerId": "4251",
-    "playerName": "Paul George",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.07,
-        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
-      },
-      {
-        "playerId": "4065804",
-        "playerName": "Sam Hauser",
-        "rung": "pts 5+",
-        "fair": 1.79,
-        "evidence": "If George sits: Sam Hauser 7.3 pts/game, 20 min"
-      }
-    ]
-  },
-  {
     "playerId": "4065648",
     "playerName": "Jayson Tatum",
     "teamId": "2",
@@ -138,6 +105,39 @@
         "rung": "pts 5+",
         "fair": 1.78,
         "evidence": "If White sits: Baylor Scheierman 6.1 pts/game, 19 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4251",
+    "playerName": "Paul George",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
+        "rung": "pts 5+",
+        "fair": 1.07,
+        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
+      },
+      {
+        "playerId": "3078576",
+        "playerName": "Derrick White",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.79,
+        "evidence": "If George sits: Sam Hauser 7.3 pts/game, 20 min"
       }
     ]
   },
@@ -286,6 +286,25 @@
     ]
   },
   {
+    "playerId": "4871144",
+    "playerName": "Alperen Sengun",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "2991230",
+        "playerName": "Fred VanVleet",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
+      }
+    ]
+  },
+  {
     "playerId": "4684740",
     "playerName": "Amen Thompson",
     "teamId": "10",
@@ -315,25 +334,6 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If Thompson sits: Jabari Smith Jr. 15.8 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4871144",
-    "playerName": "Alperen Sengun",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "2991230",
-        "playerName": "Fred VanVleet",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
       }
     ]
   },
