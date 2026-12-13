@@ -26,39 +26,6 @@
     ]
   },
   {
-    "playerId": "4251",
-    "playerName": "Paul George",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If George sits: Payton Pritchard 13.3 pts/game, 28 min"
-      },
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
-      }
-    ]
-  },
-  {
     "playerId": "4397424",
     "playerName": "Neemias Queta",
     "teamId": "2",
@@ -88,6 +55,39 @@
         "rung": "pts 5+",
         "fair": 1.15,
         "evidence": "If Queta sits: Payton Pritchard 13.3 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4251",
+    "playerName": "Paul George",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
+      },
+      {
+        "playerId": "4066354",
+        "playerName": "Payton Pritchard",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "If George sits: Payton Pritchard 13.3 pts/game, 28 min"
+      },
+      {
+        "playerId": "3078576",
+        "playerName": "Derrick White",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
       }
     ]
   },
