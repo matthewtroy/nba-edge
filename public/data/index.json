@@ -1,19 +1,9 @@
 {
-  "updatedAt": "2026-12-13T11:33:39.383Z",
-  "todayDate": "2026-12-13",
-  "tomorrowDate": "2026-12-14",
+  "updatedAt": "2026-12-13T13:04:08.256Z",
+  "todayDate": "2026-12-14",
+  "tomorrowDate": "2026-12-15",
   "defaultDate": "2026-12-14",
   "dates": [
-    {
-      "date": "2026-12-12",
-      "status": "locked_at_tip",
-      "statusLabel": "Locked at tip",
-      "gameCount": 1,
-      "legCount": 477,
-      "multiCount": 0,
-      "lastUpdated": "2026-12-12T11:33:11.884Z",
-      "firstTipIso": "2026-12-12T01:00:00.000Z"
-    },
     {
       "date": "2026-12-13",
       "status": "locked_at_tip",
@@ -31,54 +21,99 @@
       "gameCount": 6,
       "legCount": 3253,
       "multiCount": 7,
-      "lastUpdated": "2026-12-13T11:33:39.383Z",
+      "lastUpdated": "2026-12-13T13:04:08.256Z",
       "firstTipIso": "2026-12-13T20:00:00.000Z"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "draft",
+      "statusLabel": "Draft · updates until 7:00pm",
+      "gameCount": 11,
+      "legCount": 2672,
+      "multiCount": 1,
+      "lastUpdated": "2026-12-13T13:06:34.117Z",
+      "firstTipIso": "2026-12-15T00:00:00.000Z"
     }
   ],
-  "nextPublishAt": "2026-12-13T08:00:00.000Z",
-  "nextSlateDate": "2026-12-14",
-  "firstTipAt": "2026-12-13T20:00:00.000Z",
+  "nextPublishAt": "2026-12-14T08:00:00.000Z",
+  "nextSlateDate": "2026-12-15",
+  "firstTipAt": "2026-12-15T00:00:00.000Z",
   "games": [
     {
-      "id": "401910098",
-      "away": "Boston Celtics",
-      "home": "Brooklyn Nets",
-      "tipIso": "2026-12-13T20:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910099",
+      "id": "401910104",
       "away": "Toronto Raptors",
-      "home": "Oklahoma City Thunder",
-      "tipIso": "2026-12-13T20:30Z",
+      "home": "Charlotte Hornets",
+      "tipIso": "2026-12-15T00:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910100",
-      "away": "Detroit Pistons",
-      "home": "Indiana Pacers",
-      "tipIso": "2026-12-13T22:00Z",
+      "id": "401910105",
+      "away": "Brooklyn Nets",
+      "home": "Detroit Pistons",
+      "tipIso": "2026-12-15T00:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910101",
-      "away": "Houston Rockets",
+      "id": "401910106",
+      "away": "Philadelphia 76ers",
+      "home": "Orlando Magic",
+      "tipIso": "2026-12-15T00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910107",
+      "away": "Washington Wizards",
+      "home": "Boston Celtics",
+      "tipIso": "2026-12-15T00:30Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910108",
+      "away": "Miami Heat",
       "home": "Chicago Bulls",
-      "tipIso": "2026-12-13T23:00Z",
+      "tipIso": "2026-12-15T01:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910102",
-      "away": "LA Clippers",
-      "home": "San Antonio Spurs",
-      "tipIso": "2026-12-14T00:00Z",
+      "id": "401910109",
+      "away": "Milwaukee Bucks",
+      "home": "Dallas Mavericks",
+      "tipIso": "2026-12-15T01:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910103",
+      "id": "401910110",
+      "away": "Golden State Warriors",
+      "home": "Memphis Grizzlies",
+      "tipIso": "2026-12-15T01:00Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910111",
+      "away": "New York Knicks",
+      "home": "Houston Rockets",
+      "tipIso": "2026-12-15T01:30Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910112",
+      "away": "Atlanta Hawks",
+      "home": "Phoenix Suns",
+      "tipIso": "2026-12-15T02:00Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910113",
+      "away": "Minnesota Timberwolves",
+      "home": "Utah Jazz",
+      "tipIso": "2026-12-15T02:00Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "401910114",
       "away": "New Orleans Pelicans",
-      "home": "Sacramento Kings",
-      "tipIso": "2026-12-14T02:00Z",
+      "home": "Los Angeles Lakers",
+      "tipIso": "2026-12-15T03:00Z",
       "status": "scheduled"
     }
   ]

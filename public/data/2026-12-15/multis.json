@@ -1,0 +1,52 @@
+{
+  "bets": [
+    {
+      "type": "q1Multi",
+      "label": "Q1 Multi",
+      "legs": [
+        "2990984-q1reb-1",
+        "4066436-q1pts-3",
+        "5164559-q1reb-1",
+        "4278039-q1pts-3",
+        "4397002-q1pts-3"
+      ],
+      "combinedProbability": 0.0017852313045600002,
+      "combinedFairPrice": 560.15,
+      "combinedTakeAt": 604.96,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No Double Up legs at builder strength (best =0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Sportsbet: TOR @ CHA, BKN @ DET, PHI @ ORL, WAS @ BOS, MIA @ CHI, MIL @ DAL, GSW @ MEM, NYK @ HOU, ATL @ PHX, MIN @ UTA, NOP @ LAL"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best SGM",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+    }
+  ]
+}
