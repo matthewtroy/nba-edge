@@ -884,7 +884,7 @@
       "jointN": 2,
       "combinedBoost": 1,
       "appliedBoost": 1,
-      "loggedAt": "2026-12-13T13:05:54.208Z",
+      "loggedAt": "2026-12-13T19:05:57.033Z",
       "actualStat": 17
     },
     {
@@ -904,7 +904,7 @@
       "method": "sum",
       "combinedBoost": 2.2,
       "appliedBoost": 2.2,
-      "loggedAt": "2026-12-13T13:05:54.209Z",
+      "loggedAt": "2026-12-13T19:05:57.033Z",
       "actualStat": 10
     },
     {
@@ -924,7 +924,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-13T13:05:54.210Z",
+      "loggedAt": "2026-12-13T19:05:57.035Z",
       "actualStat": 6
     },
     {
@@ -944,7 +944,7 @@
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2026-12-13T13:05:54.210Z",
+      "loggedAt": "2026-12-13T19:05:57.035Z",
       "actualStat": 8
     },
     {
@@ -1084,7 +1084,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-12-13T13:05:57.665Z",
+      "loggedAt": "2026-12-13T19:06:00.638Z",
       "actualStat": 21
     },
     {
@@ -1104,7 +1104,7 @@
       "method": "sum",
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-13T13:05:57.665Z",
+      "loggedAt": "2026-12-13T19:06:00.638Z",
       "actualStat": 21
     },
     {
@@ -1124,8 +1124,47 @@
       "method": "sum",
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-13T13:05:57.666Z",
+      "loggedAt": "2026-12-13T19:06:00.639Z",
       "actualStat": 4
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4593841",
+      "playerName": "Baylor Scheierman",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-13T19:05:49.942Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4277951",
+      "playerName": "Luka Garza",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-12-13T19:05:49.943Z"
     }
   ]
 }

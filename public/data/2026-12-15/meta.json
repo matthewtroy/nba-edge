@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T13:06:34.117Z",
+  "lastUpdated": "2026-12-13T19:06:36.075Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,9 +10,9 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 229,
-  "modelSanityFailures": 45,
-  "formGuardExcludedCount": 767,
+  "modelSanityChecked": 227,
+  "modelSanityFailures": 43,
+  "formGuardExcludedCount": 746,
   "gameOddsPriceAge": {
     "401910104": "Prices from 4:33 pm",
     "401910105": "Prices from 4:33 pm",
@@ -28,36 +28,36 @@
   },
   "slateTipDate": "2026-12-15",
   "whatChanged": [
-    "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
-    "Pelle Larsson out → Klay Thompson +3.0 pts",
-    "Franz Wagner out → Anthony Black +2.9 pts"
+    "Payton Pritchard out → Jayson Tatum +4.1 pts",
+    "Neemias Queta out → Jayson Tatum +3.0 pts",
+    "Pelle Larsson out → Klay Thompson +3.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_08_00AM.pdf",
-    "reportTime": "2026-12-13T13:00:00.000Z",
-    "rowsParsed": 56,
-    "rowsMatchedToSlate": 28
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_02_00PM.pdf",
+    "reportTime": "2026-12-13T19:00:00.000Z",
+    "rowsParsed": 58,
+    "rowsMatchedToSlate": 29
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 776,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 641,
-      "priced": 0
-    },
-    "reb": {
-      "total": 627,
+      "total": 768,
       "priced": 0
     },
     "ast": {
-      "total": 391,
+      "total": 390,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 630,
+      "priced": 0
+    },
+    "reb": {
+      "total": 619,
       "priced": 0
     },
     "q1reb": {
-      "total": 135,
+      "total": 130,
       "priced": 0
     },
     "dd": {
@@ -65,11 +65,11 @@
       "priced": 0
     },
     "td": {
-      "total": 11,
+      "total": 13,
       "priced": 0
     },
     "q1pts": {
-      "total": 22,
+      "total": 16,
       "priced": 0
     },
     "q1ast": {
@@ -78,7 +78,7 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-13T13:06:34.342Z",
+    "ranAt": "2026-12-13T19:06:36.385Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {

@@ -25,29 +25,39 @@
     ]
   },
   {
+    "playerId": "4397688",
+    "playerName": "Trey Murphy III",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4437244",
+        "playerName": "Jalen Green",
+        "rung": "pts",
+        "evidence": "Murphy out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
+      }
+    ]
+  },
+  {
     "playerId": "4251",
     "playerName": "Paul George",
     "teamId": "2",
     "teamName": "Boston Celtics",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4065648",
         "playerName": "Jayson Tatum",
         "rung": "pts 5+",
-        "fair": 1.11,
+        "fair": 1.07,
         "evidence": "If George sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If George sits: Payton Pritchard 13.3 pts/game, 28 min"
       },
       {
         "playerId": "3078576",
@@ -55,6 +65,13 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.79,
+        "evidence": "If George sits: Sam Hauser 7.3 pts/game, 20 min"
       }
     ]
   },
@@ -69,25 +86,25 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4251",
-        "playerName": "Paul George",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Tatum sits: Paul George 17.8 pts/game, 31 min"
-      },
-      {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Tatum sits: Payton Pritchard 13.3 pts/game, 28 min"
-      },
-      {
         "playerId": "3078576",
         "playerName": "Derrick White",
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If Tatum sits: Derrick White 12.9 pts/game, 30 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.79,
+        "evidence": "If Tatum sits: Sam Hauser 7.3 pts/game, 20 min"
+      },
+      {
+        "playerId": "4593841",
+        "playerName": "Baylor Scheierman",
+        "rung": "pts 5+",
+        "fair": 1.78,
+        "evidence": "If Tatum sits: Baylor Scheierman 6.1 pts/game, 19 min"
       }
     ]
   },
@@ -105,73 +122,22 @@
         "playerId": "4065648",
         "playerName": "Jayson Tatum",
         "rung": "pts 5+",
-        "fair": 1.11,
+        "fair": 1.07,
         "evidence": "If White sits: Jayson Tatum 26.4 pts/game, 35 min"
       },
       {
-        "playerId": "4251",
-        "playerName": "Paul George",
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
         "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If White sits: Paul George 17.8 pts/game, 31 min"
+        "fair": 1.79,
+        "evidence": "If White sits: Sam Hauser 7.3 pts/game, 20 min"
       },
       {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
+        "playerId": "4593841",
+        "playerName": "Baylor Scheierman",
         "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If White sits: Payton Pritchard 13.3 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4397424",
-    "playerName": "Neemias Queta",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Queta sits: Jayson Tatum 26.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "4251",
-        "playerName": "Paul George",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Queta sits: Paul George 17.8 pts/game, 31 min"
-      },
-      {
-        "playerId": "4066354",
-        "playerName": "Payton Pritchard",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Queta sits: Payton Pritchard 13.3 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4397688",
-    "playerName": "Trey Murphy III",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4437244",
-        "playerName": "Jalen Green",
-        "rung": "pts",
-        "evidence": "Murphy out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
+        "fair": 1.78,
+        "evidence": "If White sits: Baylor Scheierman 6.1 pts/game, 19 min"
       }
     ]
   },
@@ -235,25 +201,6 @@
     ]
   },
   {
-    "playerId": "4433134",
-    "playerName": "Scottie Barnes",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.6 avg), 30 min"
-      }
-    ]
-  },
-  {
     "playerId": "4395625",
     "playerName": "RJ Barrett",
     "teamId": "28",
@@ -276,6 +223,25 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 6.2 avg), 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433134",
+    "playerName": "Scottie Barnes",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.6 avg), 30 min"
       }
     ]
   },
@@ -346,6 +312,25 @@
     ]
   },
   {
+    "playerId": "4871144",
+    "playerName": "Alperen Sengun",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "2991230",
+        "playerName": "Fred VanVleet",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
+      }
+    ]
+  },
+  {
     "playerId": "4684740",
     "playerName": "Amen Thompson",
     "teamId": "10",
@@ -375,25 +360,6 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If Thompson sits: Jabari Smith Jr. 15.8 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4871144",
-    "playerName": "Alperen Sengun",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "2991230",
-        "playerName": "Fred VanVleet",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 12.1 avg), 30 min"
       }
     ]
   },
@@ -518,6 +484,39 @@
     ]
   },
   {
+    "playerId": "4566434",
+    "playerName": "Franz Wagner",
+    "teamId": "19",
+    "teamName": "Orlando Magic",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Wagner sits: Desmond Bane 18.8 pts/game, 35 min"
+      },
+      {
+        "playerId": "4702382",
+        "playerName": "Tristan da Silva",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Wagner sits: Tristan da Silva 14.3 pts/game, 30 min"
+      },
+      {
+        "playerId": "4712849",
+        "playerName": "Anthony Black",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Wagner sits: Anthony Black 13.4 pts/game, 31 min"
+      }
+    ]
+  },
+  {
     "playerId": "6442",
     "playerName": "Kyrie Irving",
     "teamId": "6",
@@ -547,6 +546,32 @@
         "rung": "pts 5+",
         "fair": 1.45,
         "evidence": "Irving out → Martin 2.0 3pm in 3 games without him (vs 1.2 avg), 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4701230",
+    "playerName": "Jalen Johnson",
+    "teamId": "1",
+    "teamName": "Atlanta Hawks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5149077",
+        "playerName": "Kingston Flemings",
+        "rung": "pts 5+",
+        "fair": 1.62,
+        "evidence": "Johnson out → Flemings 9.0 ast in 3 games without him (vs 4.3 avg), 29 min"
+      },
+      {
+        "playerId": "5106262",
+        "playerName": "Zuby Ejiofor",
+        "rung": "pts 5+",
+        "fair": 1.6,
+        "evidence": "Johnson out → Ejiofor 1.0 3pm in 4 games without him (vs 0.4 avg), 19 min"
       }
     ]
   },
