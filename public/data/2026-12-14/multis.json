@@ -1,40 +1,213 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4222252-reb-10",
+        "2990984-3pm-3",
+        "3908845-pts-14"
+      ],
+      "combinedProbability": 0.18936574799999997,
+      "combinedFairPrice": 5.28,
+      "combinedTakeAt": 5.7,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 6.09,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 6.09,
+      "bookieTotals": {
+        "Sportsbet": 6.09,
+        "TABtouch": 5.81,
+        "Ladbrokes": 5.76,
+        "Neds": 5.76,
+        "PointsBet": 5.8,
+        "Unibet": 5.62
+      },
+      "summary": "3 angle legs @ Sportsbet",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Sportsbet: BOS @ BKN, TOR @ OKC, DET @ IND, HOU @ CHI, LAC @ SAS, NOP @ SAC"
+      "legs": [
+        "3064440-pts-15"
+      ],
+      "combinedProbability": 0.609,
+      "combinedFairPrice": 1.64,
+      "combinedTakeAt": 1.77,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.05,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.05,
+      "bookieTotals": {
+        "Sportsbet": 2.05,
+        "Ladbrokes": 1.96,
+        "Neds": 1.96,
+        "PointsBet": 2.05
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 6 games, 0 built)"
+      "legs": [
+        "3064440-pts-16",
+        "4437244-pts-14"
+      ],
+      "combinedProbability": 0.35355600000000004,
+      "combinedFairPrice": 2.83,
+      "combinedTakeAt": 3.06,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 3.97,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 3.97,
+      "bookieTotals": {
+        "Ladbrokes": 3.63,
+        "Neds": 3.63,
+        "PointsBet": 3.97
+      },
+      "cardTier": "diamond",
+      "summary": "Pelicans @ Kings · Value · bookie total $1.5–4"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+      "legs": [
+        "4397189-3pm-5",
+        "5174983-reb-12"
+      ],
+      "combinedProbability": 0.045045,
+      "combinedFairPrice": 22.2,
+      "combinedTakeAt": 23.98,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 90,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 90,
+      "bookieTotals": {
+        "Sportsbet": 90,
+        "Ladbrokes": 65,
+        "Neds": 65,
+        "PointsBet": 69
+      },
+      "summary": "2 legs · EV-ranked @ Sportsbet",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "variant": "TOR @ OKC",
+      "legs": [
+        "4222252-reb-8",
+        "5174983-reb-6"
+      ],
+      "combinedProbability": 0.7707999999999999,
+      "combinedFairPrice": 1.3,
+      "combinedTakeAt": 1.4,
+      "buildBookie": "Dabble",
+      "buildBookieTotal": 1.41,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 1.62,
+      "bookieTotals": {
+        "Sportsbet": 1.56,
+        "TABtouch": 1.7,
+        "Ladbrokes": 1.54,
+        "Neds": 1.54,
+        "PointsBet": 1.62,
+        "Unibet": 1.66
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910099",
+          "status": "included",
+          "legs": [
+            "4222252-reb-8",
+            "5174983-reb-6"
+          ]
+        }
+      ],
+      "summary": "2-leg TOR @ OKC @ Dabble",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "variant": "DET @ IND",
+      "legs": [
+        "4395702-3pm-1",
+        "4684742-pts-10"
+      ],
+      "combinedProbability": 0.7248640000000001,
+      "combinedFairPrice": 1.38,
+      "combinedTakeAt": 1.49,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.52,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.52,
+      "bookieTotals": {
+        "Sportsbet": 1.52
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910100",
+          "status": "included",
+          "legs": [
+            "4395702-3pm-1",
+            "4684742-pts-10"
+          ]
+        }
+      ],
+      "summary": "2-leg DET @ IND @ Sportsbet",
+      "cardTier": "bronze"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "variant": "HOU @ CHI",
+      "legs": [
+        "2990984-3pm-1",
+        "4397189-pts-11"
+      ],
+      "combinedProbability": 0.7153919999999999,
+      "combinedFairPrice": 1.4,
+      "combinedTakeAt": 1.51,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 1.65,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 1.65,
+      "bookieTotals": {
+        "PointsBet": 1.65
+      },
+      "crossGameGroups": [
+        {
+          "gameId": "401910101",
+          "status": "included",
+          "legs": [
+            "2990984-3pm-1",
+            "4397189-pts-11"
+          ]
+        }
+      ],
+      "summary": "2-leg HOU @ CHI @ PointsBet",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "reason": "Gate: Jared McCain: not a starter (24+ min, 4/5 ESPN starts) (legs: Buddy Hield Over 2.5 3PM, Isaiah Hartenstein Over 11.5 reb, Jared McCain Over 13.5 pts)",
+      "players": [
+        "Buddy Hield",
+        "Isaiah Hartenstein",
+        "Jared McCain"
+      ]
     },
     {
       "type": "q1Multi",
       "label": "Q1 Multi",
-      "reason": "Only 1 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+      "reason": "Only 2 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }

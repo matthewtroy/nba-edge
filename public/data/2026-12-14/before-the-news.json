@@ -13,6 +13,8 @@
         "playerId": "4869780",
         "playerName": "Derik Queen",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.11,
         "fair": 1.11,
         "evidence": "Poole out → Queen 3.3 ast in 7 games without him (vs 1.4 avg), 22 min"
       },
@@ -20,6 +22,8 @@
         "playerId": "4437244",
         "playerName": "Jalen Green",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.11,
         "evidence": "Poole out → Green 3.2 ast in 19 games without him (vs 1.7 avg), 27 min"
       }
@@ -46,6 +50,8 @@
         "playerId": "4066354",
         "playerName": "Payton Pritchard",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.15,
         "evidence": "If George sits: Payton Pritchard 13.3 pts/game, 28 min"
       },
@@ -53,6 +59,8 @@
         "playerId": "3078576",
         "playerName": "Derrick White",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.11,
         "evidence": "If George sits: Derrick White 12.9 pts/game, 30 min"
       }
@@ -86,6 +94,8 @@
         "playerId": "4066354",
         "playerName": "Payton Pritchard",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.15,
         "evidence": "If Queta sits: Payton Pritchard 13.3 pts/game, 28 min"
       }
@@ -105,6 +115,8 @@
         "playerId": "4432241",
         "playerName": "Jamal Shead",
         "rung": "pts 5+",
+        "bookie": "Dabble",
+        "price": 1.22,
         "fair": 1.41,
         "evidence": "Murray-Boyles out → Shead 19.3 pts in 4 games without him (vs 6.8 avg), 28 min"
       },
@@ -112,6 +124,8 @@
         "playerId": "3134908",
         "playerName": "Jakob Poeltl",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.1,
         "fair": 1.12,
         "evidence": "Murray-Boyles out → Poeltl 3.8 ast in 4 games without him (vs 1.5 avg), 31 min"
       }
@@ -131,41 +145,10 @@
         "playerId": "4395712",
         "playerName": "Andrew Nembhard",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.06,
         "fair": 1.11,
         "evidence": "Haliburton out → Nembhard 8.1 ast in 14 games without him (vs 5.3 avg), 33 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5037871",
-    "playerName": "Dylan Harper",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5104157",
-        "playerName": "Victor Wembanyama",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Harper sits: Victor Wembanyama 32.3 pts/game, 32 min"
-      },
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Harper sits: Stephon Castle 17.2 pts/game, 31 min"
-      },
-      {
-        "playerId": "4395630",
-        "playerName": "Devin Vassell",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Harper sits: Devin Vassell 12.1 pts/game, 31 min"
       }
     ]
   },
@@ -197,8 +180,45 @@
         "playerId": "4395630",
         "playerName": "Devin Vassell",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.11,
         "evidence": "If Wembanyama sits: Devin Vassell 12.1 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5037871",
+    "playerName": "Dylan Harper",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Harper sits: Victor Wembanyama 32.3 pts/game, 32 min"
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If Harper sits: Stephon Castle 17.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.11,
+        "evidence": "If Harper sits: Devin Vassell 12.1 pts/game, 31 min"
       }
     ]
   },
@@ -223,6 +243,8 @@
         "playerId": "3064440",
         "playerName": "Zach LaVine",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "If Murray sits: Zach LaVine 20.3 pts/game, 33 min"
       },
@@ -230,6 +252,8 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.13,
         "evidence": "If Murray sits: De'Andre Hunter 15.0 pts/game, 34 min"
       }
