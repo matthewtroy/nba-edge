@@ -754,31 +754,54 @@ export function applySharedBeneficiaryReasonsToPicks(input: {
         (p) => p.playerId === ev.beneficiaryId && isCountingStatMarket(p.market)
       );
       for (const leg of legs) {
-        if (!leg.reasons.some((r) => (typeof r === "string" ? r : r.text) === ev.headlineLine)) {
-          leg.reasons = [
-            { type: "injury" as const, text: ev.headlineLine },
-            ...(leg.reasons ?? []),
-          ].slice(0, 5);
-        }
-        if (
-          !leg.reasonLine ||
-          !/\bout\s*→/i.test(leg.reasonLine) ||
-          absenceReasonIsWeaker(leg.reasonLine, ev.headlineLine)
-        ) {
-          leg.reasonLine = ev.headlineLine;
-        }
-        if (ev.roleChange) continue;
-        const tag = playTagForMarket(leg.market);
-        if (
-          tag &&
-          marketMatchesEvidence(leg.market, ev) &&
-          ev.sampleGames >= SPLIT_BENEFICIARY_MIN_SAMPLE &&
-          !(leg.tags ?? []).some((t) => t.startsWith("playbook:R"))
-        ) {
-          leg.tags = [...(leg.tags ?? []), tag];
-        }
+        stampBeneficiaryHeadlineOnLeg(leg, ev.headlineLine, ev);
       }
     }
+  }
+}
+
+function stampBeneficiaryHeadlineOnLeg(
+  leg: PickLeg,
+  headlineLine: string,
+  ev: Pick<
+    SharedBeneficiaryEvidence,
+  | "headlineLine"
+    | "roleChange"
+    | "sampleGames"
+    | "markets"
+    | "beneficiaryId"
+    | "beneficiaryName"
+    | "absentIds"
+    | "absentLabel"
+    | "without"
+    | "withBaseline"
+    | "compactLine"
+    | "rankingStat"
+    | "rankRelativeLift"
+  >
+): void {
+  if (!leg.reasons.some((r) => (typeof r === "string" ? r : r.text) === headlineLine)) {
+    leg.reasons = [
+      { type: "injury" as const, text: headlineLine },
+      ...(leg.reasons ?? []),
+    ].slice(0, 5);
+  }
+  if (
+    !leg.reasonLine ||
+    !/\bout\s*→/i.test(leg.reasonLine) ||
+    absenceReasonIsWeaker(leg.reasonLine, headlineLine)
+  ) {
+    leg.reasonLine = headlineLine;
+  }
+  if (ev.roleChange) return;
+  const tag = playTagForMarket(leg.market);
+  if (
+    tag &&
+    marketMatchesEvidence(leg.market, ev as SharedBeneficiaryEvidence) &&
+    ev.sampleGames >= SPLIT_BENEFICIARY_MIN_SAMPLE &&
+    !(leg.tags ?? []).some((t) => t.startsWith("playbook:R"))
+  ) {
+    leg.tags = [...(leg.tags ?? []), tag];
   }
 }
 

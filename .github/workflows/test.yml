@@ -25,6 +25,8 @@ jobs:
       - run: npm run typecheck:app
       - run: npm run typecheck:tests
       - run: npm test
+      - name: Golden slate regression (2026-12-11)
+        run: npx tsx scripts/golden-slate.ts
       - name: Fetch data branch for secret scan
         run: git fetch origin data || true
       - run: npm run check:secrets

@@ -22,6 +22,7 @@
     "typecheck:app": "tsc -p tsconfig.app.json --noEmit",
     "typecheck:tests": "tsc -p tsconfig.tests.json --noEmit",
     "test": "vitest run",
+    "golden-slate": "tsx scripts/golden-slate.ts",
     "screenshots:leg-sheet": "npm run build && tsx scripts/capture-leg-sheet-screenshots.ts",
     "screenshots:picks": "npm run build && tsx scripts/capture-picks-screenshots.ts",
     "screenshots:run44": "npm run build && tsx scripts/capture-run44-screenshots.ts",

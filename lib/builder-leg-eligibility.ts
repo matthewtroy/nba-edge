@@ -22,6 +22,7 @@ import {
 import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
+import { legL10BandClampDriven } from "./l10-band-clamp.js";
 
 export type BuilderLegStrengthContext = {
   injuries?: InjuryEntry[];
@@ -95,6 +96,7 @@ export function qualifiesCardBuilderLeg(
   input?: BuilderLegStrengthContext,
   opts?: { priceVsFair?: boolean }
 ): boolean {
+  if (legL10BandClampDriven(leg)) return false;
   if (!playbookPlayFromLeg(leg) && !(leg.tags ?? []).includes(R1_RATE_TAG)) return false;
   if ((leg.tags ?? []).includes(R1_RATE_TAG)) {
     if (builderLegHasAntiBet(leg)) return false;
