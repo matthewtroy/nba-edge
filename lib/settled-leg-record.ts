@@ -43,7 +43,8 @@ export function settledLegAngleKey(leg: PickLeg): SettledLegAngleKey {
 export function settledLegRecordFromGraded(
   graded: GradedProjectionLeg,
   pick: PickLeg | undefined,
-  recordedAt = new Date().toISOString()
+  recordedAt = new Date().toISOString(),
+  opts?: { rungBucket?: RungBucket }
 ): SettledLegRecord | null {
   const label = resultLabel(graded.result);
   if (!label) return null;
@@ -74,7 +75,7 @@ export function settledLegRecordFromGraded(
     line: graded.line,
     probability: graded.probability,
     modelProbability: leg.modelProbability ?? graded.probability,
-    rungBucket: rungBucketForLeg(leg),
+    rungBucket: opts?.rungBucket ?? rungBucketForLeg(leg),
     angle: settledLegAngleKey(leg),
     result: label,
     actualValue: graded.actualValue,

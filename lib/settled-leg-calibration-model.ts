@@ -22,6 +22,9 @@ export function settledLegCalibrationForModel(repoRoot?: string): CalibrationLat
   if (cached !== undefined && cachedRoot === base) return cached;
   cachedRoot = base;
   cached = readCalibrationLatestFile(base);
+  if (cached?.disabledReason) {
+    console.warn(`settled-leg calibration: ${cached.disabledReason}`);
+  }
   return cached;
 }
 

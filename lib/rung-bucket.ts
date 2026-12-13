@@ -1,5 +1,8 @@
 import type { Market, PickLeg } from "./types.js";
 import { coalescePts } from "./types.js";
+import { buildCatalogMarketIndex } from "./catalog-index.js";
+import { siblingRungs } from "./leg-rungs.js";
+import { mainLineRungIndex } from "./playbook/near-line-card-rung-limits.js";
 
 /** Standard milestone rungs (keep in sync with `lib/pricing.ts` RUNGS). */
 export const PRICING_RUNGS: Record<string, number[]> = {
@@ -63,6 +66,28 @@ export function rungBucketForLeg(leg: PickLeg): RungBucket {
   if (dist === 1) return "+1";
   if (dist === 2) return "+2";
   return "+3+";
+}
+
+function rungBucketFromDistance(dist: number): RungBucket {
+  if (dist <= 0) return "<=0";
+  if (dist === 1) return "+1";
+  if (dist === 2) return "+2";
+  return "+3+";
+}
+
+/** Rung bucket from main catalog line nearest ~$1.90 (falls back to season anchor). */
+export function rungBucketForLegMainLine(leg: PickLeg, catalog: PickLeg[]): RungBucket {
+  const rungs = siblingRungs(catalog, leg);
+  if (rungs.length < 2) return rungBucketForLeg(leg);
+  const index = buildCatalogMarketIndex(catalog);
+  const bookie =
+    leg.bestBookie ?? Object.keys(leg.bookiePrices ?? {}).find((b) => leg.bookiePrices![b]! > 1);
+  if (!bookie) return rungBucketForLeg(leg);
+  const mainIdx = mainLineRungIndex(rungs, bookie, catalog, index);
+  if (mainIdx == null) return rungBucketForLeg(leg);
+  const legIdx = rungs.findIndex((r) => r.id === leg.id);
+  if (legIdx < 0) return rungBucketForLeg(leg);
+  return rungBucketFromDistance(legIdx - mainIdx);
 }
 
 export function statAtLineFromLogs(

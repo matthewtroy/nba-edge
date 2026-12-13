@@ -78,7 +78,8 @@ function calibrateModelProbability(
   market: Market,
   legCtx: Pick<PickLeg, "market" | "line" | "seasonAvg" | "tags" | "reasons" | "playerId" | "team" | "opponent">
 ): number {
-  if (settledLegCalibrationForModel()?.cells?.length) {
+  const settledCal = settledLegCalibrationForModel();
+  if (settledCal?.cells?.length && !settledCal.disabledReason) {
     return applySettledLegModelCalibration(modelP, market, legCtx);
   }
   return applyMarketPlattCalibration(modelP, market);

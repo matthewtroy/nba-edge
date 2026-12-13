@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SettledLegRecord } from "../lib/settled-leg-record";
 import {
   SETTLED_CALIBRATION_CAP_PP,
+  SETTLED_CALIBRATION_MIN_LEGS,
   SETTLED_CELL_MIN_N,
   applySettledLegCellCalibration,
   calibrationDeltaPp,
@@ -38,9 +39,28 @@ function synthLeg(
 
 describe("settled-leg calibration", () => {
   it("fits synthetic overrated cell and shrinks high model p", () => {
+    const dates = [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-28",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+    ];
     const legs: SettledLegRecord[] = [];
     for (let i = 0; i < SETTLED_CELL_MIN_N + 20; i++) {
-      legs.push(synthLeg(i, 0.82, i % 5 === 0));
+      legs.push(
+        synthLeg(i, 0.82, i % 5 === 0, { slateDate: dates[i % dates.length]! })
+      );
+    }
+    for (let i = 0; i < SETTLED_CALIBRATION_MIN_LEGS; i++) {
+      legs.push(
+        synthLeg(5000 + i, 0.55, i % 3 === 0, {
+          slateDate: dates[i % dates.length]!,
+          rungBucket: "<=0",
+        })
+      );
     }
     const cal = fitSettledLegCalibration(legs);
     const cell = cal.cells.find(
@@ -52,13 +72,49 @@ describe("settled-leg calibration", () => {
     expect(adjusted).toBeLessThan(0.82);
   });
 
+  it("noop fit when pool below global leg/slate gates", () => {
+    const legs: SettledLegRecord[] = [];
+    for (let i = 0; i < 100; i++) {
+      legs.push(synthLeg(i, 0.7, i % 2 === 0, { slateDate: "2026-11-28" }));
+    }
+    const cal = fitSettledLegCalibration(legs);
+    expect(cal.disabledReason).toMatch(/noop/);
+    expect(cal.cells).toHaveLength(0);
+    expect(applySettledLegCellCalibration(0.7, "reb", "+1", "plain", cal)).toBe(0.7);
+    expect(cal.legCount).toBeLessThan(SETTLED_CALIBRATION_MIN_LEGS);
+  });
+
   it("falls back to parent when cell n < 150", () => {
     const legs: SettledLegRecord[] = [];
     for (let i = 0; i < 40; i++) {
       legs.push(synthLeg(i, 0.7, i % 3 === 0, { rungBucket: "+3+", angle: "angle" }));
     }
+    const dates = [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-28",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+    ];
     for (let i = 0; i < SETTLED_CELL_MIN_N + 10; i++) {
-      legs.push(synthLeg(100 + i, 0.68, i % 4 === 0, { rungBucket: "<=0", angle: "plain" }));
+      legs.push(
+        synthLeg(100 + i, 0.68, i % 4 === 0, {
+          rungBucket: "<=0",
+          angle: "plain",
+          slateDate: dates[i % dates.length]!,
+        })
+      );
+    }
+    for (let i = 0; i < SETTLED_CALIBRATION_MIN_LEGS; i++) {
+      legs.push(
+        synthLeg(1000 + i, 0.55, i % 3 === 0, {
+          rungBucket: "<=0",
+          angle: "plain",
+          slateDate: dates[i % dates.length]!,
+        })
+      );
     }
     const cal = fitSettledLegCalibration(legs);
     const sparse = cal.cells.find(

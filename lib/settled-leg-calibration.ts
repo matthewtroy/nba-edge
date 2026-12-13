@@ -7,6 +7,9 @@ import { fitPlattLogisticMle } from "./market-platt-calibration.js";
 
 export const SETTLED_CELL_MIN_N = 150;
 export const SETTLED_CALIBRATION_CAP_PP = 12;
+export const SETTLED_CALIBRATION_MIN_LEGS = 5000;
+export const SETTLED_CALIBRATION_MIN_SLATE_DATES = 7;
+export const SETTLED_PARENT_MIN_SLATE_DATES = 5;
 const SHRINK_DENOM = 800;
 
 export type SettledLegCellId = {
@@ -35,12 +38,21 @@ export type SettledLegCalibrationTableRow = {
   avgActual: number;
   gapPp: number;
   adjustPp: number;
+  /** Alias for avgActual — settled hit rate in cell. */
+  hitRate: number;
+  /** Alias for avgPredicted — mean model p in cell. */
+  meanModelP: number;
+  /** Alias for adjustPp — capped calibration shift at cell mid. */
+  adjustmentPp: number;
   source: "cell" | "parent";
 };
 
 export type CalibrationLatestFile = {
   fittedAt: string;
   legCount: number;
+  slateDateCount?: number;
+  /** When set, pricing must not apply cell calibration (insufficient pool). */
+  disabledReason?: string;
   minCellN: number;
   capPp: number;
   cells: SettledLegCellFit[];
@@ -102,6 +114,17 @@ function fitRaw(rows: SettledLegRecord[]): RawFit | null {
   return { intercept: mle.intercept, slope: mle.slope, n: usable.length };
 }
 
+export function distinctSettledSlateDates(legs: SettledLegRecord[]): number {
+  return new Set(legs.map((l) => l.slateDate)).size;
+}
+
+function parentPoolEligible(rows: SettledLegRecord[]): boolean {
+  return (
+    rows.length >= SETTLED_CELL_MIN_N &&
+    distinctSettledSlateDates(rows) >= SETTLED_PARENT_MIN_SLATE_DATES
+  );
+}
+
 function rowsForCell(legs: SettledLegRecord[], id: SettledLegCellId): SettledLegRecord[] {
   return legs.filter(
     (r) =>
@@ -152,7 +175,7 @@ function buildCellFit(
   const summary = summarizeCell(direct);
   const raw = fitRaw(direct);
 
-  if (raw && direct.length >= SETTLED_CELL_MIN_N) {
+  if (raw && parentPoolEligible(direct)) {
     const shrink = direct.length / (direct.length + SHRINK_DENOM);
     return {
       ...id,
@@ -166,6 +189,8 @@ function buildCellFit(
   }
 
   for (const parentId of parentCandidates(id)) {
+    const parentRows = rowsForCell(legs, parentId);
+    if (!parentPoolEligible(parentRows)) continue;
     const pKey = cellKey(parentId);
     let parent = resolved.get(pKey);
     if (!parent) {
@@ -187,7 +212,7 @@ function buildCellFit(
 
   const marketRows = legs.filter((r) => r.market === id.market && labelHit(r) != null);
   const mRaw = fitRaw(marketRows);
-  if (!mRaw || marketRows.length < SETTLED_CELL_MIN_N) return null;
+  if (!mRaw || !parentPoolEligible(marketRows)) return null;
   const shrink = (marketRows.length / (marketRows.length + SHRINK_DENOM)) * 0.65;
   return {
     ...id,
@@ -200,8 +225,33 @@ function buildCellFit(
   };
 }
 
+function emptyCalibrationFile(
+  usable: SettledLegRecord[],
+  disabledReason: string
+): CalibrationLatestFile {
+  return {
+    fittedAt: new Date().toISOString(),
+    legCount: usable.length,
+    slateDateCount: distinctSettledSlateDates(usable),
+    disabledReason,
+    minCellN: SETTLED_CELL_MIN_N,
+    capPp: SETTLED_CALIBRATION_CAP_PP,
+    cells: [],
+    table: [],
+  };
+}
+
 export function fitSettledLegCalibration(legs: SettledLegRecord[]): CalibrationLatestFile {
   const usable = legs.filter((r) => labelHit(r) != null);
+  const slateDateCount = distinctSettledSlateDates(usable);
+  if (
+    usable.length < SETTLED_CALIBRATION_MIN_LEGS ||
+    slateDateCount < SETTLED_CALIBRATION_MIN_SLATE_DATES
+  ) {
+    const reason = `calibration noop: need >=${SETTLED_CALIBRATION_MIN_LEGS} legs and >=${SETTLED_CALIBRATION_MIN_SLATE_DATES} slate dates (have ${usable.length} legs, ${slateDateCount} dates)`;
+    console.warn(reason);
+    return emptyCalibrationFile(usable, reason);
+  }
   const resolved = new Map<string, SettledLegCellFit>();
   const cells: SettledLegCellFit[] = [];
 
@@ -217,21 +267,28 @@ export function fitSettledLegCalibration(legs: SettledLegRecord[]): CalibrationL
     }
   }
 
-  const table: SettledLegCalibrationTableRow[] = cells.map((c) => ({
-    market: c.market,
-    rungBucket: c.rungBucket,
-    angle: c.angle,
-    n: c.n,
-    avgPredicted: c.avgPredicted,
-    avgActual: c.avgActual,
-    gapPp: c.gapPp,
-    adjustPp: Math.round(calibrationDeltaPp(c, c.avgPredicted) * 10) / 10,
-    source: c.source,
-  }));
+  const table: SettledLegCalibrationTableRow[] = cells.map((c) => {
+    const adjustPp = Math.round(calibrationDeltaPp(c, c.avgPredicted) * 10) / 10;
+    return {
+      market: c.market,
+      rungBucket: c.rungBucket,
+      angle: c.angle,
+      n: c.n,
+      avgPredicted: c.avgPredicted,
+      avgActual: c.avgActual,
+      gapPp: c.gapPp,
+      adjustPp,
+      hitRate: c.avgActual,
+      meanModelP: c.avgPredicted,
+      adjustmentPp: adjustPp,
+      source: c.source,
+    };
+  });
 
   return {
     fittedAt: new Date().toISOString(),
     legCount: usable.length,
+    slateDateCount,
     minCellN: SETTLED_CELL_MIN_N,
     capPp: SETTLED_CALIBRATION_CAP_PP,
     cells,
@@ -257,7 +314,7 @@ export function applySettledLegCellCalibration(
   angle: SettledLegAngleKey,
   file: CalibrationLatestFile | null | undefined
 ): number {
-  if (!file?.cells?.length || modelP <= 0 || modelP >= 1) return modelP;
+  if (file?.disabledReason || !file?.cells?.length || modelP <= 0 || modelP >= 1) return modelP;
   const tryIds: SettledLegCellId[] = [
     { market, rungBucket, angle },
     ...(angle === "angle"
