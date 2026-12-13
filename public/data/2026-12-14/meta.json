@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T23:05:31.804Z",
+  "lastUpdated": "2026-12-13T05:05:50.309Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,9 +15,9 @@
   "q1ExclusionLog": [
     "Brandon Ingram q1pts 3+: last-10 Q1 0% vs model 24%"
   ],
-  "modelSanityChecked": 130,
-  "modelSanityFailures": 29,
-  "formGuardExcludedCount": 462,
+  "modelSanityChecked": 132,
+  "modelSanityFailures": 28,
+  "formGuardExcludedCount": 511,
   "gameOddsPriceAge": {
     "401910098": "Prices from 4:33 pm",
     "401910099": "Prices from 4:33 pm",
@@ -28,40 +28,40 @@
   },
   "slateTipDate": "2026-12-14",
   "whatChanged": [
-    "Luke Kornet out → Devin Vassell +1.9 pts",
-    "Karlo Matkovic out → DeAndre Jordan +1.8 pts",
+    "De'Aaron Fox out → Victor Wembanyama +2.8 pts",
+    "Keldon Johnson out → Carter Bryant +1.3 pts",
     "Nolan Traore out → Noah Clowney boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_06_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_06_00PM.pdf",
-    "reportTime": "2026-12-12T23:00:00.000Z",
-    "rowsParsed": 106,
-    "rowsMatchedToSlate": 27
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_12_00AM.pdf",
+    "reportTime": "2026-12-13T05:00:00.000Z",
+    "rowsParsed": 56,
+    "rowsMatchedToSlate": 52
   },
   "pricedLegCounts": {
     "reb": {
-      "total": 403,
+      "total": 406,
       "priced": 0
     },
     "pts": {
-      "total": 476,
+      "total": 506,
       "priced": 0
     },
     "ast": {
-      "total": 210,
+      "total": 237,
       "priced": 0
     },
     "3pm": {
-      "total": 364,
+      "total": 361,
       "priced": 0
     },
     "q1reb": {
-      "total": 79,
+      "total": 74,
       "priced": 0
     },
     "dd": {
-      "total": 45,
+      "total": 41,
       "priced": 0
     },
     "td": {
@@ -70,13 +70,13 @@
     }
   },
   "spotCheck": {
-    "ranAt": "2026-12-12T23:05:31.934Z",
+    "ranAt": "2026-12-13T05:05:50.491Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 21→21 min (Δ+0.9)"
+        "why": "Derik Queen (Zion out) minutes Δup: 21→22 min (Δ+1.0)"
       },
       "det_orl_duren": {
         "pass": true,
@@ -84,7 +84,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.6 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
