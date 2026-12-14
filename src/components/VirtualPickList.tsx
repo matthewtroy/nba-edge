@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-/** Match PickLegRow grid + padding — keep virtual spacer math stable. */
-export const PICK_ROW_HEIGHT_PX = 92;
+/** Stable virtual spacer — tall enough for reason lines; Prefer render-all when possible. */
+export const PICK_ROW_HEIGHT_PX = 200;
 const OVERSCAN = 6;
 /** Below this count, render every row (avoids iOS Safari jump on spacer churn). */
-const RENDER_ALL_MAX = 300;
+const RENDER_ALL_MAX = 500;
 
 interface Props<T> {
   items: T[];

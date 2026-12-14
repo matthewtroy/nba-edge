@@ -8,7 +8,8 @@ describe("VirtualPickList mobile scroll", () => {
       path.join(process.cwd(), "src/components/VirtualPickList.tsx"),
       "utf8"
     );
-    expect(src).toMatch(/RENDER_ALL_MAX\s*=\s*300/);
+    expect(src).toMatch(/RENDER_ALL_MAX\s*=\s*500/);
+    expect(src).toMatch(/PICK_ROW_HEIGHT_PX\s*=\s*200/);
     expect(src).toMatch(/passive:\s*true/);
     expect(src).toMatch(/requestAnimationFrame/);
     expect(src).toMatch(/PICK_ROW_HEIGHT_PX/);
