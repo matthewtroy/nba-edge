@@ -82,39 +82,6 @@
     ]
   },
   {
-    "playerId": "3078576",
-    "playerName": "Derrick White",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.08,
-        "evidence": "If White sits: Jayson Tatum 26.8 pts/game, 35 min"
-      },
-      {
-        "playerId": "4065804",
-        "playerName": "Sam Hauser",
-        "rung": "pts 5+",
-        "fair": 1.59,
-        "evidence": "If White sits: Sam Hauser 7.6 pts/game, 21 min"
-      },
-      {
-        "playerId": "4593841",
-        "playerName": "Baylor Scheierman",
-        "rung": "pts 5+",
-        "fair": 1.61,
-        "evidence": "If White sits: Baylor Scheierman 6.3 pts/game, 19 min"
-      }
-    ]
-  },
-  {
     "playerId": "4065648",
     "playerName": "Jayson Tatum",
     "teamId": "2",
@@ -148,6 +115,58 @@
     ]
   },
   {
+    "playerId": "3078576",
+    "playerName": "Derrick White",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
+        "rung": "pts 5+",
+        "fair": 1.08,
+        "evidence": "If White sits: Jayson Tatum 26.8 pts/game, 35 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.59,
+        "evidence": "If White sits: Sam Hauser 7.6 pts/game, 21 min"
+      },
+      {
+        "playerId": "4593841",
+        "playerName": "Baylor Scheierman",
+        "rung": "pts 5+",
+        "fair": 1.61,
+        "evidence": "If White sits: Baylor Scheierman 6.3 pts/game, 19 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433134",
+    "playerName": "Scottie Barnes",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.3 avg), 30 min"
+      }
+    ]
+  },
+  {
     "playerId": "4395625",
     "playerName": "RJ Barrett",
     "teamId": "28",
@@ -170,25 +189,6 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "Barrett out → Quickley 9.7 ast in 7 games without him (vs 6.5 avg), 34 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4433134",
-    "playerName": "Scottie Barnes",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.3 avg), 30 min"
       }
     ]
   },
