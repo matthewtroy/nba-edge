@@ -27,6 +27,7 @@ import { useLiveTracking } from "./hooks/useLiveTracking";
 import { officialLiveTrackingInputs } from "@lib/official-live-tracking";
 import { useInjuriesTabUnseen } from "./hooks/useInjuriesTabUnseen";
 import { q1ProductSurfacesEnabled } from "@lib/q1-game-log-data";
+import { overlayPlayerDetailOnLeg } from "@lib/picks-viewer-bundle";
 
 type Tab = "today" | "picks" | "games" | "injuries" | "results";
 
@@ -104,6 +105,13 @@ export default function App() {
       injuriesTabOpen: tab === "injuries",
     });
   const [leg, setLeg] = useState<PickLeg | null>(null);
+  const legForSheet = useMemo(
+    () =>
+      leg && data.pickPlayers
+        ? overlayPlayerDetailOnLeg(leg, data.pickPlayers)
+        : leg,
+    [leg, data.pickPlayers]
+  );
   const [legOpenContext, setLegOpenContext] = useState<LegSheetOpenContext | undefined>();
   const openLeg: LegTapHandler = (next, ctx) => {
     setLeg(next);
@@ -297,7 +305,7 @@ export default function App() {
         userId={auth.user?.id}
       />
       <LegSheet
-        leg={leg}
+        leg={legForSheet}
         picks={data.picks}
         slate={data.slate}
         injuries={badgeInjuries}

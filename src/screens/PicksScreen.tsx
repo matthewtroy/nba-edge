@@ -4,6 +4,7 @@ import type { LiveTrackingState } from "../hooks/useLiveTracking";
 import type { PickLeg, Market } from "@lib/types";
 import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { PickLegRow } from "../components/PickLegRow";
+import { VirtualPickList } from "../components/VirtualPickList";
 import { DateSwitcher } from "../components/DateSwitcher";
 import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
 import {
@@ -284,30 +285,33 @@ export function PicksScreen({
           className={`${ui.card} overflow-hidden ${ui.legRowsStack} !p-0 !pt-0`}
           data-testid="picks-leg-list"
         >
-          {legs.map((leg) => {
-            const liveView = liveTracking.legViews.get(leg.id);
-            const board = liveTracking.snapshot?.games.find(
-              (g) => g.gameId === leg.gameId
-            );
-            const trackPlaceholder =
-              !liveView && board != null && board.phase !== "scheduled";
-            return (
-              <PickLegRow
-                key={leg.id}
-                leg={leg}
-                injuries={badgeInjuries}
-                slate={data.slate}
-                myBookie={myBookie}
-                onTap={onLegTap}
-                liveView={liveView}
-                liveBoard={board}
-                trackPlaceholder={trackPlaceholder}
-                reasonsAtTip={reasonsAtTip}
-                legReasonInjuryOpts={legReasonInjuryOpts}
-                pricesPending={awaitingPrices}
-              />
-            );
-          })}
+          <VirtualPickList
+            items={legs}
+            getKey={(leg) => leg.id}
+            renderRow={(leg) => {
+              const liveView = liveTracking.legViews.get(leg.id);
+              const board = liveTracking.snapshot?.games.find(
+                (g) => g.gameId === leg.gameId
+              );
+              const trackPlaceholder =
+                !liveView && board != null && board.phase !== "scheduled";
+              return (
+                <PickLegRow
+                  leg={leg}
+                  injuries={badgeInjuries}
+                  slate={data.slate}
+                  myBookie={myBookie}
+                  onTap={onLegTap}
+                  liveView={liveView}
+                  liveBoard={board}
+                  trackPlaceholder={trackPlaceholder}
+                  reasonsAtTip={reasonsAtTip}
+                  legReasonInjuryOpts={legReasonInjuryOpts}
+                  pricesPending={awaitingPrices}
+                />
+              );
+            }}
+          />
         </section>
       )}
         </>

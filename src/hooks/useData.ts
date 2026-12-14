@@ -38,6 +38,18 @@ import {
   fetchLiveNewsEventsForSlate,
 } from "@lib/live-data-source";
 import type { NewsEvent } from "@lib/news-events";
+import {
+  hydratePickIndex,
+  type PickIndexLeg,
+  type PicksPlayersFile,
+} from "@lib/picks-viewer-bundle";
+import {
+  mergeResultsViewerFiles,
+  type ResultsDetailsJson,
+  type ResultsSummaryJson,
+} from "@lib/results-viewer-bundle";
+import { fetchDataJsonCached } from "../lib/data-json-cache";
+import { readSlateBundleCache, writeSlateBundleCache } from "../lib/slate-bundle-cache";
 
 export interface DataBundle {
   index: DataIndexFile | null;
@@ -68,6 +80,8 @@ export interface DataBundle {
   prePublishAudit?: PrePublishAuditReport | null;
   newsEvents?: NewsEvent[];
   injuriesFromDataBranch?: boolean;
+  pickPlayers?: PicksPlayersFile | null;
+  resultsDetailsLoaded?: boolean;
 }
 
 function parseMultisJson(raw: unknown): { bets: MultiBet[]; notBuilt: MultiNotBuilt[] } {
@@ -158,6 +172,19 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           dateKey || "bootstrap"
         );
         const v = meta.lastUpdated || "0";
+        const cachedHit = dateKey
+          ? readSlateBundleCache(dateKey, v, includeAdminExtras)
+          : null;
+        if (cachedHit && !cancelled) {
+          setState({
+            ...cachedHit,
+            index,
+            selectedDate: dateKey ?? "",
+            loading: false,
+            resultsDetailsLoaded: cachedHit.resultsDetailsLoaded ?? true,
+          });
+          return;
+        }
         const liveInjuries =
           dateKey != null && dateKey.length > 0
             ? await fetchLiveInjuriesForSlate(dateKey)
@@ -166,33 +193,63 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
           dateKey != null && dateKey.length > 0
             ? await fetchLiveNewsEventsForSlate(dateKey)
             : null;
+        const fetchCached = <T,>(file: string, ver: string): Promise<T> =>
+          fetchDataJsonCached<T>(fetchDataJson, file, ver);
+
+        const playersLoad = fetchCached<PicksPlayersFile>(`${prefix}players.json`, v).catch(
+          () => null
+        );
         const [
           slate,
           bundledInjuries,
-          picks,
+          picksIndexOrNull,
+          picksLegacyOrNull,
           multisRaw,
           history,
           injuryStatusHistory,
           gameLogCache,
         ] = await Promise.all([
-          fetchDataJson<SlateGame[]>(`${prefix}slate.json`, v),
-          fetchDataJson<InjuryEntry[]>(`${prefix}injuries.json`, v),
-          fetchDataJson<PickLeg[]>(`${prefix}picks.json`, v),
-          fetchDataJson<unknown>(`${prefix}multis.json`, v),
-          fetchDataJson<HistoryJson>("history.json", v),
-          fetchDataJson<InjuryStatusHistoryFile>(INJURY_STATUS_HISTORY_FILE, v).catch(
+          fetchCached<SlateGame[]>(`${prefix}slate.json`, v),
+          fetchCached<InjuryEntry[]>(`${prefix}injuries.json`, v),
+          fetchCached<PickIndexLeg[]>(`${prefix}picks-index.json`, v).catch(() => null),
+          fetchCached<PickLeg[]>(`${prefix}picks.json`, v).catch(() => null),
+          fetchCached<unknown>(`${prefix}multis.json`, v),
+          fetchCached<HistoryJson>("history.json", v),
+          fetchCached<InjuryStatusHistoryFile>(INJURY_STATUS_HISTORY_FILE, v).catch(
             () => null
           ),
-          fetchDataJson<GameLogCacheFile>("game-log-cache.json", v).catch(() => null),
+          fetchCached<GameLogCacheFile>("game-log-cache.json", v).catch(() => null),
         ]);
+        let picks: PickLeg[];
+        let pickPlayers: PicksPlayersFile | null = null;
+        let picksIndexRows: PickIndexLeg[] | null = null;
+        if (
+          picksIndexOrNull != null &&
+          (picksIndexOrNull.length > 0 || picksLegacyOrNull == null)
+        ) {
+          picksIndexRows = picksIndexOrNull;
+          picks = hydratePickIndex(picksIndexOrNull, null);
+        } else if (picksLegacyOrNull) {
+          picks = picksLegacyOrNull;
+        } else {
+          throw new DataLoadError("missing");
+        }
         const injuries = liveInjuries ?? bundledInjuries;
         const injuriesFromDataBranch = liveInjuries != null;
         const newsEvents = liveNews ?? undefined;
         let results: ResultsJson | null = null;
+        let resultsDetailsLoaded = false;
+        let resultsSummary: ResultsSummaryJson | null = null;
         try {
-          results = await fetchDataJson<ResultsJson>("results.json", v);
+          resultsSummary = await fetchCached<ResultsSummaryJson>("results-summary.json", v);
+          results = mergeResultsViewerFiles(resultsSummary, null) as ResultsJson;
         } catch {
-          results = null;
+          try {
+            results = await fetchCached<ResultsJson>("results.json", v);
+            resultsDetailsLoaded = true;
+          } catch {
+            results = null;
+          }
         }
         let betScorecard: BetScorecard | null = null;
         try {
@@ -334,8 +391,78 @@ export function useData(selectedDate: string, includeAdminExtras = false): DataB
             prePublishAudit,
             newsEvents,
             injuriesFromDataBranch,
+            pickPlayers,
+            resultsDetailsLoaded,
             loading: false,
           });
+          writeSlateBundleCache(date, v, includeAdminExtras, {
+            slate: slateOut,
+            injuries: injuriesOut,
+            picks: picksOut,
+            multis: multisOut,
+            multisNotBuilt: notBuilt,
+            officialCard,
+            meta,
+            history,
+            injuryStatusHistory,
+            results,
+            betScorecard,
+            breakingAngles,
+            beforeTheNews,
+            clvStore,
+            sweepMeta,
+            scoutMeta,
+            gameLogCache,
+            oddsCacheCreditsRemaining,
+            prePublishAudit,
+            newsEvents,
+            injuriesFromDataBranch,
+            pickPlayers,
+            resultsDetailsLoaded,
+            index,
+          });
+          if (picksIndexRows) {
+            playersLoad.then((players) => {
+              if (cancelled || !players) return;
+              const hydrated = hydratePickIndex(picksIndexRows!, players);
+              setState((s) =>
+                s.selectedDate === date ? { ...s, picks: hydrated, pickPlayers: players } : s
+              );
+              const cached = readSlateBundleCache(date, v, includeAdminExtras);
+              if (cached) {
+                writeSlateBundleCache(date, v, includeAdminExtras, {
+                  ...cached,
+                  picks: hydrated,
+                  pickPlayers: players,
+                });
+              }
+            });
+          }
+          if (resultsSummary && !resultsDetailsLoaded) {
+            fetchCached<ResultsDetailsJson>("results-details.json", v)
+              .then((details) => {
+                if (cancelled) return;
+                const full = mergeResultsViewerFiles(resultsSummary!, details) as ResultsJson;
+                setState((s) => ({
+                  ...s,
+                  results: full,
+                  resultsDetailsLoaded: true,
+                }));
+                const cached = readSlateBundleCache(date, v, includeAdminExtras);
+                if (cached) {
+                  writeSlateBundleCache(date, v, includeAdminExtras, {
+                    ...cached,
+                    results: full,
+                    resultsDetailsLoaded: true,
+                  });
+                }
+              })
+              .catch(() => {
+                if (!cancelled) {
+                  setState((s) => ({ ...s, resultsDetailsLoaded: true }));
+                }
+              });
+          }
         }
       } catch (e) {
         if (!cancelled) {

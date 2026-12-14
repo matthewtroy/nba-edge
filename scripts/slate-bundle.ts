@@ -25,6 +25,7 @@ import { resolveOddsLastPulled } from "../lib/odds-pull-meta.js";
 import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import { countPricedLegsByMarket, coverageAttachWarnings } from "../lib/odds-attach.js";
 import { slateTipDateFromGames } from "../lib/slate-today.js";
+import { buildPicksViewerFiles } from "../lib/picks-viewer-bundle.js";
 import {
   Q1_GAME_LOG_DATA_ADMIN_NOTE,
   Q1_PER_QUARTER_GAME_LOGS_TRUSTED,
@@ -673,6 +674,9 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
     throw new Error(line);
   }
   fs.writeFileSync(path.join(outDir, "picks.json"), JSON.stringify(picksOut, null, 2));
+  const viewer = buildPicksViewerFiles(picksOut);
+  fs.writeFileSync(path.join(outDir, "picks-index.json"), JSON.stringify(viewer.index));
+  fs.writeFileSync(path.join(outDir, "players.json"), JSON.stringify(viewer.players));
   fs.writeFileSync(
     path.join(outDir, "multis.json"),
     JSON.stringify({ bets: multisOut, notBuilt: multisPayload.notBuilt }, null, 2)

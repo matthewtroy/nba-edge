@@ -15,6 +15,7 @@ import { buildResultsSlice } from "../lib/results-aggregate.js";
 import type { OfficialCardFile } from "../lib/official-card-time.js";
 import type { PickLeg } from "../lib/types.js";
 import type { ResultsSlice } from "../lib/results-types.js";
+import { buildResultsViewerFiles } from "../lib/results-viewer-bundle.js";
 import { fetchScoreboard, fetchSummary } from "./fetch/espn.js";
 import { formatYyyymmddInZone, parseBoxscore } from "./espn-parse.js";
 import { gradePickCatalog } from "../lib/graded-leg.js";
@@ -501,6 +502,9 @@ async function main() {
   if (!unchanged) {
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(resultsPath, JSON.stringify(aggregate, null, 2));
+    const viewer = buildResultsViewerFiles(aggregate);
+    fs.writeFileSync(path.join(outDir, "results-summary.json"), JSON.stringify(viewer.summary));
+    fs.writeFileSync(path.join(outDir, "results-details.json"), JSON.stringify(viewer.details));
     const { record } = aggregate.official;
     console.log(
       `settle: bets ${record.bets} · W-${record.won} L-${record.lost} V-${record.void} · ` +

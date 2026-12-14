@@ -7,6 +7,8 @@ import { retentionMinYmd, SLATE_FOLDER_PATTERN } from "./slate-retention.js";
 export const DATA_BRANCH_ROOT_FILES = [
   "history.json",
   "results.json",
+  "results-summary.json",
+  "results-details.json",
   "odds-cache.json",
   "index.json",
   "game-log-cache.json",
@@ -39,6 +41,8 @@ export const DATA_BRANCH_SLATE_DIR_FILES = [
   "slate.json",
   "meta.json",
   "picks.json",
+  "picks-index.json",
+  "players.json",
   "multis.json",
   "injuries.json",
   "odds-coverage.json",
