@@ -2476,7 +2476,7 @@
   "2528210:2027": {
     "playerId": "2528210",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910054",
@@ -2769,7 +2769,7 @@
   "2528210:2026": {
     "playerId": "2528210",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811037",
@@ -3145,7 +3145,7 @@
   "2528210:2025": {
     "playerId": "2528210",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705758",
@@ -15052,8 +15052,44 @@
   "4397077:2027": {
     "playerId": "4397077",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 19,
+        "pts": 5,
+        "reb": 9,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 0,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 26,
+        "pts": 19,
+        "reb": 2,
+        "ast": 4,
+        "threes": 0,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 0,
+        "fta": 6,
+        "turnovers": 3,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 26,
@@ -15339,7 +15375,7 @@
   "4397077:2026": {
     "playerId": "4397077",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810995",
@@ -15443,256 +15479,22 @@
   "3133602:2027": {
     "playerId": "3133602",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909334",
-        "minutes": 28,
-        "pts": 18,
-        "reb": 2,
-        "ast": 0,
-        "threes": 4,
-        "date": "2026-11-28T02:30:00.000+00:00",
+        "gameId": "401910096",
+        "minutes": 18,
+        "pts": 9,
+        "reb": 0,
+        "ast": 1,
+        "threes": 3,
+        "date": "2026-12-13T02:30:00.000+00:00",
         "teamId": "26",
         "opponent": "Denver Nuggets",
         "opponentTeamId": "7",
         "isHome": true,
-        "fga": 12,
-        "fg3a": 8,
-        "fta": 0,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910044",
-        "minutes": 25,
-        "pts": 4,
-        "reb": 3,
-        "ast": 2,
-        "threes": 0,
-        "date": "2026-11-24T03:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": false,
-        "fga": 7,
-        "fg3a": 6,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910033",
-        "minutes": 32,
-        "pts": 39,
-        "reb": 5,
-        "ast": 3,
-        "threes": 10,
-        "date": "2026-11-23T00:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": true,
-        "fga": 23,
-        "fg3a": 15,
-        "fta": 5,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909311",
-        "minutes": 28,
-        "pts": 11,
-        "reb": 7,
-        "ast": 2,
-        "threes": 3,
-        "date": "2026-11-21T02:30:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
         "fga": 6,
-        "fg3a": 4,
-        "fta": 0,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910017",
-        "minutes": 34,
-        "pts": 15,
-        "reb": 3,
-        "ast": 5,
-        "threes": 4,
-        "date": "2026-11-19T03:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": false,
-        "fga": 10,
-        "fg3a": 10,
-        "fta": 4,
-        "turnovers": 4,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910006",
-        "minutes": 33,
-        "pts": 8,
-        "reb": 7,
-        "ast": 5,
-        "threes": 2,
-        "date": "2026-11-18T03:30:00.000+00:00",
-        "teamId": "26",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": false,
-        "fga": 7,
         "fg3a": 5,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909988",
-        "minutes": 21,
-        "pts": 6,
-        "reb": 2,
-        "ast": 3,
-        "threes": 2,
-        "date": "2026-11-15T22:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": true,
-        "fga": 3,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909301",
-        "minutes": 7,
-        "pts": 0,
-        "reb": 1,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-14T01:30:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Houston Rockets",
-        "opponentTeamId": "10",
-        "isHome": false,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909973",
-        "minutes": 20,
-        "pts": 3,
-        "reb": 0,
-        "ast": 2,
-        "threes": 1,
-        "date": "2026-11-12T02:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Orlando Magic",
-        "opponentTeamId": "19",
-        "isHome": true,
-        "fga": 3,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909963",
-        "minutes": 21,
-        "pts": 7,
-        "reb": 2,
-        "ast": 3,
-        "threes": 1,
-        "date": "2026-11-11T02:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Miami Heat",
-        "opponentTeamId": "14",
-        "isHome": true,
-        "fga": 8,
-        "fg3a": 5,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909947",
-        "minutes": 6,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-09T00:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Minnesota Timberwolves",
-        "opponentTeamId": "16",
-        "isHome": false,
-        "fga": 2,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909290",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-07T01:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 3,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909928",
-        "minutes": 17,
-        "pts": 6,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-05T01:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
-        "isHome": false,
-        "fga": 8,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909917",
-        "minutes": 14,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "date": "2026-11-03T01:30:00.000+00:00",
-        "teamId": "26",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": false,
-        "fga": 7,
-        "fg3a": 4,
         "fta": 0,
         "turnovers": 0,
         "source": "espn"
@@ -15781,7 +15583,7 @@
   "4397077:2025": {
     "playerId": "4397077",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705751",
@@ -15975,7 +15777,7 @@
   "3133602:2026": {
     "playerId": "3133602",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810994",
@@ -16115,8 +15917,44 @@
   "4433627:2027": {
     "playerId": "4433627",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 32,
+        "pts": 12,
+        "reb": 2,
+        "ast": 8,
+        "threes": 0,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 12,
+        "fg3a": 4,
+        "fta": 2,
+        "turnovers": 3,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 36,
+        "pts": 26,
+        "reb": 4,
+        "ast": 13,
+        "threes": 4,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 16,
+        "fg3a": 8,
+        "fta": 2,
+        "turnovers": 6,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 36,
@@ -16176,8 +16014,44 @@
   "4065663:2027": {
     "playerId": "4065663",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 14,
+        "pts": 0,
+        "reb": 2,
+        "ast": 3,
+        "threes": 0,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 6,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 2,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 13,
@@ -16237,7 +16111,7 @@
   "3133602:2025": {
     "playerId": "3133602",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705761",
@@ -16352,8 +16226,44 @@
   "5041955:2027": {
     "playerId": "5041955",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 34,
+        "pts": 11,
+        "reb": 1,
+        "ast": 4,
+        "threes": 1,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 14,
+        "fg3a": 7,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 34,
+        "pts": 6,
+        "reb": 5,
+        "ast": 5,
+        "threes": 0,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 0,
+        "fta": 2,
+        "turnovers": 4,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 30,
@@ -16413,7 +16323,7 @@
   "4433627:2026": {
     "playerId": "4433627",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810804",
@@ -16510,7 +16420,7 @@
   "4065663:2026": {
     "playerId": "4065663",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811049",
@@ -16643,8 +16553,44 @@
   "5105839:2027": {
     "playerId": "5105839",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 30,
+        "pts": 35,
+        "reb": 9,
+        "ast": 0,
+        "threes": 6,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 17,
+        "fg3a": 10,
+        "fta": 7,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 24,
+        "pts": 13,
+        "reb": 3,
+        "ast": 3,
+        "threes": 3,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 14,
+        "fg3a": 9,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 34,
@@ -16704,13 +16650,13 @@
   "5041955:2026": {
     "playerId": "5041955",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4433627:2025": {
     "playerId": "4433627",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705761",
@@ -16825,7 +16771,7 @@
   "4065663:2025": {
     "playerId": "4065663",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705753",
@@ -16940,13 +16886,13 @@
   "5041955:2025": {
     "playerId": "5041955",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "5105839:2026": {
     "playerId": "5105839",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811053",
@@ -17043,8 +16989,44 @@
   "4873138:2027": {
     "playerId": "4873138",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 18,
+        "pts": 8,
+        "reb": 3,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 11,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 36,
+        "pts": 14,
+        "reb": 2,
+        "ast": 1,
+        "threes": 2,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 11,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 32,
@@ -17129,7 +17111,7 @@
   "4277961:2027": {
     "playerId": "4277961",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909875",
@@ -17208,7 +17190,7 @@
   "5105839:2025": {
     "playerId": "5105839",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705761",
@@ -17323,7 +17305,7 @@
   "4873138:2026": {
     "playerId": "4873138",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811053",
@@ -17463,7 +17445,7 @@
   "4277961:2026": {
     "playerId": "4277961",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810641",
@@ -17542,8 +17524,44 @@
   "3136193:2027": {
     "playerId": "3136193",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 36,
+        "pts": 22,
+        "reb": 0,
+        "ast": 3,
+        "threes": 1,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 17,
+        "fg3a": 5,
+        "fta": 10,
+        "turnovers": 4,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 39,
+        "pts": 19,
+        "reb": 3,
+        "ast": 7,
+        "threes": 1,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 14,
+        "fg3a": 4,
+        "fta": 9,
+        "turnovers": 2,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 35,
@@ -17603,7 +17621,7 @@
   "4873138:2025": {
     "playerId": "4873138",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4277919:2025": {
@@ -17688,7 +17706,7 @@
   "4277961:2025": {
     "playerId": "4277961",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766463",
@@ -17731,7 +17749,7 @@
   "3136193:2026": {
     "playerId": "3136193",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -17774,8 +17792,44 @@
   "4278402:2027": {
     "playerId": "4278402",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 22,
+        "pts": 10,
+        "reb": 2,
+        "ast": 2,
+        "threes": 2,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 6,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 24,
+        "pts": 14,
+        "reb": 8,
+        "ast": 0,
+        "threes": 2,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 15,
+        "fg3a": 7,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 16,
@@ -17860,8 +17914,44 @@
   "4601023:2027": {
     "playerId": "4601023",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 14,
+        "pts": 2,
+        "reb": 2,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 19,
+        "pts": 3,
+        "reb": 4,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 4,
+        "fg3a": 0,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 19,
@@ -17921,7 +18011,7 @@
   "3136193:2025": {
     "playerId": "3136193",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705748",
@@ -18079,7 +18169,7 @@
   "4278402:2026": {
     "playerId": "4278402",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -18122,7 +18212,7 @@
   "4601023:2026": {
     "playerId": "4601023",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -18165,7 +18255,7 @@
   "3913174:2027": {
     "playerId": "3913174",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401937096",
@@ -18341,7 +18431,7 @@
   "4278402:2025": {
     "playerId": "4278402",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705765",
@@ -18474,7 +18564,7 @@
   "4601023:2025": {
     "playerId": "4601023",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705766",
@@ -18607,7 +18697,7 @@
   "3913174:2026": {
     "playerId": "3913174",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811053",
@@ -18722,8 +18812,44 @@
   "5203685:2027": {
     "playerId": "5203685",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 19,
+        "pts": 0,
+        "reb": 5,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 9,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 7,
+        "fg3a": 0,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 25,
@@ -18783,8 +18909,44 @@
   "3155526:2027": {
     "playerId": "3155526",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 31,
+        "pts": 28,
+        "reb": 4,
+        "ast": 1,
+        "threes": 3,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 19,
+        "fg3a": 6,
+        "fta": 3,
+        "turnovers": 3,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 36,
+        "pts": 33,
+        "reb": 3,
+        "ast": 2,
+        "threes": 5,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 17,
+        "fg3a": 6,
+        "fta": 6,
+        "turnovers": 3,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 36,
@@ -18844,8 +19006,44 @@
   "4278585:2027": {
     "playerId": "4278585",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 27,
+        "pts": 6,
+        "reb": 3,
+        "ast": 8,
+        "threes": 2,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 7,
+        "fg3a": 5,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 27,
+        "pts": 3,
+        "reb": 0,
+        "ast": 3,
+        "threes": 1,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 3,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 32,
@@ -18905,7 +19103,7 @@
   "3913174:2025": {
     "playerId": "3913174",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766459",
@@ -18930,7 +19128,7 @@
   "5203685:2026": {
     "playerId": "5203685",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -18955,7 +19153,7 @@
   "3155526:2026": {
     "playerId": "3155526",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -18998,7 +19196,7 @@
   "4278585:2026": {
     "playerId": "4278585",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -19066,13 +19264,13 @@
   "5203685:2025": {
     "playerId": "5203685",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "3155526:2025": {
     "playerId": "3155526",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705759",
@@ -19133,7 +19331,7 @@
   "4278585:2025": {
     "playerId": "4278585",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705766",
@@ -19399,8 +19597,44 @@
   "4888725:2027": {
     "playerId": "4888725",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 19,
+        "pts": 0,
+        "reb": 2,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 1,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 20,
+        "pts": 5,
+        "reb": 6,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 4,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 19,
@@ -19460,8 +19694,44 @@
   "4066383:2027": {
     "playerId": "4066383",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 29,
+        "pts": 26,
+        "reb": 6,
+        "ast": 2,
+        "threes": 2,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": true,
+        "fga": 11,
+        "fg3a": 3,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937113",
+        "minutes": 25,
+        "pts": 11,
+        "reb": 3,
+        "ast": 2,
+        "threes": 1,
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 12,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937096",
         "minutes": 27,
@@ -19521,60 +19791,42 @@
   "4066336:2027": {
     "playerId": "4066336",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909290",
-        "minutes": 34,
-        "pts": 24,
-        "reb": 8,
-        "ast": 1,
-        "threes": 8,
-        "date": "2026-11-07T01:00:00.000+00:00",
+        "gameId": "401910096",
+        "minutes": 23,
+        "pts": 9,
+        "reb": 4,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-13T02:30:00.000+00:00",
         "teamId": "26",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 20,
-        "fg3a": 15,
-        "fta": 0,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909928",
-        "minutes": 39,
-        "pts": 21,
-        "reb": 10,
-        "ast": 4,
-        "threes": 5,
-        "date": "2026-11-05T01:00:00.000+00:00",
-        "teamId": "26",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
-        "isHome": false,
-        "fga": 15,
-        "fg3a": 12,
-        "fta": 6,
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 11,
+        "fg3a": 6,
+        "fta": 3,
         "turnovers": 3,
         "source": "espn"
       },
       {
-        "gameId": "401909917",
-        "minutes": 31,
-        "pts": 22,
-        "reb": 8,
-        "ast": 3,
-        "threes": 4,
-        "date": "2026-11-03T01:30:00.000+00:00",
+        "gameId": "401937115",
+        "minutes": 29,
+        "pts": 24,
+        "reb": 5,
+        "ast": 0,
+        "threes": 3,
+        "date": "2026-12-11T03:00:00.000+00:00",
         "teamId": "26",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
         "isHome": false,
-        "fga": 16,
+        "fga": 14,
         "fg3a": 7,
-        "fta": 2,
-        "turnovers": 0,
+        "fta": 7,
+        "turnovers": 1,
         "source": "espn"
       }
     ]
@@ -19643,7 +19895,7 @@
   "4888725:2026": {
     "playerId": "4888725",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -19686,7 +19938,7 @@
   "4066383:2026": {
     "playerId": "4066383",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866758",
@@ -19729,7 +19981,7 @@
   "4066336:2026": {
     "playerId": "4066336",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810685",
@@ -19905,7 +20157,7 @@
   "4888725:2025": {
     "playerId": "4888725",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705766",
@@ -20038,7 +20290,7 @@
   "4066383:2025": {
     "playerId": "4066383",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705712",
@@ -20117,7 +20369,7 @@
   "4066336:2025": {
     "playerId": "4066336",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705555",
@@ -23881,7 +24133,7 @@
   "4593034:2027": {
     "playerId": "4593034",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910046",
@@ -24100,7 +24352,7 @@
   "4593034:2026": {
     "playerId": "4593034",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811032",
@@ -24254,7 +24506,7 @@
   "4593034:2025": {
     "playerId": "4593034",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "6478:2027": {
@@ -24646,8 +24898,44 @@
   "3934672:2027": {
     "playerId": "3934672",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910094",
+        "minutes": 37,
+        "pts": 24,
+        "reb": 3,
+        "ast": 6,
+        "threes": 2,
+        "date": "2026-12-13T01:30:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Miami Heat",
+        "opponentTeamId": "14",
+        "isHome": false,
+        "fga": 26,
+        "fg3a": 9,
+        "fta": 7,
+        "turnovers": 3,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937107",
+        "minutes": 37,
+        "pts": 22,
+        "reb": 1,
+        "ast": 5,
+        "threes": 1,
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 21,
+        "fg3a": 5,
+        "fta": 5,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937099",
         "minutes": 38,
@@ -24829,8 +25117,44 @@
   "3914044:2027": {
     "playerId": "3914044",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910094",
+        "minutes": 26,
+        "pts": 3,
+        "reb": 2,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-13T01:30:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Miami Heat",
+        "opponentTeamId": "14",
+        "isHome": false,
+        "fga": 9,
+        "fg3a": 7,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937107",
+        "minutes": 35,
+        "pts": 15,
+        "reb": 7,
+        "ast": 1,
+        "threes": 4,
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 10,
+        "fg3a": 7,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "espn"
+      },
       {
         "gameId": "401937099",
         "minutes": 34,
@@ -25120,7 +25444,7 @@
   "3934672:2026": {
     "playerId": "3934672",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811031",
@@ -25199,7 +25523,7 @@
   "3914044:2026": {
     "playerId": "3914044",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811031",
@@ -25454,7 +25778,7 @@
   "3934672:2025": {
     "playerId": "3934672",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705741",
@@ -25533,7 +25857,7 @@
   "3914044:2025": {
     "playerId": "3914044",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705754",
@@ -25684,8 +26008,44 @@
   "3147657:2027": {
     "playerId": "3147657",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910094",
+        "minutes": 38,
+        "pts": 16,
+        "reb": 7,
+        "ast": 4,
+        "threes": 4,
+        "date": "2026-12-13T01:30:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Miami Heat",
+        "opponentTeamId": "14",
+        "isHome": false,
+        "fga": 11,
+        "fg3a": 9,
+        "fta": 6,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937107",
+        "minutes": 33,
+        "pts": 20,
+        "reb": 4,
+        "ast": 2,
+        "threes": 1,
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 14,
+        "fg3a": 4,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937099",
         "minutes": 31,
@@ -25856,7 +26216,7 @@
   "3147657:2026": {
     "playerId": "3147657",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811045",
@@ -26214,7 +26574,7 @@
   "3147657:2025": {
     "playerId": "3147657",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705754",
@@ -28466,8 +28826,26 @@
   "4431823:2027": {
     "playerId": "4431823",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401937107",
+        "minutes": 30,
+        "pts": 5,
+        "reb": 6,
+        "ast": 0,
+        "threes": 1,
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937099",
         "minutes": 19,
@@ -28527,168 +28905,42 @@
   "4395625:2027": {
     "playerId": "4395625",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401910002",
-        "minutes": 39,
-        "pts": 22,
-        "reb": 5,
+        "gameId": "401910099",
+        "minutes": 29,
+        "pts": 16,
+        "reb": 2,
         "ast": 5,
         "threes": 2,
-        "date": "2026-11-18T00:30:00.000+00:00",
+        "date": "2026-12-13T20:30:00.000+00:00",
         "teamId": "28",
-        "opponent": "New York Knicks",
-        "opponentTeamId": "18",
-        "isHome": true,
-        "fga": 17,
-        "fg3a": 8,
-        "fta": 6,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909990",
-        "minutes": 37,
-        "pts": 14,
-        "reb": 5,
-        "ast": 6,
-        "threes": 0,
-        "date": "2026-11-15T23:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "New York Knicks",
-        "opponentTeamId": "18",
-        "isHome": true,
-        "fga": 11,
-        "fg3a": 3,
-        "fta": 2,
-        "turnovers": 5,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909976",
-        "minutes": 37,
-        "pts": 31,
-        "reb": 14,
-        "ast": 5,
-        "threes": 4,
-        "date": "2026-11-13T00:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "Philadelphia 76ers",
-        "opponentTeamId": "20",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
         "isHome": false,
-        "fga": 20,
-        "fg3a": 7,
-        "fta": 2,
+        "fga": 13,
+        "fg3a": 5,
+        "fta": 6,
         "turnovers": 3,
         "source": "espn"
       },
       {
-        "gameId": "401909968",
-        "minutes": 31,
-        "pts": 12,
-        "reb": 8,
-        "ast": 7,
-        "threes": 0,
-        "date": "2026-11-12T00:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "Boston Celtics",
-        "opponentTeamId": "2",
-        "isHome": true,
-        "fga": 16,
-        "fg3a": 2,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909955",
-        "minutes": 36,
-        "pts": 19,
+        "gameId": "401937112",
+        "minutes": 23,
+        "pts": 17,
         "reb": 3,
-        "ast": 2,
-        "threes": 1,
-        "date": "2026-11-10T00:30:00.000+00:00",
-        "teamId": "28",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": true,
-        "fga": 21,
-        "fg3a": 6,
-        "fta": 9,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909292",
-        "minutes": 37,
-        "pts": 27,
-        "reb": 7,
-        "ast": 4,
-        "threes": 0,
-        "date": "2026-11-07T01:00:00.000+00:00",
+        "ast": 3,
+        "threes": 2,
+        "date": "2026-12-11T01:00:00.000+00:00",
         "teamId": "28",
         "opponent": "Milwaukee Bucks",
         "opponentTeamId": "15",
         "isHome": false,
-        "fga": 21,
-        "fg3a": 4,
-        "fta": 11,
-        "turnovers": 4,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909931",
-        "minutes": 33,
-        "pts": 22,
-        "reb": 5,
-        "ast": 3,
-        "threes": 3,
-        "date": "2026-11-05T02:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "Denver Nuggets",
-        "opponentTeamId": "7",
-        "isHome": false,
-        "fga": 17,
-        "fg3a": 7,
-        "fta": 8,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909920",
-        "minutes": 37,
-        "pts": 26,
-        "reb": 6,
-        "ast": 3,
-        "threes": 2,
-        "date": "2026-11-03T03:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": false,
-        "fga": 19,
-        "fg3a": 6,
-        "fta": 8,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909906",
-        "minutes": 32,
-        "pts": 22,
-        "reb": 10,
-        "ast": 5,
-        "threes": 4,
-        "date": "2026-11-02T02:00:00.000+00:00",
-        "teamId": "28",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": false,
-        "fga": 18,
-        "fg3a": 9,
-        "fta": 0,
-        "turnovers": 3,
+        "fga": 13,
+        "fg3a": 5,
+        "fta": 4,
+        "turnovers": 1,
         "source": "espn"
       }
     ]
@@ -28746,7 +28998,7 @@
   "4431823:2026": {
     "playerId": "4431823",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811045",
@@ -28825,7 +29077,7 @@
   "4395625:2026": {
     "playerId": "4395625",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811047",
@@ -29188,7 +29440,7 @@
   "4431823:2025": {
     "playerId": "4431823",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705754",
@@ -29285,7 +29537,7 @@
   "4395625:2025": {
     "playerId": "4395625",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705724",
@@ -35385,7 +35637,7 @@
   "4997538:2027": {
     "playerId": "4997538",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910067",
@@ -35958,7 +36210,7 @@
   "4997538:2026": {
     "playerId": "4997538",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810943",
@@ -36278,276 +36530,60 @@
   "4277813:2027": {
     "playerId": "4277813",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401910058",
-        "minutes": 32,
-        "pts": 2,
-        "reb": 5,
-        "ast": 2,
-        "threes": 0,
-        "date": "2026-11-29T23:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Portland Trail Blazers",
-        "opponentTeamId": "22",
-        "isHome": false,
-        "fga": 7,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909335",
-        "minutes": 34,
-        "pts": 7,
-        "reb": 6,
-        "ast": 3,
-        "threes": 1,
-        "date": "2026-11-28T02:30:00.000+00:00",
-        "teamId": "3",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": false,
-        "fga": 6,
-        "fg3a": 3,
-        "fta": 4,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910042",
-        "minutes": 21,
-        "pts": 7,
-        "reb": 3,
-        "ast": 4,
-        "threes": 1,
-        "date": "2026-11-24T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
-        "fga": 6,
-        "fg3a": 2,
-        "fta": 2,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910027",
-        "minutes": 25,
-        "pts": 2,
-        "reb": 4,
-        "ast": 2,
-        "threes": 0,
-        "date": "2026-11-22T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": false,
-        "fga": 8,
-        "fg3a": 3,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909310",
-        "minutes": 33,
-        "pts": 14,
-        "reb": 2,
-        "ast": 3,
-        "threes": 4,
-        "date": "2026-11-21T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Oklahoma City Thunder",
-        "opponentTeamId": "25",
-        "isHome": false,
-        "fga": 9,
-        "fg3a": 7,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910013",
-        "minutes": 32,
-        "pts": 9,
-        "reb": 1,
-        "ast": 3,
-        "threes": 3,
-        "date": "2026-11-19T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Detroit Pistons",
-        "opponentTeamId": "8",
-        "isHome": true,
-        "fga": 7,
-        "fg3a": 5,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910000",
+        "gameId": "401910103",
         "minutes": 24,
         "pts": 8,
-        "reb": 2,
-        "ast": 3,
-        "threes": 2,
-        "date": "2026-11-17T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Golden State Warriors",
-        "opponentTeamId": "9",
-        "isHome": true,
-        "fga": 11,
-        "fg3a": 6,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909980",
-        "minutes": 27,
-        "pts": 10,
-        "reb": 2,
+        "reb": 3,
         "ast": 1,
-        "threes": 2,
-        "date": "2026-11-15T00:00:00.000+00:00",
+        "threes": 1,
+        "date": "2026-12-14T02:00:00.000+00:00",
         "teamId": "3",
-        "opponent": "Denver Nuggets",
-        "opponentTeamId": "7",
-        "isHome": true,
-        "fga": 8,
-        "fg3a": 5,
-        "fta": 3,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909300",
-        "minutes": 32,
-        "pts": 8,
-        "reb": 2,
-        "ast": 3,
-        "threes": 0,
-        "date": "2026-11-14T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": true,
-        "fga": 11,
-        "fg3a": 5,
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 7,
+        "fg3a": 3,
         "fta": 1,
-        "turnovers": 0,
+        "turnovers": 1,
         "source": "espn"
       },
       {
-        "gameId": "401909972",
-        "minutes": 25,
-        "pts": 2,
-        "reb": 2,
-        "ast": 3,
-        "threes": 0,
-        "date": "2026-11-12T01:00:00.000+00:00",
+        "gameId": "401937110",
+        "minutes": 29,
+        "pts": 3,
+        "reb": 3,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-11T00:30:00.000+00:00",
         "teamId": "3",
         "opponent": "Brooklyn Nets",
         "opponentTeamId": "17",
-        "isHome": true,
-        "fga": 6,
+        "isHome": false,
+        "fga": 4,
         "fg3a": 2,
         "fta": 0,
-        "turnovers": 2,
+        "turnovers": 1,
         "source": "espn"
       },
       {
-        "gameId": "401909959",
-        "minutes": 24,
-        "pts": 10,
-        "reb": 6,
+        "gameId": "401937106",
+        "minutes": 15,
+        "pts": 3,
+        "reb": 3,
         "ast": 1,
-        "threes": 2,
-        "date": "2026-11-10T03:00:00.000+00:00",
+        "threes": 1,
+        "date": "2026-12-08T01:00:00.000+00:00",
         "teamId": "3",
         "opponent": "Golden State Warriors",
         "opponentTeamId": "9",
-        "isHome": false,
-        "fga": 9,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909950",
-        "minutes": 20,
-        "pts": 4,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-09T02:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": false,
-        "fga": 6,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909293",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 4,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-07T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Minnesota Timberwolves",
-        "opponentTeamId": "16",
         "isHome": true,
-        "fga": 3,
-        "fg3a": 1,
+        "fga": 6,
+        "fg3a": 4,
         "fta": 0,
         "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909928",
-        "minutes": 37,
-        "pts": 2,
-        "reb": 5,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-05T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Utah Jazz",
-        "opponentTeamId": "26",
-        "isHome": true,
-        "fga": 7,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909914",
-        "minutes": 28,
-        "pts": 9,
-        "reb": 4,
-        "ast": 3,
-        "threes": 3,
-        "date": "2026-11-03T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": false,
-        "fga": 8,
-        "fg3a": 7,
-        "fta": 0,
-        "turnovers": 2,
         "source": "espn"
       }
     ]
@@ -36616,7 +36652,7 @@
   "4997538:2025": {
     "playerId": "4997538",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705727",
@@ -36774,7 +36810,7 @@
   "4277813:2026": {
     "playerId": "4277813",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810993",
@@ -36982,7 +37018,7 @@
   "4277813:2025": {
     "playerId": "4277813",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705080",
@@ -37805,96 +37841,42 @@
   "3907497:2027": {
     "playerId": "3907497",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909972",
-        "minutes": 28,
-        "pts": 5,
-        "reb": 2,
+        "gameId": "401910095",
+        "minutes": 20,
+        "pts": 8,
+        "reb": 6,
         "ast": 4,
-        "threes": 1,
-        "date": "2026-11-12T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Brooklyn Nets",
-        "opponentTeamId": "17",
-        "isHome": true,
-        "fga": 6,
-        "fg3a": 3,
-        "fta": 1,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909959",
-        "minutes": 18,
-        "pts": 12,
-        "reb": 3,
-        "ast": 1,
-        "threes": 2,
-        "date": "2026-11-10T03:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Golden State Warriors",
-        "opponentTeamId": "9",
-        "isHome": false,
-        "fga": 10,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909950",
-        "minutes": 28,
-        "pts": 6,
-        "reb": 3,
-        "ast": 3,
         "threes": 0,
-        "date": "2026-11-09T02:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": false,
-        "fga": 6,
-        "fg3a": 1,
-        "fta": 4,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909293",
-        "minutes": 35,
-        "pts": 7,
-        "reb": 2,
-        "ast": 4,
-        "threes": 1,
-        "date": "2026-11-07T01:00:00.000+00:00",
-        "teamId": "3",
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "21",
         "opponent": "Minnesota Timberwolves",
         "opponentTeamId": "16",
         "isHome": true,
-        "fga": 11,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 2,
+        "fga": 8,
+        "fg3a": 0,
+        "fta": 5,
+        "turnovers": 1,
         "source": "espn"
       },
       {
-        "gameId": "401909928",
-        "minutes": 45,
-        "pts": 20,
-        "reb": 8,
-        "ast": 4,
+        "gameId": "401937113",
+        "minutes": 18,
+        "pts": 12,
+        "reb": 2,
+        "ast": 2,
         "threes": 1,
-        "date": "2026-11-05T01:00:00.000+00:00",
-        "teamId": "3",
-        "opponent": "Utah Jazz",
-        "opponentTeamId": "26",
+        "date": "2026-12-11T02:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
         "isHome": true,
-        "fga": 7,
-        "fg3a": 3,
-        "fta": 11,
-        "turnovers": 4,
+        "fga": 8,
+        "fg3a": 2,
+        "fta": 3,
+        "turnovers": 1,
         "source": "espn"
       }
     ]
@@ -37988,7 +37970,7 @@
   "3907497:2026": {
     "playerId": "3907497",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810973",
@@ -38171,7 +38153,7 @@
   "3442:2027": {
     "playerId": "3442",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910067",
@@ -38250,7 +38232,7 @@
   "3907497:2025": {
     "playerId": "3907497",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705249",
@@ -38793,7 +38775,7 @@
   "3442:2026": {
     "playerId": "3442",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810926",
@@ -38908,7 +38890,7 @@
   "4683634:2027": {
     "playerId": "4683634",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910067",
@@ -39091,7 +39073,7 @@
   "3442:2025": {
     "playerId": "3442",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705759",
@@ -39231,7 +39213,7 @@
   "4683634:2026": {
     "playerId": "4683634",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866756",
@@ -39349,7 +39331,7 @@
   "4683634:2025": {
     "playerId": "4683634",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705738",
@@ -39778,7 +39760,7 @@
   "4703115:2027": {
     "playerId": "4703115",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910027",
@@ -40004,7 +39986,7 @@
   "4703115:2026": {
     "playerId": "4703115",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4897262:2027": {
@@ -40060,208 +40042,28 @@
   "4703115:2025": {
     "playerId": "4703115",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4433149:2027": {
     "playerId": "4433149",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909336",
-        "minutes": 2,
-        "pts": 2,
+        "gameId": "401937114",
+        "minutes": 3,
+        "pts": 6,
         "reb": 0,
         "ast": 0,
-        "threes": 0,
-        "date": "2026-11-28T02:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Portland Trail Blazers",
-        "opponentTeamId": "22",
-        "isHome": false,
-        "fga": 3,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910035",
-        "minutes": 11,
-        "pts": 3,
-        "reb": 0,
-        "ast": 2,
-        "threes": 1,
-        "date": "2026-11-23T01:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Boston Celtics",
-        "opponentTeamId": "2",
-        "isHome": true,
-        "fga": 3,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910019",
-        "minutes": 12,
-        "pts": 9,
-        "reb": 0,
-        "ast": 1,
-        "threes": 1,
-        "date": "2026-11-20T01:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": false,
-        "fga": 6,
-        "fg3a": 3,
-        "fta": 2,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910016",
-        "minutes": 19,
-        "pts": 9,
-        "reb": 0,
-        "ast": 2,
-        "threes": 3,
-        "date": "2026-11-19T01:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 8,
-        "fg3a": 7,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910000",
-        "minutes": 24,
-        "pts": 7,
-        "reb": 1,
-        "ast": 3,
-        "threes": 1,
-        "date": "2026-11-17T01:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
-        "isHome": false,
-        "fga": 10,
-        "fg3a": 8,
-        "fta": 2,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909302",
-        "minutes": 24,
-        "pts": 20,
-        "reb": 2,
-        "ast": 6,
-        "threes": 6,
-        "date": "2026-11-14T02:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": false,
-        "fga": 17,
-        "fg3a": 11,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909974",
-        "minutes": 18,
-        "pts": 13,
-        "reb": 1,
-        "ast": 1,
-        "threes": 3,
-        "date": "2026-11-12T02:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Houston Rockets",
-        "opponentTeamId": "10",
-        "isHome": false,
-        "fga": 9,
-        "fg3a": 8,
-        "fta": 2,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909959",
-        "minutes": 20,
-        "pts": 10,
-        "reb": 0,
-        "ast": 3,
         "threes": 2,
-        "date": "2026-11-10T03:00:00.000+00:00",
+        "date": "2026-12-11T03:00:00.000+00:00",
         "teamId": "9",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
         "isHome": true,
-        "fga": 9,
-        "fg3a": 6,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909937",
-        "minutes": 1,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-06T03:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Miami Heat",
-        "opponentTeamId": "14",
-        "isHome": true,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909919",
-        "minutes": 1,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-03T03:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
-        "fga": 1,
-        "fg3a": 1,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909905",
-        "minutes": 2,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-02T01:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "LA Clippers",
-        "opponentTeamId": "12",
-        "isHome": true,
-        "fga": 1,
-        "fg3a": 0,
+        "fga": 3,
+        "fg3a": 3,
         "fta": 0,
         "turnovers": 0,
         "source": "espn"
@@ -40364,7 +40166,7 @@
   "4433149:2026": {
     "playerId": "4433149",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811025",
@@ -40456,7 +40258,7 @@
   "4433149:2025": {
     "playerId": "4433149",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "5175737:2027": {
@@ -40573,8 +40375,44 @@
   "4432170:2027": {
     "playerId": "4432170",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 25,
+        "pts": 6,
+        "reb": 6,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 4,
+        "fg3a": 1,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 11,
+        "pts": 7,
+        "reb": 3,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 4,
+        "fg3a": 0,
+        "fta": 1,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 22,
@@ -40786,7 +40624,7 @@
   "4432170:2026": {
     "playerId": "4432170",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810921",
@@ -41063,8 +40901,44 @@
   "3936099:2027": {
     "playerId": "3936099",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 32,
+        "pts": 16,
+        "reb": 3,
+        "ast": 0,
+        "threes": 4,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 5,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 25,
+        "pts": 6,
+        "reb": 6,
+        "ast": 3,
+        "threes": 0,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 9,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 30,
@@ -41124,8 +40998,44 @@
   "3448:2027": {
     "playerId": "3448",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 27,
+        "pts": 0,
+        "reb": 2,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 2,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 23,
+        "pts": 7,
+        "reb": 2,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 1,
+        "fta": 4,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 26,
@@ -41264,7 +41174,7 @@
   "4432170:2025": {
     "playerId": "4432170",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401704704",
@@ -41289,7 +41199,7 @@
   "3936099:2026": {
     "playerId": "3936099",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866756",
@@ -41314,7 +41224,7 @@
   "3448:2026": {
     "playerId": "3448",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866756",
@@ -41339,7 +41249,7 @@
   "5108024:2027": {
     "playerId": "5108024",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909335",
@@ -41436,13 +41346,49 @@
   "4396907:2027": {
     "playerId": "4396907",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 38,
+        "pts": 28,
+        "reb": 4,
+        "ast": 7,
+        "threes": 1,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 21,
+        "fg3a": 5,
+        "fta": 5,
+        "turnovers": 8,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 34,
+        "pts": 22,
+        "reb": 1,
+        "ast": 7,
+        "threes": 3,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 15,
+        "fg3a": 6,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 32,
         "pts": 16,
-        "reb": 2,
+        "reb": 1,
         "ast": 7,
         "threes": 1,
         "date": "2026-12-07T00:00:00.000+00:00",
@@ -41497,7 +41443,7 @@
   "3936099:2025": {
     "playerId": "3936099",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705764",
@@ -41630,7 +41576,7 @@
   "3448:2025": {
     "playerId": "3448",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705737",
@@ -41763,7 +41709,7 @@
   "5108024:2026": {
     "playerId": "5108024",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810753",
@@ -41824,7 +41770,7 @@
   "4396907:2026": {
     "playerId": "4396907",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866756",
@@ -41935,13 +41881,13 @@
   "5108024:2025": {
     "playerId": "5108024",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4396907:2025": {
     "playerId": "4396907",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705741",
@@ -42178,8 +42124,44 @@
   "4065778:2027": {
     "playerId": "4065778",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 24,
+        "pts": 3,
+        "reb": 9,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 5,
+        "fg3a": 4,
+        "fta": 1,
+        "turnovers": 2,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 21,
+        "pts": 5,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 9,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 24,
@@ -42239,8 +42221,44 @@
   "5254165:2027": {
     "playerId": "5254165",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 17,
+        "pts": 7,
+        "reb": 2,
+        "ast": 3,
+        "threes": 1,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 4,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 16,
+        "pts": 10,
+        "reb": 8,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 9,
+        "fg3a": 4,
+        "fta": 6,
+        "turnovers": 2,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 17,
@@ -42349,7 +42367,7 @@
   "4065778:2026": {
     "playerId": "4065778",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811042",
@@ -42446,7 +42464,7 @@
   "5254165:2026": {
     "playerId": "5254165",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4397040:2027": {
@@ -42477,96 +42495,60 @@
   "3975:2027": {
     "playerId": "3975",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909974",
-        "minutes": 6,
-        "pts": 3,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "date": "2026-11-12T02:30:00.000+00:00",
+        "gameId": "401910093",
+        "minutes": 30,
+        "pts": 24,
+        "reb": 4,
+        "ast": 2,
+        "threes": 3,
+        "date": "2026-12-13T01:00:00.000+00:00",
         "teamId": "9",
-        "opponent": "Houston Rockets",
-        "opponentTeamId": "10",
+        "opponent": "Cleveland Cavaliers",
+        "opponentTeamId": "5",
         "isHome": false,
-        "fga": 3,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 1,
+        "fga": 16,
+        "fg3a": 9,
+        "fta": 3,
+        "turnovers": 2,
         "source": "espn"
       },
       {
-        "gameId": "401909959",
-        "minutes": 21,
-        "pts": 25,
-        "reb": 5,
-        "ast": 2,
-        "threes": 4,
-        "date": "2026-11-10T03:00:00.000+00:00",
+        "gameId": "401937114",
+        "minutes": 27,
+        "pts": 23,
+        "reb": 1,
+        "ast": 6,
+        "threes": 6,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "9",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 15,
+        "fg3a": 12,
+        "fta": 3,
+        "turnovers": 5,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937106",
+        "minutes": 31,
+        "pts": 47,
+        "reb": 2,
+        "ast": 3,
+        "threes": 9,
+        "date": "2026-12-08T01:00:00.000+00:00",
         "teamId": "9",
         "opponent": "New Orleans Pelicans",
         "opponentTeamId": "3",
-        "isHome": true,
-        "fga": 10,
-        "fg3a": 7,
-        "fta": 9,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909942",
-        "minutes": 36,
-        "pts": 41,
-        "reb": 6,
-        "ast": 6,
-        "threes": 5,
-        "date": "2026-11-08T01:30:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Orlando Magic",
-        "opponentTeamId": "19",
-        "isHome": true,
-        "fga": 19,
-        "fg3a": 10,
-        "fta": 10,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909937",
-        "minutes": 28,
-        "pts": 29,
-        "reb": 1,
-        "ast": 4,
-        "threes": 6,
-        "date": "2026-11-06T03:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Miami Heat",
-        "opponentTeamId": "14",
-        "isHome": true,
-        "fga": 19,
-        "fg3a": 12,
-        "fta": 5,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909919",
-        "minutes": 33,
-        "pts": 34,
-        "reb": 6,
-        "ast": 7,
-        "threes": 5,
-        "date": "2026-11-03T03:00:00.000+00:00",
-        "teamId": "9",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
+        "isHome": false,
         "fga": 21,
-        "fg3a": 13,
-        "fta": 12,
-        "turnovers": 3,
+        "fg3a": 12,
+        "fta": 11,
+        "turnovers": 2,
         "source": "espn"
       }
     ]
@@ -42574,13 +42556,13 @@
   "5254165:2025": {
     "playerId": "5254165",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4065778:2025": {
     "playerId": "4065778",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705741",
@@ -42720,7 +42702,7 @@
   "3975:2026": {
     "playerId": "3975",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -42763,8 +42745,44 @@
   "2991139:2027": {
     "playerId": "2991139",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 14,
+        "pts": 4,
+        "reb": 0,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 4,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937117",
+        "minutes": 15,
+        "pts": 0,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "date": "2026-12-11T03:30:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 6,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 21,
@@ -42910,7 +42928,7 @@
   "3975:2025": {
     "playerId": "3975",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766459",
@@ -42935,7 +42953,7 @@
   "2991139:2026": {
     "playerId": "2991139",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866756",
@@ -43118,240 +43136,42 @@
   "4066262:2027": {
     "playerId": "4066262",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401910060",
-        "minutes": 27,
-        "pts": 15,
-        "reb": 3,
+        "gameId": "401910103",
+        "minutes": 8,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-14T02:00:00.000+00:00",
+        "teamId": "23",
+        "opponent": "New Orleans Pelicans",
+        "opponentTeamId": "3",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937116",
+        "minutes": 12,
+        "pts": 4,
+        "reb": 1,
         "ast": 1,
-        "threes": 3,
-        "date": "2026-11-30T02:00:00.000+00:00",
+        "threes": 0,
+        "date": "2026-12-11T03:00:00.000+00:00",
         "teamId": "23",
         "opponent": "Minnesota Timberwolves",
         "opponentTeamId": "16",
         "isHome": true,
-        "fga": 12,
-        "fg3a": 7,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909324",
-        "minutes": 13,
-        "pts": 5,
-        "reb": 0,
-        "ast": 4,
-        "threes": 0,
-        "date": "2026-11-26T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Golden State Warriors",
-        "opponentTeamId": "9",
-        "isHome": false,
         "fga": 5,
-        "fg3a": 2,
-        "fta": 1,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910045",
-        "minutes": 16,
-        "pts": 15,
-        "reb": 3,
-        "ast": 4,
-        "threes": 4,
-        "date": "2026-11-24T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": true,
-        "fga": 10,
-        "fg3a": 8,
-        "fta": 1,
+        "fg3a": 3,
+        "fta": 0,
         "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910028",
-        "minutes": 10,
-        "pts": 3,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-22T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Boston Celtics",
-        "opponentTeamId": "2",
-        "isHome": true,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 3,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909313",
-        "minutes": 12,
-        "pts": 2,
-        "reb": 0,
-        "ast": 3,
-        "threes": 0,
-        "date": "2026-11-21T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": false,
-        "fga": 5,
-        "fg3a": 3,
-        "fta": 2,
-        "turnovers": 4,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910018",
-        "minutes": 20,
-        "pts": 8,
-        "reb": 1,
-        "ast": 2,
-        "threes": 2,
-        "date": "2026-11-19T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
-        "fga": 6,
-        "fg3a": 4,
-        "fta": 0,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909993",
-        "minutes": 29,
-        "pts": 14,
-        "reb": 1,
-        "ast": 10,
-        "threes": 1,
-        "date": "2026-11-16T02:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Oklahoma City Thunder",
-        "opponentTeamId": "25",
-        "isHome": true,
-        "fga": 13,
-        "fg3a": 7,
-        "fta": 1,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909303",
-        "minutes": 18,
-        "pts": 7,
-        "reb": 4,
-        "ast": 3,
-        "threes": 0,
-        "date": "2026-11-14T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Portland Trail Blazers",
-        "opponentTeamId": "22",
-        "isHome": true,
-        "fga": 5,
-        "fg3a": 2,
-        "fta": 4,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909964",
-        "minutes": 3,
-        "pts": 1,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-11T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Orlando Magic",
-        "opponentTeamId": "19",
-        "isHome": true,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 1,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909951",
-        "minutes": 21,
-        "pts": 9,
-        "reb": 2,
-        "ast": 3,
-        "threes": 0,
-        "date": "2026-11-09T02:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Miami Heat",
-        "opponentTeamId": "14",
-        "isHome": true,
-        "fga": 9,
-        "fg3a": 3,
-        "fta": 4,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909295",
-        "minutes": 18,
-        "pts": 12,
-        "reb": 0,
-        "ast": 7,
-        "threes": 2,
-        "date": "2026-11-07T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": true,
-        "fga": 6,
-        "fg3a": 4,
-        "fta": 4,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909934",
-        "minutes": 24,
-        "pts": 13,
-        "reb": 2,
-        "ast": 3,
-        "threes": 3,
-        "date": "2026-11-05T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": true,
-        "fga": 16,
-        "fg3a": 8,
-        "fta": 0,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909913",
-        "minutes": 30,
-        "pts": 24,
-        "reb": 1,
-        "ast": 7,
-        "threes": 5,
-        "date": "2026-11-03T01:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 14,
-        "fg3a": 8,
-        "fta": 2,
-        "turnovers": 2,
         "source": "espn"
       }
     ]
@@ -43365,7 +43185,7 @@
   "2991139:2025": {
     "playerId": "2991139",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705764",
@@ -43613,7 +43433,7 @@
   "4066262:2026": {
     "playerId": "4066262",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811039",
@@ -43827,7 +43647,7 @@
   "4066262:2025": {
     "playerId": "4066262",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705710",
@@ -44382,186 +44202,24 @@
   "3064440:2027": {
     "playerId": "3064440",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401910045",
-        "minutes": 30,
-        "pts": 18,
-        "reb": 6,
-        "ast": 2,
-        "threes": 2,
-        "date": "2026-11-24T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
-        "isHome": true,
-        "fga": 17,
-        "fg3a": 6,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910028",
-        "minutes": 30,
-        "pts": 13,
-        "reb": 3,
-        "ast": 0,
-        "threes": 2,
-        "date": "2026-11-22T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Boston Celtics",
-        "opponentTeamId": "2",
-        "isHome": true,
-        "fga": 10,
-        "fg3a": 3,
-        "fta": 4,
-        "turnovers": 3,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909313",
-        "minutes": 39,
-        "pts": 19,
-        "reb": 7,
-        "ast": 4,
-        "threes": 2,
-        "date": "2026-11-21T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": false,
-        "fga": 17,
-        "fg3a": 5,
-        "fta": 4,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910018",
+        "gameId": "401910103",
         "minutes": 32,
-        "pts": 18,
-        "reb": 5,
-        "ast": 2,
-        "threes": 2,
-        "date": "2026-11-19T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Phoenix Suns",
-        "opponentTeamId": "21",
-        "isHome": true,
-        "fga": 12,
-        "fg3a": 6,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909303",
-        "minutes": 36,
-        "pts": 12,
-        "reb": 3,
-        "ast": 6,
-        "threes": 3,
-        "date": "2026-11-14T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Portland Trail Blazers",
-        "opponentTeamId": "22",
-        "isHome": true,
-        "fga": 9,
-        "fg3a": 6,
-        "fta": 2,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909964",
-        "minutes": 33,
-        "pts": 31,
-        "reb": 3,
-        "ast": 2,
-        "threes": 6,
-        "date": "2026-11-11T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Orlando Magic",
-        "opponentTeamId": "19",
-        "isHome": true,
-        "fga": 16,
-        "fg3a": 9,
-        "fta": 5,
-        "turnovers": 5,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909951",
-        "minutes": 25,
-        "pts": 15,
-        "reb": 4,
-        "ast": 2,
-        "threes": 1,
-        "date": "2026-11-09T02:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Miami Heat",
-        "opponentTeamId": "14",
-        "isHome": true,
-        "fga": 10,
-        "fg3a": 5,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909295",
-        "minutes": 35,
-        "pts": 14,
-        "reb": 4,
+        "pts": 20,
+        "reb": 8,
         "ast": 3,
-        "threes": 1,
-        "date": "2026-11-07T03:00:00.000+00:00",
+        "threes": 3,
+        "date": "2026-12-14T02:00:00.000+00:00",
         "teamId": "23",
-        "opponent": "San Antonio Spurs",
-        "opponentTeamId": "24",
+        "opponent": "New Orleans Pelicans",
+        "opponentTeamId": "3",
         "isHome": true,
         "fga": 12,
-        "fg3a": 6,
-        "fta": 5,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909934",
-        "minutes": 35,
-        "pts": 21,
-        "reb": 4,
-        "ast": 1,
-        "threes": 3,
-        "date": "2026-11-05T03:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Los Angeles Lakers",
-        "opponentTeamId": "13",
-        "isHome": true,
-        "fga": 14,
-        "fg3a": 7,
+        "fg3a": 8,
         "fta": 7,
-        "turnovers": 6,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909913",
-        "minutes": 28,
-        "pts": 23,
-        "reb": 4,
-        "ast": 1,
-        "threes": 5,
-        "date": "2026-11-03T01:00:00.000+00:00",
-        "teamId": "23",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 14,
-        "fg3a": 9,
-        "fta": 2,
-        "turnovers": 3,
+        "turnovers": 2,
         "source": "espn"
       }
     ]
@@ -44625,7 +44283,7 @@
   "3064440:2026": {
     "playerId": "3064440",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810601",
@@ -44850,7 +44508,7 @@
   "3064440:2025": {
     "playerId": "3064440",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766461",
@@ -45017,8 +44675,44 @@
   "4433247:2027": {
     "playerId": "4433247",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 35,
+        "pts": 25,
+        "reb": 6,
+        "ast": 2,
+        "threes": 5,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": false,
+        "fga": 14,
+        "fg3a": 7,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937116",
+        "minutes": 28,
+        "pts": 9,
+        "reb": 4,
+        "ast": 2,
+        "threes": 1,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 5,
+        "fta": 6,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 38,
@@ -45272,8 +44966,44 @@
   "3136196:2027": {
     "playerId": "3136196",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 29,
+        "pts": 2,
+        "reb": 6,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": false,
+        "fga": 7,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937116",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 7,
+        "ast": 1,
+        "threes": 2,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 8,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 36,
@@ -45339,7 +45069,7 @@
   "4433247:2026": {
     "playerId": "4433247",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811028",
@@ -45436,7 +45166,7 @@
   "3136196:2026": {
     "playerId": "3136196",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "3032976:2025": {
@@ -45618,7 +45348,7 @@
   "4433247:2025": {
     "playerId": "4433247",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705749",
@@ -45733,7 +45463,7 @@
   "3136196:2025": {
     "playerId": "3136196",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766461",
@@ -45758,13 +45488,13 @@
   "5279133:2027": {
     "playerId": "5279133",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401937100",
         "minutes": 16,
         "pts": 8,
-        "reb": 8,
+        "reb": 9,
         "ast": 1,
         "threes": 0,
         "date": "2026-12-07T00:00:00.000+00:00",
@@ -45775,7 +45505,7 @@
         "fga": 4,
         "fg3a": 0,
         "fta": 2,
-        "turnovers": 1,
+        "turnovers": 2,
         "source": "espn"
       },
       {
@@ -45862,8 +45592,26 @@
   "4432847:2027": {
     "playerId": "4432847",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401937116",
+        "minutes": 24,
+        "pts": 13,
+        "reb": 0,
+        "ast": 2,
+        "threes": 3,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 9,
+        "fg3a": 7,
+        "fta": 4,
+        "turnovers": 4,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 36,
@@ -45923,8 +45671,44 @@
   "4592492:2027": {
     "playerId": "4592492",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 34,
+        "pts": 28,
+        "reb": 5,
+        "ast": 6,
+        "threes": 7,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": false,
+        "fga": 18,
+        "fg3a": 14,
+        "fta": 1,
+        "turnovers": 4,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937116",
+        "minutes": 25,
+        "pts": 21,
+        "reb": 3,
+        "ast": 1,
+        "threes": 6,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 15,
+        "fg3a": 12,
+        "fta": 4,
+        "turnovers": 2,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 28,
@@ -45984,7 +45768,7 @@
   "5279133:2026": {
     "playerId": "5279133",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811050",
@@ -46214,13 +45998,13 @@
   "5279133:2025": {
     "playerId": "5279133",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4432847:2026": {
     "playerId": "4432847",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811050",
@@ -46353,7 +46137,7 @@
   "4592492:2026": {
     "playerId": "4592492",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811014",
@@ -46450,8 +46234,44 @@
   "4397002:2027": {
     "playerId": "4397002",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910095",
+        "minutes": 36,
+        "pts": 23,
+        "reb": 2,
+        "ast": 8,
+        "threes": 4,
+        "date": "2026-12-13T02:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": false,
+        "fga": 13,
+        "fg3a": 5,
+        "fta": 6,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937116",
+        "minutes": 35,
+        "pts": 21,
+        "reb": 5,
+        "ast": 2,
+        "threes": 1,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": false,
+        "fga": 18,
+        "fg3a": 7,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "espn"
+      },
       {
         "gameId": "401937100",
         "minutes": 34,
@@ -46511,7 +46331,7 @@
   "4432816:2027": {
     "playerId": "4432816",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909320",
@@ -46734,7 +46554,7 @@
   "4432847:2025": {
     "playerId": "4432847",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705745",
@@ -46759,7 +46579,7 @@
   "4592492:2025": {
     "playerId": "4592492",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705679",
@@ -46784,7 +46604,7 @@
   "4397002:2026": {
     "playerId": "4397002",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811033",
@@ -46931,7 +46751,7 @@
   "4432816:2026": {
     "playerId": "4432816",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866758",
@@ -46974,7 +46794,7 @@
   "4397002:2025": {
     "playerId": "4397002",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705421",
@@ -47211,7 +47031,7 @@
   "4432816:2025": {
     "playerId": "4432816",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705611",
@@ -47702,7 +47522,7 @@
   "2583632:2027": {
     "playerId": "2583632",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910047",
@@ -47981,7 +47801,7 @@
   "2583632:2026": {
     "playerId": "2583632",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866759",
@@ -48225,7 +48045,7 @@
   "2583632:2025": {
     "playerId": "2583632",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705766",
@@ -48780,7 +48600,7 @@
   "4594268:2027": {
     "playerId": "4594268",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909869",
@@ -48896,7 +48716,7 @@
   "4594268:2026": {
     "playerId": "4594268",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811033",
@@ -48982,7 +48802,7 @@
   "4845374:2027": {
     "playerId": "4845374",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910046",
@@ -49266,7 +49086,7 @@
   "4594268:2025": {
     "playerId": "4594268",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705761",
@@ -49484,7 +49304,7 @@
   "4845374:2026": {
     "playerId": "4845374",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811042",
@@ -49709,7 +49529,7 @@
   "4845374:2025": {
     "playerId": "4845374",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705756",
@@ -50875,7 +50695,7 @@
   "5281370:2027": {
     "playerId": "5281370",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910047",
@@ -51209,7 +51029,7 @@
   "5281370:2026": {
     "playerId": "5281370",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4277905:2025": {
@@ -51488,7 +51308,7 @@
   "5281370:2025": {
     "playerId": "5281370",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "5101761:2027": {
@@ -51622,184 +51442,22 @@
   "3907823:2027": {
     "playerId": "3907823",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909329",
-        "minutes": 7,
+        "gameId": "401937105",
+        "minutes": 5,
         "pts": 2,
         "reb": 0,
         "ast": 0,
         "threes": 0,
-        "date": "2026-11-28T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Toronto Raptors",
-        "opponentTeamId": "28",
-        "isHome": false,
-        "fga": 1,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909322",
-        "minutes": 2,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-26T01:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Milwaukee Bucks",
-        "opponentTeamId": "15",
-        "isHome": false,
-        "fga": 1,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910040",
-        "minutes": 3,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-24T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Minnesota Timberwolves",
-        "opponentTeamId": "16",
-        "isHome": false,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910011",
-        "minutes": 5,
-        "pts": 0,
-        "reb": 1,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-19T00:30:00.000+00:00",
+        "date": "2026-12-08T01:00:00.000+00:00",
         "teamId": "17",
         "opponent": "Chicago Bulls",
         "opponentTeamId": "4",
-        "isHome": true,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909983",
-        "minutes": 9,
-        "pts": 2,
-        "reb": 1,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-15T01:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": false,
-        "fga": 3,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909972",
-        "minutes": 18,
-        "pts": 6,
-        "reb": 1,
-        "ast": 3,
-        "threes": 2,
-        "date": "2026-11-12T01:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
-        "isHome": false,
-        "fga": 4,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909948",
-        "minutes": 22,
-        "pts": 0,
-        "reb": 1,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-09T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 2,
-        "fg3a": 1,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909939",
-        "minutes": 13,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-08T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Atlanta Hawks",
-        "opponentTeamId": "1",
-        "isHome": false,
-        "fga": 2,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909925",
-        "minutes": 16,
-        "pts": 0,
-        "reb": 2,
-        "ast": 2,
-        "threes": 0,
-        "date": "2026-11-05T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Charlotte Hornets",
-        "opponentTeamId": "30",
-        "isHome": true,
-        "fga": 4,
-        "fg3a": 3,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909904",
-        "minutes": 15,
-        "pts": 0,
-        "reb": 1,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-01T22:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Indiana Pacers",
-        "opponentTeamId": "11",
         "isHome": false,
         "fga": 1,
-        "fg3a": 1,
+        "fg3a": 0,
         "fta": 0,
         "turnovers": 0,
         "source": "espn"
@@ -51865,7 +51523,7 @@
   "3907823:2026": {
     "playerId": "3907823",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810977",
@@ -52007,7 +51665,7 @@
   "3907823:2025": {
     "playerId": "3907823",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401766462",
@@ -53421,185 +53079,23 @@
   "5174655:2027": {
     "playerId": "5174655",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909329",
-        "minutes": 12,
-        "pts": 7,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "date": "2026-11-28T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Toronto Raptors",
-        "opponentTeamId": "28",
-        "isHome": false,
-        "fga": 4,
-        "fg3a": 1,
-        "fta": 2,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910011",
-        "minutes": 6,
-        "pts": 2,
-        "reb": 2,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-19T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Chicago Bulls",
-        "opponentTeamId": "4",
-        "isHome": true,
-        "fga": 4,
-        "fg3a": 1,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909997",
-        "minutes": 1,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-17T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Philadelphia 76ers",
-        "opponentTeamId": "20",
-        "isHome": true,
-        "fga": 0,
-        "fg3a": 0,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909983",
-        "minutes": 12,
-        "pts": 1,
-        "reb": 5,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-15T01:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Memphis Grizzlies",
-        "opponentTeamId": "29",
-        "isHome": false,
-        "fga": 1,
-        "fg3a": 0,
-        "fta": 2,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909972",
-        "minutes": 15,
-        "pts": 4,
-        "reb": 3,
-        "ast": 2,
-        "threes": 0,
-        "date": "2026-11-12T01:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
-        "isHome": false,
-        "fga": 2,
-        "fg3a": 1,
-        "fta": 2,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909948",
-        "minutes": 15,
-        "pts": 2,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "date": "2026-11-09T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Dallas Mavericks",
-        "opponentTeamId": "6",
-        "isHome": false,
-        "fga": 2,
-        "fg3a": 1,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909939",
-        "minutes": 8,
-        "pts": 5,
-        "reb": 2,
-        "ast": 1,
-        "threes": 1,
-        "date": "2026-11-08T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Atlanta Hawks",
-        "opponentTeamId": "1",
-        "isHome": false,
-        "fga": 3,
-        "fg3a": 1,
-        "fta": 0,
-        "turnovers": 1,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909925",
+        "gameId": "401910098",
         "minutes": 9,
-        "pts": 0,
-        "reb": 2,
+        "pts": 3,
+        "reb": 1,
         "ast": 1,
-        "threes": 0,
-        "date": "2026-11-05T00:30:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Charlotte Hornets",
-        "opponentTeamId": "30",
-        "isHome": true,
-        "fga": 3,
-        "fg3a": 2,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909910",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 2,
         "threes": 1,
-        "date": "2026-11-03T00:30:00.000+00:00",
+        "date": "2026-12-13T20:00:00.000+00:00",
         "teamId": "17",
-        "opponent": "New York Knicks",
-        "opponentTeamId": "18",
-        "isHome": false,
-        "fga": 5,
-        "fg3a": 2,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909904",
-        "minutes": 31,
-        "pts": 2,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "date": "2026-11-01T22:00:00.000+00:00",
-        "teamId": "17",
-        "opponent": "Indiana Pacers",
-        "opponentTeamId": "11",
-        "isHome": false,
-        "fga": 2,
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": true,
+        "fga": 1,
         "fg3a": 1,
-        "fta": 2,
+        "fta": 0,
         "turnovers": 1,
         "source": "espn"
       }
@@ -53790,7 +53286,7 @@
   "5174655:2026": {
     "playerId": "5174655",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811047",
@@ -53869,7 +53365,7 @@
   "3150844:2027": {
     "playerId": "3150844",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909322",
@@ -54358,13 +53854,13 @@
   "5174655:2025": {
     "playerId": "5174655",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "3150844:2026": {
     "playerId": "3150844",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401866758",
@@ -54511,7 +54007,7 @@
   "5279130:2027": {
     "playerId": "5279130",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909306",
@@ -54680,7 +54176,7 @@
   "3150844:2025": {
     "playerId": "3150844",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401704943",
@@ -55007,7 +54503,7 @@
   "4432907:2027": {
     "playerId": "4432907",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909868",
@@ -55086,7 +54582,7 @@
   "5279130:2026": {
     "playerId": "5279130",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811034",
@@ -55287,13 +54783,13 @@
   "5279130:2025": {
     "playerId": "5279130",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4432907:2026": {
     "playerId": "4432907",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811042",
@@ -55591,7 +55087,7 @@
   "4432907:2025": {
     "playerId": "4432907",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705756",
@@ -56546,7 +56042,7 @@
   "5105800:2027": {
     "playerId": "5105800",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910049",
@@ -56794,7 +56290,7 @@
   "4432247:2027": {
     "playerId": "4432247",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909984",
@@ -56952,7 +56448,7 @@
   "5105800:2026": {
     "playerId": "5105800",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "3133626:2025": {
@@ -57091,7 +56587,7 @@
   "4432247:2026": {
     "playerId": "4432247",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811050",
@@ -57188,7 +56684,7 @@
   "5105800:2025": {
     "playerId": "5105800",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": []
   },
   "4433192:2026": {
@@ -57413,7 +56909,7 @@
   "4432247:2025": {
     "playerId": "4432247",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705761",
@@ -60382,7 +59878,7 @@
   "4683692:2027": {
     "playerId": "4683692",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909865",
@@ -60554,7 +60050,7 @@
   "4683692:2026": {
     "playerId": "4683692",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811018",
@@ -60633,7 +60129,7 @@
   "4433255:2027": {
     "playerId": "4433255",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909865",
@@ -60780,7 +60276,7 @@
   "4683692:2025": {
     "playerId": "4683692",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705719",
@@ -60859,60 +60355,24 @@
   "4432823:2027": {
     "playerId": "4432823",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
-        "gameId": "401909310",
-        "minutes": 9,
-        "pts": 3,
-        "reb": 1,
+        "gameId": "401910099",
+        "minutes": 15,
+        "pts": 4,
+        "reb": 5,
         "ast": 1,
-        "threes": 1,
-        "date": "2026-11-21T01:00:00.000+00:00",
+        "threes": 0,
+        "date": "2026-12-13T20:30:00.000+00:00",
         "teamId": "25",
-        "opponent": "New Orleans Pelicans",
-        "opponentTeamId": "3",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
         "isHome": true,
-        "fga": 4,
-        "fg3a": 4,
-        "fta": 0,
-        "turnovers": 0,
-        "source": "espn"
-      },
-      {
-        "gameId": "401910014",
-        "minutes": 16,
-        "pts": 3,
-        "reb": 1,
-        "ast": 1,
-        "threes": 1,
-        "date": "2026-11-19T01:00:00.000+00:00",
-        "teamId": "25",
-        "opponent": "Atlanta Hawks",
-        "opponentTeamId": "1",
-        "isHome": true,
-        "fga": 3,
+        "fga": 2,
         "fg3a": 2,
-        "fta": 2,
-        "turnovers": 2,
-        "source": "espn"
-      },
-      {
-        "gameId": "401909907",
-        "minutes": 20,
-        "pts": 3,
-        "reb": 3,
-        "ast": 2,
-        "threes": 1,
-        "date": "2026-11-03T00:00:00.000+00:00",
-        "teamId": "25",
-        "opponent": "Cleveland Cavaliers",
-        "opponentTeamId": "5",
-        "isHome": false,
-        "fga": 6,
-        "fg3a": 5,
-        "fta": 0,
-        "turnovers": 1,
+        "fta": 5,
+        "turnovers": 3,
         "source": "espn"
       }
     ]
@@ -60920,7 +60380,7 @@
   "4433255:2026": {
     "playerId": "4433255",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811018",
@@ -61157,7 +60617,7 @@
   "4432823:2026": {
     "playerId": "4432823",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811018",
@@ -61236,7 +60696,7 @@
   "4433255:2025": {
     "playerId": "4433255",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705730",
@@ -61616,7 +61076,7 @@
   "4432823:2025": {
     "playerId": "4432823",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705762",
@@ -63036,7 +62496,7 @@
   "4277843:2027": {
     "playerId": "4277843",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910049",
@@ -63230,7 +62690,7 @@
   "3133628:2027": {
     "playerId": "3133628",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401910049",
@@ -63604,7 +63064,7 @@
   "4277843:2026": {
     "playerId": "4277843",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811015",
@@ -63690,7 +63150,7 @@
   "3133628:2026": {
     "playerId": "3133628",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811034",
@@ -63920,7 +63380,7 @@
   "4277843:2025": {
     "playerId": "4277843",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705737",
@@ -64078,7 +63538,7 @@
   "4593803:2027": {
     "playerId": "4593803",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401909865",
@@ -64182,7 +63642,7 @@
   "3133628:2025": {
     "playerId": "3133628",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705755",
@@ -64340,7 +63800,7 @@
   "4593803:2026": {
     "playerId": "4593803",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401811018",
@@ -64619,7 +64079,7 @@
   "4593803:2025": {
     "playerId": "4593803",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705730",
@@ -77193,8 +76653,44 @@
   "4432174:2027": {
     "playerId": "4432174",
     "season": 2027,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
+      {
+        "gameId": "401910096",
+        "minutes": 9,
+        "pts": 7,
+        "reb": 1,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-13T02:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Denver Nuggets",
+        "opponentTeamId": "7",
+        "isHome": true,
+        "fga": 4,
+        "fg3a": 1,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
+        "gameId": "401937115",
+        "minutes": 18,
+        "pts": 8,
+        "reb": 4,
+        "ast": 3,
+        "threes": 0,
+        "date": "2026-12-11T03:00:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": false,
+        "fga": 6,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937097",
         "minutes": 14,
@@ -77254,7 +76750,7 @@
   "4432174:2026": {
     "playerId": "4432174",
     "season": 2026,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401810886",
@@ -77441,7 +76937,7 @@
   "4432174:2025": {
     "playerId": "4432174",
     "season": 2025,
-    "fetchedAt": "2026-12-07T06:48:19.887Z",
+    "fetchedAt": "2026-12-14T06:48:25.753Z",
     "logs": [
       {
         "gameId": "401705522",
