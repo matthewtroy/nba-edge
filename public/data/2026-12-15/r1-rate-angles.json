@@ -40,8 +40,8 @@
     "sentence": "Per-minute: Hield 0.14 3pm/min (top 10% of guards) on a 18-min cap, projected 18 min",
     "market": "3pm",
     "line": 1,
-    "bookie": "",
-    "price": 1.18,
+    "bookie": "PointsBet (AU)",
+    "price": 1.06,
     "fair": 1.18
   },
   {
@@ -49,8 +49,8 @@
     "sentence": "Per-minute: Hield 0.14 3pm/min (top 10% of guards) on a 18-min cap, projected 18 min",
     "market": "3pm",
     "line": 2,
-    "bookie": "",
-    "price": 1.62,
+    "bookie": "TAB",
+    "price": 1.33,
     "fair": 1.62
   },
   {
@@ -58,8 +58,8 @@
     "sentence": "Per-minute: Hield 0.14 3pm/min (top 10% of guards) on a 18-min cap, projected 18 min",
     "market": "3pm",
     "line": 3,
-    "bookie": "",
-    "price": 2.53,
+    "bookie": "Dabble",
+    "price": 1.92,
     "fair": 2.53
   },
   {
@@ -67,8 +67,8 @@
     "sentence": "Per-minute: Hield 0.14 3pm/min (top 10% of guards) on a 18-min cap, projected 18 min",
     "market": "3pm",
     "line": 4,
-    "bookie": "",
-    "price": 4.41,
+    "bookie": "TAB",
+    "price": 3.2,
     "fair": 4.41
   },
   {
@@ -76,8 +76,8 @@
     "sentence": "Per-minute: Hield 0.14 3pm/min (top 10% of guards) on a 18-min cap, projected 18 min",
     "market": "3pm",
     "line": 5,
-    "bookie": "",
-    "price": 8.4,
+    "bookie": "TAB",
+    "price": 6,
     "fair": 8.4
   },
   {
@@ -93,28 +93,73 @@
     "playerName": "Jalen Smith",
     "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
     "market": "reb",
+    "line": 4,
+    "bookie": "Sportsbet",
+    "price": 1.05,
+    "fair": 1.05
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
     "line": 5,
-    "bookie": "",
-    "price": 1.13,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.14,
     "fair": 1.13
   },
   {
     "playerName": "Jalen Smith",
     "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
     "market": "reb",
+    "line": 6,
+    "bookie": "Sportsbet",
+    "price": 1.3,
+    "fair": 1.26
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
     "line": 7,
-    "bookie": "",
-    "price": 1.47,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.53,
     "fair": 1.47
   },
   {
     "playerName": "Jalen Smith",
     "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
     "market": "reb",
+    "line": 8,
+    "bookie": "Sportsbet",
+    "price": 2,
+    "fair": 1.76
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
+    "line": 9,
+    "bookie": "Ladbrokes/Neds",
+    "price": 2.35,
+    "fair": 2.22
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
     "line": 10,
-    "bookie": "",
-    "price": 2.92,
+    "bookie": "Sportsbet",
+    "price": 3.33,
     "fair": 2.92
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
+    "line": 12,
+    "bookie": "Sportsbet",
+    "price": 6,
+    "fair": 5.75
   },
   {
     "playerName": "Jalen Smith",
@@ -124,6 +169,24 @@
     "bookie": "",
     "price": 8.7,
     "fair": 8.7
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
+    "line": 14,
+    "bookie": "Sportsbet",
+    "price": 12,
+    "fair": 13.51
+  },
+  {
+    "playerName": "Jalen Smith",
+    "sentence": "Per-minute: Smith 0.36 reb/min (top 10% of forwards) on a 24-min cap, projected 24 min",
+    "market": "reb",
+    "line": 16,
+    "bookie": "Sportsbet",
+    "price": 41,
+    "fair": 33.33
   },
   {
     "playerName": "Kevin Durant",
@@ -138,72 +201,270 @@
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
+    "line": 9,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.01,
+    "fair": 1.18
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
     "line": 10,
-    "bookie": "",
-    "price": 1.22,
+    "bookie": "Sportsbet",
+    "price": 1.04,
     "fair": 1.22
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
-    "line": 15,
-    "bookie": "",
-    "price": 1.25,
+    "line": 11,
+    "bookie": "PointsBet (AU)",
+    "price": 1.07,
     "fair": 1.25
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
+    "line": 12,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.1,
+    "fair": 1.25
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 13,
+    "bookie": "PointsBet (AU)",
+    "price": 1.13,
+    "fair": 1.25
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 14,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.2,
+    "fair": 1.25
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 15,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.28,
+    "fair": 1.25
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 16,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.36,
+    "fair": 1.34
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 17,
+    "bookie": "PointsBet (AU)",
+    "price": 1.4,
+    "fair": 1.38
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 18,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.57,
+    "fair": 1.42
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 19,
+    "bookie": "PointsBet (AU)",
+    "price": 1.65,
+    "fair": 1.47
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
     "line": 20,
-    "bookie": "",
-    "price": 1.53,
+    "bookie": "Sportsbet",
+    "price": 1.96,
     "fair": 1.53
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
+    "line": 21,
+    "bookie": "Sportsbet",
+    "price": 1.96,
+    "fair": 1.61
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 22,
+    "bookie": "Ladbrokes/Neds",
+    "price": 2.3,
+    "fair": 1.96
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 23,
+    "bookie": "PointsBet (AU)",
+    "price": 2.5,
+    "fair": 2.03
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 24,
+    "bookie": "Ladbrokes/Neds",
+    "price": 3,
+    "fair": 2.4
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
     "line": 25,
-    "bookie": "",
-    "price": 2.51,
+    "bookie": "Sportsbet",
+    "price": 4,
     "fair": 2.51
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
+    "line": 26,
+    "bookie": "Ladbrokes/Neds",
+    "price": 4,
+    "fair": 2.51
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 27,
+    "bookie": "PointsBet (AU)",
+    "price": 4.2,
+    "fair": 3.3
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 28,
+    "bookie": "Ladbrokes/Neds",
+    "price": 5.75,
+    "fair": 3.3
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
+    "line": 29,
+    "bookie": "PointsBet (AU)",
+    "price": 5.75,
+    "fair": 3.61
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
     "line": 30,
-    "bookie": "",
-    "price": 4.24,
+    "bookie": "Sportsbet",
+    "price": 8.5,
     "fair": 4.24
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "pts",
+    "line": 31,
+    "bookie": "PointsBet (AU)",
+    "price": 8,
+    "fair": 5.05
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.73 pts/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "pts",
     "line": 35,
-    "bookie": "",
-    "price": 11.9,
+    "bookie": "Ladbrokes/Neds",
+    "price": 29,
     "fair": 11.9
   },
   {
     "playerName": "Kevin Durant",
     "sentence": "Per-minute: Durant 0.17 ast/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
     "market": "ast",
+    "line": 2,
+    "bookie": "Sportsbet",
+    "price": 1.06,
+    "fair": 1.14
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.17 ast/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "ast",
     "line": 3,
-    "bookie": "",
+    "bookie": "Ladbrokes/Neds",
     "price": 1.28,
     "fair": 1.28
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.17 ast/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "ast",
+    "line": 4,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.7,
+    "fair": 1.48
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.17 ast/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "ast",
+    "line": 6,
+    "bookie": "Sportsbet",
+    "price": 4,
+    "fair": 2.35
+  },
+  {
+    "playerName": "Kevin Durant",
+    "sentence": "Per-minute: Durant 0.17 ast/min (top 10% of forwards) on a 34-min cap, minutes rising, projected 36 min",
+    "market": "ast",
+    "line": 7,
+    "bookie": "Ladbrokes/Neds",
+    "price": 4.75,
+    "fair": 3.27
   },
   {
     "playerName": "Fred VanVleet",
     "sentence": "Per-minute: VanVleet 0.24 ast/min (top 10% of guards) on a 29-min cap, minutes rising, projected 31 min",
     "market": "ast",
     "line": 3,
-    "bookie": "",
-    "price": 1.16,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.07,
     "fair": 1.16
   },
   {
@@ -211,8 +472,8 @@
     "sentence": "Per-minute: VanVleet 0.24 ast/min (top 10% of guards) on a 29-min cap, minutes rising, projected 31 min",
     "market": "ast",
     "line": 5,
-    "bookie": "",
-    "price": 1.45,
+    "bookie": "TABtouch",
+    "price": 1.56,
     "fair": 1.45
   },
   {
@@ -220,8 +481,8 @@
     "sentence": "Per-minute: VanVleet 0.24 ast/min (top 10% of guards) on a 29-min cap, minutes rising, projected 31 min",
     "market": "ast",
     "line": 7,
-    "bookie": "",
-    "price": 2.11,
+    "bookie": "TABtouch",
+    "price": 2.9,
     "fair": 2.11
   },
   {
@@ -229,8 +490,8 @@
     "sentence": "Per-minute: VanVleet 0.24 ast/min (top 10% of guards) on a 29-min cap, minutes rising, projected 31 min",
     "market": "ast",
     "line": 10,
-    "bookie": "",
-    "price": 5.59,
+    "bookie": "PointsBet (AU)",
+    "price": 10,
     "fair": 5.59
   },
   {
@@ -246,45 +507,99 @@
     "playerName": "Anthony Black",
     "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
     "market": "reb",
+    "line": 2,
+    "bookie": "PointsBet (AU)",
+    "price": 1.03,
+    "fair": 1.09
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
     "line": 3,
-    "bookie": "",
-    "price": 1.18,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.13,
     "fair": 1.18
   },
   {
     "playerName": "Anthony Black",
     "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
     "market": "reb",
+    "line": 4,
+    "bookie": "Sportsbet",
+    "price": 1.37,
+    "fair": 1.31
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
     "line": 5,
-    "bookie": "",
-    "price": 1.51,
+    "bookie": "Sportsbet",
+    "price": 1.8,
     "fair": 1.51
   },
   {
     "playerName": "Anthony Black",
     "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
     "market": "reb",
+    "line": 6,
+    "bookie": "Sportsbet",
+    "price": 2.45,
+    "fair": 1.81
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
     "line": 7,
-    "bookie": "",
-    "price": 2.28,
+    "bookie": "Ladbrokes/Neds",
+    "price": 3.15,
     "fair": 2.28
   },
   {
     "playerName": "Anthony Black",
     "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
     "market": "reb",
+    "line": 8,
+    "bookie": "Sportsbet",
+    "price": 5.2,
+    "fair": 3.04
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
+    "line": 9,
+    "bookie": "Ladbrokes/Neds",
+    "price": 6.75,
+    "fair": 5
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
     "line": 10,
-    "bookie": "",
-    "price": 7.75,
+    "bookie": "Ladbrokes/Neds",
+    "price": 10.5,
     "fair": 7.75
+  },
+  {
+    "playerName": "Anthony Black",
+    "sentence": "Per-minute: Black 0.24 reb/min (top 10% of guards) on a 30-min cap, projected 30 min",
+    "market": "reb",
+    "line": 12,
+    "bookie": "Sportsbet",
+    "price": 17,
+    "fair": 19.61
   },
   {
     "playerName": "Bam Adebayo",
     "sentence": "Per-minute: Adebayo 0.05 3pm/min (top 10% of centres) on a 31-min cap, projected 31 min",
     "market": "3pm",
     "line": 1,
-    "bookie": "",
-    "price": 1.58,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.53,
     "fair": 1.58
   },
   {
@@ -292,8 +607,8 @@
     "sentence": "Per-minute: Adebayo 0.05 3pm/min (top 10% of centres) on a 31-min cap, projected 31 min",
     "market": "3pm",
     "line": 2,
-    "bookie": "",
-    "price": 3.01,
+    "bookie": "Sportsbet",
+    "price": 3.45,
     "fair": 3.01
   },
   {
@@ -301,8 +616,8 @@
     "sentence": "Per-minute: Adebayo 0.05 3pm/min (top 10% of centres) on a 31-min cap, projected 31 min",
     "market": "3pm",
     "line": 3,
-    "bookie": "",
-    "price": 6.54,
+    "bookie": "Ladbrokes/Neds",
+    "price": 8.75,
     "fair": 6.54
   },
   {
@@ -310,8 +625,8 @@
     "sentence": "Per-minute: Adebayo 0.05 3pm/min (top 10% of centres) on a 31-min cap, projected 31 min",
     "market": "3pm",
     "line": 4,
-    "bookie": "",
-    "price": 15.87,
+    "bookie": "Dabble",
+    "price": 8,
     "fair": 15.87
   },
   {
@@ -337,53 +652,269 @@
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
     "line": 10,
-    "bookie": "",
-    "price": 1.09,
+    "bookie": "Sportsbet",
+    "price": 1.01,
     "fair": 1.09
   },
   {
     "playerName": "Stephen Curry",
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
+    "line": 12,
+    "bookie": "PointsBet (AU)",
+    "price": 1.04,
+    "fair": 1.15
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 13,
+    "bookie": "PointsBet (AU)",
+    "price": 1.06,
+    "fair": 1.19
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 14,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.04,
+    "fair": 1.22
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
     "line": 15,
-    "bookie": "",
-    "price": 1.25,
+    "bookie": "Sportsbet",
+    "price": 1.1,
     "fair": 1.25
   },
   {
     "playerName": "Stephen Curry",
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
+    "line": 16,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.11,
+    "fair": 1.27
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 17,
+    "bookie": "PointsBet (AU)",
+    "price": 1.19,
+    "fair": 1.29
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 18,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.2,
+    "fair": 1.31
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 19,
+    "bookie": "PointsBet (AU)",
+    "price": 1.29,
+    "fair": 1.33
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
     "line": 20,
-    "bookie": "",
-    "price": 1.35,
+    "bookie": "TAB",
+    "price": 1.36,
     "fair": 1.35
   },
   {
     "playerName": "Stephen Curry",
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
+    "line": 21,
+    "bookie": "PointsBet (AU)",
+    "price": 1.44,
+    "fair": 1.38
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 22,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.53,
+    "fair": 1.41
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 23,
+    "bookie": "PointsBet (AU)",
+    "price": 1.67,
+    "fair": 1.43
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 24,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.83,
+    "fair": 1.49
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
     "line": 25,
-    "bookie": "",
-    "price": 1.55,
+    "bookie": "Sportsbet",
+    "price": 1.96,
     "fair": 1.55
   },
   {
     "playerName": "Stephen Curry",
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
+    "line": 26,
+    "bookie": "Ladbrokes/Neds",
+    "price": 2.15,
+    "fair": 1.61
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 27,
+    "bookie": "PointsBet (AU)",
+    "price": 2.4,
+    "fair": 1.69
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 28,
+    "bookie": "Ladbrokes/Neds",
+    "price": 2.7,
+    "fair": 1.79
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 29,
+    "bookie": "PointsBet (AU)",
+    "price": 2.9,
+    "fair": 1.9
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
     "line": 30,
-    "bookie": "",
-    "price": 2.03,
+    "bookie": "Ladbrokes/Neds",
+    "price": 3.45,
     "fair": 2.03
   },
   {
     "playerName": "Stephen Curry",
     "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "pts",
+    "line": 31,
+    "bookie": "PointsBet (AU)",
+    "price": 3.7,
+    "fair": 2.19
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 32,
+    "bookie": "PointsBet (AU)",
+    "price": 4.2,
+    "fair": 2.38
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 33,
+    "bookie": "PointsBet (AU)",
+    "price": 4.75,
+    "fair": 2.61
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 34,
+    "bookie": "PointsBet (AU)",
+    "price": 5.25,
+    "fair": 2.88
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 35,
+    "bookie": "Ladbrokes/Neds",
+    "price": 7.75,
+    "fair": 3.22
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 36,
+    "bookie": "PointsBet (AU)",
+    "price": 7,
+    "fair": 3.62
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 37,
+    "bookie": "PointsBet (AU)",
+    "price": 9,
+    "fair": 4.12
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 38,
+    "bookie": "PointsBet (AU)",
+    "price": 10,
+    "fair": 4.72
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
+    "line": 39,
+    "bookie": "PointsBet (AU)",
+    "price": 11,
+    "fair": 5.49
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 1.07 pts/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "pts",
     "line": 40,
-    "bookie": "",
-    "price": 6.41,
+    "bookie": "Ladbrokes/Neds",
+    "price": 23,
     "fair": 6.41
   },
   {
@@ -400,8 +931,8 @@
     "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "3pm",
     "line": 2,
-    "bookie": "",
-    "price": 1.12,
+    "bookie": "Sportsbet",
+    "price": 1.05,
     "fair": 1.12
   },
   {
@@ -409,8 +940,8 @@
     "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "3pm",
     "line": 3,
-    "bookie": "",
-    "price": 1.25,
+    "bookie": "TAB",
+    "price": 1.22,
     "fair": 1.25
   },
   {
@@ -418,8 +949,8 @@
     "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "3pm",
     "line": 4,
-    "bookie": "",
-    "price": 1.44,
+    "bookie": "Sportsbet",
+    "price": 1.55,
     "fair": 1.44
   },
   {
@@ -427,26 +958,89 @@
     "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
     "market": "3pm",
     "line": 5,
-    "bookie": "",
-    "price": 1.74,
+    "bookie": "Sportsbet",
+    "price": 2.18,
     "fair": 1.74
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "3pm",
+    "line": 6,
+    "bookie": "Sportsbet",
+    "price": 3.3,
+    "fair": 2.23
+  },
+  {
+    "playerName": "Stephen Curry",
+    "sentence": "Per-minute: Curry 0.20 3pm/min (top 5% of guards) on a 30-min cap, game 4 back, projected 30 min",
+    "market": "3pm",
+    "line": 7,
+    "bookie": "Sportsbet",
+    "price": 5.5,
+    "fair": 3.01
+  },
+  {
+    "playerName": "Yaxel Lendeborg",
+    "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+    "market": "ast",
+    "line": 2,
+    "bookie": "Sportsbet",
+    "price": 1.06,
+    "fair": 1.09
   },
   {
     "playerName": "Yaxel Lendeborg",
     "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
     "market": "ast",
     "line": 3,
-    "bookie": "",
-    "price": 1.17,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.2,
     "fair": 1.17
+  },
+  {
+    "playerName": "Yaxel Lendeborg",
+    "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+    "market": "ast",
+    "line": 4,
+    "bookie": "Sportsbet",
+    "price": 1.54,
+    "fair": 1.28
+  },
+  {
+    "playerName": "Yaxel Lendeborg",
+    "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+    "market": "ast",
+    "line": 6,
+    "bookie": "Sportsbet",
+    "price": 3.27,
+    "fair": 1.67
+  },
+  {
+    "playerName": "Yaxel Lendeborg",
+    "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+    "market": "ast",
+    "line": 7,
+    "bookie": "Ladbrokes/Neds",
+    "price": 4,
+    "fair": 2.01
+  },
+  {
+    "playerName": "Yaxel Lendeborg",
+    "sentence": "Per-minute: Lendeborg 0.22 ast/min (top 5% of forwards) on a 33-min cap, minutes rising, projected 35 min",
+    "market": "ast",
+    "line": 8,
+    "bookie": "Sportsbet",
+    "price": 7.5,
+    "fair": 2.57
   },
   {
     "playerName": "Lauri Markkanen",
     "sentence": "Per-minute: Markkanen 0.13 3pm/min (top 5% of forwards) on a 29-min cap, game 3 back, projected 25 min",
     "market": "3pm",
     "line": 1,
-    "bookie": "",
-    "price": 1.13,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.02,
     "fair": 1.13
   },
   {
@@ -454,8 +1048,8 @@
     "sentence": "Per-minute: Markkanen 0.13 3pm/min (top 5% of forwards) on a 29-min cap, game 3 back, projected 25 min",
     "market": "3pm",
     "line": 2,
-    "bookie": "",
-    "price": 1.44,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.3,
     "fair": 1.44
   },
   {
@@ -463,17 +1057,26 @@
     "sentence": "Per-minute: Markkanen 0.13 3pm/min (top 5% of forwards) on a 29-min cap, game 3 back, projected 25 min",
     "market": "3pm",
     "line": 3,
-    "bookie": "",
-    "price": 2.04,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.94,
     "fair": 2.04
   },
   {
     "playerName": "Lauri Markkanen",
     "sentence": "Per-minute: Markkanen 0.13 3pm/min (top 5% of forwards) on a 29-min cap, game 3 back, projected 25 min",
     "market": "3pm",
+    "line": 4,
+    "bookie": "Ladbrokes/Neds",
+    "price": 3.15,
+    "fair": 3.17
+  },
+  {
+    "playerName": "Lauri Markkanen",
+    "sentence": "Per-minute: Markkanen 0.13 3pm/min (top 5% of forwards) on a 29-min cap, game 3 back, projected 25 min",
+    "market": "3pm",
     "line": 5,
-    "bookie": "",
-    "price": 5.41,
+    "bookie": "Ladbrokes/Neds",
+    "price": 5.8,
     "fair": 5.41
   },
   {
@@ -562,44 +1165,278 @@
     "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
     "market": "pts",
     "line": 15,
-    "bookie": "",
-    "price": 1.32,
+    "bookie": "Sportsbet",
+    "price": 1.01,
     "fair": 1.32
   },
   {
     "playerName": "Austin Reaves",
     "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
     "market": "pts",
+    "line": 17,
+    "bookie": "PointsBet (AU)",
+    "price": 1.04,
+    "fair": 1.38
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 18,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.03,
+    "fair": 1.42
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 19,
+    "bookie": "PointsBet (AU)",
+    "price": 1.07,
+    "fair": 1.47
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
     "line": 20,
-    "bookie": "",
-    "price": 1.53,
+    "bookie": "Sportsbet",
+    "price": 1.08,
     "fair": 1.53
   },
   {
     "playerName": "Austin Reaves",
     "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
     "market": "pts",
+    "line": 21,
+    "bookie": "PointsBet (AU)",
+    "price": 1.11,
+    "fair": 1.61
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 22,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.16,
+    "fair": 1.71
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 23,
+    "bookie": "PointsBet (AU)",
+    "price": 1.21,
+    "fair": 1.84
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 24,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.26,
+    "fair": 1.99
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
     "line": 25,
-    "bookie": "",
-    "price": 2.19,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.33,
     "fair": 2.19
   },
   {
     "playerName": "Austin Reaves",
     "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
     "market": "pts",
+    "line": 26,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.4,
+    "fair": 2.43
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 27,
+    "bookie": "PointsBet (AU)",
+    "price": 1.48,
+    "fair": 2.73
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 28,
+    "bookie": "Ladbrokes/Neds",
+    "price": 1.58,
+    "fair": 3.13
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 29,
+    "bookie": "PointsBet (AU)",
+    "price": 1.71,
+    "fair": 3.61
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
     "line": 30,
-    "bookie": "",
-    "price": 4.24,
+    "bookie": "Sportsbet",
+    "price": 1.91,
     "fair": 4.24
   },
   {
     "playerName": "Austin Reaves",
     "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
     "market": "pts",
+    "line": 31,
+    "bookie": "PointsBet (AU)",
+    "price": 2.05,
+    "fair": 5.05
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 32,
+    "bookie": "PointsBet (AU)",
+    "price": 2.3,
+    "fair": 6.13
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 33,
+    "bookie": "PointsBet (AU)",
+    "price": 2.55,
+    "fair": 7.52
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 34,
+    "bookie": "PointsBet (AU)",
+    "price": 2.75,
+    "fair": 9.43
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
     "line": 35,
-    "bookie": "",
-    "price": 12.05,
+    "bookie": "Sportsbet",
+    "price": 3.32,
     "fair": 12.05
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 36,
+    "bookie": "PointsBet (AU)",
+    "price": 3.6,
+    "fair": 15.63
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 37,
+    "bookie": "PointsBet (AU)",
+    "price": 4,
+    "fair": 20.41
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 38,
+    "bookie": "PointsBet (AU)",
+    "price": 4.5,
+    "fair": 27.03
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 39,
+    "bookie": "PointsBet (AU)",
+    "price": 5.25,
+    "fair": 37.04
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 40,
+    "bookie": "Sportsbet",
+    "price": 6,
+    "fair": 52.63
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 41,
+    "bookie": "PointsBet (AU)",
+    "price": 7,
+    "fair": 71.43
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 42,
+    "bookie": "PointsBet (AU)",
+    "price": 8.5,
+    "fair": 100
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 43,
+    "bookie": "PointsBet (AU)",
+    "price": 10,
+    "fair": 142.86
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 44,
+    "bookie": "PointsBet (AU)",
+    "price": 12,
+    "fair": 250
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 45,
+    "bookie": "Ladbrokes/Neds",
+    "price": 14,
+    "fair": 333.33
+  },
+  {
+    "playerName": "Austin Reaves",
+    "sentence": "Per-minute: Reaves 0.71 pts/min (top 10% of guards) on a 38-min cap, game 7 back, projected 37 min",
+    "market": "pts",
+    "line": 50,
+    "bookie": "Sportsbet",
+    "price": 34,
+    "fair": 1000
   }
 ]

@@ -1,0 +1,178 @@
+{
+  "slateDate": "2026-12-15",
+  "generatedAt": "2026-12-14T08:05:55.671Z",
+  "checks": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "severity": "ok",
+      "detail": "11 game(s) on 2026-12-15"
+    },
+    {
+      "id": "odds_coverage",
+      "label": "Odds coverage",
+      "severity": "ok",
+      "detail": "pricedLegCounts 4191 · probed 11 events"
+    },
+    {
+      "id": "pricing_ladder_monotonic",
+      "label": "Pricing ladder (P)",
+      "severity": "ok",
+      "detail": "model P non-increasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_fair_ladder",
+      "label": "Fair ladder",
+      "severity": "ok",
+      "detail": "fair non-decreasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_hit_rate_gap",
+      "label": "Model vs L10 hit rate",
+      "severity": "ok",
+      "detail": "no leg >25pp from last-10 hit rate (n≥8, unflagged)"
+    },
+    {
+      "id": "angles",
+      "label": "Angles",
+      "severity": "ok",
+      "detail": "642 playbook-tagged legs"
+    },
+    {
+      "id": "game_log_suspect",
+      "label": "Game log suspect",
+      "severity": "warn",
+      "detail": "Noah Clowney pts L10 includes suspect 2026-11-21 (pts); Keon Ellis pts L10 includes suspect 2026-12-11T00:30:00.000+00:00 (pts); Julius Randle q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts); Danny Wolf q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts); Baylor Scheierman q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts)"
+    },
+    {
+      "id": "card_leg_price_vs_fair",
+      "label": "Card leg price vs fair",
+      "severity": "ok",
+      "detail": "every published card leg ≥ 90% of fair at build bookie"
+    },
+    {
+      "id": "injuries_qdeps",
+      "label": "Injuries Q-deps",
+      "severity": "ok",
+      "detail": "no Q-usage blocks on card legs"
+    },
+    {
+      "id": "cards_main_play",
+      "label": "Main Play",
+      "severity": "ok",
+      "detail": "3 legs @ Sportsbet $7.46"
+    },
+    {
+      "id": "publish_window",
+      "label": "Publish window",
+      "severity": "ok",
+      "detail": "open"
+    },
+    {
+      "id": "odds_freshness",
+      "label": "Scout / prepublish prices",
+      "severity": "ok",
+      "detail": "card odds 2026-12-14T08:05:55.671Z · scout 2026-12-05T05:33:39.645Z"
+    },
+    {
+      "id": "phone_publish",
+      "label": "Phone at publish",
+      "severity": "ok",
+      "detail": "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published"
+    },
+    {
+      "id": "injuries_branch_vs_official",
+      "label": "Injuries branch vs NBA report",
+      "severity": "ok",
+      "detail": "persist 2026-12-14T08:00:00.000Z · NBA report 2026-12-14T08:00:00.000Z"
+    },
+    {
+      "id": "beneficiary_reason_mismatch",
+      "label": "Beneficiary reason parity",
+      "severity": "warn",
+      "detail": "Kingston Flemings on Injuries (Jalen Johnson) but 29 priced leg(s) lack injury reason; Saddiq Bey on Injuries (Mouhamed Gueye) but 1 priced leg(s) lack injury reason; Jeremiah Fears on Injuries (Mouhamed Gueye) but 16 priced leg(s) lack injury reason; Derik Queen on Injuries (Mouhamed Gueye) but 6 priced leg(s) lack injury reason"
+    }
+  ],
+  "coverageTable": [
+    {
+      "market": "3pm",
+      "legsBefore": 725,
+      "legsAfter": 725,
+      "pricedAfter": 476
+    },
+    {
+      "market": "ast",
+      "legsBefore": 822,
+      "legsAfter": 822,
+      "pricedAfter": 655
+    },
+    {
+      "market": "dd",
+      "legsBefore": 125,
+      "legsAfter": 125,
+      "pricedAfter": 119
+    },
+    {
+      "market": "pts",
+      "legsBefore": 2387,
+      "legsAfter": 2387,
+      "pricedAfter": 2083
+    },
+    {
+      "market": "q1ast",
+      "legsBefore": 3,
+      "legsAfter": 3,
+      "pricedAfter": 0
+    },
+    {
+      "market": "q1pts",
+      "legsBefore": 33,
+      "legsAfter": 33,
+      "pricedAfter": 9
+    },
+    {
+      "market": "q1reb",
+      "legsBefore": 12,
+      "legsAfter": 12,
+      "pricedAfter": 0
+    },
+    {
+      "market": "reb",
+      "legsBefore": 1150,
+      "legsAfter": 1150,
+      "pricedAfter": 817
+    },
+    {
+      "market": "td",
+      "legsBefore": 32,
+      "legsAfter": 32,
+      "pricedAfter": 32
+    }
+  ],
+  "genericVsLast5": [
+    {
+      "metric": "legCount",
+      "current": 5289,
+      "medianLast5": 0
+    },
+    {
+      "metric": "pricedLegs",
+      "current": 4191,
+      "medianLast5": 0
+    },
+    {
+      "metric": "angleLegs",
+      "current": 642,
+      "medianLast5": 0
+    },
+    {
+      "metric": "mainPlayBuilt",
+      "current": 1,
+      "medianLast5": 0
+    }
+  ],
+  "ciLines": [
+    "::warning::2026-12-15 pre-publish audit game_log_suspect: Noah Clowney pts L10 includes suspect 2026-11-21 (pts); Keon Ellis pts L10 includes suspect 2026-12-11T00:30:00.000+00:00 (pts); Julius Randle q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts); Danny Wolf q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts); Baylor Scheierman q1pts L10 includes suspect 2026-12-13T20:00:00.000+00:00 (q1pts)",
+    "::warning::2026-12-15 pre-publish audit beneficiary_reason_mismatch: Kingston Flemings on Injuries (Jalen Johnson) but 29 priced leg(s) lack injury reason; Saddiq Bey on Injuries (Mouhamed Gueye) but 1 priced leg(s) lack injury reason; Jeremiah Fears on Injuries (Mouhamed Gueye) but 16 priced leg(s) lack injury reason; Derik Queen on Injuries (Mouhamed Gueye) but 6 priced leg(s) lack injury reason"
+  ]
+}

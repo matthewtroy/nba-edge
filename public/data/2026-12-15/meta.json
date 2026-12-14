@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-14T07:35:09.169Z",
+  "lastUpdated": "2026-12-14T08:09:59.051Z",
+  "oddsLastPulled": "2026-12-14T08:05:55.671Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 11,
   "smallSlate": false,
@@ -15,19 +16,19 @@
   ],
   "modelSanityChecked": 228,
   "modelSanityFailures": 38,
-  "formGuardExcludedCount": 748,
+  "formGuardExcludedCount": 1459,
   "gameOddsPriceAge": {
-    "401910104": "Prices from 4:33 pm",
-    "401910105": "Prices from 4:33 pm",
-    "401910106": "Prices from 4:33 pm",
-    "401910107": "Prices from 4:33 pm",
-    "401910108": "Prices from 4:33 pm",
-    "401910109": "Prices from 4:33 pm",
-    "401910110": "Prices from 4:33 pm",
-    "401910111": "Prices from 4:33 pm",
-    "401910112": "Prices from 4:33 pm",
-    "401910113": "Prices from 4:33 pm",
-    "401910114": "Prices from 4:33 pm"
+    "401910104": "Prices from 7:05 pm",
+    "401910105": "Prices from 7:05 pm",
+    "401910106": "Prices from 7:05 pm",
+    "401910107": "Prices from 7:05 pm",
+    "401910108": "Prices from 7:05 pm",
+    "401910109": "Prices from 7:05 pm",
+    "401910110": "Prices from 7:05 pm",
+    "401910111": "Prices from 7:05 pm",
+    "401910112": "Prices from 7:05 pm",
+    "401910113": "Prices from 7:05 pm",
+    "401910114": "Prices from 7:05 pm"
   },
   "slateTipDate": "2026-12-15",
   "whatChanged": [
@@ -35,41 +36,41 @@
     "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
     "Franz Wagner out → Desmond Bane +3.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_02_30AM.pdf",
-    "reportTime": "2026-12-14T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_03_00AM.pdf",
+    "reportTime": "2026-12-14T08:00:00.000Z",
     "rowsParsed": 71,
     "rowsMatchedToSlate": 62
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 791,
-      "priced": 0
+      "total": 2387,
+      "priced": 2083
     },
     "reb": {
-      "total": 638,
-      "priced": 0
+      "total": 1150,
+      "priced": 817
     },
     "ast": {
-      "total": 391,
-      "priced": 0
+      "total": 822,
+      "priced": 655
     },
     "3pm": {
-      "total": 656,
-      "priced": 0
+      "total": 725,
+      "priced": 476
     },
     "dd": {
-      "total": 69,
-      "priced": 0
+      "total": 125,
+      "priced": 119
     },
     "q1pts": {
-      "total": 24,
-      "priced": 0
+      "total": 33,
+      "priced": 9
     },
     "td": {
-      "total": 9,
-      "priced": 0
+      "total": 32,
+      "priced": 32
     },
     "q1reb": {
       "total": 12,
@@ -80,9 +81,16 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Best SGM: Alperen Sengun edge miss at Sportsbet",
+    "Best SGM: OG Anunoby edge miss at Sportsbet"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-14T07:35:09.418Z",
+    "ranAt": "2026-12-14T08:09:59.456Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -120,7 +128,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-14T08:05:55.671Z",
+    "publishedAt": "2026-12-14T08:05:55.671Z",
+    "slateDate": "2026-12-15",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:05pm",
   "injuriesAtTip": []
 }
