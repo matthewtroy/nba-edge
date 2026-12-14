@@ -142,6 +142,7 @@ export function qualifiesPlaybookDoubleUpStructural(leg: PickLeg): boolean {
     qualifiesPlaybookMainStarterSlot(leg) &&
     isMainPlayStatLine(leg.market, leg.line) &&
     !leg.market.startsWith("q1") &&
+    !leg.ageB2B &&
     !leg.tags.includes("Check news") &&
     !legHasNegativeRoleRisk(leg) &&
     leg.questionableUsageBlocked !== true &&

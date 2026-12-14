@@ -41,6 +41,10 @@ import {
 } from "./games-tab-sgm.js";
 import type { CrossGameSgmGroup, SlateGame } from "./types.js";
 import { crossGameMultiHasClash, legsClash, multiHasClash, sameGameLegsCompete } from "./clash.js";
+import {
+  applySameGameCardPricingToBets,
+  distinctGameCount,
+} from "./same-game-haircut.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
 import {
   cappedStarterProductionOk,
@@ -687,6 +691,7 @@ export function buildMultis(
   }
 
   finalBets = dedupeQ1Multis(finalBets, picksById, logsByPlayer);
+  finalBets = applySameGameCardPricingToBets(finalBets, picks);
 
   logMultiBuildSummary({ picks, pool, built: finalBets, notBuilt });
 
@@ -705,16 +710,11 @@ function countPerGame(chosen: PickLeg[], gameId: string): number {
 }
 
 function mainPlaySummary(legs: PickLeg[], bookie: string): string {
-  const sameGame = legs.some((leg, index) =>
-    legs.some((other, otherIndex) => otherIndex > index && other.gameId === leg.gameId)
-  );
   const angleN = legs.filter((l) => isQualifyingMainPlayAngleLeg(l)).length;
   const valueN = legs.length - angleN;
-  const base =
-    valueN > 0
-      ? `${angleN} angle + ${valueN} value @ ${bookie}`
-      : `${angleN} angle legs @ ${bookie}`;
-  return sameGame ? `${base} · same-game SGM proxy` : base;
+  return valueN > 0
+    ? `${angleN} angle + ${valueN} value @ ${bookie}`
+    : `${angleN} angle legs @ ${bookie}`;
 }
 
 function crossGameMinCovered(slateLength: number): number {
@@ -862,6 +862,8 @@ function compareDoubleUpCand(
 ): number {
   const priority = priorityAngleCount(b.legs) - priorityAngleCount(a.legs);
   if (priority !== 0) return priority;
+  const games = distinctGameCount(b.legs) - distinctGameCount(a.legs);
+  if (games !== 0) return games;
   const tierA = cardTierForLegs(a.legs, a.bookie);
   const tierB = cardTierForLegs(b.legs, b.bookie);
   const tierCmp = compareCardTiers(tierA, tierB);
@@ -1292,6 +1294,7 @@ function findMainPlaySubset(
     actual: number;
     req: number;
     legCount: number;
+    gameCount: number;
     cardTier: ReturnType<typeof cardTierForLegs>;
     rank: number;
   };
@@ -1344,6 +1347,7 @@ function findMainPlaySubset(
       actual,
       req,
       legCount: depth,
+      gameCount: distinctGameCount(chosen),
       cardTier: cardTierForLegs(chosen, b),
       rank: search?.playbookOfficial ? mainPlayRankScore(chosen, b) : 0,
     };

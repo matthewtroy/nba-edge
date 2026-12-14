@@ -25,7 +25,9 @@ describe("Best SGM home range picker", () => {
     const { bets } = buildMultis(picks, slate.length, 300, 0.08, [], undefined, slate);
     const boost = bets.find((m) => m.type === "boostSgm")!;
     expect(boost.legs).toEqual(official!.card.legs.map((l) => l.id));
-    expect(boost.bestBookieTotal).toBeCloseTo(3.64, 2);
+    // Same-game Best Multi gets the configurable SGM haircut (default 0.87).
+    expect(boost.bestBookieTotal).toBeCloseTo(3.64 * 0.87, 2);
+    expect(boost.summary).toMatch(/includes SGM/i);
   });
 
   it("$4–8 band re-picks from tab candidates", () => {

@@ -18,14 +18,31 @@ export function mainPlayInSweetSpot(total: number): boolean {
   return total >= MAIN_PLAY_SWEET_MIN && total <= MAIN_PLAY_SWEET_MAX;
 }
 
-/** Rank Main Play: card tier → EV (p×total) → leg count. */
+/** Rank Main Play: card tier → distinct games → EV (p×total) → leg count. */
 export function compareMainPlayCandidates(
-  a: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null },
-  b: { total: number; surplus: number; p: number; legCount?: number; cardTier?: CardTier | null }
+  a: {
+    total: number;
+    surplus: number;
+    p: number;
+    legCount?: number;
+    gameCount?: number;
+    cardTier?: CardTier | null;
+  },
+  b: {
+    total: number;
+    surplus: number;
+    p: number;
+    legCount?: number;
+    gameCount?: number;
+    cardTier?: CardTier | null;
+  }
 ): number {
   const aRank = a.cardTier ? TIER_RANK[a.cardTier] : 0;
   const bRank = b.cardTier ? TIER_RANK[b.cardTier] : 0;
   if (aRank !== bRank) return bRank - aRank;
+  const aGames = a.gameCount ?? 0;
+  const bGames = b.gameCount ?? 0;
+  if (aGames !== bGames) return bGames - aGames;
   const evA = a.p * a.total;
   const evB = b.p * b.total;
   if (Math.abs(evB - evA) > 1e-12) return evB - evA;
