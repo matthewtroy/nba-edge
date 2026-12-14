@@ -219,7 +219,7 @@ function angleBestSgm(
     reason: "",
     bet: {
       type: "boostSgm",
-      label: "Best SGM",
+      label: "Best Multi",
       legs: best.legs.map((leg) => leg.id),
       combinedProbability: p,
       combinedFairPrice: fair,
@@ -265,7 +265,7 @@ export function buildBestSgmMultiFromTab(
     picked,
     bet: {
       type: "boostSgm",
-      label: "Best SGM",
+      label: "Best Multi",
       legs: card.legs.map((l) => l.id),
       combinedProbability: p,
       combinedFairPrice: fair,

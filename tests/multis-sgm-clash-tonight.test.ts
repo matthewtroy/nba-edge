@@ -90,17 +90,11 @@ describe("2026-11-26 cross / best SGM clash resolve", () => {
       undefined,
       games
     );
-    expect(
-      notBuilt.some((n) => n.type === "crossGameSgm" && /Clash rule/i.test(n.reason))
-    ).toBe(false);
+    expect(bets.find((m) => m.type === "crossGameSgm")).toBeUndefined();
     expect(
       notBuilt.some((n) => n.type === "boostSgm" && /Clash rule/i.test(n.reason))
     ).toBe(false);
-    const cross = bets.find((m) => m.type === "crossGameSgm");
     const best = bets.find((m) => m.type === "boostSgm");
-    if (cross) {
-      expect(cross.legs.length).toBeGreaterThanOrEqual(2);
-    }
     expect(best).toBeDefined();
     expect(best!.legs.length).toBeGreaterThanOrEqual(2);
     expect(best!.legs.length).toBeLessThanOrEqual(5);

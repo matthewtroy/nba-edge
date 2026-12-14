@@ -297,7 +297,7 @@ describe("prod fix pass 5 — extra Best SGM", () => {
     expect(extras).toHaveLength(1);
     const sgm = extras[0]!;
     expect(sgm.betType).toBe("boostSgm");
-    expect(sgm.label).toBe("Best SGM");
+    expect(sgm.label).toBe("Best Multi");
     expect(sgm.bookie).toBe("bet365");
     expect(sgm.legIds).toEqual(extraLegs);
     expect(sgm.publishedCombinedPrice).toBe(7.875);
@@ -310,8 +310,8 @@ describe("prod fix pass 5 — extra Best SGM", () => {
   it("published Picklebet Best SGM stays and both count under Best SGM", () => {
     const sgms = slice.official.bets.filter((b) => b.betType === "boostSgm");
     expect(sgms.map((b) => b.bookie)).toEqual(["Picklebet", "bet365"]);
-    expect(sgms.every((b) => b.label === "Best SGM")).toBe(true);
-    const row = slice.official.byBetType["Best SGM"]!;
+    expect(sgms.every((b) => b.betType === "boostSgm")).toBe(true);
+    const row = slice.official.byBetType["Best Multi"]!;
     expect(row.bets).toBe(2);
     expect(row.won).toBe(1);
     expect(row.lost).toBe(1);
@@ -326,7 +326,7 @@ describe("prod fix pass 5 — extra Best SGM", () => {
       root.render(createElement(ResultsScreen, { data: { results: slice } as unknown as DataBundle }));
     });
     const sgmRow = [...host.querySelectorAll("[data-results='other-bets'] button")].find((b) =>
-      /Best SGM/.test(b.textContent ?? "")
+      /Best Multi/.test(b.textContent ?? "")
     ) as HTMLButtonElement;
     expect(sgmRow.textContent).toMatch(/1–1/);
     await act(async () => sgmRow.click());
@@ -465,7 +465,7 @@ describe("prod fix pass 5 — Results redesign", () => {
       (b) => (b.textContent ?? "").replace(/[▸▾]/g, "").trim()
     );
     expect(rows.map((r) => r.split(/\d/)[0]!.trim())).toEqual([
-      "Double Up", "Best SGM", "Cross", "Booster", "Longshot", "Q",
+      "Double Up", "Best Multi", "Cross (retired)", "Booster", "Longshot", "Q",
     ]);
     const booster = [...host.querySelectorAll("[data-results='other-bets'] li > button")][3] as HTMLButtonElement;
     expect(booster.textContent).toMatch(/0\.05u/);

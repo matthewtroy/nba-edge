@@ -8,7 +8,6 @@ const CORE_TYPES: MultiType[] = [
   "mainPlay",
   "doubleUp",
   "booster",
-  "crossGameSgm",
   "boostSgm",
   "longshot",
   "q1Multi",

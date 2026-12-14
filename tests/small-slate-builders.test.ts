@@ -111,14 +111,13 @@ describe("small slate builders", () => {
     }
   });
 
-  it("builds a cross-game SGM on two priced games", () => {
+  it("does not build retired cross-game SGM on two priced games", () => {
     const picks = [
       leg({ id: "a", gameId: "g1", team: "Hawks", playerId: "p1", playerName: "Scorer", market: "pts", line: 20, bestPrice: 1.7, bookiePrices: { Sportsbet: 1.7 } }),
       leg({ id: "b", gameId: "g2", team: "Spurs", playerId: "p2", playerName: "Other", market: "ast", line: 8, bestPrice: 1.6, bookiePrices: { Sportsbet: 1.6 } }),
     ];
     const { bets, notBuilt } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1", "g2"]));
-    const cross = bets.find((bet) => bet.type === "crossGameSgm");
-    expect(cross?.legs.length).toBe(2);
+    expect(bets.find((bet) => bet.type === "crossGameSgm")).toBeUndefined();
     expect(notBuilt.find((row) => row.type === "crossGameSgm")).toBeUndefined();
   });
 

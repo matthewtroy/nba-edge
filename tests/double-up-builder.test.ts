@@ -83,17 +83,17 @@ describe("Best Double Up builder", () => {
     }
   });
 
-  it("is a separate type from crossGameSgm and sits after Main Play on Home", () => {
+  it("is a separate type from retired crossGameSgm and sits after Booster on Home", () => {
     const multis = fs.readFileSync(path.join(process.cwd(), "lib/multis.ts"), "utf8");
     expect(multis).toMatch(/doubleUp:\s*"Best Double Up"/);
-    expect(multis).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi"/);
+    expect(multis).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi \(retired\)"/);
     expect(DOUBLE_UP_EXTRA_LEG_PP).toBe(0.03);
     const orderSrc = fs.readFileSync(
       path.join(process.cwd(), "src/screens/TodayScreen.tsx"),
       "utf8"
     );
     const order = orderSrc.match(/const ORDER = \[([\s\S]*?)\] as const/)![1];
-    expect(order.indexOf('"doubleUp"')).toBeGreaterThan(order.indexOf('"mainPlay"'));
-    expect(order.indexOf('"crossGameSgm"')).toBeGreaterThan(order.indexOf('"doubleUp"'));
+    expect(order.indexOf('"doubleUp"')).toBeGreaterThan(order.indexOf('"booster"'));
+    expect(order.indexOf('"crossGameSgm"')).toBe(-1);
   });
 });

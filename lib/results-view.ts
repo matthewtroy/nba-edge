@@ -28,8 +28,8 @@ export interface BetTypeSummary {
 /** Compact Results table rows under Main Play, in display order. */
 export const OTHER_BET_ROWS: { kind: ResultsBetKind; label: string }[] = [
   { kind: "doubleUp", label: "Double Up" },
-  { kind: "boostSgm", label: "Best SGM" },
-  { kind: "crossGameSgm", label: "Cross" },
+  { kind: "boostSgm", label: "Best Multi" },
+  { kind: "crossGameSgm", label: "Cross (retired)" },
   { kind: "booster", label: "Booster" },
   { kind: "longshot", label: "Longshot" },
   { kind: "q1Multi", label: "Q1" },

@@ -285,7 +285,6 @@ export function runAngleFirstAudit(cache: GameLogCacheFile): AngleAuditResult {
     "doubleUp",
     "booster",
     "boostSgm",
-    "crossGameSgm",
     "q1Multi",
     "longshot",
   ] as const;

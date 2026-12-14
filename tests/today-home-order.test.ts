@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 
 describe("Today home card order", () => {
-  it("Best Double Up (doubleUp) follows Main Play; Cross-Game SGM keeps own slot", () => {
+  it("Main Play → Booster → Double Up → Best Multi; no Cross-Game SGM", () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), "src/screens/TodayScreen.tsx"),
       "utf8"
@@ -12,12 +12,14 @@ describe("Today home card order", () => {
     expect(match).toBeTruthy();
     const order = match![1];
     const mainIdx = order.indexOf('"mainPlay"');
-    const doubleIdx = order.indexOf('"doubleUp"');
     const boosterIdx = order.indexOf('"booster"');
+    const doubleIdx = order.indexOf('"doubleUp"');
+    const boostSgmIdx = order.indexOf('"boostSgm"');
     const crossIdx = order.indexOf('"crossGameSgm"');
     expect(mainIdx).toBeGreaterThan(-1);
-    expect(doubleIdx).toBeGreaterThan(mainIdx);
-    expect(boosterIdx).toBeGreaterThan(doubleIdx);
-    expect(crossIdx).toBeGreaterThan(boosterIdx);
+    expect(boosterIdx).toBeGreaterThan(mainIdx);
+    expect(doubleIdx).toBeGreaterThan(boosterIdx);
+    expect(boostSgmIdx).toBeGreaterThan(doubleIdx);
+    expect(crossIdx).toBe(-1);
   });
 });

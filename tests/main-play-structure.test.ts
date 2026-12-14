@@ -267,10 +267,6 @@ describe("Main Play structure (all slate sizes)", () => {
     expect(booster!.legs.length).toBeGreaterThanOrEqual(3);
 
     expect(bets.find((b) => b.type === "crossGameSgm")).toBeUndefined();
-    expect(
-      notBuilt.some(
-        (n) => n.type === "crossGameSgm" && /single-game slate/i.test(n.reason)
-      )
-    ).toBe(true);
+    expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);
   });
 });

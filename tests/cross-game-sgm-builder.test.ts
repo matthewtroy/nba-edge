@@ -239,13 +239,13 @@ describe("2026-11-28 cross gate (public data)", () => {
     expect(qualifiesCrossGameSgmLeg(bridges!, "Ladbrokes", picks)).toBe(true);
   });
 
-  it("buildMultis cross includes DAL@PHX and DEN@UTA", () => {
+  it("buildMultis no longer builds Cross-Game SGM (retired)", () => {
     const picks = frozenOfficialSlatePicks(DATA);
     if (!picks) return;
     const games = JSON.parse(
       fs.readFileSync(path.join(DATA, "slate.json"), "utf8")
     ) as SlateGame[];
-    const { bets } = buildMultis(
+    const { bets, notBuilt } = buildMultis(
       picks,
       games.length,
       300,
@@ -254,14 +254,8 @@ describe("2026-11-28 cross gate (public data)", () => {
       undefined,
       games
     );
-    const cross = bets.find((b) => b.type === "crossGameSgm");
-    expect(cross).toBeDefined();
-    const pmap = new Map(picks.map((p) => [p.id, p]));
-    const gids = new Set(
-      cross!.legs.map((id) => pmap.get(id)!.gameId)
-    );
-    expect(gids.has("401909332")).toBe(true);
-    expect(gids.has("401909334")).toBe(true);
+    expect(bets.find((b) => b.type === "crossGameSgm")).toBeUndefined();
+    expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);
   });
 
   it("built cross passes gate with no sub-ladder legs", () => {
@@ -283,7 +277,7 @@ describe("2026-11-28 cross gate (public data)", () => {
 describe("crossGameSgm builder", () => {
   const DATA = fixtureSlateDir("2026-11-26");
 
-  it("notBuilt when fewer than 2 games qualify", () => {
+  it("retired: buildMultis never emits crossGameSgm (even single-game)", () => {
     const picks = JSON.parse(
       fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
     ) as PickLeg[];
@@ -301,22 +295,10 @@ describe("crossGameSgm builder", () => {
       small
     );
     expect(bets.find((m) => m.type === "crossGameSgm")).toBeUndefined();
-    expect(
-      notBuilt.some(
-        (n) =>
-          n.type === "crossGameSgm" &&
-          (/single-game slate|covers all|fewer|games/i.test(n.reason) ||
-            n.reason.includes(`${CROSS_SGM_MIN_GAMES}`))
-      )
-    ).toBe(true);
-    expect(
-      notBuilt.some(
-        (n) => n.type === "crossGameSgm" && /single-game slate/i.test(n.reason)
-      )
-    ).toBe(true);
+    expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);
   });
 
-  it("built cross allows 1–3 legs per game and omits Not included summary", () => {
+  it("retired: buildMultis omits Cross-Game SGM on multi-game slates", () => {
     const picks = JSON.parse(
       fs.readFileSync(path.join(DATA, "picks.json"), "utf8")
     ) as PickLeg[];
@@ -324,7 +306,7 @@ describe("crossGameSgm builder", () => {
       fs.readFileSync(path.join(DATA, "slate.json"), "utf8")
     ) as SlateGame[];
     if (games.length < CROSS_SGM_MIN_GAMES) return;
-    const { bets } = buildMultis(
+    const { bets, notBuilt } = buildMultis(
       picks,
       games.length,
       300,
@@ -333,21 +315,7 @@ describe("crossGameSgm builder", () => {
       undefined,
       games
     );
-    const cross = bets.find((m) => m.type === "crossGameSgm");
-    if (!cross) return;
-    const byGame = new Map<string, number>();
-    for (const id of cross.legs) {
-      const legRow = picks.find((p) => p.id === id)!;
-      byGame.set(legRow.gameId, (byGame.get(legRow.gameId) ?? 0) + 1);
-    }
-    for (const n of byGame.values()) {
-      expect(n).toBeGreaterThanOrEqual(1);
-      expect(n).toBeLessThanOrEqual(CROSS_LEGS_PER_GAME_MAX);
-    }
-    expect(cross.summary?.includes("Not included")).toBe(false);
-    const resolved = cross.legs
-      .map((id) => picks.find((p) => p.id === id))
-      .filter(Boolean) as PickLeg[];
-    expect(crossGameMultiHasClash(resolved)).toBe(false);
+    expect(bets.find((m) => m.type === "crossGameSgm")).toBeUndefined();
+    expect(notBuilt.some((n) => n.type === "crossGameSgm")).toBe(false);
   });
 });

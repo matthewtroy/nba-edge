@@ -109,7 +109,7 @@ describe("prod fix pass 2 — building screen", () => {
     expect(src).toContain('data-testid="slate-building-screen"');
     expect(src).toContain("Main Play");
     expect(src).toContain("Best Double Up");
-    expect(src).toContain("Best SGM");
+    expect(src).toContain("Best Multi");
     expect(src).toContain("Card time TBC");
     expect(src).toContain("NO_NBA_TODAY_BUILDING_TEASE");
     expect(src).not.toMatch(/No NBA tomorrow/i);

@@ -43,7 +43,7 @@ describe("fill_missing preserve + dedupe", () => {
   it("rejects duplicate core types on merge", () => {
     const bets: MultiBet[] = [
       {
-        type: "crossGameSgm",
+        type: "boostSgm",
         label: "A",
         legs: ["a", "b"],
         combinedProbability: 0.2,
@@ -52,7 +52,7 @@ describe("fill_missing preserve + dedupe", () => {
         summary: "1",
       },
       {
-        type: "crossGameSgm",
+        type: "boostSgm",
         label: "B",
         legs: ["c", "d"],
         combinedProbability: 0.2,

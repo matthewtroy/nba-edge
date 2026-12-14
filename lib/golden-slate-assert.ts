@@ -98,9 +98,9 @@ export function assertGoldenSlate(result: GoldenSlateResult): GoldenAssertionFai
       )
     );
   }
-  if (!m.crossGameSgmBuilt) {
+  if (m.crossGameSgmBuilt) {
     failures.push(
-      fail("cross_game_sgm_built", "Cross-Game SGM", "built", "not built")
+      fail("cross_game_sgm_retired", "Cross-Game SGM", "not built (retired)", "built")
     );
   }
   if (m.mainPlayAngleLegs < 2) {

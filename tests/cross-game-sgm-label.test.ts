@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import fs from "fs";
 import path from "path";
 
-describe("Cross-Game SGM label restored", () => {
-  it("LABELS and settle maps use Cross-Game SGM Multi for crossGameSgm", () => {
+describe("Cross-Game SGM retired", () => {
+  it("LABELS mark crossGameSgm retired; Best Multi is boostSgm", () => {
     const multis = fs.readFileSync(path.join(process.cwd(), "lib/multis.ts"), "utf8");
     const settle = fs.readFileSync(
       path.join(process.cwd(), "lib/official-bet-settle.ts"),
@@ -13,20 +13,24 @@ describe("Cross-Game SGM label restored", () => {
       path.join(process.cwd(), "lib/multi-filter-log.ts"),
       "utf8"
     );
-    expect(multis).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi"/);
-    expect(multis).toMatch(/label:\s*"Cross-Game SGM Multi"/);
+    expect(multis).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi \(retired\)"/);
+    expect(multis).toMatch(/boostSgm:\s*"Best Multi"/);
     expect(multis).not.toMatch(/crossGameSgm:\s*"Best Double Up"/);
-    expect(settle).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi"/);
-    expect(filterLog).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi"/);
+    expect(settle).toMatch(/crossGameSgm:\s*"Cross-Game SGM \(retired\)"/);
+    expect(settle).toMatch(/boostSgm:\s*"Best Multi"/);
+    expect(filterLog).toMatch(/crossGameSgm:\s*"Cross-Game SGM Multi \(retired\)"/);
   });
 
-  it("SYSTEM.md documents Cross-Game SGM not Best Double Up rename", () => {
+  it("buildMultis no longer invokes Cross-Game SGM builder", () => {
+    const multis = fs.readFileSync(path.join(process.cwd(), "lib/multis.ts"), "utf8");
+    expect(multis).toMatch(/Cross-Game SGM retired/);
+    expect(multis).not.toMatch(/buildCrossGameSgm\(crossPool/);
+  });
+
+  it("SYSTEM.md still documents historical crossGameSgm type", () => {
     const sys = fs.readFileSync(path.join(process.cwd(), "docs/SYSTEM.md"), "utf8");
-    expect(sys).toMatch(/### Cross-Game SGM/);
     expect(sys).toMatch(/`crossGameSgm`/);
-    expect(sys).toMatch(/Cross-Game SGM Multi/);
-    expect(sys).not.toMatch(/Best Double Up \(`type: crossGameSgm`\)/);
-    expect(sys).not.toMatch(/Label \*\*Best Double Up\*\* \(`type: crossGameSgm`\)/);
     expect(sys).toMatch(/`doubleUp`/);
+    expect(sys).not.toMatch(/Best Double Up \(`type: crossGameSgm`\)/);
   });
 });

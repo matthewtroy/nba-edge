@@ -21,11 +21,10 @@ import { AdminOpsStrip } from "../components/AdminOpsStrip";
 import { BreakingAnglesPanel } from "../components/BreakingAnglesPanel";
 const ORDER = [
   "mainPlay",
-  "doubleUp",
   "booster",
-  "q1Multi",
-  "crossGameSgm",
+  "doubleUp",
   "boostSgm",
+  "q1Multi",
   "longshot",
 ] as const;
 
@@ -114,11 +113,16 @@ export function TodayScreen({
   const multis = useMemo(
     () =>
       [...displayMultis]
-        .sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type))
         .filter((m) => {
+          if (m.type === "crossGameSgm") return false; // retired
           if (m.type === "longshot" && !showLongshots) return false;
           if (m.type === "q1Multi" && !showQ1) return false;
           return true;
+        })
+        .sort((a, b) => {
+          const ai = ORDER.indexOf(a.type as (typeof ORDER)[number]);
+          const bi = ORDER.indexOf(b.type as (typeof ORDER)[number]);
+          return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
         }),
     [displayMultis, showLongshots, showQ1]
   );

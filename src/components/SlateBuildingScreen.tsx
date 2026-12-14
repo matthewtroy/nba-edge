@@ -161,7 +161,7 @@ export function SlateBuildingScreen({
       <div className="mt-5">
         <LockedPlaceholder title="Main Play" />
         <LockedPlaceholder title="Best Double Up" />
-        <LockedPlaceholder title="Best SGM" />
+        <LockedPlaceholder title="Best Multi" />
       </div>
     </section>
   );

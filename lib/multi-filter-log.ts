@@ -9,9 +9,9 @@ const TYPE_LABEL: Record<MultiType, string> = {
   mainPlay: "Main Play",
   doubleUp: "Best Double Up",
   booster: "Booster",
-  q1Multi: "Q1 Multi",
-  crossGameSgm: "Cross-Game SGM Multi",
-  boostSgm: "Best SGM",
+  q1Multi: "Best Q1 Play",
+  crossGameSgm: "Cross-Game SGM Multi (retired)",
+  boostSgm: "Best Multi",
   longshot: "Longshot",
 };
 

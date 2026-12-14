@@ -394,9 +394,9 @@ const LABELS: Record<MultiType, string> = {
   mainPlay: "Main Play",
   doubleUp: "Best Double Up",
   booster: "Booster",
-  q1Multi: "Q1 Multi",
-  crossGameSgm: "Cross-Game SGM Multi",
-  boostSgm: "Best SGM",
+  q1Multi: "Best Q1 Play",
+  crossGameSgm: "Cross-Game SGM Multi (retired)",
+  boostSgm: "Best Multi",
   longshot: "Longshot",
 };
 
@@ -427,13 +427,6 @@ export function buildMultis(
   const catalogIndex = buildCatalogMarketIndex(catalog);
   logHeap("multis catalog index");
   const byP = [...pool].sort(sortLegs);
-  const crossPool = supportivePicks.filter(
-    (p) =>
-      !p.market.startsWith("q1") &&
-      passesFormGuard(p) &&
-      !p.tags.includes("Price only") &&
-      (playbookPlayFromLeg(p) != null || crossGameStructuralLeg(p))
-  );
   const notBuilt: MultiNotBuilt[] = [];
   const multis: MultiBet[] = [];
   const fallbackByType = new Map<MultiType, MultiBet[]>();
@@ -478,12 +471,8 @@ export function buildMultis(
   multis.push(...q1Attempt.bets);
   logHeap("after q1Multi");
 
-  const cross = buildCrossGameSgm(crossPool, minEdgeFraction, catalog, catalogIndex, slateGames);
-  const crossBuilt = cross.bets?.length ? cross.bets : cross.bet ? [cross.bet] : [];
-  fallbackByType.set("crossGameSgm", cross.candidates);
-  if (crossBuilt.length) multis.push(...crossBuilt);
-  else notBuilt.push({ type: "crossGameSgm", label: LABELS.crossGameSgm, reason: cross.reason });
-  logHeap("after crossGameSgm");
+  // Cross-Game SGM retired — no longer built for Home / official card.
+  logHeap("after crossGameSgm (retired)");
 
   const boostSgm = buildBoostSgm(
     supportivePicks,
@@ -1936,7 +1925,7 @@ function q1MultiFromLegs(
   const feed = bestFeedMultiQuote(legs);
   return {
     type: "q1Multi",
-    label: "Q1 Multi",
+    label: LABELS.q1Multi,
     variant,
     legs: legs.map((l) => l.id),
     combinedProbability: p,

@@ -202,6 +202,6 @@ describe("multi gate fallback + fill_missing", () => {
     const pmap = new Map(picks.map((p) => [p.id, p]));
     const gated = gateAllMultis(bets, pmap, picks);
     expect(gated.dropped).toHaveLength(0);
-    expect(bets.some((b) => b.type === "doubleUp" || b.type === "crossGameSgm")).toBe(true);
+    expect(bets.some((b) => b.type === "doubleUp" || b.type === "boostSgm")).toBe(true);
   });
 });
