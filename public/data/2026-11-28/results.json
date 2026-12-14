@@ -1,14 +1,148 @@
 {
-  "updatedAt": "2026-11-28T10:10:02.347Z",
+  "updatedAt": "2026-12-14T10:23:30.990Z",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-11-28",
+      "notBuilt": [
+        {
+          "type": "booster",
+          "label": "Booster",
+          "reason": "Booster: no line/edge (3 legs tried at Picklebet; edge miss)"
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401909326",
+          "filter": "50+",
+          "reason": "Heat @ Knicks: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909327",
+          "filter": "10–20",
+          "reason": "Bucks @ Pistons: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909327",
+          "filter": "20–50",
+          "reason": "Bucks @ Pistons: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909327",
+          "filter": "50+",
+          "reason": "Bucks @ Pistons: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909328",
+          "filter": "10–20",
+          "reason": "76ers @ Pacers: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909328",
+          "filter": "20–50",
+          "reason": "76ers @ Pacers: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909328",
+          "filter": "50+",
+          "reason": "76ers @ Pacers: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909329",
+          "filter": "10–20",
+          "reason": "Nets @ Raptors: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909329",
+          "filter": "20–50",
+          "reason": "Nets @ Raptors: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909329",
+          "filter": "50+",
+          "reason": "Nets @ Raptors: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909330",
+          "filter": "10–20",
+          "reason": "Hawks @ Celtics: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909330",
+          "filter": "20–50",
+          "reason": "Hawks @ Celtics: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909330",
+          "filter": "50+",
+          "reason": "Hawks @ Celtics: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909331",
+          "filter": "50+",
+          "reason": "Grizzlies @ Timberwolves: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909332",
+          "filter": "10–20",
+          "reason": "Mavericks @ Suns: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909332",
+          "filter": "20–50",
+          "reason": "Mavericks @ Suns: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909332",
+          "filter": "50+",
+          "reason": "Mavericks @ Suns: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909334",
+          "filter": "10–20",
+          "reason": "Nuggets @ Jazz: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909334",
+          "filter": "20–50",
+          "reason": "Nuggets @ Jazz: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909334",
+          "filter": "50+",
+          "reason": "Nuggets @ Jazz: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909335",
+          "filter": "20–50",
+          "reason": "Pelicans @ Clippers: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909335",
+          "filter": "50+",
+          "reason": "Pelicans @ Clippers: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909336",
+          "filter": "20–50",
+          "reason": "Warriors @ Blazers: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909336",
+          "filter": "50+",
+          "reason": "Warriors @ Blazers: nothing fits $50.0–50+ after form and clash rules."
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
       "won": 2,
-      "lost": 9,
-      "void": 0,
-      "staked": 5.65,
-      "profit": -1.1,
-      "roi": -0.19469026548672566,
-      "bets": 11
+      "lost": 7,
+      "void": 1,
+      "staked": 5.4,
+      "profit": -0.85,
+      "roi": -0.15740740740740738,
+      "bets": 10
     },
     "byBetType": {
       "Main Play": {
@@ -49,12 +183,12 @@
       },
       "Q1 Multi": {
         "won": 0,
-        "lost": 2,
-        "void": 0,
-        "staked": 0.25,
-        "profit": -0.25,
-        "roi": -1,
-        "bets": 2
+        "lost": 0,
+        "void": 1,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 1
       },
       "Longshot": {
         "won": 0,
@@ -75,216 +209,7 @@
         "bets": 1
       }
     },
-    "last14d": [
-      {
-        "date": "2026-11-28",
-        "bets": [
-          {
-            "slateDate": "2026-11-28",
-            "betType": "mainPlay",
-            "label": "Main Play",
-            "bookie": "Picklebet",
-            "legIds": [
-              "4903027-pts-15",
-              "4278053-pts-15",
-              "4397688-reb-5"
-            ],
-            "result": "lost",
-            "profitUnits": -1,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 6.34
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "doubleUp",
-            "label": "Best Double Up",
-            "bookie": "Neds",
-            "legIds": [
-              "3133628-reb-5",
-              "4432241-ast-5"
-            ],
-            "result": "won",
-            "profitUnits": 0.99,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 1.99
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "crossGameSgm",
-            "label": "Cross-Game SGM Multi",
-            "bookie": "Neds",
-            "legIds": [
-              "4278053-3pm-1",
-              "3136195-pts-15",
-              "3134907-pts-10",
-              "5082206-pts-10",
-              "5124612-pts-10",
-              "3149673-3pm-1",
-              "3134908-reb-5",
-              "3064514-pts-15",
-              "4431680-reb-5",
-              "4065648-pts-20",
-              "4065733-pts-15",
-              "5112087-3pm-1",
-              "4066383-reb-5",
-              "4278078-pts-10",
-              "3945274-ast-5",
-              "5104157-pts-25",
-              "4433627-ast-5",
-              "4431767-pts-10",
-              "4395628-pts-15",
-              "4277956-3pm-1",
-              "4683021-3pm-1",
-              "3995-pts-10"
-            ],
-            "result": "lost",
-            "profitUnits": -0.15,
-            "stakeUnits": 0.15,
-            "publishedCombinedPrice": 99.76
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "boostSgm",
-            "label": "Best SGM",
-            "bookie": "Neds",
-            "legIds": [
-              "5104157-3pm-2",
-              "4845367-3pm-2"
-            ],
-            "result": "won",
-            "profitUnits": 1.56,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 2.56
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "q1Multi",
-            "label": "Q1 Multi",
-            "legIds": [
-              "5104157-q1reb-3",
-              "4432194-q1reb-2",
-              "4065648-q1reb-3",
-              "4066383-q1reb-2",
-              "5061589-q1reb-2",
-              "3112335-q1reb-3"
-            ],
-            "result": "lost",
-            "profitUnits": null,
-            "stakeUnits": 0
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "longshot",
-            "label": "Longshot",
-            "bookie": "Sportsbet",
-            "legIds": [
-              "4431671-pts-30",
-              "5104157-pts-50"
-            ],
-            "result": "lost",
-            "profitUnits": -0.05,
-            "stakeUnits": 0.05,
-            "publishedCombinedPrice": 110.5
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "mainPlay",
-            "label": "Main Play",
-            "bookie": "Sportsbet",
-            "legIds": [
-              "4433083-ast-5",
-              "4683021-3pm-2",
-              "4278053-pts-15"
-            ],
-            "result": "lost",
-            "profitUnits": -1,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 6.5
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "booster",
-            "label": "Booster",
-            "bookie": "Sportsbet",
-            "legIds": [
-              "4433083-ast-8",
-              "4683021-3pm-3",
-              "4278053-pts-20"
-            ],
-            "result": "lost",
-            "profitUnits": -0.1,
-            "stakeUnits": 0.1,
-            "publishedCombinedPrice": 77.49
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "doubleUp",
-            "label": "Best Double Up",
-            "bookie": "bet365",
-            "legIds": [
-              "4869342-reb-7",
-              "3134907-pts-10"
-            ],
-            "result": "lost",
-            "profitUnits": -1,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 2.08
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "crossGameSgm",
-            "label": "Cross-Game SGM Multi",
-            "bookie": "Dabble",
-            "legIds": [
-              "3149673-pts-15",
-              "4395712-pts-10",
-              "3032977-pts-20",
-              "4278053-3pm-1",
-              "3134907-pts-10",
-              "5082206-pts-10",
-              "3134908-reb-6",
-              "4433134-pts-20",
-              "4431680-reb-6",
-              "4701230-pts-15",
-              "4903027-pts-10",
-              "4065733-pts-15",
-              "4066383-reb-6",
-              "4278078-pts-10",
-              "3945274-ast-6",
-              "5104157-reb-10",
-              "4433627-ast-4",
-              "4431767-pts-10",
-              "4395628-pts-15",
-              "5061589-reb-6",
-              "4683021-3pm-2",
-              "5105565-reb-8"
-            ],
-            "result": "lost",
-            "profitUnits": -0.1,
-            "stakeUnits": 0.1,
-            "publishedCombinedPrice": 184.45
-          },
-          {
-            "slateDate": "2026-11-28",
-            "betType": "q1Multi",
-            "label": "Q1 Multi",
-            "bookie": "bet365",
-            "legIds": [
-              "5104157-q1reb-3",
-              "4432194-q1reb-3",
-              "4065648-q1reb-3",
-              "4397688-q1reb-1",
-              "3147657-q1reb-3",
-              "3059318-q1reb-3"
-            ],
-            "result": "lost",
-            "profitUnits": -0.25,
-            "stakeUnits": 0.25,
-            "publishedCombinedPrice": 61.2
-          }
-        ]
-      }
-    ],
+    "last14d": [],
     "bets": [
       {
         "slateDate": "2026-11-28",
@@ -375,7 +300,7 @@
           "5061589-q1reb-2",
           "3112335-q1reb-3"
         ],
-        "result": "lost",
+        "result": "void",
         "profitUnits": null,
         "stakeUnits": 0
       },
@@ -484,8 +409,8 @@
           "3147657-q1reb-3",
           "3059318-q1reb-3"
         ],
-        "result": "lost",
-        "profitUnits": -0.25,
+        "result": "pending",
+        "profitUnits": null,
         "stakeUnits": 0.25,
         "publishedCombinedPrice": 61.2
       }
@@ -975,8 +900,8 @@
         "playerName": "Victor Wembanyama",
         "market": "q1reb",
         "line": 3,
-        "result": "won",
-        "actualValue": 3,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.75,
         "tags": [
           "High probability"
@@ -989,8 +914,8 @@
         "playerName": "Day'Ron Sharpe",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 1,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.729,
         "tags": [
           "High probability"
@@ -1003,8 +928,8 @@
         "playerName": "Jayson Tatum",
         "market": "q1reb",
         "line": 3,
-        "result": "won",
-        "actualValue": 3,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.706,
         "tags": [],
         "betType": "q1Multi"
@@ -1015,8 +940,8 @@
         "playerName": "Miles Bridges",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 1,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.631,
         "tags": [],
         "betType": "q1Multi"
@@ -1027,8 +952,8 @@
         "playerName": "Yves Missi",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 1,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.727,
         "tags": [
           "High probability"
@@ -1041,8 +966,8 @@
         "playerName": "Nikola Jokic",
         "market": "q1reb",
         "line": 3,
-        "result": "lost",
-        "actualValue": 2,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.678,
         "tags": [],
         "betType": "q1Multi"
@@ -1161,6 +1086,55 @@
         "profit": 3.23,
         "roi": 0.039390243902439025,
         "legs": 82
+      }
+    },
+    "byAngle": {
+      "Other": {
+        "won": 181,
+        "lost": 272,
+        "void": 0,
+        "staked": 453,
+        "profit": -37.93,
+        "roi": -0.08373068432671081,
+        "legs": 453
+      }
+    },
+    "byPriceBand": {
+      "$1.50–2": {
+        "won": 105,
+        "lost": 54,
+        "void": 0,
+        "staked": 159,
+        "profit": 2.58,
+        "roi": 0.016226415094339624,
+        "legs": 159
+      },
+      "$2–3": {
+        "won": 39,
+        "lost": 49,
+        "void": 0,
+        "staked": 88,
+        "profit": 3.59,
+        "roi": 0.040795454545454544,
+        "legs": 88
+      },
+      "$3–5": {
+        "won": 29,
+        "lost": 63,
+        "void": 0,
+        "staked": 92,
+        "profit": 17.85,
+        "roi": 0.1940217391304348,
+        "legs": 92
+      },
+      "$5+": {
+        "won": 8,
+        "lost": 106,
+        "void": 0,
+        "staked": 114,
+        "profit": -61.95,
+        "roi": -0.543421052631579,
+        "legs": 114
       }
     },
     "legs": [
@@ -7109,7 +7083,33 @@
         "hits": 2,
         "total": 13
       }
-    }
+    },
+    "h2hCalibration": [
+      {
+        "bucket": "low",
+        "label": "H2H hit <34% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "mid",
+        "label": "H2H hit 34–66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "high",
+        "label": "H2H hit >66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      }
+    ]
   },
   "gradedLegs": [
     {
@@ -34808,101 +34808,14 @@
         "profitUnits": -1,
         "stakeUnits": 1,
         "publishedCombinedPrice": 13.8
-      },
-      {
-        "slateDate": "2026-11-28",
-        "gameId": "401909336",
-        "game": "GSW@POR",
-        "filter": "36.5",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "3995-pts-15",
-          "3995-3pm-2",
-          "3995-ast-5",
-          "4683021-3pm-2",
-          "6606-pts-20",
-          "5081727-pts-10"
-        ],
-        "result": "lost",
-        "profitUnits": -0.5,
-        "stakeUnits": 0.5,
-        "publishedCombinedPrice": 36.5
-      },
-      {
-        "slateDate": "2026-11-28",
-        "gameId": "401909333",
-        "game": "LAL@SAS",
-        "filter": "21.75",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "4845367-3pm-2",
-          "4845367-ast-7",
-          "4066457-pts-20",
-          "5104157-pts-30",
-          "5104157-reb-12",
-          "4592691-reb-4"
-        ],
-        "result": "lost",
-        "profitUnits": -0.5,
-        "stakeUnits": 0.5,
-        "publishedCombinedPrice": 21.75
-      },
-      {
-        "slateDate": "2026-11-28",
-        "gameId": "401909328",
-        "game": "PHI@IND",
-        "filter": "25.75",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "4017837-pts-10",
-          "5124612-pts-15",
-          "5124612-ast-4",
-          "1966-pts-20",
-          "1966-reb-7",
-          "4431678-ast-6"
-        ],
-        "result": "lost",
-        "profitUnits": -0.5,
-        "stakeUnits": 0.5,
-        "publishedCombinedPrice": 25.75
-      },
-      {
-        "slateDate": "2026-11-28",
-        "gameId": "401909327",
-        "game": "MIL@DET",
-        "filter": "26.5",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "4395725-ast-5",
-          "3134907-3pm-2",
-          "3133628-reb-6",
-          "4684742-reb-10",
-          "5107199-pts-20"
-        ],
-        "result": "lost",
-        "profitUnits": -0.5,
-        "stakeUnits": 0.5,
-        "publishedCombinedPrice": 26.5
-      },
-      {
-        "slateDate": "2026-11-28",
-        "gameId": "401909326",
-        "game": "MIA@NYK",
-        "filter": "43.25",
-        "bookie": "Sportsbet",
-        "legIds": [
-          "3032977-pts-25",
-          "4278053-pts-15",
-          "4278053-3pm-2",
-          "4066261-pts-20",
-          "6475-pts-15",
-          "3136195-ast-5"
-        ],
-        "result": "lost",
-        "profitUnits": -0.5,
-        "stakeUnits": 0.5,
-        "publishedCombinedPrice": 43.25
       }
     ]
-  }
+  },
+  "recordStartSlate": "2026-12-06",
+  "mainPlayRecord": {
+    "earlierSystemBets": 0,
+    "recordedProfit": -2,
+    "exactLineProfit": -2
+  },
+  "graderVersion": "2026-12-15-q1-untrusted-void"
 }

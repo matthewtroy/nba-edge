@@ -1,10 +1,188 @@
 {
-  "updatedAt": "2026-12-09T05:35:06.868Z",
+  "updatedAt": "2026-12-14T10:23:30.990Z",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-12-09",
+      "notBuilt": [
+        {
+          "type": "mainPlay",
+          "label": "Main Play",
+          "reason": "Main Play not built: no 3-leg combo at one bookie under $25 without clashes."
+        },
+        {
+          "type": "doubleUp",
+          "label": "Best Double Up",
+          "reason": "No Double Up legs at builder strength (best =0)"
+        },
+        {
+          "type": "booster",
+          "label": "Booster",
+          "reason": "Needs a Main Play first"
+        },
+        {
+          "type": "boostSgm",
+          "label": "Best SGM",
+          "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+        },
+        {
+          "type": "longshot",
+          "label": "Longshot",
+          "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401937079",
+          "filter": "1.5–4",
+          "reason": "Celtics @ Hawks: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "1.5–4",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "3–6",
+          "reason": "Celtics @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "3–6",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "4–10",
+          "reason": "Celtics @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "4–10",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "10–20",
+          "reason": "Celtics @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "10–20",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "20–50",
+          "reason": "Celtics @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "20–50",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "50+",
+          "reason": "Celtics @ Hawks: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937079",
+          "filter": "50+",
+          "reason": "Celtics @ Hawks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "1.5–4",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "1.5–4",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "3–6",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "3–6",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "4–10",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "4–10",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "10–20",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "10–20",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "20–50",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "20–50",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "50+",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401937080",
+          "filter": "50+",
+          "reason": "Spurs @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
       "won": 1,
-      "lost": 1,
-      "void": 0,
+      "lost": 0,
+      "void": 1,
       "staked": 0.5,
       "profit": 0.305,
       "roi": 0.61,
@@ -13,8 +191,8 @@
     "byBetType": {
       "Q1 Multi": {
         "won": 0,
-        "lost": 1,
-        "void": 0,
+        "lost": 0,
+        "void": 1,
         "staked": 0,
         "profit": 0,
         "roi": null,
@@ -42,7 +220,7 @@
               "4594326-q1reb-1",
               "5149077-q1reb-1"
             ],
-            "result": "lost",
+            "result": "void",
             "profitUnits": null,
             "stakeUnits": 0
           },
@@ -73,7 +251,7 @@
           "4594326-q1reb-1",
           "5149077-q1reb-1"
         ],
-        "result": "lost",
+        "result": "void",
         "profitUnits": null,
         "stakeUnits": 0
       },
@@ -100,8 +278,8 @@
         "playerName": "Kris Murray",
         "market": "q1reb",
         "line": 1,
-        "result": "lost",
-        "actualValue": 0,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.711,
         "tags": [
           "Projected starter"
@@ -115,8 +293,8 @@
         "playerName": "Kingston Flemings",
         "market": "q1reb",
         "line": 1,
-        "result": "lost",
-        "actualValue": 0,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.604,
         "tags": [
           "Projected starter"
@@ -7698,5 +7876,6 @@
       }
     ]
   },
-  "recordStartSlate": "2026-12-06"
+  "recordStartSlate": "2026-12-06",
+  "graderVersion": "2026-12-15-q1-untrusted-void"
 }

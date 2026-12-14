@@ -1,10 +1,69 @@
 {
-  "updatedAt": "2026-11-27T03:33:45.016Z",
+  "updatedAt": "2026-12-14T10:23:30.990Z",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-11-26",
+      "notBuilt": [
+        {
+          "type": "longshot",
+          "label": "Longshot",
+          "variant": "2",
+          "reason": "Gate: Longshot: take-at 18.81 not 30–150 (legs: Karl-Anthony Towns 30+ pts, Victor Wembanyama 40+ pts)",
+          "players": [
+            "Karl-Anthony Towns",
+            "Victor Wembanyama"
+          ]
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401909318",
+          "filter": "20–50",
+          "reason": "Bulls @ Hornets: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909318",
+          "filter": "50+",
+          "reason": "Bulls @ Hornets: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909322",
+          "filter": "20–50",
+          "reason": "Nets @ Bucks: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909322",
+          "filter": "50+",
+          "reason": "Nets @ Bucks: nothing fits $50.0–50+ after form and clash rules."
+        },
+        {
+          "gameId": "401909324",
+          "filter": "4–10",
+          "reason": "Kings @ Warriors: nothing fits $4.0–10 after form and clash rules."
+        },
+        {
+          "gameId": "401909324",
+          "filter": "10–20",
+          "reason": "Kings @ Warriors: nothing fits $10.0–20 after form and clash rules."
+        },
+        {
+          "gameId": "401909324",
+          "filter": "20–50",
+          "reason": "Kings @ Warriors: nothing fits $20.0–50 after form and clash rules."
+        },
+        {
+          "gameId": "401909324",
+          "filter": "50+",
+          "reason": "Kings @ Warriors: nothing fits $50.0–50+ after form and clash rules."
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
       "won": 1,
-      "lost": 6,
-      "void": 0,
+      "lost": 5,
+      "void": 1,
       "staked": 3.25,
       "profit": 4.625,
       "roi": 1.4230769230769231,
@@ -49,8 +108,8 @@
       },
       "Q1 Multi": {
         "won": 0,
-        "lost": 1,
-        "void": 0,
+        "lost": 0,
+        "void": 1,
         "staked": 0,
         "profit": 0,
         "roi": null,
@@ -66,136 +125,7 @@
         "bets": 1
       }
     },
-    "last14d": [
-      {
-        "date": "2026-11-26",
-        "bets": [
-          {
-            "slateDate": "2026-11-26",
-            "betType": "mainPlay",
-            "label": "Main Play",
-            "bookie": "Ladbrokes",
-            "legIds": [
-              "3136195-pts-20",
-              "4278053-pts-15",
-              "4683021-ast-5",
-              "4903027-reb-7",
-              "3136193-ast-5"
-            ],
-            "result": "lost",
-            "profitUnits": -1,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 11.59
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "booster",
-            "label": "Booster",
-            "bookie": "Ladbrokes",
-            "legIds": [
-              "3136195-pts-30",
-              "4278053-pts-20",
-              "4683021-ast-7",
-              "4903027-reb-7",
-              "3136193-ast-7"
-            ],
-            "result": "lost",
-            "profitUnits": -0.05,
-            "stakeUnits": 0.05,
-            "publishedCombinedPrice": 215.94
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "crossGameSgm",
-            "label": "Cross-Game SGM Multi",
-            "bookie": "Neds",
-            "legIds": [
-              "4601025-pts-10",
-              "4431678-ast-5",
-              "3917376-pts-20",
-              "4396971-reb-7",
-              "4433249-pts-10",
-              "3136195-pts-20",
-              "3908809-pts-25",
-              "3934672-ast-7",
-              "4683778-pts-15",
-              "4432816-pts-15",
-              "4222252-ast-5",
-              "4903027-reb-7",
-              "4065733-pts-25",
-              "3136193-ast-5",
-              "4433192-pts-10",
-              "4683021-ast-5",
-              "5104157-pts-30"
-            ],
-            "result": "lost",
-            "profitUnits": -0.1,
-            "stakeUnits": 0.1,
-            "publishedCombinedPrice": 6075.4
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "boostSgm",
-            "label": "Best SGM",
-            "bookie": "Picklebet",
-            "legIds": [
-              "3136195-pts-20",
-              "3908809-ast-5",
-              "3992-pts-20"
-            ],
-            "result": "lost",
-            "profitUnits": -1,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 7.36
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "q1Multi",
-            "label": "Q1 Multi",
-            "legIds": [
-              "5104157-q1reb-3",
-              "4432194-q1reb-2",
-              "4066328-q1reb-2",
-              "3448-q1reb-2",
-              "3155942-q1reb-2",
-              "4601023-q1reb-2"
-            ],
-            "result": "lost",
-            "profitUnits": null,
-            "stakeUnits": 0
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "longshot",
-            "label": "Longshot",
-            "bookie": "PointsBet",
-            "legIds": [
-              "3136195-pts-30",
-              "4066261-pts-30"
-            ],
-            "result": "lost",
-            "profitUnits": -0.1,
-            "stakeUnits": 0.1,
-            "publishedCombinedPrice": 63.25
-          },
-          {
-            "slateDate": "2026-11-26",
-            "betType": "boostSgm",
-            "label": "Best SGM",
-            "bookie": "bet365",
-            "legIds": [
-              "5104157-pts-30",
-              "5104157-reb-13",
-              "4683021-pts-25"
-            ],
-            "result": "won",
-            "profitUnits": 6.875,
-            "stakeUnits": 1,
-            "publishedCombinedPrice": 7.875
-          }
-        ]
-      }
-    ],
+    "last14d": [],
     "bets": [
       {
         "slateDate": "2026-11-26",
@@ -287,7 +217,7 @@
           "3155942-q1reb-2",
           "4601023-q1reb-2"
         ],
-        "result": "lost",
+        "result": "void",
         "profitUnits": null,
         "stakeUnits": 0
       },
@@ -720,8 +650,8 @@
         "playerName": "Victor Wembanyama",
         "market": "q1reb",
         "line": 3,
-        "result": "won",
-        "actualValue": 4,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.764,
         "tags": [
           "High probability"
@@ -734,8 +664,8 @@
         "playerName": "Day'Ron Sharpe",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 5,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.717,
         "tags": [],
         "betType": "q1Multi"
@@ -746,8 +676,8 @@
         "playerName": "Jarrett Allen",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 0,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.765,
         "tags": [
           "High probability"
@@ -760,8 +690,8 @@
         "playerName": "Brook Lopez",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 2,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.674,
         "tags": [],
         "betType": "q1Multi"
@@ -772,8 +702,8 @@
         "playerName": "Domantas Sabonis",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 3,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.756,
         "tags": [
           "High probability"
@@ -786,8 +716,8 @@
         "playerName": "Oso Ighodaro",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 0,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.713,
         "tags": [],
         "betType": "q1Multi"
@@ -888,6 +818,55 @@
         "profit": 8.77,
         "roi": 0.26575757575757575,
         "legs": 33
+      }
+    },
+    "byAngle": {
+      "Other": {
+        "won": 118,
+        "lost": 198,
+        "void": 0,
+        "staked": 316,
+        "profit": -0.88,
+        "roi": -0.0027848101265822785,
+        "legs": 316
+      }
+    },
+    "byPriceBand": {
+      "$1.50–2": {
+        "won": 59,
+        "lost": 33,
+        "void": 0,
+        "staked": 92,
+        "profit": -1.15,
+        "roi": -0.012499999999999999,
+        "legs": 92
+      },
+      "$3–5": {
+        "won": 23,
+        "lost": 48,
+        "void": 0,
+        "staked": 71,
+        "profit": 13.55,
+        "roi": 0.19084507042253523,
+        "legs": 71
+      },
+      "$5+": {
+        "won": 14,
+        "lost": 79,
+        "void": 0,
+        "staked": 93,
+        "profit": -4.55,
+        "roi": -0.048924731182795694,
+        "legs": 93
+      },
+      "$2–3": {
+        "won": 22,
+        "lost": 38,
+        "void": 0,
+        "staked": 60,
+        "profit": -8.73,
+        "roi": -0.14550000000000002,
+        "legs": 60
       }
     },
     "legs": [
@@ -5055,7 +5034,33 @@
         "hits": 21,
         "total": 55
       }
-    }
+    },
+    "h2hCalibration": [
+      {
+        "bucket": "low",
+        "label": "H2H hit <34% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "mid",
+        "label": "H2H hit 34–66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "high",
+        "label": "H2H hit >66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      }
+    ]
   },
   "gradedLegs": [
     {
@@ -27937,5 +27942,12 @@
         "publishedCombinedPrice": 69.15
       }
     ]
-  }
+  },
+  "recordStartSlate": "2026-12-06",
+  "mainPlayRecord": {
+    "earlierSystemBets": 0,
+    "recordedProfit": -1,
+    "exactLineProfit": -1
+  },
+  "graderVersion": "2026-12-15-q1-untrusted-void"
 }

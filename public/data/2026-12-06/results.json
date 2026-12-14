@@ -1,10 +1,111 @@
 {
-  "updatedAt": "2026-12-06T10:29:01.726Z",
+  "updatedAt": "2026-12-14T10:23:30.990Z",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-12-06",
+      "notBuilt": [
+        {
+          "type": "crossGameSgm",
+          "label": "Cross-Game SGM Multi",
+          "reason": "No cross-game SGM (fewer than 2 games @ one bookie; pool Ladbrokes=1; missing @ Ladbrokes: BOS @ DET)"
+        },
+        {
+          "type": "longshot",
+          "label": "Longshot",
+          "reason": "No longshot @ one bookie (combo ≥$8, $4.01–$5 per leg, angle legs)"
+        },
+        {
+          "type": "crossGameSgm",
+          "label": "Cross-Game SGM Multi",
+          "reason": "Cross-game SGM not built: fewer than 2 games priced at one bookie — missing at Ladbrokes: BOS @ DET"
+        },
+        {
+          "type": "longshot",
+          "label": "Longshot",
+          "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$5 per leg)."
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401909452",
+          "filter": "3–6",
+          "reason": "Celtics @ Pistons: nothing fits $3.0–6 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909452",
+          "filter": "4–10",
+          "reason": "Celtics @ Pistons: nothing fits $4.0–10 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909452",
+          "filter": "10–20",
+          "reason": "Celtics @ Pistons: nothing fits $10.0–20 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909452",
+          "filter": "20–50",
+          "reason": "Celtics @ Pistons: nothing fits $20.0–50 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909452",
+          "filter": "50+",
+          "reason": "Celtics @ Pistons: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "1.5–4",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "3–6",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "4–10",
+          "reason": "Grizzlies @ Blazers: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "4–10",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "10–20",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "20–50",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401909453",
+          "filter": "50+",
+          "reason": "Grizzlies @ Blazers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
       "won": 0,
-      "lost": 5,
-      "void": 0,
+      "lost": 4,
+      "void": 1,
       "staked": 3.1,
       "profit": -3.1,
       "roi": -1,
@@ -49,8 +150,8 @@
       },
       "Q1 Multi": {
         "won": 0,
-        "lost": 1,
-        "void": 0,
+        "lost": 0,
+        "void": 1,
         "staked": 0,
         "profit": 0,
         "roi": null,
@@ -129,7 +230,7 @@
               "4065648-q1reb-3",
               "4903027-q1reb-1"
             ],
-            "result": "lost",
+            "result": "void",
             "profitUnits": null,
             "stakeUnits": 0,
             "cardTier": "diamond"
@@ -206,7 +307,7 @@
           "4065648-q1reb-3",
           "4903027-q1reb-1"
         ],
-        "result": "lost",
+        "result": "void",
         "profitUnits": null,
         "stakeUnits": 0,
         "cardTier": "diamond"
@@ -360,8 +461,8 @@
         "playerName": "Jayson Tatum",
         "market": "q1reb",
         "line": 3,
-        "result": "lost",
-        "actualValue": 2,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.602,
         "tags": [
           "Projected starter"
@@ -375,8 +476,8 @@
         "playerName": "Cedric Coward",
         "market": "q1reb",
         "line": 1,
-        "result": "won",
-        "actualValue": 1,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.768,
         "tags": [
           "Projected starter",
@@ -772,7 +873,33 @@
         "hits": 3,
         "total": 14
       }
-    }
+    },
+    "h2hCalibration": [
+      {
+        "bucket": "low",
+        "label": "H2H hit <34% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "mid",
+        "label": "H2H hit 34–66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "high",
+        "label": "H2H hit >66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      }
+    ]
   },
   "gradedLegs": [
     {
@@ -10791,5 +10918,6 @@
     "earlierSystemBets": 0,
     "recordedProfit": -1,
     "exactLineProfit": -1
-  }
+  },
+  "graderVersion": "2026-12-15-q1-untrusted-void"
 }

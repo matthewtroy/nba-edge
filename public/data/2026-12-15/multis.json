@@ -1,184 +1,35 @@
 {
-  "bets": [
+  "bets": [],
+  "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "legs": [
-        "4711294-pts-15",
-        "3059318-ast-6",
-        "4066320-3pm-4"
-      ],
-      "combinedProbability": 0.143622,
-      "combinedFairPrice": 6.96,
-      "combinedTakeAt": 7.52,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 7.46,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 7.46,
-      "bookieTotals": {
-        "Sportsbet": 7.46,
-        "TAB": 5.62,
-        "Ladbrokes": 6.82,
-        "Neds": 6.82,
-        "PointsBet": 7.15
-      },
-      "summary": "3 angle legs @ Sportsbet · same-game SGM proxy",
-      "cardTier": "bronze"
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "legs": [
-        "3202-pts-20"
-      ],
-      "combinedProbability": 0.653,
-      "combinedFairPrice": 1.53,
-      "combinedTakeAt": 1.65,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 2,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2,
-      "bookieTotals": {
-        "Sportsbet": 1.96,
-        "TABtouch": 1.94,
-        "Ladbrokes": 1.92,
-        "Neds": 1.92,
-        "PointsBet": 2,
-        "Unibet": 1.92
-      },
-      "summary": "1 leg · aim ~$2 @ one bookie",
-      "cardTier": "radiant"
+      "reason": "No Double Up legs at builder strength (best =0)"
     },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "legs": [
-        "4432822-pts-17"
-      ],
-      "combinedProbability": 0.203,
-      "combinedFairPrice": 4.93,
-      "combinedTakeAt": 5.32,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 10,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 10,
-      "bookieTotals": {
-        "PointsBet": 10
-      },
-      "summary": "1 leg · Isaac Okoro pts @ PointsBet $10.00"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "variant": "PHI @ ORL",
-      "legs": [
-        "4066320-pts-11",
-        "4702382-3pm-1"
-      ],
-      "combinedProbability": 0.817215,
-      "combinedFairPrice": 1.22,
-      "combinedTakeAt": 1.32,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 1.12,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 1.12,
-      "bookieTotals": {
-        "PointsBet": 1.12
-      },
-      "crossGameGroups": [
-        {
-          "gameId": "401910106",
-          "status": "included",
-          "legs": [
-            "4066320-pts-11",
-            "4702382-3pm-1"
-          ]
-        }
-      ],
-      "summary": "2-leg PHI @ ORL @ PointsBet"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "variant": "MIA @ CHI",
-      "legs": [
-        "4397189-pts-10",
-        "4278053-pts-12"
-      ],
-      "combinedProbability": 0.646536,
-      "combinedFairPrice": 1.55,
-      "combinedTakeAt": 1.67,
-      "buildBookie": "PointsBet",
-      "buildBookieTotal": 2.18,
-      "bestBookie": "PointsBet",
-      "bestBookieTotal": 2.18,
-      "bookieTotals": {
-        "TABtouch": 2.22,
-        "Ladbrokes": 2.13,
-        "Neds": 2.13,
-        "PointsBet": 2.18,
-        "Unibet": 2.14
-      },
-      "crossGameGroups": [
-        {
-          "gameId": "401910108",
-          "status": "included",
-          "legs": [
-            "4397189-pts-10",
-            "4278053-pts-12"
-          ]
-        }
-      ],
-      "summary": "2-leg MIA @ CHI @ PointsBet",
-      "cardTier": "bronze"
-    },
-    {
-      "type": "crossGameSgm",
-      "label": "Cross-Game SGM Multi",
-      "variant": "NYK @ HOU",
-      "legs": [
-        "3202-pts-15",
-        "3934719-pts-14"
-      ],
-      "combinedProbability": 0.5888,
-      "combinedFairPrice": 1.7,
-      "combinedTakeAt": 1.84,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 1.86,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 1.86,
-      "bookieTotals": {
-        "Ladbrokes": 1.86,
-        "Neds": 1.86,
-        "PointsBet": 1.83
-      },
-      "crossGameGroups": [
-        {
-          "gameId": "401910111",
-          "status": "included",
-          "legs": [
-            "3202-pts-15",
-            "3934719-pts-14"
-          ]
-        }
-      ],
-      "summary": "2-leg NYK @ HOU @ Ladbrokes"
-    }
-  ],
-  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Booster not built: no bookie with 2+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, TAB, PointsBet, Dabble, Betr). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "crossGameSgm",
+      "label": "Cross-Game SGM Multi",
+      "reason": "Cross-game SGM not built: fewer than 4 games priced at one bookie — missing at Sportsbet: TOR @ CHA, BKN @ DET, PHI @ ORL, WAS @ BOS, MIA @ CHI, MIL @ DAL, GSW @ MEM, NYK @ HOU, ATL @ PHX, MIN @ UTA, NOP @ LAL"
     },
     {
       "type": "boostSgm",
       "label": "Best SGM",
-      "reason": "Gate: Alperen Sengun edge miss at Sportsbet; OG Anunoby edge miss at Sportsbet (legs: Alperen Sengun Over 17.5 pts, OG Anunoby Over 13.5 pts)",
-      "players": [
-        "Alperen Sengun",
-        "OG Anunoby"
-      ]
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 11 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle combo at one bookie ($8+ total, $4.01–$15 per leg)."
     },
     {
       "type": "q1Multi",

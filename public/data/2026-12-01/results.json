@@ -1,10 +1,388 @@
 {
-  "updatedAt": "2026-12-01T08:59:04.745Z",
+  "updatedAt": "2026-12-14T10:23:30.990Z",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-12-01",
+      "notBuilt": [
+        {
+          "type": "crossGameSgm",
+          "label": "Cross-Game SGM Multi",
+          "reason": "No cross-game SGM (fewer than 7 games @ one bookie; pool Neds=23; missing @ Neds: SAS @ MIL)"
+        },
+        {
+          "type": "booster",
+          "label": "Booster",
+          "reason": "Gate: Walker Kessler has Check news (legs: Walker Kessler Over 14.5 reb, Julius Randle Over 24.5 pts, Christian Braun Over 14.5 pts)",
+          "players": [
+            "Walker Kessler",
+            "Julius Randle",
+            "Christian Braun"
+          ]
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401910061",
+          "filter": "1.5–4",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "3–6",
+          "reason": "Wizards @ Hornets: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "3–6",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "4–10",
+          "reason": "Wizards @ Hornets: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "4–10",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "10–20",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "20–50",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910061",
+          "filter": "50+",
+          "reason": "Wizards @ Hornets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "1.5–4",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "3–6",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "4–10",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "10–20",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "20–50",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910062",
+          "filter": "50+",
+          "reason": "Nuggets @ Pistons: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "1.5–4",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "3–6",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "4–10",
+          "reason": "Thunder @ Nets: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "4–10",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "10–20",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "20–50",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910063",
+          "filter": "50+",
+          "reason": "Thunder @ Nets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "1.5–4",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "3–6",
+          "reason": "Lakers @ Rockets: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "3–6",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "4–10",
+          "reason": "Lakers @ Rockets: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "4–10",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "10–20",
+          "reason": "Lakers @ Rockets: nothing fits $10.0–20 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "10–20",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "20–50",
+          "reason": "Lakers @ Rockets: nothing fits $20.0–50 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "20–50",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "50+",
+          "reason": "Lakers @ Rockets: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910064",
+          "filter": "50+",
+          "reason": "Lakers @ Rockets: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "1.5–4",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "3–6",
+          "reason": "Celtics @ Mavericks: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "3–6",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "4–10",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "10–20",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "20–50",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910065",
+          "filter": "50+",
+          "reason": "Celtics @ Mavericks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "1.5–4",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "1.5–4",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "3–6",
+          "reason": "Spurs @ Bucks: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "3–6",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "4–10",
+          "reason": "Spurs @ Bucks: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "4–10",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "10–20",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "20–50",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910066",
+          "filter": "50+",
+          "reason": "Spurs @ Bucks: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "1.5–4",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "3–6",
+          "reason": "Pelicans @ Kings: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "3–6",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "4–10",
+          "reason": "Pelicans @ Kings: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "4–10",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "10–20",
+          "reason": "Pelicans @ Kings: nothing fits $10.0–20 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "10–20",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "20–50",
+          "reason": "Pelicans @ Kings: nothing fits $20.0–50 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "20–50",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "50+",
+          "reason": "Pelicans @ Kings: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910067",
+          "filter": "50+",
+          "reason": "Pelicans @ Kings: not enough starter legs priced for this bookie band.",
+          "style": "highProbability"
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
       "won": 1,
-      "lost": 4,
-      "void": 0,
+      "lost": 3,
+      "void": 1,
       "staked": 3.05,
       "profit": -1.18,
       "roi": -0.38688524590163936,
@@ -49,8 +427,8 @@
       },
       "Q1 Multi": {
         "won": 0,
-        "lost": 1,
-        "void": 0,
+        "lost": 0,
+        "void": 1,
         "staked": 0,
         "profit": 0,
         "roi": null,
@@ -132,7 +510,7 @@
               "4065648-q1reb-3",
               "4433136-q1reb-2"
             ],
-            "result": "lost",
+            "result": "void",
             "profitUnits": null,
             "stakeUnits": 0,
             "cardTier": "bronze"
@@ -212,7 +590,7 @@
           "4065648-q1reb-3",
           "4433136-q1reb-2"
         ],
-        "result": "lost",
+        "result": "void",
         "profitUnits": null,
         "stakeUnits": 0,
         "cardTier": "bronze"
@@ -355,8 +733,8 @@
         "playerName": "Moussa Diabate",
         "market": "q1reb",
         "line": 2,
-        "result": "lost",
-        "actualValue": 1,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.758,
         "tags": [
           "High probability"
@@ -370,8 +748,8 @@
         "playerName": "Domantas Sabonis",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 2,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.74,
         "tags": [
           "High probability"
@@ -385,8 +763,8 @@
         "playerName": "Day'Ron Sharpe",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 2,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.738,
         "tags": [
           "High probability"
@@ -400,8 +778,8 @@
         "playerName": "Jayson Tatum",
         "market": "q1reb",
         "line": 3,
-        "result": "won",
-        "actualValue": 4,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.669,
         "tags": [],
         "betType": "q1Multi",
@@ -413,8 +791,8 @@
         "playerName": "Walker Kessler",
         "market": "q1reb",
         "line": 2,
-        "result": "won",
-        "actualValue": 6,
+        "result": "void",
+        "actualValue": null,
         "probability": 0.666,
         "tags": [],
         "betType": "q1Multi",
@@ -500,6 +878,55 @@
         "profit": 38.06,
         "roi": 0.2503947368421053,
         "legs": 152
+      }
+    },
+    "byAngle": {
+      "Other": {
+        "won": 77,
+        "lost": 133,
+        "void": 0,
+        "staked": 210,
+        "profit": 52.59,
+        "roi": 0.25042857142857144,
+        "legs": 210
+      }
+    },
+    "byPriceBand": {
+      "$1.50–2": {
+        "won": 37,
+        "lost": 9,
+        "void": 0,
+        "staked": 46,
+        "profit": 12.35,
+        "roi": 0.2684782608695652,
+        "legs": 46
+      },
+      "$2–3": {
+        "won": 10,
+        "lost": 21,
+        "void": 0,
+        "staked": 31,
+        "profit": -6.21,
+        "roi": -0.20032258064516129,
+        "legs": 31
+      },
+      "$3–5": {
+        "won": 15,
+        "lost": 34,
+        "void": 0,
+        "staked": 49,
+        "profit": 6.3,
+        "roi": 0.12857142857142856,
+        "legs": 49
+      },
+      "$5+": {
+        "won": 15,
+        "lost": 69,
+        "void": 0,
+        "staked": 84,
+        "profit": 40.15,
+        "roi": 0.47797619047619044,
+        "legs": 84
       }
     },
     "legs": [
@@ -3503,7 +3930,33 @@
         "hits": 2,
         "total": 7
       }
-    }
+    },
+    "h2hCalibration": [
+      {
+        "bucket": "low",
+        "label": "H2H hit <34% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "mid",
+        "label": "H2H hit 34–66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      },
+      {
+        "bucket": "high",
+        "label": "H2H hit >66% (n≥3)",
+        "legs": 0,
+        "avgModelP": null,
+        "actualHitRate": null,
+        "note": "not enough data"
+      }
+    ]
   },
   "gradedLegs": [
     {
@@ -24932,102 +25385,11 @@
       }
     ]
   },
-  "byTier": [
-    {
-      "tier": "radiant",
-      "label": "Radiant",
-      "singles": {
-        "won": 11,
-        "lost": 4,
-        "void": 0,
-        "staked": 15,
-        "profit": 5.61,
-        "roi": 0.374,
-        "legs": 15,
-        "hitRate": 0.7333333333333333
-      },
-      "bets": {
-        "won": 2,
-        "lost": 1,
-        "void": 0,
-        "staked": 3,
-        "profit": 1.6,
-        "roi": 0.5333333333333333,
-        "bets": 3,
-        "hitRate": 0.6666666666666666
-      }
-    },
-    {
-      "tier": "diamond",
-      "label": "Diamond",
-      "singles": {
-        "won": 1,
-        "lost": 11,
-        "void": 0,
-        "staked": 12,
-        "profit": -9.5,
-        "roi": -0.7916666666666666,
-        "legs": 12,
-        "hitRate": 0.08333333333333333
-      },
-      "bets": {
-        "won": 1,
-        "lost": 4,
-        "void": 1,
-        "staked": 6,
-        "profit": -3.54,
-        "roi": -0.59,
-        "bets": 6,
-        "hitRate": 0.2
-      }
-    },
-    {
-      "tier": "bronze",
-      "label": "Bronze",
-      "singles": {
-        "won": 10,
-        "lost": 26,
-        "void": 0,
-        "staked": 36,
-        "profit": -8.81,
-        "roi": -0.24472222222222223,
-        "legs": 36,
-        "hitRate": 0.2777777777777778
-      },
-      "bets": {
-        "won": 3,
-        "lost": 12,
-        "void": 0,
-        "staked": 9.5,
-        "profit": -5.93,
-        "roi": -0.6242105263157894,
-        "bets": 15,
-        "hitRate": 0.2
-      }
-    },
-    {
-      "tier": "none",
-      "label": "No tier",
-      "singles": {
-        "won": 55,
-        "lost": 92,
-        "void": 0,
-        "staked": 147,
-        "profit": 65.29,
-        "roi": 0.4441496598639456,
-        "legs": 147,
-        "hitRate": 0.3741496598639456
-      },
-      "bets": {
-        "won": 2,
-        "lost": 4,
-        "void": 0,
-        "staked": 3.3,
-        "profit": -0.61,
-        "roi": -0.18484848484848485,
-        "bets": 6,
-        "hitRate": 0.3333333333333333
-      }
-    }
-  ]
+  "recordStartSlate": "2026-12-06",
+  "mainPlayRecord": {
+    "earlierSystemBets": 0,
+    "recordedProfit": -1,
+    "exactLineProfit": -1
+  },
+  "graderVersion": "2026-12-15-q1-untrusted-void"
 }
