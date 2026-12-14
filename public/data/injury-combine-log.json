@@ -865,6 +865,266 @@
       "appliedBoost": 1.1,
       "loggedAt": "2026-12-12T08:50:00.518Z",
       "actualStat": 9
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4277951",
+      "playerName": "Luka Garza",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-12-14T05:04:02.287Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4593841",
+      "playerName": "Baylor Scheierman",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-14T05:04:02.288Z",
+      "actualStat": 14
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4903027",
+      "playerName": "Cedric Coward",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 2.7
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-12-14T05:04:07.264Z",
+      "actualStat": 25
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4684806",
+      "playerName": "Taylor Hendricks",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 2.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.2,
+      "appliedBoost": 2.2,
+      "loggedAt": "2026-12-14T05:04:07.265Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4432810",
+      "playerName": "Isaiah Stewart",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 2.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.5,
+      "appliedBoost": 2.5,
+      "loggedAt": "2026-12-14T05:04:07.265Z",
+      "actualStat": 10
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4433083",
+      "playerName": "Cam Spencer",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "4065733",
+          "playerName": "Ty Jerome",
+          "stat": "ast",
+          "n": 5,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-14T05:04:07.266Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4278039",
+      "playerName": "Nickeil Alexander-Walker",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 3.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.7,
+      "appliedBoost": 3.7,
+      "loggedAt": "2026-12-14T05:04:08.711Z",
+      "actualStat": 24
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4869342",
+      "playerName": "Dyson Daniels",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "reb",
+          "n": 3,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-14T05:04:08.711Z",
+      "actualStat": 4
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4397020",
+      "playerName": "Luguentz Dort",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-14T05:04:08.711Z"
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "5106262",
+      "playerName": "Zuby Ejiofor",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-14T05:04:08.712Z",
+      "actualStat": 13
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "5149077",
+      "playerName": "Kingston Flemings",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-14T05:04:08.712Z",
+      "actualStat": 16
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4431680",
+      "playerName": "Onyeka Okongwu",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-12-14T05:04:08.712Z",
+      "actualStat": 22
+    },
+    {
+      "slateDate": "2026-12-15",
+      "playerId": "4431680",
+      "playerName": "Onyeka Okongwu",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "reb",
+          "n": 3,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-14T05:04:08.712Z",
+      "actualStat": 5
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T21:37:59.971Z",
+  "lastUpdated": "2026-12-14T05:04:39.338Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,9 +10,12 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 226,
-  "modelSanityFailures": 44,
-  "formGuardExcludedCount": 735,
+  "q1ExclusionLog": [
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
+  ],
+  "modelSanityChecked": 228,
+  "modelSanityFailures": 38,
+  "formGuardExcludedCount": 748,
   "gameOddsPriceAge": {
     "401910104": "Prices from 4:33 pm",
     "401910105": "Prices from 4:33 pm",
@@ -28,67 +31,68 @@
   },
   "slateTipDate": "2026-12-15",
   "whatChanged": [
-    "Payton Pritchard out → Jayson Tatum +4.1 pts",
-    "Neemias Queta out → Jayson Tatum +3.0 pts",
-    "Draymond Green out → Yaxel Lendeborg +2.7 pts"
+    "Payton Pritchard out → Jayson Tatum +6.0 pts",
+    "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
+    "Franz Wagner out → Anthony Black +2.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_30PM.pdf",
-    "reportTime": "2026-12-13T21:30:00.000Z",
-    "rowsParsed": 58,
-    "rowsMatchedToSlate": 29
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_00AM.pdf",
+    "reportTime": "2026-12-14T05:00:00.000Z",
+    "rowsParsed": 71,
+    "rowsMatchedToSlate": 62
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 766,
+      "total": 788,
       "priced": 0
     },
     "ast": {
-      "total": 390,
+      "total": 392,
       "priced": 0
     },
     "3pm": {
-      "total": 629,
+      "total": 651,
       "priced": 0
     },
     "reb": {
-      "total": 616,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 130,
+      "total": 637,
       "priced": 0
     },
     "dd": {
-      "total": 66,
-      "priced": 0
-    },
-    "td": {
-      "total": 13,
+      "total": 69,
       "priced": 0
     },
     "q1pts": {
+      "total": 24,
+      "priced": 0
+    },
+    "td": {
       "total": 9,
       "priced": 0
     },
+    "q1reb": {
+      "total": 12,
+      "priced": 0
+    },
     "q1ast": {
-      "total": 1,
+      "total": 3,
       "priced": 0
     }
   },
+  "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-13T21:38:00.300Z",
+    "ranAt": "2026-12-14T05:04:39.568Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 21→21 min (Δ+0.7)"
+        "why": "Derik Queen (Zion out) minutes Δup: 21→25 min (Δ+4.1)"
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.5 fc=36"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.6 fc=36"
       },
       "lac_beal": {
         "pass": false,
@@ -100,11 +104,11 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=10.1, angles=ABSENCE,ROLE"
+        "why": "Grimes want ROLE Δdown; got Δ=1.1, angles=ROLE"
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=4.9 p=0.92 reb line 3"
+        "why": "pool=true Δ=5.8 p=0.92 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,

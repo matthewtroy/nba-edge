@@ -78881,5 +78881,60 @@
     "season": 2025,
     "fetchedAt": "2026-12-11T05:48:23.747Z",
     "logs": []
+  },
+  "5107968:2027": {
+    "playerId": "5107968",
+    "season": 2027,
+    "fetchedAt": "2026-12-14T05:02:58.072Z",
+    "logs": [
+      {
+        "gameId": "401910102",
+        "minutes": 24,
+        "pts": 17,
+        "reb": 1,
+        "ast": 2,
+        "threes": 5,
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "teamId": "24",
+        "opponent": "LA Clippers",
+        "opponentTeamId": "12",
+        "isHome": true,
+        "fga": 8,
+        "fg3a": 7,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
+        "gameId": "401909456",
+        "minutes": 0,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-12T01:00:00.000+00:00",
+        "teamId": "24",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 1,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      }
+    ]
+  },
+  "5107968:2026": {
+    "playerId": "5107968",
+    "season": 2026,
+    "fetchedAt": "2026-12-14T05:02:58.072Z",
+    "logs": []
+  },
+  "5107968:2025": {
+    "playerId": "5107968",
+    "season": 2025,
+    "fetchedAt": "2026-12-14T05:02:58.072Z",
+    "logs": []
   }
 }
