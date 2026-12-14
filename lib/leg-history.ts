@@ -108,6 +108,44 @@ export function lastFiveVsLine(
   });
 }
 
+/** Season clears at line (numerator/denominator). */
+export function seasonHitFractionAtLine(
+  logs: PlayerGameLog[],
+  market: Market,
+  line: number
+): { hits: number; total: number } | null {
+  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+  let hits = 0;
+  let total = 0;
+  for (const g of sorted) {
+    const v = statValue(g, market);
+    if (v == null) continue;
+    total += 1;
+    if (v >= line) hits += 1;
+  }
+  if (total < 3) return null;
+  return { hits, total };
+}
+
+/** Last-10 hit count at line (for headline copy). */
+export function hitCountAtLineLast10(
+  logs: PlayerGameLog[],
+  market: Market,
+  line: number
+): { hits: number; total: number } | null {
+  const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+  let hits = 0;
+  let total = 0;
+  for (const g of sorted.slice(0, 10)) {
+    const v = statValue(g, market);
+    if (v == null) continue;
+    total += 1;
+    if (v >= line) hits += 1;
+  }
+  if (total < 3) return null;
+  return { hits, total };
+}
+
 /** Full-game hit rate over last up to 10 games with stat data. */
 export function hitRateAtLineLast10(
   logs: PlayerGameLog[],

@@ -88,6 +88,8 @@ export function inferReasonType(text: string): LegReasonType {
     /(?:questionable|doubtful|probable)\s*→/i.test(t)
   )
     return "injury";
+  if (/^projects [\d.]+\s+(pts|reb|ast|3pm)\s+vs\b/i.test(t)) return "context";
+  if (/^minor:/i.test(t)) return "other";
   if (/on a back-to-back/i.test(t)) return "context";
   if (/potential ast|more shots|more 3s|fga up|3pa up|tracking/i.test(t)) return "tracking";
   if (/rank #\d+ in allowing/i.test(t)) return "matchup";

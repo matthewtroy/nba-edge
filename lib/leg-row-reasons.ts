@@ -9,6 +9,7 @@ import {
   injuryHeadlineMatchesMarket,
 } from "./injury-reason.js";
 import { mergeTeammateContingentLiveReasons } from "./teammate-contingent-leg-reason.js";
+import { isLineContextHeadline } from "./leg-line-context.js";
 
 export type LegRowReasonOpts = {
   liveInjuries?: InjuryEntry[];
@@ -27,7 +28,7 @@ export function legRowReasonLines(
   const src = snap?.reasons ?? leg.reasons ?? [];
   const normalized = normalizeLegReasons(src);
   const factual = normalized.filter((r) => r.type !== "price");
-  const gated = gateLegReasons(factual, leg.market, 3, leg.line);
+  const gated = gateLegReasons(factual, leg.market, 4, leg.line);
   const displayGated = gated.filter((r) => {
     if (r.type !== "injury") return true;
     return injuryHeadlineMatchesMarket(r.text, leg.market);
@@ -41,17 +42,23 @@ export function legRowReasonLines(
     if (also) injuryAlso.add(also);
   }
   const texts = reasonTexts(filled);
+  const lineHeadline = texts.find((t) => isLineContextHeadline(t));
   const seen = new Set<string>();
   const out: string[] = [];
+  if (lineHeadline) {
+    seen.add(lineHeadline.toLowerCase());
+    out.push(lineHeadline);
+  }
   for (const t of texts) {
+    if (lineHeadline && t === lineHeadline) continue;
     const key = t.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(t);
-    if (out.length >= 3) break;
+    if (out.length >= 5) break;
   }
   for (const also of injuryAlso) {
-    if (out.length >= 3) break;
+    if (out.length >= 5) break;
     if (seen.has(also.toLowerCase())) continue;
     seen.add(also.toLowerCase());
     out.push(also);
@@ -81,7 +88,7 @@ export function legRowReasonLines(
       opts.cache
     );
   }
-  return rows.slice(0, 3);
+  return rows.slice(0, 5);
 }
 
 export { isProjectedTeamScoreReason };

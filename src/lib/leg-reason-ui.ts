@@ -36,6 +36,9 @@ export function legReasonTone(reasonLine: string): LegReasonTone {
   if (/^if .+ sits:/i.test(t)) {
     return "neutral";
   }
+  if (/^minor:/i.test(t)) {
+    return "neutral";
+  }
   if (
     /with .+ out| out\s*(?:→|:|[-—])|without him|without .+ →|→ \+|questionable →|doubtful →|probable →|steps into the starting role/i.test(
       t
@@ -68,9 +71,9 @@ export function legReasonLineUi(reasonLine: string): {
       prefix: "",
     };
   }
-  const className = /^if .+ sits:/i.test(reasonLine.trim())
-    ? `${base} text-white/45`
-    : `${base} text-sky-300/80`;
+  const muted =
+    /^if .+ sits:/i.test(reasonLine.trim()) || /^minor:/i.test(reasonLine.trim());
+  const className = muted ? `${base} text-white/45` : `${base} text-sky-300/80`;
   return {
     tone,
     className,
