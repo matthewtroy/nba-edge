@@ -189,7 +189,11 @@ describe("small slate builders", () => {
     expect(q1Bet?.legs.length).toBe(2);
   });
 
-  it("builds a longshot from a non-competing same-game pair", () => {
+  it("builds a single-leg longshot from the best eligible angle", () => {
+    const absenceAst =
+      "Star out → 8.0 ast in 5 games without him (vs 4.0 avg), 34 min";
+    const absencePts =
+      "Star out → 32.0 pts in 5 games without him (vs 22.0 avg), 34 min";
     const picks = [
       leg({
         id: "a",
@@ -199,9 +203,15 @@ describe("small slate builders", () => {
         playerName: "Scorer",
         market: "pts",
         line: 25,
-        fairPrice: 2.2,
+        probability: 0.28,
+        fairPrice: 3.57,
         bestPrice: 4.5,
         bookiePrices: { Sportsbet: 4.5 },
+        reasons: [
+          { type: "injury", text: absencePts },
+          { type: "form", text: "7/10 at line" },
+        ],
+        reasonLine: absencePts,
       }),
       leg({
         id: "b",
@@ -211,13 +221,20 @@ describe("small slate builders", () => {
         playerName: "Passer",
         market: "ast",
         line: 10,
-        fairPrice: 2.2,
-        bestPrice: 4.4,
-        bookiePrices: { Sportsbet: 4.4 },
+        probability: 0.32,
+        fairPrice: 3.12,
+        bestPrice: 4.6,
+        bookiePrices: { Sportsbet: 4.6 },
+        reasons: [
+          { type: "injury", text: absenceAst },
+          { type: "form", text: "6/10 at line" },
+        ],
+        reasonLine: absenceAst,
       }),
     ];
     const { bets } = buildMultis(picks, 2, 300, undefined, [], undefined, slate(["g1"]));
     const shot = bets.find((bet) => bet.type === "longshot");
-    expect(shot?.legs).toEqual(expect.arrayContaining(["a", "b"]));
+    expect(shot?.legs).toHaveLength(1);
+    expect(["a", "b"]).toContain(shot?.legs[0]);
   });
 });

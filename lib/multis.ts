@@ -42,7 +42,10 @@ import {
 import type { CrossGameSgmGroup, SlateGame } from "./types.js";
 import { crossGameMultiHasClash, legsClash, multiHasClash, sameGameLegsCompete } from "./clash.js";
 import { isMainPlayStatLine } from "./starter-eligibility.js";
-import { clearsMinutesFloor } from "./capped-starter-minutes.js";
+import {
+  cappedStarterProductionOk,
+  clearsMinutesFloor,
+} from "./capped-starter-minutes.js";
 import {
   qualifiesCrossBoostLeg,
   qualifiesMainPlayPoolLeg,
@@ -136,10 +139,12 @@ import {
   qualifiesPlaybookOfficialLeg,
   qualifiesPlaybookDoubleUpStructural,
   sortPlaybookOfficialLegs,
-  LONGSHOT_COMBINED_MIN,
   LONGSHOT_LEG_PRICE_MAX,
   LONGSHOT_LEG_PRICE_MIN,
+  LONGSHOT_MIN_CALIBRATED_EDGE,
 } from "./playbook-official-eligibility.js";
+import { playbookGuardrailOk } from "./playbook/guardrails.js";
+import { gateLineViolation } from "./main-play-eligibility.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import {
   isMainPlayValueFillLeg,
@@ -499,7 +504,8 @@ export function buildMultis(
     catalog,
     catalogIndex,
     slateSize,
-    contingentIndex
+    contingentIndex,
+    slateGames
   );
   fallbackByType.set("longshot", longshot.candidates);
   if (longshot.bets.length) multis.push(...longshot.bets);
@@ -2427,169 +2433,158 @@ function buildBoostSgm(
   return { bet, reason };
 }
 
-function longshotLegScore(l: PickLeg): number {
-  if (l.market === "td") return 4;
-  if (l.market === "dd") return 3;
-  if (l.market === "3pm" && (isQualifyingMainPlayAngleLeg(l) || playbookPlayFromLeg(l)))
-    return 2;
-  if (l.market === "pts" && l.line >= 30) return 1;
-  return 0;
+const LONGSHOT_MARKET_RANK: Record<string, number> = {
+  reb: 3,
+  ast: 2,
+  pts: 1,
+};
+
+function longshotCalibratedFair(leg: PickLeg): number {
+  const p = leg.probability;
+  if (!(p > 0)) return 0;
+  return Math.round((1 / p) * 100) / 100;
 }
 
-function qualifiesLongshotBuildLegAt(
-  l: PickLeg,
+function longshotCalibratedEdgeFraction(leg: PickLeg, bookie: string): number {
+  const price = legPriceAtBookie(leg, bookie);
+  const fair = longshotCalibratedFair(leg);
+  if (price == null || price <= 1 || fair <= 1) return -1;
+  return price / fair - 1;
+}
+
+function longshotCalibratedEv(leg: PickLeg, bookie: string): number {
+  const price = legPriceAtBookie(leg, bookie);
+  if (price == null || price <= 1) return -1;
+  return leg.probability * price - 1;
+}
+
+function longshotStarterOrMinutesRiser(leg: PickLeg): boolean {
+  if (leg.starterEligible === true) return true;
+  return cappedStarterProductionOk(leg);
+}
+
+function qualifiesLongshotSingleLegAt(
+  leg: PickLeg,
   bookie: string,
-  _minEdgeFraction: number,
   contingentIndex: Map<string, ContingentLegMeta>,
   catalog: PickLeg[],
-  index: CatalogMarketIndex
+  index: CatalogMarketIndex,
+  slate: SlateGame[],
+  injuries: import("./types.js").InjuryEntry[],
+  pecking?: import("./angle-first-official.js").AngleFirstContext
 ): boolean {
-  const hasAngle =
-    playbookPlayFromLeg(l) != null || isQualifyingMainPlayAngleLeg(l);
-  if (l.market === "3pm" && !hasAngle) return false;
+  if (leg.market === "3pm" || leg.market.startsWith("q1")) return false;
+  if (!isQualifyingMainPlayAngleLeg(leg)) return false;
+  if (!longshotStarterOrMinutesRiser(leg)) return false;
+  if (hasCheckNews(leg) || leg.tags.includes("Price only")) return false;
+  if (!passesFormGuard(leg)) return false;
+  if (leg.questionable || leg.questionableUsageBlocked === true) return false;
+  if (gateLineViolation(leg, false)) return false;
+  const guard = playbookGuardrailOk({
+    leg,
+    injuries,
+    slate,
+    pecking,
+    playRelievesPecking: isQualifyingMainPlayAngleLeg(leg),
+  });
+  if (!guard.ok) return false;
+  if (builderLegHasAntiBet(leg)) return false;
+  if (!builderLegHasMyBookiePrice(leg, bookie)) return false;
+  const meta = contingentIndex.get(leg.id);
+  if (meta?.meetsBuilder && !contingentBlendedMeetsCardPrice(leg, bookie, meta)) {
+    return false;
+  }
+  const priced = asBookieLeg(leg, bookie, catalog, index);
+  if (!priced) return false;
+  const price = legPriceAtBookie(priced, bookie);
   if (
-    !hasAngle &&
-    l.market !== "dd" &&
-    l.market !== "td" &&
-    !(l.market === "pts" && l.line >= 30)
+    price == null ||
+    price + 1e-9 < LONGSHOT_LEG_PRICE_MIN ||
+    price > LONGSHOT_LEG_PRICE_MAX + 1e-9
   ) {
     return false;
   }
-  if (!qualifiesBuilderLegWithContingent(l, bookie, contingentIndex)) return false;
-  if (l.tags.includes("Price only")) return false;
-  if (!passesFormGuard(l)) return false;
-  const price = legPriceAtBookie(l, bookie);
-  if (price == null || price < LONGSHOT_LEG_PRICE_MIN || price > LONGSHOT_LEG_PRICE_MAX)
+  if (
+    longshotCalibratedEdgeFraction(priced, bookie) + 1e-9 <
+    LONGSHOT_MIN_CALIBRATED_EDGE
+  ) {
     return false;
-  return legPassesNearLineCardRungLimit(l, "longshotPerGameSgm", bookie, catalog, index);
+  }
+  return legPassesNearLineCardRungLimit(
+    priced,
+    "longshotPerGameSgm",
+    bookie,
+    catalog,
+    index,
+    longshotCalibratedEdgeFraction
+  );
 }
 
-function longshotComboEv(legs: PickLeg[], bookie: string, total: number): number {
-  const fair = legs.reduce((a, l) => a * l.probability, 1);
-  if (fair <= 0) return 0;
-  return total / (1 / fair) - 1;
+function compareLongshotSingleCandidates(
+  a: { leg: PickLeg; bookie: string; ev: number },
+  b: { leg: PickLeg; bookie: string; ev: number }
+): number {
+  const evDiff = b.ev - a.ev;
+  if (Math.abs(evDiff) > 0.02 + 1e-9) return evDiff;
+  const ma = LONGSHOT_MARKET_RANK[a.leg.market] ?? 0;
+  const mb = LONGSHOT_MARKET_RANK[b.leg.market] ?? 0;
+  if (mb !== ma) return mb - ma;
+  const edgeB = longshotCalibratedEdgeFraction(b.leg, b.bookie);
+  const edgeA = longshotCalibratedEdgeFraction(a.leg, a.bookie);
+  return edgeB - edgeA;
 }
 
 function buildLongshot(
   picks: PickLeg[],
-  minEdgeFraction: number,
+  _minEdgeFraction: number,
   catalog: PickLeg[],
   index: CatalogMarketIndex,
-  slateSize = 8,
-  contingentIndex: Map<string, ContingentLegMeta> = new Map()
+  _slateSize = 8,
+  contingentIndex: Map<string, ContingentLegMeta> = new Map(),
+  slateGames: SlateGame[] = []
 ): { bets: MultiBet[]; candidates: MultiBet[]; reason: string } {
-  const pool = picks.filter((l) => {
-    if (hasCheckNews(l)) return false;
-    return (
-      playbookPlayFromLeg(l) != null &&
-      l.starterEligible === true &&
-      !l.market.startsWith("q1")
-    );
-  });
-  const candidates: {
-    legs: PickLeg[];
-    bookie: string;
-    total: number;
-    ev: number;
-  }[] = [];
+  const ctx = getAngleFirstContext();
+  const injuries = ctx?.injuries ?? [];
+  const pool = picks.filter(
+    (l) => playbookPlayFromLeg(l) != null && !l.market.startsWith("q1")
+  );
+  const ranked: { leg: PickLeg; bookie: string; price: number; ev: number }[] = [];
   const bookies = bookiesByCoverage(pool, CARD_FEED_BOOKIES);
 
   for (const bookie of bookies) {
-    const byGame = new Map<string, PickLeg[]>();
     for (const leg of pool) {
       if (
-        !qualifiesLongshotBuildLegAt(
+        !qualifiesLongshotSingleLegAt(
           leg,
           bookie,
-          minEdgeFraction,
           contingentIndex,
           catalog,
-          index
+          index,
+          slateGames,
+          injuries,
+          ctx ?? undefined
         )
-      )
+      ) {
         continue;
+      }
       const priced = asBookieLeg(leg, bookie, catalog, index);
       if (!priced) continue;
-      const arr = byGame.get(priced.gameId) ?? [];
-      arr.push(priced);
-      byGame.set(priced.gameId, arr);
+      const price = legPriceAtBookie(priced, bookie);
+      if (price == null) continue;
+      ranked.push({
+        leg: priced,
+        bookie,
+        price,
+        ev: longshotCalibratedEv(priced, bookie),
+      });
     }
-    const gameIds = [...byGame.keys()];
-    const smallSlate = slateSize > 0 && slateSize <= 4;
-    const singleGame = slateSize === 1;
-    const maxPerGame = singleGame ? 3 : 2;
-    if (!smallSlate && gameIds.length < 2) continue;
-
-    const dfs = (
-      gi: number,
-      chosen: PickLeg[],
-      perGame: Map<string, number>,
-      perTeam: Map<string, number>
-    ) => {
-      if (chosen.length >= 2 && chosen.length <= 4) {
-        const combo = comboProduct(chosen, bookie);
-        const comboOk =
-          combo >= LONGSHOT_COMBINED_MIN - 1e-9 &&
-          combo <= LONGSHOT_LEG_PRICE_MAX ** 2 + 1e-9;
-        const compete = chosen.some((leg, index) =>
-          chosen.some(
-            (other, otherIndex) => otherIndex > index && sameGameLegsCompete(leg, other)
-          )
-        );
-        const teamOk =
-          !singleGame || [...perTeam.values()].every((n) => n <= 2);
-        if (comboOk && !multiHasClash(chosen) && !compete && teamOk) {
-          candidates.push({
-            legs: [...chosen],
-            bookie,
-            total: combo,
-            ev: longshotComboEv(chosen, bookie, combo),
-          });
-        }
-      }
-      if (chosen.length >= 4) return;
-      for (let i = gi; i < gameIds.length; i++) {
-        const gid = gameIds[i]!;
-        if ((perGame.get(gid) ?? 0) >= maxPerGame) continue;
-        const legs = (byGame.get(gid) ?? []).sort(
-          (a, b) => longshotLegScore(b) - longshotLegScore(a)
-        );
-        for (const leg of legs.slice(0, 6)) {
-          if (chosen.some((picked) => picked.id === leg.id)) continue;
-          if (singleGame && (perTeam.get(leg.team) ?? 0) >= 2) continue;
-          const next = [...chosen, leg];
-          if (next.some((item, index) => next.some((other, j) => j > index && sameGameLegsCompete(item, other)))) {
-            continue;
-          }
-          const nextMap = new Map(perGame);
-          nextMap.set(gid, (nextMap.get(gid) ?? 0) + 1);
-          const nextTeam = new Map(perTeam);
-          nextTeam.set(leg.team, (nextTeam.get(leg.team) ?? 0) + 1);
-          if (smallSlate && (nextMap.get(gid) ?? 0) < maxPerGame) {
-            dfs(i, next, nextMap, nextTeam);
-          }
-          dfs(i + 1, next, nextMap, nextTeam);
-        }
-      }
-    };
-    dfs(0, [], new Map(), new Map());
   }
 
-  candidates.sort(
-    (a, b) =>
-      b.ev - a.ev || a.legs.length - b.legs.length || b.total - a.total
-  );
-  const unique: typeof candidates = [];
-  const seen = new Set<string>();
-  for (const c of candidates) {
-    const key = c.legs.map((l) => l.id).sort().join("|");
-    if (seen.has(key)) continue;
-    seen.add(key);
-    unique.push(c);
-  }
+  ranked.sort(compareLongshotSingleCandidates);
 
-  if (!unique.length) {
-    const reason = `Longshot not built: no angle combo at one bookie ($${LONGSHOT_COMBINED_MIN}+ total, $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg).`;
+  const notBuiltReason = `Longshot not built: no angle leg at $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} with ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ calibrated edge.`;
+
+  if (!ranked.length) {
     pushMultiBuildTrace({
       type: "longshot",
       eligible: pool.length,
@@ -2597,37 +2592,36 @@ function buildLongshot(
       clashCandidates: 0,
       rangeCandidates: 0,
       built: false,
-      detail: reason,
+      detail: notBuiltReason,
     });
-    return { bets: [], candidates: [], reason };
+    return { bets: [], candidates: [], reason: notBuiltReason };
   }
 
-  const longshotCandidates: MultiBet[] = unique.map((c) => {
-    const priced = combinedPrice(c.legs);
+  const longshotCandidates: MultiBet[] = ranked.slice(0, 8).map((c) => {
+    const priced = combinedPrice([c.leg]);
     return {
       type: "longshot",
       label: "Longshot",
-      legs: c.legs.map((l) => l.id),
+      legs: [c.leg.id],
       combinedProbability: priced.p,
       combinedFairPrice: priced.fair,
       combinedTakeAt: priced.takeAt,
-      ...overlayForBookie(c.legs, c.bookie, catalog, index),
-      summary: `${c.legs.length} legs · EV-ranked @ ${c.bookie}`,
+      ...overlayForBookie([c.leg], c.bookie, catalog, index),
+      summary: `1 leg · ${c.leg.playerName} ${c.leg.market} @ ${c.bookie} $${c.price.toFixed(2)}`,
     };
   });
 
-  const c = unique[0];
-  const { p, fair, takeAt } = combinedPrice(c.legs);
+  const best = ranked[0]!;
   const bets: MultiBet[] = [longshotCandidates[0]!];
 
   pushMultiBuildTrace({
     type: "longshot",
-    eligible: picks.length,
-    bestEdgePool: unique.length,
+    eligible: pool.length,
+    bestEdgePool: ranked.length,
     clashCandidates: 0,
-    rangeCandidates: candidates.length,
+    rangeCandidates: ranked.length,
     built: true,
-    detail: `${bets.length} longshot card(s)`,
+    detail: `1 leg @ ${best.bookie} · ${best.leg.playerName} ${best.leg.market} $${best.price.toFixed(2)}`,
   });
 
   return { bets, candidates: longshotCandidates, reason: "" };

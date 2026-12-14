@@ -155,6 +155,13 @@ export interface ResultLegLine {
 }
 
 /** Human leg lines for an expanded bet row (catalog ids or stored descriptions). */
+/** Published multi-leg Longshots before the single-leg card (Dec 2026). */
+export function isLegacyLongshotMulti(
+  bet: Pick<OfficialBetRow, "betType" | "legIds">
+): boolean {
+  return bet.betType === "longshot" && bet.legIds.length > 1;
+}
+
 export function betLegLines(
   bet: Pick<OfficialBetRow, "legIds" | "legLabels">,
   results: ResultsSlice

@@ -75,9 +75,27 @@ export function assertGoldenSlate(result: GoldenSlateResult): GoldenAssertionFai
       fail("main_play_built", "Main Play card", "built", "not built")
     );
   }
-  if (!m.longshotBuilt) {
+  const longshot = result.multis.find((b) => b.type === "longshot");
+  const longNotBuilt = result.notBuilt.find((n) => n.type === "longshot");
+  if (longshot) {
+    if (longshot.legs.length !== 1) {
+      failures.push(
+        fail(
+          "longshot_single_leg",
+          "Longshot card leg count",
+          "exactly 1 leg",
+          longshot.legs.length
+        )
+      );
+    }
+  } else if (!longNotBuilt?.reason?.trim()) {
     failures.push(
-      fail("longshot_built", "Longshot card", "built", "not built")
+      fail(
+        "longshot_not_built_reason",
+        "Longshot notBuilt",
+        "specific reason string",
+        longNotBuilt?.reason ?? "missing"
+      )
     );
   }
   if (!m.crossGameSgmBuilt) {

@@ -44,9 +44,11 @@ export const PLAYBOOK_OFFICIAL_PRICE_MAX = 4;
 export const PLAYBOOK_MAIN_LEGS_MIN = 3;
 export const PLAYBOOK_MAIN_LEGS_MAX = 3;
 
-export const LONGSHOT_LEG_PRICE_MIN = 4.01;
+export const LONGSHOT_LEG_PRICE_MIN = 4;
 export const LONGSHOT_LEG_PRICE_MAX = 15;
+/** @deprecated Legacy multi longshot combo floor; new Longshot is single-leg only. */
 export const LONGSHOT_COMBINED_MIN = MAIN_PLAY_COMBINED_MIN;
+export const LONGSHOT_MIN_CALIBRATED_EDGE = 0.15;
 
 /** Main Play has no combined floor. The product of the three legs is capped here. */
 export const PLAYBOOK_MAIN_COMBINED_MIN = 0;

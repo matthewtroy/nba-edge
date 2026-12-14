@@ -201,14 +201,9 @@ export function qualifiesQ1MultiLeg(leg: PickLeg): boolean {
 }
 
 export function qualifiesLongshotLeg(leg: PickLeg): boolean {
+  if (leg.market === "3pm" || isQ1Market(leg.market)) return false;
   if (!leg.starterEligible && !cappedStarterProductionOk(leg)) return false;
-  if (!clearsMinutesFloor(leg, 24)) return false;
-  const special =
-    leg.market === "dd" ||
-    leg.market === "td" ||
-    (leg.market === "pts" && leg.line >= 30);
-  if (special) return !isQ1Market(leg.market);
-  return false;
+  return isQualifyingMainPlayAngleLeg(leg);
 }
 
 /** @deprecated use qualifiesCrossBoostLeg */

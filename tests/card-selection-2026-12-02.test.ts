@@ -73,18 +73,16 @@ describe("official card selection — 2026-12-02 fixtures", () => {
     }
   });
 
-  it("Longshot uses $2–$5 playbook angle legs (not DD/TD-only)", () => {
+  it("Longshot is single-leg $4–$15 angle or notBuilt", () => {
     const builtLong = built.bets.find((m) => m.type === "longshot");
     const longshotReason =
       built.notBuilt.find((n) => n.type === "longshot")?.reason ?? "";
     if (builtLong) {
-      expect(builtLong.legs.length).toBeGreaterThanOrEqual(2);
-      for (const id of builtLong.legs) {
-        const leg = picks.find((p) => p.id === id);
-        expect(playFrom(leg!)).not.toBeNull();
-      }
+      expect(builtLong.legs).toHaveLength(1);
+      const leg = picks.find((p) => p.id === builtLong.legs[0]);
+      expect(playFrom(leg!)).not.toBeNull();
     } else {
-      expect(longshotReason).toMatch(/\$2–\$5|angle legs|no angle combo/i);
+      expect(longshotReason).toMatch(/\$4–\$15|15%\+ calibrated edge/i);
     }
   });
 

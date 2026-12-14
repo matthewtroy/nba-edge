@@ -166,39 +166,31 @@ describe("Best Double Up single and fallback", () => {
 });
 
 describe("Longshot EV pool", () => {
-  it("uses 30+ pts angle legs in longshot band", () => {
-    const leg = synth({
+  it("picks one high-edge angle leg in the $4–$15 band", () => {
+    const absence =
+      "Star out → 32.0 pts in 5 games without him (vs 22.0 avg), 34 min";
+    const angleLeg = synth({
       id: "sc",
       market: "pts",
       line: 30,
-      probability: 0.42,
-      fairPrice: 2.35,
-      takeAt: 2.54,
+      probability: 0.32,
+      fairPrice: 3.12,
+      takeAt: 3.59,
       bestPrice: 4.5,
       projectedMinutes: 32,
       bookiePrices: { Sportsbet: 4.5, Ladbrokes: 4.48 },
-      tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
+      tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
       signals: { context: { angleStrength: "72" } },
+      reasons: [
+        { type: "injury", text: absence },
+        { type: "form", text: "7/10 at line" },
+      ],
+      reasonLine: absence,
     });
-    const mate = synth({
-      id: "sc2",
-      gameId: "g2",
-      playerId: "p2",
-      market: "pts",
-      line: 32,
-      probability: 0.38,
-      fairPrice: 2.5,
-      takeAt: 2.7,
-      bestPrice: 4.4,
-      projectedMinutes: 30,
-      bookiePrices: { Sportsbet: 4.4 },
-      tags: ["High probability", `${PLAYBOOK_TAG_PREFIX}R7`],
-      signals: { context: { angleStrength: "72" } },
-    });
-    const { bets } = buildMultis([leg, mate], 2);
+    const { bets } = buildMultis([angleLeg], 2);
     const ls = bets.find((b) => b.type === "longshot");
     expect(ls).toBeTruthy();
-    expect(ls!.legs.length).toBeGreaterThanOrEqual(2);
+    expect(ls!.legs).toEqual(["sc"]);
   });
 });
 

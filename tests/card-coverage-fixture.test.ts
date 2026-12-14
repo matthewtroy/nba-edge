@@ -45,13 +45,13 @@ describe("fixture card coverage — 2026-12-02", () => {
     }
   });
 
-  it("builds Longshot from $2–$5 angle legs when possible", () => {
+  it("builds Longshot as a single angle leg or notBuilt with reason", () => {
     const long = built.bets.find((m) => m.type === "longshot");
     const reason = built.notBuilt.find((n) => n.type === "longshot")?.reason ?? "";
-  if (long) {
-      expect(long.legs.length).toBeGreaterThanOrEqual(2);
+    if (long) {
+      expect(long.legs).toHaveLength(1);
     } else {
-      expect(reason).toMatch(/\$2–\$5|angle legs|no angle combo/i);
+      expect(reason).toMatch(/\$4–\$15|15%\+ calibrated edge/i);
     }
   });
 

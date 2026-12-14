@@ -31,7 +31,10 @@ import {
   type ShownBookieLegQualifies,
 } from "./multi-shown-bookie.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
-import { clearsMinutesFloor } from "./capped-starter-minutes.js";
+import {
+  cappedStarterProductionOk,
+  clearsMinutesFloor,
+} from "./capped-starter-minutes.js";
 import {
   LONGSHOT_COMBINED_MIN,
   LONGSHOT_LEG_PRICE_MAX,
@@ -399,19 +402,87 @@ function checkTypeRules(
     }
   }
   if (type === "longshot") {
-  const playbook = playbookGateActive(legs);
-    const longMin = playbook ? LONGSHOT_COMBINED_MIN : 30;
-    const longMax = playbook ? LONGSHOT_LEG_PRICE_MAX ** 2 : 150;
-    const band = bandGateIssue("Longshot", shownTotal, buildTotal, longMin, longMax);
-    if (band) {
-      issues.push(
-        playbook
-          ? band.replace(
-              `$${longMin}–$${longMax}`,
-              `$${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg (combo band)`
-            )
-          : band
-      );
+    const playbook = playbookGateActive(legs);
+    const legacyMulti = legs.length > 1;
+    if (legacyMulti) {
+      const longMin = playbook ? LONGSHOT_COMBINED_MIN : 30;
+      const longMax = playbook ? LONGSHOT_LEG_PRICE_MAX ** 2 : 150;
+      const band = bandGateIssue("Longshot", shownTotal, buildTotal, longMin, longMax);
+      if (band) {
+        issues.push(
+          playbook
+            ? band.replace(
+                `$${longMin}–$${longMax}`,
+                `$${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} per leg (combo band)`
+              )
+            : band
+        );
+      }
+      if (!playbook) {
+        const hasSpecial = legs.some((l) => ["dd", "td"].includes(l.market));
+        if (!hasSpecial && !legs.every((l) => l.market === "pts" && l.line >= 30)) {
+          issues.push("Longshot: need priced DD/TD or 30+ pts starters");
+        }
+      }
+      if (!playbook && !legs.every((l) => legHasSupportiveReason(l))) {
+        issues.push("Longshot: leg missing supportive reason");
+      }
+      const byGame = new Map<string, number>();
+      const byTeam = new Map<string, number>();
+      for (const l of legs) {
+        byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
+        byTeam.set(l.team, (byTeam.get(l.team) ?? 0) + 1);
+      }
+      const maxPerGame = slateSize === 1 ? 3 : 2;
+      for (const [gid, n] of byGame) {
+        if (n > maxPerGame) {
+          issues.push(`Longshot: game ${gid} has ${n} legs (max ${maxPerGame})`);
+        }
+      }
+      if (slateSize === 1) {
+        for (const [team, n] of byTeam) {
+          if (n > 2) {
+            issues.push(`Longshot: more than 2 legs from ${team}`);
+            break;
+          }
+        }
+        for (let i = 0; i < legs.length; i++) {
+          for (let j = i + 1; j < legs.length; j++) {
+            if (sameGameLegsCompete(legs[i]!, legs[j]!)) {
+              issues.push("Longshot: competing same-game legs");
+            }
+          }
+        }
+      }
+    } else {
+      if (legs.length !== 1) {
+        issues.push(`Longshot: ${legs.length} legs (need exactly 1)`);
+      }
+      const leg = legs[0];
+      if (leg) {
+        if (leg.market === "3pm") {
+          issues.push("Longshot: threes legs are not eligible");
+        }
+        if (!isQualifyingMainPlayAngleLeg(leg)) {
+          issues.push("Longshot: leg is not a gated Main Play angle");
+        }
+        const price =
+          shownTotal ??
+          buildTotal ??
+          (shownBookie ? legPriceAtBookie(leg, shownBookie) : leg.bestPrice);
+        if (
+          price == null ||
+          price + 1e-9 < LONGSHOT_LEG_PRICE_MIN ||
+          price > LONGSHOT_LEG_PRICE_MAX + 1e-9
+        ) {
+          issues.push(
+            `Longshot: price $${price?.toFixed(2) ?? "?"} outside $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX}`
+          );
+        }
+        if (!leg.starterEligible && !cappedStarterProductionOk(leg)) {
+          issues.push("Longshot: leg fails starter / minutes-riser eligibility");
+        }
+      }
     }
     const bad3pm = legs.filter(
       (l) =>
@@ -420,46 +491,18 @@ function checkTypeRules(
         !playbookPlayFromLeg(l)
     );
     if (bad3pm.length) {
-      issues.push("Longshot: forbidden 3PM legs (use DD/TD or 30+ pts)");
+      issues.push("Longshot: forbidden 3PM legs");
     }
-    if (!playbook) {
-      const hasSpecial = legs.some((l) => ["dd", "td"].includes(l.market));
-      if (!hasSpecial && !legs.every((l) => l.market === "pts" && l.line >= 30)) {
-        issues.push("Longshot: need priced DD/TD or 30+ pts starters");
-      }
-    }
-    if (!legs.every((l) => l.starterEligible === true)) {
+    if (
+      !legacyMulti &&
+      playbook &&
+      !legs.every(
+        (l) => l.starterEligible === true || cappedStarterProductionOk(l)
+      )
+    ) {
       issues.push("Longshot: leg fails starter eligibility");
-    }
-    if (!playbook && !legs.every((l) => legHasSupportiveReason(l))) {
-      issues.push("Longshot: leg missing supportive reason");
-    }
-    const byGame = new Map<string, number>();
-    const byTeam = new Map<string, number>();
-    for (const l of legs) {
-      byGame.set(l.gameId, (byGame.get(l.gameId) ?? 0) + 1);
-      byTeam.set(l.team, (byTeam.get(l.team) ?? 0) + 1);
-    }
-    const maxPerGame = slateSize === 1 ? 3 : 2;
-    for (const [gid, n] of byGame) {
-      if (n > maxPerGame) {
-        issues.push(`Longshot: game ${gid} has ${n} legs (max ${maxPerGame})`);
-      }
-    }
-    if (slateSize === 1) {
-      for (const [team, n] of byTeam) {
-        if (n > 2) {
-          issues.push(`Longshot: more than 2 legs from ${team}`);
-          break;
-        }
-      }
-      for (let i = 0; i < legs.length; i++) {
-        for (let j = i + 1; j < legs.length; j++) {
-          if (sameGameLegsCompete(legs[i]!, legs[j]!)) {
-            issues.push("Longshot: competing same-game legs");
-          }
-        }
-      }
+    } else if (legacyMulti && !legs.every((l) => l.starterEligible === true)) {
+      issues.push("Longshot: leg fails starter eligibility");
     }
   }
   if (type === "crossGameSgm") {

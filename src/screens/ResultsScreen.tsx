@@ -35,7 +35,7 @@ type DisplayBet = Pick<
   | "legIds"
   | "legLabels"
   | "recordSystem"
-> & { game?: string; settledPrice?: number };
+> & { game?: string; settledPrice?: number; betType?: OfficialBetRow["betType"] };
 
 interface TableRow {
   key: string;
@@ -127,6 +127,9 @@ function BetRow({ bet, results }: { bet: DisplayBet; results: ResultsSlice }) {
           ) : null}
           {bet.recordSystem === "earlier-system" ? (
             <span className="text-amber-400/80"> · Earlier system</span>
+          ) : null}
+          {bet.betType === "longshot" && bet.legIds.length > 1 ? (
+            <span className="text-white/45"> · Old format</span>
           ) : null}
         </span>
         <span
