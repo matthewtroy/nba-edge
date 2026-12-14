@@ -9,6 +9,19 @@ export function trackingCachePath(rootDir: string, slateDate: string): string {
   return path.join(rootDir, "public/data/tracking", `${slateDate}.json`);
 }
 
+export function loadTrackingCacheFromDataRoot(
+  dataRoot: string,
+  slateDate: string
+): TrackingCacheFile | null {
+  const p = path.join(dataRoot, "tracking", `${slateDate}.json`);
+  if (!fs.existsSync(p)) return null;
+  try {
+    return readJsonFile<TrackingCacheFile>(p, { slateDate, nbaStatus: "blocked", players: {} });
+  } catch {
+    throw new Error(`corrupt tracking cache at ${p}`);
+  }
+}
+
 export function loadTrackingCache(
   rootDir: string,
   slateDate: string

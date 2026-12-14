@@ -14,6 +14,7 @@ import {
 } from "./absence-angle-engine.js";
 import { passesAbsenceRotationGate } from "./starter-eligibility.js";
 import { ABSENCE_ANGLE_THRESHOLDS as T } from "./absence-angle-config.js";
+import { qualifiesDisplayAbsenceReason } from "./leg-reason-quality.js";
 
 export const SPLIT_BENEFICIARY_MIN_SAMPLE = 3;
 export const SPLIT_BENEFICIARY_REL_LIFT = 0.25;
@@ -816,9 +817,16 @@ function stampBeneficiaryHeadlineOnLeg(
     beneficiaryHeadlineForMarket(ev as SharedBeneficiaryEvidence, leg.market) ??
     _headlineLine;
   const tabHeadline = ev.headlineLine;
+  const measuredOk =
+    ev.roleChange ||
+    qualifiesDisplayAbsenceReason(headlineLine, leg) ||
+    (tabHeadline ? qualifiesDisplayAbsenceReason(tabHeadline, leg) : false);
+  if (!measuredOk) return;
+
   const reasons = [...(leg.reasons ?? [])];
   const pushInjury = (text: string) => {
     if (!text || reasons.some((r) => (typeof r === "string" ? r : r.text) === text)) return;
+    if (!ev.roleChange && !qualifiesDisplayAbsenceReason(text, leg)) return;
     reasons.unshift({ type: "injury" as const, text });
   };
   pushInjury(headlineLine);
@@ -839,6 +847,7 @@ function stampBeneficiaryHeadlineOnLeg(
     tag &&
     marketMatchesEvidence(leg.market, ev as SharedBeneficiaryEvidence) &&
     ev.sampleGames >= SPLIT_BENEFICIARY_MIN_SAMPLE &&
+    qualifiesDisplayAbsenceReason(headlineLine, leg) &&
     !(leg.tags ?? []).some((t) => t.startsWith("playbook:R"))
   ) {
     leg.tags = [...(leg.tags ?? []), tag];

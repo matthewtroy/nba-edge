@@ -12,8 +12,12 @@ import { GOLDEN_SLATE_DATE } from "../lib/golden-slate-paths.js";
 function printMetrics(result: ReturnType<typeof runGoldenSlateOffline>): void {
   const m = result.metrics;
   console.log(`golden slate ${GOLDEN_SLATE_DATE} metrics:`);
-  console.log(`  injury-angle legs: ${m.injuryAngleLegs}`);
-  console.log(`  playbook R1–R4: ${m.playbookR14}`);
+  console.log(
+    `  injury-angle player-markets (gated): ${m.injuryAngleLegs} · rungs: ${m.injuryAngleRungs}`
+  );
+  console.log(
+    `  playbook R1–R4 player-markets (gated): ${m.playbookR14} · rungs: ${m.playbookR14Rungs}`
+  );
   console.log(`  game-log suspect rows (slate L10): ${m.gameLogSuspectRows}`);
   console.log(
     `  cards: mainPlay=${m.mainPlayBuilt} longshot=${m.longshotBuilt} crossGameSgm=${m.crossGameSgmBuilt} mainAngleLegs=${m.mainPlayAngleLegs}`

@@ -77,7 +77,7 @@ import type { H2hLineupContext } from "../lib/h2h-leg.js";
 import type { DefenseRatingsBundle } from "../lib/defense-ratings.js";
 import type { PlayerPositionRankMap } from "../lib/player-position-rank.js";
 import { applyFormGuardExclusions, passesFormGuard } from "../lib/form-guard.js";
-import { loadTrackingCache } from "../lib/player-tracking-cache.js";
+import { loadTrackingCacheFromDataRoot } from "../lib/player-tracking-cache.js";
 import { blendRatesWithTracking } from "../lib/tracking-blend.js";
 import { checkModelSanity, logModelSanity, type ModelSanityResult } from "../lib/model-sanity.js";
 import {
@@ -159,6 +159,8 @@ export interface ModelRunInput {
   hadPriorInjuries?: boolean;
   /** Official publish build or a scout pull: write likely absences. */
   speedTick?: { atPublish?: boolean; scoutPull?: boolean };
+  /** Offline fixtures: read caches from this dir (mirrors `public/data` layout). */
+  dataRoot?: string;
 }
 
 export type ModelSpeed = {
@@ -179,10 +181,11 @@ export function runModel(input: ModelRunInput): {
   speed: ModelSpeed;
 } {
   loadAliasMap(input.rootDir);
+  const dataRoot = input.dataRoot ?? path.join(input.rootDir, "public/data");
   const minEdge = input.minEdge ?? 1.08;
   const trackingCache =
     input.slateTipDate != null
-      ? loadTrackingCache(input.rootDir, input.slateTipDate)
+      ? loadTrackingCacheFromDataRoot(dataRoot, input.slateTipDate)
       : null;
 
   const rosterByTeam = new Map<string, { id: string; name: string }[]>();
@@ -245,7 +248,6 @@ export function runModel(input: ModelRunInput): {
     }));
   const slateGameIds = new Set(input.slate.map((g) => g.id));
   const slateDate = input.slateTipDate ?? "";
-  const dataRoot = path.join(input.rootDir, "public/data");
   let gameLogCacheFile = loadGameLogCache(dataRoot);
   try {
     const fromCache = Object.entries(gameLogCacheFile)

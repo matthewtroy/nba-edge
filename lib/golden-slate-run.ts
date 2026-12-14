@@ -15,7 +15,9 @@ import type { GameLogCacheFile } from "./game-log-cache.js";
 import {
   countGameLogSuspectRowsInSlateL10,
   countInjuryAngleLegs,
+  countInjuryAngleRungs,
   countPlaybookR14Legs,
+  countPlaybookR14Rungs,
 } from "./golden-slate-metrics.js";
 import { goldenDataRoot, GOLDEN_SLATE_DATE, GOLDEN_FIXTURE_SUBDIR } from "./golden-slate-paths.js";
 
@@ -31,7 +33,9 @@ export type GoldenSlateResult = {
   logsByPlayer: Map<string, import("./types.js").PlayerGameLog[]>;
   metrics: {
     injuryAngleLegs: number;
+    injuryAngleRungs: number;
     playbookR14: number;
+    playbookR14Rungs: number;
     gameLogSuspectRows: number;
     angleRotationGapError: boolean;
     angleRotationGapDetail: string | null;
@@ -129,7 +133,9 @@ export function runGoldenSlateOffline(
     logsByPlayer,
     metrics: {
       injuryAngleLegs: countInjuryAngleLegs(picks),
+      injuryAngleRungs: countInjuryAngleRungs(picks),
       playbookR14: countPlaybookR14Legs(picks),
+      playbookR14Rungs: countPlaybookR14Rungs(picks),
       gameLogSuspectRows: countGameLogSuspectRowsInSlateL10({
         picks,
         logsByPlayer,

@@ -36,23 +36,23 @@ export function assertGoldenSlate(result: GoldenSlateResult): GoldenAssertionFai
   const failures: GoldenAssertionFailure[] = [];
   const m = result.metrics;
 
-  if (m.injuryAngleLegs < 120) {
+  if (m.injuryAngleRungs < 120) {
     failures.push(
       fail(
         "injury_angle_legs",
-        "injury-angle legs below regression floor",
-        ">= 120 (green Actions ~154)",
-        m.injuryAngleLegs
+        "gated injury-angle rungs below regression floor",
+        ">= 120 (unique player-markets ~96–146 on 2026-12-11)",
+        m.injuryAngleRungs
       )
     );
   }
-  if (m.playbookR14 < 350) {
+  if (m.playbookR14Rungs < 350) {
     failures.push(
       fail(
         "playbook_r14",
-        "playbook R1–R4 tags below regression floor",
-        ">= 350 (green Actions ~465)",
-        m.playbookR14
+        "gated playbook R1–R4 rungs below regression floor",
+        ">= 350 (unique player-markets ~69 on 2026-12-11)",
+        m.playbookR14Rungs
       )
     );
   }

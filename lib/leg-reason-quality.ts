@@ -51,6 +51,16 @@ export function estimatedProbLiftFromBoost(
   return boost * scale * lineFactor;
 }
 
+/** Shared gate for display, golden metrics, and playbook R1–R4 stamping. */
+export function legHasQualifyingAbsenceAngle(leg: PickLeg): boolean {
+  return (leg.reasons ?? []).some((r) => {
+    const t = r.text;
+    if (isOpponentBigInjuryLine(t)) return true;
+    if (!isInjuryRedistributionReason(t)) return false;
+    return qualifiesDisplayAbsenceReason(t, leg);
+  });
+}
+
 export function qualifiesDisplayAbsenceReason(
   text: string,
   leg: PickLeg
@@ -142,13 +152,15 @@ export function applyLegReasonQualityToPick(
       minors.push(`minor: ${r.text}`);
       continue;
     }
-    if (isInjuryRedistributionReason(r.text) && !isOpponentBigInjuryLine(r.text)) {
-      if (!qualifiesDisplayAbsenceReason(r.text, leg)) {
-        if (isThinRoleRedistribution(r.text)) {
-          minors.push(`minor: ${r.text}`);
-        }
-        continue;
+    if (
+      isInjuryRedistributionReason(r.text) &&
+      !isOpponentBigInjuryLine(r.text) &&
+      !qualifiesDisplayAbsenceReason(r.text, leg)
+    ) {
+      if (isThinRoleRedistribution(r.text)) {
+        minors.push(`minor: ${r.text}`);
       }
+      continue;
     }
     body.push(r);
   }

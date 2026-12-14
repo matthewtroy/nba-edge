@@ -1,20 +1,56 @@
 import type { PickLeg, PlayerGameLog } from "./types.js";
-import { isInjuryRedistributionReason } from "./injury-reason.js";
+import { legHasQualifyingAbsenceAngle } from "./leg-reason-quality.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 
-/** Post-model picks with injury redistribution on pts/reb/ast (golden regression floor). */
-export function countInjuryAngleLegs(picks: PickLeg[]): number {
-  return picks.filter((l) => {
-    const injuryReason = l.reasons.some(
-      (r) => r.type === "injury" || isInjuryRedistributionReason(r.text)
-    );
-    if (!injuryReason) return false;
-    return l.market === "pts" || l.market === "reb" || l.market === "ast";
-  }).length;
+const ANGLE_MARKETS = new Set<PickLeg["market"]>(["pts", "reb", "ast"]);
+const R14 = /^playbook:R[1-4]$/;
+
+function isAngleMarket(market: PickLeg["market"]): boolean {
+  return ANGLE_MARKETS.has(market);
 }
 
+function uniquePlayerMarketKeys(
+  picks: PickLeg[],
+  pred: (leg: PickLeg) => boolean
+): number {
+  const seen = new Set<string>();
+  for (const leg of picks) {
+    if (!pred(leg)) continue;
+    seen.add(`${leg.playerId}|${leg.market}`);
+  }
+  return seen.size;
+}
+
+/** Unique pts/reb/ast player-markets with a gated absence angle (golden regression floor). */
+export function countInjuryAngleLegs(picks: PickLeg[]): number {
+  return uniquePlayerMarketKeys(
+    picks,
+    (l) => isAngleMarket(l.market) && legHasQualifyingAbsenceAngle(l)
+  );
+}
+
+/** Priced rungs (pts/reb/ast) that carry a gated absence angle. */
+export function countInjuryAngleRungs(picks: PickLeg[]): number {
+  return picks.filter(
+    (l) => isAngleMarket(l.market) && legHasQualifyingAbsenceAngle(l)
+  ).length;
+}
+
+/** Unique player-markets with playbook R1–R4 and a gated absence angle. */
 export function countPlaybookR14Legs(picks: PickLeg[]): number {
-  return picks.filter((p) => (p.tags ?? []).some((t) => /^playbook:R[1-4]$/.test(t))).length;
+  return uniquePlayerMarketKeys(
+    picks,
+    (l) =>
+      (l.tags ?? []).some((t) => R14.test(t)) && legHasQualifyingAbsenceAngle(l)
+  );
+}
+
+/** Priced rungs tagged playbook R1–R4 with a gated absence angle. */
+export function countPlaybookR14Rungs(picks: PickLeg[]): number {
+  return picks.filter(
+    (p) =>
+      (p.tags ?? []).some((t) => R14.test(t)) && legHasQualifyingAbsenceAngle(p)
+  ).length;
 }
 
 /** Unique suspect pts/reb/ast rows appearing in any slate leg's last-10 sample. */

@@ -275,6 +275,7 @@ export function runOfflineSlate(
 
   const modelOut = runModel({
     rootDir: ROOT,
+    dataRoot,
     slate,
     injuries,
     players,
