@@ -58,6 +58,12 @@ import {
 } from "../lib/settled-legs-pipeline.js";
 import { writeMarketPlattFile } from "./grading-run.js";
 import { logGradingSanityChecks } from "../lib/grading-sanity-audit.js";
+import { GRADER_VERSION, resultsGraderCurrent } from "../lib/grader-version.js";
+import {
+  reapplyCurrentGraderToSlice,
+  slateNotBuiltFromCard,
+} from "../lib/grader-reapply.js";
+import type { SlateNotBuiltRow } from "../lib/results-types.js";
 
 const ET = "America/New_York";
 
@@ -195,8 +201,17 @@ async function main() {
   const frozenByDate = new Map<string, ResultsSlice>();
   for (const slateDate of slateDates) {
     const prev = loadPrevSlateSlice(slateDate);
-    if (!regradeAll && prev && slateResultsFrozen(prev)) frozenByDate.set(slateDate, prev);
+    if (
+      !regradeAll &&
+      prev &&
+      slateResultsFrozen(prev) &&
+      resultsGraderCurrent(prev)
+    ) {
+      frozenByDate.set(slateDate, prev);
+    }
   }
+
+  const allNotBuiltBySlate: SlateNotBuiltRow[] = [];
 
   const regradeDates = regradeAll
     ? slateDates
@@ -219,6 +234,40 @@ async function main() {
     const prevSlate = loadPrevSlateSlice(slateDate);
     const frozen = frozenByDate.get(slateDate) ?? null;
     const inRetention = slateDate >= minRetention;
+    const cardForNotBuilt = loadOfficialCard(slateDate);
+    if (cardForNotBuilt) allNotBuiltBySlate.push(slateNotBuiltFromCard(cardForNotBuilt));
+
+    // Outdated graderVersion: rebuild from frozen slice without ESPN (Q1 void etc.).
+    if (
+      !regradeAll &&
+      !frozen &&
+      prevSlate &&
+      slateResultsFrozen(prevSlate) &&
+      !resultsGraderCurrent(prevSlate)
+    ) {
+      const card = cardForNotBuilt;
+      const upgraded = reapplyCurrentGraderToSlice(prevSlate, card, now);
+      const slateDir = path.join(outDir, slateDate);
+      const slatePath = path.join(slateDir, "results.json");
+      if (!sliceUnchanged(prevSlate, upgraded)) {
+        fs.mkdirSync(slateDir, { recursive: true });
+        fs.writeFileSync(slatePath, JSON.stringify(upgraded, null, 2));
+      }
+      console.log(
+        `settle: grader ${GRADER_VERSION} reapply ${slateDate} · ` +
+          `graded ${upgraded.gradedLegs.length} · picksTab ${upgraded.picksTab?.legs.length ?? 0}`
+      );
+      appendFrozenSlice(
+        upgraded,
+        allOfficialLegs,
+        allOfficialBets,
+        allGraded,
+        allValue,
+        allGamesSgmBets,
+        allPicksTab
+      );
+      continue;
+    }
 
     if (!inRetention && !regradeAll) {
       if (frozen) {
@@ -238,7 +287,7 @@ async function main() {
     }
 
     if (frozen && !regradeAll) {
-      const card = loadOfficialCard(slateDate);
+      const card = cardForNotBuilt;
       if (slateNeedsPicksTabGrading(card, prevSlate)) {
         const picksTabRows = picksTabLegRowsFromFreeze(
           slateDate,
@@ -253,6 +302,8 @@ async function main() {
           gamesSgmBets: frozen.gamesSgm?.bets,
           picksTabLegRows: picksTabRows,
           now,
+          graderVersion: GRADER_VERSION,
+          notBuiltBySlate: card ? [slateNotBuiltFromCard(card)] : undefined,
         });
         const slateDir = path.join(outDir, slateDate);
         const slatePath = path.join(slateDir, "results.json");
@@ -288,21 +339,26 @@ async function main() {
     }
 
     const picks = loadPicks(slateDate);
-    const graded = frozen ? frozen.gradedLegs : gradePickCatalog(picks, slateDate, boxes);
-    if (!frozen && boxes.size) {
+    const useFrozenGrade = Boolean(frozen) && !regradeAll;
+    const graded = useFrozenGrade
+      ? frozen!.gradedLegs
+      : gradePickCatalog(picks, slateDate, boxes);
+    if (!useFrozenGrade && boxes.size) {
       settleInjuryCombineForSlate(rootDir, slateDate, boxes);
     }
-    if ((!frozen || regradeAll) && graded.length) {
+    if (!useFrozenGrade && graded.length) {
       settledLegBatch.push(...recordsFromSlateGrade(slateDate, picks, graded));
     }
     allGraded.push(...graded);
 
-    const card = loadOfficialCard(slateDate);
+    const card = cardForNotBuilt;
     let officialLegs: ReturnType<typeof settleOfficialCard>["legs"] = [];
     let officialBets: ReturnType<typeof settleOfficialBets> = [];
     let gamesSgmBets: GamesSgmBetRow[] = [];
     if (card) {
-      officialLegs = frozen ? frozen.official.legs : settleOfficialCard(card, boxes).legs;
+      officialLegs = useFrozenGrade
+        ? frozen!.official.legs
+        : settleOfficialCard(card, boxes).legs;
       const slateExtras = extraBets.slates?.[slateDate];
       const extraLegIds = [
         ...(slateExtras?.extraBets ?? []).flatMap((b) => b.legIds),
@@ -397,6 +453,8 @@ async function main() {
       gamesSgmBets,
       picksTabLegRows: picksTabRows,
       now,
+      graderVersion: GRADER_VERSION,
+      notBuiltBySlate: card ? [slateNotBuiltFromCard(card)] : undefined,
     });
 
     const slateDir = path.join(outDir, slateDate);
@@ -477,6 +535,8 @@ async function main() {
     (ymd) => picksByDate.get(ymd) ?? []
   );
 
+  allNotBuiltBySlate.sort((a, b) => b.slateDate.localeCompare(a.slateDate));
+
   const aggregate = buildResultsSlice({
     officialLegs: windowed.officialLegs,
     officialBets: windowed.officialBets,
@@ -488,6 +548,8 @@ async function main() {
     closingLine,
     mainPlayRecord,
     now,
+    graderVersion: GRADER_VERSION,
+    notBuiltBySlate: allNotBuiltBySlate,
   });
 
   const resultsPath = path.join(outDir, "results.json");

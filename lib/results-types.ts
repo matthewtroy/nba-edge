@@ -1,10 +1,10 @@
 import type { H2hCalibrationBucketRow } from "./h2h-calibration.js";
-import type { CalibrationBucket } from "./types.js";
+import type { CalibrationBucket, MultiNotBuilt } from "./types.js";
 import type { SettledLegRow } from "./settle-core.js";
 import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { OfficialBetRow } from "./official-bet-settle.js";
 import type { ValueLegRow } from "./value-leg-track.js";
-import type { GamesSgmBetRow } from "./games-sgm-freeze.js";
+import type { FrozenGamesSgmNotBuilt, GamesSgmBetRow } from "./games-sgm-freeze.js";
 import type { PicksTabResultsBlock } from "./picks-tab-freeze.js";
 import type { ClosingLineResults } from "./clv-aggregate.js";
 
@@ -17,8 +17,19 @@ export interface StatRow {
   roi: number | null;
 }
 
+/** Per-slate not-built rows from official-card.json (Results UI). */
+export interface SlateNotBuiltRow {
+  slateDate: string;
+  notBuilt: MultiNotBuilt[];
+  gamesSgmNotBuilt: FrozenGamesSgmNotBuilt[];
+}
+
 export interface ResultsSlice {
   updatedAt: string;
+  /** When set and matching `GRADER_VERSION`, frozen settle slices stay frozen. */
+  graderVersion?: string;
+  /** Official card + Games SGM notBuilt rows, newest slate first. */
+  notBuiltBySlate?: SlateNotBuiltRow[];
   official: {
     record: StatRow & { bets: number };
     byBetType: Record<string, StatRow & { bets: number }>;

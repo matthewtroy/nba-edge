@@ -23,6 +23,8 @@ import {
   gamesSgmResultsLabel,
   type BetTypeSummary,
 } from "@lib/results-view";
+import type { SlateNotBuiltRow } from "@lib/results-types";
+import { GAMES_SGM_STYLE_LABELS, type GamesSgmStyle } from "@lib/games-sgm-style";
 
 type DisplayBet = Pick<
   OfficialBetRow,
@@ -325,6 +327,85 @@ function OfficialByBetTypeSection({ byBetType }: { byBetType: ResultsSlice["offi
               {row.bets} bets · {wl(row)} · {units(row.profit, true)}
             </span>
           </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SlateNotBuiltBlock({ row }: { row: SlateNotBuiltRow }) {
+  const [open, setOpen] = useState(false);
+  const cardCount = row.notBuilt.length;
+  const sgmCount = row.gamesSgmNotBuilt.length;
+  const total = cardCount + sgmCount;
+  if (!total) return null;
+
+  const byStyle = (style: GamesSgmStyle) =>
+    row.gamesSgmNotBuilt.filter((n) => (n.style ?? "value") === style);
+
+  return (
+    <li className="border-t border-white/5 first:border-t-0" data-results={`not-built-${row.slateDate}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between gap-2 py-2 text-left text-xs"
+      >
+        <span className="text-white/80 tabular-nums">{shortDate(row.slateDate)}</span>
+        <span className="text-white/50">
+          {total} not built {open ? "▾" : "▸"}
+        </span>
+      </button>
+      {open ? (
+        <div className="pb-2 space-y-2 text-[11px] text-white/60">
+          {row.notBuilt.length ? (
+            <ul className="space-y-1">
+              {row.notBuilt.map((n) => (
+                <li key={`${n.type}-${n.variant ?? ""}`}>
+                  <span className="text-white/80">
+                    {n.label}
+                    {n.variant ? ` (${n.variant})` : ""}
+                  </span>
+                  : {n.reason}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {(["value", "highProbability"] as const).map((style) => {
+            const items = byStyle(style);
+            if (!items.length) return null;
+            return (
+              <div key={style}>
+                <p className="text-[10px] uppercase tracking-wide text-white/45 mb-1">
+                  Game SGM · {GAMES_SGM_STYLE_LABELS[style]}
+                </p>
+                <ul className="space-y-1">
+                  {items.map((n, i) => (
+                    <li key={`${n.gameId}-${n.filter}-${style}-${i}`}>
+                      <span className="text-white/80">${n.filter}</span>: {n.reason}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+function NotBuiltBySlateSection({ rows }: { rows: SlateNotBuiltRow[] }) {
+  const withItems = rows.filter((r) => r.notBuilt.length + r.gamesSgmNotBuilt.length > 0);
+  if (!withItems.length) return null;
+  return (
+    <section className="bg-card rounded-xl p-4" data-results="not-built-by-slate">
+      <h2 className="text-sm font-semibold mb-1">Not built</h2>
+      <p className="text-[11px] text-white/45 mb-2">
+        Official card and per-game SGM gaps, by slate.
+      </p>
+      <ul>
+        {withItems.map((row) => (
+          <SlateNotBuiltBlock key={row.slateDate} row={row} />
         ))}
       </ul>
     </section>
@@ -784,6 +865,9 @@ export function ResultsScreen({ data, accountEmail, onSignOut, onOpenSettings }:
         <SinglesSection picksTab={results.picksTab} />
       ) : null}
       <OfficialByBetTypeSection byBetType={results.official.byBetType} />
+      {results.notBuiltBySlate?.length ? (
+        <NotBuiltBySlateSection rows={results.notBuiltBySlate} />
+      ) : null}
       {admin ? <BetScorecardSection card={data.betScorecard} /> : null}
       {results.closingLine ? <ClosingLineSection closing={results.closingLine} /> : null}
       {admin ? (

@@ -225,6 +225,8 @@ export function buildResultsSlice(input: {
   impliedTeamTotalCorrelation?: ResultsSlice["impliedTeamTotalCorrelation"];
   mainPlayRecord?: MainPlayRecordMeta;
   now?: Date;
+  graderVersion?: string;
+  notBuiltBySlate?: ResultsSlice["notBuiltBySlate"];
 }): ResultsSlice {
   const now = input.now ?? new Date();
   const ref = now.toISOString().slice(0, 10);
@@ -268,6 +270,8 @@ export function buildResultsSlice(input: {
 
   return {
     updatedAt: now.toISOString(),
+    ...(input.graderVersion ? { graderVersion: input.graderVersion } : {}),
+    ...(input.notBuiltBySlate?.length ? { notBuiltBySlate: input.notBuiltBySlate } : {}),
     official: {
       record,
       byBetType,
