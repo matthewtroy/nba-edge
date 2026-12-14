@@ -291,6 +291,8 @@ export interface MetaJson {
   q1MarketsEnabled?: boolean;
   q1MarketsBookies?: string[];
   q1MarketsNote?: string;
+  /** Admin: per-quarter game-log / settle source not wired. */
+  q1GameLogDataNote?: string;
   /** Admin scout draft on data branch (never official publish). */
   draftCard?: { slateDate: string; scoutedAt: string; draft: true };
   /** Post-model spot checks (admin). */

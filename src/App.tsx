@@ -26,6 +26,7 @@ import { injuriesForBadges } from "@lib/injury-display";
 import { useLiveTracking } from "./hooks/useLiveTracking";
 import { officialLiveTrackingInputs } from "@lib/official-live-tracking";
 import { useInjuriesTabUnseen } from "./hooks/useInjuriesTabUnseen";
+import { q1ProductSurfacesEnabled } from "@lib/q1-game-log-data";
 
 type Tab = "today" | "picks" | "games" | "injuries" | "results";
 
@@ -209,7 +210,7 @@ export default function App() {
             onLegTap={openLeg}
             onCopy={copy}
             onShareError={shareError}
-            showQ1
+            showQ1={settings.showQ1Bets && q1ProductSurfacesEnabled()}
             showLongshots
             myBookie={myBookie}
             liveTracking={liveTracking}

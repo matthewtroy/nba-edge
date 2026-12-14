@@ -1,5 +1,6 @@
 import type { Market, MultiType, PickLeg } from "./types.js";
 import { gradeLegFromBox, milestoneStatCount } from "./grading.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 import type { BoxLine } from "../scripts/espn-parse.js";
 import type { OfficialCardFile, OfficialLegSnapshot } from "./official-card-time.js";
 import { normalizeLegTier } from "./leg-tier.js";
@@ -22,11 +23,11 @@ export function boxStatForMarket(
     case "3pm":
       return box.threes;
     case "q1pts":
-      return box.q1?.pts ?? null;
+      return Q1_PER_QUARTER_GAME_LOGS_TRUSTED ? (box.q1?.pts ?? null) : null;
     case "q1reb":
-      return box.q1?.reb ?? null;
+      return Q1_PER_QUARTER_GAME_LOGS_TRUSTED ? (box.q1?.reb ?? null) : null;
     case "q1ast":
-      return box.q1?.ast ?? null;
+      return Q1_PER_QUARTER_GAME_LOGS_TRUSTED ? (box.q1?.ast ?? null) : null;
     case "dd":
       return milestoneStatCount(box);
     case "td":
@@ -90,7 +91,7 @@ export function gradeOfficialLeg(
   };
   const graded = gradeLegFromBox(pick, box);
   const actual = boxStatForMarket(snap.market, box);
-  if (graded === "void") return { result: "void", actualValue: actual };
+  if (graded === "void" || actual == null) return { result: "void", actualValue: actual };
   if (graded === "hit") return { result: "won", actualValue: actual };
   return { result: "lost", actualValue: actual };
 }

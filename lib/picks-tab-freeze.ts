@@ -12,6 +12,7 @@ import { sameBookClvForRecord } from "./clv-aggregate.js";
 import { legBeatClose } from "./clv-math.js";
 import type { ClvStoreFile } from "./clv-store.js";
 import { dedupePicksTabBestRungPerMarket } from "./picks-bookie-best-rung.js";
+import { isQ1Market, q1ProductSurfacesEnabled } from "./q1-game-log-data.js";
 
 /** Matches default Settings my bookie — Picks tab displayed price at publish. */
 export const PICKS_TAB_RECORD_BOOKIE = "Sportsbet";
@@ -103,6 +104,9 @@ export function eligiblePicksTabLegs(input: {
   const cross = crossGameSgmLegIds(input.multis);
   let list = filterPicksWithSupportiveReasons(input.picks).filter(legPassesPicksNegativeGate);
   list = list.filter((l) => !cross.has(l.id));
+  if (!q1ProductSurfacesEnabled()) {
+    list = list.filter((l) => !isQ1Market(l.market));
+  }
   return list.filter((l) => {
     const q = picksTabDisplayedQuote(l, myBookie);
     return q != null && q.price + 1e-9 >= PICKS_TAB_RECORD_MIN_PRICE;

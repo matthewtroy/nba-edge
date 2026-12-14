@@ -303,16 +303,16 @@ describe("item 4: Results display — no ROI, Singles, no row dots, admin by-mar
         leg({
           id: "a",
           playerId: "a",
-          market: "q1pts",
+          market: "pts",
           bookiePrices: { Sportsbet: 2.5 },
-          reasons: [{ type: "avg", text: "line" }],
+          reasons: [{ type: "form", text: "Hit this line in 8 of last 10" }],
         }),
         leg({
           id: "b",
           playerId: "b",
-          market: "q1reb",
+          market: "reb",
           bookiePrices: { Sportsbet: 3 },
-          reasons: [{ type: "avg", text: "line" }],
+          reasons: [{ type: "form", text: "Hit this line in 7 of last 10" }],
         }),
       ],
       multis: [],
@@ -368,7 +368,7 @@ describe("item 4: Results display — no ROI, Singles, no row dots, admin by-mar
     const sections = [...host.querySelectorAll("section")];
     expect(sections.at(-1)?.getAttribute("data-results")).toBe("admin");
     expect(sections.at(-1)?.textContent).toMatch(/Singles by market/);
-    expect(sections.at(-1)?.textContent).toMatch(/q1pts1–0/);
+    expect(sections.at(-1)?.textContent).toMatch(/pts1–0/);
     localStorage.clear();
     done();
   });

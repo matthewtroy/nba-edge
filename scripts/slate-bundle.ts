@@ -25,6 +25,10 @@ import { resolveOddsLastPulled } from "../lib/odds-pull-meta.js";
 import { buildOddsCoverage } from "../lib/odds-coverage.js";
 import { countPricedLegsByMarket, coverageAttachWarnings } from "../lib/odds-attach.js";
 import { slateTipDateFromGames } from "../lib/slate-today.js";
+import {
+  Q1_GAME_LOG_DATA_ADMIN_NOTE,
+  Q1_PER_QUARTER_GAME_LOGS_TRUSTED,
+} from "../lib/q1-game-log-data.js";
 import { attachInjuriesToSlate } from "../lib/injury-slate-merge.js";
 import { alignInjuryEntriesToSlateRoster } from "../lib/injury-roster-align.js";
 import type { OddsCacheFile } from "../lib/odds-cache-file.js";
@@ -400,6 +404,9 @@ export function writeSlateBundle(input: SlateBundleInput): DataIndexDateEntry | 
           q1MarketsBookies: input.q1MarketsBookies,
           q1MarketsNote: input.q1MarketsNote,
         }
+      : {}),
+    ...(!Q1_PER_QUARTER_GAME_LOGS_TRUSTED
+      ? { q1GameLogDataNote: Q1_GAME_LOG_DATA_ADMIN_NOTE }
       : {}),
   };
 

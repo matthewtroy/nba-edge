@@ -32,6 +32,7 @@ import {
 } from "../lib/settled-leg-calibration-validate.js";
 import { rungBucketForLegMainLine } from "../lib/rung-bucket.js";
 import type { BoxLine } from "./espn-parse.js";
+import { trustedBoxQ1FromLog } from "../lib/q1-game-log-data.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -82,6 +83,7 @@ function loadPicksForSlate(dataRef: string | null, slateDate: string): PickLeg[]
 }
 
 function boxFromLog(playerId: string, log: PlayerGameLog): BoxLine {
+  const q1 = trustedBoxQ1FromLog(log);
   return {
     playerId,
     minutes: log.minutes,
@@ -89,11 +91,7 @@ function boxFromLog(playerId: string, log: PlayerGameLog): BoxLine {
     reb: log.reb,
     ast: log.ast,
     threes: log.threes,
-    q1: {
-      pts: log.q1Pts ?? 0,
-      reb: log.q1Reb ?? 0,
-      ast: log.q1Ast ?? 0,
-    },
+    ...(q1 ? { q1 } : {}),
   };
 }
 

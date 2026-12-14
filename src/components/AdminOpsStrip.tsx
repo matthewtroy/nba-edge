@@ -61,6 +61,9 @@ export function AdminOpsStrip({ data }: { data: DataBundle }) {
             {line}
           </p>
         ))}
+        {data.meta.q1GameLogDataNote ? (
+          <p data-testid="q1-game-log-data-note">{data.meta.q1GameLogDataNote}</p>
+        ) : null}
       </div>
     </details>
   );

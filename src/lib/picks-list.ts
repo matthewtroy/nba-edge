@@ -7,6 +7,7 @@ import type {
   PicksFilterState,
   PicksSortKey,
 } from "../hooks/usePicksFilters";
+import { isQ1Market, q1ProductSurfacesEnabled } from "@lib/q1-game-log-data";
 
 function edgeAtBookie(leg: PickLeg, bookie: string): number {
   const p = legPriceAtBookie(leg, bookie);
@@ -62,6 +63,9 @@ export function filterAndSortPicks(input: {
   const { picks, slate, multis, myBookie, filters, pricesPending = false } = input;
   const inMulti = multiLegIdSet(multis);
   let list = [...filterPicksWithSupportiveReasons(picks)].filter(legPassesPicksNegativeGate);
+  if (!q1ProductSurfacesEnabled()) {
+    list = list.filter((l) => !isQ1Market(l.market));
+  }
 
   if (!pricesPending) {
     list = list.filter((l) => legPriceAtBookie(l, myBookie) != null);

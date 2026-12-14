@@ -1,5 +1,6 @@
 import type { PickLeg, HistoryJson, HistoryLeg, CalibrationBucket } from "./types.js";
 import { coalescePts } from "./types.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 
 export type MilestoneBox = {
   minutes: number;
@@ -39,6 +40,7 @@ export function isMilestoneMarket(market: string): market is "dd" | "td" {
 }
 
 function q1StatValue(box: MilestoneBox, market: "q1pts" | "q1reb" | "q1ast"): number | null {
+  if (!Q1_PER_QUARTER_GAME_LOGS_TRUSTED) return null;
   if (!box.q1) return null;
   if (market === "q1pts") return box.q1.pts;
   if (market === "q1reb") return box.q1.reb;

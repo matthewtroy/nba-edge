@@ -5,6 +5,7 @@ import {
   cachePlayerMeta,
   type GameLogCacheFile,
 } from "../lib/game-log-cache";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "../lib/q1-game-log-data";
 
 describe("game-log-cache meta", () => {
   it("merges ESPN refresh into prior boxscore rows instead of wiping them", () => {
@@ -152,7 +153,11 @@ describe("game-log-cache meta", () => {
     expect(logs.some((g) => g.gameId === "espn-only")).toBe(true);
     const shared = logs.find((g) => g.gameId === "shared");
     expect(shared?.source).toBe("espn");
-    expect(shared?.q1Pts).toBe(5);
+    if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+      expect(shared?.q1Pts).toBe(5);
+    } else {
+      expect(shared?.q1Pts).toBeUndefined();
+    }
     expect(shared?.pts).toBe(20);
   });
 

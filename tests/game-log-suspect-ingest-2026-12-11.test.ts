@@ -12,6 +12,7 @@ import { validateAndRepairPlayerLogs } from "../lib/game-log-ingest";
 import { hitRateAtLineLast10, q1HitRateLast10, statValue } from "../lib/leg-history";
 import type { PlayerGameLog } from "../lib/types";
 import { normalizeLogsForPlayer } from "../lib/game-log-normalize";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "../lib/q1-game-log-data";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -119,8 +120,13 @@ describe("boxscore Q1 missing → null, excluded from Q1 L10", () => {
       3
     );
     const hrExcludingSuspect = q1HitRateLast10(logs, "q1pts", 3);
-    expect(hrExcludingSuspect).toBe(1);
-    expect(countingZeroAsMiss).toBeCloseTo(0.9, 1);
+    if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+      expect(hrExcludingSuspect).toBe(1);
+      expect(countingZeroAsMiss).toBeCloseTo(0.9, 1);
+    } else {
+      expect(hrExcludingSuspect).toBeNull();
+      expect(countingZeroAsMiss).toBeNull();
+    }
   });
 
   it("validateAndRepairPlayerLogs offline stamps suspects without network", async () => {

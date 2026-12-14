@@ -1,4 +1,5 @@
 import type { GameLogSuspectStat, Market, PlayerGameLog } from "./types.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 
 export type { GameLogSuspectStat } from "./types.js";
 
@@ -65,8 +66,10 @@ export function detectSuspectStats(log: PlayerGameLog): GameLogSuspectStat[] {
     out.push("pts");
   }
 
-  if (log.source === "boxscore" && log.minutes >= 15) {
-    const fullGameData = (pts ?? 0) >= 3 || fga + fta >= 3;
+  const fullGameData = (pts ?? 0) >= 3 || fga + fta >= 3;
+  if (!Q1_PER_QUARTER_GAME_LOGS_TRUSTED && log.minutes >= 15 && fullGameData) {
+    out.push("q1pts", "q1reb", "q1ast");
+  } else if (log.source === "boxscore" && log.minutes >= 15 && Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
     const zeroOrNull = (v: number | null | undefined) => v == null || v === 0;
     const allQ1ZeroOrNull =
       zeroOrNull(log.q1Pts) && zeroOrNull(log.q1Reb) && zeroOrNull(log.q1Ast);

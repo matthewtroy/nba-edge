@@ -37,6 +37,10 @@ import {
   q1MarketsFromProbe,
   summarizeEventMarketProbe,
 } from "../lib/odds-market-probe.js";
+import {
+  Q1_GAME_LOG_DATA_ADMIN_NOTE,
+  Q1_PER_QUARTER_GAME_LOGS_TRUSTED,
+} from "../lib/q1-game-log-data.js";
 import { rankGamesByInjuryAngle, logGameInjuryRanks } from "../lib/game-injury-ranking.js";
 import { oddsMapFromRecord, oddsMapToRecord } from "./model-engine.js";
 import type { OddsCacheFile } from "./odds-schedule.js";
@@ -222,17 +226,22 @@ export async function pullBudgetedOddsForSlate(opts: {
       }
       const rows = summarizeEventMarketProbe(probeData);
       const q1 = q1MarketsFromProbe(rows);
-      if (q1.enabled) {
+      const q1Enabled = Q1_PER_QUARTER_GAME_LOGS_TRUSTED && q1.enabled;
+      if (q1Enabled) {
         setPullSessionQ1Markets(q1.markets);
         marketsPerEvent = oddsMarketsForEventPull().length;
         console.log(
           `odds pull: Q1 markets enabled (${q1.bookies.join(", ") || "AU"}) · ${marketsPerEvent} markets/event`
         );
+      } else if (!Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+        console.log(`odds pull: Q1 markets off — ${Q1_GAME_LOG_DATA_ADMIN_NOTE}`);
       } else {
         console.log("odds pull: Q1 markets off — no AU bookie on probe");
       }
-      const note = formatQ1MarketsAdminNote(q1.enabled, q1.bookies);
-      q1Probe = { enabled: q1.enabled, bookies: q1.bookies, note };
+      const note = !Q1_PER_QUARTER_GAME_LOGS_TRUSTED
+        ? Q1_GAME_LOG_DATA_ADMIN_NOTE
+        : formatQ1MarketsAdminNote(q1.enabled, q1.bookies);
+      q1Probe = { enabled: q1Enabled, bookies: q1Enabled ? q1.bookies : [], note };
     }
   }
 
