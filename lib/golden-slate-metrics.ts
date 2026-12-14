@@ -5,6 +5,10 @@ import { playbookPlayFromLeg } from "./playbook/apply.js";
 const ANGLE_MARKETS = new Set<PickLeg["market"]>(["pts", "reb", "ast"]);
 const R14 = /^playbook:R[1-4]$/;
 
+/** Regression floors: unique gated player+market (2026-12-11 fixture ~96 / ~69). */
+export const GOLDEN_INJURY_ANGLE_PLAYER_MARKET_FLOOR = 75;
+export const GOLDEN_PLAYBOOK_R14_PLAYER_MARKET_FLOOR = 55;
+
 function isAngleMarket(market: PickLeg["market"]): boolean {
   return ANGLE_MARKETS.has(market);
 }

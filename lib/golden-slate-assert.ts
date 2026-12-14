@@ -1,3 +1,7 @@
+import {
+  GOLDEN_INJURY_ANGLE_PLAYER_MARKET_FLOOR,
+  GOLDEN_PLAYBOOK_R14_PLAYER_MARKET_FLOOR,
+} from "./golden-slate-metrics.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import type { GoldenSlateResult } from "./golden-slate-run.js";
 
@@ -36,23 +40,23 @@ export function assertGoldenSlate(result: GoldenSlateResult): GoldenAssertionFai
   const failures: GoldenAssertionFailure[] = [];
   const m = result.metrics;
 
-  if (m.injuryAngleRungs < 120) {
+  if (m.injuryAngleLegs < GOLDEN_INJURY_ANGLE_PLAYER_MARKET_FLOOR) {
     failures.push(
       fail(
-        "injury_angle_legs",
-        "gated injury-angle rungs below regression floor",
-        ">= 120 (unique player-markets ~96–146 on 2026-12-11)",
-        m.injuryAngleRungs
+        "injury_angle_player_markets",
+        "gated injury-angle unique player+market below regression floor",
+        `>= ${GOLDEN_INJURY_ANGLE_PLAYER_MARKET_FLOOR} (fixture ~96)`,
+        m.injuryAngleLegs
       )
     );
   }
-  if (m.playbookR14Rungs < 350) {
+  if (m.playbookR14 < GOLDEN_PLAYBOOK_R14_PLAYER_MARKET_FLOOR) {
     failures.push(
       fail(
-        "playbook_r14",
-        "gated playbook R1–R4 rungs below regression floor",
-        ">= 350 (unique player-markets ~69 on 2026-12-11)",
-        m.playbookR14Rungs
+        "playbook_r14_player_markets",
+        "gated playbook R1–R4 unique player+market below regression floor",
+        `>= ${GOLDEN_PLAYBOOK_R14_PLAYER_MARKET_FLOOR} (fixture ~69)`,
+        m.playbookR14
       )
     );
   }
