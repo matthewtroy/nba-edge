@@ -1125,6 +1125,46 @@
       "appliedBoost": 1.6,
       "loggedAt": "2026-12-14T05:49:29.007Z",
       "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-16",
+      "playerId": "4845367",
+      "playerName": "Stephon Castle",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5037871",
+          "playerName": "Dylan Harper",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-12-14T13:04:29.101Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2026-12-16",
+      "playerId": "4592479",
+      "playerName": "Julian Champagnie",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "5037871",
+          "playerName": "Dylan Harper",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-14T13:04:29.101Z",
+      "actualStat": 5
     }
   ]
 }

@@ -1,0 +1,112 @@
+{
+  "lastUpdated": "2026-12-14T13:04:34.137Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 2,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Norchad Omier (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Damian Lillard (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Jrue Holiday (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Vit Krejci (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Shaedon Sharpe (Portland Trail Blazers): no redistribution reasons on slate legs",
+    "Jayden Quaintance (San Antonio Spurs): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 38,
+  "modelSanityFailures": 9,
+  "formGuardExcludedCount": 105,
+  "gameOddsPriceAge": {
+    "401910115": "Prices from 4:33 pm",
+    "401910116": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-16",
+  "whatChanged": [
+    "Keldon Johnson out → Victor Wembanyama +4.5 pts",
+    "Spencer Jones out → Trevon Brazile boards",
+    "Dylan Harper out → Carter Bryant boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00AM.pdf",
+    "reportTime": "2026-12-14T13:00:00.000Z",
+    "rowsParsed": 71,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 132,
+      "priced": 0
+    },
+    "reb": {
+      "total": 103,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 103,
+      "priced": 0
+    },
+    "dd": {
+      "total": 12,
+      "priced": 0
+    },
+    "ast": {
+      "total": 61,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 7,
+      "priced": 0
+    },
+    "td": {
+      "total": 3,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-14T13:04:34.176Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
