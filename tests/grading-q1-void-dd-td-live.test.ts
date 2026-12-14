@@ -105,7 +105,7 @@ describe("grading_sanity audit", () => {
       playerId: "p",
       playerName: "P",
       gameId: "g",
-      market: "q1pts",
+      market: "reb",
       line: 5,
       result: "lost",
       actualValue: 2,
@@ -114,7 +114,7 @@ describe("grading_sanity audit", () => {
       tags: [],
     }));
     const checks = gradingSanityChecks(legs);
-    expect(checks.some((c) => c.id === "grading_sanity" && c.detail.includes("q1pts"))).toBe(
+    expect(checks.some((c) => c.id === "grading_sanity" && c.detail.includes("reb"))).toBe(
       true
     );
   });

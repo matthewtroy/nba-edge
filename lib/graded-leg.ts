@@ -3,6 +3,7 @@ import type { PickLeg } from "./types.js";
 import { gradeLegFromBox } from "./grading.js";
 import { boxStatForMarket, finalPlayerBox, type CardLegResult } from "./settle-core.js";
 import type { BoxLine } from "../scripts/espn-parse.js";
+import { isQ1Market } from "./q1-game-log-data.js";
 
 export interface GradedProjectionLeg {
   id: string;
@@ -62,6 +63,9 @@ export function gradePickLeg(
   if (graded === "void") result = "void";
   else if (graded === "hit") result = "won";
   else result = "lost";
+  if (actual == null && (isQ1Market(leg.market) || result === "lost")) {
+    result = "void";
+  }
 
   return {
     id: leg.id,

@@ -58,7 +58,7 @@ describe("settle", () => {
         snap({ id: "q", playerId: "p-q1", gameId: "fixture-game-won", market: "q1pts", line: 7 }),
         box("fixture-game-won", "p-q1")
       ).result
-    ).toBe("won");
+    ).toBe("void");
   });
 
   it("void leg is ignored; any loss loses multi", () => {

@@ -19,6 +19,7 @@ import {
   normalizeLogsForPlayer,
   stampLegacyLogSources,
 } from "./game-log-normalize.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 
 export function gameLogSuspectPath(outDir: string): string {
   return path.join(outDir, "game-log-suspect.json");
@@ -95,6 +96,7 @@ async function tryResolveQ1FromSummaryForPlayer(
   playerId: string,
   log: PlayerGameLog
 ): Promise<PlayerGameLog> {
+  if (!Q1_PER_QUARTER_GAME_LOGS_TRUSTED) return log;
   const q1Suspect = detectSuspectStats(log).some((s) => s.startsWith("q1"));
   if (!q1Suspect) return log;
   try {

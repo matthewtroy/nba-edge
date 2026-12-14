@@ -7,6 +7,7 @@ import {
 import { detectSuspectStats } from "../lib/game-log-suspect";
 import { withoutGamesForSingleAbsent } from "../lib/absence-angle-engine";
 import type { PlayerGameLog } from "../lib/types";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "../lib/q1-game-log-data";
 
 function seasonRow(
   i: number,
@@ -63,7 +64,11 @@ describe("per-game merge — never drop boxscore-only games", () => {
     const out = mergePlayerGameLogsPreferEspn([espn, box])[0]!;
     expect(out.source).toBe("espn");
     expect(out.pts).toBe(18);
-    expect(out.q1Pts).toBe(6);
+    if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+      expect(out.q1Pts).toBe(6);
+    } else {
+      expect(out.q1Pts).toBeUndefined();
+    }
   });
 
   it("Anunoby-out sample keeps boxscore season rows in absence splits", () => {
@@ -114,8 +119,14 @@ describe("Q1 suspect — single zero reb/ast not suspect", () => {
       source: "boxscore",
     };
     const stats = detectSuspectStats(log);
-    expect(stats).not.toContain("q1reb");
-    expect(stats).not.toContain("q1ast");
+    if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+      expect(stats).not.toContain("q1reb");
+      expect(stats).not.toContain("q1ast");
+    } else {
+      expect(stats).toContain("q1pts");
+      expect(stats).toContain("q1reb");
+      expect(stats).toContain("q1ast");
+    }
   });
 
   it("all three Q1 zero with pts>=8 flags all Q1 suspects", () => {

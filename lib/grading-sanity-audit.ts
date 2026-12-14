@@ -1,5 +1,6 @@
 import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { PrePublishAuditCheck } from "./pre-publish-audit.js";
+import { isQ1Market, Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 
 const TERMINAL = new Set(["won", "lost", "void"]);
 
@@ -18,6 +19,7 @@ export function gradingSanityChecks(gradedLegs: GradedProjectionLeg[]): PrePubli
   const checks: PrePublishAuditCheck[] = [];
   for (const [market, legs] of byMarket) {
     if (legs.length < 25) continue;
+    if (isQ1Market(market) && !Q1_PER_QUARTER_GAME_LOGS_TRUSTED) continue;
     const wins = legs.filter((l) => l.result === "won").length;
     if (wins === 0) {
       checks.push({

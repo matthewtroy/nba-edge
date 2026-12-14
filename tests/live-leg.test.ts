@@ -85,7 +85,7 @@ describe("live-leg", () => {
     expect(v.state).toBe("void");
   });
 
-  it("q1 live and closed", () => {
+  it("q1 live and closed", async () => {
     expect(q1TrackingOpen(game("g-q", "live"), 1, "Q1 2:00")).toBe(true);
     expect(q1TrackingOpen(game("g-q", "live"), 2, "Q2 8:00")).toBe(false);
     const open = liveLegView(
@@ -101,6 +101,7 @@ describe("live-leg", () => {
       box({ playerId: "p-q1", pts: 5, q1: { pts: 5, reb: 1, ast: 0 } }),
       { period: 2, statusDetail: "Q2 9:00" }
     );
-    expect(closed.state).toBe("lost");
+    const { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } = await import("../lib/q1-game-log-data.js");
+    expect(closed.state).toBe(Q1_PER_QUARTER_GAME_LOGS_TRUSTED ? "lost" : "void");
   });
 });

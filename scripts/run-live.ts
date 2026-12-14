@@ -30,6 +30,7 @@ import {
   parseQ1FromPlays,
 } from "./espn-parse.js";
 import { mapPool } from "./lib/concurrency.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "../lib/q1-game-log-data.js";
 import { espnHeadshotUrl } from "../lib/player-headshot.js";
 import {
   applyHeadshotUrlsToSlatePicks,
@@ -698,16 +699,21 @@ export async function runLivePipeline(
         }
 
         const recentIds = cacheOnly ? [] : logs.slice(0, 5).map((g) => g.gameId);
-        for (const gid of recentIds) {
-          try {
-            const sum = await getSummary(gid);
-            const plays = (sum as { plays?: unknown }).plays;
-            if (!plays) continue;
-            const q1 = parseQ1FromPlays(plays as Parameters<typeof parseQ1FromPlays>[0], task.athleteId);
-            const entry = logs.find((g) => g.gameId === gid);
-            if (entry) Object.assign(entry, { q1Pts: q1.pts, q1Reb: q1.reb, q1Ast: q1.ast });
-          } catch {
-            /* skip q1 for this game */
+        if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+          for (const gid of recentIds) {
+            try {
+              const sum = await getSummary(gid);
+              const plays = (sum as { plays?: unknown }).plays;
+              if (!plays) continue;
+              const q1 = parseQ1FromPlays(
+                plays as Parameters<typeof parseQ1FromPlays>[0],
+                task.athleteId
+              );
+              const entry = logs.find((g) => g.gameId === gid);
+              if (entry) Object.assign(entry, { q1Pts: q1.pts, q1Reb: q1.reb, q1Ast: q1.ast });
+            } catch {
+              /* skip q1 for this game */
+            }
           }
         }
 

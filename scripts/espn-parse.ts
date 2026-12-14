@@ -8,6 +8,7 @@ import {
   isResolvedPlayerId,
 } from "../lib/injury-slate-merge.js";
 import { refineInjuryOfficialFlags } from "../lib/injury-official-coverage.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "../lib/q1-game-log-data.js";
 
 const STATUS_MAP: Record<string, InjuryStatus> = {
   out: "Out",
@@ -477,6 +478,7 @@ export function q1FromPlaysOrNull(
   athleteId: string,
   ctx: { minutes: number; pts: number | null; fga?: number; fta?: number; source?: PlayerGameLog["source"] }
 ): { pts: number; reb: number; ast: number } | undefined {
+  if (!Q1_PER_QUARTER_GAME_LOGS_TRUSTED) return undefined;
   if (!pbp?.length) return undefined;
   const q1 = parseQ1FromPlays(pbp, athleteId);
   const allZero = q1.pts === 0 && q1.reb === 0 && q1.ast === 0;

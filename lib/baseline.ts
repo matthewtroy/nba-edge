@@ -1,4 +1,5 @@
 import type { PlayerGameLog } from "./types.js";
+import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
 import { coalescePts } from "./types.js";
 import { NBA_SEASON_OPENING_UTC } from "./pricing-config.js";
 import { winsorizedModelLogs } from "./rate-window.js";
@@ -36,9 +37,11 @@ function stampLegacyLogSourcesForMerge(logs: PlayerGameLog[]): PlayerGameLog[] {
 
 function enrichEspnWithBoxscore(espn: PlayerGameLog, box: PlayerGameLog): PlayerGameLog {
   const next: PlayerGameLog = { ...espn, source: "espn" };
-  if (next.q1Pts == null && box.q1Pts != null) next.q1Pts = box.q1Pts;
-  if (next.q1Reb == null && box.q1Reb != null) next.q1Reb = box.q1Reb;
-  if (next.q1Ast == null && box.q1Ast != null) next.q1Ast = box.q1Ast;
+  if (Q1_PER_QUARTER_GAME_LOGS_TRUSTED) {
+    if (next.q1Pts == null && box.q1Pts != null) next.q1Pts = box.q1Pts;
+    if (next.q1Reb == null && box.q1Reb != null) next.q1Reb = box.q1Reb;
+    if (next.q1Ast == null && box.q1Ast != null) next.q1Ast = box.q1Ast;
+  }
   if (!next.opponentTeamId && box.opponentTeamId) next.opponentTeamId = box.opponentTeamId;
   if (next.fga == null && box.fga != null) next.fga = box.fga;
   if (next.fta == null && box.fta != null) next.fta = box.fta;
