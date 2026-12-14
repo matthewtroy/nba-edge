@@ -13,6 +13,7 @@ export function legProgressRightLabel(view: LiveLegView): string | null {
     default:
       break;
   }
+  if (view.progressLabel) return view.progressLabel;
   if (view.actual == null) return "—";
   const n = view.actual;
   if (view.state === "won") return `${n} ✓`;
@@ -73,10 +74,11 @@ export function liveLegChipLabel(view: LiveLegView): string | null {
 
 /** bet365-style track: 0 at left, target tick at right; fill = value ÷ target (capped at 100%). */
 export function legProgressFillPercent(view: LiveLegView): number {
-  if (view.state === "void" || view.line <= 0) return 0;
+  const target = view.milestoneTarget ?? view.line;
+  if (view.state === "void" || target <= 0) return 0;
   if (view.state === "won") return 100;
   const value = view.actual ?? 0;
-  const pct = (value / view.line) * 100;
+  const pct = (value / target) * 100;
   if (view.state === "live" || view.state === "lost") {
     return Math.min(100, Math.max(0, pct));
   }
@@ -118,7 +120,8 @@ export function legProgressPillClass(view: LiveLegView): string {
 /** True when the player has cleared the prop line (settled win or live stat ≥ line). */
 export function legProgressLineCleared(view: LiveLegView): boolean {
   if (view.state === "won") return true;
-  if (view.actual != null && view.line > 0 && view.actual >= view.line) return true;
+  const target = view.milestoneTarget ?? view.line;
+  if (view.actual != null && target > 0 && view.actual >= target) return true;
   return false;
 }
 

@@ -6,7 +6,10 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { restorePersistedDataFromBranch } from "../lib/restore-data-branch.js";
+import {
+  readFileFromDataBranch,
+  restorePersistedDataFromBranch,
+} from "../lib/restore-data-branch.js";
 import { settleOfficialCard } from "../lib/settle-core.js";
 import { buildResultsSlice } from "../lib/results-aggregate.js";
 import type { OfficialCardFile } from "../lib/official-card-time.js";
@@ -53,6 +56,7 @@ import {
   recordsFromSlateGrade,
 } from "../lib/settled-legs-pipeline.js";
 import { writeMarketPlattFile } from "./grading-run.js";
+import { logGradingSanityChecks } from "../lib/grading-sanity-audit.js";
 
 const ET = "America/New_York";
 
@@ -69,6 +73,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const outDir = path.join(rootDir, "public/data");
 const fixtureMode = process.argv.includes("--fixture");
+const regradeAll = process.argv.includes("--regrade");
 
 async function loadFinalBoxes(
   now: Date,
@@ -140,8 +145,14 @@ function appendFrozenSlice(
 
 function loadPicks(slateDate: string): PickLeg[] {
   const p = path.join(outDir, slateDate, "picks.json");
-  if (!fs.existsSync(p)) return [];
-  return JSON.parse(fs.readFileSync(p, "utf8")) as PickLeg[];
+  if (fs.existsSync(p)) {
+    return JSON.parse(fs.readFileSync(p, "utf8")) as PickLeg[];
+  }
+  if (regradeAll) {
+    const raw = readFileFromDataBranch(rootDir, `public/data/${slateDate}/picks.json`);
+    if (raw) return JSON.parse(raw) as PickLeg[];
+  }
+  return [];
 }
 
 function loadOfficialCard(slateDate: string): OfficialCardFile | null {
@@ -183,10 +194,12 @@ async function main() {
   const frozenByDate = new Map<string, ResultsSlice>();
   for (const slateDate of slateDates) {
     const prev = loadPrevSlateSlice(slateDate);
-    if (prev && slateResultsFrozen(prev)) frozenByDate.set(slateDate, prev);
+    if (!regradeAll && prev && slateResultsFrozen(prev)) frozenByDate.set(slateDate, prev);
   }
 
-  const regradeDates = listRegradeSlateDates(slateDates, now, (d) => frozenByDate.has(d));
+  const regradeDates = regradeAll
+    ? slateDates
+    : listRegradeSlateDates(slateDates, now, (d) => frozenByDate.has(d));
 
   const boxes = fixtureMode
     ? loadFixtureBoxes()
@@ -206,7 +219,7 @@ async function main() {
     const frozen = frozenByDate.get(slateDate) ?? null;
     const inRetention = slateDate >= minRetention;
 
-    if (!inRetention) {
+    if (!inRetention && !regradeAll) {
       if (frozen) {
         appendFrozenSlice(
           frozen,
@@ -223,7 +236,7 @@ async function main() {
       continue;
     }
 
-    if (frozen) {
+    if (frozen && !regradeAll) {
       const card = loadOfficialCard(slateDate);
       if (slateNeedsPicksTabGrading(card, prevSlate)) {
         const picksTabRows = picksTabLegRowsFromFreeze(
@@ -278,7 +291,7 @@ async function main() {
     if (!frozen && boxes.size) {
       settleInjuryCombineForSlate(rootDir, slateDate, boxes);
     }
-    if (!frozen && graded.length) {
+    if ((!frozen || regradeAll) && graded.length) {
       settledLegBatch.push(...recordsFromSlateGrade(slateDate, picks, graded));
     }
     allGraded.push(...graded);
@@ -353,6 +366,28 @@ async function main() {
       );
     }
 
+    if (
+      regradeAll &&
+      prevSlate?.gradedLegs?.length &&
+      !graded.length &&
+      picks.length > 0
+    ) {
+      console.warn(
+        `settle: regrade ${slateDate} — no graded legs (missing boxes?); keeping prior slice`
+      );
+      appendFrozenSlice(
+        prevSlate,
+        allOfficialLegs,
+        allOfficialBets,
+        allGraded,
+        allValue,
+        allGamesSgmBets,
+        allPicksTab,
+        prevSlate.picksTab?.legs
+      );
+      continue;
+    }
+
     const slateSlice = buildResultsSlice({
       officialLegs,
       officialBets,
@@ -369,7 +404,7 @@ async function main() {
       fs.mkdirSync(slateDir, { recursive: true });
       fs.writeFileSync(slatePath, JSON.stringify(slateSlice, null, 2));
     }
-    if (!frozen && graded.some((g) => g.result !== "pending")) {
+    if ((!frozen || regradeAll) && graded.some((g) => g.result !== "pending")) {
       try {
         const ev = appendNightlyEvidenceForSlate(rootDir, slateDate);
         if (ev) {
@@ -459,6 +494,8 @@ async function main() {
   if (fs.existsSync(resultsPath)) {
     previous = JSON.parse(fs.readFileSync(resultsPath, "utf8")) as ResultsSlice;
   }
+
+  logGradingSanityChecks(windowed.gradedLegs);
 
   const unchanged = sliceUnchanged(previous, aggregate);
   if (!unchanged) {

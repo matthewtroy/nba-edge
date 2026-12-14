@@ -1,5 +1,6 @@
 import type { PickLeg, SlateGame } from "./types.js";
-import { gradeLegFromBox } from "./grading.js";
+import { gradeLegFromBox, isMilestoneMarket, milestoneRequiredCount } from "./grading.js";
+import { milestoneLegProgressLabelForPick } from "./milestone-leg-ui.js";
 import { boxStatForMarket } from "./settle-core.js";
 import type { BoxLine } from "../scripts/espn-parse.js";
 import { isGameFinal, isGameLive } from "./slate-game-ui.js";
@@ -12,10 +13,35 @@ export interface LiveLegView {
   line: number;
   /** 0–1 toward clearing the line while still live */
   progress: number | null;
+  /** DD/TD category progress copy; overrides generic right label when set */
+  progressLabel?: string;
+  /** Milestone props: categories needed (2 DD / 3 TD) for progress bar */
+  milestoneTarget?: number;
 }
 
 function isQ1Market(market: string): boolean {
   return market.startsWith("q1");
+}
+
+function milestoneViewExtras(
+  leg: PickLeg,
+  box: BoxLine | undefined,
+  state: LiveLegState,
+  actual: number | null
+): Pick<LiveLegView, "progressLabel" | "milestoneTarget"> {
+  if (!isMilestoneMarket(leg.market)) return {};
+  const target = milestoneRequiredCount(leg.market) ?? 2;
+  return {
+    milestoneTarget: target,
+    progressLabel:
+      milestoneLegProgressLabelForPick(leg, state, box, actual) ?? undefined,
+  };
+}
+
+function milestoneCleared(leg: PickLeg, actual: number | null): boolean {
+  const need = milestoneRequiredCount(leg.market);
+  if (need == null || actual == null) return false;
+  return actual >= need;
 }
 
 /** True while Q1 counting still matters for q1* markets */
@@ -63,12 +89,50 @@ export function liveLegView(
       return { state: "won", actual, line, progress: 1 };
     }
     if (!q1Open) {
-      const won = actual != null && actual >= line;
+      if (actual == null) {
+        return { state: "void", actual: null, line, progress: null };
+      }
+      const won = actual >= line;
       return { state: won ? "won" : "lost", actual, line, progress: null };
     }
     const progress =
       actual != null && line > 0 ? Math.min(0.99, actual / line) : 0;
     return { state: "live", actual, line, progress };
+  }
+
+  if (isMilestoneMarket(leg.market)) {
+    const target = milestoneRequiredCount(leg.market)!;
+    if (milestoneCleared(leg, actual)) {
+      return {
+        state: "won",
+        actual,
+        line,
+        progress: 1,
+        ...milestoneViewExtras(leg, box, "won", actual),
+      };
+    }
+    if (isGameFinal(game.status)) {
+      const graded = gradeLegFromBox(leg, box);
+      const state: LiveLegState =
+        graded === "void" ? "void" : graded === "hit" ? "won" : "lost";
+      return {
+        state,
+        actual,
+        line,
+        progress: null,
+        ...milestoneViewExtras(leg, box, state, actual),
+      };
+    }
+    const progress =
+      actual != null && target > 0 ? Math.min(0.99, actual / target) : 0;
+    return {
+      state: "live",
+      actual,
+      line,
+      progress,
+      milestoneTarget: target,
+      ...milestoneViewExtras(leg, box, "live", actual),
+    };
   }
 
   if (actual != null && actual >= line) {

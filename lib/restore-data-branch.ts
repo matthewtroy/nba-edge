@@ -94,6 +94,14 @@ function gitShow(rootDir: string, dataRef: string, relPath: string): Buffer | nu
   }
 }
 
+/** Read a single file from origin/data without writing disk (for settle regrade on archived slates). */
+export function readFileFromDataBranch(rootDir: string, relPath: string): string | null {
+  const dataRef = resolveDataGitRef(rootDir);
+  if (!dataRef) return null;
+  const blob = gitShow(rootDir, dataRef, relPath);
+  return blob != null ? blob.toString("utf8") : null;
+}
+
 function restoreOne(
   rootDir: string,
   dataRef: string,

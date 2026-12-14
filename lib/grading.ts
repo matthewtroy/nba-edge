@@ -25,7 +25,24 @@ export function milestoneStatLine(box: MilestoneBox): string {
   if (box.ast >= 10) parts.push(`${box.ast} ast`);
   if ((box.stl ?? 0) >= 10) parts.push(`${box.stl} stl`);
   if ((box.blk ?? 0) >= 10) parts.push(`${box.blk} blk`);
-  return parts.join(" · ") || `${pts}/${box.reb}/${box.ast}`;
+  return parts.join(" / ") || `${pts} pts / ${box.reb} reb / ${box.ast} ast`;
+}
+
+export function milestoneRequiredCount(market: string): number | null {
+  if (market === "dd") return 2;
+  if (market === "td") return 3;
+  return null;
+}
+
+export function isMilestoneMarket(market: string): market is "dd" | "td" {
+  return market === "dd" || market === "td";
+}
+
+function q1StatValue(box: MilestoneBox, market: "q1pts" | "q1reb" | "q1ast"): number | null {
+  if (!box.q1) return null;
+  if (market === "q1pts") return box.q1.pts;
+  if (market === "q1reb") return box.q1.reb;
+  return box.q1.ast;
 }
 
 export function gradeLegFromBox(
@@ -33,9 +50,10 @@ export function gradeLegFromBox(
   box: MilestoneBox
 ): "hit" | "miss" | "void" {
   if (box.minutes <= 0) return "void";
-  let val = 0;
+  let val: number | null = 0;
   switch (leg.market) {
     case "pts":
+      if (box.pts == null) return "void";
       val = coalescePts(box.pts);
       break;
     case "reb":
@@ -48,14 +66,13 @@ export function gradeLegFromBox(
       val = box.threes;
       break;
     case "q1pts":
-      val = box.q1?.pts ?? 0;
-      break;
     case "q1reb":
-      val = box.q1?.reb ?? 0;
+    case "q1ast": {
+      const q1v = q1StatValue(box, leg.market);
+      if (q1v == null) return "void";
+      val = q1v;
       break;
-    case "q1ast":
-      val = box.q1?.ast ?? 0;
-      break;
+    }
     case "dd": {
       return milestoneStatCount(box) >= 2 ? "hit" : "miss";
     }
@@ -64,6 +81,7 @@ export function gradeLegFromBox(
     default:
       return "miss";
   }
+  if (val == null) return "void";
   return val >= leg.line ? "hit" : "miss";
 }
 

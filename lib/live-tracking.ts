@@ -2,6 +2,9 @@ import type { GradedProjectionLeg } from "./graded-leg.js";
 import type { MultiBet, PickLeg, SlateGame } from "./types.js";
 import type { LiveSourceSnapshot } from "./live-source.js";
 import { liveLegView, type LiveLegState, type LiveLegView } from "./live-leg.js";
+import { isMilestoneMarket, milestoneRequiredCount } from "./grading.js";
+import { milestoneLegProgressLabel } from "./milestone-leg-ui.js";
+import { isTerminalLegResult } from "./settle-slate-freeze.js";
 import { liveBetView, type LiveBetView } from "./live-bet.js";
 import {
   normalizeEspnGameStatus,
@@ -58,12 +61,26 @@ export function liveLegViewFromGraded(
   row: GradedProjectionLeg
 ): LiveLegView | null {
   if (row.result === "pending") return null;
-  return {
-    state: row.result,
+  const state = row.result as LiveLegState;
+  const base: LiveLegView = {
+    state,
     actual: row.actualValue,
     line: leg.line,
     progress: null,
   };
+  if (isMilestoneMarket(leg.market)) {
+    const target = milestoneRequiredCount(leg.market)!;
+    return {
+      ...base,
+      milestoneTarget: target,
+      progressLabel: milestoneLegProgressLabel({
+        market: leg.market,
+        actualValue: row.actualValue,
+        state,
+      }),
+    };
+  }
+  return base;
 }
 
 /** Overlay settled picks from results.json gradedLegs when ESPN view is still pending. */
@@ -80,10 +97,8 @@ export function overlayGradedPickLiveViews(
   if (!byId.size) return views;
   const out = new Map(views);
   for (const leg of legs) {
-    const current = out.get(leg.id);
-    if (current && current.state !== "pending") continue;
     const graded = byId.get(leg.id);
-    if (!graded) continue;
+    if (!graded || !isTerminalLegResult(graded.result)) continue;
     const settled = liveLegViewFromGraded(leg, graded);
     if (settled) out.set(leg.id, settled);
   }
