@@ -331,7 +331,9 @@ export function enforceMonotonicModelProbabilities(
         stripPublishedValueFromLeg(leg);
       } else if (leg.bestPrice == null || leg.bestPrice + 1e-9 < leg.takeAt) {
         stripPublishedValueFromLeg(leg);
-        leg.tags = (leg.tags ?? []).filter((t) => t !== "Check prices");
+        leg.tags = (leg.tags ?? []).filter(
+          (t) => t !== "Check prices" && t !== "Check price"
+        );
       }
     }
   }

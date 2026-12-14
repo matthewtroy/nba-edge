@@ -10,6 +10,7 @@ import { legEligibleForPublishedValue } from "./l10-band-clamp.js";
 import { edgeFairTakeAt } from "./leg-edge-fair.js";
 import { PRICE_ONLY_TAG } from "./angle-first-official.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
+import { CHECK_PRICE_TAG, isCheckPriceLeg, priceExceedsMedianOthers } from "./price-sanity.js";
 
 export function hasValueAtBookie(leg: PickLeg, bookie: string): boolean {
   if (!legEligibleForPublishedValue(leg)) return false;
@@ -18,9 +19,9 @@ export function hasValueAtBookie(leg: PickLeg, bookie: string): boolean {
   return p != null && p >= edgeFairTakeAt(leg);
 }
 
-/** Value chip only when the card's bookie meets take-at (not another book's best). */
+/** Value chip when the card's bookie meets take-at; keep Check price on Picks. */
 export function displayLegRowTags(leg: PickLeg, bookie?: string): string[] {
-  return displayTagsForBookie(leg, bookie).filter((t) => t !== "Check prices");
+  return displayTagsForBookie(leg, bookie);
 }
 
 /** Whitelisted badge pills for leg rows — never raw internal tags. */
@@ -62,11 +63,20 @@ export function legRowBadgeLabels(
 }
 
 export function displayTagsForBookie(leg: PickLeg, bookie?: string): string[] {
-  const base = visibleLegTags(leg.tags).filter((t) => t !== "Value" && t !== "Check prices");
+  const base = visibleLegTags(leg.tags).filter(
+    (t) => t !== "Value" && t !== "Check prices" && t !== CHECK_PRICE_TAG
+  );
   if (leg.blowoutRisk) base.push("Blowout risk");
+  if (isCheckPriceLeg(leg)) base.push(CHECK_PRICE_TAG);
   if (bookie) {
     const p = legPriceAtBookie(leg, bookie);
-    if (p != null && p > leg.fairPrice * 1.6) base.push("Check prices");
+    if (
+      p != null &&
+      priceExceedsMedianOthers(leg.bookiePrices, bookie, p) &&
+      !base.includes(CHECK_PRICE_TAG)
+    ) {
+      base.push(CHECK_PRICE_TAG);
+    }
     if (hasValueAtBookie(leg, bookie)) base.push("Value");
   }
   return base;

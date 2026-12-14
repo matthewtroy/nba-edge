@@ -52,18 +52,18 @@ describe("legRowBadgeLabels", () => {
     expect(pills).not.toContain("former_team");
   });
 
-  it("never surfaces Check prices on leg row badges", () => {
+  it("surfaces Check price on leg row badges for Picks", () => {
     const leg = {
       ...base,
-      tags: ["Check prices", "Value"],
+      tags: ["Check price", "Value"],
       fairPrice: 1.5,
       takeAt: 1.4,
-      bookiePrices: { Sportsbet: 3.5 },
+      bookiePrices: { Sportsbet: 3.5, TAB: 2.0, PointsBet: 2.1 },
       bestBookie: "Sportsbet",
       bestPrice: 3.5,
     };
     const pills = legRowBadgeLabels(leg, "Sportsbet");
-    expect(pills).not.toContain("Check prices");
+    expect(pills).toContain("Check price");
     expect(pills).toContain("Value");
   });
 });

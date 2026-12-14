@@ -43,6 +43,7 @@ export const LEG_ROW_BADGE_WHITELIST = new Set([
   "Roughie",
   "Blowout risk",
   "Edited",
+  "Check price",
   PRICE_ONLY_TAG,
 ]);
 
@@ -50,6 +51,7 @@ const LEG_ROW_BADGE_ORDER = [
   "Confirmed starter",
   "Projected starter",
   "Value",
+  "Check price",
   "High probability",
   "Former team",
   "Roughie",

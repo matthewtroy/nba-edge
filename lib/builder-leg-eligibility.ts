@@ -23,6 +23,7 @@ import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { angleFirstOfficialEnabled } from "./angle-first-config.js";
 import type { AngleFirstContext } from "./angle-first-official.js";
 import { legL10BandClampDriven } from "./l10-band-clamp.js";
+import { isCheckPriceLeg } from "./price-sanity.js";
 
 export type BuilderLegStrengthContext = {
   injuries?: InjuryEntry[];
@@ -68,6 +69,7 @@ export function builderLegHasMyBookiePrice(leg: PickLeg, bookie?: string): boole
 export function builderLegHasAntiBet(leg: PickLeg): boolean {
   if (legHasNegativeRoleRisk(leg)) return true;
   if (leg.tags.includes("Check news")) return true;
+  if (isCheckPriceLeg(leg)) return true;
   if (!angleFirstOfficialEnabled()) return false;
   const ctx = getAngleFirstContext();
   if (!ctx) return false;

@@ -102,6 +102,7 @@ import {
   qualifiesMainPlayEvValueFill,
 } from "../lib/main-play-ev-value-fill.js";
 import { applyLegRules, sanitizePlaybookTagsAfterRules } from "../lib/leg-rules/index.js";
+import { applyCheckPriceFlags } from "../lib/price-sanity.js";
 import { applyQuestionableUsageRiskRules } from "../lib/questionable-usage-risk.js";
 import { applyTeammateContingentBuildReasons } from "../lib/teammate-contingent-leg-reason.js";
 import { refreshLegReasonLinesAfterRules } from "../lib/leg-rules/reason-sync.js";
@@ -874,6 +875,10 @@ export function runModel(input: ModelRunInput): {
   }
   const logsByPlayer = pitLogsByPlayer;
   const formGuardExcludedCount = applyFormGuardExclusions(eligiblePicks, logsByPlayer);
+  {
+    const flagged = applyCheckPriceFlags(eligiblePicks);
+    if (flagged) console.log(`price sanity: Check price flagged ${flagged} legs`);
+  }
   if (playbookEngineEnabled()) {
     applyLegRules({
       picks: eligiblePicks,

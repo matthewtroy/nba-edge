@@ -511,7 +511,7 @@ export function buildLegsForPlayer(
     }
     if (ctx.flags.boardsShared && market === "reb") tags.push("boards shared");
     if (book && !l10BandClampDriven) {
-      if (book.price > fair * 1.6) tags.push("Check prices");
+      // Check price (outlier vs bookie median / lone high rung) applied later in runModel.
       if (book.price >= takeAt) {
         const implied = impliedFromDecimalPrice(book.price);
         if (finalP - implied > CHECK_NEWS_PP) tags.push("Check news");

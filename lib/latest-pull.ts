@@ -1,11 +1,13 @@
 import type { PickLeg } from "./types.js";
 import { legOddsLookupKey } from "./odds.js";
 import { normalizePlayerName } from "./player-names.js";
+import { dropStaleBookiePrices } from "./price-sanity.js";
 
 /** Drop a player's old rungs when the latest pull priced that player and left the rung out. */
 export function pricesFromLatestPull(
   prior: Map<string, Record<string, number>>,
-  latest: Map<string, Record<string, number>>
+  latest: Map<string, Record<string, number>>,
+  bookiesRefreshed?: Set<string>
 ): Map<string, Record<string, number>> {
   const out = new Map(prior);
   const pulledPlayers = new Set([...latest.keys()].map((key) => key.split("|")[0] ?? ""));
@@ -13,7 +15,12 @@ export function pricesFromLatestPull(
     const player = key.split("|")[0] ?? "";
     if (pulledPlayers.has(player) && !latest.has(key)) out.delete(key);
   }
-  for (const [key, prices] of latest) out.set(key, prices);
+  for (const [key, prices] of latest) out.set(key, { ...prices });
+
+  // Per-bookmaker last_update: strip refreshed bookies that no longer quote a rung.
+  if (bookiesRefreshed?.size) {
+    return dropStaleBookiePrices(out, latest, bookiesRefreshed);
+  }
   return out;
 }
 
