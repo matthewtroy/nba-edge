@@ -110,14 +110,14 @@ export function PickLegRow({
       data-testid="pick-leg-row"
       data-leg-tier={tierRow["data-leg-tier"]}
       onClick={() => onTap(leg)}
-      className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] ${rowLiveClass}`}
+      className={`relative w-full grid grid-cols-[32px_1fr_76px] gap-2.5 px-4 py-2.5 text-left active:opacity-90 min-h-[44px] h-full box-border ${rowLiveClass}`}
     >
-      <span className="inline-flex shrink-0 mt-0.5">
+      <span className="inline-flex shrink-0 mt-0.5 w-8 h-8">
         <PlayerAvatar
           name={leg.playerName}
           playerId={leg.playerId}
           headshotUrl={leg.headshotUrl}
-          className="w-8 h-8 rounded-full bg-page object-cover"
+          className="w-8 h-8 rounded-full bg-page object-cover shrink-0"
         />
       </span>
       <div className="min-w-0 tier-leg-text-col">
