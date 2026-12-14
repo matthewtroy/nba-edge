@@ -18506,20 +18506,24 @@
     },
     "4702382-3pm-1": {
       "legId": "4702382-3pm-1",
-      "gameId": "401910092",
-      "slateDate": "2026-12-13",
-      "publishedPrice": 1.04,
-      "publishedBookie": "SportsBet",
-      "openPrice": 1.04,
+      "gameId": "401910106",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.05,
+      "publishedBookie": "PointsBet",
+      "openPrice": 1.05,
       "tags": [
-        "High probability"
+        "High probability",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
       ],
       "market": "3pm",
-      "probability": 0.894,
-      "officialBet": false,
+      "probability": 0.903,
+      "officialBet": true,
       "groups": [
         "picks",
-        "highProbability"
+        "officialCard",
+        "highProbability",
+        "playbook"
       ],
       "closingPrice": 1.04,
       "closingBestPrice": 1.05,
@@ -19064,18 +19068,18 @@
     },
     "4066320-3pm-4": {
       "legId": "4066320-3pm-4",
-      "gameId": "401910092",
-      "slateDate": "2026-12-13",
-      "publishedPrice": 2.05,
-      "publishedBookie": "Ladbrokes",
-      "openPrice": 2.05,
+      "gameId": "401910106",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.96,
+      "publishedBookie": "Sportsbet",
+      "openPrice": 1.96,
       "tags": [
         "Projected starter",
         "playbook:R3",
         "absence-freshness:ESTABLISHED"
       ],
       "market": "3pm",
-      "probability": 0.489,
+      "probability": 0.5,
       "officialBet": true,
       "groups": [
         "picks",
@@ -50826,20 +50830,23 @@
     },
     "3202-pts-15": {
       "legId": "3202-pts-15",
-      "gameId": "401910101",
-      "slateDate": "2026-12-14",
-      "publishedPrice": 1.24,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 1.24,
+      "gameId": "401910111",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.28,
+      "publishedBookie": "Ladbrokes",
+      "openPrice": 1.28,
       "tags": [
         "Projected starter",
-        "High probability"
+        "High probability",
+        "before-the-news",
+        "R1-rate"
       ],
       "market": "pts",
       "probability": 0.8,
-      "officialBet": false,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "highProbability"
       ],
       "closingPrice": 1.18,
@@ -50853,20 +50860,25 @@
     },
     "3202-pts-20": {
       "legId": "3202-pts-20",
-      "gameId": "401910101",
-      "slateDate": "2026-12-14",
-      "publishedPrice": 1.83,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 1.83,
+      "gameId": "401910111",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 2,
+      "publishedBookie": "PointsBet",
+      "openPrice": 2,
       "market": "pts",
-      "probability": 0.4,
-      "officialBet": false,
+      "probability": 0.653,
+      "officialBet": true,
       "groups": [
-        "picks"
+        "picks",
+        "officialCard",
+        "value"
       ],
       "tags": [
         "Projected starter",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "before-the-news",
+        "R1-rate",
+        "Value"
       ],
       "closingPrice": 1.67,
       "closingBestPrice": 1.79,
@@ -61711,20 +61723,25 @@
     },
     "4711294-pts-15": {
       "legId": "4711294-pts-15",
-      "gameId": "401910101",
-      "slateDate": "2026-12-14",
-      "publishedPrice": 1.53,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 1.53,
+      "gameId": "401910108",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.54,
+      "publishedBookie": "Sportsbet",
+      "openPrice": 1.54,
       "tags": [
         "Projected starter",
-        "Bookie disagreement"
+        "playbook:R3",
+        "breaking-angle",
+        "before-the-news"
       ],
       "market": "pts",
-      "probability": 0.57,
-      "officialBet": false,
+      "probability": 0.606,
+      "officialBet": true,
       "groups": [
-        "picks"
+        "picks",
+        "officialCard",
+        "gamesSgm",
+        "playbook"
       ],
       "closingPrice": 1.78,
       "closingBestPrice": 1.83,
@@ -66989,23 +67006,25 @@
     },
     "4397189-pts-10": {
       "legId": "4397189-pts-10",
-      "gameId": "401910101",
-      "slateDate": "2026-12-14",
-      "publishedPrice": 1.45,
-      "publishedBookie": "TAB",
-      "openPrice": 1.45,
+      "gameId": "401910108",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.4,
+      "publishedBookie": "PointsBet",
+      "openPrice": 1.4,
       "tags": [
         "Projected starter",
         "High probability",
         "Value",
         "Starter replaced",
-        "Bookie disagreement"
+        "Bookie disagreement",
+        "breaking-angle"
       ],
       "market": "pts",
-      "probability": 0.863,
-      "officialBet": false,
+      "probability": 0.869,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "value",
         "highProbability"
       ],
@@ -91775,21 +91794,24 @@
     },
     "4066320-pts-11": {
       "legId": "4066320-pts-11",
-      "gameId": "401910092",
-      "slateDate": "2026-12-13",
+      "gameId": "401910106",
+      "slateDate": "2026-12-15",
       "publishedPrice": 1.07,
-      "publishedBookie": "PointsBet (AU)",
+      "publishedBookie": "PointsBet",
       "openPrice": 1.07,
       "tags": [
         "Projected starter",
-        "High probability"
+        "High probability",
+        "playbook:R7"
       ],
       "market": "pts",
-      "probability": 0.902,
-      "officialBet": false,
+      "probability": 0.905,
+      "officialBet": true,
       "groups": [
         "picks",
-        "highProbability"
+        "officialCard",
+        "highProbability",
+        "playbook"
       ],
       "closingPrice": 1.08,
       "closingBestPrice": 1.08,
@@ -106740,11 +106762,11 @@
     },
     "3059318-ast-6": {
       "legId": "3059318-ast-6",
-      "gameId": "401910092",
-      "slateDate": "2026-12-13",
-      "publishedPrice": 2.5,
-      "publishedBookie": "TAB",
-      "openPrice": 2.5,
+      "gameId": "401910106",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 2.47,
+      "publishedBookie": "Sportsbet",
+      "openPrice": 2.47,
       "tags": [
         "Projected starter",
         "Value",
@@ -106753,12 +106775,13 @@
         "absence-freshness:ESTABLISHED"
       ],
       "market": "ast",
-      "probability": 0.491,
+      "probability": 0.474,
       "officialBet": true,
       "groups": [
         "picks",
         "officialCard",
         "value",
+        "gamesSgm",
         "playbook"
       ],
       "closingPrice": 3.04,
@@ -106768,7 +106791,7 @@
       "closeSource": "final",
       "clvSameBook": -0.17763157894736847,
       "clvVsBestClose": -0.17763157894736847,
-      "tier": "bronze"
+      "tier": "none"
     },
     "3059318-ast-8": {
       "legId": "3059318-ast-8",
@@ -120630,11 +120653,11 @@
     },
     "4278053-pts-12": {
       "legId": "4278053-pts-12",
-      "gameId": "401910094",
-      "slateDate": "2026-12-13",
-      "publishedPrice": 1.38,
-      "publishedBookie": "TABtouch",
-      "openPrice": 1.38,
+      "gameId": "401910108",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.56,
+      "publishedBookie": "PointsBet",
+      "openPrice": 1.56,
       "tags": [
         "Projected starter",
         "High probability",
@@ -120644,7 +120667,7 @@
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.807,
+      "probability": 0.744,
       "officialBet": true,
       "groups": [
         "picks",
@@ -183512,21 +183535,25 @@
     },
     "3934719-pts-14": {
       "legId": "3934719-pts-14",
-      "gameId": "401910094",
-      "slateDate": "2026-12-13",
-      "publishedPrice": 1.44,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 1.44,
+      "gameId": "401910111",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 1.45,
+      "publishedBookie": "Ladbrokes",
+      "openPrice": 1.45,
       "tags": [
         "Projected starter",
-        "Check news"
+        "Starter replaced",
+        "Bookie disagreement",
+        "before-the-news"
       ],
       "tier": "none",
       "market": "pts",
-      "probability": 0.671,
-      "officialBet": false,
+      "probability": 0.736,
+      "officialBet": true,
       "groups": [
-        "picks"
+        "picks",
+        "officialCard",
+        "gamesSgm"
       ]
     },
     "3934719-pts-16": {
@@ -201175,7 +201202,33 @@
       "groups": [
         "picks"
       ]
+    },
+    "4432822-pts-17": {
+      "legId": "4432822-pts-17",
+      "gameId": "401910108",
+      "slateDate": "2026-12-15",
+      "publishedPrice": 10,
+      "publishedBookie": "PointsBet",
+      "openPrice": 10,
+      "tags": [
+        "Projected starter",
+        "Check prices",
+        "Value",
+        "Starter replaced",
+        "Bookie disagreement",
+        "playbook:R3"
+      ],
+      "tier": "none",
+      "market": "pts",
+      "probability": 0.203,
+      "officialBet": true,
+      "groups": [
+        "picks",
+        "officialCard",
+        "value",
+        "playbook"
+      ]
     }
   },
-  "updatedAt": "2026-12-14T05:49:20.058Z"
+  "updatedAt": "2026-12-14T10:34:34.274Z"
 }

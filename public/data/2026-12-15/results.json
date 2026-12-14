@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T13:07:15.489Z",
+  "updatedAt": "2026-12-14T10:35:15.731Z",
   "official": {
     "record": {
       "won": 0,
@@ -10,10 +10,488 @@
       "roi": null,
       "bets": 0
     },
-    "byBetType": {},
-    "last14d": [],
-    "bets": [],
-    "legs": []
+    "byBetType": {
+      "Main Play": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Best Double Up": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Longshot": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      },
+      "Cross-Game SGM Multi": {
+        "won": 0,
+        "lost": 0,
+        "void": 0,
+        "staked": 0,
+        "profit": 0,
+        "roi": null,
+        "bets": 0
+      }
+    },
+    "last14d": [
+      {
+        "date": "2026-12-15",
+        "bets": [
+          {
+            "slateDate": "2026-12-15",
+            "betType": "mainPlay",
+            "label": "Main Play",
+            "bookie": "Sportsbet",
+            "legIds": [
+              "4711294-pts-15",
+              "3059318-ast-6",
+              "4066320-3pm-4"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 7.46
+          },
+          {
+            "slateDate": "2026-12-15",
+            "betType": "doubleUp",
+            "label": "Best Double Up",
+            "bookie": "PointsBet",
+            "legIds": [
+              "3202-pts-20"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 2,
+            "cardTier": "radiant"
+          },
+          {
+            "slateDate": "2026-12-15",
+            "betType": "longshot",
+            "label": "Longshot",
+            "bookie": "PointsBet",
+            "legIds": [
+              "4432822-pts-17"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 10
+          },
+          {
+            "slateDate": "2026-12-15",
+            "betType": "crossGameSgm",
+            "label": "Cross-Game SGM Multi",
+            "variant": "PHI @ ORL",
+            "bookie": "PointsBet",
+            "legIds": [
+              "4066320-pts-11",
+              "4702382-3pm-1"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 1.12
+          },
+          {
+            "slateDate": "2026-12-15",
+            "betType": "crossGameSgm",
+            "label": "Cross-Game SGM Multi",
+            "variant": "MIA @ CHI",
+            "bookie": "PointsBet",
+            "legIds": [
+              "4397189-pts-10",
+              "4278053-pts-12"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 2.18,
+            "cardTier": "bronze"
+          },
+          {
+            "slateDate": "2026-12-15",
+            "betType": "crossGameSgm",
+            "label": "Cross-Game SGM Multi",
+            "variant": "NYK @ HOU",
+            "bookie": "Ladbrokes",
+            "legIds": [
+              "3202-pts-15",
+              "3934719-pts-14"
+            ],
+            "result": "pending",
+            "profitUnits": null,
+            "stakeUnits": 0,
+            "publishedCombinedPrice": 1.86
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "slateDate": "2026-12-15",
+        "betType": "mainPlay",
+        "label": "Main Play",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4711294-pts-15",
+          "3059318-ast-6",
+          "4066320-3pm-4"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 7.46
+      },
+      {
+        "slateDate": "2026-12-15",
+        "betType": "doubleUp",
+        "label": "Best Double Up",
+        "bookie": "PointsBet",
+        "legIds": [
+          "3202-pts-20"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2,
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "betType": "longshot",
+        "label": "Longshot",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4432822-pts-17"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 10
+      },
+      {
+        "slateDate": "2026-12-15",
+        "betType": "crossGameSgm",
+        "label": "Cross-Game SGM Multi",
+        "variant": "PHI @ ORL",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4066320-pts-11",
+          "4702382-3pm-1"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 1.12
+      },
+      {
+        "slateDate": "2026-12-15",
+        "betType": "crossGameSgm",
+        "label": "Cross-Game SGM Multi",
+        "variant": "MIA @ CHI",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4397189-pts-10",
+          "4278053-pts-12"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.18,
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "betType": "crossGameSgm",
+        "label": "Cross-Game SGM Multi",
+        "variant": "NYK @ HOU",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "3202-pts-15",
+          "3934719-pts-14"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 1.86
+      }
+    ],
+    "legs": [
+      {
+        "id": "4711294-pts-15",
+        "slateDate": "2026-12-15",
+        "playerName": "Matas Buzelis",
+        "market": "pts",
+        "line": 15,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.606,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.56,
+        "tags": [
+          "Projected starter",
+          "playbook:R3",
+          "breaking-angle",
+          "before-the-news"
+        ],
+        "betType": "mainPlay",
+        "legTier": "none"
+      },
+      {
+        "id": "3059318-ast-6",
+        "slateDate": "2026-12-15",
+        "playerName": "Joel Embiid",
+        "market": "ast",
+        "line": 6,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.474,
+        "bestBookie": "TABtouch",
+        "bestPrice": 2.75,
+        "tags": [
+          "Projected starter",
+          "Value",
+          "Bookie disagreement",
+          "playbook:R4",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "betType": "mainPlay",
+        "legTier": "none"
+      },
+      {
+        "id": "4066320-3pm-4",
+        "slateDate": "2026-12-15",
+        "playerName": "Desmond Bane",
+        "market": "3pm",
+        "line": 4,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.5,
+        "bestBookie": "Ladbrokes",
+        "bestPrice": 2,
+        "tags": [
+          "Projected starter",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "betType": "mainPlay",
+        "legTier": "none",
+        "h2hSnapshot": {
+          "n": 2,
+          "nDisplay": 2,
+          "hits": 2,
+          "qualifyingSeasons": [
+            2027,
+            2026
+          ],
+          "appliedWeight": 0,
+          "lineupDiscountedGames": 0
+        }
+      },
+      {
+        "id": "3202-pts-20",
+        "slateDate": "2026-12-15",
+        "playerName": "Kevin Durant",
+        "market": "pts",
+        "line": 20,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.653,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 2,
+        "tags": [
+          "Projected starter",
+          "Bookie disagreement",
+          "before-the-news",
+          "R1-rate",
+          "Value"
+        ],
+        "betType": "doubleUp",
+        "legTier": "none"
+      },
+      {
+        "id": "4432822-pts-17",
+        "slateDate": "2026-12-15",
+        "playerName": "Isaac Okoro",
+        "market": "pts",
+        "line": 17,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.203,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 10,
+        "tags": [
+          "Projected starter",
+          "Check prices",
+          "Value",
+          "Starter replaced",
+          "Bookie disagreement",
+          "playbook:R3"
+        ],
+        "betType": "longshot",
+        "legTier": "none"
+      },
+      {
+        "id": "4066320-pts-11",
+        "slateDate": "2026-12-15",
+        "playerName": "Desmond Bane",
+        "market": "pts",
+        "line": 11,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.905,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.07,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "playbook:R7"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none",
+        "h2hSnapshot": {
+          "n": 2,
+          "nDisplay": 2,
+          "hits": 2,
+          "qualifyingSeasons": [
+            2027,
+            2026
+          ],
+          "appliedWeight": 0,
+          "lineupDiscountedGames": 0
+        }
+      },
+      {
+        "id": "4702382-3pm-1",
+        "slateDate": "2026-12-15",
+        "playerName": "Tristan da Silva",
+        "market": "3pm",
+        "line": 1,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.903,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.05,
+        "tags": [
+          "High probability",
+          "playbook:R3",
+          "absence-freshness:ESTABLISHED"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none",
+        "h2hSnapshot": {
+          "n": 2,
+          "nDisplay": 2,
+          "hits": 1,
+          "qualifyingSeasons": [
+            2027,
+            2026
+          ],
+          "appliedWeight": 0,
+          "lineupDiscountedGames": 0
+        }
+      },
+      {
+        "id": "4397189-pts-10",
+        "slateDate": "2026-12-15",
+        "playerName": "Jalen Smith",
+        "market": "pts",
+        "line": 10,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.869,
+        "bestBookie": "TAB",
+        "bestPrice": 1.5,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "Value",
+          "Starter replaced",
+          "Bookie disagreement",
+          "breaking-angle"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "4278053-pts-12",
+        "slateDate": "2026-12-15",
+        "playerName": "Davion Mitchell",
+        "market": "pts",
+        "line": 12,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.744,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.56,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "Value",
+          "Bookie disagreement",
+          "before-the-news"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "3202-pts-15",
+        "slateDate": "2026-12-15",
+        "playerName": "Kevin Durant",
+        "market": "pts",
+        "line": 15,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.8,
+        "bestBookie": "PointsBet (AU)",
+        "bestPrice": 1.29,
+        "tags": [
+          "Projected starter",
+          "High probability",
+          "before-the-news",
+          "R1-rate"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none"
+      },
+      {
+        "id": "3934719-pts-14",
+        "slateDate": "2026-12-15",
+        "playerName": "OG Anunoby",
+        "market": "pts",
+        "line": 14,
+        "result": "pending",
+        "actualValue": null,
+        "probability": 0.736,
+        "bestBookie": "TABtouch",
+        "bestPrice": 1.57,
+        "tags": [
+          "Projected starter",
+          "Starter replaced",
+          "Bookie disagreement",
+          "before-the-news"
+        ],
+        "betType": "crossGameSgm",
+        "legTier": "none"
+      }
+    ]
   },
   "valueLegs": {
     "record": {
@@ -91,6 +569,587 @@
       }
     ]
   },
-  "gradedLegs": [],
+  "gradedLegs": [
+    {
+      "id": "4711294-pts-15",
+      "slateDate": "2026-12-15",
+      "playerId": "4711294",
+      "playerName": "Matas Buzelis",
+      "gameId": "401910108",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.606,
+      "fairPrice": 1.65,
+      "bestPrice": 1.54,
+      "bestBookie": "Sportsbet",
+      "tags": [
+        "Projected starter",
+        "playbook:R3",
+        "breaking-angle",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "4397189-pts-10",
+      "slateDate": "2026-12-15",
+      "playerId": "4397189",
+      "playerName": "Jalen Smith",
+      "gameId": "401910108",
+      "market": "pts",
+      "line": 10,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.869,
+      "fairPrice": 1.15,
+      "bestPrice": 1.4,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Value",
+        "Starter replaced",
+        "Bookie disagreement",
+        "breaking-angle"
+      ]
+    },
+    {
+      "id": "3202-pts-15",
+      "slateDate": "2026-12-15",
+      "playerId": "3202",
+      "playerName": "Kevin Durant",
+      "gameId": "401910111",
+      "market": "pts",
+      "line": 15,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.8,
+      "fairPrice": 1.25,
+      "bestPrice": 1.28,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "before-the-news",
+        "R1-rate"
+      ]
+    },
+    {
+      "id": "3202-pts-20",
+      "slateDate": "2026-12-15",
+      "playerId": "3202",
+      "playerName": "Kevin Durant",
+      "gameId": "401910111",
+      "market": "pts",
+      "line": 20,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.653,
+      "fairPrice": 1.53,
+      "bestPrice": 2,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "Projected starter",
+        "Bookie disagreement",
+        "before-the-news",
+        "R1-rate",
+        "Value"
+      ]
+    },
+    {
+      "id": "4066320-3pm-4",
+      "slateDate": "2026-12-15",
+      "playerId": "4066320",
+      "playerName": "Desmond Bane",
+      "gameId": "401910106",
+      "market": "3pm",
+      "line": 4,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.5,
+      "fairPrice": 2,
+      "bestPrice": 1.96,
+      "bestBookie": "Sportsbet",
+      "tags": [
+        "Projected starter",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "h2hSnapshot": {
+        "n": 2,
+        "nDisplay": 2,
+        "hits": 2,
+        "qualifyingSeasons": [
+          2027,
+          2026
+        ],
+        "appliedWeight": 0,
+        "lineupDiscountedGames": 0
+      }
+    },
+    {
+      "id": "4702382-3pm-1",
+      "slateDate": "2026-12-15",
+      "playerId": "4702382",
+      "playerName": "Tristan da Silva",
+      "gameId": "401910106",
+      "market": "3pm",
+      "line": 1,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.903,
+      "fairPrice": 1.11,
+      "bestPrice": 1.05,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "High probability",
+        "playbook:R3",
+        "absence-freshness:ESTABLISHED"
+      ],
+      "h2hSnapshot": {
+        "n": 2,
+        "nDisplay": 2,
+        "hits": 1,
+        "qualifyingSeasons": [
+          2027,
+          2026
+        ],
+        "appliedWeight": 0,
+        "lineupDiscountedGames": 0
+      }
+    },
+    {
+      "id": "3059318-ast-6",
+      "slateDate": "2026-12-15",
+      "playerId": "3059318",
+      "playerName": "Joel Embiid",
+      "gameId": "401910106",
+      "market": "ast",
+      "line": 6,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.474,
+      "fairPrice": 2.11,
+      "bestPrice": 2.47,
+      "bestBookie": "Sportsbet",
+      "tags": [
+        "Projected starter",
+        "Value",
+        "Bookie disagreement",
+        "playbook:R4",
+        "absence-freshness:ESTABLISHED"
+      ]
+    },
+    {
+      "id": "4432822-pts-17",
+      "slateDate": "2026-12-15",
+      "playerId": "4432822",
+      "playerName": "Isaac Okoro",
+      "gameId": "401910108",
+      "market": "pts",
+      "line": 17,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.203,
+      "fairPrice": 4.93,
+      "bestPrice": 10,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "Projected starter",
+        "Check prices",
+        "Value",
+        "Starter replaced",
+        "Bookie disagreement",
+        "playbook:R3"
+      ]
+    },
+    {
+      "id": "4066320-pts-11",
+      "slateDate": "2026-12-15",
+      "playerId": "4066320",
+      "playerName": "Desmond Bane",
+      "gameId": "401910106",
+      "market": "pts",
+      "line": 11,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.905,
+      "fairPrice": 1.1,
+      "bestPrice": 1.07,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "playbook:R7"
+      ],
+      "h2hSnapshot": {
+        "n": 2,
+        "nDisplay": 2,
+        "hits": 2,
+        "qualifyingSeasons": [
+          2027,
+          2026
+        ],
+        "appliedWeight": 0,
+        "lineupDiscountedGames": 0
+      }
+    },
+    {
+      "id": "4278053-pts-12",
+      "slateDate": "2026-12-15",
+      "playerId": "4278053",
+      "playerName": "Davion Mitchell",
+      "gameId": "401910108",
+      "market": "pts",
+      "line": 12,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.744,
+      "fairPrice": 1.34,
+      "bestPrice": 1.56,
+      "bestBookie": "PointsBet",
+      "tags": [
+        "Projected starter",
+        "High probability",
+        "Value",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    },
+    {
+      "id": "3934719-pts-14",
+      "slateDate": "2026-12-15",
+      "playerId": "3934719",
+      "playerName": "OG Anunoby",
+      "gameId": "401910111",
+      "market": "pts",
+      "line": 14,
+      "result": "pending",
+      "actualValue": null,
+      "probability": 0.736,
+      "fairPrice": 1.36,
+      "bestPrice": 1.45,
+      "bestBookie": "Ladbrokes",
+      "tags": [
+        "Projected starter",
+        "Starter replaced",
+        "Bookie disagreement",
+        "before-the-news"
+      ]
+    }
+  ],
+  "gamesSgm": {
+    "bets": [
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910104",
+        "game": "TOR @ CHA",
+        "filter": "1.5–4",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4433249-pts-10",
+          "4433134-pts-27"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 4.1088000000000005,
+        "settledPrice": 4.11,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910104",
+        "game": "TOR @ CHA",
+        "filter": "4–10",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4433249-pts-10",
+          "4433134-pts-27",
+          "3134908-reb-9"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 8.83392,
+        "settledPrice": 8.83,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910106",
+        "game": "PHI @ ORL",
+        "filter": "1.5–4",
+        "bookie": "PointsBet",
+        "legIds": [
+          "4277847-reb-8",
+          "1966-pts-16"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 3.0798,
+        "settledPrice": 3.08,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910106",
+        "game": "PHI @ ORL",
+        "filter": "4–10",
+        "bookie": "Unibet",
+        "legIds": [
+          "4277847-reb-8",
+          "5124612-pts-14",
+          "3059318-ast-6"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 9.14,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910106",
+        "game": "PHI @ ORL",
+        "filter": "10–20",
+        "bookie": "Ladbrokes",
+        "legIds": [
+          "4277847-reb-8",
+          "4712849-reb-7",
+          "3059318-ast-7"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 17.293499999999998,
+        "settledPrice": 17.29,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910106",
+        "game": "PHI @ ORL",
+        "filter": "20–50",
+        "bookie": "Unibet",
+        "legIds": [
+          "4277847-reb-8",
+          "5124612-pts-14",
+          "3059318-ast-6",
+          "4712849-reb-8"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 45.7,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910108",
+        "game": "MIA @ CHI",
+        "filter": "1.5–4",
+        "bookie": "TABtouch",
+        "legIds": [
+          "4711294-pts-14",
+          "4278053-pts-12"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.2,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910108",
+        "game": "MIA @ CHI",
+        "filter": "10–20",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "4278053-pts-14",
+          "4066261-3pm-2",
+          "4711294-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 10.63,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910108",
+        "game": "MIA @ CHI",
+        "filter": "20–50",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "2990984-pts-15",
+          "4397189-reb-10",
+          "4066261-3pm-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 31.018950000000007,
+        "settledPrice": 31.02,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910108",
+        "game": "MIA @ CHI",
+        "filter": "50+",
+        "bookie": "Sportsbet",
+        "legIds": [
+          "2990984-pts-15",
+          "4432822-reb-6",
+          "4066261-3pm-2"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 72.19125000000001,
+        "settledPrice": 72.19,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "1.5–4",
+        "bookie": "TABtouch",
+        "legIds": [
+          "4871144-pts-18",
+          "3934719-pts-14"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.73,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "1.5–4",
+        "bookie": "TABtouch",
+        "legIds": [
+          "3934719-pts-14",
+          "4871144-pts-18"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 2.73,
+        "style": "highProbability",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "3–6",
+        "bookie": "TABtouch",
+        "legIds": [
+          "3934719-pts-14",
+          "4684740-pts-14",
+          "4871144-ast-8"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 5.63,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "4–10",
+        "bookie": "TABtouch",
+        "legIds": [
+          "3934719-pts-14",
+          "4684740-pts-18",
+          "4871144-ast-8"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 9.21,
+        "style": "value",
+        "cardTier": "radiant"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "10–20",
+        "bookie": "TABtouch",
+        "legIds": [
+          "3202-ast-6",
+          "3934719-pts-14",
+          "4684740-pts-18"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 16.01,
+        "style": "value",
+        "cardTier": "diamond"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910111",
+        "game": "NYK @ HOU",
+        "filter": "20–50",
+        "bookie": "PointsBet",
+        "legIds": [
+          "3202-pts-28",
+          "3934719-pts-15",
+          "4871144-ast-8"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 21.942,
+        "settledPrice": 21.94,
+        "style": "value",
+        "cardTier": "bronze"
+      },
+      {
+        "slateDate": "2026-12-15",
+        "gameId": "401910113",
+        "game": "MIN @ UTA",
+        "filter": "1.5–4",
+        "bookie": "TAB",
+        "legIds": [
+          "4873138-pts-10",
+          "5041955-pts-15"
+        ],
+        "result": "pending",
+        "profitUnits": null,
+        "stakeUnits": 0,
+        "publishedCombinedPrice": 3.02,
+        "style": "value",
+        "cardTier": "bronze"
+      }
+    ]
+  },
   "recordStartSlate": "2026-12-06"
 }
