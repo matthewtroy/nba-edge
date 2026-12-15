@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T19:34:23.177Z",
+  "lastUpdated": "2026-12-15T20:05:11.038Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,7 +15,7 @@
   ],
   "modelSanityChecked": 288,
   "modelSanityFailures": 30,
-  "formGuardExcludedCount": 818,
+  "formGuardExcludedCount": 813,
   "gameOddsPriceAge": {
     "401910117": "Prices from 4:33 pm",
     "401910118": "Prices from 4:33 pm",
@@ -37,32 +37,32 @@
     "De'Aaron Fox out → Dylan Harper +5.6 pts",
     "Keldon Johnson out → Victor Wembanyama +4.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_02_30PM.pdf",
-    "reportTime": "2026-12-15T19:30:00.000Z",
-    "rowsParsed": 18,
-    "rowsMatchedToSlate": 8
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00PM.pdf",
+    "reportTime": "2026-12-15T20:00:00.000Z",
+    "rowsParsed": 26,
+    "rowsMatchedToSlate": 16
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 954,
+      "total": 949,
       "priced": 0
     },
     "reb": {
-      "total": 735,
+      "total": 732,
       "priced": 0
     },
     "3pm": {
-      "total": 777,
+      "total": 772,
       "priced": 0
     },
     "dd": {
-      "total": 76,
+      "total": 75,
       "priced": 0
     },
     "ast": {
-      "total": 442,
+      "total": 439,
       "priced": 0
     },
     "td": {
@@ -76,7 +76,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-15T19:34:23.411Z",
+    "ranAt": "2026-12-15T20:05:11.299Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
@@ -90,7 +90,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Brandon Ingram) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": false,

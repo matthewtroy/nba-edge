@@ -205,39 +205,6 @@
     ]
   },
   {
-    "playerId": "4066354",
-    "playerName": "Payton Pritchard",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Pritchard sits: Jayson Tatum 26.8 pts/game, 35 min"
-      },
-      {
-        "playerId": "4251",
-        "playerName": "Paul George",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Pritchard sits: Paul George 17.4 pts/game, 31 min"
-      },
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Pritchard sits: Derrick White 13.7 pts/game, 30 min"
-      }
-    ]
-  },
-  {
     "playerId": "4065648",
     "playerName": "Jayson Tatum",
     "teamId": "2",
@@ -253,6 +220,39 @@
         "rung": "pts 5+",
         "fair": 1.54,
         "evidence": "Tatum out → Scheierman 9.3 reb in 3 games without him (vs 3.7 avg), 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3078576",
+    "playerName": "Derrick White",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4065648",
+        "playerName": "Jayson Tatum",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If White sits: Jayson Tatum 26.8 pts/game, 35 min"
+      },
+      {
+        "playerId": "4251",
+        "playerName": "Paul George",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If White sits: Paul George 17.4 pts/game, 31 min"
+      },
+      {
+        "playerId": "4066354",
+        "playerName": "Payton Pritchard",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "If White sits: Payton Pritchard 13.3 pts/game, 28 min"
       }
     ]
   },
