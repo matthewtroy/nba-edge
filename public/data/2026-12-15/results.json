@@ -1,24 +1,743 @@
 {
-  "updatedAt": "2026-12-14T10:35:15.731Z",
+  "updatedAt": "2026-12-15T03:30:57.454Z",
+  "graderVersion": "2026-12-15-q1-untrusted-void",
+  "notBuiltBySlate": [
+    {
+      "slateDate": "2026-12-15",
+      "notBuilt": [
+        {
+          "type": "booster",
+          "label": "Booster",
+          "reason": "Booster not built: no bookie with 2+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, TAB, PointsBet, Dabble, Betr). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
+        },
+        {
+          "type": "boostSgm",
+          "label": "Best SGM",
+          "reason": "Gate: Alperen Sengun edge miss at Sportsbet; OG Anunoby edge miss at Sportsbet (legs: Alperen Sengun Over 17.5 pts, OG Anunoby Over 13.5 pts)",
+          "players": [
+            "Alperen Sengun",
+            "OG Anunoby"
+          ]
+        },
+        {
+          "type": "q1Multi",
+          "label": "Q1 Multi",
+          "reason": "Only 2 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
+        }
+      ],
+      "gamesSgmNotBuilt": [
+        {
+          "gameId": "401910104",
+          "filter": "1.5–4",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "3–6",
+          "reason": "Raptors @ Hornets: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "3–6",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "4–10",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "10–20",
+          "reason": "Raptors @ Hornets: nothing fits $10.0–20 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "10–20",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "20–50",
+          "reason": "Raptors @ Hornets: nothing fits $20.0–50 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "20–50",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "50+",
+          "reason": "Raptors @ Hornets: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910104",
+          "filter": "50+",
+          "reason": "Raptors @ Hornets: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "1.5–4",
+          "reason": "Nets @ Pistons: nothing fits $1.5–4 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "1.5–4",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "3–6",
+          "reason": "Nets @ Pistons: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "3–6",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "4–10",
+          "reason": "Nets @ Pistons: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "4–10",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "10–20",
+          "reason": "Nets @ Pistons: nothing fits $10.0–20 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "10–20",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "20–50",
+          "reason": "Nets @ Pistons: nothing fits $20.0–50 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "20–50",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "50+",
+          "reason": "Nets @ Pistons: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910105",
+          "filter": "50+",
+          "reason": "Nets @ Pistons: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "1.5–4",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "3–6",
+          "reason": "76ers @ Magic: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "3–6",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "4–10",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "10–20",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "20–50",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "50+",
+          "reason": "76ers @ Magic: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910106",
+          "filter": "50+",
+          "reason": "76ers @ Magic: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "1.5–4",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "1.5–4",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "3–6",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "3–6",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "4–10",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "4–10",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "10–20",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "10–20",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "20–50",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "20–50",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "50+",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910107",
+          "filter": "50+",
+          "reason": "Wizards @ Celtics: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "1.5–4",
+          "reason": "Heat @ Bulls: nothing fits $1.5–4 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "3–6",
+          "reason": "Heat @ Bulls: nothing fits $3.0–6 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "3–6",
+          "reason": "Heat @ Bulls: nothing fits $3.0–6 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "4–10",
+          "reason": "Heat @ Bulls: nothing fits $4.0–10 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "4–10",
+          "reason": "Heat @ Bulls: nothing fits $4.0–10 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "10–20",
+          "reason": "Heat @ Bulls: nothing fits $10.0–20 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "20–50",
+          "reason": "Heat @ Bulls: nothing fits $20.0–50 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910108",
+          "filter": "50+",
+          "reason": "Heat @ Bulls: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "1.5–4",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "1.5–4",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "3–6",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "3–6",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "4–10",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "4–10",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "10–20",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "10–20",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "20–50",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "20–50",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "50+",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910109",
+          "filter": "50+",
+          "reason": "Bucks @ Mavericks: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "1.5–4",
+          "reason": "Warriors @ Grizzlies: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "1.5–4",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "3–6",
+          "reason": "Warriors @ Grizzlies: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "3–6",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "4–10",
+          "reason": "Warriors @ Grizzlies: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "4–10",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "10–20",
+          "reason": "Warriors @ Grizzlies: nothing fits $10.0–20 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "10–20",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "20–50",
+          "reason": "Warriors @ Grizzlies: nothing fits $20.0–50 after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "20–50",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "50+",
+          "reason": "Warriors @ Grizzlies: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910110",
+          "filter": "50+",
+          "reason": "Warriors @ Grizzlies: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "3–6",
+          "reason": "Knicks @ Rockets: nothing fits $3.0–6 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "4–10",
+          "reason": "Knicks @ Rockets: nothing fits $4.0–10 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "10–20",
+          "reason": "Knicks @ Rockets: nothing fits $10.0–20 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "20–50",
+          "reason": "Knicks @ Rockets: nothing fits $20.0–50 after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "50+",
+          "reason": "Knicks @ Rockets: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "value"
+        },
+        {
+          "gameId": "401910111",
+          "filter": "50+",
+          "reason": "Knicks @ Rockets: nothing fits $50.0–50+ after form and clash rules.",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "1.5–4",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "1.5–4",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "3–6",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "3–6",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "4–10",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "4–10",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "10–20",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "10–20",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "20–50",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "20–50",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "50+",
+          "reason": "Hawks @ Suns: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910112",
+          "filter": "50+",
+          "reason": "Hawks @ Suns: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "1.5–4",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "3–6",
+          "reason": "Timberwolves @ Jazz: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "3–6",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "4–10",
+          "reason": "Timberwolves @ Jazz: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "4–10",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "10–20",
+          "reason": "Timberwolves @ Jazz: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "10–20",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "20–50",
+          "reason": "Timberwolves @ Jazz: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "20–50",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "50+",
+          "reason": "Timberwolves @ Jazz: Only 2 legs are paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910113",
+          "filter": "50+",
+          "reason": "Timberwolves @ Jazz: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "1.5–4",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 2).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "1.5–4",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "3–6",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "3–6",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "4–10",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "4–10",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "10–20",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "10–20",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "20–50",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "20–50",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "50+",
+          "reason": "Pelicans @ Lakers: Only 1 leg is paying fair or better at one bookie (need 3).",
+          "style": "value"
+        },
+        {
+          "gameId": "401910114",
+          "filter": "50+",
+          "reason": "Pelicans @ Lakers: Only 0 legs are paying fair or better at one bookie (need 2).",
+          "style": "highProbability"
+        }
+      ]
+    }
+  ],
   "official": {
     "record": {
-      "won": 0,
-      "lost": 0,
+      "won": 1,
+      "lost": 1,
       "void": 0,
-      "staked": 0,
-      "profit": 0,
-      "roi": null,
-      "bets": 0
+      "staked": 1.5,
+      "profit": -0.94,
+      "roi": -0.6266666666666666,
+      "bets": 2
     },
     "byBetType": {
       "Main Play": {
         "won": 0,
-        "lost": 0,
+        "lost": 1,
         "void": 0,
-        "staked": 0,
-        "profit": 0,
-        "roi": null,
-        "bets": 0
+        "staked": 1,
+        "profit": -1,
+        "roi": -1,
+        "bets": 1
       },
       "Best Double Up": {
         "won": 0,
@@ -38,14 +757,14 @@
         "roi": null,
         "bets": 0
       },
-      "Cross-Game SGM Multi": {
-        "won": 0,
+      "Cross-Game SGM (retired)": {
+        "won": 1,
         "lost": 0,
         "void": 0,
-        "staked": 0,
-        "profit": 0,
-        "roi": null,
-        "bets": 0
+        "staked": 0.5,
+        "profit": 0.06,
+        "roi": 0.12,
+        "bets": 1
       }
     },
     "last14d": [
@@ -62,9 +781,9 @@
               "3059318-ast-6",
               "4066320-3pm-4"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "lost",
+            "profitUnits": -1,
+            "stakeUnits": 1,
             "publishedCombinedPrice": 7.46
           },
           {
@@ -104,9 +823,9 @@
               "4066320-pts-11",
               "4702382-3pm-1"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "won",
+            "profitUnits": 0.06000000000000005,
+            "stakeUnits": 0.5,
             "publishedCombinedPrice": 1.12
           },
           {
@@ -154,9 +873,9 @@
           "3059318-ast-6",
           "4066320-3pm-4"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 7.46
       },
       {
@@ -196,9 +915,9 @@
           "4066320-pts-11",
           "4702382-3pm-1"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "won",
+        "profitUnits": 0.06000000000000005,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 1.12
       },
       {
@@ -260,8 +979,8 @@
         "playerName": "Joel Embiid",
         "market": "ast",
         "line": 6,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 4,
         "probability": 0.474,
         "bestBookie": "TABtouch",
         "bestPrice": 2.75,
@@ -281,8 +1000,8 @@
         "playerName": "Desmond Bane",
         "market": "3pm",
         "line": 4,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 4,
         "probability": 0.5,
         "bestBookie": "Ladbrokes",
         "bestPrice": 2,
@@ -354,8 +1073,8 @@
         "playerName": "Desmond Bane",
         "market": "pts",
         "line": 11,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 18,
         "probability": 0.905,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.07,
@@ -384,8 +1103,8 @@
         "playerName": "Tristan da Silva",
         "market": "3pm",
         "line": 1,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 3,
         "probability": 0.903,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.05,
@@ -517,8 +1236,8 @@
       {
         "range": "50-60%",
         "expected": 0.55,
-        "actual": 0,
-        "count": 0
+        "actual": 1,
+        "count": 1
       },
       {
         "range": "60-70%",
@@ -539,9 +1258,42 @@
         "count": 0
       }
     ],
-    "brierLive": null,
+    "brierLive": 0.1232775,
     "brierShadow": null,
-    "tagHitRates": {},
+    "tagHitRates": {
+      "Projected starter": {
+        "hits": 2,
+        "total": 3
+      },
+      "playbook:R3": {
+        "hits": 2,
+        "total": 2
+      },
+      "absence-freshness:ESTABLISHED": {
+        "hits": 2,
+        "total": 3
+      },
+      "High probability": {
+        "hits": 2,
+        "total": 2
+      },
+      "Value": {
+        "hits": 0,
+        "total": 1
+      },
+      "Bookie disagreement": {
+        "hits": 0,
+        "total": 1
+      },
+      "playbook:R4": {
+        "hits": 0,
+        "total": 1
+      },
+      "playbook:R7": {
+        "hits": 1,
+        "total": 1
+      }
+    },
     "h2hCalibration": [
       {
         "bucket": "low",
@@ -665,8 +1417,8 @@
       "gameId": "401910106",
       "market": "3pm",
       "line": 4,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 4,
       "probability": 0.5,
       "fairPrice": 2,
       "bestPrice": 1.96,
@@ -696,8 +1448,8 @@
       "gameId": "401910106",
       "market": "3pm",
       "line": 1,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 3,
       "probability": 0.903,
       "fairPrice": 1.11,
       "bestPrice": 1.05,
@@ -727,8 +1479,8 @@
       "gameId": "401910106",
       "market": "ast",
       "line": 6,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 4,
       "probability": 0.474,
       "fairPrice": 2.11,
       "bestPrice": 2.47,
@@ -772,8 +1524,8 @@
       "gameId": "401910106",
       "market": "pts",
       "line": 11,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 18,
       "probability": 0.905,
       "fairPrice": 1.1,
       "bestPrice": 1.07,
@@ -907,9 +1659,9 @@
           "5124612-pts-14",
           "3059318-ast-6"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 9.14,
         "style": "value",
         "cardTier": "bronze"
@@ -945,9 +1697,9 @@
           "3059318-ast-6",
           "4712849-reb-8"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.5,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 45.7,
         "style": "value",
         "cardTier": "bronze"
@@ -1151,5 +1903,10 @@
       }
     ]
   },
-  "recordStartSlate": "2026-12-06"
+  "recordStartSlate": "2026-12-06",
+  "mainPlayRecord": {
+    "earlierSystemBets": 0,
+    "recordedProfit": -1,
+    "exactLineProfit": -1
+  }
 }
