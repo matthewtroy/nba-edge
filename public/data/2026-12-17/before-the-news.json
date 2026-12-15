@@ -309,14 +309,33 @@
     ]
   },
   {
-    "playerId": "4278078",
-    "playerName": "P.J. Washington",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6442",
+        "playerName": "Kyrie Irving",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Martin out: Irving 3PA 2.0 (season 0.4), 29 min in 7 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4278078",
+    "playerName": "P.J. Washington",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "5041939",
@@ -342,25 +361,6 @@
     ]
   },
   {
-    "playerId": "4395625",
-    "playerName": "RJ Barrett",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4431893",
-        "playerName": "Jamison Battle",
-        "rung": "pts 5+",
-        "fair": 1.2,
-        "evidence": "Barrett out → Battle 5.1 reb in 9 games without him (vs 1.8 avg), 24 min"
-      }
-    ]
-  },
-  {
     "playerId": "5093267",
     "playerName": "Collin Murray-Boyles",
     "teamId": "28",
@@ -374,7 +374,7 @@
         "playerId": "4431893",
         "playerName": "Jamison Battle",
         "rung": "pts 5+",
-        "fair": 1.2,
+        "fair": 1.22,
         "evidence": "Murray-Boyles out → Battle 5.5 reb in 6 games without him (vs 2.2 avg), 27 min"
       },
       {
