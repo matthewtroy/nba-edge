@@ -63809,10 +63809,6 @@
         "text": "Projects 4.0 reb vs 3 line (+1.0 above line) · 3+ in 8 of last 10 · 20/25 season · 28 min"
       },
       {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      },
-      {
         "type": "form",
         "text": "Hit this line in 8 of last 10"
       },
@@ -63998,7 +63994,7 @@
       "ast": 2.8,
       "threes": 0.8
     },
-    "reasonLine": "Projects 4.0 reb vs 3 line (+1.0 above line) · 3+ in 8 of last 10 · 20/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 8 of last 10 · Last 10: 3.9 reb avg (season 3.8)",
+    "reasonLine": "Projects 4.0 reb vs 3 line (+1.0 above line) · 3+ in 8 of last 10 · 20/25 season · 28 min · Hit this line in 8 of last 10 · Last 10: 3.9 reb avg (season 3.8)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.637,
@@ -64006,455 +64002,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 4.0 reb vs 3 line (+1.0 above line) · 3+ in 8 of last 10 · 20/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 8 of last 10 · Last 10: 3.9 reb avg (season 3.8)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5081727-reb-5",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "5081727",
-    "playerName": "Sidy Cissoko",
-    "headshotUrl": "headshots/5081727.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.284,
-    "modelProbability": 0.284,
-    "preBlendModelProbability": 0.284,
-    "probabilityMatchupShadow": 0.284,
-    "fairPrice": 3.52,
-    "takeAt": 3.8,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 4.0 reb vs 5 line (needs +1.0) · 5+ in 2 of last 10 · 6/25 season · 28 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      7,
-      2,
-      4,
-      4,
-      3,
-      6,
-      3,
-      4,
-      4,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "MIN",
-      "NOP",
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-12-02T04:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-26",
-      "2026-11-24",
-      "2026-11-22"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 29,
-        "pts": 3,
-        "reb": 7,
-        "ast": 5,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 27,
-        "pts": 14,
-        "reb": 2,
-        "ast": 3,
-        "threes": 4,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 21,
-        "pts": 2,
-        "reb": 4,
-        "ast": 3,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 28,
-        "pts": 2,
-        "reb": 4,
-        "ast": 2,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-02T04:00:00.000+00:00",
-        "opp": "MIN",
-        "minutes": 25,
-        "pts": 4,
-        "reb": 3,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "NOP",
-        "minutes": 36,
-        "pts": 18,
-        "reb": 6,
-        "ast": 0,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "GSW",
-        "minutes": 30,
-        "pts": 4,
-        "reb": 3,
-        "ast": 2,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-26",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 16,
-        "reb": 4,
-        "ast": 2,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "@PHI",
-        "minutes": 24,
-        "pts": 5,
-        "reb": 4,
-        "ast": 0,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-22",
-        "opp": "@NYK",
-        "minutes": 23,
-        "pts": 11,
-        "reb": 2,
-        "ast": 1,
-        "threes": 3,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27.73625338144571,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 7.88,
-      "reb": 3.84,
-      "ast": 1.96,
-      "threes": 1.36
-    },
-    "lastFiveAvg": {
-      "pts": 5,
-      "reb": 4,
-      "ast": 2.8,
-      "threes": 0.8
-    },
-    "reasonLine": "Projects 4.0 reb vs 5 line (needs +1.0) · 5+ in 2 of last 10 · 6/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 7,
-    "preAbsenceProbability": 0.341,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 4.0 reb vs 5 line (needs +1.0) · 5+ in 2 of last 10 · 6/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "5081727-reb-7",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "5081727",
-    "playerName": "Sidy Cissoko",
-    "headshotUrl": "headshots/5081727.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.133,
-    "modelProbability": 0.133,
-    "preBlendModelProbability": 0.133,
-    "probabilityMatchupShadow": 0.133,
-    "fairPrice": 7.52,
-    "takeAt": 8.12,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 4.0 reb vs 7 line (needs +3.0) · 7+ in 1 of last 10 · 2/25 season · 28 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      7,
-      2,
-      4,
-      4,
-      3,
-      6,
-      3,
-      4,
-      4,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "MIN",
-      "NOP",
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-12-02T04:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-26",
-      "2026-11-24",
-      "2026-11-22"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 29,
-        "pts": 3,
-        "reb": 7,
-        "ast": 5,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 27,
-        "pts": 14,
-        "reb": 2,
-        "ast": 3,
-        "threes": 4,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 21,
-        "pts": 2,
-        "reb": 4,
-        "ast": 3,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 28,
-        "pts": 2,
-        "reb": 4,
-        "ast": 2,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-02T04:00:00.000+00:00",
-        "opp": "MIN",
-        "minutes": 25,
-        "pts": 4,
-        "reb": 3,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "NOP",
-        "minutes": 36,
-        "pts": 18,
-        "reb": 6,
-        "ast": 0,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "GSW",
-        "minutes": 30,
-        "pts": 4,
-        "reb": 3,
-        "ast": 2,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-26",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 16,
-        "reb": 4,
-        "ast": 2,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "@PHI",
-        "minutes": 24,
-        "pts": 5,
-        "reb": 4,
-        "ast": 0,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-22",
-        "opp": "@NYK",
-        "minutes": 23,
-        "pts": 11,
-        "reb": 2,
-        "ast": 1,
-        "threes": 3,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 27.73625338144571,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 7.88,
-      "reb": 3.84,
-      "ast": 1.96,
-      "threes": 1.36
-    },
-    "lastFiveAvg": {
-      "pts": 5,
-      "reb": 4,
-      "ast": 2.8,
-      "threes": 0.8
-    },
-    "reasonLine": "Projects 4.0 reb vs 7 line (needs +3.0) · 7+ in 1 of last 10 · 2/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 7,
-    "preAbsenceProbability": 0.155,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 4.0 reb vs 7 line (needs +3.0) · 7+ in 1 of last 10 · 2/25 season · 28 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
+        "strengthReasons": "Projects 4.0 reb vs 3 line (+1.0 above line) · 3+ in 8 of last 10 · 20/25 season · 28 min · Hit this line in 8 of last 10 · Last 10: 3.9 reb avg (season 3.8)"
       }
     },
     "adminNotes": [
@@ -69073,7 +68621,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       },
       {
         "type": "avg",
@@ -69257,7 +68805,7 @@
       "ast": 2.4,
       "threes": 0.4
     },
-    "reasonLine": "Projects 0.8 3pm vs 1 line (needs +0.2) · 1+ in 5 of last 10 · 14/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
+    "reasonLine": "Projects 0.8 3pm vs 1 line (needs +0.2) · 1+ in 5 of last 10 · 14/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.405,
@@ -69265,7 +68813,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.8 3pm vs 1 line (needs +0.2) · 1+ in 5 of last 10 · 14/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
+        "strengthReasons": "Projects 0.8 3pm vs 1 line (needs +0.2) · 1+ in 5 of last 10 · 14/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
       }
     },
     "adminNotes": [
@@ -69301,7 +68849,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       },
       {
         "type": "form",
@@ -69485,7 +69033,7 @@
       "ast": 2.4,
       "threes": 0.4
     },
-    "reasonLine": "Projects 0.8 3pm vs 2 line (needs +1.2) · 2+ in 3 of last 10 · 6/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · Hit this line in 3 of last 10",
+    "reasonLine": "Projects 0.8 3pm vs 2 line (needs +1.2) · 2+ in 3 of last 10 · 6/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · Hit this line in 3 of last 10",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.183,
@@ -69493,7 +69041,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.8 3pm vs 2 line (needs +1.2) · 2+ in 3 of last 10 · 6/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · Hit this line in 3 of last 10"
+        "strengthReasons": "Projects 0.8 3pm vs 2 line (needs +1.2) · 2+ in 3 of last 10 · 6/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · Hit this line in 3 of last 10"
       }
     },
     "adminNotes": [
@@ -69529,7 +69077,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       },
       {
         "type": "avg",
@@ -69713,7 +69261,7 @@
       "ast": 2.4,
       "threes": 0.4
     },
-    "reasonLine": "Projects 0.8 3pm vs 3 line (needs +2.2) · 3+ in 1 of last 10 · 2/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
+    "reasonLine": "Projects 0.8 3pm vs 3 line (needs +2.2) · 3+ in 1 of last 10 · 2/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.086,
@@ -69722,7 +69270,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.8 3pm vs 3 line (needs +2.2) · 3+ in 1 of last 10 · 2/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
+        "strengthReasons": "Projects 0.8 3pm vs 3 line (needs +2.2) · 3+ in 1 of last 10 · 2/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
       }
     },
     "adminNotes": [
@@ -69758,7 +69306,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       },
       {
         "type": "avg",
@@ -69942,7 +69490,7 @@
       "ast": 2.4,
       "threes": 0.4
     },
-    "reasonLine": "Projects 0.8 3pm vs 4 line (needs +3.2) · 4+ in 0 of last 10 · 0/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
+    "reasonLine": "Projects 0.8 3pm vs 4 line (needs +3.2) · 4+ in 0 of last 10 · 0/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "formGuardExcluded": true,
@@ -69950,7 +69498,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.8 3pm vs 4 line (needs +3.2) · 4+ in 0 of last 10 · 0/25 season · 31 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
+        "strengthReasons": "Projects 0.8 3pm vs 4 line (needs +3.2) · 4+ in 0 of last 10 · 0/25 season · 31 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0) · 0.03 3pm/min without Krejci (0.03 season)"
       }
     },
     "adminNotes": [
@@ -71626,16 +71174,16 @@
         "text": "Projects 3.2 reb vs 3 line (+0.2 above line) · 3+ in 9 of last 10 · 12/25 season · 29 min"
       },
       {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      },
-      {
         "type": "form",
         "text": "Hit this line in 9 of last 10"
       },
       {
         "type": "avg",
         "text": "Last 10: 3.5 reb avg (season 2.7)"
+      },
+      {
+        "type": "min",
+        "text": "Playing more: 28 min last 5 (25 season)"
       }
     ],
     "recentVsLine": [
@@ -71815,7 +71363,7 @@
       "ast": 2.4,
       "threes": 2.6
     },
-    "reasonLine": "Projects 3.2 reb vs 3 line (+0.2 above line) · 3+ in 9 of last 10 · 12/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 9 of last 10 · Last 10: 3.5 reb avg (season 2.7)",
+    "reasonLine": "Projects 3.2 reb vs 3 line (+0.2 above line) · 3+ in 9 of last 10 · 12/25 season · 29 min · Hit this line in 9 of last 10 · Last 10: 3.5 reb avg (season 2.7) · Playing more: 28 min last 5 (25 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.485,
@@ -71823,7 +71371,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 3.2 reb vs 3 line (+0.2 above line) · 3+ in 9 of last 10 · 12/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 9 of last 10 · Last 10: 3.5 reb avg (season 2.7)"
+        "strengthReasons": "Projects 3.2 reb vs 3 line (+0.2 above line) · 3+ in 9 of last 10 · 12/25 season · 29 min · Hit this line in 9 of last 10 · Last 10: 3.5 reb avg (season 2.7) · Playing more: 28 min last 5 (25 season)"
       }
     },
     "adminNotes": [
@@ -71858,10 +71406,6 @@
         "text": "Projects 3.2 reb vs 5 line (needs +1.8) · 5+ in 3 of last 10 · 4/25 season · 29 min"
       },
       {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      },
-      {
         "type": "min",
         "text": "Playing more: 28 min last 5 (25 season)"
       }
@@ -72043,7 +71587,7 @@
       "ast": 2.4,
       "threes": 2.6
     },
-    "reasonLine": "Projects 3.2 reb vs 5 line (needs +1.8) · 5+ in 3 of last 10 · 4/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Playing more: 28 min last 5 (25 season)",
+    "reasonLine": "Projects 3.2 reb vs 5 line (needs +1.8) · 5+ in 3 of last 10 · 4/25 season · 29 min · Playing more: 28 min last 5 (25 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.224,
@@ -72052,7 +71596,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 3.2 reb vs 5 line (needs +1.8) · 5+ in 3 of last 10 · 4/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Playing more: 28 min last 5 (25 season)"
+        "strengthReasons": "Projects 3.2 reb vs 5 line (needs +1.8) · 5+ in 3 of last 10 · 4/25 season · 29 min · Playing more: 28 min last 5 (25 season)"
       }
     },
     "adminNotes": [
@@ -72087,10 +71631,6 @@
         "text": "Projects 3.2 reb vs 7 line (needs +3.8) · 7+ in 0 of last 10 · 1/25 season · 29 min"
       },
       {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      },
-      {
         "type": "min",
         "text": "Playing more: 28 min last 5 (25 season)"
       }
@@ -72272,7 +71812,7 @@
       "ast": 2.4,
       "threes": 2.6
     },
-    "reasonLine": "Projects 3.2 reb vs 7 line (needs +3.8) · 7+ in 0 of last 10 · 1/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Playing more: 28 min last 5 (25 season)",
+    "reasonLine": "Projects 3.2 reb vs 7 line (needs +3.8) · 7+ in 0 of last 10 · 1/25 season · 29 min · Playing more: 28 min last 5 (25 season)",
     "absenceAdjusted": true,
     "withoutSampleGames": 7,
     "preAbsenceProbability": 0.093,
@@ -72281,7 +71821,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 3.2 reb vs 7 line (needs +3.8) · 7+ in 0 of last 10 · 1/25 season · 29 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Playing more: 28 min last 5 (25 season)"
+        "strengthReasons": "Projects 3.2 reb vs 7 line (needs +3.8) · 7+ in 0 of last 10 · 1/25 season · 29 min · Playing more: 28 min last 5 (25 season)"
       }
     },
     "adminNotes": [
@@ -74182,722 +73722,6 @@
     }
   },
   {
-    "id": "4703889-reb-3",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4703889",
-    "playerName": "Jayson Kent",
-    "headshotUrl": "headshots/4703889.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.324,
-    "modelProbability": 0.324,
-    "preBlendModelProbability": 0.324,
-    "probabilityMatchupShadow": 0.324,
-    "fairPrice": 3.09,
-    "takeAt": 3.34,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.3 reb vs 3 line (needs +1.7) · 3+ in 3 of last 10 · 3/14 season · 9 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      4,
-      1,
-      0,
-      2,
-      2,
-      3,
-      2,
-      1,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK",
-      "@MIL",
-      "@MIN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-28",
-      "2026-11-26",
-      "2026-11-24",
-      "2026-11-22",
-      "2026-11-20",
-      "2026-11-18"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 0,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 8,
-        "pts": 3,
-        "reb": 1,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 7,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 6,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "GSW",
-        "minutes": 15,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-26",
-        "opp": "SAS",
-        "minutes": 6,
-        "pts": 0,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "@PHI",
-        "minutes": 14,
-        "pts": 9,
-        "reb": 2,
-        "ast": 1,
-        "threes": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-22",
-        "opp": "@NYK",
-        "minutes": 3,
-        "pts": 0,
-        "reb": 1,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-20",
-        "opp": "@MIL",
-        "minutes": 17,
-        "pts": 2,
-        "reb": 1,
-        "ast": 2,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-18",
-        "opp": "@MIN",
-        "minutes": 27,
-        "pts": 8,
-        "reb": 3,
-        "ast": 0,
-        "threes": 2,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.361538461538462,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.384615384615385,
-      "reb": 1.6923076923076923,
-      "ast": 0.3076923076923077,
-      "threes": 1.1538461538461537
-    },
-    "lastFiveAvg": {
-      "pts": 4.6,
-      "reb": 2.4,
-      "ast": 0,
-      "threes": 1.4
-    },
-    "reasonLine": "Projects 1.3 reb vs 3 line (needs +1.7) · 3+ in 3 of last 10 · 3/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.3 reb vs 3 line (needs +1.7) · 3+ in 3 of last 10 · 3/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4703889-reb-5",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4703889",
-    "playerName": "Jayson Kent",
-    "headshotUrl": "headshots/4703889.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.109,
-    "modelProbability": 0.109,
-    "preBlendModelProbability": 0.109,
-    "probabilityMatchupShadow": 0.109,
-    "fairPrice": 9.17,
-    "takeAt": 9.9,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.3 reb vs 5 line (needs +3.7) · 5+ in 0 of last 10 · 0/14 season · 9 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      4,
-      1,
-      0,
-      2,
-      2,
-      3,
-      2,
-      1,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK",
-      "@MIL",
-      "@MIN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-28",
-      "2026-11-26",
-      "2026-11-24",
-      "2026-11-22",
-      "2026-11-20",
-      "2026-11-18"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 0,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 8,
-        "pts": 3,
-        "reb": 1,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 7,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 6,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "GSW",
-        "minutes": 15,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-26",
-        "opp": "SAS",
-        "minutes": 6,
-        "pts": 0,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "@PHI",
-        "minutes": 14,
-        "pts": 9,
-        "reb": 2,
-        "ast": 1,
-        "threes": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-22",
-        "opp": "@NYK",
-        "minutes": 3,
-        "pts": 0,
-        "reb": 1,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-20",
-        "opp": "@MIL",
-        "minutes": 17,
-        "pts": 2,
-        "reb": 1,
-        "ast": 2,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-18",
-        "opp": "@MIN",
-        "minutes": 27,
-        "pts": 8,
-        "reb": 3,
-        "ast": 0,
-        "threes": 2,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.361538461538462,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.384615384615385,
-      "reb": 1.6923076923076923,
-      "ast": 0.3076923076923077,
-      "threes": 1.1538461538461537
-    },
-    "lastFiveAvg": {
-      "pts": 4.6,
-      "reb": 2.4,
-      "ast": 0,
-      "threes": 1.4
-    },
-    "reasonLine": "Projects 1.3 reb vs 5 line (needs +3.7) · 5+ in 0 of last 10 · 0/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.3 reb vs 5 line (needs +3.7) · 5+ in 0 of last 10 · 0/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4703889-reb-7",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4703889",
-    "playerName": "Jayson Kent",
-    "headshotUrl": "headshots/4703889.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.067,
-    "modelProbability": 0.067,
-    "preBlendModelProbability": 0.067,
-    "probabilityMatchupShadow": 0.067,
-    "fairPrice": 14.93,
-    "takeAt": 16.12,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.3 reb vs 7 line (needs +5.7) · 7+ in 0 of last 10 · 0/14 season · 9 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      4,
-      1,
-      0,
-      2,
-      2,
-      3,
-      2,
-      1,
-      1,
-      3
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "GSW",
-      "SAS",
-      "@PHI",
-      "@NYK",
-      "@MIL",
-      "@MIN"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-28",
-      "2026-11-26",
-      "2026-11-24",
-      "2026-11-22",
-      "2026-11-20",
-      "2026-11-18"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 0,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 8,
-        "pts": 3,
-        "reb": 1,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 7,
-        "pts": 0,
-        "reb": 0,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 6,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "GSW",
-        "minutes": 15,
-        "pts": 3,
-        "reb": 2,
-        "ast": 0,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-26",
-        "opp": "SAS",
-        "minutes": 6,
-        "pts": 0,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "@PHI",
-        "minutes": 14,
-        "pts": 9,
-        "reb": 2,
-        "ast": 1,
-        "threes": 3,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-22",
-        "opp": "@NYK",
-        "minutes": 3,
-        "pts": 0,
-        "reb": 1,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-20",
-        "opp": "@MIL",
-        "minutes": 17,
-        "pts": 2,
-        "reb": 1,
-        "ast": 2,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-18",
-        "opp": "@MIN",
-        "minutes": 27,
-        "pts": 8,
-        "reb": 3,
-        "ast": 0,
-        "threes": 2,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 9.361538461538462,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.384615384615385,
-      "reb": 1.6923076923076923,
-      "ast": 0.3076923076923077,
-      "threes": 1.1538461538461537
-    },
-    "lastFiveAvg": {
-      "pts": 4.6,
-      "reb": 2.4,
-      "ast": 0,
-      "threes": 1.4
-    },
-    "reasonLine": "Projects 1.3 reb vs 7 line (needs +5.7) · 7+ in 0 of last 10 · 0/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.3 reb vs 7 line (needs +5.7) · 7+ in 0 of last 10 · 0/14 season · 9 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
     "id": "4703889-ast-3",
     "gameId": "401910116",
     "team": "Portland Trail Blazers",
@@ -76792,10 +75616,6 @@
         "text": "Projects 2.6 reb vs 3 line (needs +0.4) · 3+ in 6 of last 10 · 6/10 season · 32 min"
       },
       {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      },
-      {
         "type": "form",
         "text": "Hit this line in 6 of last 10"
       }
@@ -76977,7 +75797,7 @@
       "ast": 3,
       "threes": 1.8
     },
-    "reasonLine": "Projects 2.6 reb vs 3 line (needs +0.4) · 3+ in 6 of last 10 · 6/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 6 of last 10",
+    "reasonLine": "Projects 2.6 reb vs 3 line (needs +0.4) · 3+ in 6 of last 10 · 6/10 season · 32 min · Hit this line in 6 of last 10",
     "absenceAdjusted": true,
     "withoutSampleGames": 6,
     "preAbsenceProbability": 0.382,
@@ -76985,459 +75805,7 @@
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 2.6 reb vs 3 line (needs +0.4) · 3+ in 6 of last 10 · 6/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7) · Hit this line in 6 of last 10"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 8th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4279888-reb-5",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4279888",
-    "playerName": "Ja Morant",
-    "headshotUrl": "headshots/4279888.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.19,
-    "modelProbability": 0.19,
-    "preBlendModelProbability": 0.19,
-    "probabilityMatchupShadow": 0.19,
-    "fairPrice": 5.26,
-    "takeAt": 5.68,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "boards shared",
-      "before-the-news"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 2.6 reb vs 5 line (needs +2.4) · 5+ in 1 of last 10 · 1/10 season · 32 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      1,
-      3,
-      3,
-      1,
-      4,
-      3,
-      2,
-      0,
-      3,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "MIN",
-      "NOP",
-      "MEM",
-      "@LAL",
-      "@SAC",
-      "PHX"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-12-02T04:00:00.000+00:00",
-      "2026-11-29",
-      "2026-10-30",
-      "2026-10-28",
-      "2026-10-24",
-      "2026-10-22"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 39,
-        "pts": 20,
-        "reb": 1,
-        "ast": 7,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 32,
-        "pts": 12,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 33,
-        "pts": 26,
-        "reb": 3,
-        "ast": 1,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 1,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-02T04:00:00.000+00:00",
-        "opp": "MIN",
-        "minutes": 29,
-        "pts": 12,
-        "reb": 4,
-        "ast": 3,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "NOP",
-        "minutes": 28,
-        "pts": 24,
-        "reb": 3,
-        "ast": 10,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-10-30",
-        "opp": "MEM",
-        "minutes": 23,
-        "pts": 14,
-        "reb": 2,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-10-28",
-        "opp": "@LAL",
-        "minutes": 31,
-        "pts": 23,
-        "reb": 0,
-        "ast": 4,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-24",
-        "opp": "@SAC",
-        "minutes": 27,
-        "pts": 12,
-        "reb": 3,
-        "ast": 7,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-22",
-        "opp": "PHX",
-        "minutes": 23,
-        "pts": 14,
-        "reb": 5,
-        "ast": 8,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 31.76087148659387,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 17.1,
-      "reb": 2.5,
-      "ast": 4.7,
-      "threes": 1.7
-    },
-    "lastFiveAvg": {
-      "pts": 16.8,
-      "reb": 2.4,
-      "ast": 3,
-      "threes": 1.8
-    },
-    "reasonLine": "Projects 2.6 reb vs 5 line (needs +2.4) · 5+ in 1 of last 10 · 1/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 6,
-    "preAbsenceProbability": 0.184,
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 2.6 reb vs 5 line (needs +2.4) · 5+ in 1 of last 10 · 1/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 8th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4279888-reb-7",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4279888",
-    "playerName": "Ja Morant",
-    "headshotUrl": "headshots/4279888.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.079,
-    "modelProbability": 0.079,
-    "preBlendModelProbability": 0.079,
-    "probabilityMatchupShadow": 0.079,
-    "fairPrice": 12.66,
-    "takeAt": 13.67,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "boards shared",
-      "before-the-news"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 2.6 reb vs 7 line (needs +4.4) · 7+ in 0 of last 10 · 0/10 season · 32 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      1,
-      3,
-      3,
-      1,
-      4,
-      3,
-      2,
-      0,
-      3,
-      5
-    ],
-    "lastTenOpponentAbbrevs": [
-      "ATL",
-      "@DAL",
-      "MEM",
-      "UTA",
-      "MIN",
-      "NOP",
-      "MEM",
-      "@LAL",
-      "@SAC",
-      "PHX"
-    ],
-    "lastTenGameDates": [
-      "2026-12-13T03:00:00.000+00:00",
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-12-02T04:00:00.000+00:00",
-      "2026-11-29",
-      "2026-10-30",
-      "2026-10-28",
-      "2026-10-24",
-      "2026-10-22"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-13T03:00:00.000+00:00",
-        "opp": "ATL",
-        "minutes": 39,
-        "pts": 20,
-        "reb": 1,
-        "ast": 7,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 32,
-        "pts": 12,
-        "reb": 3,
-        "ast": 0,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 33,
-        "pts": 26,
-        "reb": 3,
-        "ast": 1,
-        "threes": 4,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 1,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-02T04:00:00.000+00:00",
-        "opp": "MIN",
-        "minutes": 29,
-        "pts": 12,
-        "reb": 4,
-        "ast": 3,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "NOP",
-        "minutes": 28,
-        "pts": 24,
-        "reb": 3,
-        "ast": 10,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-10-30",
-        "opp": "MEM",
-        "minutes": 23,
-        "pts": 14,
-        "reb": 2,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-10-28",
-        "opp": "@LAL",
-        "minutes": 31,
-        "pts": 23,
-        "reb": 0,
-        "ast": 4,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-24",
-        "opp": "@SAC",
-        "minutes": 27,
-        "pts": 12,
-        "reb": 3,
-        "ast": 7,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-22",
-        "opp": "PHX",
-        "minutes": 23,
-        "pts": 14,
-        "reb": 5,
-        "ast": 8,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 31.76087148659387,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 17.1,
-      "reb": 2.5,
-      "ast": 4.7,
-      "threes": 1.7
-    },
-    "lastFiveAvg": {
-      "pts": 16.8,
-      "reb": 2.4,
-      "ast": 3,
-      "threes": 1.8
-    },
-    "reasonLine": "Projects 2.6 reb vs 7 line (needs +4.4) · 7+ in 0 of last 10 · 0/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 6,
-    "preAbsenceProbability": 0.087,
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 2.6 reb vs 7 line (needs +4.4) · 7+ in 0 of last 10 · 0/10 season · 32 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
+        "strengthReasons": "Projects 2.6 reb vs 3 line (needs +0.4) · 3+ in 6 of last 10 · 6/10 season · 32 min · Hit this line in 6 of last 10"
       }
     },
     "adminNotes": [
@@ -80448,7 +78816,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       }
     ],
     "recentVsLine": [
@@ -80634,13 +79002,13 @@
       "ast": 0.4,
       "threes": 0
     },
-    "reasonLine": "Projects 0.0 3pm vs 1 line (needs +1.0) · 1+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0)",
+    "reasonLine": "Projects 0.0 3pm vs 1 line (needs +1.0) · 1+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0)",
     "formGuardExcluded": true,
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.0 3pm vs 1 line (needs +1.0) · 1+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "strengthReasons": "Projects 0.0 3pm vs 1 line (needs +1.0) · 1+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       }
     },
     "adminNotes": [
@@ -80673,7 +79041,7 @@
       },
       {
         "type": "matchup",
-        "text": "Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "text": "Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       }
     ],
     "recentVsLine": [
@@ -80859,929 +79227,17 @@
       "ast": 0.4,
       "threes": 0
     },
-    "reasonLine": "Projects 0.0 3pm vs 2 line (needs +2.0) · 2+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0)",
+    "reasonLine": "Projects 0.0 3pm vs 2 line (needs +2.0) · 2+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0)",
     "formGuardExcluded": true,
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 0.0 3pm vs 2 line (needs +2.0) · 2+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #10 in allowing 3s to centers (avg. 1.0)"
+        "strengthReasons": "Projects 0.0 3pm vs 2 line (needs +2.0) · 2+ in 0 of last 10 · 0/19 season · 17 min · Nuggets rank #9 in allowing 3s to centers (avg. 1.0)"
       }
     },
     "adminNotes": [
       "Pecking order: 9th shooter (Youngblood, Kent playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4706557-reb-3",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4706557",
-    "playerName": "Chris Youngblood",
-    "headshotUrl": "headshots/4706557.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.261,
-    "modelProbability": 0.261,
-    "preBlendModelProbability": 0.261,
-    "probabilityMatchupShadow": 0.261,
-    "fairPrice": 3.83,
-    "takeAt": 4.14,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.2 reb vs 3 line (needs +1.8) · 3+ in 1 of last 9 · 1/9 season · 14 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      2,
-      1,
-      4,
-      1,
-      0,
-      2,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@DAL",
-      "MEM",
-      "UTA",
-      "OKC",
-      "SAS",
-      "@LAL",
-      "@PHX",
-      "@DEN",
-      "@UTA"
-    ],
-    "lastTenGameDates": [
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-11",
-      "2026-11-08",
-      "2026-11-07",
-      "2026-11-05",
-      "2026-11-03",
-      "2026-10-31"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 8,
-        "pts": 5,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 8,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 2,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-11",
-        "opp": "OKC",
-        "minutes": 14,
-        "pts": 8,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-08",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 11,
-        "reb": 4,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-07",
-        "opp": "@LAL",
-        "minutes": 11,
-        "pts": 7,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-05",
-        "opp": "@PHX",
-        "minutes": 4,
-        "pts": 0,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-03",
-        "opp": "@DEN",
-        "minutes": 15,
-        "pts": 7,
-        "reb": 2,
-        "ast": 1,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-31",
-        "opp": "@UTA",
-        "minutes": 7,
-        "pts": 3,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.5,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.555555555555555,
-      "reb": 1.3333333333333333,
-      "ast": 0.6666666666666666,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.8,
-      "ast": 0.8,
-      "threes": 1
-    },
-    "reasonLine": "Projects 1.2 reb vs 3 line (needs +1.8) · 3+ in 1 of last 9 · 1/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.2 reb vs 3 line (needs +1.8) · 3+ in 1 of last 9 · 1/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4706557-reb-5",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4706557",
-    "playerName": "Chris Youngblood",
-    "headshotUrl": "headshots/4706557.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.127,
-    "modelProbability": 0.127,
-    "preBlendModelProbability": 0.127,
-    "probabilityMatchupShadow": 0.127,
-    "fairPrice": 7.87,
-    "takeAt": 8.5,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.2 reb vs 5 line (needs +3.8) · 5+ in 0 of last 9 · 0/9 season · 14 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      2,
-      1,
-      4,
-      1,
-      0,
-      2,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@DAL",
-      "MEM",
-      "UTA",
-      "OKC",
-      "SAS",
-      "@LAL",
-      "@PHX",
-      "@DEN",
-      "@UTA"
-    ],
-    "lastTenGameDates": [
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-11",
-      "2026-11-08",
-      "2026-11-07",
-      "2026-11-05",
-      "2026-11-03",
-      "2026-10-31"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 8,
-        "pts": 5,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 8,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 2,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-11",
-        "opp": "OKC",
-        "minutes": 14,
-        "pts": 8,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-08",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 11,
-        "reb": 4,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-07",
-        "opp": "@LAL",
-        "minutes": 11,
-        "pts": 7,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-05",
-        "opp": "@PHX",
-        "minutes": 4,
-        "pts": 0,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-03",
-        "opp": "@DEN",
-        "minutes": 15,
-        "pts": 7,
-        "reb": 2,
-        "ast": 1,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-31",
-        "opp": "@UTA",
-        "minutes": 7,
-        "pts": 3,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.5,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.555555555555555,
-      "reb": 1.3333333333333333,
-      "ast": 0.6666666666666666,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.8,
-      "ast": 0.8,
-      "threes": 1
-    },
-    "reasonLine": "Projects 1.2 reb vs 5 line (needs +3.8) · 5+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.2 reb vs 5 line (needs +3.8) · 5+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4706557-reb-7",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4706557",
-    "playerName": "Chris Youngblood",
-    "headshotUrl": "headshots/4706557.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.085,
-    "modelProbability": 0.085,
-    "preBlendModelProbability": 0.085,
-    "probabilityMatchupShadow": 0.085,
-    "fairPrice": 11.76,
-    "takeAt": 12.7,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.2 reb vs 7 line (needs +5.8) · 7+ in 0 of last 9 · 0/9 season · 14 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      2,
-      1,
-      4,
-      1,
-      0,
-      2,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@DAL",
-      "MEM",
-      "UTA",
-      "OKC",
-      "SAS",
-      "@LAL",
-      "@PHX",
-      "@DEN",
-      "@UTA"
-    ],
-    "lastTenGameDates": [
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-11",
-      "2026-11-08",
-      "2026-11-07",
-      "2026-11-05",
-      "2026-11-03",
-      "2026-10-31"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 8,
-        "pts": 5,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 8,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 2,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-11",
-        "opp": "OKC",
-        "minutes": 14,
-        "pts": 8,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-08",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 11,
-        "reb": 4,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-07",
-        "opp": "@LAL",
-        "minutes": 11,
-        "pts": 7,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-05",
-        "opp": "@PHX",
-        "minutes": 4,
-        "pts": 0,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-03",
-        "opp": "@DEN",
-        "minutes": 15,
-        "pts": 7,
-        "reb": 2,
-        "ast": 1,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-31",
-        "opp": "@UTA",
-        "minutes": 7,
-        "pts": 3,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.5,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.555555555555555,
-      "reb": 1.3333333333333333,
-      "ast": 0.6666666666666666,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.8,
-      "ast": 0.8,
-      "threes": 1
-    },
-    "reasonLine": "Projects 1.2 reb vs 7 line (needs +5.8) · 7+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.2 reb vs 7 line (needs +5.8) · 7+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th rebounder (Clingan, Williams playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4706557-reb-10",
-    "gameId": "401910116",
-    "team": "Portland Trail Blazers",
-    "opponent": "Denver Nuggets",
-    "playerId": "4706557",
-    "playerName": "Chris Youngblood",
-    "headshotUrl": "headshots/4706557.png",
-    "market": "reb",
-    "line": 10,
-    "probability": 0.044,
-    "modelProbability": 0.044,
-    "preBlendModelProbability": 0.054,
-    "probabilityMatchupShadow": 0.054,
-    "fairPrice": 22.73,
-    "takeAt": 24.55,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "boards shared"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.2 reb vs 10 line (needs +8.8) · 10+ in 0 of last 9 · 0/9 season · 14 min"
-      },
-      {
-        "type": "matchup",
-        "text": "Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      2,
-      1,
-      4,
-      1,
-      0,
-      2,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "@DAL",
-      "MEM",
-      "UTA",
-      "OKC",
-      "SAS",
-      "@LAL",
-      "@PHX",
-      "@DEN",
-      "@UTA"
-    ],
-    "lastTenGameDates": [
-      "2026-12-11T01:00:00.000+00:00",
-      "2026-12-06T03:00:00.000+00:00",
-      "2026-12-04T03:00:00.000+00:00",
-      "2026-11-11",
-      "2026-11-08",
-      "2026-11-07",
-      "2026-11-05",
-      "2026-11-03",
-      "2026-10-31"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-11T01:00:00.000+00:00",
-        "opp": "@DAL",
-        "minutes": 14,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-06T03:00:00.000+00:00",
-        "opp": "MEM",
-        "minutes": 8,
-        "pts": 5,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-04T03:00:00.000+00:00",
-        "opp": "UTA",
-        "minutes": 8,
-        "pts": 0,
-        "reb": 2,
-        "ast": 0,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 2,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-11",
-        "opp": "OKC",
-        "minutes": 14,
-        "pts": 8,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-08",
-        "opp": "SAS",
-        "minutes": 30,
-        "pts": 11,
-        "reb": 4,
-        "ast": 4,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-07",
-        "opp": "@LAL",
-        "minutes": 11,
-        "pts": 7,
-        "reb": 1,
-        "ast": 0,
-        "threes": 2,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-05",
-        "opp": "@PHX",
-        "minutes": 4,
-        "pts": 0,
-        "reb": 0,
-        "ast": 1,
-        "threes": 0,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-03",
-        "opp": "@DEN",
-        "minutes": 15,
-        "pts": 7,
-        "reb": 2,
-        "ast": 1,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-10-31",
-        "opp": "@UTA",
-        "minutes": 7,
-        "pts": 3,
-        "reb": 0,
-        "ast": 0,
-        "threes": 1,
-        "q1Pts": 0,
-        "q1Reb": 0,
-        "q1Ast": 0,
-        "isHome": false
-      }
-    ],
-    "questionable": false,
-    "boardsShared": true,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 13.5,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 4.555555555555555,
-      "reb": 1.3333333333333333,
-      "ast": 0.6666666666666666,
-      "threes": 1
-    },
-    "lastFiveAvg": {
-      "pts": 4.8,
-      "reb": 1.8,
-      "ast": 0.8,
-      "threes": 1
-    },
-    "reasonLine": "Projects 1.2 reb vs 10 line (needs +8.8) · 10+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)",
-    "formGuardExcluded": true,
-    "negativeRuleExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.2 reb vs 10 line (needs +8.8) · 10+ in 0 of last 9 · 0/9 season · 14 min · Nuggets rank #10 in allowing reb to guards (avg. 4.7)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 7th rebounder (Clingan, Williams playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
@@ -99140,7 +96596,7 @@
       },
       {
         "type": "rank",
-        "text": "Averages 25.6 pts, 5th of 269 guards"
+        "text": "Averages 25.6 pts, 6th of 269 guards"
       }
     ],
     "recentVsLine": [
@@ -99320,12 +96776,12 @@
       "ast": 4.8,
       "threes": 2.8
     },
-    "reasonLine": "Projects 24.3 pts vs 5 line (+19.3 above line) · 5+ in 10 of last 10 · 22/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards",
+    "reasonLine": "Projects 24.3 pts vs 5 line (+19.3 above line) · 5+ in 10 of last 10 · 22/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards",
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 24.3 pts vs 5 line (+19.3 above line) · 5+ in 10 of last 10 · 22/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards"
+        "strengthReasons": "Projects 24.3 pts vs 5 line (+19.3 above line) · 5+ in 10 of last 10 · 22/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards"
       }
     },
     "adminNotes": [
@@ -99368,7 +96824,7 @@
       },
       {
         "type": "rank",
-        "text": "Averages 25.6 pts, 5th of 269 guards"
+        "text": "Averages 25.6 pts, 6th of 269 guards"
       }
     ],
     "recentVsLine": [
@@ -99548,12 +97004,12 @@
       "ast": 4.8,
       "threes": 2.8
     },
-    "reasonLine": "Projects 24.3 pts vs 10 line (+14.3 above line) · 10+ in 10 of last 10 · 21/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards",
+    "reasonLine": "Projects 24.3 pts vs 10 line (+14.3 above line) · 10+ in 10 of last 10 · 21/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards",
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 24.3 pts vs 10 line (+14.3 above line) · 10+ in 10 of last 10 · 21/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards"
+        "strengthReasons": "Projects 24.3 pts vs 10 line (+14.3 above line) · 10+ in 10 of last 10 · 21/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards"
       }
     },
     "adminNotes": [
@@ -100050,7 +97506,7 @@
       },
       {
         "type": "rank",
-        "text": "Averages 25.6 pts, 5th of 269 guards"
+        "text": "Averages 25.6 pts, 6th of 269 guards"
       }
     ],
     "recentVsLine": [
@@ -100230,12 +97686,12 @@
       "ast": 4.8,
       "threes": 2.8
     },
-    "reasonLine": "Projects 24.3 pts vs 25 line (needs +0.7) · 25+ in 4 of last 10 · 10/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards",
+    "reasonLine": "Projects 24.3 pts vs 25 line (needs +0.7) · 25+ in 4 of last 10 · 10/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards",
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "Projects 24.3 pts vs 25 line (needs +0.7) · 25+ in 4 of last 10 · 10/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 5th of 269 guards"
+        "strengthReasons": "Projects 24.3 pts vs 25 line (needs +0.7) · 25+ in 4 of last 10 · 10/22 season · 35 min · Jones out → Murray 3.9 3pm in 11 games without him (vs 2.4 avg), 36 min · Last 10: 25.6 pts avg (season 25.9) · Averages 25.6 pts, 6th of 269 guards"
       }
     },
     "adminNotes": [
@@ -101857,7 +99313,7 @@
       },
       {
         "type": "rank",
-        "text": "Averages 25.6 pts, 5th of 269 guards"
+        "text": "Averages 25.6 pts, 6th of 269 guards"
       }
     ],
     "recentVsLine": [
@@ -102037,13 +99493,13 @@
       "ast": 4.8,
       "threes": 2.8
     },
-    "reasonLine": "dd line 1 · 1+ in 0 of last 10 · 0/22 season · 35 min · Averages 25.6 pts, 5th of 269 guards",
+    "reasonLine": "dd line 1 · 1+ in 0 of last 10 · 0/22 season · 35 min · Averages 25.6 pts, 6th of 269 guards",
     "formGuardExcluded": true,
     "questionableUsageBlocked": false,
     "signals": {
       "context": {
         "angleStrength": "0",
-        "strengthReasons": "dd line 1 · 1+ in 0 of last 10 · 0/22 season · 35 min · Averages 25.6 pts, 5th of 269 guards"
+        "strengthReasons": "dd line 1 · 1+ in 0 of last 10 · 0/22 season · 35 min · Averages 25.6 pts, 6th of 269 guards"
       }
     },
     "adminNotes": [
