@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T03:30:57.454Z",
+  "updatedAt": "2026-12-15T05:05:16.775Z",
   "graderVersion": "2026-12-15-q1-untrusted-void",
   "notBuiltBySlate": [
     {
@@ -5389,13 +5389,13 @@
   ],
   "official": {
     "record": {
-      "won": 14,
-      "lost": 35,
+      "won": 16,
+      "lost": 37,
       "void": 2,
-      "staked": 40.45,
-      "profit": 35.62,
-      "roi": 0.8805933250927069,
-      "bets": 51
+      "staked": 42.55,
+      "profit": 36.45,
+      "roi": 0.8566392479435959,
+      "bets": 55
     },
     "byBetType": {
       "Main Play": {
@@ -5408,13 +5408,13 @@
         "bets": 28
       },
       "Best Double Up": {
-        "won": 2,
+        "won": 3,
         "lost": 4,
         "void": 0,
-        "staked": 6,
-        "profit": -1.9,
-        "roi": -0.31666666666666665,
-        "bets": 6
+        "staked": 7,
+        "profit": -0.9,
+        "roi": -0.1285714285714286,
+        "bets": 7
       },
       "Booster": {
         "won": 0,
@@ -5444,22 +5444,22 @@
         "bets": 2
       },
       "Cross-Game SGM (retired)": {
-        "won": 3,
-        "lost": 4,
+        "won": 4,
+        "lost": 5,
         "void": 0,
-        "staked": 3.5,
-        "profit": -1.48,
-        "roi": -0.4228571428571429,
-        "bets": 7
+        "staked": 4.5,
+        "profit": -1.55,
+        "roi": -0.34444444444444444,
+        "bets": 9
       },
       "Longshot": {
         "won": 0,
-        "lost": 3,
+        "lost": 4,
         "void": 0,
-        "staked": 0.25,
-        "profit": -0.25,
+        "staked": 0.35,
+        "profit": -0.35,
         "roi": -1,
-        "bets": 3
+        "bets": 4
       }
     },
     "last14d": [
@@ -5489,9 +5489,9 @@
             "legIds": [
               "3202-pts-20"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "won",
+            "profitUnits": 1,
+            "stakeUnits": 1,
             "publishedCombinedPrice": 2,
             "cardTier": "radiant"
           },
@@ -5503,9 +5503,9 @@
             "legIds": [
               "4432822-pts-17"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "lost",
+            "profitUnits": -0.1,
+            "stakeUnits": 0.1,
             "publishedCombinedPrice": 10
           },
           {
@@ -5533,9 +5533,9 @@
               "4397189-pts-10",
               "4278053-pts-12"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "lost",
+            "profitUnits": -0.5,
+            "stakeUnits": 0.5,
             "publishedCombinedPrice": 2.18,
             "cardTier": "bronze"
           },
@@ -5549,9 +5549,9 @@
               "3202-pts-15",
               "3934719-pts-14"
             ],
-            "result": "pending",
-            "profitUnits": null,
-            "stakeUnits": 0,
+            "result": "won",
+            "profitUnits": 0.43000000000000005,
+            "stakeUnits": 0.5,
             "publishedCombinedPrice": 1.86
           }
         ]
@@ -6870,9 +6870,9 @@
         "legIds": [
           "3202-pts-20"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "won",
+        "profitUnits": 1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 2,
         "cardTier": "radiant"
       },
@@ -6884,9 +6884,9 @@
         "legIds": [
           "4432822-pts-17"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.1,
+        "stakeUnits": 0.1,
         "publishedCombinedPrice": 10
       },
       {
@@ -6914,9 +6914,9 @@
           "4397189-pts-10",
           "4278053-pts-12"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -0.5,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 2.18,
         "cardTier": "bronze"
       },
@@ -6930,9 +6930,9 @@
           "3202-pts-15",
           "3934719-pts-14"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "won",
+        "profitUnits": 0.43000000000000005,
+        "stakeUnits": 0.5,
         "publishedCombinedPrice": 1.86
       }
     ],
@@ -8509,8 +8509,8 @@
         "playerName": "Matas Buzelis",
         "market": "pts",
         "line": 15,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 12,
         "probability": 0.606,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.56,
@@ -8580,8 +8580,8 @@
         "playerName": "Kevin Durant",
         "market": "pts",
         "line": 20,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 27,
         "probability": 0.653,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 2,
@@ -8601,8 +8601,8 @@
         "playerName": "Isaac Okoro",
         "market": "pts",
         "line": 17,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 12,
         "probability": 0.203,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 10,
@@ -8683,8 +8683,8 @@
         "playerName": "Jalen Smith",
         "market": "pts",
         "line": 10,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 4,
         "probability": 0.869,
         "bestBookie": "TAB",
         "bestPrice": 1.5,
@@ -8705,8 +8705,8 @@
         "playerName": "Davion Mitchell",
         "market": "pts",
         "line": 12,
-        "result": "pending",
-        "actualValue": null,
+        "result": "lost",
+        "actualValue": 10,
         "probability": 0.744,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.56,
@@ -8726,8 +8726,8 @@
         "playerName": "Kevin Durant",
         "market": "pts",
         "line": 15,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 27,
         "probability": 0.8,
         "bestBookie": "PointsBet (AU)",
         "bestPrice": 1.29,
@@ -8746,8 +8746,8 @@
         "playerName": "OG Anunoby",
         "market": "pts",
         "line": 14,
-        "result": "pending",
-        "actualValue": null,
+        "result": "won",
+        "actualValue": 17,
         "probability": 0.736,
         "bestBookie": "TABtouch",
         "bestPrice": 1.57,
@@ -8764,16 +8764,16 @@
   },
   "valueLegs": {
     "record": {
-      "won": 26,
-      "lost": 45,
+      "won": 27,
+      "lost": 46,
       "void": 0,
-      "staked": 71,
-      "profit": 3.97,
-      "roi": 0.055915492957746483,
-      "legs": 71,
-      "hitRate": 0.36619718309859156,
-      "avgPrice": 3.4860563380281695,
-      "beatMarket": 0.027500302434898927
+      "staked": 72.1,
+      "profit": 4.87,
+      "roi": 0.06754507628294036,
+      "legs": 73,
+      "hitRate": 0.3698630136986301,
+      "avgPrice": 3.554931506849315,
+      "beatMarket": 0.03222632154627153
     },
     "byMarket": {
       "reb": {
@@ -8795,13 +8795,13 @@
         "legs": 8
       },
       "pts": {
-        "won": 8,
-        "lost": 20,
+        "won": 9,
+        "lost": 21,
         "void": 0,
-        "staked": 28,
-        "profit": -10.01,
-        "roi": -0.3575,
-        "legs": 28
+        "staked": 29.1,
+        "profit": -9.11,
+        "roi": -0.3130584192439862,
+        "legs": 30
       },
       "3pm": {
         "won": 1,
@@ -8815,13 +8815,13 @@
     },
     "byEdgeBand": {
       "15%+": {
-        "won": 13,
-        "lost": 38,
+        "won": 14,
+        "lost": 39,
         "void": 0,
-        "staked": 51,
-        "profit": -7,
-        "roi": -0.13725490196078433,
-        "legs": 51
+        "staked": 52.1,
+        "profit": -6.1,
+        "roi": -0.11708253358925143,
+        "legs": 53
       },
       "10–15%": {
         "won": 8,
@@ -8853,13 +8853,13 @@
     },
     "byAngle": {
       "Other": {
-        "won": 6,
-        "lost": 10,
+        "won": 7,
+        "lost": 11,
         "void": 0,
-        "staked": 16,
-        "profit": 0.98,
-        "roi": 0.06125,
-        "legs": 16
+        "staked": 17.1,
+        "profit": 1.88,
+        "roi": 0.10994152046783624,
+        "legs": 18
       },
       "R2": {
         "won": 11,
@@ -8937,21 +8937,21 @@
       },
       "$5+": {
         "won": 1,
-        "lost": 11,
+        "lost": 12,
         "void": 0,
-        "staked": 12,
-        "profit": -6,
-        "roi": -0.5,
-        "legs": 12
+        "staked": 12.1,
+        "profit": -6.1,
+        "roi": -0.5041322314049587,
+        "legs": 13
       },
       "$2–3": {
-        "won": 9,
+        "won": 10,
         "lost": 13,
         "void": 0,
-        "staked": 22,
-        "profit": -1.6,
-        "roi": -0.07272727272727274,
-        "legs": 22
+        "staked": 23,
+        "profit": -0.6,
+        "roi": -0.02608695652173913,
+        "legs": 23
       },
       "$1.50–2": {
         "won": 7,
@@ -10022,6 +10022,34 @@
         "edgeVsFair": 0.25,
         "probability": 0.609,
         "stakeUnits": 1
+      },
+      {
+        "id": "3202-pts-20",
+        "slateDate": "2026-12-15",
+        "playerName": "Kevin Durant",
+        "market": "pts",
+        "line": 20,
+        "result": "won",
+        "price": 2,
+        "bookie": "PointsBet",
+        "fairPrice": 1.53,
+        "edgeVsFair": 0.30718954248366015,
+        "probability": 0.653,
+        "stakeUnits": 1
+      },
+      {
+        "id": "4432822-pts-17",
+        "slateDate": "2026-12-15",
+        "playerName": "Isaac Okoro",
+        "market": "pts",
+        "line": 17,
+        "result": "lost",
+        "price": 10,
+        "bookie": "PointsBet",
+        "fairPrice": 4.93,
+        "edgeVsFair": 1.028397565922921,
+        "probability": 0.203,
+        "stakeUnits": 0.1
       }
     ]
   },
@@ -10036,32 +10064,32 @@
       {
         "range": "60-70%",
         "expected": 0.6499999999999999,
-        "actual": 0.6777777777777778,
-        "count": 1260
+        "actual": 0.6774960380348652,
+        "count": 1262
       },
       {
         "range": "70-80%",
         "expected": 0.75,
-        "actual": 0.7688741721854304,
-        "count": 1510
+        "actual": 0.7685185185185185,
+        "count": 1512
       },
       {
         "range": "80-90%",
         "expected": 0.8500000000000001,
-        "actual": 0.8672955974842768,
-        "count": 1590
+        "actual": 0.8668341708542714,
+        "count": 1592
       }
     ],
-    "brierLive": 0.160701884411827,
+    "brierLive": 0.1607598851036818,
     "brierShadow": 0.16348364890237962,
     "tagHitRates": {
       "Projected starter": {
-        "hits": 4873,
-        "total": 10658
+        "hits": 4876,
+        "total": 10665
       },
       "High probability": {
-        "hits": 2901,
-        "total": 3462
+        "hits": 2902,
+        "total": 3465
       },
       "boards shared": {
         "hits": 1152,
@@ -10072,12 +10100,12 @@
         "total": 565
       },
       "Bookie disagreement": {
-        "hits": 3114,
-        "total": 5795
+        "hits": 3116,
+        "total": 5800
       },
       "Check prices": {
         "hits": 61,
-        "total": 619
+        "total": 620
       },
       "playbook:R4": {
         "hits": 30,
@@ -10088,12 +10116,12 @@
         "total": 777
       },
       "Value": {
-        "hits": 578,
-        "total": 1949
+        "hits": 579,
+        "total": 1953
       },
       "playbook:R3": {
         "hits": 405,
-        "total": 862
+        "total": 864
       },
       "Check news": {
         "hits": 405,
@@ -10108,12 +10136,12 @@
         "total": 87
       },
       "R1-rate": {
-        "hits": 181,
-        "total": 370
+        "hits": 183,
+        "total": 372
       },
       "before-the-news": {
-        "hits": 1031,
-        "total": 2366
+        "hits": 1034,
+        "total": 2371
       },
       "former_team": {
         "hits": 90,
@@ -10125,7 +10153,7 @@
       },
       "breaking-angle": {
         "hits": 279,
-        "total": 632
+        "total": 634
       },
       "playbook:R6": {
         "hits": 53,
@@ -10140,8 +10168,8 @@
         "total": 40
       },
       "Starter replaced": {
-        "hits": 88,
-        "total": 353
+        "hits": 89,
+        "total": 356
       },
       "playbook:R7": {
         "hits": 1,
@@ -311147,8 +311175,8 @@
       "gameId": "401910108",
       "market": "pts",
       "line": 15,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 12,
       "probability": 0.606,
       "fairPrice": 1.65,
       "bestPrice": 1.54,
@@ -311168,8 +311196,8 @@
       "gameId": "401910108",
       "market": "pts",
       "line": 10,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 4,
       "probability": 0.869,
       "fairPrice": 1.15,
       "bestPrice": 1.4,
@@ -311191,8 +311219,8 @@
       "gameId": "401910111",
       "market": "pts",
       "line": 15,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 27,
       "probability": 0.8,
       "fairPrice": 1.25,
       "bestPrice": 1.28,
@@ -311212,8 +311240,8 @@
       "gameId": "401910111",
       "market": "pts",
       "line": 20,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 27,
       "probability": 0.653,
       "fairPrice": 1.53,
       "bestPrice": 2,
@@ -311318,8 +311346,8 @@
       "gameId": "401910108",
       "market": "pts",
       "line": 17,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 12,
       "probability": 0.203,
       "fairPrice": 4.93,
       "bestPrice": 10,
@@ -311372,8 +311400,8 @@
       "gameId": "401910108",
       "market": "pts",
       "line": 12,
-      "result": "pending",
-      "actualValue": null,
+      "result": "lost",
+      "actualValue": 10,
       "probability": 0.744,
       "fairPrice": 1.34,
       "bestPrice": 1.56,
@@ -311394,8 +311422,8 @@
       "gameId": "401910111",
       "market": "pts",
       "line": 14,
-      "result": "pending",
-      "actualValue": null,
+      "result": "won",
+      "actualValue": 17,
       "probability": 0.736,
       "fairPrice": 1.36,
       "bestPrice": 1.45,
@@ -312941,9 +312969,9 @@
           "4711294-pts-14",
           "4278053-pts-12"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 2.2,
         "style": "value",
         "cardTier": "bronze"
@@ -312959,9 +312987,9 @@
           "4066261-3pm-2",
           "4711294-pts-15"
         ],
-        "result": "pending",
-        "profitUnits": null,
-        "stakeUnits": 0,
+        "result": "lost",
+        "profitUnits": -1,
+        "stakeUnits": 1,
         "publishedCombinedPrice": 10.63,
         "style": "value",
         "cardTier": "bronze"
@@ -337548,9 +337576,9 @@
       },
       {
         "betType": "Best Double Up",
-        "bets": 4,
-        "beatClosePct": 0.5,
-        "avgClv": 0.010178373641180266
+        "bets": 5,
+        "beatClosePct": 0.6,
+        "avgClv": 0.03209479472132746
       },
       {
         "betType": "Booster",
@@ -337572,9 +337600,9 @@
       },
       {
         "betType": "Cross-Game SGM Multi",
-        "bets": 5,
-        "beatClosePct": 0.6,
-        "avgClv": 0.03574002088565327
+        "bets": 7,
+        "beatClosePct": 0.5714285714285714,
+        "avgClv": 0.03279250886505501
       }
     ],
     "byMarket": [
