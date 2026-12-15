@@ -1,35 +1,26 @@
 {
-  "lastUpdated": "2026-12-15T11:15:18.734Z",
-  "oddsLastPulled": "2026-12-15T08:05:47.373Z",
+  "lastUpdated": "2026-12-15T11:34:29.051Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 2,
-  "smallSlate": true,
-  "injuryImpactLog": [
-    "Bryce Hopkins (Denver Nuggets): injured player not meaningful rotation",
-    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
-    "Jrue Holiday (Portland Trail Blazers): no redistribution reasons on slate legs"
-  ],
-  "modelSanityChecked": 38,
-  "modelSanityFailures": 8,
-  "formGuardExcludedCount": 253,
-  "gameOddsPriceAge": {
-    "401910115": "Prices from 7:05 pm",
-    "401910116": "Prices from 7:05 pm"
-  },
-  "slateTipDate": "2026-12-16",
   "whatChanged": [
     "De'Aaron Fox out → Dylan Harper +5.6 pts",
     "Keldon Johnson out → Victor Wembanyama +4.4 pts",
     "Spencer Jones out → Trevon Brazile boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_06_00AM.pdf",
+  "oddsLastPulled": "2026-12-15T08:05:47.373Z",
+  "slateSize": 2,
+  "gameOddsPriceAge": {
+    "401910115": "Prices from 7:05 pm",
+    "401910116": "Prices from 7:05 pm"
+  },
+  "slateTipDate": "2026-12-16",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_06_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_06_00AM.pdf",
-    "reportTime": "2026-12-15T11:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_06_30AM.pdf",
+    "reportTime": "2026-12-15T11:30:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 15
   },
@@ -63,12 +54,9 @@
       "priced": 10
     }
   },
-  "gateViolations": [
-    "Best Multi: Nikola Jokic edge miss at Sportsbet"
-  ],
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-15T11:15:18.807Z",
+    "ranAt": "2026-12-15T11:35:07.128Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
