@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-15T07:34:23.850Z",
+  "lastUpdated": "2026-12-15T08:06:29.251Z",
+  "oddsLastPulled": "2026-12-15T08:05:47.373Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 2,
   "smallSlate": true,
@@ -14,10 +15,10 @@
   ],
   "modelSanityChecked": 38,
   "modelSanityFailures": 8,
-  "formGuardExcludedCount": 123,
+  "formGuardExcludedCount": 253,
   "gameOddsPriceAge": {
-    "401910115": "Prices from 4:33 pm",
-    "401910116": "Prices from 4:33 pm"
+    "401910115": "Prices from 7:05 pm",
+    "401910116": "Prices from 7:05 pm"
   },
   "slateTipDate": "2026-12-16",
   "whatChanged": [
@@ -25,46 +26,52 @@
     "Keldon Johnson out → Victor Wembanyama +4.4 pts",
     "Spencer Jones out → Trevon Brazile boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_02_30AM.pdf",
-    "reportTime": "2026-12-15T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00AM.pdf",
+    "reportTime": "2026-12-15T08:00:00.000Z",
     "rowsParsed": 17,
     "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 137,
-      "priced": 0
+      "total": 421,
+      "priced": 382
     },
     "reb": {
-      "total": 118,
-      "priced": 0
+      "total": 223,
+      "priced": 163
+    },
+    "ast": {
+      "total": 158,
+      "priced": 130
     },
     "3pm": {
-      "total": 113,
-      "priced": 0
+      "total": 129,
+      "priced": 99
     },
     "q1reb": {
       "total": 6,
       "priced": 0
     },
     "dd": {
-      "total": 13,
-      "priced": 0
-    },
-    "ast": {
-      "total": 66,
-      "priced": 0
+      "total": 23,
+      "priced": 23
     },
     "td": {
-      "total": 4,
-      "priced": 0
+      "total": 10,
+      "priced": 10
     }
   },
+  "gateViolations": [
+    "Best Multi: Nikola Jokic edge miss at Sportsbet"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-15T07:34:23.889Z",
+    "ranAt": "2026-12-15T08:06:29.301Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -102,7 +109,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-15T08:05:47.373Z",
+    "publishedAt": "2026-12-15T08:05:47.373Z",
+    "slateDate": "2026-12-16",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:05pm",
   "injuriesAtTip": []
 }

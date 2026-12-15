@@ -1,25 +1,60 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4066328-reb-8",
+        "4576087-pts-11",
+        "3138196-pts-12"
+      ],
+      "combinedProbability": 0.14331400000000002,
+      "combinedFairPrice": 6.98,
+      "combinedTakeAt": 7.54,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 6.12,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 6.12,
+      "bookieTotals": {
+        "Sportsbet": 6.12,
+        "Unibet": 5.53
+      },
+      "summary": "0 angle + 3 value @ Sportsbet · includes SGM - bookie price may be lower",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
+      "legs": [
+        "4431767-pts-12"
+      ],
+      "combinedProbability": 0.552,
+      "combinedFairPrice": 1.81,
+      "combinedTakeAt": 1.95,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 1.87,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 1.87,
+      "bookieTotals": {
+        "Sportsbet": 1.84,
+        "TABtouch": 1.83,
+        "Ladbrokes": 1.85,
+        "Neds": 1.85,
+        "PointsBet": 1.87,
+        "Unibet": 1.81,
+        "Betr": 1.8,
+        "Picklebet": 1.82,
+        "Bet Right": 1.82
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 2 games, 0 built)"
+      "reason": "Booster not built: no bookie with 1+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, PointsBet, Betr, Dabble, TAB). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
     },
     {
       "type": "longshot",
@@ -27,9 +62,18 @@
       "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
     },
     {
+      "type": "boostSgm",
+      "label": "Best Multi",
+      "reason": "Gate: Nikola Jokic edge miss at Sportsbet (legs: Toumani Camara Over 14.5 pts, Nikola Jokic Over 24.5 pts)",
+      "players": [
+        "Toumani Camara",
+        "Nikola Jokic"
+      ]
+    },
+    {
       "type": "q1Multi",
       "label": "Best Q1 Play",
-      "reason": "Only 1 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6)"
+      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6)"
     }
   ]
 }
