@@ -1,0 +1,115 @@
+{
+  "lastUpdated": "2026-12-16T13:05:03.206Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 3,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 62,
+  "modelSanityFailures": 18,
+  "formGuardExcludedCount": 216,
+  "gameOddsPriceAge": {
+    "401910130": "Prices from 4:33 pm",
+    "401910131": "Prices from 4:33 pm",
+    "401910132": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-18",
+  "whatChanged": [
+    "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
+    "P.J. Washington out → Cooper Flagg +2.4 pts",
+    "CJ McCollum out → Luguentz Dort boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_08_00AM.pdf",
+    "reportTime": "2026-12-16T13:00:00.000Z",
+    "rowsParsed": 111,
+    "rowsMatchedToSlate": 9
+  },
+  "pricedLegCounts": {
+    "reb": {
+      "total": 170,
+      "priced": 0
+    },
+    "pts": {
+      "total": 220,
+      "priced": 0
+    },
+    "ast": {
+      "total": 115,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 165,
+      "priced": 0
+    },
+    "dd": {
+      "total": 22,
+      "priced": 0
+    },
+    "td": {
+      "total": 4,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 11,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 6,
+      "priced": 0
+    },
+    "q1ast": {
+      "total": 3,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-16T13:05:03.260Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=5.1 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

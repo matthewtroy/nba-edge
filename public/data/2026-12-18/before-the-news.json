@@ -1,0 +1,194 @@
+[
+  {
+    "playerId": "4396993",
+    "playerName": "Tyrese Haliburton",
+    "teamId": "11",
+    "teamName": "Indiana Pacers",
+    "reasons": [
+      "questionable",
+      "b2b-rest"
+    ],
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4395712",
+        "playerName": "Andrew Nembhard",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "Haliburton out → Nembhard 8.2 ast in 15 games without him (vs 5.3 avg), 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "teamId": "11",
+    "teamName": "Indiana Pacers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3149673",
+        "playerName": "Pascal Siakam",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Nembhard sits: Pascal Siakam 22.4 pts/game, 32 min"
+      },
+      {
+        "playerId": "4396993",
+        "playerName": "Tyrese Haliburton",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Nembhard sits: Tyrese Haliburton 20.9 pts/game, 28 min"
+      },
+      {
+        "playerId": "3133603",
+        "playerName": "Kelly Oubre Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Nembhard sits: Kelly Oubre Jr. 12.7 pts/game, 26 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3149673",
+    "playerName": "Pascal Siakam",
+    "teamId": "11",
+    "teamName": "Indiana Pacers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4396993",
+        "playerName": "Tyrese Haliburton",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Siakam sits: Tyrese Haliburton 20.9 pts/game, 28 min"
+      },
+      {
+        "playerId": "4395712",
+        "playerName": "Andrew Nembhard",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Siakam sits: Andrew Nembhard 13.5 pts/game, 32 min"
+      },
+      {
+        "playerId": "3133603",
+        "playerName": "Kelly Oubre Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Siakam sits: Kelly Oubre Jr. 12.7 pts/game, 26 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5041939",
+    "playerName": "Cooper Flagg",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "6442",
+        "playerName": "Kyrie Irving",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Flagg sits: Kyrie Irving 20.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.29,
+        "evidence": "If Flagg sits: Daniel Gafford 10.3 pts/game, 24 min"
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.31,
+        "evidence": "If Flagg sits: Naji Marshall 9.6 pts/game, 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6442",
+    "playerName": "Kyrie Irving",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable",
+      "b2b-rest"
+    ],
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3138160",
+        "playerName": "Caleb Martin",
+        "rung": "pts 5+",
+        "fair": 1.23,
+        "evidence": "Irving out → Martin 1.5 3pm in 4 games without him (vs 1.2 avg), 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6442",
+        "playerName": "Kyrie Irving",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Martin out: Irving 3PA 2.0 (season 0.4), 29 min in 7 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4278078",
+    "playerName": "P.J. Washington",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "doubtful",
+      "b2b-rest"
+    ],
+    "detail": "doubtful; second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Washington sits: Cooper Flagg 25.7 pts/game, 35 min"
+      },
+      {
+        "playerId": "6442",
+        "playerName": "Kyrie Irving",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Washington sits: Kyrie Irving 20.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.29,
+        "evidence": "If Washington sits: Daniel Gafford 10.3 pts/game, 24 min"
+      }
+    ]
+  }
+]
