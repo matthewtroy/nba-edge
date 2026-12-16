@@ -1,30 +1,93 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "5107199-pts-15",
+        "3147657-pts-15",
+        "4712896-3pm-2"
+      ],
+      "combinedProbability": 0.17309999999999998,
+      "combinedFairPrice": 5.78,
+      "combinedTakeAt": 6.24,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 6.28,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 6.28,
+      "bookieTotals": {
+        "Sportsbet": 6.28,
+        "Ladbrokes": 6.16,
+        "Neds": 6.16,
+        "PointsBet": 6.56
+      },
+      "summary": "3 angle legs @ Sportsbet"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 13 games, 0 built)"
+      "legs": [
+        "3064440-pts-15"
+      ],
+      "combinedProbability": 0.603,
+      "combinedFairPrice": 1.66,
+      "combinedTakeAt": 1.79,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 1.87,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 1.87,
+      "bookieTotals": {
+        "Ladbrokes": 1.87,
+        "Neds": 1.87
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+      "legs": [
+        "4594326-reb-6"
+      ],
+      "combinedProbability": 0.382,
+      "combinedFairPrice": 2.62,
+      "combinedTakeAt": 2.83,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.8,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.8,
+      "bookieTotals": {
+        "Sportsbet": 4.8,
+        "TABtouch": 3.85,
+        "Ladbrokes": 3.9,
+        "Neds": 3.9,
+        "PointsBet": 4.2,
+        "Unibet": 3.85
+      },
+      "summary": "1 leg · Kris Murray reb @ Sportsbet $4.80",
+      "cardTier": "diamond"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "reason": "Gate: Isaiah Joe: not a starter (24+ min, 4/5 ESPN starts) (legs: Devin Vassell Over 13.5 pts, Kel'el Ware Over 12.5 pts, Isaiah Joe Over 3.5 3PM)",
+      "players": [
+        "Devin Vassell",
+        "Kel'el Ware",
+        "Isaiah Joe"
+      ]
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best Multi",
+      "reason": "Gate: Cedric Coward edge miss at TABtouch; leg fails starter/main-line eligibility (legs: Cedric Coward Over 1.5 3PM, Davion Mitchell Over 11.5 pts)",
+      "players": [
+        "Cedric Coward",
+        "Davion Mitchell"
+      ]
     },
     {
       "type": "q1Multi",

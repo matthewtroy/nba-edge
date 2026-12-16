@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-16T07:37:12.693Z",
+  "lastUpdated": "2026-12-16T08:12:15.835Z",
+  "oddsLastPulled": "2026-12-16T08:07:54.931Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 13,
   "smallSlate": false,
@@ -15,21 +16,21 @@
   ],
   "modelSanityChecked": 281,
   "modelSanityFailures": 34,
-  "formGuardExcludedCount": 826,
+  "formGuardExcludedCount": 1499,
   "gameOddsPriceAge": {
-    "401910117": "Prices from 4:33 pm",
-    "401910118": "Prices from 4:33 pm",
-    "401910119": "Prices from 4:33 pm",
-    "401910120": "Prices from 4:33 pm",
-    "401910121": "Prices from 4:33 pm",
-    "401910122": "Prices from 4:33 pm",
-    "401910123": "Prices from 4:33 pm",
-    "401910124": "Prices from 4:33 pm",
-    "401910125": "Prices from 4:33 pm",
-    "401910126": "Prices from 4:33 pm",
-    "401910127": "Prices from 4:33 pm",
-    "401910128": "Prices from 4:33 pm",
-    "401910129": "Prices from 4:33 pm"
+    "401910117": "Prices from 7:07 pm",
+    "401910118": "Prices from 7:07 pm",
+    "401910119": "Prices from 7:07 pm",
+    "401910120": "Prices from 7:07 pm",
+    "401910121": "Prices from 7:07 pm",
+    "401910122": "Prices from 7:07 pm",
+    "401910123": "Prices from 7:07 pm",
+    "401910124": "Prices from 7:07 pm",
+    "401910125": "Prices from 7:07 pm",
+    "401910126": "Prices from 7:07 pm",
+    "401910127": "Prices from 7:07 pm",
+    "401910128": "Prices from 7:07 pm",
+    "401910129": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-17",
   "whatChanged": [
@@ -37,40 +38,40 @@
     "Derrick White out → Jayson Tatum +3.1 pts",
     "Dylan Harper out → Julian Champagnie +2.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_30AM.pdf",
-    "reportTime": "2026-12-16T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_00AM.pdf",
+    "reportTime": "2026-12-16T08:00:00.000Z",
     "rowsParsed": 111,
     "rowsMatchedToSlate": 101
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 952,
-      "priced": 0
+      "total": 2637,
+      "priced": 2294
     },
     "reb": {
-      "total": 716,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 770,
-      "priced": 0
-    },
-    "dd": {
-      "total": 72,
-      "priced": 0
+      "total": 1312,
+      "priced": 867
     },
     "ast": {
-      "total": 433,
-      "priced": 0
+      "total": 973,
+      "priced": 731
+    },
+    "3pm": {
+      "total": 861,
+      "priced": 604
+    },
+    "dd": {
+      "total": 154,
+      "priced": 149
+    },
+    "td": {
+      "total": 36,
+      "priced": 36
     },
     "q1pts": {
       "total": 11,
-      "priced": 0
-    },
-    "td": {
-      "total": 8,
       "priced": 0
     },
     "q1reb": {
@@ -78,9 +79,17 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Booster (slateAngle): Isaiah Joe: not a starter (24+ min, 4/5 ESPN starts)",
+    "Best Multi: Cedric Coward edge miss at TABtouch",
+    "Best SGM: leg fails starter/main-line eligibility"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-16T07:37:13.071Z",
+    "ranAt": "2026-12-16T08:12:16.338Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
@@ -94,11 +103,11 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.6 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.4 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; big Andre Drummond Δ=1.0"
+        "why": "NYK Hart out=false; big Karl-Anthony Towns Δ=4.3"
       },
       "grimes_reaves": {
         "pass": false,
@@ -114,11 +123,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "15 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "26 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-16T08:07:54.931Z",
+    "publishedAt": "2026-12-16T08:07:54.931Z",
+    "slateDate": "2026-12-17",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:07pm",
   "injuriesAtTip": []
 }
