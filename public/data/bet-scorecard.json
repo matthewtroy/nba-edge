@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:35:44.952Z",
+  "generatedAt": "2026-12-16T02:57:17.361Z",
   "today": "2026-12-16",
   "windows": [
     {
@@ -27,7 +27,7 @@
           "units": 4,
           "pnl": 2.0999999999999996,
           "roi": 0.5249999999999999,
-          "meanBetClv": 0.1746450918387943,
+          "meanBetClv": 0.12371603572495211,
           "beatClosePct": 1,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
@@ -97,8 +97,8 @@
           "units": 14.45,
           "pnl": 1.2549999999999994,
           "roi": 0.08685121107266433,
-          "meanBetClv": 0.006632203661461666,
-          "beatClosePct": 0.5555555555555556,
+          "meanBetClv": 0.008154775645042278,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -131,8 +131,8 @@
           "units": 7,
           "pnl": -0.9000000000000004,
           "roi": -0.12857142857142861,
-          "meanBetClv": 0.07076758958104619,
-          "beatClosePct": 0.6,
+          "meanBetClv": 0.06261597856708312,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -215,8 +215,8 @@
           "units": 28.550000000000008,
           "pnl": -12.04,
           "roi": -0.42171628721541143,
-          "meanBetClv": 0.02716625824997452,
-          "beatClosePct": 0.5652173913043478,
+          "meanBetClv": 0.026945077635278408,
+          "beatClosePct": 0.5833333333333334,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -249,8 +249,8 @@
           "units": 7,
           "pnl": -0.9000000000000004,
           "roi": -0.12857142857142861,
-          "meanBetClv": 0.07076758958104619,
-          "beatClosePct": 0.6,
+          "meanBetClv": 0.06261597856708312,
+          "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -333,8 +333,8 @@
           "units": 28.550000000000008,
           "pnl": -12.04,
           "roi": -0.42171628721541143,
-          "meanBetClv": 0.02716625824997452,
-          "beatClosePct": 0.5652173913043478,
+          "meanBetClv": 0.026945077635278408,
+          "beatClosePct": 0.5833333333333334,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -351,7 +351,7 @@
           "side": "Over fair",
           "legs": 9,
           "hitRate": 0.42857142857142855,
-          "meanClv": 0.03279302103672819,
+          "meanClv": 0.031023755640810755,
           "roi": -0.16142857142857142,
           "suspectCloses": 0
         },
@@ -372,7 +372,7 @@
           "side": "Over fair",
           "legs": 36,
           "hitRate": 0.3333333333333333,
-          "meanClv": 0.000003407130014645293,
+          "meanClv": 0.0006217330735083271,
           "roi": -0.413939393939394,
           "suspectCloses": 0
         },
@@ -393,7 +393,7 @@
           "side": "Over fair",
           "legs": 36,
           "hitRate": 0.3333333333333333,
-          "meanClv": 0.000003407130014645293,
+          "meanClv": 0.0006217330735083271,
           "roi": -0.413939393939394,
           "suspectCloses": 0
         },
@@ -408,7 +408,7 @@
       ]
     }
   ],
-  "bets": 112,
+  "bets": 43,
   "draftBets": 0,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
