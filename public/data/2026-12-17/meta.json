@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T21:35:25.589Z",
+  "lastUpdated": "2026-12-16T03:03:01.998Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -11,11 +11,11 @@
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 31%"
   ],
-  "modelSanityChecked": 287,
-  "modelSanityFailures": 29,
-  "formGuardExcludedCount": 810,
+  "modelSanityChecked": 280,
+  "modelSanityFailures": 33,
+  "formGuardExcludedCount": 793,
   "gameOddsPriceAge": {
     "401910117": "Prices from 4:33 pm",
     "401910118": "Prices from 4:33 pm",
@@ -34,75 +34,79 @@
   "slateTipDate": "2026-12-17",
   "whatChanged": [
     "Franz Wagner out → Jalen Suggs +7.2 pts",
-    "De'Aaron Fox out → Dylan Harper +5.6 pts",
-    "Keldon Johnson out → Victor Wembanyama +4.5 pts"
+    "Keldon Johnson out → Victor Wembanyama +4.6 pts",
+    "Derrick White out → Jayson Tatum +3.1 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_10_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_04_30PM.pdf",
-    "reportTime": "2026-12-15T21:30:00.000Z",
-    "rowsParsed": 38,
-    "rowsMatchedToSlate": 24
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_10_00PM.pdf",
+    "reportTime": "2026-12-16T03:00:00.000Z",
+    "rowsParsed": 130,
+    "rowsMatchedToSlate": 110
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 946,
+      "total": 930,
       "priced": 0
     },
     "reb": {
-      "total": 731,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 770,
-      "priced": 0
-    },
-    "dd": {
-      "total": 74,
+      "total": 712,
       "priced": 0
     },
     "ast": {
-      "total": 437,
+      "total": 429,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 749,
+      "priced": 0
+    },
+    "dd": {
+      "total": 72,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 7,
       "priced": 0
     },
     "td": {
-      "total": 9,
+      "total": 8,
       "priced": 0
     },
     "q1reb": {
-      "total": 7,
+      "total": 10,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-15T21:35:25.851Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-16T03:03:02.270Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 23→27 min (Δ+4.0)"
+        "why": "Derik Queen (Zion out) minutes Δup: 23→29 min (Δ+5.8)"
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+11.5 fc=36"
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=33"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Rui Hachimura Δ=3.8"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; big Andre Drummond Δ=0.5"
+        "why": "NYK Hart out=false; big Andre Drummond Δ=1.0"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=8.9, angles=ABSENCE,ROLE,ROLE"
+        "why": "Grimes want ROLE Δdown; got Δ=0.6, angles=ROLE,ROLE"
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=4.5 p=0.92 reb line 3"
+        "why": "pool=true Δ=5.4 p=0.92 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
