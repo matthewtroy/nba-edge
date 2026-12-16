@@ -13,19 +13,6 @@
     "firstObservedAt": "2026-12-15T20:00:00.000Z"
   },
   {
-    "playerId": "4432194",
-    "playerName": "Day'Ron Sharpe",
-    "teamId": "17",
-    "teamName": "Brooklyn Nets",
-    "gameId": "401910122",
-    "status": "Questionable",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-16T18:30:00.000Z",
-    "reportTime": "2026-12-16T18:30:00.000Z",
-    "statusChangedAt": "2026-12-16T18:15:00.000Z",
-    "firstObservedAt": "2026-12-16T00:00:00.000Z"
-  },
-  {
     "playerId": "3150844",
     "playerName": "Moritz Wagner",
     "teamId": "17",
@@ -502,19 +489,6 @@
     "firstObservedAt": "2026-12-15T23:15:00.000Z"
   },
   {
-    "playerId": "5214640",
-    "playerName": "Kasparas Jakucionis",
-    "teamId": "15",
-    "teamName": "Milwaukee Bucks",
-    "gameId": "401910128",
-    "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-16T18:30:00.000Z",
-    "reportTime": "2026-12-16T18:30:00.000Z",
-    "statusChangedAt": "2026-12-15T22:00:00.000Z",
-    "firstObservedAt": "2026-12-15T22:00:00.000Z"
-  },
-  {
     "playerId": "5164559",
     "playerName": "Nate Ament",
     "teamId": "15",
@@ -528,18 +502,6 @@
     "firstObservedAt": "2026-12-15T22:00:00.000Z"
   },
   {
-    "playerName": "Jaime Jaquez Jr.",
-    "teamId": "15",
-    "teamName": "Milwaukee Bucks",
-    "gameId": "401910128",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-16T18:30:00.000Z",
-    "reportTime": "2026-12-16T18:30:00.000Z",
-    "firstObservedAt": "2026-12-16T18:00:00.000Z",
-    "statusChangedAt": "2026-12-16T18:00:00.000Z"
-  },
-  {
     "playerId": "3134907",
     "playerName": "Kyle Kuzma",
     "teamId": "15",
@@ -551,6 +513,31 @@
     "reportTime": "2026-12-16T18:30:00.000Z",
     "statusChangedAt": "2026-12-16T18:15:00.000Z",
     "firstObservedAt": "2026-12-15T22:00:00.000Z"
+  },
+  {
+    "playerId": "5214640",
+    "playerName": "Kasparas Jakucionis",
+    "teamId": "15",
+    "teamName": "Milwaukee Bucks",
+    "gameId": "401910128",
+    "status": "Out",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-16T18:30:00.000Z",
+    "reportTime": "2026-12-16T18:30:00.000Z",
+    "statusChangedAt": "2026-12-15T22:00:00.000Z",
+    "firstObservedAt": "2026-12-15T22:00:00.000Z"
+  },
+  {
+    "playerName": "Jaime Jaquez Jr.",
+    "teamId": "15",
+    "teamName": "Milwaukee Bucks",
+    "gameId": "401910128",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-16T18:30:00.000Z",
+    "reportTime": "2026-12-16T18:30:00.000Z",
+    "firstObservedAt": "2026-12-16T18:00:00.000Z",
+    "statusChangedAt": "2026-12-16T18:00:00.000Z"
   },
   {
     "playerId": "3133628",
@@ -914,12 +901,12 @@
     "firstObservedAt": "2026-12-15T22:15:00.000Z"
   },
   {
-    "playerId": "3064560",
-    "playerName": "Luke Kornet",
+    "playerId": "5037871",
+    "playerName": "Dylan Harper",
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910123",
-    "status": "Out",
+    "status": "Questionable",
     "source": "NBA Official",
     "updatedAt": "2026-12-16T18:30:00.000Z",
     "reportTime": "2026-12-16T18:30:00.000Z",
@@ -927,12 +914,25 @@
     "firstObservedAt": "2026-12-16T18:30:00.000Z"
   },
   {
-    "playerId": "5037871",
-    "playerName": "Dylan Harper",
+    "playerId": "5104157",
+    "playerName": "Victor Wembanyama",
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910123",
     "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-16T18:30:00.000Z",
+    "reportTime": "2026-12-16T18:30:00.000Z",
+    "statusChangedAt": "2026-12-16T18:30:00.000Z",
+    "firstObservedAt": "2026-12-16T18:30:00.000Z"
+  },
+  {
+    "playerId": "3064560",
+    "playerName": "Luke Kornet",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "gameId": "401910123",
+    "status": "Out",
     "source": "NBA Official",
     "updatedAt": "2026-12-16T18:30:00.000Z",
     "reportTime": "2026-12-16T18:30:00.000Z",
@@ -1341,25 +1341,25 @@
     "statusChangedAt": "2026-12-15T22:15:00.000Z"
   },
   {
+    "playerId": "4432194",
+    "playerName": "Day'Ron Sharpe",
+    "teamId": "17",
+    "teamName": "Brooklyn Nets",
+    "gameId": "401910122",
+    "status": "Questionable",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-16T18:30:00.000Z",
+    "reportTime": "2026-12-16T18:30:00.000Z",
+    "firstObservedAt": "2026-12-16T00:00:00.000Z",
+    "statusChangedAt": "2026-12-16T18:15:00.000Z"
+  },
+  {
     "playerId": "6440",
     "playerName": "Tobias Harris",
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910123",
     "status": "Out",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-16T18:30:00.000Z",
-    "reportTime": "2026-12-16T18:30:00.000Z",
-    "firstObservedAt": "2026-12-16T18:30:00.000Z",
-    "statusChangedAt": "2026-12-16T18:30:00.000Z"
-  },
-  {
-    "playerId": "5104157",
-    "playerName": "Victor Wembanyama",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "gameId": "401910123",
-    "status": "Questionable",
     "source": "NBA Official",
     "updatedAt": "2026-12-16T18:30:00.000Z",
     "reportTime": "2026-12-16T18:30:00.000Z",
