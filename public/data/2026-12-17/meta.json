@@ -1,22 +1,17 @@
 {
-  "lastUpdated": "2026-12-16T08:51:23.643Z",
-  "oddsLastPulled": "2026-12-16T08:07:54.931Z",
+  "lastUpdated": "2026-12-16T08:59:00.865Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "Franz Wagner out → Jalen Suggs +7.2 pts",
+    "Derrick White out → Jayson Tatum +3.1 pts",
+    "Dylan Harper out → Julian Champagnie +2.6 pts"
+  ],
+  "oddsLastPulled": "2026-12-16T08:07:54.931Z",
   "slateSize": 13,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 31%"
-  ],
-  "modelSanityChecked": 281,
-  "modelSanityFailures": 34,
-  "formGuardExcludedCount": 1499,
   "gameOddsPriceAge": {
     "401910117": "Prices from 7:07 pm",
     "401910118": "Prices from 7:07 pm",
@@ -33,11 +28,6 @@
     "401910129": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-17",
-  "whatChanged": [
-    "Franz Wagner out → Jalen Suggs +7.2 pts",
-    "Derrick White out → Jayson Tatum +3.1 pts",
-    "Dylan Harper out → Julian Champagnie +2.6 pts"
-  ],
   "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_45AM.pdf",
   "officialReport": {
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_45AM.pdf",
@@ -79,14 +69,9 @@
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Booster (slateAngle): Isaiah Joe: not a starter (24+ min, 4/5 ESPN starts)",
-    "Best Multi: Cedric Coward edge miss at TABtouch",
-    "Best SGM: leg fails starter/main-line eligibility"
-  ],
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-16T08:51:24.257Z",
+    "ranAt": "2026-12-16T09:00:01.083Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
