@@ -1572,7 +1572,7 @@
       "jointN": 5,
       "combinedBoost": 2.7,
       "appliedBoost": 2.7,
-      "loggedAt": "2026-12-17T21:07:03.480Z",
+      "loggedAt": "2026-12-17T21:35:21.481Z",
       "actualStat": 29
     },
     {
@@ -1593,8 +1593,110 @@
       "jointN": 5,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-17T21:07:03.480Z",
+      "loggedAt": "2026-12-17T21:35:21.481Z",
       "actualStat": 28
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4431893",
+      "playerName": "Jamison Battle",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4433134",
+          "playerName": "Scottie Barnes",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 0.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-12-17T21:35:15.567Z",
+      "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4702656",
+      "playerName": "Alijah Martin",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4433134",
+          "playerName": "Scottie Barnes",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "3134908",
+      "playerName": "Jakob Poeltl",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4433134",
+          "playerName": "Scottie Barnes",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "actualStat": 14
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4395724",
+      "playerName": "Immanuel Quickley",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4433134",
+          "playerName": "Scottie Barnes",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.9,
+      "appliedBoost": 1.9,
+      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "actualStat": 12
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4432241",
+      "playerName": "Jamal Shead",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4433134",
+          "playerName": "Scottie Barnes",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 0.9
+        }
+      ],
+      "method": "joint",
+      "jointN": 2,
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "actualStat": 9
     }
   ]
 }

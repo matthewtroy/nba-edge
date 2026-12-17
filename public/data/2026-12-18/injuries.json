@@ -13,16 +13,19 @@
     "firstObservedAt": "2026-12-17T00:00:00.000Z"
   },
   {
+    "playerId": "2490149",
     "playerName": "CJ McCollum",
     "teamId": "1",
     "teamName": "Atlanta Hawks",
     "gameId": "401910132",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-15T18:49Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-15T18:49:00.000Z",
+    "statusChangedAt": "2026-12-15T18:49:00.000Z"
   },
   {
     "playerId": "4701230",
@@ -35,7 +38,51 @@
     "updatedAt": "2026-12-17T21:30:00.000Z",
     "reportTime": "2026-12-17T21:30:00.000Z",
     "statusChangedAt": "2026-12-17T00:00:00.000Z",
-    "firstObservedAt": "2026-12-17T00:00:00.000Z"
+    "firstObservedAt": "2026-12-17T00:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4278039",
+        "playerName": "Nickeil Alexander-Walker",
+        "stat": "pts",
+        "delta": 3.7
+      },
+      {
+        "playerId": "4869342",
+        "playerName": "Dyson Daniels",
+        "stat": "reb",
+        "delta": 1.6
+      },
+      {
+        "playerId": "4397020",
+        "playerName": "Luguentz Dort",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "5106262",
+        "playerName": "Zuby Ejiofor",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "5149077",
+        "playerName": "Kingston Flemings",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4431680",
+        "playerName": "Onyeka Okongwu",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4869342",
+        "playerName": "Dyson Daniels",
+        "stat": "ast",
+        "delta": 1.1
+      }
+    ]
   },
   {
     "playerId": "4873201",
@@ -64,16 +111,19 @@
     "firstObservedAt": "2026-12-17T00:00:00.000Z"
   },
   {
+    "playerId": "5279129",
     "playerName": "Sergio de Larrea",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910131",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T19:03Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T19:03:00.000Z",
+    "statusChangedAt": "2026-12-17T19:03:00.000Z"
   },
   {
     "playerId": "5106040",
@@ -112,7 +162,69 @@
     "updatedAt": "2026-12-17T21:30:00.000Z",
     "reportTime": "2026-12-17T21:30:00.000Z",
     "statusChangedAt": "2026-12-17T18:00:00.000Z",
-    "firstObservedAt": "2026-12-17T18:00:00.000Z"
+    "firstObservedAt": "2026-12-17T18:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "stat": "pts",
+        "delta": 4.6
+      },
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "stat": "ast",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4278078",
+        "playerName": "P.J. Washington",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "stat": "pts",
+        "delta": 1.8
+      },
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3138160",
+        "playerName": "Caleb Martin",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "5211175",
+        "playerName": "Zaccharie Risacher",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4873153",
+        "playerName": "Morez Johnson Jr.",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "4432582",
+        "playerName": "Max Christie",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "4278078",
@@ -128,16 +240,19 @@
     "firstObservedAt": "2026-12-17T18:00:00.000Z"
   },
   {
+    "playerId": "4683688",
     "playerName": "Dereck Lively II",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910131",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-07T15:11Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-07T15:11:00.000Z",
+    "statusChangedAt": "2026-12-07T15:11:00.000Z"
   },
   {
     "playerId": "5148538",
@@ -163,19 +278,30 @@
     "updatedAt": "2026-12-17T21:30:00.000Z",
     "reportTime": "2026-12-17T21:30:00.000Z",
     "statusChangedAt": "2026-12-17T19:15:00.000Z",
-    "firstObservedAt": "2026-12-17T15:17:00.000Z"
+    "firstObservedAt": "2026-12-17T15:17:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3936099",
+        "playerName": "Derrick Jones Jr.",
+        "stat": "pts",
+        "delta": 0.9
+      }
+    ]
   },
   {
+    "playerId": "3936099",
     "playerName": "Derrick Jones Jr.",
     "teamId": "7",
     "teamName": "Denver Nuggets",
     "gameId": "401910132",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T19:16Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T19:16:00.000Z",
+    "statusChangedAt": "2026-12-17T19:16:00.000Z"
   },
   {
     "playerId": "2991139",
@@ -227,19 +353,42 @@
     "updatedAt": "2026-12-17T21:30:00.000Z",
     "reportTime": "2026-12-17T21:30:00.000Z",
     "statusChangedAt": "2026-12-17T18:00:00.000Z",
-    "firstObservedAt": "2026-12-17T18:00:00.000Z"
+    "firstObservedAt": "2026-12-17T18:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3133603",
+        "playerName": "Kelly Oubre Jr.",
+        "stat": "pts",
+        "delta": 3.6
+      },
+      {
+        "playerId": "4395712",
+        "playerName": "Andrew Nembhard",
+        "stat": "ast",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4017837",
+        "playerName": "Ivica Zubac",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
+    "playerId": "2530530",
     "playerName": "T.J. McConnell",
     "teamId": "11",
     "teamName": "Indiana Pacers",
     "gameId": "401910130",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T18:13Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T18:13:00.000Z",
+    "statusChangedAt": "2026-12-17T18:13:00.000Z"
   },
   {
     "playerId": "4592829",
@@ -268,16 +417,19 @@
     "firstObservedAt": "2026-12-17T18:00:00.000Z"
   },
   {
+    "playerId": "4873090",
     "playerName": "Labaron Philon Jr.",
     "teamId": "20",
     "teamName": "Philadelphia 76ers",
     "gameId": "401910131",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T17:56Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T17:56:00.000Z",
+    "statusChangedAt": "2026-12-17T17:56:00.000Z"
   },
   {
     "playerId": "4432446",
@@ -332,16 +484,19 @@
     "firstObservedAt": "2026-12-16T22:15:00.000Z"
   },
   {
+    "playerId": "5217746",
     "playerName": "Yang Hansen",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401910130",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-17T21:30:00.000Z",
-    "reportTime": "2026-12-17T21:30:00.000Z",
-    "firstObservedAt": "2026-12-17T21:15:00.000Z",
-    "statusChangedAt": "2026-12-17T21:15:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-16T22:03Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-16T22:03:00.000Z",
+    "statusChangedAt": "2026-12-16T22:03:00.000Z"
   },
   {
     "playerId": "3995",

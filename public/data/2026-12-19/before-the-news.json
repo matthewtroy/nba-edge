@@ -66,32 +66,6 @@
     ]
   },
   {
-    "playerId": "4433134",
-    "playerName": "Scottie Barnes",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4432241",
-        "playerName": "Jamal Shead",
-        "rung": "pts 5+",
-        "fair": 1.57,
-        "evidence": "Barnes out → Shead 8.8 ast in 6 games without him (vs 5.1 avg), 29 min"
-      },
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Barnes out → Quickley 20.3 pts in 3 games without him (vs 16.0 avg), 30 min"
-      }
-    ]
-  },
-  {
     "playerId": "4431893",
     "playerName": "Jamison Battle",
     "teamId": "28",
@@ -101,13 +75,6 @@
     ],
     "detail": "questionable",
     "beneficiaries": [
-      {
-        "playerId": "4433134",
-        "playerName": "Scottie Barnes",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Battle sits: Scottie Barnes 28.1 pts/game, 35 min"
-      },
       {
         "playerId": "4395625",
         "playerName": "RJ Barrett",
@@ -121,6 +88,13 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Battle sits: Immanuel Quickley 16.6 pts/game, 32 min"
+      },
+      {
+        "playerId": "4684272",
+        "playerName": "Ja'Kobe Walter",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "If Battle sits: Ja'Kobe Walter 11.1 pts/game, 31 min"
       }
     ]
   },
@@ -140,6 +114,39 @@
         "rung": "pts 5+",
         "fair": 1.3,
         "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 2.0 avg), 25 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6589",
+    "playerName": "Draymond Green",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Green out → Lendeborg 7.0 ast in 5 games without him (vs 3.2 avg), 34 min"
+      },
+      {
+        "playerId": "4397886",
+        "playerName": "Charles Bassey",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Green out → Bassey 9.2 reb in 5 games without him (vs 5.8 avg), 21 min"
+      },
+      {
+        "playerId": "3213",
+        "playerName": "Al Horford",
+        "rung": "pts 5+",
+        "fair": 2.03,
+        "evidence": "Green out → Horford 2.0 3pm in 4 games without him (vs 0.7 avg), 21 min"
       }
     ]
   },
@@ -258,6 +265,32 @@
         "rung": "pts 5+",
         "fair": 1.05,
         "evidence": "If Joe sits: John Collins 12.6 pts/game, 26 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4601025",
+    "playerName": "Pelle Larsson",
+    "teamId": "14",
+    "teamName": "Miami Heat",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6475",
+        "playerName": "Klay Thompson",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "Larsson out → Thompson 4.7 3pm in 3 games without him (vs 3.5 avg), 21 min"
+      },
+      {
+        "playerId": "4278053",
+        "playerName": "Davion Mitchell",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Larsson out → Mitchell 10.8 ast in 4 games without him (vs 8.5 avg), 36 min"
       }
     ]
   },
