@@ -1,71 +1,5 @@
 [
   {
-    "playerId": "2991350",
-    "playerName": "Alex Caruso",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278073",
-        "playerName": "Shai Gilgeous-Alexander",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Caruso sits: Shai Gilgeous-Alexander 31.1 pts/game, 34 min"
-      },
-      {
-        "playerId": "4900671",
-        "playerName": "Ajay Mitchell",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Caruso sits: Ajay Mitchell 18.0 pts/game, 30 min"
-      },
-      {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Caruso sits: Jared McCain 14.4 pts/game, 29 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4222252",
-    "playerName": "Isaiah Hartenstein",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278073",
-        "playerName": "Shai Gilgeous-Alexander",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Hartenstein sits: Shai Gilgeous-Alexander 31.1 pts/game, 34 min"
-      },
-      {
-        "playerId": "4900671",
-        "playerName": "Ajay Mitchell",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Hartenstein sits: Ajay Mitchell 18.0 pts/game, 30 min"
-      },
-      {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Hartenstein sits: Jared McCain 14.4 pts/game, 29 min"
-      }
-    ]
-  },
-  {
     "playerId": "4431893",
     "playerName": "Jamison Battle",
     "teamId": "28",
@@ -184,8 +118,8 @@
     ]
   },
   {
-    "playerId": "4251",
-    "playerName": "Paul George",
+    "playerId": "4066354",
+    "playerName": "Payton Pritchard",
     "teamId": "2",
     "teamName": "Boston Celtics",
     "reasons": [
@@ -194,17 +128,31 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
+        "playerId": "4593841",
+        "playerName": "Baylor Scheierman",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "George out → Tatum 3.0 3pm in 6 games without him (vs 2.9 avg), 37 min"
+        "fair": 1.46,
+        "evidence": "Pritchard out → Scheierman 8.7 reb in 3 games without him (vs 3.9 avg), 29 min"
+      },
+      {
+        "playerId": "4065804",
+        "playerName": "Sam Hauser",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "Pritchard out → Hauser 3.7 3pm in 3 games without him (vs 2.0 avg), 29 min"
+      },
+      {
+        "playerId": "5175647",
+        "playerName": "Hugo Gonzalez",
+        "rung": "pts 5+",
+        "fair": 2.34,
+        "evidence": "Pritchard out → Gonzalez 5.3 reb in 3 games without him (vs 2.5 avg), 19 min"
       }
     ]
   },
   {
-    "playerId": "3078576",
-    "playerName": "Derrick White",
+    "playerId": "4593841",
+    "playerName": "Baylor Scheierman",
     "teamId": "2",
     "teamName": "Boston Celtics",
     "reasons": [
@@ -217,21 +165,21 @@
         "playerName": "Jayson Tatum",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If White sits: Jayson Tatum 27.2 pts/game, 35 min"
+        "evidence": "If Scheierman sits: Jayson Tatum 27.2 pts/game, 35 min"
       },
       {
         "playerId": "4251",
         "playerName": "Paul George",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If White sits: Paul George 17.4 pts/game, 31 min"
+        "evidence": "If Scheierman sits: Paul George 17.4 pts/game, 31 min"
       },
       {
-        "playerId": "4397424",
-        "playerName": "Neemias Queta",
+        "playerId": "3078576",
+        "playerName": "Derrick White",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If White sits: Neemias Queta 11.2 pts/game, 24 min"
+        "fair": 1.1,
+        "evidence": "If Scheierman sits: Derrick White 13.7 pts/game, 30 min"
       }
     ]
   },
@@ -265,6 +213,39 @@
         "rung": "pts 5+",
         "fair": 1.05,
         "evidence": "If Joe sits: John Collins 12.6 pts/game, 26 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278562",
+    "playerName": "Paul Reed",
+    "teamId": "8",
+    "teamName": "Detroit Pistons",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4395702",
+        "playerName": "Isaiah Joe",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Reed out → Joe 5.8 ast in 5 games without him (vs 1.6 avg), 32 min"
+      },
+      {
+        "playerId": "3908845",
+        "playerName": "John Collins",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Reed out → Collins 2.8 3pm in 6 games without him (vs 1.4 avg), 27 min"
+      },
+      {
+        "playerId": "5107199",
+        "playerName": "Daniss Jenkins",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Reed out → Jenkins 3.3 3pm in 6 games without him (vs 2.1 avg), 33 min"
       }
     ]
   },
@@ -308,14 +289,14 @@
         "playerId": "4997526",
         "playerName": "Ousmane Dieng",
         "rung": "pts 5+",
-        "fair": 1.36,
+        "fair": 1.35,
         "evidence": "Jaquez out → Dieng 5.8 reb in 4 games without him (vs 1.6 avg), 26 min"
       },
       {
         "playerId": "5082206",
         "playerName": "Brayden Burries",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.11,
         "evidence": "Jaquez out → Burries 4.5 ast in 4 games without him (vs 2.5 avg), 26 min"
       },
       {

@@ -1572,7 +1572,7 @@
       "jointN": 5,
       "combinedBoost": 2.7,
       "appliedBoost": 2.7,
-      "loggedAt": "2026-12-17T21:35:21.481Z",
+      "loggedAt": "2026-12-17T22:47:44.913Z",
       "actualStat": 29
     },
     {
@@ -1593,7 +1593,7 @@
       "jointN": 5,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-17T21:35:21.481Z",
+      "loggedAt": "2026-12-17T22:47:44.913Z",
       "actualStat": 28
     },
     {
@@ -1613,7 +1613,7 @@
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-12-17T21:35:15.567Z",
+      "loggedAt": "2026-12-17T22:47:39.970Z",
       "actualStat": 7
     },
     {
@@ -1633,7 +1633,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "loggedAt": "2026-12-17T22:47:39.970Z",
       "actualStat": 5
     },
     {
@@ -1654,7 +1654,7 @@
       "jointN": 2,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "loggedAt": "2026-12-17T22:47:39.970Z",
       "actualStat": 14
     },
     {
@@ -1674,7 +1674,7 @@
       "method": "sum",
       "combinedBoost": 1.9,
       "appliedBoost": 1.9,
-      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "loggedAt": "2026-12-17T22:47:39.970Z",
       "actualStat": 12
     },
     {
@@ -1695,8 +1695,29 @@
       "jointN": 2,
       "combinedBoost": 1.7,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-17T21:35:15.568Z",
+      "loggedAt": "2026-12-17T22:47:39.971Z",
       "actualStat": 9
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4066262",
+      "playerName": "Malik Monk",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4594327",
+          "playerName": "Keegan Murray",
+          "stat": "pts",
+          "n": 8,
+          "individualEffect": 2
+        }
+      ],
+      "method": "joint",
+      "jointN": 5,
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-17T22:47:45.984Z",
+      "actualStat": 0
     }
   ]
 }
