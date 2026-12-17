@@ -1,38 +1,27 @@
 {
-  "lastUpdated": "2026-12-17T08:50:00.043Z",
-  "oddsLastPulled": "2026-12-17T08:08:51.453Z",
+  "lastUpdated": "2026-12-17T09:33:58.811Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 3,
-  "smallSlate": true,
-  "injuryImpactLog": [
-    "Bryce Hopkins (Denver Nuggets): injured player not meaningful rotation",
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Henri Veesaar (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Tobi Lawal (Dallas Mavericks): no redistribution reasons on slate legs"
+  "whatChanged": [
+    "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
+    "CJ McCollum out → Luguentz Dort boards",
+    "P.J. Washington out → Caleb Martin boards"
   ],
-  "modelSanityChecked": 65,
-  "modelSanityFailures": 14,
-  "formGuardExcludedCount": 353,
+  "oddsLastPulled": "2026-12-17T08:08:51.453Z",
+  "slateSize": 3,
   "gameOddsPriceAge": {
     "401910130": "Prices from 7:08 pm",
     "401910131": "Prices from 7:08 pm",
     "401910132": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-18",
-  "whatChanged": [
-    "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
-    "CJ McCollum out → Luguentz Dort boards",
-    "P.J. Washington out → Caleb Martin boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_45AM.pdf",
-    "reportTime": "2026-12-17T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_04_30AM.pdf",
+    "reportTime": "2026-12-17T09:30:00.000Z",
     "rowsParsed": 18,
     "rowsMatchedToSlate": 15
   },
@@ -74,13 +63,9 @@
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Best Multi: Dyson Daniels edge miss at PointsBet",
-    "Best Multi: Luguentz Dort edge miss at PointsBet"
-  ],
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-17T08:50:00.135Z",
+    "ranAt": "2026-12-17T09:34:47.791Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
