@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T21:35:42.069Z",
+  "lastUpdated": "2026-12-17T00:55:38.935Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,12 +8,12 @@
   "slateSize": 3,
   "smallSlate": true,
   "injuryImpactLog": [
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs",
-    "Asa Newell (Atlanta Hawks): no redistribution reasons on slate legs"
+    "Bryce Hopkins (Denver Nuggets): injured player not meaningful rotation",
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 63,
+  "modelSanityChecked": 61,
   "modelSanityFailures": 13,
-  "formGuardExcludedCount": 208,
+  "formGuardExcludedCount": 212,
   "gameOddsPriceAge": {
     "401910130": "Prices from 4:33 pm",
     "401910131": "Prices from 4:33 pm",
@@ -23,34 +23,34 @@
   "whatChanged": [
     "Jalen Johnson out → Nickeil Alexander-Walker +3.7 pts",
     "P.J. Washington out → Cooper Flagg +2.4 pts",
-    "CJ McCollum out → Luguentz Dort boards"
+    "Braden Smith out → Aaron Nesmith +1 reb"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_30PM.pdf",
-    "reportTime": "2026-12-16T21:30:00.000Z",
-    "rowsParsed": 126,
-    "rowsMatchedToSlate": 10
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_45PM.pdf",
+    "reportTime": "2026-12-17T00:45:00.000Z",
+    "rowsParsed": 151,
+    "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
-    "reb": {
-      "total": 173,
+    "pts": {
+      "total": 216,
       "priced": 0
     },
-    "pts": {
-      "total": 215,
+    "reb": {
+      "total": 175,
       "priced": 0
     },
     "ast": {
-      "total": 117,
+      "total": 121,
       "priced": 0
     },
     "3pm": {
-      "total": 170,
+      "total": 172,
       "priced": 0
     },
     "dd": {
-      "total": 22,
+      "total": 23,
       "priced": 0
     },
     "td": {
@@ -72,7 +72,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-16T21:35:42.137Z",
+    "ranAt": "2026-12-17T00:55:38.986Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
