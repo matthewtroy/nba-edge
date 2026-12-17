@@ -9,7 +9,9 @@
     "awayTeamId": "22",
     "homeB2B": true,
     "awayB2B": false,
-    "status": "scheduled"
+    "status": "scheduled",
+    "spread": 1.5,
+    "total": 225.5
   },
   {
     "id": "401910131",
@@ -21,7 +23,9 @@
     "awayTeamId": "6",
     "homeB2B": false,
     "awayB2B": true,
-    "status": "scheduled"
+    "status": "scheduled",
+    "spread": -7.5,
+    "total": 223.5
   },
   {
     "id": "401910132",
@@ -33,6 +37,8 @@
     "awayTeamId": "1",
     "homeB2B": false,
     "awayB2B": false,
-    "status": "scheduled"
+    "status": "scheduled",
+    "spread": -5.5,
+    "total": 234.5
   }
 ]
