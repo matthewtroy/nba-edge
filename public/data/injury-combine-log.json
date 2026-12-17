@@ -1373,6 +1373,207 @@
       "appliedBoost": 1.4,
       "loggedAt": "2026-12-17T08:49:49.786Z",
       "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4997536",
+      "playerName": "Gui Santos",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 6,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-17T13:05:27.593Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4397040",
+      "playerName": "Brandon Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-12-17T13:05:27.593Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4277951",
+      "playerName": "Luka Garza",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4251",
+          "playerName": "Paul George",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-12-17T13:05:28.187Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4683771",
+      "playerName": "Ronald Holland II",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "pts",
+          "n": 9,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4066372",
+      "playerName": "Kevin Huerter",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "pts",
+          "n": 10,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 10
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "5107199",
+      "playerName": "Daniss Jenkins",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "pts",
+          "n": 10,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 23
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4684742",
+      "playerName": "Ausar Thompson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "pts",
+          "n": 10,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 9
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4684742",
+      "playerName": "Ausar Thompson",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "reb",
+          "n": 10,
+          "individualEffect": 1.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.9,
+      "appliedBoost": 1.9,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4684742",
+      "playerName": "Ausar Thompson",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "4395702",
+          "playerName": "Isaiah Joe",
+          "stat": "ast",
+          "n": 10,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-17T13:05:30.417Z",
+      "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-19",
+      "playerId": "4432816",
+      "playerName": "LaMelo Ball",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4432847",
+          "playerName": "Terrence Shannon Jr.",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.8
+        }
+      ],
+      "method": "joint",
+      "jointN": 5,
+      "combinedBoost": 2.7,
+      "appliedBoost": 2.7,
+      "loggedAt": "2026-12-17T13:05:34.211Z",
+      "actualStat": 29
     }
   ]
 }

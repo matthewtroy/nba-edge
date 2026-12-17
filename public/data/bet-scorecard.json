@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T11:36:11.699Z",
-  "today": "2026-12-17",
+  "generatedAt": "2026-12-17T13:06:46.925Z",
+  "today": "2026-12-18",
   "windows": [
     {
       "id": "7",
@@ -10,36 +10,50 @@
           "type": "Main Play",
           "bets": 6,
           "wins": 1,
-          "units": 6,
-          "pnl": -2.05,
-          "roi": -0.3416666666666666,
-          "meanBetClv": -0.09448955965582809,
-          "beatClosePct": 0.25,
+          "units": 5,
+          "pnl": -1.0499999999999998,
+          "roi": -0.20999999999999996,
+          "meanBetClv": -0.09583167555397601,
+          "beatClosePct": 0.2,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         },
         {
           "type": "Best Double Up",
           "bets": 6,
-          "wins": 3,
-          "units": 6,
-          "pnl": 0.09999999999999964,
-          "roi": 0.016666666666666607,
-          "meanBetClv": 0.1434387174266174,
-          "beatClosePct": 0.8333333333333334,
+          "wins": 2,
+          "units": 5,
+          "pnl": -0.9500000000000002,
+          "roi": -0.19000000000000003,
+          "meanBetClv": 0.098365929072754,
+          "beatClosePct": 0.6666666666666666,
+          "meanFirstScoutToClose": null,
+          "suspectCloses": 0,
+          "excludedFromMeans": 0,
+          "earlyCloseFallbacks": 1
+        },
+        {
+          "type": "Longshot",
+          "bets": 5,
+          "wins": 1,
+          "units": 0.4,
+          "pnl": 0.07999999999999996,
+          "roi": 0.1999999999999999,
+          "meanBetClv": 0.5775662206387132,
+          "beatClosePct": 0.5,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Booster",
+          "type": "Best Multi",
           "bets": 1,
           "wins": 0,
-          "units": 0.1,
-          "pnl": -0.1,
+          "units": 1,
+          "pnl": -1,
           "roi": -1,
           "meanBetClv": null,
           "beatClosePct": null,
@@ -49,40 +63,12 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Longshot",
-          "bets": 5,
-          "wins": 1,
-          "units": 0.44999999999999996,
-          "pnl": 0.030000000000000027,
-          "roi": 0.06666666666666674,
-          "meanBetClv": 0.7806146099744247,
-          "beatClosePct": 0.6666666666666666,
-          "meanFirstScoutToClose": null,
-          "suspectCloses": 0,
-          "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
-        },
-        {
-          "type": "Best Multi",
-          "bets": 2,
-          "wins": 1,
-          "units": 2,
-          "pnl": 1.5099999999999998,
-          "roi": 0.7549999999999999,
-          "meanBetClv": -0.091614906832298,
-          "beatClosePct": 0,
-          "meanFirstScoutToClose": null,
-          "suspectCloses": 0,
-          "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
-        },
-        {
           "type": "Cross-Game SGM (retired)",
-          "bets": 8,
+          "bets": 7,
           "wins": 3,
-          "units": 4,
-          "pnl": -1.855,
-          "roi": -0.46375,
+          "units": 3.5,
+          "pnl": -1.355,
+          "roi": -0.3871428571428571,
           "meanBetClv": 0.06415364985411602,
           "beatClosePct": 0.6666666666666666,
           "meanFirstScoutToClose": null,
@@ -92,17 +78,17 @@
         },
         {
           "type": "Overall",
-          "bets": 28,
-          "wins": 9,
-          "units": 18.55,
-          "pnl": -2.3650000000000007,
-          "roi": -0.12749326145552564,
-          "meanBetClv": 0.1558912444076032,
-          "beatClosePct": 0.6,
+          "bets": 25,
+          "wins": 7,
+          "units": 14.899999999999999,
+          "pnl": -4.2749999999999995,
+          "roi": -0.28691275167785235,
+          "meanBetClv": 0.1336297132545806,
+          "beatClosePct": 0.5238095238095238,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 2
         }
       ]
     },
@@ -112,31 +98,31 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 16,
+          "bets": 17,
           "wins": 1,
           "units": 15.5,
           "pnl": -11.55,
           "roi": -0.7451612903225807,
-          "meanBetClv": -0.0935606160674129,
-          "beatClosePct": 0.38461538461538464,
+          "meanBetClv": -0.09410629628735252,
+          "beatClosePct": 0.35714285714285715,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 2
+          "earlyCloseFallbacks": 3
         },
         {
           "type": "Best Double Up",
-          "bets": 9,
+          "bets": 10,
           "wins": 3,
           "units": 9,
           "pnl": -2.9000000000000004,
           "roi": -0.32222222222222224,
-          "meanBetClv": 0.04713658454393339,
-          "beatClosePct": 0.6666666666666666,
+          "meanBetClv": 0.023273989919327276,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         },
         {
           "type": "Booster",
@@ -154,13 +140,13 @@
         },
         {
           "type": "Longshot",
-          "bets": 5,
+          "bets": 6,
           "wins": 1,
           "units": 0.44999999999999996,
           "pnl": 0.030000000000000027,
           "roi": 0.06666666666666674,
-          "meanBetClv": 0.7806146099744247,
-          "beatClosePct": 0.6666666666666666,
+          "meanBetClv": 0.5775662206387132,
+          "beatClosePct": 0.5,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -210,17 +196,17 @@
         },
         {
           "type": "Overall",
-          "bets": 46,
+          "bets": 49,
           "wins": 10,
           "units": 32.65000000000001,
           "pnl": -15.659999999999998,
           "roi": -0.47963246554364447,
-          "meanBetClv": 0.09160987036488927,
-          "beatClosePct": 0.5588235294117647,
+          "meanBetClv": 0.07541803092403024,
+          "beatClosePct": 0.5135135135135135,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 2
+          "earlyCloseFallbacks": 4
         }
       ]
     },
@@ -230,31 +216,31 @@
       "rows": [
         {
           "type": "Main Play",
-          "bets": 16,
+          "bets": 17,
           "wins": 1,
           "units": 15.5,
           "pnl": -11.55,
           "roi": -0.7451612903225807,
-          "meanBetClv": -0.0935606160674129,
-          "beatClosePct": 0.38461538461538464,
+          "meanBetClv": -0.09410629628735252,
+          "beatClosePct": 0.35714285714285715,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 2
+          "earlyCloseFallbacks": 3
         },
         {
           "type": "Best Double Up",
-          "bets": 9,
+          "bets": 10,
           "wins": 3,
           "units": 9,
           "pnl": -2.9000000000000004,
           "roi": -0.32222222222222224,
-          "meanBetClv": 0.04713658454393339,
-          "beatClosePct": 0.6666666666666666,
+          "meanBetClv": 0.023273989919327276,
+          "beatClosePct": 0.6,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
+          "earlyCloseFallbacks": 1
         },
         {
           "type": "Booster",
@@ -272,13 +258,13 @@
         },
         {
           "type": "Longshot",
-          "bets": 5,
+          "bets": 6,
           "wins": 1,
           "units": 0.44999999999999996,
           "pnl": 0.030000000000000027,
           "roi": 0.06666666666666674,
-          "meanBetClv": 0.7806146099744247,
-          "beatClosePct": 0.6666666666666666,
+          "meanBetClv": 0.5775662206387132,
+          "beatClosePct": 0.5,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
@@ -328,17 +314,17 @@
         },
         {
           "type": "Overall",
-          "bets": 46,
+          "bets": 49,
           "wins": 10,
           "units": 32.65000000000001,
           "pnl": -15.659999999999998,
           "roi": -0.47963246554364447,
-          "meanBetClv": 0.09160987036488927,
-          "beatClosePct": 0.5588235294117647,
+          "meanBetClv": 0.07541803092403024,
+          "beatClosePct": 0.5135135135135135,
           "meanFirstScoutToClose": null,
           "suspectCloses": 0,
           "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 2
+          "earlyCloseFallbacks": 4
         }
       ]
     }
@@ -349,17 +335,17 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 11,
-          "hitRate": 0.36363636363636365,
-          "meanClv": -0.0034086383396558784,
-          "roi": -0.2927272727272727,
+          "legs": 9,
+          "hitRate": 0.375,
+          "meanClv": 0.005857529711044945,
+          "roi": -0.24875,
           "suspectCloses": 0
         },
         {
           "side": "Under fair",
-          "legs": 7,
+          "legs": 9,
           "hitRate": 0.5,
-          "meanClv": -0.08827669681191193,
+          "meanClv": -0.05983563863630248,
           "roi": -0.030000000000000027,
           "suspectCloses": 0
         }
@@ -370,17 +356,17 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 38,
+          "legs": 39,
           "hitRate": 0.32432432432432434,
-          "meanClv": -0.016544289246051478,
+          "meanClv": -0.019241291312449043,
           "roi": -0.4256756756756757,
           "suspectCloses": 0
         },
         {
           "side": "Under fair",
-          "legs": 12,
+          "legs": 14,
           "hitRate": 0.5454545454545454,
-          "meanClv": -0.07584686211446966,
+          "meanClv": -0.061327883961604525,
           "roi": 0.00454545454545453,
           "suspectCloses": 0
         }
@@ -391,24 +377,24 @@
       "rows": [
         {
           "side": "Over fair",
-          "legs": 38,
+          "legs": 39,
           "hitRate": 0.32432432432432434,
-          "meanClv": -0.016544289246051478,
+          "meanClv": -0.019241291312449043,
           "roi": -0.4256756756756757,
           "suspectCloses": 0
         },
         {
           "side": "Under fair",
-          "legs": 12,
+          "legs": 14,
           "hitRate": 0.5454545454545454,
-          "meanClv": -0.07584686211446966,
+          "meanClv": -0.061327883961604525,
           "roi": 0.00454545454545453,
           "suspectCloses": 0
         }
       ]
     }
   ],
-  "bets": 49,
+  "bets": 118,
   "draftBets": 0,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
