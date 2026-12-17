@@ -1,0 +1,178 @@
+{
+  "slateDate": "2026-12-18",
+  "generatedAt": "2026-12-17T08:08:51.453Z",
+  "checks": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "severity": "ok",
+      "detail": "3 game(s) on 2026-12-18"
+    },
+    {
+      "id": "odds_coverage",
+      "label": "Odds coverage",
+      "severity": "ok",
+      "detail": "pricedLegCounts 1196 · probed 3 events"
+    },
+    {
+      "id": "pricing_ladder_monotonic",
+      "label": "Pricing ladder (P)",
+      "severity": "ok",
+      "detail": "model P non-increasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_fair_ladder",
+      "label": "Fair ladder",
+      "severity": "ok",
+      "detail": "fair non-decreasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_hit_rate_gap",
+      "label": "Model vs L10 hit rate",
+      "severity": "ok",
+      "detail": "no leg >25pp from last-10 hit rate (n≥8, unflagged)"
+    },
+    {
+      "id": "angles",
+      "label": "Angles",
+      "severity": "ok",
+      "detail": "212 playbook-tagged legs"
+    },
+    {
+      "id": "game_log_suspect",
+      "label": "Game log suspect",
+      "severity": "warn",
+      "detail": "Caleb Martin pts L10 includes suspect 2026-11-22T01:00:00.000+00:00 (pts); Caleb Martin dd L10 includes suspect 2026-11-22T01:00:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Anfernee Simons pts L10 includes suspect 2026-12-05T00:00:00.000+00:00 (pts); Dean Wade pts L10 includes suspect 2026-11-07T00:30:00.000+00:00 (pts)"
+    },
+    {
+      "id": "card_leg_price_vs_fair",
+      "label": "Card leg price vs fair",
+      "severity": "ok",
+      "detail": "every published card leg ≥ 90% of fair at build bookie"
+    },
+    {
+      "id": "injuries_qdeps",
+      "label": "Injuries Q-deps",
+      "severity": "ok",
+      "detail": "no Q-usage blocks on card legs"
+    },
+    {
+      "id": "cards_main_play",
+      "label": "Main Play",
+      "severity": "ok",
+      "detail": "3 legs @ PointsBet $4.85"
+    },
+    {
+      "id": "publish_window",
+      "label": "Publish window",
+      "severity": "ok",
+      "detail": "open"
+    },
+    {
+      "id": "odds_freshness",
+      "label": "Scout / prepublish prices",
+      "severity": "ok",
+      "detail": "card odds 2026-12-17T08:08:51.453Z · scout 2026-12-05T05:33:39.645Z"
+    },
+    {
+      "id": "phone_publish",
+      "label": "Phone at publish",
+      "severity": "ok",
+      "detail": "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published"
+    },
+    {
+      "id": "injuries_branch_vs_official",
+      "label": "Injuries branch vs NBA report",
+      "severity": "ok",
+      "detail": "persist 2026-12-17T08:00:00.000Z · NBA report 2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "beneficiary_reason_mismatch",
+      "label": "Beneficiary reason parity",
+      "severity": "warn",
+      "detail": "Toumani Camara on Injuries (Mouhamed Gueye) but 43 priced leg(s) lack injury reason; Sidy Cissoko on Injuries (Mouhamed Gueye) but 12 priced leg(s) lack injury reason; Donovan Clingan on Injuries (Mouhamed Gueye) but 20 priced leg(s) lack injury reason; Scoot Henderson on Injuries (Mouhamed Gueye) but 42 priced leg(s) lack injury reason"
+    }
+  ],
+  "coverageTable": [
+    {
+      "market": "3pm",
+      "legsBefore": 177,
+      "legsAfter": 177,
+      "pricedAfter": 131
+    },
+    {
+      "market": "ast",
+      "legsBefore": 237,
+      "legsAfter": 237,
+      "pricedAfter": 186
+    },
+    {
+      "market": "dd",
+      "legsBefore": 28,
+      "legsAfter": 28,
+      "pricedAfter": 27
+    },
+    {
+      "market": "pts",
+      "legsBefore": 664,
+      "legsAfter": 664,
+      "pricedAfter": 602
+    },
+    {
+      "market": "q1ast",
+      "legsBefore": 3,
+      "legsAfter": 3,
+      "pricedAfter": 0
+    },
+    {
+      "market": "q1pts",
+      "legsBefore": 11,
+      "legsAfter": 11,
+      "pricedAfter": 0
+    },
+    {
+      "market": "q1reb",
+      "legsBefore": 6,
+      "legsAfter": 6,
+      "pricedAfter": 0
+    },
+    {
+      "market": "reb",
+      "legsBefore": 331,
+      "legsAfter": 331,
+      "pricedAfter": 244
+    },
+    {
+      "market": "td",
+      "legsBefore": 6,
+      "legsAfter": 6,
+      "pricedAfter": 6
+    }
+  ],
+  "genericVsLast5": [
+    {
+      "metric": "legCount",
+      "current": 1463,
+      "medianLast5": 0
+    },
+    {
+      "metric": "pricedLegs",
+      "current": 1196,
+      "medianLast5": 0
+    },
+    {
+      "metric": "angleLegs",
+      "current": 212,
+      "medianLast5": 0
+    },
+    {
+      "metric": "mainPlayBuilt",
+      "current": 1,
+      "medianLast5": 0
+    }
+  ],
+  "ciLines": [
+    "::warning::2026-12-18 pre-publish audit game_log_suspect: Caleb Martin pts L10 includes suspect 2026-11-22T01:00:00.000+00:00 (pts); Caleb Martin dd L10 includes suspect 2026-11-22T01:00:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Anfernee Simons pts L10 includes suspect 2026-12-05T00:00:00.000+00:00 (pts); Dean Wade pts L10 includes suspect 2026-11-07T00:30:00.000+00:00 (pts)",
+    "::warning::2026-12-18 pre-publish audit beneficiary_reason_mismatch: Toumani Camara on Injuries (Mouhamed Gueye) but 43 priced leg(s) lack injury reason; Sidy Cissoko on Injuries (Mouhamed Gueye) but 12 priced leg(s) lack injury reason; Donovan Clingan on Injuries (Mouhamed Gueye) but 20 priced leg(s) lack injury reason; Scoot Henderson on Injuries (Mouhamed Gueye) but 42 priced leg(s) lack injury reason"
+  ]
+}

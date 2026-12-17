@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-17T07:35:41.990Z",
+  "lastUpdated": "2026-12-17T08:10:42.896Z",
+  "oddsLastPulled": "2026-12-17T08:08:51.453Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 3,
   "smallSlate": true,
@@ -16,11 +17,11 @@
   ],
   "modelSanityChecked": 65,
   "modelSanityFailures": 14,
-  "formGuardExcludedCount": 207,
+  "formGuardExcludedCount": 353,
   "gameOddsPriceAge": {
-    "401910130": "Prices from 4:33 pm",
-    "401910131": "Prices from 4:33 pm",
-    "401910132": "Prices from 4:33 pm"
+    "401910130": "Prices from 7:08 pm",
+    "401910131": "Prices from 7:08 pm",
+    "401910132": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-18",
   "whatChanged": [
@@ -28,37 +29,37 @@
     "CJ McCollum out → Luguentz Dort boards",
     "P.J. Washington out → Caleb Martin boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_02_30AM.pdf",
-    "reportTime": "2026-12-17T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00AM.pdf",
+    "reportTime": "2026-12-17T08:00:00.000Z",
     "rowsParsed": 18,
     "rowsMatchedToSlate": 15
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 222,
-      "priced": 0
+      "total": 664,
+      "priced": 602
     },
     "reb": {
-      "total": 174,
-      "priced": 0
+      "total": 331,
+      "priced": 244
     },
     "ast": {
-      "total": 115,
-      "priced": 0
+      "total": 237,
+      "priced": 186
     },
     "3pm": {
-      "total": 173,
-      "priced": 0
+      "total": 177,
+      "priced": 131
     },
     "dd": {
-      "total": 26,
-      "priced": 0
+      "total": 28,
+      "priced": 27
     },
     "td": {
-      "total": 4,
-      "priced": 0
+      "total": 6,
+      "priced": 6
     },
     "q1pts": {
       "total": 11,
@@ -73,9 +74,16 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Best Multi: Dyson Daniels edge miss at PointsBet",
+    "Best Multi: Luguentz Dort edge miss at PointsBet"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-17T07:35:42.071Z",
+    "ranAt": "2026-12-17T08:10:43.024Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -113,7 +121,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-17T08:08:51.453Z",
+    "publishedAt": "2026-12-17T08:08:51.453Z",
+    "slateDate": "2026-12-18",
+    "bookie": "PointsBet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:08pm",
   "injuriesAtTip": []
 }
