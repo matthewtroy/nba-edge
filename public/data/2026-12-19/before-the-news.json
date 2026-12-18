@@ -420,39 +420,6 @@
     ]
   },
   {
-    "playerId": "4397014",
-    "playerName": "Quentin Grimes",
-    "teamId": "13",
-    "teamName": "Los Angeles Lakers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3945274",
-        "playerName": "Luka Doncic",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Grimes sits: Luka Doncic 36.1 pts/game, 36 min"
-      },
-      {
-        "playerId": "4066457",
-        "playerName": "Austin Reaves",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Grimes sits: Austin Reaves 25.4 pts/game, 36 min"
-      },
-      {
-        "playerId": "4433136",
-        "playerName": "Walker Kessler",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Grimes sits: Walker Kessler 12.6 pts/game, 32 min"
-      }
-    ]
-  },
-  {
     "playerId": "3945274",
     "playerName": "Luka Doncic",
     "teamId": "13",
@@ -482,6 +449,39 @@
         "rung": "pts 5+",
         "fair": 1.53,
         "evidence": "Doncic out: Thybulle 3PA 2.5 (season 0.3), 27 min in 4 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4397014",
+    "playerName": "Quentin Grimes",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3945274",
+        "playerName": "Luka Doncic",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Luka Doncic 36.1 pts/game, 36 min"
+      },
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Grimes sits: Austin Reaves 25.4 pts/game, 36 min"
+      },
+      {
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Walker Kessler 12.6 pts/game, 32 min"
       }
     ]
   }
