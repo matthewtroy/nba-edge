@@ -343,32 +343,6 @@
     ]
   },
   {
-    "playerId": "6442",
-    "playerName": "Kyrie Irving",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4593125",
-        "playerName": "Santi Aldama",
-        "rung": "pts 5+",
-        "fair": 1.32,
-        "evidence": "Irving out → Aldama 3.3 ast in 3 games without him (vs 0.6 avg), 22 min"
-      },
-      {
-        "playerId": "3138160",
-        "playerName": "Caleb Martin",
-        "rung": "pts 5+",
-        "fair": 1.21,
-        "evidence": "Irving out: Martin 3PA 3.6 (season 2.1), 24 min in 5 games without him"
-      }
-    ]
-  },
-  {
     "playerId": "4397183",
     "playerName": "Aaron Wiggins",
     "teamId": "1",
@@ -398,6 +372,32 @@
         "rung": "pts 5+",
         "fair": 1.19,
         "evidence": "If Wiggins sits: Luguentz Dort 9.7 pts/game, 25 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6442",
+    "playerName": "Kyrie Irving",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
+        "rung": "pts 5+",
+        "fair": 1.32,
+        "evidence": "Irving out → Aldama 3.3 ast in 3 games without him (vs 0.6 avg), 22 min"
+      },
+      {
+        "playerId": "3138160",
+        "playerName": "Caleb Martin",
+        "rung": "pts 5+",
+        "fair": 1.21,
+        "evidence": "Irving out: Martin 3PA 3.6 (season 2.1), 24 min in 5 games without him"
       }
     ]
   }
