@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T02:08:44.122Z",
+  "lastUpdated": "2026-12-18T05:05:09.214Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -18,12 +18,12 @@
     "401910132": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-18",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_00PM.pdf",
-    "reportTime": "2026-12-18T02:00:00.000Z",
-    "rowsParsed": 154,
-    "rowsMatchedToSlate": 28
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_00AM.pdf",
+    "reportTime": "2026-12-18T05:00:00.000Z",
+    "rowsParsed": 120,
+    "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
@@ -65,7 +65,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-18T02:09:38.485Z",
+    "ranAt": "2026-12-18T05:05:51.813Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -340,6 +340,150 @@
       "source": "NBA Official",
       "updatedAt": "2026-12-18T02:00:00.000Z",
       "reportTime": "2026-12-18T02:00:00.000Z"
+    },
+    {
+      "playerId": "5157066",
+      "playerName": "Johnny Furphy",
+      "teamId": "11",
+      "teamName": "Indiana Pacers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-17T18:23Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "4592829",
+      "playerName": "Quenton Jackson",
+      "teamId": "11",
+      "teamName": "Indiana Pacers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-04T18:42Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4433076",
+      "playerName": "Ben Sheppard",
+      "teamId": "11",
+      "teamName": "Indiana Pacers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-28T21:41Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "3995",
+      "playerName": "Jrue Holiday",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-17T22:30Z",
+      "adminFlags": [
+        "Awaiting official report"
+      ]
+    },
+    {
+      "playerId": "6606",
+      "playerName": "Damian Lillard",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-15T20:08Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4578893",
+      "playerName": "Vit Krejci",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-11-11T19:56Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4914336",
+      "playerName": "Shaedon Sharpe",
+      "teamId": "22",
+      "teamName": "Portland Trail Blazers",
+      "gameId": "401910130",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-08-24T20:23Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4278078",
+      "playerName": "P.J. Washington",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401910131",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-16T23:07Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ],
+      "teammateEffects": [
+        {
+          "playerId": "4432582",
+          "playerName": "Max Christie",
+          "stat": "pts",
+          "delta": 0.5
+        },
+        {
+          "playerId": "4873153",
+          "playerName": "Morez Johnson Jr.",
+          "stat": "pts",
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "playerId": "5148538",
+      "playerName": "Tarik Biberovic",
+      "teamId": "6",
+      "teamName": "Dallas Mavericks",
+      "gameId": "401910131",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-12-01T23:22Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
+    },
+    {
+      "playerId": "4871141",
+      "playerName": "Ariel Hukporti",
+      "teamId": "20",
+      "teamName": "Philadelphia 76ers",
+      "gameId": "401910131",
+      "status": "Out",
+      "source": "ESPN",
+      "updatedAt": "2026-10-06T19:17Z",
+      "adminFlags": [
+        "Not on parsed official report"
+      ]
     }
   ],
   "reasonsAtTip": [
