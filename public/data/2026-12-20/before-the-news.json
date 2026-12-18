@@ -1,5 +1,31 @@
 [
   {
+    "playerId": "4433249",
+    "playerName": "Moussa Diabate",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5060701",
+        "playerName": "Christian Anderson",
+        "rung": "pts 5+",
+        "fair": 1.47,
+        "evidence": "Diabate out → Anderson 4.7 ast in 3 games without him (vs 2.0 avg), 19 min"
+      },
+      {
+        "playerId": "4396971",
+        "playerName": "Naz Reid",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Diabate out → Reid 22.0 pts in 3 games without him (vs 16.0 avg), 32 min"
+      }
+    ]
+  },
+  {
     "playerId": "4433287",
     "playerName": "Brandon Miller",
     "teamId": "30",
@@ -29,32 +55,6 @@
         "rung": "pts 5+",
         "fair": 1.43,
         "evidence": "Miller out → O'Neale 2.0 3pm in 3 games without him (vs 1.2 avg), 24 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4433249",
-    "playerName": "Moussa Diabate",
-    "teamId": "30",
-    "teamName": "Charlotte Hornets",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5060701",
-        "playerName": "Christian Anderson",
-        "rung": "pts 5+",
-        "fair": 1.47,
-        "evidence": "Diabate out → Anderson 4.7 ast in 3 games without him (vs 2.0 avg), 19 min"
-      },
-      {
-        "playerId": "4396971",
-        "playerName": "Naz Reid",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Diabate out → Reid 22.0 pts in 3 games without him (vs 16.0 avg), 32 min"
       }
     ]
   },
