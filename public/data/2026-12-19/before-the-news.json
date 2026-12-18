@@ -420,39 +420,6 @@
     ]
   },
   {
-    "playerId": "3945274",
-    "playerName": "Luka Doncic",
-    "teamId": "13",
-    "teamName": "Los Angeles Lakers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4397014",
-        "playerName": "Quentin Grimes",
-        "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "Doncic out → Grimes 2.3 3pm in 4 games without him (vs 1.9 avg), 37 min"
-      },
-      {
-        "playerId": "4277811",
-        "playerName": "Collin Sexton",
-        "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "Doncic out → Sexton 2.0 3pm in 4 games without him (vs 0.7 avg), 21 min"
-      },
-      {
-        "playerId": "3907498",
-        "playerName": "Matisse Thybulle",
-        "rung": "pts 5+",
-        "fair": 1.53,
-        "evidence": "Doncic out: Thybulle 3PA 2.5 (season 0.3), 27 min in 4 games without him"
-      }
-    ]
-  },
-  {
     "playerId": "4397014",
     "playerName": "Quentin Grimes",
     "teamId": "13",
@@ -482,6 +449,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Grimes sits: Walker Kessler 12.6 pts/game, 32 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3945274",
+    "playerName": "Luka Doncic",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4397014",
+        "playerName": "Quentin Grimes",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "Doncic out → Grimes 2.3 3pm in 4 games without him (vs 1.9 avg), 37 min"
+      },
+      {
+        "playerId": "4277811",
+        "playerName": "Collin Sexton",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "Doncic out → Sexton 2.0 3pm in 4 games without him (vs 0.7 avg), 21 min"
+      },
+      {
+        "playerId": "3907498",
+        "playerName": "Matisse Thybulle",
+        "rung": "pts 5+",
+        "fair": 1.53,
+        "evidence": "Doncic out: Thybulle 3PA 2.5 (season 0.3), 27 min in 4 games without him"
       }
     ]
   }
