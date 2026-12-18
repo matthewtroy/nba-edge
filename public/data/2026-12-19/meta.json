@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T08:45:51.499Z",
+  "lastUpdated": "2026-12-18T13:06:32.706Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,7 +12,7 @@
   ],
   "modelSanityChecked": 254,
   "modelSanityFailures": 37,
-  "formGuardExcludedCount": 828,
+  "formGuardExcludedCount": 817,
   "gameOddsPriceAge": {
     "401910133": "Prices from 4:33 pm",
     "401910134": "Prices from 4:33 pm",
@@ -33,32 +33,28 @@
     "Collin Gillespie out → Devin Booker +6.5 pts",
     "De'Aaron Fox out → Dylan Harper +4.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_03_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_08_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_03_30AM.pdf",
-    "reportTime": "2026-12-18T08:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_08_00AM.pdf",
+    "reportTime": "2026-12-18T13:00:00.000Z",
     "rowsParsed": 120,
     "rowsMatchedToSlate": 112
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 890,
+      "total": 885,
       "priced": 0
     },
     "reb": {
-      "total": 661,
+      "total": 642,
       "priced": 0
     },
     "ast": {
-      "total": 447,
+      "total": 461,
       "priced": 0
     },
     "3pm": {
-      "total": 740,
-      "priced": 0
-    },
-    "dd": {
-      "total": 71,
+      "total": 744,
       "priced": 0
     },
     "q1pts": {
@@ -69,16 +65,20 @@
       "total": 6,
       "priced": 0
     },
+    "dd": {
+      "total": 71,
+      "priced": 0
+    },
     "td": {
-      "total": 4,
+      "total": 5,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-18T08:45:51.763Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-18T13:06:33.110Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -89,12 +89,12 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+8.6 fc=36"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.6 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Gradey Dick Δ=-2.4"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=8.1"
+        "why": "NYK Hart out=false; guard Jalen Brunson Δ=3.3"
       },
       "grimes_reaves": {
         "pass": false,

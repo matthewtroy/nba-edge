@@ -1,0 +1,112 @@
+{
+  "lastUpdated": "2026-12-18T13:06:46.335Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 4,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 84,
+  "modelSanityFailures": 17,
+  "formGuardExcludedCount": 209,
+  "gameOddsPriceAge": {
+    "401910145": "Prices from 4:33 pm",
+    "401910146": "Prices from 4:33 pm",
+    "401910147": "Prices from 4:33 pm",
+    "401910148": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-20",
+  "whatChanged": [
+    "Franz Wagner out → Jalen Suggs +6.9 pts",
+    "Jalen Johnson out → Nickeil Alexander-Walker +3.9 pts",
+    "Coby White out → Brandon Miller +3.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_08_00AM.pdf",
+    "reportTime": "2026-12-18T13:00:00.000Z",
+    "rowsParsed": 120,
+    "rowsMatchedToSlate": 21
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 276,
+      "priced": 0
+    },
+    "reb": {
+      "total": 202,
+      "priced": 0
+    },
+    "ast": {
+      "total": 121,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 230,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 18,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 9,
+      "priced": 0
+    },
+    "dd": {
+      "total": 21,
+      "priced": 0
+    },
+    "td": {
+      "total": 6,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-18T13:06:46.417Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+11.7 fc=40"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=0.6, angles=ROLE,ROLE"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=5.8 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
