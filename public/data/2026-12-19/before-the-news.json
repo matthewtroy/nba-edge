@@ -33,39 +33,6 @@
     ]
   },
   {
-    "playerId": "4431893",
-    "playerName": "Jamison Battle",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4395625",
-        "playerName": "RJ Barrett",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Battle sits: RJ Barrett 20.1 pts/game, 33 min"
-      },
-      {
-        "playerId": "4395724",
-        "playerName": "Immanuel Quickley",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Battle sits: Immanuel Quickley 16.6 pts/game, 32 min"
-      },
-      {
-        "playerId": "4684272",
-        "playerName": "Ja'Kobe Walter",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Battle sits: Ja'Kobe Walter 11.1 pts/game, 31 min"
-      }
-    ]
-  },
-  {
     "playerId": "3975",
     "playerName": "Stephen Curry",
     "teamId": "9",
@@ -76,44 +43,25 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4066436",
-        "playerName": "De'Anthony Melton",
-        "rung": "pts 5+",
-        "fair": 1.22,
-        "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 2.0 avg), 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4066436",
-    "playerName": "De'Anthony Melton",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3975",
-        "playerName": "Stephen Curry",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Melton sits: Stephen Curry 29.4 pts/game, 28 min"
-      },
-      {
         "playerId": "5175737",
         "playerName": "Yaxel Lendeborg",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Melton sits: Yaxel Lendeborg 19.0 pts/game, 32 min"
+        "evidence": "If Curry sits: Yaxel Lendeborg 19.0 pts/game, 32 min"
       },
       {
         "playerId": "4709138",
         "playerName": "Brandin Podziemski",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Melton sits: Brandin Podziemski 16.8 pts/game, 33 min"
+        "evidence": "If Curry sits: Brandin Podziemski 16.8 pts/game, 33 min"
+      },
+      {
+        "playerId": "4397886",
+        "playerName": "Charles Bassey",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Curry sits: Charles Bassey 9.4 pts/game, 18 min"
       }
     ]
   },

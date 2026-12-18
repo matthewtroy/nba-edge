@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:50:29.554Z",
+  "generatedAt": "2026-12-18T22:46:15.579Z",
   "today": "2026-12-19",
   "windows": [
     {
@@ -105,22 +105,8 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Best Q1 Play (draft)",
-          "bets": 1,
-          "wins": 0,
-          "units": 0,
-          "pnl": 0,
-          "roi": null,
-          "meanBetClv": null,
-          "beatClosePct": null,
-          "meanFirstScoutToClose": null,
-          "suspectCloses": 0,
-          "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
-        },
-        {
           "type": "Overall",
-          "bets": 112,
+          "bets": 111,
           "wins": 7,
           "units": 17,
           "pnl": -6.374999999999999,
@@ -265,22 +251,8 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Best Q1 Play (draft)",
-          "bets": 1,
-          "wins": 0,
-          "units": 0,
-          "pnl": 0,
-          "roi": null,
-          "meanBetClv": null,
-          "beatClosePct": null,
-          "meanFirstScoutToClose": null,
-          "suspectCloses": 0,
-          "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
-        },
-        {
           "type": "Overall",
-          "bets": 136,
+          "bets": 135,
           "wins": 10,
           "units": 34.750000000000014,
           "pnl": -17.759999999999998,
@@ -425,22 +397,8 @@
           "earlyCloseFallbacks": 0
         },
         {
-          "type": "Best Q1 Play (draft)",
-          "bets": 1,
-          "wins": 0,
-          "units": 0,
-          "pnl": 0,
-          "roi": null,
-          "meanBetClv": null,
-          "beatClosePct": null,
-          "meanFirstScoutToClose": null,
-          "suspectCloses": 0,
-          "excludedFromMeans": 0,
-          "earlyCloseFallbacks": 0
-        },
-        {
           "type": "Overall",
-          "bets": 136,
+          "bets": 135,
           "wins": 10,
           "units": 34.750000000000014,
           "pnl": -17.759999999999998,
@@ -520,7 +478,7 @@
       ]
     }
   ],
-  "bets": 181,
-  "draftBets": 2,
+  "bets": 180,
+  "draftBets": 1,
   "note": "Combined price is the product of leg prices at the same bookie (leg-product proxy for SGMs). Bet CLV is publish combined / final combined close − 1. When the final close is missing, CLV uses the early close (~75 min before tip) and that fallback is counted. A close is left out of the means when the taken price is more than 30% from the median of the other bookies, or the line does not match. Void legs drop out of the multi the way bookies do. All-legs CLV stays a secondary market-movement line."
 }
