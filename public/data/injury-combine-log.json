@@ -1976,7 +1976,7 @@
       "method": "sum",
       "combinedBoost": 3.9,
       "appliedBoost": 3.9,
-      "loggedAt": "2026-12-19T21:34:43.198Z",
+      "loggedAt": "2026-12-19T22:02:38.369Z",
       "actualStat": 15
     },
     {
@@ -1996,7 +1996,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-19T21:34:43.198Z",
+      "loggedAt": "2026-12-19T22:02:38.370Z",
       "actualStat": 15
     },
     {
@@ -2016,7 +2016,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-19T21:34:43.198Z",
+      "loggedAt": "2026-12-19T22:02:38.370Z",
       "actualStat": 5
     },
     {
@@ -2036,7 +2036,7 @@
       "method": "sum",
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-19T21:34:43.199Z",
+      "loggedAt": "2026-12-19T22:02:38.370Z",
       "actualStat": 7
     },
     {
@@ -2056,7 +2056,7 @@
       "method": "sum",
       "combinedBoost": 1.8,
       "appliedBoost": 1.8,
-      "loggedAt": "2026-12-19T21:34:43.199Z",
+      "loggedAt": "2026-12-19T22:02:38.370Z",
       "actualStat": 18
     },
     {
@@ -2076,7 +2076,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-19T21:34:43.199Z",
+      "loggedAt": "2026-12-19T22:02:38.370Z",
       "actualStat": 5
     },
     {
@@ -2096,7 +2096,7 @@
       "method": "sum",
       "combinedBoost": 3.5,
       "appliedBoost": 3.5,
-      "loggedAt": "2026-12-19T21:34:54.523Z",
+      "loggedAt": "2026-12-19T22:02:46.060Z",
       "actualStat": 33
     },
     {
@@ -2117,8 +2117,71 @@
       "jointN": 3,
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-12-19T21:34:54.524Z",
+      "loggedAt": "2026-12-19T22:02:46.061Z",
       "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "5142620",
+      "playerName": "Darius Acuff Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4594327",
+          "playerName": "Keegan Murray",
+          "stat": "pts",
+          "n": 7,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "joint",
+      "jointN": 6,
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-12-19T22:02:42.770Z",
+      "actualStat": 10
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4395650",
+      "playerName": "Leaky Black",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4594327",
+          "playerName": "Keegan Murray",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "joint",
+      "jointN": 5,
+      "combinedBoost": 0.7,
+      "appliedBoost": 0.7,
+      "loggedAt": "2026-12-19T22:02:42.770Z",
+      "actualStat": 0
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4066262",
+      "playerName": "Malik Monk",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4594327",
+          "playerName": "Keegan Murray",
+          "stat": "pts",
+          "n": 8,
+          "individualEffect": 1.7
+        }
+      ],
+      "method": "joint",
+      "jointN": 6,
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-19T22:02:42.771Z",
+      "actualStat": 12
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T21:35:33.441Z",
+  "lastUpdated": "2026-12-19T22:03:11.662Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,9 +13,9 @@
   "q1ExclusionLog": [
     "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
   ],
-  "modelSanityChecked": 220,
-  "modelSanityFailures": 55,
-  "formGuardExcludedCount": 772,
+  "modelSanityChecked": 218,
+  "modelSanityFailures": 56,
+  "formGuardExcludedCount": 767,
   "gameOddsPriceAge": {
     "401910149": "Prices from 4:33 pm",
     "401910150": "Prices from 4:33 pm",
@@ -34,40 +34,40 @@
     "Jalen Johnson out → Nickeil Alexander-Walker +3.9 pts",
     "Tyrese Haliburton out → Kelly Oubre Jr. +3.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_05_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_04_30PM.pdf",
-    "reportTime": "2026-12-19T21:30:00.000Z",
-    "rowsParsed": 85,
-    "rowsMatchedToSlate": 35
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_05_00PM.pdf",
+    "reportTime": "2026-12-19T22:00:00.000Z",
+    "rowsParsed": 106,
+    "rowsMatchedToSlate": 55
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 751,
+      "total": 745,
       "priced": 0
     },
     "ast": {
-      "total": 409,
+      "total": 405,
       "priced": 0
     },
     "3pm": {
-      "total": 633,
+      "total": 622,
       "priced": 0
     },
     "q1pts": {
-      "total": 26,
+      "total": 30,
       "priced": 0
     },
     "reb": {
-      "total": 602,
+      "total": 595,
       "priced": 0
     },
     "q1reb": {
-      "total": 6,
+      "total": 10,
       "priced": 0
     },
     "dd": {
-      "total": 69,
+      "total": 70,
       "priced": 0
     },
     "td": {
@@ -77,13 +77,13 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-19T21:35:33.745Z",
+    "ranAt": "2026-12-19T22:03:11.881Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 23→26 min (Δ+2.6)"
+        "why": "Derik Queen (Zion out) minutes Δup: 23→29 min (Δ+5.5)"
       },
       "det_orl_duren": {
         "pass": true,
