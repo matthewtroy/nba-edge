@@ -1,6 +1,6 @@
 {
   "slateDate": "2026-12-20",
-  "generatedAt": "2026-12-19T08:06:50.404Z",
+  "generatedAt": "2026-12-19T08:18:26.389Z",
   "checks": [
     {
       "id": "slate",
@@ -12,7 +12,7 @@
       "id": "odds_coverage",
       "label": "Odds coverage",
       "severity": "ok",
-      "detail": "pricedLegCounts 1576 · probed 4 events"
+      "detail": "pricedLegCounts 1576 · probed 0 events"
     },
     {
       "id": "pricing_ladder_monotonic",
@@ -90,7 +90,7 @@
       "id": "injuries_branch_vs_official",
       "label": "Injuries branch vs NBA report",
       "severity": "ok",
-      "detail": "persist 2026-12-19T08:00:00.000Z · NBA report 2026-12-19T08:00:00.000Z"
+      "detail": "persist 2026-12-19T08:15:00.000Z · NBA report 2026-12-19T08:15:00.000Z"
     },
     {
       "id": "beneficiary_reason_mismatch",
