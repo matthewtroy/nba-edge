@@ -1,31 +1,119 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4871145-reb-7",
+        "4395651-3pm-3",
+        "3936299-pts-25"
+      ],
+      "combinedProbability": 0.14741200000000002,
+      "combinedFairPrice": 6.78,
+      "combinedTakeAt": 7.32,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 5.7,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 5.7,
+      "bookieTotals": {
+        "Sportsbet": 5.7,
+        "Ladbrokes": 6.22,
+        "Neds": 6.22,
+        "PointsBet": 5.95
+      },
+      "summary": "1 angle + 2 value @ Sportsbet"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "legs": [
+        "4711294-pts-15"
+      ],
+      "combinedProbability": 0.557,
+      "combinedFairPrice": 1.8,
+      "combinedTakeAt": 1.94,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 1.8,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 1.8,
+      "bookieTotals": {
+        "Sportsbet": 1.8,
+        "TAB": 1.68,
+        "Ladbrokes": 1.72,
+        "Neds": 1.72,
+        "PointsBet": 1.74,
+        "Unibet": 1.75
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie"
     },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "variant": "slateAngle",
+      "legs": [
+        "5211175-pts-12",
+        "4431736-3pm-4"
+      ],
+      "combinedProbability": 0.190773,
+      "combinedFairPrice": 5.24,
+      "combinedTakeAt": 5.66,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6,
+      "bookieTotals": {
+        "Ladbrokes": 6,
+        "Neds": 6,
+        "PointsBet": 5.5
+      },
+      "stakeUnits": 0.1,
+      "summary": "2 higher-rung angle legs slate-wide @ Ladbrokes",
+      "cardTier": "bronze"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 4 games, 0 built)"
+      "legs": [
+        "4711294-3pm-3",
+        "4871145-reb-8",
+        "4432822-pts-11"
+      ],
+      "combinedProbability": 0.07745694,
+      "combinedFairPrice": 12.91,
+      "combinedTakeAt": 13.94,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 11.48,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 11.48,
+      "bookieTotals": {
+        "PointsBet": 11.48
+      },
+      "summary": "Bulls @ Mavericks · angle legs · bookie total $7–15 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
-    },
+      "legs": [
+        "4432822-pts-15"
+      ],
+      "combinedProbability": 0.215,
+      "combinedFairPrice": 4.65,
+      "combinedTakeAt": 5.02,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 5.8,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 5.8,
+      "bookieTotals": {
+        "Sportsbet": 5.2,
+        "TAB": 4.75,
+        "Ladbrokes": 5.8,
+        "Neds": 5.8,
+        "PointsBet": 5.25
+      },
+      "summary": "1 leg · Isaac Okoro pts @ Ladbrokes $5.80"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "q1Multi",
       "label": "Best Q1 Play",

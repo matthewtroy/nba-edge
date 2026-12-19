@@ -14,6 +14,8 @@
         "playerId": "3135045",
         "playerName": "Grayson Allen",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.1,
         "evidence": "Miller out → Allen 5.0 ast in 3 games without him (vs 2.8 avg), 30 min"
       },
@@ -61,6 +63,8 @@
         "playerId": "3135045",
         "playerName": "Grayson Allen",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.1,
         "evidence": "If White sits: Grayson Allen 14.5 pts/game, 28 min"
       }
@@ -80,22 +84,26 @@
         "playerId": "4702382",
         "playerName": "Tristan da Silva",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.05,
-        "evidence": "If Bane sits: Tristan da Silva 14.1 pts/game, 30 min"
+        "evidence": "If Bane sits: Tristan da Silva 14.0 pts/game, 30 min"
       },
       {
         "playerId": "4712849",
         "playerName": "Anthony Black",
         "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Bane sits: Anthony Black 13.7 pts/game, 31 min"
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.11,
+        "evidence": "If Bane sits: Anthony Black 13.5 pts/game, 31 min"
       },
       {
-        "playerId": "4277847",
-        "playerName": "Wendell Carter Jr.",
+        "playerId": "4432165",
+        "playerName": "Jalen Suggs",
         "rung": "pts 5+",
-        "fair": 1.14,
-        "evidence": "If Bane sits: Wendell Carter Jr. 12.1 pts/game, 31 min"
+        "fair": 1.31,
+        "evidence": "If Bane sits: Jalen Suggs 12.4 pts/game, 29 min"
       }
     ]
   },
@@ -113,8 +121,8 @@
         "playerId": "4432165",
         "playerName": "Jalen Suggs",
         "rung": "pts 5+",
-        "fair": 1.28,
-        "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 4.1 avg), 31 min"
+        "fair": 1.31,
+        "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 4.3 avg), 31 min"
       }
     ]
   },
@@ -124,30 +132,35 @@
     "teamId": "19",
     "teamName": "Orlando Magic",
     "reasons": [
-      "questionable"
+      "questionable",
+      "b2b-rest"
     ],
-    "detail": "questionable",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4066320",
         "playerName": "Desmond Bane",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Jr. sits: Desmond Bane 18.9 pts/game, 34 min"
+        "evidence": "If Jr. sits: Desmond Bane 18.6 pts/game, 34 min"
       },
       {
         "playerId": "4702382",
         "playerName": "Tristan da Silva",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.05,
-        "evidence": "If Jr. sits: Tristan da Silva 14.1 pts/game, 30 min"
+        "evidence": "If Jr. sits: Tristan da Silva 14.0 pts/game, 30 min"
       },
       {
         "playerId": "4712849",
         "playerName": "Anthony Black",
         "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Jr. sits: Anthony Black 13.7 pts/game, 31 min"
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.11,
+        "evidence": "If Jr. sits: Anthony Black 13.5 pts/game, 31 min"
       }
     ]
   },
@@ -162,25 +175,27 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4066320",
-        "playerName": "Desmond Bane",
+        "playerId": "4432165",
+        "playerName": "Jalen Suggs",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wagner sits: Desmond Bane 18.9 pts/game, 34 min"
+        "fair": 1.31,
+        "evidence": "Wagner out → Suggs 27.3 pts in 3 games without him (vs 9.5 avg), 31 min"
       },
       {
-        "playerId": "4702382",
-        "playerName": "Tristan da Silva",
+        "playerId": "6478",
+        "playerName": "Nikola Vucevic",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Wagner sits: Tristan da Silva 14.1 pts/game, 30 min"
+        "fair": 1.85,
+        "evidence": "Wagner out → Vucevic 7.3 reb in 3 games without him (vs 3.5 avg), 19 min"
       },
       {
         "playerId": "4712849",
         "playerName": "Anthony Black",
         "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Wagner sits: Anthony Black 13.7 pts/game, 31 min"
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.11,
+        "evidence": "Wagner out → Black 2.0 3pm in 3 games without him (vs 1.6 avg), 32 min"
       }
     ]
   },
@@ -199,21 +214,23 @@
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
         "fair": 1.25,
-        "evidence": "Doncic out → Grimes 2.3 3pm in 4 games without him (vs 1.9 avg), 37 min"
+        "evidence": "Doncic out → Grimes 2.3 3pm in 4 games without him (vs 2.0 avg), 37 min"
       },
       {
         "playerId": "4277811",
         "playerName": "Collin Sexton",
         "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "Doncic out → Sexton 1.8 3pm in 5 games without him (vs 0.7 avg), 20 min"
+        "fair": 1.19,
+        "evidence": "Doncic out → Sexton 2.0 3pm in 4 games without him (vs 0.7 avg), 21 min"
       },
       {
-        "playerId": "4278580",
-        "playerName": "Sandro Mamukelashvili",
+        "playerId": "3907498",
+        "playerName": "Matisse Thybulle",
         "rung": "pts 5+",
-        "fair": 1.56,
-        "evidence": "Doncic out: Mamukelashvili 3PA 1.8 (season 0.4), 22 min in 4 games without him"
+        "bookie": "Dabble",
+        "price": 1.55,
+        "fair": 1.8,
+        "evidence": "Doncic out → Thybulle 1.5 3pm in 4 games without him (vs 1.4 avg), 27 min"
       }
     ]
   },
@@ -232,21 +249,21 @@
         "playerName": "Luka Doncic",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Kessler sits: Luka Doncic 36.1 pts/game, 36 min"
+        "evidence": "If Kessler sits: Luka Doncic 36.4 pts/game, 36 min"
       },
       {
         "playerId": "4066457",
         "playerName": "Austin Reaves",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Kessler sits: Austin Reaves 25.4 pts/game, 36 min"
+        "fair": 1.1,
+        "evidence": "If Kessler sits: Austin Reaves 25.8 pts/game, 36 min"
       },
       {
         "playerId": "4397014",
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
         "fair": 1.25,
-        "evidence": "If Kessler sits: Quentin Grimes 12.8 pts/game, 29 min"
+        "evidence": "If Kessler sits: Quentin Grimes 12.6 pts/game, 29 min"
       }
     ]
   },
@@ -265,19 +282,21 @@
         "playerName": "Luka Doncic",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Reaves sits: Luka Doncic 36.1 pts/game, 36 min"
+        "evidence": "If Reaves sits: Luka Doncic 36.4 pts/game, 36 min"
       },
       {
         "playerId": "4397014",
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
         "fair": 1.25,
-        "evidence": "If Reaves sits: Quentin Grimes 12.8 pts/game, 29 min"
+        "evidence": "If Reaves sits: Quentin Grimes 12.6 pts/game, 29 min"
       },
       {
         "playerId": "4433136",
         "playerName": "Walker Kessler",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.09,
         "fair": 1.1,
         "evidence": "If Reaves sits: Walker Kessler 12.6 pts/game, 32 min"
       }
@@ -298,21 +317,21 @@
         "playerName": "Luka Doncic",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Thybulle sits: Luka Doncic 36.1 pts/game, 36 min"
+        "evidence": "If Thybulle sits: Luka Doncic 36.4 pts/game, 36 min"
       },
       {
         "playerId": "4066457",
         "playerName": "Austin Reaves",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Thybulle sits: Austin Reaves 25.4 pts/game, 36 min"
+        "fair": 1.1,
+        "evidence": "If Thybulle sits: Austin Reaves 25.8 pts/game, 36 min"
       },
       {
         "playerId": "4397014",
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
         "fair": 1.25,
-        "evidence": "If Thybulle sits: Quentin Grimes 12.8 pts/game, 29 min"
+        "evidence": "If Thybulle sits: Quentin Grimes 12.6 pts/game, 29 min"
       }
     ]
   },
@@ -327,25 +346,20 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "2990984",
-        "playerName": "Buddy Hield",
-        "rung": "pts 5+",
-        "fair": 1.33,
-        "evidence": "Powell out → Hield 4.1 3pm in 8 games without him (vs 1.9 avg), 26 min"
-      },
-      {
         "playerId": "4683750",
         "playerName": "Jordan Hawkins",
         "rung": "pts 5+",
         "fair": 1.41,
-        "evidence": "Powell out → Hawkins 1.8 3pm in 11 games without him (vs 0.0 avg), 19 min"
+        "evidence": "Powell out → Hawkins 2.0 3pm in 10 games without him (vs 0.0 avg), 20 min"
       },
       {
         "playerId": "4871145",
         "playerName": "Josh Giddey",
         "rung": "pts 5+",
-        "fair": 1.14,
-        "evidence": "Powell out → Giddey 11.3 ast in 8 games without him (vs 7.6 avg), 30 min"
+        "bookie": "Sportsbet",
+        "price": 1.04,
+        "fair": 1.13,
+        "evidence": "Powell out → Giddey 11.3 ast in 8 games without him (vs 7.7 avg), 30 min"
       }
     ]
   },
@@ -363,22 +377,26 @@
         "playerId": "2990984",
         "playerName": "Buddy Hield",
         "rung": "pts 5+",
-        "fair": 1.33,
-        "evidence": "Wilson out → Hield 3.4 3pm in 16 games without him (vs 1.0 avg), 23 min"
-      },
-      {
-        "playerId": "4711294",
-        "playerName": "Matas Buzelis",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "Wilson out → Buzelis 2.4 3pm in 17 games without him (vs 1.4 avg), 30 min"
+        "bookie": "TAB",
+        "price": 1.28,
+        "fair": 1.23,
+        "evidence": "Wilson out → Hield 3.3 3pm in 17 games without him (vs 1.0 avg), 23 min"
       },
       {
         "playerId": "4395626",
         "playerName": "Tre Jones",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Wilson out → Jones 5.5 ast in 17 games without him (vs 2.9 avg), 22 min"
+        "evidence": "Wilson out → Jones 5.4 ast in 18 games without him (vs 2.9 avg), 22 min"
+      },
+      {
+        "playerId": "4711294",
+        "playerName": "Matas Buzelis",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.1,
+        "evidence": "Wilson out → Buzelis 2.4 3pm in 18 games without him (vs 1.4 avg), 30 min"
       }
     ]
   },
@@ -410,6 +428,8 @@
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
         "evidence": "Holiday out → Camara 3.6 3pm in 5 games without him (vs 2.6 avg), 36 min"
       }
@@ -436,6 +456,8 @@
         "playerId": "4278049",
         "playerName": "Daniel Gafford",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.21,
         "evidence": "If Martin sits: Daniel Gafford 10.5 pts/game, 24 min"
       },
@@ -443,6 +465,8 @@
         "playerId": "4278594",
         "playerName": "Naji Marshall",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
         "fair": 1.12,
         "evidence": "If Martin sits: Naji Marshall 10.5 pts/game, 23 min"
       }

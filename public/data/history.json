@@ -96002,7 +96002,9 @@
       "playerId": "4066993",
       "gameId": "401909317",
       "market": "ast",
-      "line": 3
+      "line": 3,
+      "result": "hit",
+      "gradedAt": "2026-12-19T08:08:20.249Z"
     },
     {
       "id": "4066993-3pm-1",
@@ -96011,7 +96013,9 @@
       "playerId": "4066993",
       "gameId": "401909317",
       "market": "3pm",
-      "line": 1
+      "line": 1,
+      "result": "miss",
+      "gradedAt": "2026-12-19T08:08:20.249Z"
     },
     {
       "id": "4066993-3pm-2",
@@ -96020,7 +96024,9 @@
       "playerId": "4066993",
       "gameId": "401909317",
       "market": "3pm",
-      "line": 2
+      "line": 2,
+      "result": "miss",
+      "gradedAt": "2026-12-19T08:08:20.249Z"
     },
     {
       "id": "4277869-reb-3",
@@ -355296,7 +355302,9 @@
       "playerId": "5041951",
       "gameId": "401937111",
       "market": "pts",
-      "line": 15
+      "line": 15,
+      "result": "hit",
+      "gradedAt": "2026-12-19T08:08:20.249Z"
     },
     {
       "id": "5041951-pts-20",
@@ -535774,7 +535782,9 @@
       "playerId": "5037871",
       "gameId": "401910115",
       "market": "pts",
-      "line": 20
+      "line": 20,
+      "result": "hit",
+      "gradedAt": "2026-12-19T08:08:20.249Z"
     },
     {
       "id": "5037871-pts-22",
@@ -657998,6 +658008,708 @@
       "line": 10,
       "result": "hit",
       "gradedAt": "2026-12-19T05:51:22.669Z"
+    },
+    {
+      "id": "4576060-3pm-1",
+      "date": "2026-12-19",
+      "probability": 0.119,
+      "playerId": "4576060",
+      "gameId": "401910133",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "4576060-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.068,
+      "playerId": "4576060",
+      "gameId": "401910133",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4684272-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.464,
+      "playerId": "4684272",
+      "gameId": "401910139",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4684272-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.281,
+      "playerId": "4684272",
+      "gameId": "401910139",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4684272-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.165,
+      "playerId": "4684272",
+      "gameId": "401910139",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4684272-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.095,
+      "playerId": "4684272",
+      "gameId": "401910139",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "5175643-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.395,
+      "playerId": "5175643",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "5175643-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.231,
+      "playerId": "5175643",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "5175643-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.077,
+      "playerId": "5175643",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4702177-3pm-1",
+      "date": "2026-12-19",
+      "probability": 0.474,
+      "playerId": "4702177",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "4702177-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.207,
+      "playerId": "4702177",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4702177-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.089,
+      "playerId": "4702177",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4277956-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.25,
+      "playerId": "4277956",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4277956-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.13,
+      "playerId": "4277956",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4277956-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.065,
+      "playerId": "4277956",
+      "gameId": "401910137",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4702382-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.067,
+      "playerId": "4702382",
+      "gameId": "401910137",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "4432165-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.09,
+      "playerId": "4432165",
+      "gameId": "401910137",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "3908845-reb-5",
+      "date": "2026-12-19",
+      "probability": 0.491,
+      "playerId": "3908845",
+      "gameId": "401910138",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "4684742-reb-13",
+      "date": "2026-12-19",
+      "probability": 0.187,
+      "playerId": "4684742",
+      "gameId": "401910138",
+      "market": "reb",
+      "line": 13
+    },
+    {
+      "id": "4066757-pts-10",
+      "date": "2026-12-19",
+      "probability": 0.458,
+      "playerId": "4066757",
+      "gameId": "401910138",
+      "market": "pts",
+      "line": 10
+    },
+    {
+      "id": "4066757-pts-15",
+      "date": "2026-12-19",
+      "probability": 0.144,
+      "playerId": "4066757",
+      "gameId": "401910138",
+      "market": "pts",
+      "line": 15
+    },
+    {
+      "id": "4066757-pts-20",
+      "date": "2026-12-19",
+      "probability": 0.057,
+      "playerId": "4066757",
+      "gameId": "401910138",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4066757-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.309,
+      "playerId": "4066757",
+      "gameId": "401910138",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4066757-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.107,
+      "playerId": "4066757",
+      "gameId": "401910138",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4701233-reb-3",
+      "date": "2026-12-19",
+      "probability": 0.35,
+      "playerId": "4701233",
+      "gameId": "401910138",
+      "market": "reb",
+      "line": 3
+    },
+    {
+      "id": "4701233-reb-5",
+      "date": "2026-12-19",
+      "probability": 0.141,
+      "playerId": "4701233",
+      "gameId": "401910138",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "4701233-reb-7",
+      "date": "2026-12-19",
+      "probability": 0.077,
+      "playerId": "4701233",
+      "gameId": "401910138",
+      "market": "reb",
+      "line": 7
+    },
+    {
+      "id": "5041951-pts-15",
+      "date": "2026-12-19",
+      "probability": 0.183,
+      "playerId": "5041951",
+      "gameId": "401910138",
+      "market": "pts",
+      "line": 15
+    },
+    {
+      "id": "4066993-pts-5",
+      "date": "2026-12-19",
+      "probability": 0.224,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 5
+    },
+    {
+      "id": "4066993-pts-10",
+      "date": "2026-12-19",
+      "probability": 0.124,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 10
+    },
+    {
+      "id": "4066993-pts-15",
+      "date": "2026-12-19",
+      "probability": 0.111,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 15
+    },
+    {
+      "id": "4066993-pts-20",
+      "date": "2026-12-19",
+      "probability": 0.088,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4066993-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.05,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "4066993-reb-3",
+      "date": "2026-12-19",
+      "probability": 0.292,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "reb",
+      "line": 3
+    },
+    {
+      "id": "4066993-reb-5",
+      "date": "2026-12-19",
+      "probability": 0.111,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "4066993-reb-7",
+      "date": "2026-12-19",
+      "probability": 0.07,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "reb",
+      "line": 7
+    },
+    {
+      "id": "4066993-ast-3",
+      "date": "2026-12-19",
+      "probability": 0.403,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "ast",
+      "line": 3
+    },
+    {
+      "id": "4066993-ast-5",
+      "date": "2026-12-19",
+      "probability": 0.191,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "ast",
+      "line": 5
+    },
+    {
+      "id": "4066993-ast-7",
+      "date": "2026-12-19",
+      "probability": 0.087,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "ast",
+      "line": 7
+    },
+    {
+      "id": "4066993-3pm-1",
+      "date": "2026-12-19",
+      "probability": 0.298,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "4066993-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.152,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4066993-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.082,
+      "playerId": "4066993",
+      "gameId": "401910134",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "6475-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.053,
+      "playerId": "6475",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "3913176-pts-30",
+      "date": "2026-12-19",
+      "probability": 0.05,
+      "playerId": "3913176",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 30
+    },
+    {
+      "id": "5108024-pts-20",
+      "date": "2026-12-19",
+      "probability": 0.05,
+      "playerId": "5108024",
+      "gameId": "401910134",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4600663-3pm-1",
+      "date": "2026-12-19",
+      "probability": 0.128,
+      "playerId": "4600663",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "4600663-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.073,
+      "playerId": "4600663",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4903027-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.568,
+      "playerId": "4903027",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4903027-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.408,
+      "playerId": "4903027",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4903027-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.279,
+      "playerId": "4903027",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4431785-3pm-1",
+      "date": "2026-12-19",
+      "probability": 0.57,
+      "playerId": "4431785",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 1
+    },
+    {
+      "id": "4431785-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.283,
+      "playerId": "4431785",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4431785-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.133,
+      "playerId": "4431785",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4431785-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.061,
+      "playerId": "4431785",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4781746-reb-3",
+      "date": "2026-12-19",
+      "probability": 0.477,
+      "playerId": "4781746",
+      "gameId": "401910140",
+      "market": "reb",
+      "line": 3
+    },
+    {
+      "id": "4781746-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.427,
+      "playerId": "4781746",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4781746-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.124,
+      "playerId": "4781746",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4781746-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.063,
+      "playerId": "4781746",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "2990992-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.051,
+      "playerId": "2990992",
+      "gameId": "401910140",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4432639-dd-1",
+      "date": "2026-12-19",
+      "probability": 0.166,
+      "playerId": "4432639",
+      "gameId": "401910140",
+      "market": "dd",
+      "line": 1
+    },
+    {
+      "id": "4066383-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.06,
+      "playerId": "4066383",
+      "gameId": "401910141",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "4433247-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.489,
+      "playerId": "4433247",
+      "gameId": "401910142",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4433247-3pm-3",
+      "date": "2026-12-19",
+      "probability": 0.283,
+      "playerId": "4433247",
+      "gameId": "401910142",
+      "market": "3pm",
+      "line": 3
+    },
+    {
+      "id": "4433247-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.154,
+      "playerId": "4433247",
+      "gameId": "401910142",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4433247-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.081,
+      "playerId": "4433247",
+      "gameId": "401910142",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "4431671-reb-10",
+      "date": "2026-12-19",
+      "probability": 0.2,
+      "playerId": "4431671",
+      "gameId": "401910142",
+      "market": "reb",
+      "line": 10
+    },
+    {
+      "id": "3945274-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.527,
+      "playerId": "3945274",
+      "gameId": "401910142",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4066457-reb-5",
+      "date": "2026-12-19",
+      "probability": 0.431,
+      "playerId": "4066457",
+      "gameId": "401910142",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "4437244-pts-25",
+      "date": "2026-12-19",
+      "probability": 0.063,
+      "playerId": "4437244",
+      "gameId": "401910143",
+      "market": "pts",
+      "line": 25
+    },
+    {
+      "id": "4431679-pts-20",
+      "date": "2026-12-19",
+      "probability": 0.051,
+      "playerId": "4431679",
+      "gameId": "401910143",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "5037871-pts-20",
+      "date": "2026-12-19",
+      "probability": 0.424,
+      "playerId": "5037871",
+      "gameId": "401910144",
+      "market": "pts",
+      "line": 20
+    },
+    {
+      "id": "4432822-reb-5",
+      "date": "2026-12-19",
+      "probability": 0.307,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "reb",
+      "line": 5
+    },
+    {
+      "id": "4432822-reb-7",
+      "date": "2026-12-19",
+      "probability": 0.151,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "reb",
+      "line": 7
+    },
+    {
+      "id": "4432822-reb-10",
+      "date": "2026-12-19",
+      "probability": 0.041,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "reb",
+      "line": 10
+    },
+    {
+      "id": "4432822-3pm-2",
+      "date": "2026-12-19",
+      "probability": 0.341,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "3pm",
+      "line": 2
+    },
+    {
+      "id": "4432822-3pm-4",
+      "date": "2026-12-19",
+      "probability": 0.106,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "3pm",
+      "line": 4
+    },
+    {
+      "id": "4432822-3pm-5",
+      "date": "2026-12-19",
+      "probability": 0.06,
+      "playerId": "4432822",
+      "gameId": "401910144",
+      "market": "3pm",
+      "line": 5
+    },
+    {
+      "id": "2595516-pts-30",
+      "date": "2026-12-19",
+      "probability": 0.141,
+      "playerId": "2595516",
+      "gameId": "401910144",
+      "market": "pts",
+      "line": 30
     }
   ],
   "multis": [
