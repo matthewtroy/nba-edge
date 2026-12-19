@@ -301,6 +301,36 @@
     "statusChangedAt": "2026-12-18T23:45:00.000Z"
   },
   {
+    "playerId": "4431690",
+    "playerName": "Zeke Nnaji",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "gameId": "401910134",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T22:16Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T22:00:00.000Z",
+    "statusChangedAt": "2026-12-17T22:00:00.000Z"
+  },
+  {
+    "playerId": "3064290",
+    "playerName": "Aaron Gordon",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "gameId": "401910134",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-18T22:43Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-17T22:00:00.000Z",
+    "statusChangedAt": "2026-12-17T22:00:00.000Z"
+  },
+  {
     "playerId": "3913176",
     "playerName": "Brandon Ingram",
     "teamId": "12",
@@ -331,36 +361,6 @@
     "reportTime": "2026-12-19T03:45:00.000Z",
     "firstObservedAt": "2026-12-19T03:45:00.000Z",
     "statusChangedAt": "2026-12-19T03:45:00.000Z"
-  },
-  {
-    "playerId": "3064290",
-    "playerName": "Aaron Gordon",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "gameId": "401910134",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-18T22:43Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ],
-    "firstObservedAt": "2026-12-17T22:00:00.000Z",
-    "statusChangedAt": "2026-12-17T22:00:00.000Z"
-  },
-  {
-    "playerId": "4431690",
-    "playerName": "Zeke Nnaji",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "gameId": "401910134",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-17T22:16Z",
-    "adminFlags": [
-      "Not on parsed official report"
-    ],
-    "firstObservedAt": "2026-12-17T22:00:00.000Z",
-    "statusChangedAt": "2026-12-17T22:00:00.000Z"
   },
   {
     "playerId": "6580",
@@ -529,77 +529,6 @@
     "statusChangedAt": "2026-12-17T23:00:00.000Z"
   },
   {
-    "playerId": "4278053",
-    "playerName": "Davion Mitchell",
-    "teamId": "14",
-    "teamName": "Miami Heat",
-    "gameId": "401910134",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-18T23:20Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ],
-    "teammateEffects": [
-      {
-        "playerId": "3032977",
-        "playerName": "Giannis Antetokounmpo",
-        "stat": "pts",
-        "delta": 3.5
-      },
-      {
-        "playerId": "4066261",
-        "playerName": "Bam Adebayo",
-        "stat": "pts",
-        "delta": 2.8
-      },
-      {
-        "playerId": "6475",
-        "playerName": "Klay Thompson",
-        "stat": "pts",
-        "delta": 1.5
-      },
-      {
-        "playerId": "3032977",
-        "playerName": "Giannis Antetokounmpo",
-        "stat": "ast",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4601025",
-        "playerName": "Pelle Larsson",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
-        "playerId": "5107157",
-        "playerName": "Ryan Conwell",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "3064482",
-        "playerName": "Bobby Portis",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "3059319",
-        "playerName": "Andrew Wiggins",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "4997528",
-        "playerName": "Nikola Jovic",
-        "stat": "pts",
-        "delta": 0.8
-      }
-    ],
-    "firstObservedAt": "2026-12-18T18:00:00.000Z",
-    "statusChangedAt": "2026-12-18T23:30:00.000Z"
-  },
-  {
     "playerId": "3059319",
     "playerName": "Andrew Wiggins",
     "teamId": "14",
@@ -611,46 +540,23 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3032977",
-        "playerName": "Giannis Antetokounmpo",
-        "stat": "pts",
-        "delta": 1.6
-      },
-      {
-        "playerId": "4066261",
-        "playerName": "Bam Adebayo",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
-        "playerId": "4278053",
-        "playerName": "Davion Mitchell",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "6475",
-        "playerName": "Klay Thompson",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4601025",
-        "playerName": "Pelle Larsson",
-        "stat": "pts",
-        "delta": 0.6
-      },
-      {
-        "playerId": "5107157",
-        "playerName": "Ryan Conwell",
-        "stat": "pts",
-        "delta": 0.5
-      }
-    ],
     "firstObservedAt": "2026-12-18T18:00:00.000Z",
     "statusChangedAt": "2026-12-18T18:00:00.000Z"
+  },
+  {
+    "playerId": "4278053",
+    "playerName": "Davion Mitchell",
+    "teamId": "14",
+    "teamName": "Miami Heat",
+    "gameId": "401910134",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-18T23:20Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-18T18:00:00.000Z",
+    "statusChangedAt": "2026-12-18T23:30:00.000Z"
   },
   {
     "playerId": "4395725",
