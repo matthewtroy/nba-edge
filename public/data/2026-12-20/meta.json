@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T05:06:24.780Z",
+  "lastUpdated": "2026-12-19T05:20:31.477Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,9 +10,9 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 83,
-  "modelSanityFailures": 14,
-  "formGuardExcludedCount": 197,
+  "modelSanityChecked": 85,
+  "modelSanityFailures": 13,
+  "formGuardExcludedCount": 191,
   "gameOddsPriceAge": {
     "401910145": "Prices from 4:33 pm",
     "401910146": "Prices from 4:33 pm",
@@ -21,36 +21,36 @@
   },
   "slateTipDate": "2026-12-20",
   "whatChanged": [
-    "Franz Wagner out → Goga Bitadze +5.5 pts",
+    "Franz Wagner out → Jalen Suggs +6.9 pts",
     "Jalen Johnson out → Nickeil Alexander-Walker +3.9 pts",
     "Aaron Wiggins out → Nickeil Alexander-Walker +2.9 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_00AM.pdf",
-    "reportTime": "2026-12-19T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_15AM.pdf",
+    "reportTime": "2026-12-19T05:15:00.000Z",
     "rowsParsed": 25,
     "rowsMatchedToSlate": 21
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 272,
+      "total": 264,
       "priced": 0
     },
     "reb": {
-      "total": 208,
+      "total": 210,
       "priced": 0
     },
     "ast": {
-      "total": 123,
+      "total": 125,
       "priced": 0
     },
     "3pm": {
-      "total": 233,
+      "total": 234,
       "priced": 0
     },
     "dd": {
-      "total": 21,
+      "total": 22,
       "priced": 0
     },
     "td": {
@@ -68,17 +68,17 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-19T05:06:24.898Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-19T05:20:31.671Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": false,
-        "why": "no Pistons/ORL big reb legs"
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+11.7 fc=40"
       },
       "lac_beal": {
         "pass": false,

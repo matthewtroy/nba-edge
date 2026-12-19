@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T05:06:10.944Z",
+  "lastUpdated": "2026-12-19T05:20:20.706Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,14 @@
   "slateSize": 12,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Baylor Scheierman (Boston Celtics): top modeled delta +1.4 pts on Jayson Tatum (below display threshold)"
+    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 250,
+  "q1ExclusionLog": [
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
+  ],
+  "modelSanityChecked": 261,
   "modelSanityFailures": 36,
-  "formGuardExcludedCount": 804,
+  "formGuardExcludedCount": 845,
   "gameOddsPriceAge": {
     "401910133": "Prices from 4:33 pm",
     "401910134": "Prices from 4:33 pm",
@@ -29,44 +32,44 @@
   },
   "slateTipDate": "2026-12-19",
   "whatChanged": [
-    "Collin Gillespie out → Devin Booker +6.6 pts",
-    "Franz Wagner out → Goga Bitadze +5.5 pts",
-    "De'Aaron Fox out → Dylan Harper +4.7 pts"
+    "Franz Wagner out → Jalen Suggs +6.9 pts",
+    "De'Aaron Fox out → Dylan Harper +4.7 pts",
+    "Davion Mitchell out → Giannis Antetokounmpo +3.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_00AM.pdf",
-    "reportTime": "2026-12-19T05:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_12_15AM.pdf",
+    "reportTime": "2026-12-19T05:15:00.000Z",
     "rowsParsed": 25,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 818,
+      "total": 869,
       "priced": 0
     },
     "reb": {
-      "total": 658,
+      "total": 686,
       "priced": 0
     },
     "ast": {
-      "total": 450,
+      "total": 473,
       "priced": 0
     },
     "3pm": {
-      "total": 753,
+      "total": 791,
       "priced": 0
     },
     "dd": {
-      "total": 72,
+      "total": 76,
       "priced": 0
     },
     "q1reb": {
-      "total": 9,
+      "total": 3,
       "priced": 0
     },
     "td": {
-      "total": 5,
+      "total": 6,
       "priced": 0
     },
     "q1pts": {
@@ -76,7 +79,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-19T05:06:11.427Z",
+    "ranAt": "2026-12-19T05:20:20.990Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -94,7 +97,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Mikal Bridges Δ=8.1"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=7.2"
       },
       "grimes_reaves": {
         "pass": false,
@@ -102,7 +105,7 @@
       },
       "coward_edey_boozer": {
         "pass": true,
-        "why": "pool=true Δ=5.5 p=0.92 reb line 3"
+        "why": "pool=true Δ=4.3 p=0.92 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,
