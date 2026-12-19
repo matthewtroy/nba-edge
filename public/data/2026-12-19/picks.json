@@ -638649,6 +638649,843 @@
     ]
   },
   {
+    "id": "6440-pts-5",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.91,
+    "modelProbability": 0.91,
+    "preBlendModelProbability": 0.91,
+    "probabilityMatchupShadow": 0.91,
+    "fairPrice": 1.1,
+    "takeAt": 1.19,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "High probability"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "pts line 5 · 5+ in 3 of last 3 · 21 min"
+      },
+      {
+        "type": "avg",
+        "text": "Last 3: 9.0 pts avg"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      11,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "pts line 5 · 5+ in 3 of last 3 · 21 min · Last 3: 9.0 pts avg",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "pts line 5 · 5+ in 3 of last 3 · 21 min · Last 3: 9.0 pts avg"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th scorer (Wembanyama, Harper playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-pts-10",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.721,
+    "modelProbability": 0.721,
+    "preBlendModelProbability": 0.721,
+    "probabilityMatchupShadow": 0.897,
+    "fairPrice": 1.39,
+    "takeAt": 1.5,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Model capped",
+      "High probability"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "pts line 10 · 10+ in 2 of last 3 · 21 min"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 2 of last 3"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      10,
+      11,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "pts line 10 · 10+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "pts line 10 · 10+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 4th scorer (Wembanyama, Harper playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-reb-3",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.839,
+    "modelProbability": 0.839,
+    "preBlendModelProbability": 0.839,
+    "probabilityMatchupShadow": 0.839,
+    "fairPrice": 1.19,
+    "takeAt": 1.29,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "High probability"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "reb line 3 · 3+ in 3 of last 3 · 21 min"
+      },
+      {
+        "type": "avg",
+        "text": "Last 3: 7.3 reb avg"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      12,
+      6,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "reb line 3 · 3+ in 3 of last 3 · 21 min · Last 3: 7.3 reb avg",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "reb line 3 · 3+ in 3 of last 3 · 21 min · Last 3: 7.3 reb avg"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-reb-5",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "reb",
+    "line": 5,
+    "probability": 0.531,
+    "modelProbability": 0.531,
+    "preBlendModelProbability": 0.531,
+    "probabilityMatchupShadow": 0.531,
+    "fairPrice": 1.88,
+    "takeAt": 2.03,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "reb line 5 · 5+ in 2 of last 3 · 21 min"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 2 of last 3"
+      },
+      {
+        "type": "avg",
+        "text": "Last 3: 7.3 reb avg"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      12,
+      6,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "reb line 5 · 5+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3 · Last 3: 7.3 reb avg",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "reb line 5 · 5+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3 · Last 3: 7.3 reb avg"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-reb-7",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "reb",
+    "line": 7,
+    "probability": 0.247,
+    "modelProbability": 0.247,
+    "preBlendModelProbability": 0.247,
+    "probabilityMatchupShadow": 0.247,
+    "fairPrice": 4.05,
+    "takeAt": 4.37,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "reb line 7 · 7+ in 1 of last 3 · 21 min"
+      },
+      {
+        "type": "h2h",
+        "text": "Best this season: 12 vs Bulls"
+      },
+      {
+        "type": "avg",
+        "text": "Last 3: 7.3 reb avg"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      12,
+      6,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "reb line 7 · 7+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls · Last 3: 7.3 reb avg",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "reb line 7 · 7+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls · Last 3: 7.3 reb avg"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-reb-10",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "reb",
+    "line": 10,
+    "probability": 0.05,
+    "modelProbability": 0.05,
+    "preBlendModelProbability": 0.05,
+    "probabilityMatchupShadow": 0.05,
+    "fairPrice": 20,
+    "takeAt": 21.6,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "reb line 10 · 10+ in 1 of last 3 · 21 min"
+      },
+      {
+        "type": "h2h",
+        "text": "Best this season: 12 vs Bulls"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      12,
+      6,
+      4
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "reb line 10 · 10+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "reb line 10 · 10+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "6440-3pm-1",
+    "gameId": "401910144",
+    "team": "San Antonio Spurs",
+    "opponent": "Chicago Bulls",
+    "playerId": "6440",
+    "playerName": "Tobias Harris",
+    "headshotUrl": "headshots/6440.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.666,
+    "modelProbability": 0.666,
+    "preBlendModelProbability": 0.666,
+    "probabilityMatchupShadow": 0.666,
+    "fairPrice": 1.5,
+    "takeAt": 1.62,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "3pm line 1 · 1+ in 2 of last 3 · 21 min"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 2 of last 3"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      0,
+      1,
+      1
+    ],
+    "lastTenOpponentAbbrevs": [
+      "CHI",
+      "@CLE",
+      "LAC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-19T01:00:00.000+00:00",
+      "2026-12-16T01:00:00.000+00:00",
+      "2026-12-14T00:00:00.000+00:00"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "opp": "CHI",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-16T01:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 22,
+        "pts": 11,
+        "reb": 6,
+        "ast": 2,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-14T00:00:00.000+00:00",
+        "opp": "LAC",
+        "minutes": 15,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 1,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 21.4,
+    "starter": false,
+    "starterEligible": false,
+    "seasonAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "lastFiveAvg": {
+      "pts": 9,
+      "reb": 7.333333333333333,
+      "ast": 1.3333333333333333,
+      "threes": 0.6666666666666666
+    },
+    "reasonLine": "3pm line 1 · 1+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3",
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "3pm line 1 · 1+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 5th shooter (Champagnie, Wembanyama playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "3064560-pts-5",
     "gameId": "401910144",
     "team": "San Antonio Spurs",
@@ -644894,843 +645731,6 @@
     },
     "adminNotes": [
       "Pecking order: 3rd creator (Castle, Harper playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-pts-5",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.91,
-    "modelProbability": 0.91,
-    "preBlendModelProbability": 0.91,
-    "probabilityMatchupShadow": 0.91,
-    "fairPrice": 1.1,
-    "takeAt": 1.19,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "High probability"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "pts line 5 · 5+ in 3 of last 3 · 21 min"
-      },
-      {
-        "type": "avg",
-        "text": "Last 3: 9.0 pts avg"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      11,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "pts line 5 · 5+ in 3 of last 3 · 21 min · Last 3: 9.0 pts avg",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "pts line 5 · 5+ in 3 of last 3 · 21 min · Last 3: 9.0 pts avg"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th scorer (Wembanyama, Harper playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-pts-10",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.721,
-    "modelProbability": 0.721,
-    "preBlendModelProbability": 0.721,
-    "probabilityMatchupShadow": 0.897,
-    "fairPrice": 1.39,
-    "takeAt": 1.5,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Model capped",
-      "High probability"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "pts line 10 · 10+ in 2 of last 3 · 21 min"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 2 of last 3"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      10,
-      11,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "pts line 10 · 10+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "pts line 10 · 10+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 4th scorer (Wembanyama, Harper playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-reb-3",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.839,
-    "modelProbability": 0.839,
-    "preBlendModelProbability": 0.839,
-    "probabilityMatchupShadow": 0.839,
-    "fairPrice": 1.19,
-    "takeAt": 1.29,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "High probability"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "reb line 3 · 3+ in 3 of last 3 · 21 min"
-      },
-      {
-        "type": "avg",
-        "text": "Last 3: 7.3 reb avg"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      12,
-      6,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "reb line 3 · 3+ in 3 of last 3 · 21 min · Last 3: 7.3 reb avg",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "reb line 3 · 3+ in 3 of last 3 · 21 min · Last 3: 7.3 reb avg"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-reb-5",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "reb",
-    "line": 5,
-    "probability": 0.531,
-    "modelProbability": 0.531,
-    "preBlendModelProbability": 0.531,
-    "probabilityMatchupShadow": 0.531,
-    "fairPrice": 1.88,
-    "takeAt": 2.03,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "reb line 5 · 5+ in 2 of last 3 · 21 min"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 2 of last 3"
-      },
-      {
-        "type": "avg",
-        "text": "Last 3: 7.3 reb avg"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      12,
-      6,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "reb line 5 · 5+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3 · Last 3: 7.3 reb avg",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "reb line 5 · 5+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3 · Last 3: 7.3 reb avg"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-reb-7",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "reb",
-    "line": 7,
-    "probability": 0.247,
-    "modelProbability": 0.247,
-    "preBlendModelProbability": 0.247,
-    "probabilityMatchupShadow": 0.247,
-    "fairPrice": 4.05,
-    "takeAt": 4.37,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "reb line 7 · 7+ in 1 of last 3 · 21 min"
-      },
-      {
-        "type": "h2h",
-        "text": "Best this season: 12 vs Bulls"
-      },
-      {
-        "type": "avg",
-        "text": "Last 3: 7.3 reb avg"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      12,
-      6,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "reb line 7 · 7+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls · Last 3: 7.3 reb avg",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "reb line 7 · 7+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls · Last 3: 7.3 reb avg"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-reb-10",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "reb",
-    "line": 10,
-    "probability": 0.05,
-    "modelProbability": 0.05,
-    "preBlendModelProbability": 0.05,
-    "probabilityMatchupShadow": 0.05,
-    "fairPrice": 20,
-    "takeAt": 21.6,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "reb line 10 · 10+ in 1 of last 3 · 21 min"
-      },
-      {
-        "type": "h2h",
-        "text": "Best this season: 12 vs Bulls"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      12,
-      6,
-      4
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "reb line 10 · 10+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "reb line 10 · 10+ in 1 of last 3 · 21 min · Best this season: 12 vs Bulls"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "6440-3pm-1",
-    "gameId": "401910144",
-    "team": "San Antonio Spurs",
-    "opponent": "Chicago Bulls",
-    "playerId": "6440",
-    "playerName": "Tobias Harris",
-    "headshotUrl": "headshots/6440.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.666,
-    "modelProbability": 0.666,
-    "preBlendModelProbability": 0.666,
-    "probabilityMatchupShadow": 0.666,
-    "fairPrice": 1.5,
-    "takeAt": 1.62,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "3pm line 1 · 1+ in 2 of last 3 · 21 min"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 2 of last 3"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      0,
-      1,
-      1
-    ],
-    "lastTenOpponentAbbrevs": [
-      "CHI",
-      "@CLE",
-      "LAC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-19T01:00:00.000+00:00",
-      "2026-12-16T01:00:00.000+00:00",
-      "2026-12-14T00:00:00.000+00:00"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-19T01:00:00.000+00:00",
-        "opp": "CHI",
-        "minutes": 23,
-        "pts": 10,
-        "reb": 12,
-        "ast": 1,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-16T01:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 22,
-        "pts": 11,
-        "reb": 6,
-        "ast": 2,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-14T00:00:00.000+00:00",
-        "opp": "LAC",
-        "minutes": 15,
-        "pts": 6,
-        "reb": 4,
-        "ast": 1,
-        "threes": 1,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 21.4,
-    "starter": false,
-    "starterEligible": false,
-    "seasonAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "lastFiveAvg": {
-      "pts": 9,
-      "reb": 7.333333333333333,
-      "ast": 1.3333333333333333,
-      "threes": 0.6666666666666666
-    },
-    "reasonLine": "3pm line 1 · 1+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3",
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "3pm line 1 · 1+ in 2 of last 3 · 21 min · Hit this line in 2 of last 3"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 5th shooter (Champagnie, Wembanyama playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
