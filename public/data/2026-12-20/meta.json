@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T22:45:52.366Z",
+  "lastUpdated": "2026-12-19T02:02:25.880Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,9 +10,9 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 84,
-  "modelSanityFailures": 10,
-  "formGuardExcludedCount": 195,
+  "modelSanityChecked": 80,
+  "modelSanityFailures": 14,
+  "formGuardExcludedCount": 192,
   "gameOddsPriceAge": {
     "401910145": "Prices from 4:33 pm",
     "401910146": "Prices from 4:33 pm",
@@ -21,44 +21,44 @@
   },
   "slateTipDate": "2026-12-20",
   "whatChanged": [
-    "Franz Wagner out → Jalen Suggs +6.9 pts",
+    "Franz Wagner out → Goga Bitadze +5.5 pts",
     "Jalen Johnson out → Nickeil Alexander-Walker +3.9 pts",
     "Coby White out → Brandon Miller +3.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_05_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_09_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_05_30PM.pdf",
-    "reportTime": "2026-12-18T22:30:00.000Z",
-    "rowsParsed": 142,
-    "rowsMatchedToSlate": 33
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_09_00PM.pdf",
+    "reportTime": "2026-12-19T02:00:00.000Z",
+    "rowsParsed": 157,
+    "rowsMatchedToSlate": 42
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 269,
+      "total": 271,
       "priced": 0
     },
     "reb": {
-      "total": 204,
+      "total": 199,
       "priced": 0
     },
     "ast": {
-      "total": 122,
+      "total": 116,
       "priced": 0
     },
     "3pm": {
-      "total": 232,
+      "total": 221,
       "priced": 0
     },
     "q1pts": {
-      "total": 18,
-      "priced": 0
-    },
-    "dd": {
       "total": 22,
       "priced": 0
     },
     "q1reb": {
       "total": 9,
+      "priced": 0
+    },
+    "dd": {
+      "total": 21,
       "priced": 0
     },
     "td": {
@@ -68,17 +68,17 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-18T22:45:52.447Z",
-    "passCount": 2,
-    "failCount": 6,
+    "ranAt": "2026-12-19T02:02:25.965Z",
+    "passCount": 1,
+    "failCount": 7,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
         "why": "no Derik Queen reb leg"
       },
       "det_orl_duren": {
-        "pass": true,
-        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+11.7 fc=40"
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
       },
       "lac_beal": {
         "pass": false,

@@ -1411,7 +1411,7 @@
       "method": "sum",
       "combinedBoost": 0.8,
       "appliedBoost": 0.8,
-      "loggedAt": "2026-12-18T22:45:06.413Z",
+      "loggedAt": "2026-12-19T02:01:42.026Z",
       "actualStat": 22
     },
     {
@@ -1572,7 +1572,7 @@
       "jointN": 5,
       "combinedBoost": 2.7,
       "appliedBoost": 2.7,
-      "loggedAt": "2026-12-18T22:45:11.269Z",
+      "loggedAt": "2026-12-19T02:01:46.749Z",
       "actualStat": 29
     },
     {
@@ -1593,7 +1593,7 @@
       "jointN": 5,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-18T22:45:11.270Z",
+      "loggedAt": "2026-12-19T02:01:46.749Z",
       "actualStat": 20
     },
     {
@@ -1716,7 +1716,7 @@
       "jointN": 5,
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-18T22:45:12.313Z",
+      "loggedAt": "2026-12-19T02:01:47.785Z",
       "actualStat": 0
     },
     {
@@ -1736,7 +1736,7 @@
       "method": "sum",
       "combinedBoost": 3.9,
       "appliedBoost": 3.9,
-      "loggedAt": "2026-12-18T22:45:46.181Z",
+      "loggedAt": "2026-12-19T02:02:19.506Z",
       "actualStat": 15
     },
     {
@@ -1756,7 +1756,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-18T22:45:46.181Z",
+      "loggedAt": "2026-12-19T02:02:19.507Z",
       "actualStat": 15
     },
     {
@@ -1776,7 +1776,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-18T22:45:46.181Z",
+      "loggedAt": "2026-12-19T02:02:19.507Z",
       "actualStat": 5
     },
     {
@@ -1796,7 +1796,7 @@
       "method": "sum",
       "combinedBoost": 1.8,
       "appliedBoost": 1.8,
-      "loggedAt": "2026-12-18T22:45:46.182Z",
+      "loggedAt": "2026-12-19T02:02:19.507Z",
       "actualStat": 18
     },
     {
@@ -1816,7 +1816,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-18T22:45:46.182Z",
+      "loggedAt": "2026-12-19T02:02:19.508Z",
       "actualStat": 5
     },
     {
@@ -1836,7 +1836,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-12-18T22:45:06.411Z",
+      "loggedAt": "2026-12-19T02:01:42.024Z",
       "actualStat": 2
     },
     {
@@ -1856,7 +1856,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-12-18T22:45:06.412Z",
+      "loggedAt": "2026-12-19T02:01:42.024Z",
       "actualStat": 0
     },
     {
@@ -1876,7 +1876,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-18T22:45:06.412Z",
+      "loggedAt": "2026-12-19T02:01:42.025Z",
       "actualStat": 12
     },
     {
@@ -1896,8 +1896,68 @@
       "method": "sum",
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-18T22:45:46.181Z",
+      "loggedAt": "2026-12-19T02:02:19.507Z",
       "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-20",
+      "playerId": "4432582",
+      "playerName": "Max Christie",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4278078",
+          "playerName": "P.J. Washington",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-19T02:02:19.817Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-20",
+      "playerId": "4278049",
+      "playerName": "Daniel Gafford",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6442",
+          "playerName": "Kyrie Irving",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-19T02:02:19.817Z",
+      "actualStat": 16
+    },
+    {
+      "slateDate": "2026-12-20",
+      "playerId": "4873153",
+      "playerName": "Morez Johnson Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4278078",
+          "playerName": "P.J. Washington",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-19T02:02:19.818Z",
+      "actualStat": 2
     }
   ]
 }

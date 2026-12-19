@@ -1,39 +1,14 @@
 [
   {
-    "playerId": "4433249",
-    "playerName": "Moussa Diabate",
-    "teamId": "30",
-    "teamName": "Charlotte Hornets",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5060701",
-        "playerName": "Christian Anderson",
-        "rung": "pts 5+",
-        "fair": 1.47,
-        "evidence": "Diabate out → Anderson 4.7 ast in 3 games without him (vs 2.0 avg), 19 min"
-      },
-      {
-        "playerId": "4396971",
-        "playerName": "Naz Reid",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Diabate out → Reid 22.0 pts in 3 games without him (vs 16.0 avg), 32 min"
-      }
-    ]
-  },
-  {
     "playerId": "4433287",
     "playerName": "Brandon Miller",
     "teamId": "30",
     "teamName": "Charlotte Hornets",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "3135045",
@@ -55,6 +30,32 @@
         "rung": "pts 5+",
         "fair": 1.43,
         "evidence": "Miller out → O'Neale 2.0 3pm in 3 games without him (vs 1.2 avg), 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433249",
+    "playerName": "Moussa Diabate",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5060701",
+        "playerName": "Christian Anderson",
+        "rung": "pts 5+",
+        "fair": 1.47,
+        "evidence": "Diabate out → Anderson 4.7 ast in 3 games without him (vs 2.0 avg), 19 min"
+      },
+      {
+        "playerId": "4396971",
+        "playerName": "Naz Reid",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Diabate out → Reid 22.0 pts in 3 games without him (vs 16.0 avg), 32 min"
       }
     ]
   },
@@ -83,11 +84,11 @@
         "evidence": "If Bane sits: Anthony Black 13.7 pts/game, 31 min"
       },
       {
-        "playerId": "4277847",
-        "playerName": "Wendell Carter Jr.",
+        "playerId": "4397140",
+        "playerName": "Kevin Porter Jr.",
         "rung": "pts 5+",
-        "fair": 1.14,
-        "evidence": "If Bane sits: Wendell Carter Jr. 12.1 pts/game, 31 min"
+        "fair": 1.23,
+        "evidence": "If Bane sits: Kevin Porter Jr. 11.3 pts/game, 18 min"
       }
     ]
   },
@@ -107,39 +108,6 @@
         "rung": "pts 5+",
         "fair": 1.29,
         "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 4.1 avg), 31 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4277847",
-    "playerName": "Wendell Carter Jr.",
-    "teamId": "19",
-    "teamName": "Orlando Magic",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4066320",
-        "playerName": "Desmond Bane",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Jr. sits: Desmond Bane 18.9 pts/game, 34 min"
-      },
-      {
-        "playerId": "4702382",
-        "playerName": "Tristan da Silva",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Jr. sits: Tristan da Silva 14.1 pts/game, 30 min"
-      },
-      {
-        "playerId": "4712849",
-        "playerName": "Anthony Black",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Jr. sits: Anthony Black 13.7 pts/game, 31 min"
       }
     ]
   },
@@ -310,6 +278,39 @@
     ]
   },
   {
+    "playerId": "4395626",
+    "playerName": "Tre Jones",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "2595516",
+        "playerName": "Norman Powell",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Jones sits: Norman Powell 20.8 pts/game, 29 min"
+      },
+      {
+        "playerId": "4711294",
+        "playerName": "Matas Buzelis",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Jones sits: Matas Buzelis 15.8 pts/game, 28 min"
+      },
+      {
+        "playerId": "4397189",
+        "playerName": "Jalen Smith",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If Jones sits: Jalen Smith 12.8 pts/game, 25 min"
+      }
+    ]
+  },
+  {
     "playerId": "2595516",
     "playerName": "Norman Powell",
     "teamId": "4",
@@ -409,8 +410,8 @@
     ]
   },
   {
-    "playerId": "6442",
-    "playerName": "Kyrie Irving",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "reasons": [
@@ -419,18 +420,25 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4593125",
-        "playerName": "Santi Aldama",
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
         "rung": "pts 5+",
-        "fair": 1.32,
-        "evidence": "Irving out → Aldama 3.3 ast in 3 games without him (vs 0.6 avg), 22 min"
+        "fair": 1.1,
+        "evidence": "If Martin sits: Cooper Flagg 25.8 pts/game, 35 min"
       },
       {
-        "playerId": "3138160",
-        "playerName": "Caleb Martin",
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
         "rung": "pts 5+",
         "fair": 1.21,
-        "evidence": "Irving out: Martin 3PA 3.6 (season 2.1), 24 min in 5 games without him"
+        "evidence": "If Martin sits: Daniel Gafford 10.5 pts/game, 24 min"
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Martin sits: Naji Marshall 10.5 pts/game, 23 min"
       }
     ]
   }
