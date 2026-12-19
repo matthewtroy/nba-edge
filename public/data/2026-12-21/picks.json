@@ -542622,6 +542622,2513 @@
     ]
   },
   {
+    "id": "4395712-pts-5",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "pts",
+    "line": 5,
+    "probability": 0.911,
+    "modelProbability": 0.911,
+    "preBlendModelProbability": 0.911,
+    "probabilityMatchupShadow": 0.911,
+    "fairPrice": 1.1,
+    "takeAt": 1.19,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "High probability",
+      "playbook:R3",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 2/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 9 of last 10"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      8,
+      11,
+      4,
+      5,
+      10,
+      5,
+      9,
+      14,
+      15
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 2,
+      "statAvg": 9,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 9.0 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 2,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 9 of last 10",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "79",
+        "strengthReasons": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 9 of last 10"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Siakam, McConnell playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-pts-10",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "pts",
+    "line": 10,
+    "probability": 0.741,
+    "modelProbability": 0.741,
+    "preBlendModelProbability": 0.741,
+    "probabilityMatchupShadow": 0.741,
+    "fairPrice": 1.35,
+    "takeAt": 1.46,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "High probability",
+      "playbook:R3",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      10,
+      8,
+      11,
+      4,
+      5,
+      10,
+      5,
+      9,
+      14,
+      15
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 9,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 9.0 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.906,
+    "formGuardExcluded": true,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "79",
+        "strengthReasons": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Siakam, McConnell playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-reb-3",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "reb",
+    "line": 3,
+    "probability": 0.457,
+    "modelProbability": 0.457,
+    "preBlendModelProbability": 0.457,
+    "probabilityMatchupShadow": 0.457,
+    "fairPrice": 2.19,
+    "takeAt": 2.37,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "hit",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      5,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      1,
+      4,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 2.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 2.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.343,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "21",
+        "strengthReasons": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 13th rebounder (Zubac, Slawson playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-ast-3",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "ast",
+    "line": 3,
+    "probability": 0.92,
+    "modelProbability": 0.92,
+    "preBlendModelProbability": 0.92,
+    "probabilityMatchupShadow": 0.932,
+    "fairPrice": 1.09,
+    "takeAt": 1.18,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "High probability",
+      "playbook:R4",
+      "absence-freshness:NEW",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 2/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "avg",
+        "text": "0.24 ast/min without Haliburton (0.22 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      9,
+      6,
+      10,
+      4,
+      6,
+      12,
+      5,
+      9,
+      3,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 2,
+      "statAvg": 7.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 2,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "94",
+        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ],
+    "legTier": "diamond"
+  },
+  {
+    "id": "4395712-ast-5",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "ast",
+    "line": 5,
+    "probability": 0.868,
+    "modelProbability": 0.868,
+    "preBlendModelProbability": 0.868,
+    "probabilityMatchupShadow": 0.868,
+    "fairPrice": 1.15,
+    "takeAt": 1.24,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "High probability",
+      "playbook:R4",
+      "absence-freshness:NEW",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 2/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 8 of last 10"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      9,
+      6,
+      10,
+      4,
+      6,
+      12,
+      5,
+      9,
+      3,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 2,
+      "statAvg": 7.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 2,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 8 of last 10",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.945,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "94",
+        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 8 of last 10"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-ast-7",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "ast",
+    "line": 7,
+    "probability": 0.579,
+    "modelProbability": 0.579,
+    "preBlendModelProbability": 0.579,
+    "probabilityMatchupShadow": 0.75,
+    "fairPrice": 1.73,
+    "takeAt": 1.87,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "Model capped",
+      "playbook:R4",
+      "absence-freshness:NEW",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "avg",
+        "text": "0.24 ast/min without Haliburton (0.22 season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      9,
+      6,
+      10,
+      4,
+      6,
+      12,
+      5,
+      9,
+      3,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 7.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.849,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "94",
+        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-ast-10",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "ast",
+    "line": 10,
+    "probability": 0.522,
+    "modelProbability": 0.522,
+    "preBlendModelProbability": 0.522,
+    "probabilityMatchupShadow": 0.522,
+    "fairPrice": 1.92,
+    "takeAt": 2.07,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "playbook:R4",
+      "absence-freshness:NEW",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "avg",
+        "text": "0.24 ast/min without Haliburton (0.22 season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      9,
+      6,
+      10,
+      4,
+      6,
+      12,
+      5,
+      9,
+      3,
+      6
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 7.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.623,
+    "formGuardExcluded": true,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "94",
+        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
+      }
+    },
+    "adminNotes": [
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-3pm-1",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "3pm",
+    "line": 1,
+    "probability": 0.653,
+    "modelProbability": 0.653,
+    "preBlendModelProbability": 0.653,
+    "probabilityMatchupShadow": 0.653,
+    "fairPrice": 1.53,
+    "takeAt": 1.65,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      },
+      {
+        "type": "form",
+        "text": "Hit this line in 7 of last 10"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      3,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 1,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 1.0 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · Hit this line in 7 of last 10",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.615,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · Hit this line in 7 of last 10"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th shooter (Oubre, Toppin playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-3pm-2",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "3pm",
+    "line": 2,
+    "probability": 0.371,
+    "modelProbability": 0.371,
+    "preBlendModelProbability": 0.371,
+    "probabilityMatchupShadow": 0.371,
+    "fairPrice": 2.7,
+    "takeAt": 2.92,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min"
+      },
+      {
+        "type": "injury",
+        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      }
+    ],
+    "recentVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "hit",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "hit"
+    ],
+    "lastTenStatValues": [
+      2,
+      0,
+      3,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 1,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 1.0 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.349,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 6th shooter (Oubre, Toppin playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
+    "id": "4395712-dd-1",
+    "gameId": "401910158",
+    "team": "Indiana Pacers",
+    "opponent": "LA Clippers",
+    "playerId": "4395712",
+    "playerName": "Andrew Nembhard",
+    "headshotUrl": "headshots/4395712.png",
+    "market": "dd",
+    "line": 1,
+    "probability": 0.436,
+    "modelProbability": 0.436,
+    "preBlendModelProbability": 0.436,
+    "probabilityMatchupShadow": 0.712,
+    "fairPrice": 2.29,
+    "takeAt": 2.47,
+    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
+    "tags": [
+      "Projected starter",
+      "Model capped",
+      "breaking-angle"
+    ],
+    "reasons": [
+      {
+        "type": "context",
+        "text": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min"
+      },
+      {
+        "type": "h2h",
+        "text": "H2H: 1/2 at this line vs LAC (last season)"
+      }
+    ],
+    "recentVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss"
+    ],
+    "recentTenVsLine": [
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "hit",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "lastTenStatValues": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lastTenOpponentAbbrevs": [
+      "POR",
+      "GSW",
+      "DET",
+      "@WAS",
+      "MIA",
+      "@ATL",
+      "@CLE",
+      "@CHI",
+      "PHI",
+      "OKC"
+    ],
+    "lastTenGameDates": [
+      "2026-12-18T00:00:00.000+00:00",
+      "2026-12-17T00:00:00.000+00:00",
+      "2026-12-13T22:00:00.000+00:00",
+      "2026-12-11T00:00:00.000+00:00",
+      "2026-12-08T00:00:00.000+00:00",
+      "2026-12-03T01:00:00.000+00:00",
+      "2026-12-02T00:00:00.000+00:00",
+      "2026-11-29",
+      "2026-11-28",
+      "2026-11-24"
+    ],
+    "lastTenBoxScores": [
+      {
+        "date": "2026-12-18T00:00:00.000+00:00",
+        "opp": "POR",
+        "minutes": 37,
+        "pts": 10,
+        "reb": 5,
+        "ast": 9,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-17T00:00:00.000+00:00",
+        "opp": "GSW",
+        "minutes": 29,
+        "pts": 8,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-13T22:00:00.000+00:00",
+        "opp": "DET",
+        "minutes": 38,
+        "pts": 11,
+        "reb": 3,
+        "ast": 10,
+        "threes": 3,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-11T00:00:00.000+00:00",
+        "opp": "@WAS",
+        "minutes": 28,
+        "pts": 4,
+        "reb": 3,
+        "ast": 4,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-08T00:00:00.000+00:00",
+        "opp": "MIA",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 6,
+        "threes": 1,
+        "isHome": true
+      },
+      {
+        "date": "2026-12-03T01:00:00.000+00:00",
+        "opp": "@ATL",
+        "minutes": 35,
+        "pts": 10,
+        "reb": 2,
+        "ast": 12,
+        "threes": 2,
+        "isHome": false
+      },
+      {
+        "date": "2026-12-02T00:00:00.000+00:00",
+        "opp": "@CLE",
+        "minutes": 27,
+        "pts": 5,
+        "reb": 2,
+        "ast": 5,
+        "threes": 1,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-29",
+        "opp": "@CHI",
+        "minutes": 38,
+        "pts": 9,
+        "reb": 1,
+        "ast": 9,
+        "threes": 0,
+        "isHome": false
+      },
+      {
+        "date": "2026-11-28",
+        "opp": "PHI",
+        "minutes": 26,
+        "pts": 14,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "isHome": true
+      },
+      {
+        "date": "2026-11-24",
+        "opp": "OKC",
+        "minutes": 38,
+        "pts": 15,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "isHome": true
+      }
+    ],
+    "questionable": false,
+    "boardsShared": false,
+    "b2b": false,
+    "blowoutRisk": false,
+    "ageB2B": false,
+    "projectedMinutes": 34.162343131275385,
+    "starter": true,
+    "starterEligible": true,
+    "seasonAvg": {
+      "pts": 13.130434782608695,
+      "reb": 2.4347826086956523,
+      "ast": 7.391304347826087,
+      "threes": 1.8695652173913044
+    },
+    "lastFiveAvg": {
+      "pts": 7.6,
+      "reb": 3,
+      "ast": 7,
+      "threes": 1.2
+    },
+    "h2hVsOpp": {
+      "meetings": 2,
+      "hits": 1,
+      "statAvg": 0.5,
+      "minutesAvg": 28
+    },
+    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 0.5 · 28 min avg",
+    "h2hSnapshot": {
+      "n": 2,
+      "nDisplay": 2,
+      "hits": 1,
+      "qualifyingSeasons": [
+        2026
+      ],
+      "appliedWeight": 0,
+      "lineupDiscountedGames": 0
+    },
+    "reasonLine": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min · H2H: 1/2 at this line vs LAC (last season)",
+    "absenceAdjusted": true,
+    "withoutSampleGames": 16,
+    "preAbsenceProbability": 0.699,
+    "questionableUsageBlocked": false,
+    "signals": {
+      "context": {
+        "angleStrength": "0",
+        "strengthReasons": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min · H2H: 1/2 at this line vs LAC (last season)"
+      }
+    },
+    "adminNotes": [
+      "Pecking order: 9th scorer (Siakam, McConnell playing)",
+      "Angle-first: Price only (not on official card)"
+    ]
+  },
+  {
     "id": "4396909-pts-5",
     "gameId": "401910158",
     "team": "Indiana Pacers",
@@ -545616,2513 +548123,6 @@
     },
     "adminNotes": [
       "Pecking order: 7th shooter (Oubre, Toppin playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-pts-5",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "pts",
-    "line": 5,
-    "probability": 0.911,
-    "modelProbability": 0.911,
-    "preBlendModelProbability": 0.911,
-    "probabilityMatchupShadow": 0.911,
-    "fairPrice": 1.1,
-    "takeAt": 1.19,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "High probability",
-      "playbook:R3",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 2/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 9 of last 10"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      8,
-      11,
-      4,
-      5,
-      10,
-      5,
-      9,
-      14,
-      15
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 2,
-      "statAvg": 9,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 9.0 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 2,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 9 of last 10",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "79",
-        "strengthReasons": "Projects 11.1 pts vs 5 line (+6.1 above line) · 5+ in 9 of last 10 · 22/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 9 of last 10"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Siakam, McConnell playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-pts-10",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "pts",
-    "line": 10,
-    "probability": 0.741,
-    "modelProbability": 0.741,
-    "preBlendModelProbability": 0.741,
-    "probabilityMatchupShadow": 0.741,
-    "fairPrice": 1.35,
-    "takeAt": 1.46,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "High probability",
-      "playbook:R3",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      10,
-      8,
-      11,
-      4,
-      5,
-      10,
-      5,
-      9,
-      14,
-      15
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 9,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 9.0 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.906,
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "79",
-        "strengthReasons": "Projects 11.1 pts vs 10 line (+1.1 above line) · 10+ in 5 of last 10 · 17/23 season · 34 min · Haliburton out → Nembhard 14.5 pts in 16 games without him (vs 10.0 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Siakam, McConnell playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-reb-3",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "reb",
-    "line": 3,
-    "probability": 0.457,
-    "modelProbability": 0.457,
-    "preBlendModelProbability": 0.457,
-    "probabilityMatchupShadow": 0.457,
-    "fairPrice": 2.19,
-    "takeAt": 2.37,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss",
-      "hit",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      5,
-      2,
-      3,
-      3,
-      2,
-      2,
-      2,
-      1,
-      4,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 2.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 2.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.343,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "21",
-        "strengthReasons": "Projects 2.5 reb vs 3 line (needs +0.5) · 3+ in 4 of last 10 · 9/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 13th rebounder (Zubac, Slawson playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-ast-3",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "ast",
-    "line": 3,
-    "probability": 0.92,
-    "modelProbability": 0.92,
-    "preBlendModelProbability": 0.92,
-    "probabilityMatchupShadow": 0.932,
-    "fairPrice": 1.09,
-    "takeAt": 1.18,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "High probability",
-      "playbook:R4",
-      "absence-freshness:NEW",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 2/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "avg",
-        "text": "0.24 ast/min without Haliburton (0.22 season)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      9,
-      6,
-      10,
-      4,
-      6,
-      12,
-      5,
-      9,
-      3,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 2,
-      "statAvg": 7.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 2,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "94",
-        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 3 line (+4.4 above line) · 3+ in 10 of last 10 · 23/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ],
-    "legTier": "diamond"
-  },
-  {
-    "id": "4395712-ast-5",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "ast",
-    "line": 5,
-    "probability": 0.868,
-    "modelProbability": 0.868,
-    "preBlendModelProbability": 0.868,
-    "probabilityMatchupShadow": 0.868,
-    "fairPrice": 1.15,
-    "takeAt": 1.24,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "High probability",
-      "playbook:R4",
-      "absence-freshness:NEW",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 2/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 8 of last 10"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      9,
-      6,
-      10,
-      4,
-      6,
-      12,
-      5,
-      9,
-      3,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 2,
-      "statAvg": 7.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 2/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 2,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 8 of last 10",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.945,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "94",
-        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 5 line (+2.4 above line) · 5+ in 8 of last 10 · 18/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 2/2 at this line vs LAC (last season) · Hit this line in 8 of last 10"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-ast-7",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "ast",
-    "line": 7,
-    "probability": 0.579,
-    "modelProbability": 0.579,
-    "preBlendModelProbability": 0.579,
-    "probabilityMatchupShadow": 0.75,
-    "fairPrice": 1.73,
-    "takeAt": 1.87,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "Model capped",
-      "playbook:R4",
-      "absence-freshness:NEW",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "avg",
-        "text": "0.24 ast/min without Haliburton (0.22 season)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      9,
-      6,
-      10,
-      4,
-      6,
-      12,
-      5,
-      9,
-      3,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 7.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.849,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "94",
-        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 7 line (+0.4 above line) · 7+ in 4 of last 10 · 12/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-ast-10",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "ast",
-    "line": 10,
-    "probability": 0.522,
-    "modelProbability": 0.522,
-    "preBlendModelProbability": 0.522,
-    "probabilityMatchupShadow": 0.522,
-    "fairPrice": 1.92,
-    "takeAt": 2.07,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "playbook:R4",
-      "absence-freshness:NEW",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "avg",
-        "text": "0.24 ast/min without Haliburton (0.22 season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      9,
-      6,
-      10,
-      4,
-      6,
-      12,
-      5,
-      9,
-      3,
-      6
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 7.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 7.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.623,
-    "formGuardExcluded": true,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "94",
-        "strengthReasons": "Teammate newly out — usage still shifting | Projects 7.4 ast vs 10 line (needs +2.6) · 10+ in 2 of last 10 · 5/23 season · 34 min · Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · 0.24 ast/min without Haliburton (0.22 season)"
-      }
-    },
-    "adminNotes": [
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-3pm-1",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "3pm",
-    "line": 1,
-    "probability": 0.653,
-    "modelProbability": 0.653,
-    "preBlendModelProbability": 0.653,
-    "probabilityMatchupShadow": 0.653,
-    "fairPrice": 1.53,
-    "takeAt": 1.65,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      },
-      {
-        "type": "form",
-        "text": "Hit this line in 7 of last 10"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "hit",
-      "hit",
-      "hit",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      3,
-      0,
-      1,
-      2,
-      1,
-      0,
-      2,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 1,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 1.0 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · Hit this line in 7 of last 10",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.615,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.6 3pm vs 1 line (+0.6 above line) · 1+ in 7 of last 10 · 19/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season) · Hit this line in 7 of last 10"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th shooter (Oubre, Toppin playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-3pm-2",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "3pm",
-    "line": 2,
-    "probability": 0.371,
-    "modelProbability": 0.371,
-    "preBlendModelProbability": 0.371,
-    "probabilityMatchupShadow": 0.371,
-    "fairPrice": 2.7,
-    "takeAt": 2.92,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min"
-      },
-      {
-        "type": "injury",
-        "text": "Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      }
-    ],
-    "recentVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "hit",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "hit"
-    ],
-    "lastTenStatValues": [
-      2,
-      0,
-      3,
-      0,
-      1,
-      2,
-      1,
-      0,
-      2,
-      2
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 1,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 1.0 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.349,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "Projects 1.6 3pm vs 2 line (needs +0.4) · 2+ in 5 of last 10 · 13/23 season · 34 min · Haliburton/Jackson out → Nembhard 7.8 ast in 19 games without them (vs 5.5 avg), 33 min · H2H: 1/2 at this line vs LAC (last season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 6th shooter (Oubre, Toppin playing)",
-      "Angle-first: Price only (not on official card)"
-    ]
-  },
-  {
-    "id": "4395712-dd-1",
-    "gameId": "401910158",
-    "team": "Indiana Pacers",
-    "opponent": "LA Clippers",
-    "playerId": "4395712",
-    "playerName": "Andrew Nembhard",
-    "headshotUrl": "headshots/4395712.png",
-    "market": "dd",
-    "line": 1,
-    "probability": 0.436,
-    "modelProbability": 0.436,
-    "preBlendModelProbability": 0.436,
-    "probabilityMatchupShadow": 0.712,
-    "fairPrice": 2.29,
-    "takeAt": 2.47,
-    "oddsPulledAt": "2026-12-05T05:33:39.645Z",
-    "tags": [
-      "Projected starter",
-      "Model capped",
-      "breaking-angle"
-    ],
-    "reasons": [
-      {
-        "type": "context",
-        "text": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min"
-      },
-      {
-        "type": "h2h",
-        "text": "H2H: 1/2 at this line vs LAC (last season)"
-      }
-    ],
-    "recentVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss"
-    ],
-    "recentTenVsLine": [
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "hit",
-      "miss",
-      "miss",
-      "miss",
-      "miss"
-    ],
-    "lastTenStatValues": [
-      0,
-      0,
-      1,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-    ],
-    "lastTenOpponentAbbrevs": [
-      "POR",
-      "GSW",
-      "DET",
-      "@WAS",
-      "MIA",
-      "@ATL",
-      "@CLE",
-      "@CHI",
-      "PHI",
-      "OKC"
-    ],
-    "lastTenGameDates": [
-      "2026-12-18T00:00:00.000+00:00",
-      "2026-12-17T00:00:00.000+00:00",
-      "2026-12-13T22:00:00.000+00:00",
-      "2026-12-11T00:00:00.000+00:00",
-      "2026-12-08T00:00:00.000+00:00",
-      "2026-12-03T01:00:00.000+00:00",
-      "2026-12-02T00:00:00.000+00:00",
-      "2026-11-29",
-      "2026-11-28",
-      "2026-11-24"
-    ],
-    "lastTenBoxScores": [
-      {
-        "date": "2026-12-18T00:00:00.000+00:00",
-        "opp": "POR",
-        "minutes": 37,
-        "pts": 10,
-        "reb": 5,
-        "ast": 9,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-17T00:00:00.000+00:00",
-        "opp": "GSW",
-        "minutes": 29,
-        "pts": 8,
-        "reb": 2,
-        "ast": 6,
-        "threes": 0,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-13T22:00:00.000+00:00",
-        "opp": "DET",
-        "minutes": 38,
-        "pts": 11,
-        "reb": 3,
-        "ast": 10,
-        "threes": 3,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-11T00:00:00.000+00:00",
-        "opp": "@WAS",
-        "minutes": 28,
-        "pts": 4,
-        "reb": 3,
-        "ast": 4,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-08T00:00:00.000+00:00",
-        "opp": "MIA",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 6,
-        "threes": 1,
-        "isHome": true
-      },
-      {
-        "date": "2026-12-03T01:00:00.000+00:00",
-        "opp": "@ATL",
-        "minutes": 35,
-        "pts": 10,
-        "reb": 2,
-        "ast": 12,
-        "threes": 2,
-        "isHome": false
-      },
-      {
-        "date": "2026-12-02T00:00:00.000+00:00",
-        "opp": "@CLE",
-        "minutes": 27,
-        "pts": 5,
-        "reb": 2,
-        "ast": 5,
-        "threes": 1,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-29",
-        "opp": "@CHI",
-        "minutes": 38,
-        "pts": 9,
-        "reb": 1,
-        "ast": 9,
-        "threes": 0,
-        "isHome": false
-      },
-      {
-        "date": "2026-11-28",
-        "opp": "PHI",
-        "minutes": 26,
-        "pts": 14,
-        "reb": 4,
-        "ast": 3,
-        "threes": 2,
-        "isHome": true
-      },
-      {
-        "date": "2026-11-24",
-        "opp": "OKC",
-        "minutes": 38,
-        "pts": 15,
-        "reb": 2,
-        "ast": 6,
-        "threes": 2,
-        "isHome": true
-      }
-    ],
-    "questionable": false,
-    "boardsShared": false,
-    "b2b": false,
-    "blowoutRisk": false,
-    "ageB2B": false,
-    "projectedMinutes": 34.162343131275385,
-    "starter": true,
-    "starterEligible": true,
-    "seasonAvg": {
-      "pts": 13.130434782608695,
-      "reb": 2.4347826086956523,
-      "ast": 7.391304347826087,
-      "threes": 1.8695652173913044
-    },
-    "lastFiveAvg": {
-      "pts": 7.6,
-      "reb": 3,
-      "ast": 7,
-      "threes": 1.2
-    },
-    "h2hVsOpp": {
-      "meetings": 2,
-      "hits": 1,
-      "statAvg": 0.5,
-      "minutesAvg": 28
-    },
-    "h2hSheetLine": "H2H: 1/2 at this line vs LAC (last season) · stat avg 0.5 · 28 min avg",
-    "h2hSnapshot": {
-      "n": 2,
-      "nDisplay": 2,
-      "hits": 1,
-      "qualifyingSeasons": [
-        2026
-      ],
-      "appliedWeight": 0,
-      "lineupDiscountedGames": 0
-    },
-    "reasonLine": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min · H2H: 1/2 at this line vs LAC (last season)",
-    "absenceAdjusted": true,
-    "withoutSampleGames": 16,
-    "preAbsenceProbability": 0.699,
-    "questionableUsageBlocked": false,
-    "signals": {
-      "context": {
-        "angleStrength": "0",
-        "strengthReasons": "dd line 1 · 1+ in 2 of last 10 · 5/23 season · 34 min · H2H: 1/2 at this line vs LAC (last season)"
-      }
-    },
-    "adminNotes": [
-      "Pecking order: 9th scorer (Siakam, McConnell playing)",
       "Angle-first: Price only (not on official card)"
     ]
   },
