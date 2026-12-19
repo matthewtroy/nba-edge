@@ -1410,6 +1410,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3213.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "minutes": 22,
+        "pts": 9,
+        "reb": 6,
+        "ast": 4,
+        "threes": 3,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 4,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910120",
         "minutes": 15,
         "pts": 5,
@@ -2676,6 +2699,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 34,
+        "pts": 19,
+        "reb": 7,
+        "ast": 7,
+        "threes": 2,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 12,
+        "fta": 7,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910110",
         "minutes": 33,
@@ -4648,6 +4694,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 22,
+        "pts": 23,
+        "reb": 1,
+        "ast": 1,
+        "threes": 5,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 14,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910107",
         "minutes": 25,
         "pts": 10,
@@ -5142,7 +5211,7 @@
     "logs": []
   },
   "6430": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6430.png",
     "logs": [],
     "version": 6,
@@ -5151,9 +5220,32 @@
     "position": "F"
   },
   "6440": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
     "logs": [
+      {
+        "gameId": "401910144",
+        "minutes": 23,
+        "pts": 10,
+        "reb": 12,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "24",
+        "opponent": "Chicago Bulls",
+        "opponentTeamId": "4",
+        "isHome": true,
+        "fga": 10,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910115",
         "minutes": 22,
@@ -5677,7 +5769,7 @@
     "position": "G"
   },
   "6450": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
     "logs": [
       {
@@ -7354,7 +7446,7 @@
     "position": "F"
   },
   "6580": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6580.png",
     "logs": [],
     "version": 6,
@@ -9283,6 +9375,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6609.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 16,
+        "pts": 5,
+        "reb": 0,
+        "ast": 2,
+        "threes": 1,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 5,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 13,
         "pts": 3,
@@ -9762,7 +9877,7 @@
     "logs": []
   },
   "2490149": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/2490149.png",
     "logs": [
       {
@@ -10991,7 +11106,7 @@
     "logs": []
   },
   "2578185": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/2578185.png",
     "logs": [
       {
@@ -13820,6 +13935,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/2990969.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 14,
+        "pts": 2,
+        "reb": 1,
+        "ast": 3,
+        "threes": 0,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 4,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false
+      },
       {
         "gameId": "401910120",
         "minutes": 14,
@@ -17903,6 +18036,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/2993874.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 3,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 1,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910123",
         "minutes": 2,
         "pts": 0,
@@ -18732,6 +18883,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
     "logs": [
+      {
+        "gameId": "401910142",
+        "minutes": 40,
+        "pts": 13,
+        "reb": 10,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "16",
+        "opponent": "Los Angeles Lakers",
+        "opponentTeamId": "13",
+        "isHome": true,
+        "fga": 9,
+        "fg3a": 0,
+        "fta": 6,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910129",
         "minutes": 18,
@@ -19908,6 +20082,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 23,
+        "pts": 6,
+        "reb": 1,
+        "ast": 6,
+        "threes": 2,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 7,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 18,
@@ -21841,6 +22038,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 32,
+        "pts": 5,
+        "reb": 7,
+        "ast": 8,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 5,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910126",
         "minutes": 35,
@@ -25045,6 +25265,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 27,
+        "pts": 11,
+        "reb": 6,
+        "ast": 5,
+        "threes": 3,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 5,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910107",
         "minutes": 31,
         "pts": 23,
@@ -25869,6 +26112,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3102530.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 26,
+        "pts": 9,
+        "reb": 12,
+        "ast": 8,
+        "threes": 1,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 4,
+        "fta": 6,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910124",
         "minutes": 22,
         "pts": 6,
@@ -26082,7 +26348,7 @@
     "position": "C"
   },
   "3102531": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3102531.png",
     "logs": [],
     "version": 6,
@@ -26684,6 +26950,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 6,
+        "reb": 0,
+        "ast": 0,
+        "threes": 2,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 4,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 21,
@@ -27796,6 +28085,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 30,
+        "pts": 12,
+        "reb": 4,
+        "ast": 3,
+        "threes": 1,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 7,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910127",
         "minutes": 29,
@@ -29272,6 +29584,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3134903.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 24,
+        "pts": 18,
+        "reb": 3,
+        "ast": 3,
+        "threes": 2,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 11,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910120",
         "minutes": 17,
         "pts": 4,
@@ -30317,6 +30652,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 15,
+        "pts": 8,
+        "reb": 5,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 4,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910123",
         "minutes": 30,
         "pts": 24,
@@ -31343,6 +31701,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3135045.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "minutes": 36,
+        "pts": 28,
+        "reb": 1,
+        "ast": 4,
+        "threes": 5,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 16,
+        "fg3a": 11,
+        "fta": 3,
+        "turnovers": 3,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 28,
@@ -32853,6 +33234,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 33,
+        "pts": 23,
+        "reb": 15,
+        "ast": 4,
+        "threes": 2,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 10,
+        "fta": 8,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910126",
         "minutes": 36,
@@ -34366,6 +34770,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3137259.png",
     "logs": [
       {
+        "gameId": "401910143",
+        "minutes": 11,
+        "pts": 0,
+        "reb": 0,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "23",
+        "opponent": "New Orleans Pelicans",
+        "opponentTeamId": "3",
+        "isHome": false,
+        "fga": 3,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
         "gameId": "401910127",
         "minutes": 16,
         "pts": 8,
@@ -35501,7 +35923,7 @@
     "position": "F"
   },
   "3146557": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3146557.png",
     "logs": [
       {
@@ -35802,6 +36224,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 35,
+        "pts": 18,
+        "reb": 5,
+        "ast": 4,
+        "threes": 4,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 15,
+        "fg3a": 10,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910126",
         "minutes": 32,
@@ -38159,6 +38604,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png",
     "logs": [
       {
+        "gameId": "401910143",
+        "minutes": 37,
+        "pts": 22,
+        "reb": 19,
+        "ast": 3,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "23",
+        "opponent": "New Orleans Pelicans",
+        "opponentTeamId": "3",
+        "isHome": false,
+        "fga": 17,
+        "fg3a": 0,
+        "fta": 3,
+        "turnovers": 4,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910127",
         "minutes": 21,
         "pts": 12,
@@ -39655,7 +40123,7 @@
     "logs": []
   },
   "3907387": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3907387.png",
     "logs": [],
     "version": 6,
@@ -39971,6 +40439,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
     "logs": [
+      {
+        "gameId": "401910142",
+        "minutes": 6,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "13",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": false,
+        "fga": 0,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401910129",
         "minutes": 25,
@@ -40573,6 +41059,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3907823.png",
     "logs": [
+      {
+        "gameId": "401910143",
+        "minutes": 6,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "3",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": true,
+        "fga": 0,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401937105",
         "minutes": 5,
@@ -44103,6 +44607,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 37,
+        "pts": 28,
+        "reb": 1,
+        "ast": 4,
+        "threes": 2,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 22,
+        "fta": 10,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910126",
         "minutes": 39,
         "pts": 25,
@@ -44707,7 +45234,7 @@
     "position": "G"
   },
   "3934673": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934673.png",
     "logs": [],
     "version": 6,
@@ -44719,6 +45246,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 33,
+        "pts": 10,
+        "reb": 2,
+        "ast": 2,
+        "threes": 1,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 9,
+        "fta": 4,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910126",
         "minutes": 34,
@@ -47765,6 +48315,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 30,
+        "pts": 35,
+        "reb": 6,
+        "ast": 11,
+        "threes": 7,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 21,
+        "fta": 6,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 40,
         "pts": 36,
@@ -48323,7 +48896,7 @@
     "position": "F"
   },
   "4065654": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065654.png",
     "logs": [],
     "version": 6,
@@ -48335,6 +48908,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065663.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "minutes": 13,
+        "pts": 9,
+        "reb": 4,
+        "ast": 0,
+        "threes": 1,
+        "date": "2026-12-19T00:30:00.000+00:00",
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 4,
+        "fg3a": 3,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401910124",
         "minutes": 11,
@@ -50614,6 +51205,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png",
     "logs": [
       {
+        "gameId": "401910134",
+        "minutes": 26,
+        "pts": 8,
+        "reb": 2,
+        "ast": 2,
+        "threes": 2,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "12",
+        "opponent": "Miami Heat",
+        "opponentTeamId": "14",
+        "isHome": false,
+        "fga": 9,
+        "fg3a": 8,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910118",
         "minutes": 20,
         "pts": 3,
@@ -51061,6 +51675,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065804.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 24,
+        "pts": 14,
+        "reb": 3,
+        "ast": 1,
+        "threes": 3,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 7,
+        "fta": 1,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 34,
@@ -52371,6 +53008,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066218.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "minutes": 29,
+        "pts": 11,
+        "reb": 4,
+        "ast": 1,
+        "threes": 3,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 8,
+        "fg3a": 7,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 20,
@@ -55572,6 +56232,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 27,
+        "pts": 13,
+        "reb": 4,
+        "ast": 3,
+        "threes": 3,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 13,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910124",
         "minutes": 26,
         "pts": 11,
@@ -55855,6 +56538,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 31,
+        "pts": 16,
+        "reb": 2,
+        "ast": 6,
+        "threes": 2,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 16,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401909456",
         "minutes": 27,
@@ -60607,6 +61313,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 30,
+        "pts": 11,
+        "reb": 5,
+        "ast": 4,
+        "threes": 1,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 6,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401937113",
         "minutes": 29,
         "pts": 10,
@@ -61145,6 +61874,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277811.png",
     "logs": [
+      {
+        "gameId": "401910142",
+        "minutes": 17,
+        "pts": 8,
+        "reb": 3,
+        "ast": 2,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "13",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": false,
+        "fga": 7,
+        "fg3a": 3,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910129",
         "minutes": 11,
@@ -61714,6 +62466,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277813.png",
     "logs": [
+      {
+        "gameId": "401910143",
+        "minutes": 22,
+        "pts": 3,
+        "reb": 0,
+        "ast": 0,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "3",
+        "opponent": "Sacramento Kings",
+        "opponentTeamId": "23",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910126",
         "minutes": 29,
@@ -63693,6 +64468,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277869.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 17,
+        "pts": 8,
+        "reb": 1,
+        "ast": 1,
+        "threes": 2,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 6,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910126",
         "minutes": 1,
         "pts": 0,
@@ -64087,6 +64880,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 33,
+        "pts": 13,
+        "reb": 2,
+        "ast": 10,
+        "threes": 2,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 13,
+        "fg3a": 8,
+        "fta": 7,
+        "turnovers": 3,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 36,
@@ -65479,6 +66295,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277951.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 10,
+        "reb": 5,
+        "ast": 5,
+        "threes": 2,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 9,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910107",
         "minutes": 21,
         "pts": 20,
@@ -66529,6 +67368,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4277961.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 17,
+        "pts": 17,
+        "reb": 2,
+        "ast": 0,
+        "threes": 1,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 8,
+        "fta": 6,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910124",
         "minutes": 16,
         "pts": 12,
@@ -66676,7 +67538,7 @@
     "logs": []
   },
   "4278039": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png",
     "logs": [
       {
@@ -68881,6 +69743,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 35,
+        "pts": 20,
+        "reb": 2,
+        "ast": 4,
+        "threes": 2,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 21,
+        "fta": 8,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910127",
         "minutes": 30,
@@ -71150,6 +72035,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278129.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 20,
+        "pts": 8,
+        "reb": 11,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 5,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910086",
         "minutes": 10,
         "pts": 4,
@@ -72193,6 +73101,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278402.png",
     "logs": [
+      {
+        "gameId": "401910141",
+        "minutes": 24,
+        "pts": 6,
+        "reb": 3,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Milwaukee Bucks",
+        "opponentTeamId": "15",
+        "isHome": false,
+        "fga": 6,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910119",
         "minutes": 30,
@@ -76001,7 +76932,7 @@
     "position": "G"
   },
   "4280151": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4280151.png",
     "logs": [
       {
@@ -77864,6 +78795,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 4,
+        "reb": 7,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 3,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 20,
         "pts": 9,
@@ -78337,6 +79291,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 39,
+        "pts": 19,
+        "reb": 8,
+        "ast": 6,
+        "threes": 0,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 19,
+        "fta": 6,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910123",
         "minutes": 33,
@@ -80533,6 +81510,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395650.png",
     "logs": [
+      {
+        "gameId": "401910143",
+        "minutes": 20,
+        "pts": 8,
+        "reb": 4,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "23",
+        "opponent": "New Orleans Pelicans",
+        "opponentTeamId": "3",
+        "isHome": false,
+        "fga": 6,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910127",
         "minutes": 3,
@@ -82841,6 +83841,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 38,
+        "pts": 30,
+        "reb": 1,
+        "ast": 6,
+        "threes": 4,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 19,
+        "fta": 8,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910123",
         "minutes": 28,
         "pts": 9,
@@ -83984,7 +85007,7 @@
     "position": "G"
   },
   "4396818": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4396818.png",
     "logs": [],
     "version": 6,
@@ -85225,6 +86248,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 36,
+        "pts": 14,
+        "reb": 8,
+        "ast": 6,
+        "threes": 3,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 9,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 32,
@@ -87220,7 +88266,7 @@
     "logs": []
   },
   "4397020": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png",
     "logs": [
       {
@@ -87784,6 +88830,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397040.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 12,
+        "reb": 0,
+        "ast": 2,
+        "threes": 0,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 10,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910120",
         "minutes": 17,
         "pts": 11,
@@ -88221,6 +89290,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 1,
+        "reb": 5,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 1,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 16,
@@ -88774,7 +89866,7 @@
     "position": "C"
   },
   "4397114": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
     "logs": [
       {
@@ -89623,7 +90715,7 @@
     "logs": []
   },
   "4397183": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397183.png",
     "logs": [
       {
@@ -91159,6 +92251,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397251.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 12,
+        "pts": 6,
+        "reb": 1,
+        "ast": 0,
+        "threes": 2,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 4,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910117",
         "minutes": 17,
         "pts": 5,
@@ -91526,6 +92636,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 12,
+        "pts": 2,
+        "reb": 5,
+        "ast": 3,
+        "threes": 0,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 2,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true
+      },
       {
         "gameId": "401910117",
         "minutes": 28,
@@ -93408,7 +94536,7 @@
     "position": "F"
   },
   "4397689": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397689.png",
     "logs": [
       {
@@ -93439,6 +94567,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397784.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 8,
+        "pts": 0,
+        "reb": 1,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 4,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
       {
         "gameId": "401910123",
         "minutes": 13,
@@ -93954,6 +95100,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397886.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 24,
+        "pts": 8,
+        "reb": 4,
+        "ast": 4,
+        "threes": 0,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 5,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910120",
         "minutes": 19,
@@ -95167,7 +96336,7 @@
     "position": "G"
   },
   "4411057": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4411057.png",
     "logs": [],
     "version": 6,
@@ -97265,7 +98434,7 @@
     "position": "F"
   },
   "4431680": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png",
     "logs": [
       {
@@ -98208,6 +99377,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431687.png",
     "logs": [
       {
+        "gameId": "401910144",
+        "minutes": 25,
+        "pts": 5,
+        "reb": 3,
+        "ast": 3,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "4",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 7,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910124",
         "minutes": 21,
         "pts": 11,
@@ -98800,7 +99992,7 @@
     "position": "F"
   },
   "4431695": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431695.png",
     "logs": [
       {
@@ -98828,7 +100020,7 @@
     "position": "F"
   },
   "4431714": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431714.png",
     "logs": [
       {
@@ -100419,6 +101611,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431772.png",
     "logs": [
       {
+        "gameId": "401910134",
+        "minutes": 13,
+        "pts": 3,
+        "reb": 2,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "14",
+        "opponent": "LA Clippers",
+        "opponentTeamId": "12",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "espn"
+      },
+      {
         "gameId": "401910094",
         "minutes": 27,
         "pts": 0,
@@ -101020,7 +102230,7 @@
     "position": "G"
   },
   "4431786": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431786.png",
     "logs": [
       {
@@ -102120,7 +103330,7 @@
     "position": "F"
   },
   "4431941": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431941.png",
     "logs": [
       {
@@ -104253,7 +105463,7 @@
     "position": "F"
   },
   "4432171": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
     "logs": [],
     "version": 6,
@@ -104270,6 +105480,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432174.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 23,
+        "pts": 19,
+        "reb": 4,
+        "ast": 5,
+        "threes": 3,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 9,
+        "fta": 7,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 16,
@@ -105707,6 +106940,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "minutes": 31,
+        "pts": 4,
+        "reb": 1,
+        "ast": 8,
+        "threes": 0,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910123",
         "minutes": 20,
         "pts": 3,
@@ -107106,7 +108362,7 @@
     "position": "F"
   },
   "4432573": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432573.png",
     "logs": [
       {
@@ -107672,7 +108928,7 @@
     "position": "G"
   },
   "4432586": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432586.png",
     "logs": [
       {
@@ -108629,6 +109885,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432808.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 15,
+        "pts": 4,
+        "reb": 8,
+        "ast": 1,
+        "threes": 0,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 3,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
       {
         "gameId": "401910126",
         "minutes": 12,
@@ -111330,6 +112604,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432823.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "minutes": 17,
+        "pts": 3,
+        "reb": 5,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 5,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910127",
         "minutes": 21,
@@ -114760,6 +116057,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433137.png",
     "logs": [
       {
+        "gameId": "401910142",
+        "minutes": 20,
+        "pts": 3,
+        "reb": 1,
+        "ast": 0,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "13",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": false,
+        "fga": 2,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910129",
         "minutes": 13,
         "pts": 3,
@@ -116944,6 +118264,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433225.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "minutes": 17,
+        "pts": 6,
+        "reb": 2,
+        "ast": 4,
+        "threes": 2,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 6,
+        "fg3a": 3,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910126",
         "minutes": 9,
         "pts": 2,
@@ -118055,6 +119398,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 16,
+        "pts": 7,
+        "reb": 4,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 3,
+        "fta": 1,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910118",
         "minutes": 25,
         "pts": 10,
@@ -118659,6 +120025,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 17,
+        "pts": 7,
+        "reb": 5,
+        "ast": 4,
+        "threes": 1,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 9,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 32,
@@ -119326,7 +120715,7 @@
     "version": 5
   },
   "4433599": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433599.png",
     "logs": [],
     "version": 6,
@@ -119471,7 +120860,7 @@
     "position": "F"
   },
   "4433618": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433618.png",
     "logs": [
       {
@@ -119502,7 +120891,7 @@
     "position": "F"
   },
   "4433621": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
     "logs": [
       {
@@ -119569,6 +120958,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 27,
+        "pts": 9,
+        "reb": 1,
+        "ast": 5,
+        "threes": 0,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 9,
+        "fta": 5,
+        "turnovers": 5,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 28,
@@ -121802,6 +123214,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4576060.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 26,
+        "pts": 16,
+        "reb": 13,
+        "ast": 1,
+        "threes": 0,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 8,
+        "fta": 3,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910118",
         "minutes": 21,
@@ -124672,6 +126107,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4592479.png",
     "logs": [
       {
+        "gameId": "401910144",
+        "minutes": 31,
+        "pts": 14,
+        "reb": 5,
+        "ast": 0,
+        "threes": 4,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "24",
+        "opponent": "Chicago Bulls",
+        "opponentTeamId": "4",
+        "isHome": true,
+        "fga": 11,
+        "fg3a": 10,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910123",
         "minutes": 31,
         "pts": 6,
@@ -125947,6 +127405,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4592691.png",
     "logs": [
+      {
+        "gameId": "401910142",
+        "minutes": 34,
+        "pts": 11,
+        "reb": 2,
+        "ast": 3,
+        "threes": 2,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "13",
+        "opponent": "Minnesota Timberwolves",
+        "opponentTeamId": "16",
+        "isHome": false,
+        "fga": 6,
+        "fg3a": 2,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910129",
         "minutes": 28,
@@ -128664,7 +130145,7 @@
     "position": "F"
   },
   "4593049": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4593049.png",
     "logs": [],
     "version": 6,
@@ -132980,6 +134461,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4602025.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "minutes": 14,
+        "pts": 4,
+        "reb": 2,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 4,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
         "gameId": "401910118",
         "minutes": 3,
         "pts": 0,
@@ -133544,7 +135043,7 @@
     "position": "G"
   },
   "4606840": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4606840.png",
     "logs": [],
     "version": 6,
@@ -135076,7 +136575,7 @@
     "logs": []
   },
   "4683688": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683688.png",
     "logs": [],
     "version": 6,
@@ -135088,6 +136587,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 17,
+        "pts": 8,
+        "reb": 1,
+        "ast": 1,
+        "threes": 2,
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 7,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 25,
@@ -135720,7 +137242,7 @@
     "position": "G"
   },
   "4683730": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683730.png",
     "logs": [
       {
@@ -135751,7 +137273,7 @@
     "position": "G"
   },
   "4683736": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683736.png",
     "logs": [
       {
@@ -136311,6 +137833,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683750.png",
     "logs": [
       {
+        "gameId": "401910144",
+        "minutes": 4,
+        "pts": 0,
+        "reb": 1,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "4",
+        "opponent": "San Antonio Spurs",
+        "opponentTeamId": "24",
+        "isHome": false,
+        "fga": 1,
+        "fg3a": 1,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
         "gameId": "401910101",
         "minutes": 28,
         "pts": 19,
@@ -136652,6 +138192,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683766.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 21,
+        "pts": 8,
+        "reb": 2,
+        "ast": 1,
+        "threes": 2,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 3,
+        "fta": 2,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 16,
@@ -137741,6 +139304,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 31,
+        "pts": 23,
+        "reb": 1,
+        "ast": 5,
+        "threes": 4,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 16,
+        "fta": 4,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910127",
         "minutes": 29,
         "pts": 16,
@@ -138327,7 +139913,7 @@
     "logs": []
   },
   "4683860": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683860.png",
     "logs": [],
     "version": 6,
@@ -138685,7 +140271,7 @@
     "position": "G"
   },
   "4683935": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683935.png",
     "logs": [
       {
@@ -138740,6 +140326,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684208.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 1,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
       {
         "gameId": "401910127",
         "minutes": 3,
@@ -139040,7 +140644,7 @@
     "position": "F"
   },
   "4684269": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684269.png",
     "logs": [],
     "version": 6,
@@ -139052,6 +140656,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 34,
+        "pts": 16,
+        "reb": 8,
+        "ast": 3,
+        "threes": 3,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 10,
+        "fta": 5,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910123",
         "minutes": 32,
@@ -139662,7 +141289,7 @@
     "logs": []
   },
   "4684443": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684443.png",
     "logs": [],
     "version": 6,
@@ -139671,7 +141298,7 @@
     "position": "F"
   },
   "4684682": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684682.png",
     "logs": [
       {
@@ -142126,7 +143753,7 @@
     "logs": []
   },
   "4697268": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4697268.png",
     "logs": [],
     "version": 6,
@@ -142704,7 +144331,7 @@
     "position": "F"
   },
   "4700818": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4700818.png",
     "logs": [],
     "version": 6,
@@ -143341,7 +144968,7 @@
     "position": "C"
   },
   "4701225": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701225.png",
     "logs": [
       {
@@ -143393,7 +145020,7 @@
     "position": "C"
   },
   "4701230": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
     "logs": [
       {
@@ -143881,7 +145508,7 @@
     "position": "F"
   },
   "4701232": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701232.png",
     "logs": [],
     "version": 6,
@@ -144613,6 +146240,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702177.png",
     "logs": [
+      {
+        "gameId": "401910137",
+        "minutes": 21,
+        "pts": 6,
+        "reb": 2,
+        "ast": 4,
+        "threes": 2,
+        "date": "2026-12-19T00:30:00.000+00:00",
+        "teamId": "17",
+        "opponent": "Orlando Magic",
+        "opponentTeamId": "19",
+        "isHome": true,
+        "fga": 4,
+        "fg3a": 4,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910122",
         "minutes": 4,
@@ -146265,6 +147915,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702384.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 8,
+        "pts": 0,
+        "reb": 2,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910127",
         "minutes": 23,
         "pts": 11,
@@ -146797,6 +148465,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702656.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "minutes": 17,
+        "pts": 9,
+        "reb": 3,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 6,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910123",
         "minutes": 16,
@@ -147556,7 +149247,7 @@
     "position": "F"
   },
   "4702745": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702745.png",
     "logs": [
       {
@@ -147589,7 +149280,7 @@
     "logs": []
   },
   "4702972": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702972.png",
     "logs": [
       {
@@ -148760,7 +150451,7 @@
     "position": "G"
   },
   "4709131": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4709131.png",
     "logs": [],
     "version": 6,
@@ -148772,6 +150463,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 37,
+        "pts": 14,
+        "reb": 6,
+        "ast": 4,
+        "threes": 2,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 15,
+        "fta": 0,
+        "turnovers": 5,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910120",
         "minutes": 31,
@@ -149334,6 +151048,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4711272.png",
     "logs": [
+      {
+        "gameId": "401910140",
+        "minutes": 21,
+        "pts": 12,
+        "reb": 1,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "10",
+        "opponent": "Memphis Grizzlies",
+        "opponentTeamId": "29",
+        "isHome": false,
+        "fga": 9,
+        "fg3a": 4,
+        "fta": 3,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910128",
         "minutes": 21,
@@ -151290,7 +153027,7 @@
     "position": "G"
   },
   "4712862": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
     "logs": [
       {
@@ -151342,7 +153079,7 @@
     "position": "F"
   },
   "4712863": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712863.png",
     "logs": [],
     "version": 6,
@@ -151354,6 +153091,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712896.png",
     "logs": [
+      {
+        "gameId": "401910137",
+        "minutes": 27,
+        "pts": 6,
+        "reb": 7,
+        "ast": 3,
+        "threes": 1,
+        "date": "2026-12-19T00:30:00.000+00:00",
+        "teamId": "17",
+        "opponent": "Orlando Magic",
+        "opponentTeamId": "19",
+        "isHome": true,
+        "fga": 6,
+        "fg3a": 5,
+        "fta": 4,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910122",
         "minutes": 19,
@@ -152573,9 +154333,27 @@
     "position": "G"
   },
   "4837356": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4837356.png",
     "logs": [
+      {
+        "gameId": "401910134",
+        "minutes": 2,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "14",
+        "opponent": "LA Clippers",
+        "opponentTeamId": "12",
+        "isHome": true,
+        "fga": 0,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401910009",
         "minutes": 1,
@@ -152646,7 +154424,7 @@
     "position": "G"
   },
   "4838721": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4838721.png",
     "logs": [
       {
@@ -152939,6 +154717,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
     "logs": [
+      {
+        "gameId": "401910144",
+        "minutes": 36,
+        "pts": 15,
+        "reb": 4,
+        "ast": 10,
+        "threes": 2,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "24",
+        "opponent": "Chicago Bulls",
+        "opponentTeamId": "4",
+        "isHome": true,
+        "fga": 11,
+        "fg3a": 4,
+        "fta": 8,
+        "turnovers": 5,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910123",
         "minutes": 28,
@@ -153571,6 +155372,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4845374.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 6,
+        "pts": 3,
+        "reb": 1,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 2,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
       {
         "gameId": "401910117",
         "minutes": 14,
@@ -154398,7 +156217,7 @@
     "position": "G"
   },
   "4869342": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
     "logs": [
       {
@@ -155885,7 +157704,7 @@
     "position": "F"
   },
   "4870564": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4870564.png",
     "logs": [
       {
@@ -157463,6 +159282,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 30,
+        "pts": 18,
+        "reb": 3,
+        "ast": 5,
+        "threes": 3,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 10,
+        "fta": 4,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910124",
         "minutes": 30,
         "pts": 14,
@@ -158685,7 +160527,7 @@
     "position": "F"
   },
   "4873201": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4873201.png",
     "logs": [
       {
@@ -160246,6 +162088,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4897262.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 13,
+        "pts": 12,
+        "reb": 1,
+        "ast": 1,
+        "threes": 4,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 4,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910120",
         "minutes": 21,
         "pts": 6,
@@ -161049,6 +162909,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4897943.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 17,
+        "pts": 3,
+        "reb": 3,
+        "ast": 0,
+        "threes": 1,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 6,
+        "fta": 0,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910126",
         "minutes": 12,
         "pts": 7,
@@ -161511,6 +163389,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 15,
+        "pts": 12,
+        "reb": 2,
+        "ast": 4,
+        "threes": 1,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 7,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910127",
         "minutes": 26,
@@ -162683,7 +164584,7 @@
     "logs": []
   },
   "4914336": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4914336.png",
     "logs": [],
     "version": 6,
@@ -163328,6 +165229,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997528.png",
     "logs": [
       {
+        "gameId": "401910134",
+        "minutes": 23,
+        "pts": 5,
+        "reb": 5,
+        "ast": 4,
+        "threes": 1,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "14",
+        "opponent": "LA Clippers",
+        "opponentTeamId": "12",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 2,
+        "fta": 2,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910125",
         "minutes": 9,
         "pts": 6,
@@ -163701,7 +165625,7 @@
     "position": "F"
   },
   "4997530": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997530.png",
     "logs": [
       {
@@ -163756,6 +165680,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 27,
+        "pts": 12,
+        "reb": 4,
+        "ast": 2,
+        "threes": 0,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 9,
+        "fta": 3,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910120",
         "minutes": 25,
@@ -164284,7 +166231,7 @@
     "position": "F"
   },
   "4997537": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997537.png",
     "logs": [],
     "version": 6,
@@ -165948,7 +167895,7 @@
     "position": "G"
   },
   "5037878": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5037878.png",
     "logs": [],
     "version": 6,
@@ -168936,6 +170883,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5060701.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 25,
+        "pts": 16,
+        "reb": 3,
+        "ast": 4,
+        "threes": 4,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 13,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910118",
         "minutes": 19,
         "pts": 14,
@@ -170075,7 +172045,7 @@
     "position": "F"
   },
   "5061575": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
     "logs": [
       {
@@ -170677,7 +172647,7 @@
     "position": "C"
   },
   "5061603": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061603.png",
     "logs": [],
     "version": 6,
@@ -172408,6 +174378,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
     "logs": [
       {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 28,
+        "pts": 17,
+        "reb": 7,
+        "ast": 6,
+        "threes": 1,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 6,
+        "fta": 10,
+        "turnovers": 3,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401937112",
         "minutes": 25,
         "pts": 15,
@@ -173722,7 +175715,7 @@
     "position": "G"
   },
   "5101845": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
     "logs": [],
     "version": 6,
@@ -173734,6 +175727,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5104155.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 20,
+        "pts": 6,
+        "reb": 4,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 24,
@@ -174939,7 +176955,7 @@
     "position": "F"
   },
   "5105337": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105337.png",
     "logs": [
       {
@@ -174988,7 +177004,7 @@
     "position": "F"
   },
   "5105462": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105462.png",
     "logs": [],
     "version": 6,
@@ -175275,7 +177291,7 @@
     "position": "F"
   },
   "5105553": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105553.png",
     "logs": [],
     "version": 6,
@@ -176009,7 +178025,7 @@
     "position": "C"
   },
   "5105571": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105571.png",
     "logs": [],
     "version": 6,
@@ -176739,7 +178755,7 @@
     "position": "C"
   },
   "5105626": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105626.png",
     "logs": [
       {
@@ -178597,6 +180613,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105839.png",
     "logs": [
+      {
+        "gameId": "401910136",
+        "date": "2026-12-19",
+        "minutes": 21,
+        "pts": 20,
+        "reb": 1,
+        "ast": 3,
+        "threes": 3,
+        "teamId": "26",
+        "opponent": "Boston Celtics",
+        "opponentTeamId": "2",
+        "isHome": false,
+        "fga": 10,
+        "fta": 3,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910124",
         "minutes": 25,
@@ -181542,7 +183581,7 @@
     "position": "G"
   },
   "5106261": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106261.png",
     "logs": [
       {
@@ -181573,7 +183612,7 @@
     "position": "C"
   },
   "5106262": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106262.png",
     "logs": [
       {
@@ -182027,7 +184066,7 @@
     "position": "F"
   },
   "5106268": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106268.png",
     "logs": [],
     "version": 6,
@@ -182080,7 +184119,7 @@
     ]
   },
   "5106283": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106283.png",
     "logs": [
       {
@@ -182129,7 +184168,7 @@
     "position": "F"
   },
   "5106708": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106708.png",
     "logs": [
       {
@@ -182178,6 +184217,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png",
     "logs": [
+      {
+        "gameId": "401910134",
+        "minutes": 20,
+        "pts": 9,
+        "reb": 2,
+        "ast": 3,
+        "threes": 3,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "14",
+        "opponent": "LA Clippers",
+        "opponentTeamId": "12",
+        "isHome": true,
+        "fga": 6,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910125",
         "minutes": 27,
@@ -183797,7 +185859,7 @@
     "position": "G"
   },
   "5107251": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107251.png",
     "logs": [],
     "version": 6,
@@ -184355,6 +186417,30 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5112087.png",
     "logs": [
+      {
+        "gameId": "401910140",
+        "minutes": 24,
+        "pts": null,
+        "reb": 4,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-19T01:00:00.000+00:00",
+        "teamId": "29",
+        "opponent": "Houston Rockets",
+        "opponentTeamId": "10",
+        "isHome": true,
+        "fga": 8,
+        "fg3a": 6,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "pts",
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910125",
         "minutes": 24,
@@ -185185,7 +187271,7 @@
     "position": "G"
   },
   "5114350": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5114350.png",
     "logs": [],
     "version": 6,
@@ -186613,6 +188699,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 36,
+        "pts": 18,
+        "reb": 6,
+        "ast": 2,
+        "threes": 3,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 14,
+        "fta": 6,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 32,
         "pts": 19,
@@ -187806,6 +189915,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5144126.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 28,
+        "pts": 10,
+        "reb": 2,
+        "ast": 1,
+        "threes": 2,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 6,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 28,
         "pts": 15,
@@ -188336,7 +190468,7 @@
     "position": "G"
   },
   "5148538": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
     "logs": [],
     "version": 6,
@@ -188345,7 +190477,7 @@
     "position": "F"
   },
   "5149077": {
-    "fetchedAt": "2026-12-18T20:49:48.543Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png",
     "logs": [
       {
@@ -188863,6 +190995,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5149115.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 27,
+        "pts": 12,
+        "reb": 9,
+        "ast": 1,
+        "threes": 1,
+        "teamId": "28",
+        "opponent": "Golden State Warriors",
+        "opponentTeamId": "9",
+        "isHome": true,
+        "fga": 11,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910123",
         "minutes": 32,
@@ -189454,7 +191609,7 @@
     "position": "G"
   },
   "5157587": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5157587.png",
     "logs": [
       {
@@ -189488,6 +191643,24 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5159925.png",
     "logs": [
+      {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 22,
+        "pts": 15,
+        "reb": 2,
+        "ast": 1,
+        "threes": 1,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 9,
+        "fta": 0,
+        "turnovers": 2,
+        "source": "boxscore",
+        "started": false
+      },
       {
         "gameId": "401910127",
         "minutes": 14,
@@ -189621,6 +191794,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 29,
+        "pts": 18,
+        "reb": 5,
+        "ast": 2,
+        "threes": 3,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 10,
+        "fta": 6,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 18,
@@ -190966,6 +193162,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 34,
+        "pts": 18,
+        "reb": 6,
+        "ast": 6,
+        "threes": 2,
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 13,
+        "fta": 7,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 29,
         "pts": 9,
@@ -191974,6 +194193,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 26,
+        "pts": 6,
+        "reb": 4,
+        "ast": 1,
+        "threes": 0,
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 6,
+        "fta": 1,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910127",
         "minutes": 31,
         "pts": 21,
@@ -192908,6 +195150,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5175647.png",
     "logs": [
       {
+        "gameId": "401910136",
+        "minutes": 29,
+        "pts": 15,
+        "reb": 3,
+        "ast": 2,
+        "threes": 2,
+        "date": "2026-12-19T00:30:00.000+00:00",
+        "teamId": "2",
+        "opponent": "Utah Jazz",
+        "opponentTeamId": "26",
+        "isHome": true,
+        "fga": 16,
+        "fg3a": 9,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910117",
         "minutes": 11,
         "pts": 0,
@@ -193487,6 +195752,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png",
     "logs": [
+      {
+        "gameId": "401910139",
+        "date": "2026-12-19",
+        "minutes": 29,
+        "pts": 6,
+        "reb": 2,
+        "ast": 6,
+        "threes": 0,
+        "teamId": "9",
+        "opponent": "Toronto Raptors",
+        "opponentTeamId": "28",
+        "isHome": false,
+        "fga": 10,
+        "fta": 0,
+        "turnovers": 4,
+        "source": "boxscore",
+        "started": true,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910120",
         "minutes": 29,
@@ -194092,7 +196380,7 @@
     "position": "F"
   },
   "5176517": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5176517.png",
     "logs": [],
     "version": 6,
@@ -195402,6 +197690,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5211176.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "date": "2026-12-19",
+        "minutes": 18,
+        "pts": 12,
+        "reb": 3,
+        "ast": 3,
+        "threes": 4,
+        "teamId": "30",
+        "opponent": "Oklahoma City Thunder",
+        "opponentTeamId": "25",
+        "isHome": true,
+        "fga": 4,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "boxscore",
+        "started": false,
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910118",
         "minutes": 14,
         "pts": 9,
@@ -195864,6 +198175,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5211983.png",
     "logs": [
       {
+        "gameId": "401910135",
+        "date": "2026-12-19",
+        "minutes": 4,
+        "pts": 0,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "teamId": "18",
+        "opponent": "Washington Wizards",
+        "opponentTeamId": "27",
+        "isHome": false,
+        "fga": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "boxscore",
+        "started": false
+      },
+      {
         "gameId": "401910111",
         "minutes": 2,
         "pts": 0,
@@ -196125,7 +198454,7 @@
     "position": "F"
   },
   "5214637": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5214637.png",
     "logs": [],
     "version": 6,
@@ -196565,7 +198894,7 @@
     "position": "G"
   },
   "5214989": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5214989.png",
     "logs": [
       {
@@ -197041,6 +199370,29 @@
     "fetchedAt": "2026-12-19T02:01:05.776Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5238230.png",
     "logs": [
+      {
+        "gameId": "401910135",
+        "minutes": 20,
+        "pts": 9,
+        "reb": 3,
+        "ast": 2,
+        "threes": 2,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "27",
+        "opponent": "New York Knicks",
+        "opponentTeamId": "18",
+        "isHome": true,
+        "fga": 8,
+        "fg3a": 4,
+        "fta": 2,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910117",
         "minutes": 6,
@@ -198235,6 +200587,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png",
     "logs": [
       {
+        "gameId": "401910133",
+        "minutes": 26,
+        "pts": 7,
+        "reb": 3,
+        "ast": 0,
+        "threes": 1,
+        "date": "2026-12-19T00:00:00.000+00:00",
+        "teamId": "25",
+        "opponent": "Charlotte Hornets",
+        "opponentTeamId": "30",
+        "isHome": false,
+        "fga": 11,
+        "fg3a": 7,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910127",
         "minutes": 24,
         "pts": 6,
@@ -199362,7 +201737,7 @@
     "position": "F"
   },
   "5242502": {
-    "fetchedAt": "2026-12-19T02:01:05.776Z",
+    "fetchedAt": "2026-12-19T05:04:27.417Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5242502.png",
     "logs": [
       {
