@@ -1,0 +1,121 @@
+{
+  "lastUpdated": "2026-12-19T13:05:12.420Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 10,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
+  ],
+  "modelSanityChecked": 223,
+  "modelSanityFailures": 53,
+  "formGuardExcludedCount": 778,
+  "gameOddsPriceAge": {
+    "401910149": "Prices from 4:33 pm",
+    "401910150": "Prices from 4:33 pm",
+    "401910151": "Prices from 4:33 pm",
+    "401910152": "Prices from 4:33 pm",
+    "401910153": "Prices from 4:33 pm",
+    "401910154": "Prices from 4:33 pm",
+    "401910155": "Prices from 4:33 pm",
+    "401910156": "Prices from 4:33 pm",
+    "401910157": "Prices from 4:33 pm",
+    "401910158": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-21",
+  "whatChanged": [
+    "Jalen Johnson out → Nickeil Alexander-Walker +3.9 pts",
+    "Tyrese Haliburton out → Kelly Oubre Jr. +3.5 pts",
+    "Aaron Wiggins out → Nickeil Alexander-Walker +2.9 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_08_00AM.pdf",
+    "reportTime": "2026-12-19T13:00:00.000Z",
+    "rowsParsed": 25,
+    "rowsMatchedToSlate": 6
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 760,
+      "priced": 0
+    },
+    "ast": {
+      "total": 417,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 637,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 19,
+      "priced": 0
+    },
+    "reb": {
+      "total": 605,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 6,
+      "priced": 0
+    },
+    "dd": {
+      "total": 69,
+      "priced": 0
+    },
+    "td": {
+      "total": 7,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-19T13:05:12.551Z",
+    "passCount": 5,
+    "failCount": 3,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 23→26 min (Δ+2.6)"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+7.2 fc=36"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": true,
+        "why": "pool=true Δ=6.1 p=0.87 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=5.8 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "14 Nurkic leg(s) on feed (want missed-angle only)"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

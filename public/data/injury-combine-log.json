@@ -1958,6 +1958,167 @@
       "appliedBoost": 0.5,
       "loggedAt": "2026-12-19T08:50:53.844Z",
       "actualStat": 2
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4278039",
+      "playerName": "Nickeil Alexander-Walker",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 3.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.9,
+      "appliedBoost": 3.9,
+      "loggedAt": "2026-12-19T13:04:44.433Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4869342",
+      "playerName": "Dyson Daniels",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "reb",
+          "n": 3,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-19T13:04:44.433Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4397020",
+      "playerName": "Luguentz Dort",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-19T13:04:44.433Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "5106262",
+      "playerName": "Zuby Ejiofor",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-19T13:04:44.434Z",
+      "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "5149077",
+      "playerName": "Kingston Flemings",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.8,
+      "appliedBoost": 1.8,
+      "loggedAt": "2026-12-19T13:04:44.434Z",
+      "actualStat": 18
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4431680",
+      "playerName": "Onyeka Okongwu",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4701230",
+          "playerName": "Jalen Johnson",
+          "stat": "reb",
+          "n": 3,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-19T13:04:44.434Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "3133603",
+      "playerName": "Kelly Oubre Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4396993",
+          "playerName": "Tyrese Haliburton",
+          "stat": "pts",
+          "n": 11,
+          "individualEffect": 3.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.5,
+      "appliedBoost": 3.5,
+      "loggedAt": "2026-12-19T13:04:51.992Z",
+      "actualStat": 33
+    },
+    {
+      "slateDate": "2026-12-21",
+      "playerId": "4017837",
+      "playerName": "Ivica Zubac",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4396993",
+          "playerName": "Tyrese Haliburton",
+          "stat": "pts",
+          "n": 9,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.7,
+      "loggedAt": "2026-12-19T13:04:51.993Z",
+      "actualStat": 7
     }
   ]
 }
