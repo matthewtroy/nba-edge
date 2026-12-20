@@ -1,22 +1,17 @@
 {
-  "lastUpdated": "2026-12-20T08:51:01.720Z",
-  "oddsLastPulled": "2026-12-20T08:07:15.704Z",
+  "lastUpdated": "2026-12-20T09:34:33.538Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
+    "Collin Gillespie out → Khaman Maluach +4.8 pts",
+    "Ajay Mitchell out → Shai Gilgeous-Alexander +4.7 pts"
+  ],
+  "oddsLastPulled": "2026-12-20T08:07:15.704Z",
   "slateSize": 10,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
-  ],
-  "modelSanityChecked": 216,
-  "modelSanityFailures": 56,
-  "formGuardExcludedCount": 1443,
   "gameOddsPriceAge": {
     "401910149": "Prices from 7:07 pm",
     "401910150": "Prices from 7:07 pm",
@@ -30,15 +25,10 @@
     "401910158": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-21",
-  "whatChanged": [
-    "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
-    "Collin Gillespie out → Khaman Maluach +4.8 pts",
-    "Ajay Mitchell out → Shai Gilgeous-Alexander +4.7 pts"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_45AM.pdf",
-    "reportTime": "2026-12-20T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_04_30AM.pdf",
+    "reportTime": "2026-12-20T09:30:00.000Z",
     "rowsParsed": 104,
     "rowsMatchedToSlate": 99
   },
@@ -76,15 +66,9 @@
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Best Multi: Ryan Rollins edge miss at TAB",
-    "Best Multi: Kel'el Ware edge miss at TAB",
-    "Best Multi: Stephen Curry edge miss at TAB",
-    "Best SGM: leg fails starter/main-line eligibility"
-  ],
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-20T08:51:02.144Z",
+    "ranAt": "2026-12-20T09:35:19.375Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
