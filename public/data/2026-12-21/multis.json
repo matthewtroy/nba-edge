@@ -1,30 +1,108 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4433083-pts-15",
+        "5101761-3pm-3",
+        "5174983-reb-8"
+      ],
+      "combinedProbability": 0.26434399999999997,
+      "combinedFairPrice": 3.78,
+      "combinedTakeAt": 4.08,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.43,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.43,
+      "bookieTotals": {
+        "Sportsbet": 4.43,
+        "Ladbrokes": 4.46,
+        "Neds": 4.46,
+        "PointsBet": 4.33
+      },
+      "summary": "3 angle legs @ Sportsbet",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "legs": [
+        "4873138-pts-13"
+      ],
+      "combinedProbability": 0.621,
+      "combinedFairPrice": 1.61,
+      "combinedTakeAt": 1.74,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 1.85,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 1.85,
+      "bookieTotals": {
+        "Sportsbet": 1.8,
+        "Ladbrokes": 1.85,
+        "Neds": 1.85,
+        "PointsBet": 1.83,
+        "Unibet": 1.79
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 10 games, 0 built)"
+      "variant": "slateAngle",
+      "legs": [
+        "5174983-reb-8",
+        "4591725-pts-19",
+        "3064440-3pm-3"
+      ],
+      "combinedProbability": 0.17023199999999997,
+      "combinedFairPrice": 5.87,
+      "combinedTakeAt": 6.34,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 8.8,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 8.8,
+      "bookieTotals": {
+        "PointsBet": 8.8
+      },
+      "stakeUnits": 0.1,
+      "summary": "3 higher-rung angle legs slate-wide @ PointsBet",
+      "cardTier": "bronze"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+      "legs": [
+        "5241364-pts-20"
+      ],
+      "combinedProbability": 0.21,
+      "combinedFairPrice": 4.76,
+      "combinedTakeAt": 5.14,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 14,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 14,
+      "bookieTotals": {
+        "Sportsbet": 9.5,
+        "Ladbrokes": 14,
+        "Neds": 14,
+        "PointsBet": 10.5
+      },
+      "summary": "1 leg · Bennett Stirtz pts @ Ladbrokes $14.00",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "boostSgm",
+      "label": "Best Multi",
+      "reason": "Gate: Ryan Rollins edge miss at TAB; Kel'el Ware edge miss at TAB; Stephen Curry edge miss at TAB (legs: Ryan Rollins Over 2.5 3PM, Kel'el Ware Over 14.5 pts, Stephen Curry Over 19.5 pts)",
+      "players": [
+        "Ryan Rollins",
+        "Kel'el Ware",
+        "Stephen Curry"
+      ]
     },
     {
       "type": "q1Multi",

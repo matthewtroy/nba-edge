@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-20T07:36:00.809Z",
+  "lastUpdated": "2026-12-20T08:10:33.936Z",
+  "oddsLastPulled": "2026-12-20T08:07:15.704Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 10,
   "smallSlate": false,
@@ -15,18 +16,18 @@
   ],
   "modelSanityChecked": 216,
   "modelSanityFailures": 56,
-  "formGuardExcludedCount": 761,
+  "formGuardExcludedCount": 1443,
   "gameOddsPriceAge": {
-    "401910149": "Prices from 4:33 pm",
-    "401910150": "Prices from 4:33 pm",
-    "401910151": "Prices from 4:33 pm",
-    "401910152": "Prices from 4:33 pm",
-    "401910153": "Prices from 4:33 pm",
-    "401910154": "Prices from 4:33 pm",
-    "401910155": "Prices from 4:33 pm",
-    "401910156": "Prices from 4:33 pm",
-    "401910157": "Prices from 4:33 pm",
-    "401910158": "Prices from 4:33 pm"
+    "401910149": "Prices from 7:07 pm",
+    "401910150": "Prices from 7:07 pm",
+    "401910151": "Prices from 7:07 pm",
+    "401910152": "Prices from 7:07 pm",
+    "401910153": "Prices from 7:07 pm",
+    "401910154": "Prices from 7:07 pm",
+    "401910155": "Prices from 7:07 pm",
+    "401910156": "Prices from 7:07 pm",
+    "401910157": "Prices from 7:07 pm",
+    "401910158": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-21",
   "whatChanged": [
@@ -34,33 +35,37 @@
     "Collin Gillespie out → Khaman Maluach +4.8 pts",
     "Ajay Mitchell out → Shai Gilgeous-Alexander +4.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_30AM.pdf",
-    "reportTime": "2026-12-20T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_00AM.pdf",
+    "reportTime": "2026-12-20T08:00:00.000Z",
     "rowsParsed": 104,
     "rowsMatchedToSlate": 99
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 763,
-      "priced": 0
+      "total": 2329,
+      "priced": 2033
     },
     "reb": {
-      "total": 579,
-      "priced": 0
+      "total": 1054,
+      "priced": 731
     },
     "ast": {
-      "total": 383,
-      "priced": 0
+      "total": 790,
+      "priced": 583
     },
     "3pm": {
-      "total": 616,
-      "priced": 0
+      "total": 696,
+      "priced": 479
     },
     "dd": {
-      "total": 68,
-      "priced": 0
+      "total": 119,
+      "priced": 116
+    },
+    "td": {
+      "total": 36,
+      "priced": 36
     },
     "q1pts": {
       "total": 19,
@@ -69,15 +74,20 @@
     "q1reb": {
       "total": 6,
       "priced": 0
-    },
-    "td": {
-      "total": 6,
-      "priced": 0
     }
   },
+  "gateViolations": [
+    "Best Multi: Ryan Rollins edge miss at TAB",
+    "Best Multi: Kel'el Ware edge miss at TAB",
+    "Best Multi: Stephen Curry edge miss at TAB",
+    "Best SGM: leg fails starter/main-line eligibility"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-20T07:36:01.100Z",
+    "ranAt": "2026-12-20T08:10:34.328Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
@@ -111,11 +121,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "14 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "35 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-20T08:07:15.704Z",
+    "publishedAt": "2026-12-20T08:07:15.704Z",
+    "slateDate": "2026-12-21",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:07pm",
   "injuriesAtTip": []
 }
