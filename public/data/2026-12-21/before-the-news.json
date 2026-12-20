@@ -144,14 +144,47 @@
     ]
   },
   {
+    "playerId": "5041935",
+    "playerName": "Cameron Boozer",
+    "teamId": "29",
+    "teamName": "Memphis Grizzlies",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4594326",
+        "playerName": "Kris Murray",
+        "rung": "pts 5+",
+        "fair": 1.3,
+        "evidence": "Boozer out → Murray 0.6 3pm in 13 games without him (vs 0.3 avg), 27 min"
+      },
+      {
+        "playerId": "4433083",
+        "playerName": "Cam Spencer",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Boozer out → Spencer 2.3 3pm in 13 games without him (vs 2.1 avg), 29 min"
+      },
+      {
+        "playerId": "4684806",
+        "playerName": "Taylor Hendricks",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Boozer out → Hendricks 1.1 3pm in 13 games without him (vs 0.8 avg), 21 min"
+      }
+    ]
+  },
+  {
     "playerId": "3155526",
     "playerName": "Dillon Brooks",
     "teamId": "21",
     "teamName": "Phoenix Suns",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "3136193",
@@ -171,41 +204,8 @@
         "playerId": "3907497",
         "playerName": "Dejounte Murray",
         "rung": "pts 5+",
-        "fair": 1.11,
+        "fair": 1.1,
         "evidence": "If Brooks sits: Dejounte Murray 12.0 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4278585",
-    "playerName": "Collin Gillespie",
-    "teamId": "21",
-    "teamName": "Phoenix Suns",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3136193",
-        "playerName": "Devin Booker",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Gillespie sits: Devin Booker 25.7 pts/game, 35 min"
-      },
-      {
-        "playerId": "3155526",
-        "playerName": "Dillon Brooks",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Gillespie sits: Dillon Brooks 17.3 pts/game, 29 min"
-      },
-      {
-        "playerId": "4066383",
-        "playerName": "Miles Bridges",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Gillespie sits: Miles Bridges 14.9 pts/game, 29 min"
       }
     ]
   },
@@ -243,24 +243,6 @@
     ]
   },
   {
-    "playerId": "2991350",
-    "playerName": "Alex Caruso",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4432823",
-        "playerName": "Jaylin Williams",
-        "rung": "pts",
-        "evidence": "Caruso out → Williams 0.8 3pm in 8 games without him (vs 0.3 avg), 19 min"
-      }
-    ]
-  },
-  {
     "playerId": "4397424",
     "playerName": "Neemias Queta",
     "teamId": "2",
@@ -294,54 +276,54 @@
     ]
   },
   {
-    "playerId": "4593841",
-    "playerName": "Baylor Scheierman",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
+    "playerId": "4278562",
+    "playerName": "Paul Reed",
+    "teamId": "8",
+    "teamName": "Detroit Pistons",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
+        "playerId": "4395702",
+        "playerName": "Isaiah Joe",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Scheierman sits: Jayson Tatum 27.5 pts/game, 35 min"
+        "evidence": "Reed out → Joe 5.3 ast in 6 games without him (vs 1.6 avg), 32 min"
       },
       {
-        "playerId": "4251",
-        "playerName": "Paul George",
+        "playerId": "3908845",
+        "playerName": "John Collins",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Scheierman sits: Paul George 17.7 pts/game, 30 min"
+        "fair": 1.14,
+        "evidence": "Reed out → Collins 2.6 3pm in 7 games without him (vs 1.4 avg), 28 min"
       },
       {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
+        "playerId": "5107199",
+        "playerName": "Daniss Jenkins",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Scheierman sits: Derrick White 13.6 pts/game, 30 min"
+        "evidence": "Reed out → Jenkins 3.3 3pm in 7 games without him (vs 2.1 avg), 33 min"
       }
     ]
   },
   {
-    "playerId": "4395725",
-    "playerName": "Tyler Herro",
-    "teamId": "15",
-    "teamName": "Milwaukee Bucks",
+    "playerId": "3975",
+    "playerName": "Stephen Curry",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4397475",
-        "playerName": "AJ Green",
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
         "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "Herro out: Green 3PA 2.3 (season 1.2), 18 min in 3 games without him"
+        "fair": 1.29,
+        "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 2.0 avg), 25 min"
       }
     ]
   },
@@ -366,7 +348,7 @@
         "playerId": "3213",
         "playerName": "Al Horford",
         "rung": "pts 5+",
-        "fair": 1.65,
+        "fair": 1.68,
         "evidence": "Green out → Horford 2.2 3pm in 5 games without him (vs 0.7 avg), 21 min"
       },
       {
@@ -392,22 +374,48 @@
         "playerId": "4997536",
         "playerName": "Gui Santos",
         "rung": "pts 5+",
-        "fair": 1.14,
+        "fair": 1.05,
         "evidence": "Melton out → Santos 2.0 3pm in 3 games without him (vs 0.7 avg), 25 min"
       },
       {
         "playerId": "3213",
         "playerName": "Al Horford",
         "rung": "pts 5+",
-        "fair": 1.65,
+        "fair": 1.68,
         "evidence": "Melton out → Horford 2.7 3pm in 3 games without him (vs 0.8 avg), 20 min"
       },
       {
         "playerId": "3134903",
         "playerName": "Gary Payton II",
         "rung": "pts 5+",
-        "fair": 1.95,
+        "fair": 2,
         "evidence": "Melton out → Payton 0.7 3pm in 3 games without him (vs 0.4 avg), 18 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4997536",
+    "playerName": "Gui Santos",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3975",
+        "playerName": "Stephen Curry",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Santos out → Curry 35.7 pts in 3 games without him (vs 27.0 avg), 31 min"
+      },
+      {
+        "playerId": "3213",
+        "playerName": "Al Horford",
+        "rung": "pts 5+",
+        "fair": 1.68,
+        "evidence": "Santos out → Horford 6.0 reb in 4 games without him (vs 3.3 avg), 20 min"
       }
     ]
   },
