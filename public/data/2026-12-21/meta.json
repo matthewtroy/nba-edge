@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T00:56:25.972Z",
+  "lastUpdated": "2026-12-20T05:06:40.386Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,9 +13,9 @@
   "q1ExclusionLog": [
     "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
   ],
-  "modelSanityChecked": 218,
-  "modelSanityFailures": 57,
-  "formGuardExcludedCount": 770,
+  "modelSanityChecked": 216,
+  "modelSanityFailures": 56,
+  "formGuardExcludedCount": 766,
   "gameOddsPriceAge": {
     "401910149": "Prices from 4:33 pm",
     "401910150": "Prices from 4:33 pm",
@@ -34,52 +34,52 @@
     "Collin Gillespie out → Khaman Maluach +4.8 pts",
     "Ajay Mitchell out → Shai Gilgeous-Alexander +4.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_07_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_07_45PM.pdf",
-    "reportTime": "2026-12-20T00:45:00.000Z",
-    "rowsParsed": 148,
-    "rowsMatchedToSlate": 95
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_12_00AM.pdf",
+    "reportTime": "2026-12-20T05:00:00.000Z",
+    "rowsParsed": 104,
+    "rowsMatchedToSlate": 99
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 739,
+      "total": 763,
+      "priced": 0
+    },
+    "reb": {
+      "total": 588,
       "priced": 0
     },
     "ast": {
-      "total": 399,
+      "total": 382,
       "priced": 0
     },
     "3pm": {
       "total": 615,
       "priced": 0
     },
-    "q1pts": {
-      "total": 30,
+    "dd": {
+      "total": 68,
       "priced": 0
     },
-    "reb": {
-      "total": 593,
+    "q1pts": {
+      "total": 19,
       "priced": 0
     },
     "q1reb": {
-      "total": 10,
-      "priced": 0
-    },
-    "dd": {
-      "total": 69,
+      "total": 6,
       "priced": 0
     },
     "td": {
-      "total": 7,
+      "total": 6,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-20T00:56:26.224Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-20T05:06:40.696Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -90,8 +90,8 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+5.2 fc=34"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Kris Dunn) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Darius Garland Δ=7.4"
       },
       "nyk_hart": {
         "pass": false,
@@ -107,7 +107,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=5.8 min, guard absence backing=true"
+        "why": "no Daniels 10+ reb leg"
       },
       "nurkic_not_in_feed": {
         "pass": false,
