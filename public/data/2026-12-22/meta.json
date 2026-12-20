@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T13:14:35.806Z",
+  "lastUpdated": "2026-12-20T19:06:18.423Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,12 +10,9 @@
   "injuryImpactLog": [
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
   ],
-  "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
-  ],
-  "modelSanityChecked": 213,
-  "modelSanityFailures": 59,
-  "formGuardExcludedCount": 773,
+  "modelSanityChecked": 217,
+  "modelSanityFailures": 50,
+  "formGuardExcludedCount": 758,
   "gameOddsPriceAge": {
     "401910159": "Prices from 4:33 pm",
     "401910160": "Prices from 4:33 pm",
@@ -30,32 +27,32 @@
   },
   "slateTipDate": "2026-12-22",
   "whatChanged": [
+    "Nate Ament out → Gary Trent Jr. +6.7 pts",
     "Collin Gillespie out → Khaman Maluach +4.8 pts",
-    "Dillon Brooks out → Devin Booker +4.4 pts",
-    "Noa Essengue out → Leonard Miller +4.1 pts"
+    "Dillon Brooks out → Devin Booker +4.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_00AM.pdf",
-    "reportTime": "2026-12-20T13:00:00.000Z",
-    "rowsParsed": 104,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_00PM.pdf",
+    "reportTime": "2026-12-20T19:00:00.000Z",
+    "rowsParsed": 111,
     "rowsMatchedToSlate": 53
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 755,
+      "total": 758,
       "priced": 0
     },
     "reb": {
-      "total": 568,
+      "total": 579,
       "priced": 0
     },
     "ast": {
-      "total": 370,
+      "total": 376,
       "priced": 0
     },
     "3pm": {
-      "total": 640,
+      "total": 659,
       "priced": 0
     },
     "dd": {
@@ -63,7 +60,7 @@
       "priced": 0
     },
     "td": {
-      "total": 8,
+      "total": 9,
       "priced": 0
     },
     "q1reb": {
@@ -77,9 +74,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-20T13:14:36.114Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-20T19:06:18.697Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -90,8 +87,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=6.5"
       },
       "nyk_hart": {
         "pass": false,
