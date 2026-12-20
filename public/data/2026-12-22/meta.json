@@ -1,0 +1,121 @@
+{
+  "lastUpdated": "2026-12-20T13:06:40.463Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 10,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 32%"
+  ],
+  "modelSanityChecked": 213,
+  "modelSanityFailures": 59,
+  "formGuardExcludedCount": 773,
+  "gameOddsPriceAge": {
+    "401910159": "Prices from 4:33 pm",
+    "401910160": "Prices from 4:33 pm",
+    "401910161": "Prices from 4:33 pm",
+    "401910162": "Prices from 4:33 pm",
+    "401910163": "Prices from 4:33 pm",
+    "401910164": "Prices from 4:33 pm",
+    "401910165": "Prices from 4:33 pm",
+    "401910166": "Prices from 4:33 pm",
+    "401910167": "Prices from 4:33 pm",
+    "401910168": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-22",
+  "whatChanged": [
+    "Collin Gillespie out → Khaman Maluach +4.8 pts",
+    "Dillon Brooks out → Devin Booker +4.4 pts",
+    "Noa Essengue out → Leonard Miller +4.1 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_00AM.pdf",
+    "reportTime": "2026-12-20T13:00:00.000Z",
+    "rowsParsed": 104,
+    "rowsMatchedToSlate": 53
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 755,
+      "priced": 0
+    },
+    "reb": {
+      "total": 568,
+      "priced": 0
+    },
+    "ast": {
+      "total": 370,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 640,
+      "priced": 0
+    },
+    "dd": {
+      "total": 68,
+      "priced": 0
+    },
+    "td": {
+      "total": 8,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 4,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 12,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-20T13:06:40.723Z",
+    "passCount": 5,
+    "failCount": 3,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 23→29 min (Δ+5.4)"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=40"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=10.8"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=5.2, angles=ABSENCE"
+      },
+      "coward_edey_boozer": {
+        "pass": true,
+        "why": "pool=true Δ=6.1 p=0.92 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
