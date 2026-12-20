@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T19:06:18.423Z",
+  "lastUpdated": "2026-12-20T19:35:59.851Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -31,12 +31,12 @@
     "Collin Gillespie out → Khaman Maluach +4.8 pts",
     "Dillon Brooks out → Devin Booker +4.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_00PM.pdf",
-    "reportTime": "2026-12-20T19:00:00.000Z",
-    "rowsParsed": 111,
-    "rowsMatchedToSlate": 53
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_02_30PM.pdf",
+    "reportTime": "2026-12-20T19:30:00.000Z",
+    "rowsParsed": 112,
+    "rowsMatchedToSlate": 54
   },
   "pricedLegCounts": {
     "pts": {
@@ -74,9 +74,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-20T19:06:18.697Z",
-    "passCount": 4,
-    "failCount": 4,
+    "ranAt": "2026-12-20T19:36:00.098Z",
+    "passCount": 5,
+    "failCount": 3,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -87,8 +87,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=40"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=6.5"
+        "pass": true,
+        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
