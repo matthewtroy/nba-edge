@@ -580,7 +580,10 @@
         "playbook:R2",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "diamond"
+      "legTier": "diamond",
+      "closingPrice": 1.5,
+      "closingBestPrice": 1.52,
+      "closingAt": "2026-12-20T23:56:04.393Z"
     },
     "4873138-pts-13": {
       "id": "4873138-pts-13",
@@ -944,7 +947,10 @@
         "playbook:R3",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "bronze"
+      "legTier": "bronze",
+      "closingPrice": 2.5,
+      "closingBestPrice": 2.5,
+      "closingAt": "2026-12-20T23:56:04.393Z"
     },
     "3064440-3pm-3": {
       "id": "3064440-3pm-3",
@@ -1335,7 +1341,10 @@
         "playbook:R3",
         "absence-freshness:ESTABLISHED"
       ],
-      "legTier": "bronze"
+      "legTier": "bronze",
+      "closingPrice": 12,
+      "closingBestPrice": 12,
+      "closingAt": "2026-12-20T23:56:04.393Z"
     }
   },
   "multis": [
