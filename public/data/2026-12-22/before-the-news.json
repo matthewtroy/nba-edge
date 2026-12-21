@@ -637,6 +637,39 @@
     ]
   },
   {
+    "playerId": "4396907",
+    "playerName": "Darius Garland",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3913176",
+        "playerName": "Brandon Ingram",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Garland sits: Brandon Ingram 16.7 pts/game, 30 min"
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If Garland sits: Brook Lopez 12.8 pts/game, 24 min"
+      },
+      {
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
+        "rung": "pts 5+",
+        "fair": 1.18,
+        "evidence": "If Garland sits: Keaton Wagler 11.5 pts/game, 21 min"
+      }
+    ]
+  },
+  {
     "playerId": "4432170",
     "playerName": "Isaiah Jackson",
     "teamId": "12",
@@ -646,6 +679,13 @@
     ],
     "detail": "questionable",
     "beneficiaries": [
+      {
+        "playerId": "4065778",
+        "playerName": "Max Strus",
+        "rung": "pts 5+",
+        "fair": 1.56,
+        "evidence": "Jackson out → Strus 2.2 3pm in 5 games without him (vs 2.0 avg), 26 min"
+      },
       {
         "playerId": "5254165",
         "playerName": "Keaton Wagler",
