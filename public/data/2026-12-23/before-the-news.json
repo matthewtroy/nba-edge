@@ -1,34 +1,85 @@
 [
   {
-    "playerId": "6442",
-    "playerName": "Kyrie Irving",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
+    "playerId": "3134908",
+    "playerName": "Jakob Poeltl",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "5041939",
-        "playerName": "Cooper Flagg",
+        "playerId": "4395625",
+        "playerName": "RJ Barrett",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Irving out: Flagg 3PA 3.0 (season 0.9), 37 min in 6 games without him"
+        "evidence": "If Poeltl sits: RJ Barrett 19.8 pts/game, 34 min"
       },
       {
-        "playerId": "4593125",
-        "playerName": "Santi Aldama",
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
         "rung": "pts 5+",
-        "fair": 1.16,
-        "evidence": "Irving out → Aldama 3.5 ast in 4 games without him (vs 0.6 avg), 23 min"
+        "fair": 1.1,
+        "evidence": "If Poeltl sits: Immanuel Quickley 17.2 pts/game, 32 min"
       },
       {
-        "playerId": "3138160",
-        "playerName": "Caleb Martin",
+        "playerId": "4684272",
+        "playerName": "Ja'Kobe Walter",
         "rung": "pts 5+",
-        "fair": 1.35,
-        "evidence": "Irving out: Martin 3PA 4.0 (season 2.1), 25 min in 6 games without him"
+        "fair": 1.11,
+        "evidence": "If Poeltl sits: Ja'Kobe Walter 11.5 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "2991350",
+    "playerName": "Alex Caruso",
+    "teamId": "25",
+    "teamName": "Oklahoma City Thunder",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4432823",
+        "playerName": "Jaylin Williams",
+        "rung": "pts",
+        "evidence": "Caruso out → Williams 0.8 3pm in 8 games without him (vs 0.3 avg), 19 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6589",
+    "playerName": "Draymond Green",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Green out → Lendeborg 6.4 ast in 7 games without him (vs 3.2 avg), 34 min"
+      },
+      {
+        "playerId": "4709138",
+        "playerName": "Brandin Podziemski",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Green out: Podziemski 3PA 4.0 (season 1.3), 35 min in 6 games without him"
+      },
+      {
+        "playerId": "3213",
+        "playerName": "Al Horford",
+        "rung": "pts 5+",
+        "fair": 1.53,
+        "evidence": "Green out → Horford 1.8 3pm in 6 games without him (vs 0.7 avg), 20 min"
       }
     ]
   }
