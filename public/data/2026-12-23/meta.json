@@ -1,0 +1,116 @@
+{
+  "lastUpdated": "2026-12-21T13:04:43.789Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 3,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Sergio de Larrea (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Tarik Biberovic (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Jett Howard (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs",
+    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 60,
+  "modelSanityFailures": 21,
+  "formGuardExcludedCount": 209,
+  "gameOddsPriceAge": {
+    "401910169": "Prices from 4:33 pm",
+    "401910170": "Prices from 4:33 pm",
+    "401910171": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-23",
+  "whatChanged": [
+    "Scottie Barnes out → Immanuel Quickley +2.0 pts",
+    "P.J. Washington out → Zaccharie Risacher boards",
+    "Cade Cunningham out → John Collins boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_08_00AM.pdf",
+    "reportTime": "2026-12-21T13:00:00.000Z",
+    "rowsParsed": 48,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 195,
+      "priced": 0
+    },
+    "reb": {
+      "total": 138,
+      "priced": 0
+    },
+    "ast": {
+      "total": 108,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 177,
+      "priced": 0
+    },
+    "dd": {
+      "total": 19,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 3,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 4,
+      "priced": 0
+    },
+    "td": {
+      "total": 1,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-21T13:04:43.845Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+5.2 fc=34"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

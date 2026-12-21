@@ -1,0 +1,35 @@
+[
+  {
+    "playerId": "6442",
+    "playerName": "Kyrie Irving",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Irving out: Flagg 3PA 3.0 (season 0.9), 37 min in 6 games without him"
+      },
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
+        "rung": "pts 5+",
+        "fair": 1.16,
+        "evidence": "Irving out → Aldama 3.5 ast in 4 games without him (vs 0.6 avg), 23 min"
+      },
+      {
+        "playerId": "3138160",
+        "playerName": "Caleb Martin",
+        "rung": "pts 5+",
+        "fair": 1.35,
+        "evidence": "Irving out: Martin 3PA 4.0 (season 2.1), 25 min in 6 games without him"
+      }
+    ]
+  }
+]
