@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T20:05:10.392Z",
+  "lastUpdated": "2026-12-21T20:35:40.555Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -25,12 +25,12 @@
     "401910168": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-22",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_00PM.pdf",
-    "reportTime": "2026-12-21T20:00:00.000Z",
-    "rowsParsed": 94,
-    "rowsMatchedToSlate": 87
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_30PM.pdf",
+    "reportTime": "2026-12-21T20:30:00.000Z",
+    "rowsParsed": 98,
+    "rowsMatchedToSlate": 91
   },
   "pricedLegCounts": {
     "pts": {
@@ -64,9 +64,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-21T20:06:12.741Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-21T20:36:40.395Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -77,8 +77,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+8.8 fc=40"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.6 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Darius Garland Δ=-33.5"
       },
       "nyk_hart": {
         "pass": false,
