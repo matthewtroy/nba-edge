@@ -31,8 +31,7 @@
       {
         "playerId": "4397688",
         "playerName": "Trey Murphy III",
-        "rung": "pts 5+",
-        "fair": 1.1,
+        "rung": "pts",
         "evidence": "If Randle sits: Trey Murphy III 16.8 pts/game, 33 min"
       },
       {
@@ -46,7 +45,7 @@
         "playerId": "4277956",
         "playerName": "Jordan Poole",
         "rung": "pts 5+",
-        "fair": 1.22,
+        "fair": 1.39,
         "evidence": "If Randle sits: Jordan Poole 11.7 pts/game, 21 min"
       }
     ]
@@ -65,7 +64,7 @@
         "playerId": "4594326",
         "playerName": "Kris Murray",
         "rung": "pts 5+",
-        "fair": 1.3,
+        "fair": 1.16,
         "evidence": "Boozer out → Murray 0.6 3pm in 13 games without him (vs 0.3 avg), 27 min"
       },
       {
@@ -602,9 +601,10 @@
     "teamId": "15",
     "teamName": "Milwaukee Bucks",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4397475",
@@ -697,39 +697,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Siakam sits: Aaron Nesmith 12.5 pts/game, 29 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3914044",
-    "playerName": "Landry Shamet",
-    "teamId": "18",
-    "teamName": "New York Knicks",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3934672",
-        "playerName": "Jalen Brunson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Shamet sits: Jalen Brunson 25.5 pts/game, 35 min"
-      },
-      {
-        "playerId": "3136195",
-        "playerName": "Karl-Anthony Towns",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Shamet sits: Karl-Anthony Towns 21.4 pts/game, 33 min"
-      },
-      {
-        "playerId": "3934719",
-        "playerName": "OG Anunoby",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Shamet sits: OG Anunoby 16.6 pts/game, 34 min"
       }
     ]
   },
