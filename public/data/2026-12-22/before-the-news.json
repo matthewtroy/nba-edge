@@ -27,6 +27,8 @@
         "playerId": "4277956",
         "playerName": "Jordan Poole",
         "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.17,
         "fair": 1.27,
         "evidence": "If III sits: Jordan Poole 11.3 pts/game, 21 min"
       }
@@ -60,6 +62,8 @@
         "playerId": "4277956",
         "playerName": "Jordan Poole",
         "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.17,
         "fair": 1.27,
         "evidence": "If Randle sits: Jordan Poole 11.3 pts/game, 21 min"
       }
@@ -85,8 +89,8 @@
       {
         "playerId": "4594326",
         "playerName": "Kris Murray",
-        "rung": "pts 5+",
-        "fair": 1.16,
+        "rung": "pts 4+",
+        "fair": 1.12,
         "evidence": "Boozer out → Murray 0.7 3pm in 14 games without him (vs 0.3 avg), 28 min"
       },
       {
@@ -126,6 +130,8 @@
         "playerId": "2991070",
         "playerName": "Jerami Grant",
         "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.11,
         "fair": 1.05,
         "evidence": "Jerome out: Grant 3PA 3.4 (season 2.1), 19 min in 9 games without him"
       }
@@ -145,6 +151,8 @@
         "playerId": "4066383",
         "playerName": "Miles Bridges",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.1,
         "evidence": "If Booker sits: Miles Bridges 15.1 pts/game, 30 min"
       },
@@ -152,6 +160,8 @@
         "playerId": "3907497",
         "playerName": "Dejounte Murray",
         "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.07,
         "fair": 1.1,
         "evidence": "If Booker sits: Dejounte Murray 12.2 pts/game, 28 min"
       },
@@ -159,6 +169,8 @@
         "playerId": "5203685",
         "playerName": "Khaman Maluach",
         "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.24,
         "fair": 1.21,
         "evidence": "If Booker sits: Khaman Maluach 8.0 pts/game, 20 min"
       }
@@ -175,44 +187,29 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "5041951",
-        "playerName": "Meleek Thomas",
+        "playerId": "3908809",
+        "playerName": "Donovan Mitchell",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Harden out → Thomas 2.3 3pm in 3 games without him (vs 2.1 avg), 27 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3908809",
-    "playerName": "Donovan Mitchell",
-    "teamId": "5",
-    "teamName": "Cleveland Cavaliers",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "3992",
-        "playerName": "James Harden",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Mitchell sits: James Harden 19.0 pts/game, 34 min"
+        "evidence": "If Harden sits: Donovan Mitchell 25.4 pts/game, 34 min"
       },
       {
         "playerId": "4432158",
         "playerName": "Evan Mobley",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
         "fair": 1.1,
-        "evidence": "If Mitchell sits: Evan Mobley 16.4 pts/game, 32 min"
+        "evidence": "If Harden sits: Evan Mobley 16.2 pts/game, 32 min"
       },
       {
         "playerId": "4066328",
         "playerName": "Jarrett Allen",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
-        "evidence": "If Mitchell sits: Jarrett Allen 12.7 pts/game, 28 min"
+        "evidence": "If Harden sits: Jarrett Allen 12.7 pts/game, 28 min"
       }
     ]
   },
@@ -238,14 +235,53 @@
         "playerName": "James Harden",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Mobley sits: James Harden 19.0 pts/game, 34 min"
+        "evidence": "If Mobley sits: James Harden 19.1 pts/game, 34 min"
       },
       {
         "playerId": "4066328",
         "playerName": "Jarrett Allen",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
         "evidence": "If Mobley sits: Jarrett Allen 12.7 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3908809",
+    "playerName": "Donovan Mitchell",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3992",
+        "playerName": "James Harden",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Mitchell sits: James Harden 19.1 pts/game, 34 min"
+      },
+      {
+        "playerId": "4432158",
+        "playerName": "Evan Mobley",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.01,
+        "fair": 1.1,
+        "evidence": "If Mitchell sits: Evan Mobley 16.2 pts/game, 32 min"
+      },
+      {
+        "playerId": "4066328",
+        "playerName": "Jarrett Allen",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.1,
+        "evidence": "If Mitchell sits: Jarrett Allen 12.7 pts/game, 28 min"
       }
     ]
   },
@@ -277,6 +313,8 @@
         "playerId": "6475",
         "playerName": "Klay Thompson",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
         "evidence": "If Mitchell sits: Klay Thompson 14.1 pts/game, 25 min"
       }
@@ -310,6 +348,8 @@
         "playerId": "3155942",
         "playerName": "Domantas Sabonis",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.05,
         "fair": 1.05,
         "evidence": "If Hunter sits: Domantas Sabonis 14.3 pts/game, 32 min"
       }
@@ -336,6 +376,8 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "LaVine out: Hunter 3PA 3.3 (season 1.2), 36 min in 6 games without him"
       }
@@ -369,6 +411,8 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "If Murray sits: De'Andre Hunter 14.9 pts/game, 35 min"
       }
@@ -402,6 +446,8 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.11,
         "evidence": "If Sabonis sits: De'Andre Hunter 14.9 pts/game, 35 min"
       }
@@ -422,21 +468,23 @@
         "playerName": "Zion Williamson",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Fears sits: Zion Williamson 23.2 pts/game, 34 min"
+        "evidence": "If Fears sits: Zion Williamson 23.0 pts/game, 34 min"
       },
       {
         "playerId": "4278104",
         "playerName": "Michael Porter Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Fears sits: Michael Porter Jr. 20.3 pts/game, 34 min"
+        "evidence": "If Fears sits: Michael Porter Jr. 20.0 pts/game, 33 min"
       },
       {
         "playerId": "4397136",
         "playerName": "Saddiq Bey",
         "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 29 min"
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.07,
+        "fair": 1.12,
+        "evidence": "If Fears sits: Saddiq Bey 14.1 pts/game, 29 min"
       }
     ]
   },
@@ -455,21 +503,25 @@
         "playerName": "Zion Williamson",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Jr. sits: Zion Williamson 23.2 pts/game, 34 min"
+        "evidence": "If Jr. sits: Zion Williamson 23.0 pts/game, 34 min"
       },
       {
         "playerId": "5144091",
         "playerName": "Jeremiah Fears",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
-        "evidence": "If Jr. sits: Jeremiah Fears 15.0 pts/game, 31 min"
+        "evidence": "If Jr. sits: Jeremiah Fears 14.9 pts/game, 31 min"
       },
       {
         "playerId": "4397136",
         "playerName": "Saddiq Bey",
         "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Jr. sits: Saddiq Bey 14.3 pts/game, 29 min"
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.07,
+        "fair": 1.12,
+        "evidence": "If Jr. sits: Saddiq Bey 14.1 pts/game, 29 min"
       }
     ]
   },
@@ -484,25 +536,10 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4278104",
-        "playerName": "Michael Porter Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Michael Porter Jr. 20.3 pts/game, 34 min"
-      },
-      {
-        "playerId": "5144091",
-        "playerName": "Jeremiah Fears",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Jeremiah Fears 15.0 pts/game, 31 min"
-      },
-      {
-        "playerId": "4397136",
-        "playerName": "Saddiq Bey",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Williamson sits: Saddiq Bey 14.3 pts/game, 29 min"
+        "playerId": "4277813",
+        "playerName": "Herbert Jones",
+        "rung": "pts",
+        "evidence": "Williamson out → Jones 5.0 reb in 3 games without him (vs 2.4 avg), 27 min"
       }
     ]
   },
@@ -521,21 +558,23 @@
         "playerName": "Victor Wembanyama",
         "rung": "pts 5+",
         "fair": 1.09,
-        "evidence": "If Castle sits: Victor Wembanyama 32.7 pts/game, 32 min"
+        "evidence": "If Castle sits: Victor Wembanyama 32.5 pts/game, 32 min"
       },
       {
         "playerId": "5037871",
         "playerName": "Dylan Harper",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Castle sits: Dylan Harper 18.8 pts/game, 30 min"
+        "evidence": "If Castle sits: Dylan Harper 18.5 pts/game, 30 min"
       },
       {
         "playerId": "4395630",
         "playerName": "Devin Vassell",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
         "fair": 1.1,
-        "evidence": "If Castle sits: Devin Vassell 12.1 pts/game, 32 min"
+        "evidence": "If Castle sits: Devin Vassell 12.5 pts/game, 32 min"
       }
     ]
   },
@@ -554,14 +593,42 @@
         "playerName": "Victor Wembanyama",
         "rung": "pts 5+",
         "fair": 1.09,
-        "evidence": "Harper out → Wembanyama 41.0 pts in 6 games without him (vs 30.3 avg), 34 min"
+        "evidence": "Harper out → Wembanyama 41.0 pts in 6 games without him (vs 30.2 avg), 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5104157",
+    "playerName": "Victor Wembanyama",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Wembanyama sits: Dylan Harper 18.5 pts/game, 30 min"
       },
       {
-        "playerId": "4592479",
-        "playerName": "Julian Champagnie",
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
         "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "Harper out → Champagnie 3.1 3pm in 9 games without him (vs 2.4 avg), 31 min"
+        "fair": 1.1,
+        "evidence": "If Wembanyama sits: Stephon Castle 17.4 pts/game, 32 min"
+      },
+      {
+        "playerId": "4395630",
+        "playerName": "Devin Vassell",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.03,
+        "fair": 1.1,
+        "evidence": "If Wembanyama sits: Devin Vassell 12.5 pts/game, 32 min"
       }
     ]
   },
@@ -580,14 +647,14 @@
         "playerName": "Victor Wembanyama",
         "rung": "pts 5+",
         "fair": 1.09,
-        "evidence": "If Vassell sits: Victor Wembanyama 32.7 pts/game, 32 min"
+        "evidence": "If Vassell sits: Victor Wembanyama 32.5 pts/game, 32 min"
       },
       {
         "playerId": "5037871",
         "playerName": "Dylan Harper",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Vassell sits: Dylan Harper 18.8 pts/game, 30 min"
+        "evidence": "If Vassell sits: Dylan Harper 18.5 pts/game, 30 min"
       },
       {
         "playerId": "4845367",
@@ -595,25 +662,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Vassell sits: Stephon Castle 17.4 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5104157",
-    "playerName": "Victor Wembanyama",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Wembanyama out → Castle 23.7 pts in 3 games without him (vs 17.4 avg), 35 min"
       }
     ]
   },
@@ -628,44 +676,20 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
+        "playerId": "4591725",
+        "playerName": "Ryan Rollins",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.03,
+        "fair": 1.1,
+        "evidence": "Herro out → Rollins 4.5 3pm in 4 games without him (vs 1.4 avg), 31 min"
+      },
+      {
         "playerId": "4397475",
         "playerName": "AJ Green",
         "rung": "pts 5+",
         "fair": 1.15,
-        "evidence": "Herro out: Green 3PA 2.3 (season 1.2), 18 min in 3 games without him"
-      }
-    ]
-  },
-  {
-    "playerId": "4396907",
-    "playerName": "Darius Garland",
-    "teamId": "12",
-    "teamName": "LA Clippers",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "3913176",
-        "playerName": "Brandon Ingram",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Garland sits: Brandon Ingram 16.7 pts/game, 30 min"
-      },
-      {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Garland sits: Brook Lopez 12.8 pts/game, 24 min"
-      },
-      {
-        "playerId": "5254165",
-        "playerName": "Keaton Wagler",
-        "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "If Garland sits: Keaton Wagler 11.5 pts/game, 21 min"
+        "evidence": "Herro out: Green 3PA 3.0 (season 1.2), 18 min in 4 games without him"
       }
     ]
   },
@@ -680,18 +704,22 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4065778",
-        "playerName": "Max Strus",
-        "rung": "pts 5+",
-        "fair": 1.55,
-        "evidence": "Jackson out → Strus 2.2 3pm in 5 games without him (vs 2.0 avg), 26 min"
-      },
-      {
         "playerId": "5254165",
         "playerName": "Keaton Wagler",
         "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "Jackson out → Wagler 1.8 3pm in 4 games without him (vs 1.3 avg), 21 min"
+        "bookie": "Sportsbet",
+        "price": 1.04,
+        "fair": 1.13,
+        "evidence": "Jackson out → Wagler 1.6 3pm in 5 games without him (vs 1.3 avg), 22 min"
+      },
+      {
+        "playerId": "4065778",
+        "playerName": "Max Strus",
+        "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.17,
+        "fair": 1.55,
+        "evidence": "Jackson out → Strus 2.2 3pm in 5 games without him (vs 2.0 avg), 26 min"
       }
     ]
   },
@@ -709,8 +737,10 @@
         "playerId": "4395712",
         "playerName": "Andrew Nembhard",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
-        "evidence": "Haliburton out → Nembhard 8.3 ast in 16 games without him (vs 5.4 avg), 34 min"
+        "evidence": "Haliburton out → Nembhard 8.4 ast in 17 games without him (vs 5.4 avg), 34 min"
       }
     ]
   },
@@ -729,21 +759,23 @@
         "playerName": "Pascal Siakam",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Pascal Siakam 21.9 pts/game, 31 min"
+        "evidence": "If Nembhard sits: Pascal Siakam 22.0 pts/game, 32 min"
       },
       {
         "playerId": "3133603",
         "playerName": "Kelly Oubre Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Kelly Oubre Jr. 13.4 pts/game, 26 min"
+        "evidence": "If Nembhard sits: Kelly Oubre Jr. 13.3 pts/game, 26 min"
       },
       {
         "playerId": "4396909",
         "playerName": "Aaron Nesmith",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Aaron Nesmith 12.5 pts/game, 29 min"
+        "evidence": "If Nembhard sits: Aaron Nesmith 12.7 pts/game, 29 min"
       }
     ]
   },
@@ -758,25 +790,29 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
+        "playerId": "4395712",
+        "playerName": "Andrew Nembhard",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.1,
+        "evidence": "If Siakam sits: Andrew Nembhard 13.5 pts/game, 33 min"
+      },
+      {
         "playerId": "3133603",
         "playerName": "Kelly Oubre Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Siakam sits: Kelly Oubre Jr. 13.4 pts/game, 26 min"
-      },
-      {
-        "playerId": "4395712",
-        "playerName": "Andrew Nembhard",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Siakam sits: Andrew Nembhard 13.1 pts/game, 33 min"
+        "evidence": "If Siakam sits: Kelly Oubre Jr. 13.3 pts/game, 26 min"
       },
       {
         "playerId": "4396909",
         "playerName": "Aaron Nesmith",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
-        "evidence": "If Siakam sits: Aaron Nesmith 12.5 pts/game, 29 min"
+        "evidence": "If Siakam sits: Aaron Nesmith 12.7 pts/game, 29 min"
       }
     ]
   },
@@ -808,6 +844,8 @@
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
         "fair": 1.1,
         "evidence": "Holiday out → Camara 3.6 3pm in 5 games without him (vs 2.8 avg), 36 min"
       }
@@ -841,6 +879,8 @@
         "playerId": "4433136",
         "playerName": "Walker Kessler",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.09,
         "fair": 1.1,
         "evidence": "If Grimes sits: Walker Kessler 12.6 pts/game, 32 min"
       }
@@ -860,6 +900,8 @@
         "playerId": "4397014",
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.1,
         "fair": 1.25,
         "evidence": "Thybulle out → Grimes 2.3 3pm in 3 games without him (vs 2.0 avg), 33 min"
       },
@@ -867,6 +909,8 @@
         "playerId": "4433137",
         "playerName": "Ziaire Williams",
         "rung": "pts 5+",
+        "bookie": "Dabble",
+        "price": 1.28,
         "fair": 1.21,
         "evidence": "Thybulle out → Williams 3.0 3pm in 3 games without him (vs 1.5 avg), 26 min"
       },
@@ -874,7 +918,9 @@
         "playerId": "4592691",
         "playerName": "Jake LaRavia",
         "rung": "pts 5+",
-        "fair": 1.37,
+        "bookie": "Ladbrokes/Neds",
+        "price": 1.4,
+        "fair": 1.38,
         "evidence": "Thybulle out → LaRavia 1.3 3pm in 3 games without him (vs 1.0 avg), 30 min"
       }
     ]

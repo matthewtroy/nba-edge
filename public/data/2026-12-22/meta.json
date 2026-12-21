@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-21T07:36:12.686Z",
+  "lastUpdated": "2026-12-21T08:11:19.691Z",
+  "oddsLastPulled": "2026-12-21T08:08:09.369Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 10,
   "smallSlate": false,
@@ -12,70 +13,73 @@
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 206,
-  "modelSanityFailures": 59,
-  "formGuardExcludedCount": 744,
+  "modelSanityFailures": 61,
+  "formGuardExcludedCount": 1457,
   "gameOddsPriceAge": {
-    "401910159": "Prices from 4:33 pm",
-    "401910160": "Prices from 4:33 pm",
-    "401910161": "Prices from 4:33 pm",
-    "401910162": "Prices from 4:33 pm",
-    "401910163": "Prices from 4:33 pm",
-    "401910164": "Prices from 4:33 pm",
-    "401910165": "Prices from 4:33 pm",
-    "401910166": "Prices from 4:33 pm",
-    "401910167": "Prices from 4:33 pm",
-    "401910168": "Prices from 4:33 pm"
+    "401910159": "Prices from 7:08 pm",
+    "401910160": "Prices from 7:08 pm",
+    "401910161": "Prices from 7:08 pm",
+    "401910162": "Prices from 7:08 pm",
+    "401910163": "Prices from 7:08 pm",
+    "401910164": "Prices from 7:08 pm",
+    "401910165": "Prices from 7:08 pm",
+    "401910166": "Prices from 7:08 pm",
+    "401910167": "Prices from 7:08 pm",
+    "401910168": "Prices from 7:08 pm"
   },
   "slateTipDate": "2026-12-22",
   "whatChanged": [
-    "Nate Ament out → Gary Trent Jr. +6.7 pts",
     "Dillon Brooks out → Devin Booker +6.0 pts",
-    "Jalen Brunson out → Karl-Anthony Towns +5.5 pts"
+    "Jalen Brunson out → Karl-Anthony Towns +5.5 pts",
+    "Andrew Wiggins out → Tim Hardaway Jr. +3.4 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_02_30AM.pdf",
-    "reportTime": "2026-12-21T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_03_00AM.pdf",
+    "reportTime": "2026-12-21T08:00:00.000Z",
     "rowsParsed": 48,
     "rowsMatchedToSlate": 43
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 762,
-      "priced": 0
+      "total": 2277,
+      "priced": 1993
     },
     "reb": {
-      "total": 552,
-      "priced": 0
+      "total": 1033,
+      "priced": 767
     },
     "ast": {
-      "total": 350,
-      "priced": 0
+      "total": 754,
+      "priced": 614
     },
     "3pm": {
-      "total": 614,
-      "priced": 0
+      "total": 714,
+      "priced": 519
     },
     "dd": {
-      "total": 66,
-      "priced": 0
+      "total": 118,
+      "priced": 115
     },
     "td": {
-      "total": 10,
-      "priced": 0
+      "total": 37,
+      "priced": 36
     },
     "q1reb": {
       "total": 8,
       "priced": 0
     },
     "q1pts": {
-      "total": 8,
+      "total": 4,
       "priced": 0
     }
   },
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-21T07:36:12.951Z",
+    "ranAt": "2026-12-21T08:11:20.039Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
@@ -89,7 +93,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.7 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -97,7 +101,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=1.1, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=1.1, angles=ROLE"
       },
       "coward_edey_boozer": {
         "pass": true,
@@ -113,7 +117,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-21T08:08:09.369Z",
+    "publishedAt": "2026-12-21T08:08:09.369Z",
+    "slateDate": "2026-12-22",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:08pm",
   "injuriesAtTip": []
 }

@@ -1,30 +1,97 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "3147657-pts-16",
+        "4591725-3pm-2",
+        "4017837-pts-14"
+      ],
+      "combinedProbability": 0.17759,
+      "combinedFairPrice": 5.63,
+      "combinedTakeAt": 6.08,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 6,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 6,
+      "bookieTotals": {
+        "Sportsbet": 6,
+        "Ladbrokes": 5.94,
+        "Neds": 5.94,
+        "PointsBet": 6.16
+      },
+      "summary": "3 angle legs @ Sportsbet"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "legs": [
+        "3064440-3pm-3"
+      ],
+      "combinedProbability": 0.596,
+      "combinedFairPrice": 1.68,
+      "combinedTakeAt": 1.81,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 2.2,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 2.2,
+      "bookieTotals": {
+        "TAB": 1.9,
+        "Ladbrokes": 2.2,
+        "Neds": 2.2
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 10 games, 0 built)"
+      "legs": [
+        "5203685-reb-7",
+        "4066383-3pm-2"
+      ],
+      "combinedProbability": 0.432681,
+      "combinedFairPrice": 2.31,
+      "combinedTakeAt": 2.49,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 3.07,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 3.07,
+      "bookieTotals": {
+        "Ladbrokes": 3.07,
+        "Neds": 3.07,
+        "PointsBet": 2.75
+      },
+      "cardTier": "radiant",
+      "summary": "Suns @ Timberwolves · Value · bookie total $1.5–4 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+      "legs": [
+        "4396909-pts-26"
+      ],
+      "combinedProbability": 0.19,
+      "combinedFairPrice": 5.26,
+      "combinedTakeAt": 5.68,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 15,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 15,
+      "bookieTotals": {
+        "Ladbrokes": 15,
+        "Neds": 15,
+        "PointsBet": 12
+      },
+      "summary": "1 leg · Aaron Nesmith pts @ Ladbrokes $15.00"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster not built: no bookie with 2+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, PointsBet, TAB, Dabble, Betr). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
     },
     {
       "type": "q1Multi",

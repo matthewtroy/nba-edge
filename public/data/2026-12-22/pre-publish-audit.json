@@ -1,0 +1,180 @@
+{
+  "slateDate": "2026-12-22",
+  "generatedAt": "2026-12-21T08:08:09.369Z",
+  "checks": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "severity": "ok",
+      "detail": "10 game(s) on 2026-12-22"
+    },
+    {
+      "id": "odds_coverage",
+      "label": "Odds coverage",
+      "severity": "ok",
+      "detail": "pricedLegCounts 4044 · probed 10 events"
+    },
+    {
+      "id": "pricing_ladder_monotonic",
+      "label": "Pricing ladder (P)",
+      "severity": "ok",
+      "detail": "model P non-increasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_fair_ladder",
+      "label": "Fair ladder",
+      "severity": "ok",
+      "detail": "fair non-decreasing on every player-market ladder"
+    },
+    {
+      "id": "pricing_hit_rate_gap",
+      "label": "Model vs L10 hit rate",
+      "severity": "ok",
+      "detail": "no leg >25pp from last-10 hit rate (n≥8, unflagged)"
+    },
+    {
+      "id": "angles",
+      "label": "Angles",
+      "severity": "ok",
+      "detail": "606 playbook-tagged legs"
+    },
+    {
+      "id": "angle_rotation_gap",
+      "label": "Rotation outs vs angle tags",
+      "severity": "warn",
+      "detail": "2026-12-22 rotation-angle gap (warning) 1/10 rotation games missing R1–R4: Denver Nuggets@LA Clippers: Aaron Gordon (projected_minutes, 27 min, 0% usg) · r14_gap"
+    },
+    {
+      "id": "game_log_suspect",
+      "label": "Game log suspect",
+      "severity": "warn",
+      "detail": "Jaylen Wells pts L10 includes suspect 2026-12-19T01:00:00.000+00:00 (pts); Jordan Goodwin pts L10 includes suspect 2026-12-15T02:00:00.000+00:00 (pts); Jordan Goodwin dd L10 includes suspect 2026-12-15T02:00:00.000+00:00 (pts); Khaman Maluach q1reb L10 includes suspect 2026-12-20T21:00:00.000+00:00 (q1reb); Precious Achiuwa q1reb L10 includes suspect 2026-12-20T23:00:00.000+00:00 (q1reb)"
+    },
+    {
+      "id": "card_leg_price_vs_fair",
+      "label": "Card leg price vs fair",
+      "severity": "ok",
+      "detail": "every published card leg ≥ 90% of fair at build bookie"
+    },
+    {
+      "id": "injuries_qdeps",
+      "label": "Injuries Q-deps",
+      "severity": "ok",
+      "detail": "no Q-usage blocks on card legs"
+    },
+    {
+      "id": "cards_main_play",
+      "label": "Main Play",
+      "severity": "ok",
+      "detail": "3 legs @ Sportsbet $6.00"
+    },
+    {
+      "id": "publish_window",
+      "label": "Publish window",
+      "severity": "ok",
+      "detail": "open"
+    },
+    {
+      "id": "odds_freshness",
+      "label": "Scout / prepublish prices",
+      "severity": "ok",
+      "detail": "card odds 2026-12-21T08:08:09.369Z · scout 2026-12-05T05:33:39.645Z"
+    },
+    {
+      "id": "phone_publish",
+      "label": "Phone at publish",
+      "severity": "ok",
+      "detail": "pipeline Web push notify (PIPELINE_EVENING_PRIMARY) sends official card when published"
+    },
+    {
+      "id": "injuries_branch_vs_official",
+      "label": "Injuries branch vs NBA report",
+      "severity": "ok",
+      "detail": "persist 2026-12-21T08:00:00.000Z · NBA report 2026-12-21T08:00:00.000Z"
+    },
+    {
+      "id": "beneficiary_reason_mismatch",
+      "label": "Beneficiary reason parity",
+      "severity": "warn",
+      "detail": "Noah Clowney on Injuries (Nolan Traore) but 6 priced leg(s) lack injury reason; Egor Demin on Injuries (Nolan Traore) but 6 priced leg(s) lack injury reason; Cam Spencer on Injuries (Kon Knueppel) but 48 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Kon Knueppel) but 12 priced leg(s) lack injury reason"
+    }
+  ],
+  "coverageTable": [
+    {
+      "market": "3pm",
+      "legsBefore": 714,
+      "legsAfter": 714,
+      "pricedAfter": 519
+    },
+    {
+      "market": "ast",
+      "legsBefore": 754,
+      "legsAfter": 754,
+      "pricedAfter": 614
+    },
+    {
+      "market": "dd",
+      "legsBefore": 118,
+      "legsAfter": 118,
+      "pricedAfter": 115
+    },
+    {
+      "market": "pts",
+      "legsBefore": 2277,
+      "legsAfter": 2277,
+      "pricedAfter": 1993
+    },
+    {
+      "market": "q1pts",
+      "legsBefore": 4,
+      "legsAfter": 4,
+      "pricedAfter": 0
+    },
+    {
+      "market": "q1reb",
+      "legsBefore": 8,
+      "legsAfter": 8,
+      "pricedAfter": 0
+    },
+    {
+      "market": "reb",
+      "legsBefore": 1033,
+      "legsAfter": 1033,
+      "pricedAfter": 767
+    },
+    {
+      "market": "td",
+      "legsBefore": 37,
+      "legsAfter": 37,
+      "pricedAfter": 36
+    }
+  ],
+  "genericVsLast5": [
+    {
+      "metric": "legCount",
+      "current": 4945,
+      "medianLast5": 0
+    },
+    {
+      "metric": "pricedLegs",
+      "current": 4044,
+      "medianLast5": 0
+    },
+    {
+      "metric": "angleLegs",
+      "current": 606,
+      "medianLast5": 0
+    },
+    {
+      "metric": "mainPlayBuilt",
+      "current": 1,
+      "medianLast5": 0
+    }
+  ],
+  "ciLines": [
+    "::warning::2026-12-22 pre-publish audit angle_rotation_gap: 2026-12-22 rotation-angle gap (warning) 1/10 rotation games missing R1–R4: Denver Nuggets@LA Clippers: Aaron Gordon (projected_minutes, 27 min, 0% usg) · r14_gap",
+    "::warning::2026-12-22 pre-publish audit game_log_suspect: Jaylen Wells pts L10 includes suspect 2026-12-19T01:00:00.000+00:00 (pts); Jordan Goodwin pts L10 includes suspect 2026-12-15T02:00:00.000+00:00 (pts); Jordan Goodwin dd L10 includes suspect 2026-12-15T02:00:00.000+00:00 (pts); Khaman Maluach q1reb L10 includes suspect 2026-12-20T21:00:00.000+00:00 (q1reb); Precious Achiuwa q1reb L10 includes suspect 2026-12-20T23:00:00.000+00:00 (q1reb)",
+    "::warning::2026-12-22 pre-publish audit beneficiary_reason_mismatch: Noah Clowney on Injuries (Nolan Traore) but 6 priced leg(s) lack injury reason; Egor Demin on Injuries (Nolan Traore) but 6 priced leg(s) lack injury reason; Cam Spencer on Injuries (Kon Knueppel) but 48 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Kon Knueppel) but 12 priced leg(s) lack injury reason",
+    "::warning::2026-12-22 rotation-angle gap (warning) 1/10 rotation games missing R1–R4: Denver Nuggets@LA Clippers: Aaron Gordon (projected_minutes, 27 min, 0% usg) · r14_gap"
+  ]
+}

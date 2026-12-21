@@ -22,17 +22,17 @@
         "playerId": "4701230",
         "playerName": "Jalen Johnson",
         "stat": "pts",
-        "delta": 2.4
-      },
-      {
-        "playerId": "2490149",
-        "playerName": "CJ McCollum",
-        "stat": "pts",
-        "delta": 1.5
+        "delta": 2.3
       },
       {
         "playerId": "4431680",
         "playerName": "Onyeka Okongwu",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "2490149",
+        "playerName": "CJ McCollum",
         "stat": "pts",
         "delta": 1.5
       },
@@ -43,10 +43,16 @@
         "delta": 1.3
       },
       {
+        "playerId": "4397020",
+        "playerName": "Luguentz Dort",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
         "playerId": "4280151",
         "playerName": "Corey Kispert",
         "stat": "pts",
-        "delta": 1.3
+        "delta": 1.2
       },
       {
         "playerId": "4869342",
@@ -55,20 +61,14 @@
         "delta": 1.1
       },
       {
-        "playerId": "4397020",
-        "playerName": "Luguentz Dort",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "3146557",
-        "playerName": "Jock Landale",
+        "playerId": "5106262",
+        "playerName": "Zuby Ejiofor",
         "stat": "pts",
         "delta": 0.9
       },
       {
-        "playerId": "5106262",
-        "playerName": "Zuby Ejiofor",
+        "playerId": "3146557",
+        "playerName": "Jock Landale",
         "stat": "pts",
         "delta": 0.8
       }
@@ -165,70 +165,10 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "stat": "pts",
-        "delta": 2.7
-      },
-      {
-        "playerId": "4251",
-        "playerName": "Paul George",
-        "stat": "pts",
-        "delta": 1.8
-      },
-      {
         "playerId": "4066354",
         "playerName": "Payton Pritchard",
         "stat": "pts",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "stat": "reb",
-        "delta": 1.4
-      },
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "stat": "pts",
-        "delta": 1.4
-      },
-      {
-        "playerId": "4351852",
-        "playerName": "Mitchell Robinson",
-        "stat": "reb",
         "delta": 1.1
-      },
-      {
-        "playerId": "4065804",
-        "playerName": "Sam Hauser",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "4593841",
-        "playerName": "Baylor Scheierman",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "4277951",
-        "playerName": "Luka Garza",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4683689",
-        "playerName": "Jordan Walsh",
-        "stat": "pts",
-        "delta": 0.6
-      },
-      {
-        "playerId": "4351852",
-        "playerName": "Mitchell Robinson",
-        "stat": "pts",
-        "delta": 0.5
       }
     ],
     "firstObservedAt": "2026-12-20T23:18:00.000Z",
@@ -434,26 +374,6 @@
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3149673",
-        "playerName": "Pascal Siakam",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4396909",
-        "playerName": "Aaron Nesmith",
-        "stat": "pts",
-        "delta": 0.5
-      },
-      {
-        "playerId": "3133603",
-        "playerName": "Kelly Oubre Jr.",
-        "stat": "pts",
-        "delta": 0.5
-      }
-    ],
     "firstObservedAt": "2026-12-21T02:55:00.000Z",
     "statusChangedAt": "2026-12-21T02:55:00.000Z"
   },
@@ -468,26 +388,6 @@
     "updatedAt": "2026-12-19T00:26Z",
     "adminFlags": [
       "Not on parsed official report"
-    ],
-    "teammateEffects": [
-      {
-        "playerId": "3133603",
-        "playerName": "Kelly Oubre Jr.",
-        "stat": "pts",
-        "delta": 3.5
-      },
-      {
-        "playerId": "4395712",
-        "playerName": "Andrew Nembhard",
-        "stat": "ast",
-        "delta": 1.5
-      },
-      {
-        "playerId": "4017837",
-        "playerName": "Ivica Zubac",
-        "stat": "pts",
-        "delta": 0.6
-      }
     ],
     "firstObservedAt": "2026-12-19T00:26:00.000Z",
     "statusChangedAt": "2026-12-19T00:26:00.000Z"
@@ -773,53 +673,41 @@
         "playerId": "4432848",
         "playerName": "Jaime Jaquez Jr.",
         "stat": "pts",
-        "delta": 2.4
-      },
-      {
-        "playerId": "5082206",
-        "playerName": "Brayden Burries",
-        "stat": "pts",
-        "delta": 2.1
-      },
-      {
-        "playerId": "3134907",
-        "playerName": "Kyle Kuzma",
-        "stat": "pts",
-        "delta": 1.8
+        "delta": 2.3
       },
       {
         "playerId": "4591725",
         "playerName": "Ryan Rollins",
         "stat": "pts",
-        "delta": 1.6
+        "delta": 2
+      },
+      {
+        "playerId": "5082206",
+        "playerName": "Brayden Burries",
+        "stat": "pts",
+        "delta": 1.9
       },
       {
         "playerId": "5105623",
         "playerName": "Kel'el Ware",
         "stat": "pts",
-        "delta": 1.6
+        "delta": 1.9
       },
       {
-        "playerId": "5164559",
-        "playerName": "Nate Ament",
+        "playerId": "3134907",
+        "playerName": "Kyle Kuzma",
         "stat": "pts",
-        "delta": 1.1
+        "delta": 1.6
       },
       {
         "playerId": "4397475",
         "playerName": "AJ Green",
         "stat": "pts",
-        "delta": 1
+        "delta": 1.1
       },
       {
-        "playerId": "4397233",
-        "playerName": "Pete Nance",
-        "stat": "pts",
-        "delta": 1
-      },
-      {
-        "playerId": "4277843",
-        "playerName": "Gary Trent Jr.",
+        "playerId": "5164559",
+        "playerName": "Nate Ament",
         "stat": "pts",
         "delta": 1
       },
@@ -838,6 +726,12 @@
       {
         "playerId": "5214640",
         "playerName": "Kasparas Jakucionis",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "4397233",
+        "playerName": "Pete Nance",
         "stat": "pts",
         "delta": 0.9
       },
@@ -868,7 +762,7 @@
         "playerId": "4397233",
         "playerName": "Pete Nance",
         "stat": "pts",
-        "delta": 1.8
+        "delta": 1.7
       },
       {
         "playerId": "4591725",
@@ -883,16 +777,22 @@
         "delta": 1.4
       },
       {
-        "playerId": "4277843",
-        "playerName": "Gary Trent Jr.",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
         "playerId": "4432848",
         "playerName": "Jaime Jaquez Jr.",
         "stat": "pts",
         "delta": 1
+      },
+      {
+        "playerId": "4591725",
+        "playerName": "Ryan Rollins",
+        "stat": "reb",
+        "delta": 1
+      },
+      {
+        "playerId": "5105623",
+        "playerName": "Kel'el Ware",
+        "stat": "pts",
+        "delta": 0.7
       }
     ],
     "firstObservedAt": "2026-12-20T18:07:00.000Z",
@@ -918,28 +818,10 @@
         "delta": 2.1
       },
       {
-        "playerId": "5105623",
-        "playerName": "Kel'el Ware",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
-        "playerId": "5082206",
-        "playerName": "Brayden Burries",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
         "playerId": "3133628",
         "playerName": "Myles Turner",
         "stat": "pts",
         "delta": 1
-      },
-      {
-        "playerId": "4397475",
-        "playerName": "AJ Green",
-        "stat": "pts",
-        "delta": 0.8
       },
       {
         "playerId": "4432848",
@@ -998,7 +880,7 @@
         "playerId": "4395628",
         "playerName": "Zion Williamson",
         "stat": "pts",
-        "delta": 2.2
+        "delta": 2
       },
       {
         "playerId": "4683634",
@@ -1077,16 +959,16 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
-        "stat": "pts",
-        "delta": 3.4
-      },
-      {
         "playerId": "4278073",
         "playerName": "Shai Gilgeous-Alexander",
         "stat": "pts",
-        "delta": 2.8
+        "delta": 2.9
+      },
+      {
+        "playerId": "4683778",
+        "playerName": "Jared McCain",
+        "stat": "pts",
+        "delta": 2.9
       },
       {
         "playerId": "4900671",
@@ -1098,7 +980,13 @@
         "playerId": "5174983",
         "playerName": "Aday Mara",
         "stat": "pts",
-        "delta": 1.5
+        "delta": 1.7
+      },
+      {
+        "playerId": "3133626",
+        "playerName": "Kenrich Williams",
+        "stat": "pts",
+        "delta": 0.9
       }
     ],
     "firstObservedAt": "2026-12-20T22:34:00.000Z",
@@ -1118,6 +1006,12 @@
     ],
     "teammateEffects": [
       {
+        "playerId": "3133626",
+        "playerName": "Kenrich Williams",
+        "stat": "pts",
+        "delta": 1.8
+      },
+      {
         "playerId": "5241364",
         "playerName": "Bennett Stirtz",
         "stat": "pts",
@@ -1126,12 +1020,6 @@
       {
         "playerId": "4432185",
         "playerName": "Micah Peavy",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "3133626",
-        "playerName": "Kenrich Williams",
         "stat": "pts",
         "delta": 0.7
       }
@@ -1156,25 +1044,25 @@
         "playerId": "4278073",
         "playerName": "Shai Gilgeous-Alexander",
         "stat": "pts",
-        "delta": 3.9
+        "delta": 3.8
       },
       {
         "playerId": "4683778",
         "playerName": "Jared McCain",
         "stat": "pts",
-        "delta": 2.1
+        "delta": 2
       },
       {
         "playerId": "5174983",
         "playerName": "Aday Mara",
         "stat": "pts",
-        "delta": 1.5
+        "delta": 1.4
       },
       {
         "playerId": "2991350",
         "playerName": "Alex Caruso",
         "stat": "pts",
-        "delta": 1.4
+        "delta": 1.3
       },
       {
         "playerId": "5241364",
@@ -1186,7 +1074,7 @@
         "playerId": "3133626",
         "playerName": "Kenrich Williams",
         "stat": "pts",
-        "delta": 1.1
+        "delta": 1.2
       },
       {
         "playerId": "4222252",
@@ -1308,14 +1196,14 @@
         "delta": 1.3
       },
       {
-        "playerId": "4601023",
-        "playerName": "Oso Ighodaro",
+        "playerId": "3913174",
+        "playerName": "Luke Kennard",
         "stat": "pts",
         "delta": 0.9
       },
       {
-        "playerId": "3913174",
-        "playerName": "Luke Kennard",
+        "playerId": "4601023",
+        "playerName": "Oso Ighodaro",
         "stat": "pts",
         "delta": 0.9
       },
@@ -1621,50 +1509,6 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "4433627",
-        "playerName": "Keyonte George",
-        "stat": "pts",
-        "delta": 2.3
-      },
-      {
-        "playerId": "4873138",
-        "playerName": "Ace Bailey",
-        "stat": "pts",
-        "delta": 1.8
-      },
-      {
-        "playerId": "4432174",
-        "playerName": "Cam Thomas",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "4277919",
-        "playerName": "Mo Bamba",
-        "stat": "pts",
-        "delta": 0.8
-      },
-      {
-        "playerId": "4683766",
-        "playerName": "Isaiah Collier",
-        "stat": "pts",
-        "delta": 0.8
-      },
-      {
-        "playerId": "3133602",
-        "playerName": "Svi Mykhailiuk",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4432811",
-        "playerName": "Josh Green",
-        "stat": "pts",
-        "delta": 0.6
-      }
-    ],
     "firstObservedAt": "2026-12-15T17:32:00.000Z",
     "statusChangedAt": "2026-12-15T17:32:00.000Z"
   },
@@ -1697,8 +1541,14 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "6583",
-        "playerName": "Anthony Davis",
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "5144126",
+        "playerName": "Will Riley",
         "stat": "pts",
         "delta": 1.6
       },
@@ -1706,29 +1556,17 @@
         "playerId": "5142718",
         "playerName": "AJ Dybantsa",
         "stat": "pts",
-        "delta": 1.2
+        "delta": 1.4
       },
       {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
+        "playerId": "5104155",
+        "playerName": "Bilal Coulibaly",
         "stat": "pts",
         "delta": 1.2
       },
       {
-        "playerId": "5174563",
-        "playerName": "Kyshawn George",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "5160992",
-        "playerName": "Alex Sarr",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "4432907",
-        "playerName": "Justin Champagnie",
+        "playerId": "6609",
+        "playerName": "Khris Middleton",
         "stat": "pts",
         "delta": 0.5
       }
