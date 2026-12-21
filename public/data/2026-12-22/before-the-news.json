@@ -214,41 +214,6 @@
     ]
   },
   {
-    "playerId": "4432158",
-    "playerName": "Evan Mobley",
-    "teamId": "5",
-    "teamName": "Cleveland Cavaliers",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "3908809",
-        "playerName": "Donovan Mitchell",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Mobley sits: Donovan Mitchell 25.4 pts/game, 34 min"
-      },
-      {
-        "playerId": "3992",
-        "playerName": "James Harden",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Mobley sits: James Harden 19.1 pts/game, 34 min"
-      },
-      {
-        "playerId": "4066328",
-        "playerName": "Jarrett Allen",
-        "rung": "pts 5+",
-        "bookie": "Sportsbet",
-        "price": 1.02,
-        "fair": 1.1,
-        "evidence": "If Mobley sits: Jarrett Allen 12.7 pts/game, 28 min"
-      }
-    ]
-  },
-  {
     "playerId": "3908809",
     "playerName": "Donovan Mitchell",
     "teamId": "5",
@@ -282,6 +247,41 @@
         "price": 1.02,
         "fair": 1.1,
         "evidence": "If Mitchell sits: Jarrett Allen 12.7 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4432158",
+    "playerName": "Evan Mobley",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3908809",
+        "playerName": "Donovan Mitchell",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Mobley sits: Donovan Mitchell 25.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "3992",
+        "playerName": "James Harden",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Mobley sits: James Harden 19.1 pts/game, 34 min"
+      },
+      {
+        "playerId": "4066328",
+        "playerName": "Jarrett Allen",
+        "rung": "pts 5+",
+        "bookie": "Sportsbet",
+        "price": 1.02,
+        "fair": 1.1,
+        "evidence": "If Mobley sits: Jarrett Allen 12.7 pts/game, 28 min"
       }
     ]
   },
@@ -598,6 +598,39 @@
     ]
   },
   {
+    "playerId": "4395630",
+    "playerName": "Devin Vassell",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5104157",
+        "playerName": "Victor Wembanyama",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Vassell sits: Victor Wembanyama 32.5 pts/game, 32 min"
+      },
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Vassell sits: Dylan Harper 18.5 pts/game, 30 min"
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Vassell sits: Stephon Castle 17.4 pts/game, 32 min"
+      }
+    ]
+  },
+  {
     "playerId": "5104157",
     "playerName": "Victor Wembanyama",
     "teamId": "24",
@@ -629,39 +662,6 @@
         "price": 1.03,
         "fair": 1.1,
         "evidence": "If Wembanyama sits: Devin Vassell 12.5 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395630",
-    "playerName": "Devin Vassell",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5104157",
-        "playerName": "Victor Wembanyama",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Vassell sits: Victor Wembanyama 32.5 pts/game, 32 min"
-      },
-      {
-        "playerId": "5037871",
-        "playerName": "Dylan Harper",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Vassell sits: Dylan Harper 18.5 pts/game, 30 min"
-      },
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Vassell sits: Stephon Castle 17.4 pts/game, 32 min"
       }
     ]
   },
