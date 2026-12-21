@@ -255,16 +255,15 @@
     "teamId": "14",
     "teamName": "Miami Heat",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "3032977",
         "playerName": "Giannis Antetokounmpo",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "If Mitchell sits: Giannis Antetokounmpo 27.5 pts/game, 32 min"
       },
       {
@@ -337,7 +336,7 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.11,
         "evidence": "LaVine out: Hunter 3PA 3.3 (season 1.2), 36 min in 6 games without him"
       }
     ]
@@ -370,7 +369,7 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.11,
         "evidence": "If Murray sits: De'Andre Hunter 14.9 pts/game, 35 min"
       }
     ]
@@ -403,7 +402,7 @@
         "playerId": "4065732",
         "playerName": "De'Andre Hunter",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.11,
         "evidence": "If Sabonis sits: De'Andre Hunter 14.9 pts/game, 35 min"
       }
     ]
@@ -436,7 +435,7 @@
         "playerId": "4397136",
         "playerName": "Saddiq Bey",
         "rung": "pts 5+",
-        "fair": 1.12,
+        "fair": 1.14,
         "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 29 min"
       }
     ]
@@ -469,7 +468,7 @@
         "playerId": "4397136",
         "playerName": "Saddiq Bey",
         "rung": "pts 5+",
-        "fair": 1.12,
+        "fair": 1.14,
         "evidence": "If Jr. sits: Saddiq Bey 14.3 pts/game, 29 min"
       }
     ]
@@ -485,10 +484,25 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4277813",
-        "playerName": "Herbert Jones",
-        "rung": "pts",
-        "evidence": "Williamson out → Jones 5.0 reb in 3 games without him (vs 2.5 avg), 27 min"
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williamson sits: Michael Porter Jr. 20.3 pts/game, 34 min"
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williamson sits: Jeremiah Fears 15.0 pts/game, 31 min"
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "If Williamson sits: Saddiq Bey 14.3 pts/game, 29 min"
       }
     ]
   },
@@ -541,6 +555,13 @@
         "rung": "pts 5+",
         "fair": 1.09,
         "evidence": "Harper out → Wembanyama 41.0 pts in 6 games without him (vs 30.3 avg), 34 min"
+      },
+      {
+        "playerId": "4592479",
+        "playerName": "Julian Champagnie",
+        "rung": "pts 5+",
+        "fair": 1.16,
+        "evidence": "Harper out → Champagnie 3.1 3pm in 9 games without him (vs 2.4 avg), 31 min"
       }
     ]
   },
@@ -573,7 +594,7 @@
         "playerName": "Stephon Castle",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Vassell sits: Stephon Castle 17.5 pts/game, 32 min"
+        "evidence": "If Vassell sits: Stephon Castle 17.4 pts/game, 32 min"
       }
     ]
   },
@@ -588,25 +609,11 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "5037871",
-        "playerName": "Dylan Harper",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wembanyama sits: Dylan Harper 18.8 pts/game, 30 min"
-      },
-      {
         "playerId": "4845367",
         "playerName": "Stephon Castle",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Wembanyama sits: Stephon Castle 17.5 pts/game, 32 min"
-      },
-      {
-        "playerId": "4395630",
-        "playerName": "Devin Vassell",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wembanyama sits: Devin Vassell 12.1 pts/game, 32 min"
+        "evidence": "Wembanyama out → Castle 23.7 pts in 3 games without him (vs 17.4 avg), 35 min"
       }
     ]
   },
@@ -626,6 +633,25 @@
         "rung": "pts 5+",
         "fair": 1.13,
         "evidence": "Herro out: Green 3PA 2.3 (season 1.2), 18 min in 3 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4432170",
+    "playerName": "Isaiah Jackson",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
+        "rung": "pts 5+",
+        "fair": 1.18,
+        "evidence": "Jackson out → Wagler 1.8 3pm in 4 games without him (vs 1.3 avg), 21 min"
       }
     ]
   },
@@ -801,14 +827,14 @@
         "playerId": "4433137",
         "playerName": "Ziaire Williams",
         "rung": "pts 5+",
-        "fair": 1.21,
+        "fair": 1.22,
         "evidence": "Thybulle out → Williams 3.0 3pm in 3 games without him (vs 1.5 avg), 26 min"
       },
       {
         "playerId": "4592691",
         "playerName": "Jake LaRavia",
         "rung": "pts 5+",
-        "fair": 1.34,
+        "fair": 1.37,
         "evidence": "Thybulle out → LaRavia 1.3 3pm in 3 games without him (vs 1.0 avg), 30 min"
       }
     ]

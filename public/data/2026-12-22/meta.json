@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T01:38:33.711Z",
+  "lastUpdated": "2026-12-21T05:06:08.474Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,8 +12,8 @@
     "Kon Knueppel (Charlotte Hornets): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 206,
-  "modelSanityFailures": 63,
-  "formGuardExcludedCount": 747,
+  "modelSanityFailures": 61,
+  "formGuardExcludedCount": 762,
   "gameOddsPriceAge": {
     "401910159": "Prices from 4:33 pm",
     "401910160": "Prices from 4:33 pm",
@@ -28,40 +28,40 @@
   },
   "slateTipDate": "2026-12-22",
   "whatChanged": [
-    "Nate Ament out → Gary Trent Jr. +6.8 pts",
+    "Nate Ament out → Gary Trent Jr. +6.7 pts",
     "Dillon Brooks out → Devin Booker +6.0 pts",
     "Jalen Brunson out → Karl-Anthony Towns +5.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_30PM.pdf",
-    "reportTime": "2026-12-21T01:30:00.000Z",
-    "rowsParsed": 162,
-    "rowsMatchedToSlate": 99
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
+    "reportTime": "2026-12-21T05:00:00.000Z",
+    "rowsParsed": 48,
+    "rowsMatchedToSlate": 43
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 738,
+      "total": 769,
       "priced": 0
     },
     "reb": {
-      "total": 546,
+      "total": 552,
       "priced": 0
     },
     "ast": {
-      "total": 355,
+      "total": 352,
       "priced": 0
     },
     "3pm": {
-      "total": 613,
+      "total": 617,
       "priced": 0
     },
     "dd": {
-      "total": 67,
+      "total": 68,
       "priced": 0
     },
     "td": {
-      "total": 10,
+      "total": 11,
       "priced": 0
     },
     "q1reb": {
@@ -69,19 +69,19 @@
       "priced": 0
     },
     "q1pts": {
-      "total": 12,
+      "total": 8,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-21T01:38:33.995Z",
+    "ranAt": "2026-12-21T05:06:08.819Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 23→31 min (Δ+7.3)"
+        "why": "Derik Queen (Zion out) minutes Δup: 23→26 min (Δ+2.8)"
       },
       "det_orl_duren": {
         "pass": true,
