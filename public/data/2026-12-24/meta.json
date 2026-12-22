@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T21:35:25.780Z",
+  "lastUpdated": "2026-12-22T23:57:14.128Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,12 +10,9 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%"
-  ],
-  "modelSanityChecked": 322,
-  "modelSanityFailures": 81,
-  "formGuardExcludedCount": 1096,
+  "modelSanityChecked": 318,
+  "modelSanityFailures": 98,
+  "formGuardExcludedCount": 1127,
   "gameOddsPriceAge": {
     "401910172": "Prices from 4:33 pm",
     "401910173": "Prices from 4:33 pm",
@@ -35,40 +32,40 @@
   },
   "slateTipDate": "2026-12-24",
   "whatChanged": [
-    "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
     "Draymond Green out → De'Anthony Melton +4.8 pts",
-    "Stephen Curry out → De'Anthony Melton +4.8 pts"
+    "Stephen Curry out → De'Anthony Melton +4.8 pts",
+    "Landry Shamet out → Jose Alvarado +3.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_06_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_04_30PM.pdf",
-    "reportTime": "2026-12-22T21:30:00.000Z",
-    "rowsParsed": 59,
-    "rowsMatchedToSlate": 54
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_06_45PM.pdf",
+    "reportTime": "2026-12-22T23:45:00.000Z",
+    "rowsParsed": 121,
+    "rowsMatchedToSlate": 110
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1069,
+      "total": 1078,
       "priced": 0
     },
     "reb": {
-      "total": 841,
+      "total": 831,
       "priced": 0
     },
     "ast": {
-      "total": 559,
+      "total": 552,
       "priced": 0
     },
     "3pm": {
-      "total": 942,
+      "total": 937,
       "priced": 0
     },
     "dd": {
-      "total": 95,
+      "total": 93,
       "priced": 0
     },
     "q1pts": {
-      "total": 16,
+      "total": 19,
       "priced": 0
     },
     "td": {
@@ -76,19 +73,19 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 10,
+      "total": 11,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-22T21:35:26.103Z",
+    "ranAt": "2026-12-22T23:57:14.546Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 19→20 min (Δ+0.9)"
+        "why": "Derik Queen (Zion out) minutes Δup: 19→20 min (Δ+1.1)"
       },
       "det_orl_duren": {
         "pass": true,
