@@ -1,31 +1,5 @@
 [
   {
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5238230",
-        "playerName": "Tre Johnson",
-        "rung": "pts 5+",
-        "fair": 1.38,
-        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
-      },
-      {
-        "playerId": "5174563",
-        "playerName": "Kyshawn George",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 4.0 avg), 33 min"
-      }
-    ]
-  },
-  {
     "playerId": "5142718",
     "playerName": "AJ Dybantsa",
     "teamId": "27",
@@ -55,6 +29,32 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Dybantsa sits: Kyshawn George 17.1 pts/game, 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5238230",
+        "playerName": "Tre Johnson",
+        "rung": "pts 5+",
+        "fair": 1.38,
+        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
+      },
+      {
+        "playerId": "5174563",
+        "playerName": "Kyshawn George",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 4.0 avg), 33 min"
       }
     ]
   },
@@ -513,25 +513,6 @@
     ]
   },
   {
-    "playerId": "4278594",
-    "playerName": "Naji Marshall",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278049",
-        "playerName": "Daniel Gafford",
-        "rung": "pts 5+",
-        "fair": 1.22,
-        "evidence": "Marshall out → Gafford 9.5 reb in 4 games without him (vs 5.5 avg), 29 min"
-      }
-    ]
-  },
-  {
     "playerId": "3138160",
     "playerName": "Caleb Martin",
     "teamId": "6",
@@ -561,6 +542,25 @@
         "rung": "pts 5+",
         "fair": 1.22,
         "evidence": "If Martin sits: Daniel Gafford 10.4 pts/game, 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278594",
+    "playerName": "Naji Marshall",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.22,
+        "evidence": "Marshall out → Gafford 9.5 reb in 4 games without him (vs 5.5 avg), 29 min"
       }
     ]
   },
@@ -624,39 +624,6 @@
     ]
   },
   {
-    "playerId": "5112087",
-    "playerName": "Jaylen Wells",
-    "teamId": "29",
-    "teamName": "Memphis Grizzlies",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4903027",
-        "playerName": "Cedric Coward",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wells sits: Cedric Coward 17.7 pts/game, 30 min"
-      },
-      {
-        "playerId": "5041935",
-        "playerName": "Cameron Boozer",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wells sits: Cameron Boozer 16.2 pts/game, 30 min"
-      },
-      {
-        "playerId": "4433083",
-        "playerName": "Cam Spencer",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Wells sits: Cam Spencer 13.8 pts/game, 26 min"
-      }
-    ]
-  },
-  {
     "playerId": "4432639",
     "playerName": "Jabari Smith Jr.",
     "teamId": "10",
@@ -686,6 +653,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Jr. sits: Amen Thompson 16.1 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5112087",
+    "playerName": "Jaylen Wells",
+    "teamId": "29",
+    "teamName": "Memphis Grizzlies",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4903027",
+        "playerName": "Cedric Coward",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Wells sits: Cedric Coward 17.7 pts/game, 30 min"
+      },
+      {
+        "playerId": "5041935",
+        "playerName": "Cameron Boozer",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Wells sits: Cameron Boozer 16.2 pts/game, 30 min"
+      },
+      {
+        "playerId": "4433083",
+        "playerName": "Cam Spencer",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Wells sits: Cam Spencer 13.8 pts/game, 26 min"
       }
     ]
   }
