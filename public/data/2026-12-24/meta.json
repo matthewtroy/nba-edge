@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T14:58:39.215Z",
+  "lastUpdated": "2026-12-22T19:05:54.561Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -13,9 +13,9 @@
   "q1ExclusionLog": [
     "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%"
   ],
-  "modelSanityChecked": 310,
-  "modelSanityFailures": 90,
-  "formGuardExcludedCount": 1098,
+  "modelSanityChecked": 326,
+  "modelSanityFailures": 73,
+  "formGuardExcludedCount": 1073,
   "gameOddsPriceAge": {
     "401910172": "Prices from 4:33 pm",
     "401910173": "Prices from 4:33 pm",
@@ -35,54 +35,54 @@
   },
   "slateTipDate": "2026-12-24",
   "whatChanged": [
-    "Victor Wembanyama out → Dylan Harper +8.2 pts",
     "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
-    "Peyton Watson out → Jaylon Tyson +4.5 pts"
+    "Joel Embiid out → Tyrese Maxey +2.2 pts",
+    "Jordan Miller out → Baba Miller +2 ast"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_09_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_09_45AM.pdf",
-    "reportTime": "2026-12-22T14:45:00.000Z",
-    "rowsParsed": 39,
-    "rowsMatchedToSlate": 34
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_00PM.pdf",
+    "reportTime": "2026-12-22T19:00:00.000Z",
+    "rowsParsed": 40,
+    "rowsMatchedToSlate": 35
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1045,
+      "total": 1064,
       "priced": 0
     },
     "reb": {
-      "total": 806,
+      "total": 844,
       "priced": 0
     },
     "ast": {
-      "total": 535,
+      "total": 565,
       "priced": 0
     },
     "3pm": {
-      "total": 910,
+      "total": 957,
       "priced": 0
     },
     "dd": {
-      "total": 93,
+      "total": 94,
       "priced": 0
     },
     "q1pts": {
-      "total": 32,
-      "priced": 0
-    },
-    "td": {
       "total": 11,
       "priced": 0
     },
+    "td": {
+      "total": 12,
+      "priced": 0
+    },
     "q1reb": {
-      "total": 17,
+      "total": 10,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-22T14:58:39.625Z",
+    "ranAt": "2026-12-22T19:05:55.012Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
