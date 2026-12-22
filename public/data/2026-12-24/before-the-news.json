@@ -1,64 +1,5 @@
 [
   {
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5238230",
-        "playerName": "Tre Johnson",
-        "rung": "pts 5+",
-        "fair": 1.38,
-        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
-      },
-      {
-        "playerId": "5174563",
-        "playerName": "Kyshawn George",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 4.0 avg), 33 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "6583",
-        "playerName": "Anthony Davis",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Dybantsa sits: Anthony Davis 24.7 pts/game, 35 min"
-      },
-      {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Dybantsa sits: Trae Young 17.4 pts/game, 34 min"
-      },
-      {
-        "playerId": "5174563",
-        "playerName": "Kyshawn George",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Dybantsa sits: Kyshawn George 17.1 pts/game, 34 min"
-      }
-    ]
-  },
-  {
     "playerId": "4433134",
     "playerName": "Scottie Barnes",
     "teamId": "28",
@@ -163,35 +104,61 @@
     ]
   },
   {
-    "playerId": "4278073",
-    "playerName": "Shai Gilgeous-Alexander",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
     "reasons": [
       "b2b-rest"
     ],
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4683778",
-        "playerName": "Jared McCain",
+        "playerId": "5238230",
+        "playerName": "Tre Johnson",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Gilgeous-Alexander sits: Jared McCain 15.1 pts/game, 29 min"
+        "fair": 1.38,
+        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
       },
       {
-        "playerId": "5174983",
-        "playerName": "Aday Mara",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Gilgeous-Alexander sits: Aday Mara 11.1 pts/game, 24 min"
-      },
-      {
-        "playerId": "5241364",
-        "playerName": "Bennett Stirtz",
+        "playerId": "5174563",
+        "playerName": "Kyshawn George",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Gilgeous-Alexander sits: Bennett Stirtz 9.1 pts/game, 21 min"
+        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 4.0 avg), 33 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "6583",
+        "playerName": "Anthony Davis",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Dybantsa sits: Anthony Davis 24.7 pts/game, 35 min"
+      },
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Dybantsa sits: Trae Young 17.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "5174563",
+        "playerName": "Kyshawn George",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Dybantsa sits: Kyshawn George 17.1 pts/game, 34 min"
       }
     ]
   },
@@ -229,6 +196,39 @@
     ]
   },
   {
+    "playerId": "4278073",
+    "playerName": "Shai Gilgeous-Alexander",
+    "teamId": "25",
+    "teamName": "Oklahoma City Thunder",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4683778",
+        "playerName": "Jared McCain",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Gilgeous-Alexander sits: Jared McCain 15.1 pts/game, 29 min"
+      },
+      {
+        "playerId": "5174983",
+        "playerName": "Aday Mara",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Gilgeous-Alexander sits: Aday Mara 11.1 pts/game, 24 min"
+      },
+      {
+        "playerId": "5241364",
+        "playerName": "Bennett Stirtz",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Gilgeous-Alexander sits: Bennett Stirtz 9.1 pts/game, 21 min"
+      }
+    ]
+  },
+  {
     "playerId": "4593803",
     "playerName": "Jalen Williams",
     "teamId": "25",
@@ -262,39 +262,6 @@
     ]
   },
   {
-    "playerId": "3908845",
-    "playerName": "John Collins",
-    "teamId": "8",
-    "teamName": "Detroit Pistons",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5107199",
-        "playerName": "Daniss Jenkins",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Collins sits: Daniss Jenkins 15.7 pts/game, 32 min"
-      },
-      {
-        "playerId": "3157465",
-        "playerName": "Duncan Robinson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Collins sits: Duncan Robinson 15.1 pts/game, 30 min"
-      },
-      {
-        "playerId": "4395702",
-        "playerName": "Isaiah Joe",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Collins sits: Isaiah Joe 14.0 pts/game, 27 min"
-      }
-    ]
-  },
-  {
     "playerId": "4432166",
     "playerName": "Cade Cunningham",
     "teamId": "8",
@@ -324,6 +291,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "Cunningham out → Jenkins 2.8 3pm in 13 games without him (vs 2.1 avg), 33 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3908845",
+    "playerName": "John Collins",
+    "teamId": "8",
+    "teamName": "Detroit Pistons",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5107199",
+        "playerName": "Daniss Jenkins",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Daniss Jenkins 15.7 pts/game, 32 min"
+      },
+      {
+        "playerId": "3157465",
+        "playerName": "Duncan Robinson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Duncan Robinson 15.1 pts/game, 30 min"
+      },
+      {
+        "playerId": "4395702",
+        "playerName": "Isaiah Joe",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Isaiah Joe 14.0 pts/game, 27 min"
       }
     ]
   },
@@ -512,25 +512,6 @@
     ]
   },
   {
-    "playerId": "4278594",
-    "playerName": "Naji Marshall",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278049",
-        "playerName": "Daniel Gafford",
-        "rung": "pts 5+",
-        "fair": 1.22,
-        "evidence": "Marshall out → Gafford 9.5 reb in 4 games without him (vs 5.5 avg), 29 min"
-      }
-    ]
-  },
-  {
     "playerId": "3138160",
     "playerName": "Caleb Martin",
     "teamId": "6",
@@ -560,6 +541,25 @@
         "rung": "pts 5+",
         "fair": 1.22,
         "evidence": "If Martin sits: Daniel Gafford 10.4 pts/game, 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278594",
+    "playerName": "Naji Marshall",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.22,
+        "evidence": "Marshall out → Gafford 9.5 reb in 4 games without him (vs 5.5 avg), 29 min"
       }
     ]
   },
@@ -612,39 +612,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "Watson out → Mobley 2.0 3pm in 3 games without him (vs 1.8 avg), 34 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4397424",
-    "playerName": "Neemias Queta",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3078576",
-        "playerName": "Derrick White",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Queta out → White 2.3 3pm in 3 games without him (vs 2.1 avg), 35 min"
-      },
-      {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Queta out → Tatum 4.0 3pm in 3 games without him (vs 3.0 avg), 37 min"
-      },
-      {
-        "playerId": "4065804",
-        "playerName": "Sam Hauser",
-        "rung": "pts 5+",
-        "fair": 1.35,
-        "evidence": "Queta out → Hauser 3.0 ast in 3 games without him (vs 1.2 avg), 23 min"
       }
     ]
   },
@@ -777,58 +744,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Sharpe sits: Mikel Brown Jr. 15.0 pts/game, 26 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395630",
-    "playerName": "Devin Vassell",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5037871",
-        "playerName": "Dylan Harper",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Vassell out → Harper 7.0 ast in 3 games without him (vs 4.3 avg), 31 min"
-      },
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Vassell out: Castle 3PA 4.0 (season 1.6), 30 min in 3 games without him"
-      }
-    ]
-  },
-  {
-    "playerId": "5104157",
-    "playerName": "Victor Wembanyama",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Wembanyama out → Castle 26.7 pts in 3 games without him (vs 17.3 avg), 35 min"
-      },
-      {
-        "playerId": "5061568",
-        "playerName": "Carter Bryant",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "Wembanyama out → Bryant 5.0 reb in 3 games without him (vs 2.3 avg), 21 min"
       }
     ]
   },
