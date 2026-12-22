@@ -243646,31 +243646,30 @@
     },
     "5160992-pts-17": {
       "legId": "5160992-pts-17",
-      "gameId": "401910149",
-      "slateDate": "2026-12-21",
-      "publishedPrice": 5,
-      "publishedBookie": "PointsBet (AU)",
-      "openPrice": 5,
+      "gameId": "401910169",
+      "slateDate": "2026-12-23",
+      "publishedPrice": 5.75,
+      "publishedBookie": "PointsBet",
+      "openPrice": 5.75,
       "tags": [
         "Projected starter",
-        "Starter replaced",
         "playbook:R3"
       ],
       "market": "pts",
-      "probability": 0.229,
-      "officialBet": false,
+      "probability": 0.209,
+      "officialBet": true,
       "groups": [
         "picks",
+        "officialCard",
         "playbook"
       ],
-      "closingPrice": 5,
-      "closingBestPrice": 5,
-      "closingBestBookie": "PointsBet (AU)",
-      "closingAt": "2026-12-20T18:53:38.080Z",
+      "closingPrice": 5.75,
+      "closingBestPrice": 5.8,
+      "closingBestBookie": "SportsBet",
+      "closingAt": "2026-12-22T22:42:29.181Z",
       "closeSource": "early",
       "clvSameBook": 0,
-      "clvVsBestClose": 0,
-      "tier": "none"
+      "clvVsBestClose": -0.008620689655172376
     },
     "5160992-pts-18": {
       "legId": "5160992-pts-18",
@@ -261025,5 +261024,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-22T21:34:32.899Z"
+  "updatedAt": "2026-12-22T22:43:23.567Z"
 }
