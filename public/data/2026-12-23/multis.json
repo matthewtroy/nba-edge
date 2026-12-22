@@ -1,15 +1,34 @@
 {
-  "bets": [],
+  "bets": [
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "5160992-pts-17"
+      ],
+      "combinedProbability": 0.209,
+      "combinedFairPrice": 4.78,
+      "combinedTakeAt": 5.16,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 5.75,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 5.75,
+      "bookieTotals": {
+        "PointsBet": 5.75
+      },
+      "summary": "1 leg · Alex Sarr pts @ PointsBet $5.75"
+    }
+  ],
   "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at PointsBet: 1)."
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "reason": "No 1–2 leg Double Up @ $1.8–$2.2 (pool best PointsBet=1, range-cands 0)"
     },
     {
       "type": "booster",
@@ -19,17 +38,17 @@
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 3 games, 0 built)"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+      "reason": "Gate: Anthony Davis edge miss at PointsBet; Kyshawn George edge miss at PointsBet; Alex Sarr edge miss at PointsBet (legs: Anthony Davis Over 11.5 reb, Kyshawn George Over 1.5 3PM, Alex Sarr Over 11.5 pts)",
+      "players": [
+        "Anthony Davis",
+        "Kyshawn George",
+        "Alex Sarr"
+      ]
     },
     {
       "type": "q1Multi",
       "label": "Best Q1 Play",
-      "reason": "Only 1 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6)"
+      "reason": "Only 0 games with Q1 fair ≥1.25 (22+ min, −28pp, need 2–6)"
     }
   ]
 }

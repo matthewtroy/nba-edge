@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-22T07:35:21.469Z",
+  "lastUpdated": "2026-12-22T08:07:27.832Z",
+  "oddsLastPulled": "2026-12-22T08:06:10.043Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 3,
   "smallSlate": true,
@@ -15,11 +16,11 @@
   ],
   "modelSanityChecked": 64,
   "modelSanityFailures": 23,
-  "formGuardExcludedCount": 217,
+  "formGuardExcludedCount": 373,
   "gameOddsPriceAge": {
-    "401910169": "Prices from 4:33 pm",
-    "401910170": "Prices from 4:33 pm",
-    "401910171": "Prices from 4:33 pm"
+    "401910169": "Prices from 7:06 pm",
+    "401910170": "Prices from 7:06 pm",
+    "401910171": "Prices from 7:06 pm"
   },
   "slateTipDate": "2026-12-23",
   "whatChanged": [
@@ -27,33 +28,33 @@
     "Scottie Barnes out → Immanuel Quickley +2.0 pts",
     "Kyrie Irving out → Santi Aldama boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_30AM.pdf",
-    "reportTime": "2026-12-22T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_03_00AM.pdf",
+    "reportTime": "2026-12-22T08:00:00.000Z",
     "rowsParsed": 39,
     "rowsMatchedToSlate": 34
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 203,
-      "priced": 0
+      "total": 667,
+      "priced": 615
     },
     "reb": {
-      "total": 141,
-      "priced": 0
+      "total": 262,
+      "priced": 201
     },
     "ast": {
-      "total": 111,
-      "priced": 0
+      "total": 244,
+      "priced": 202
     },
     "3pm": {
-      "total": 203,
-      "priced": 0
+      "total": 220,
+      "priced": 156
     },
     "dd": {
       "total": 20,
-      "priced": 0
+      "priced": 18
     },
     "q1pts": {
       "total": 7,
@@ -61,12 +62,23 @@
     },
     "td": {
       "total": 1,
-      "priced": 0
+      "priced": 1
     }
   },
+  "gateViolations": [
+    "Best Multi: Anthony Davis edge miss at PointsBet",
+    "Best Multi: Kyshawn George edge miss at PointsBet",
+    "Best Multi: Alex Sarr edge miss at PointsBet",
+    "Longshot: Alex Sarr edge miss at Ladbrokes",
+    "Longshot: Alex Sarr edge miss at Neds",
+    "Longshot: Alex Sarr edge miss at Ladbrokes"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-22T07:35:21.547Z",
+    "ranAt": "2026-12-22T08:07:27.904Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
@@ -104,7 +116,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-22T08:06:10.043Z",
+    "publishedAt": "2026-12-22T08:06:10.043Z",
+    "slateDate": "2026-12-23",
+    "bookie": "PointsBet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:06pm",
   "injuriesAtTip": []
 }
