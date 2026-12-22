@@ -33,20 +33,21 @@
     ]
   },
   {
-    "playerId": "2991350",
-    "playerName": "Alex Caruso",
-    "teamId": "25",
-    "teamName": "Oklahoma City Thunder",
+    "playerId": "3975",
+    "playerName": "Stephen Curry",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4432823",
-        "playerName": "Jaylin Williams",
-        "rung": "pts",
-        "evidence": "Caruso out → Williams 0.8 3pm in 8 games without him (vs 0.3 avg), 19 min"
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "rung": "pts 5+",
+        "fair": 1.29,
+        "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 2.0 avg), 25 min"
       }
     ]
   },
@@ -78,8 +79,93 @@
         "playerId": "3213",
         "playerName": "Al Horford",
         "rung": "pts 5+",
-        "fair": 1.53,
+        "fair": 1.73,
         "evidence": "Green out → Horford 1.8 3pm in 6 games without him (vs 0.7 avg), 20 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4066436",
+    "playerName": "De'Anthony Melton",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4997536",
+        "playerName": "Gui Santos",
+        "rung": "pts 5+",
+        "fair": 1.07,
+        "evidence": "Melton out → Santos 1.5 3pm in 4 games without him (vs 0.7 avg), 25 min"
+      },
+      {
+        "playerId": "3975",
+        "playerName": "Stephen Curry",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Melton out → Curry 6.3 ast in 3 games without him (vs 3.6 avg), 31 min"
+      },
+      {
+        "playerId": "3134903",
+        "playerName": "Gary Payton II",
+        "rung": "pts 5+",
+        "fair": 1.85,
+        "evidence": "Melton out → Payton 4.3 reb in 4 games without him (vs 2.0 avg), 19 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278594",
+    "playerName": "Naji Marshall",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.21,
+        "evidence": "Marshall out → Gafford 9.5 reb in 4 games without him (vs 5.5 avg), 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Martin sits: Cooper Flagg 26.6 pts/game, 35 min"
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Martin sits: Naji Marshall 10.5 pts/game, 23 min"
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.21,
+        "evidence": "If Martin sits: Daniel Gafford 10.4 pts/game, 24 min"
       }
     ]
   }
