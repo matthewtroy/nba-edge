@@ -2648,6 +2648,53 @@
       "appliedBoost": 1.6,
       "loggedAt": "2026-12-22T14:57:54.600Z",
       "actualStat": 5
+    },
+    {
+      "slateDate": "2026-12-24",
+      "playerId": "4066436",
+      "playerName": "De'Anthony Melton",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6589",
+          "playerName": "Draymond Green",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 2.4
+        },
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.4
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 2.7,
+      "appliedBoost": 2.4,
+      "loggedAt": "2026-12-22T20:35:34.803Z"
+    },
+    {
+      "slateDate": "2026-12-24",
+      "playerId": "4997536",
+      "playerName": "Gui Santos",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 8,
+          "individualEffect": 2.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.1,
+      "appliedBoost": 2.1,
+      "loggedAt": "2026-12-22T20:35:34.804Z",
+      "actualStat": 12
     }
   ]
 }

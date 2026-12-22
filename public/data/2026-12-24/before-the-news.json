@@ -366,50 +366,16 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4066436",
         "playerName": "De'Anthony Melton",
         "rung": "pts 5+",
-        "fair": 1.3,
+        "fair": 1.24,
         "evidence": "Curry out → Melton 4.3 ast in 12 games without him (vs 2.0 avg), 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6589",
-    "playerName": "Draymond Green",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Green out → Lendeborg 6.4 ast in 7 games without him (vs 3.2 avg), 34 min"
-      },
-      {
-        "playerId": "4709138",
-        "playerName": "Brandin Podziemski",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Green out: Podziemski 3PA 4.0 (season 1.3), 35 min in 6 games without him"
-      },
-      {
-        "playerId": "3213",
-        "playerName": "Al Horford",
-        "rung": "pts 5+",
-        "fair": 1.76,
-        "evidence": "Green out → Horford 1.8 3pm in 6 games without him (vs 0.7 avg), 20 min"
       }
     ]
   },
@@ -427,22 +393,22 @@
         "playerId": "4997536",
         "playerName": "Gui Santos",
         "rung": "pts 5+",
-        "fair": 1.07,
+        "fair": 1.05,
         "evidence": "Melton out → Santos 1.5 3pm in 4 games without him (vs 0.7 avg), 25 min"
-      },
-      {
-        "playerId": "3975",
-        "playerName": "Stephen Curry",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Melton out → Curry 6.3 ast in 3 games without him (vs 3.6 avg), 31 min"
       },
       {
         "playerId": "3134903",
         "playerName": "Gary Payton II",
         "rung": "pts 5+",
-        "fair": 1.83,
+        "fair": 1.63,
         "evidence": "Melton out → Payton 4.3 reb in 4 games without him (vs 2.0 avg), 19 min"
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Melton out: Williams 3PA 2.8 (season 0.8), 18 min in 4 games without him"
       }
     ]
   },
@@ -457,13 +423,6 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "3975",
-        "playerName": "Stephen Curry",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Podziemski sits: Stephen Curry 28.9 pts/game, 28 min"
-      },
-      {
         "playerId": "5175737",
         "playerName": "Yaxel Lendeborg",
         "rung": "pts 5+",
@@ -476,6 +435,13 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Podziemski sits: Brandon Williams 11.0 pts/game, 16 min"
+      },
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "rung": "pts 5+",
+        "fair": 1.24,
+        "evidence": "If Podziemski sits: De'Anthony Melton 10.0 pts/game, 23 min"
       }
     ]
   },
@@ -962,6 +928,58 @@
         "rung": "pts 5+",
         "fair": 1.05,
         "evidence": "If Shamet sits: OG Anunoby 16.5 pts/game, 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433192",
+    "playerName": "Tari Eason",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4871144",
+        "playerName": "Alperen Sengun",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Eason sits: Alperen Sengun 22.3 pts/game, 33 min"
+      },
+      {
+        "playerId": "3202",
+        "playerName": "Kevin Durant",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Eason sits: Kevin Durant 21.4 pts/game, 33 min"
+      },
+      {
+        "playerId": "4684740",
+        "playerName": "Amen Thompson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Eason sits: Amen Thompson 16.1 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "2990992",
+    "playerName": "Marcus Smart",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4711272",
+        "playerName": "Reed Sheppard",
+        "rung": "pts 5+",
+        "fair": 1.29,
+        "evidence": "Smart out → Sheppard 4.3 ast in 6 games without him (vs 1.9 avg), 24 min"
       }
     ]
   },
