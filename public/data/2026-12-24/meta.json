@@ -1,0 +1,126 @@
+{
+  "lastUpdated": "2026-12-22T13:05:22.063Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 15,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%"
+  ],
+  "modelSanityChecked": 310,
+  "modelSanityFailures": 90,
+  "formGuardExcludedCount": 1098,
+  "gameOddsPriceAge": {
+    "401910172": "Prices from 4:33 pm",
+    "401910173": "Prices from 4:33 pm",
+    "401910174": "Prices from 4:33 pm",
+    "401910175": "Prices from 4:33 pm",
+    "401910176": "Prices from 4:33 pm",
+    "401910177": "Prices from 4:33 pm",
+    "401910178": "Prices from 4:33 pm",
+    "401910179": "Prices from 4:33 pm",
+    "401910180": "Prices from 4:33 pm",
+    "401910181": "Prices from 4:33 pm",
+    "401910182": "Prices from 4:33 pm",
+    "401910183": "Prices from 4:33 pm",
+    "401910184": "Prices from 4:33 pm",
+    "401910185": "Prices from 4:33 pm",
+    "401910186": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-24",
+  "whatChanged": [
+    "Victor Wembanyama out → Dylan Harper +8.2 pts",
+    "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
+    "Peyton Watson out → Jaylon Tyson +4.5 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_08_00AM.pdf",
+    "reportTime": "2026-12-22T13:00:00.000Z",
+    "rowsParsed": 39,
+    "rowsMatchedToSlate": 34
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 1045,
+      "priced": 0
+    },
+    "reb": {
+      "total": 806,
+      "priced": 0
+    },
+    "ast": {
+      "total": 535,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 910,
+      "priced": 0
+    },
+    "dd": {
+      "total": 93,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 32,
+      "priced": 0
+    },
+    "td": {
+      "total": 11,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 17,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-22T13:05:22.312Z",
+    "passCount": 4,
+    "failCount": 4,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 19→20 min (Δ+0.9)"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+5.2 fc=34"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=18.6"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=0.0, angles=none"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "pool=false Δ=6.0 p=0.92 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=7.2 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "10 Nurkic leg(s) on feed (want missed-angle only)"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
