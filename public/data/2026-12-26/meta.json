@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T20:36:04.627Z",
+  "lastUpdated": "2026-12-23T21:05:40.628Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,11 +10,16 @@
   "injuryImpactLog": [
     "Amari Williams (Boston Celtics): no redistribution reasons on slate legs",
     "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs"
+    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs",
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
+    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
+    "Terrence Shannon Jr. (Minnesota Timberwolves): no redistribution reasons on slate legs",
+    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 101,
-  "modelSanityFailures": 35,
-  "formGuardExcludedCount": 347,
+  "modelSanityChecked": 102,
+  "modelSanityFailures": 33,
+  "formGuardExcludedCount": 336,
   "gameOddsPriceAge": {
     "401909097": "Prices from 4:33 pm",
     "401909098": "Prices from 4:33 pm",
@@ -26,26 +31,26 @@
   "whatChanged": [
     "Landry Shamet out → Jose Alvarado +3.6 pts",
     "Joel Embiid out → Tyrese Maxey +2.2 pts",
-    "De'Anthony Melton out → Yaxel Lendeborg boards"
+    "Anthony Edwards out → LaMelo Ball boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_03_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_04_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_03_30PM.pdf",
-    "reportTime": "2026-12-23T20:30:00.000Z",
-    "rowsParsed": 131,
-    "rowsMatchedToSlate": 34
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_04_00PM.pdf",
+    "reportTime": "2026-12-23T21:00:00.000Z",
+    "rowsParsed": 146,
+    "rowsMatchedToSlate": 40
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 364,
+      "total": 362,
       "priced": 0
     },
     "3pm": {
-      "total": 300,
+      "total": 302,
       "priced": 0
     },
     "reb": {
-      "total": 240,
+      "total": 241,
       "priced": 0
     },
     "ast": {
@@ -57,7 +62,7 @@
       "priced": 0
     },
     "td": {
-      "total": 6,
+      "total": 5,
       "priced": 0
     },
     "q1pts": {
@@ -71,7 +76,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-23T20:36:04.712Z",
+    "ranAt": "2026-12-23T21:05:40.707Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
