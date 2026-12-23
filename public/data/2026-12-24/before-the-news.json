@@ -1,5 +1,31 @@
 [
   {
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5238230",
+        "playerName": "Tre Johnson",
+        "rung": "pts 5+",
+        "fair": 1.4,
+        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
+      },
+      {
+        "playerId": "5174563",
+        "playerName": "Kyshawn George",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 3.9 avg), 33 min"
+      }
+    ]
+  },
+  {
     "playerId": "5142718",
     "playerName": "AJ Dybantsa",
     "teamId": "27",
@@ -29,32 +55,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Dybantsa sits: Trae Young 17.3 pts/game, 34 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5238230",
-        "playerName": "Tre Johnson",
-        "rung": "pts 5+",
-        "fair": 1.4,
-        "evidence": "Davis out → Johnson 2.3 ast in 4 games without him (vs 0.6 avg), 23 min"
-      },
-      {
-        "playerId": "5174563",
-        "playerName": "Kyshawn George",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Davis out → George 6.0 ast in 4 games without him (vs 3.9 avg), 33 min"
       }
     ]
   },
