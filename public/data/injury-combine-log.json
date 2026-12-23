@@ -2836,6 +2836,87 @@
       "appliedBoost": 1.4,
       "loggedAt": "2026-12-23T08:51:02.967Z",
       "actualStat": 12
+    },
+    {
+      "slateDate": "2026-12-26",
+      "playerId": "4431678",
+      "playerName": "Tyrese Maxey",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3059318",
+          "playerName": "Joel Embiid",
+          "stat": "pts",
+          "n": 5,
+          "individualEffect": 2.2
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 2,
+      "appliedBoost": 2,
+      "loggedAt": "2026-12-23T13:05:16.527Z",
+      "actualStat": 18
+    },
+    {
+      "slateDate": "2026-12-26",
+      "playerId": "4897262",
+      "playerName": "Will Richard",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 7,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-12-23T13:05:19.073Z",
+      "actualStat": 12
+    },
+    {
+      "slateDate": "2026-12-26",
+      "playerId": "4997536",
+      "playerName": "Gui Santos",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 9,
+          "individualEffect": 2.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.4,
+      "appliedBoost": 2.4,
+      "loggedAt": "2026-12-23T13:05:19.073Z",
+      "actualStat": 12
+    },
+    {
+      "slateDate": "2026-12-26",
+      "playerId": "4397040",
+      "playerName": "Brandon Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-23T13:05:19.073Z",
+      "actualStat": 12
     }
   ]
 }

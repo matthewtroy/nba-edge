@@ -1,0 +1,113 @@
+{
+  "lastUpdated": "2026-12-23T13:05:28.686Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 5,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 100,
+  "modelSanityFailures": 34,
+  "formGuardExcludedCount": 363,
+  "gameOddsPriceAge": {
+    "401909097": "Prices from 4:33 pm",
+    "401909098": "Prices from 4:33 pm",
+    "401909099": "Prices from 4:33 pm",
+    "401909100": "Prices from 4:33 pm",
+    "401909101": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-26",
+  "whatChanged": [
+    "Landry Shamet out → Jose Alvarado +3.6 pts",
+    "Stephen Curry out → Gui Santos +2.4 pts",
+    "Joel Embiid out → Tyrese Maxey +2.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_08_00AM.pdf",
+    "reportTime": "2026-12-23T13:00:00.000Z",
+    "rowsParsed": 105,
+    "rowsMatchedToSlate": 27
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 372,
+      "priced": 0
+    },
+    "ast": {
+      "total": 197,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 294,
+      "priced": 0
+    },
+    "reb": {
+      "total": 244,
+      "priced": 0
+    },
+    "dd": {
+      "total": 34,
+      "priced": 0
+    },
+    "td": {
+      "total": 7,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 8,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 10,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-23T13:05:28.789Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=18.6"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=0.0, angles=none"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
