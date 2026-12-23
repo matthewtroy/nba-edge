@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-23T07:36:01.571Z",
+  "lastUpdated": "2026-12-23T08:11:44.409Z",
+  "oddsLastPulled": "2026-12-23T08:07:41.668Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 15,
   "smallSlate": false,
@@ -12,23 +13,23 @@
   ],
   "modelSanityChecked": 313,
   "modelSanityFailures": 101,
-  "formGuardExcludedCount": 1181,
+  "formGuardExcludedCount": 2245,
   "gameOddsPriceAge": {
-    "401910172": "Prices from 4:33 pm",
-    "401910173": "Prices from 4:33 pm",
-    "401910174": "Prices from 4:33 pm",
-    "401910175": "Prices from 4:33 pm",
-    "401910176": "Prices from 4:33 pm",
-    "401910177": "Prices from 4:33 pm",
-    "401910178": "Prices from 4:33 pm",
-    "401910179": "Prices from 4:33 pm",
-    "401910180": "Prices from 4:33 pm",
-    "401910181": "Prices from 4:33 pm",
-    "401910182": "Prices from 4:33 pm",
-    "401910183": "Prices from 4:33 pm",
-    "401910184": "Prices from 4:33 pm",
-    "401910185": "Prices from 4:33 pm",
-    "401910186": "Prices from 4:33 pm"
+    "401910172": "Prices from 7:07 pm",
+    "401910173": "Prices from 7:07 pm",
+    "401910174": "Prices from 7:07 pm",
+    "401910175": "Prices from 7:07 pm",
+    "401910176": "Prices from 7:07 pm",
+    "401910177": "Prices from 7:07 pm",
+    "401910178": "Prices from 7:07 pm",
+    "401910179": "Prices from 7:07 pm",
+    "401910180": "Prices from 7:07 pm",
+    "401910181": "Prices from 7:07 pm",
+    "401910182": "Prices from 7:07 pm",
+    "401910183": "Prices from 7:07 pm",
+    "401910184": "Prices from 7:07 pm",
+    "401910185": "Prices from 7:07 pm",
+    "401910186": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-24",
   "whatChanged": [
@@ -36,40 +37,40 @@
     "Joel Embiid out → Tyrese Maxey +2.2 pts",
     "Stephen Curry out → Gui Santos +2.1 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_02_30AM.pdf",
-    "reportTime": "2026-12-23T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_03_00AM.pdf",
+    "reportTime": "2026-12-23T08:00:00.000Z",
     "rowsParsed": 105,
     "rowsMatchedToSlate": 98
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 1154,
-      "priced": 0
+      "total": 3513,
+      "priced": 3039
     },
     "reb": {
-      "total": 825,
-      "priced": 0
+      "total": 1561,
+      "priced": 1116
     },
     "ast": {
-      "total": 564,
-      "priced": 0
+      "total": 1209,
+      "priced": 938
     },
     "3pm": {
-      "total": 934,
-      "priced": 0
+      "total": 1048,
+      "priced": 704
     },
     "dd": {
-      "total": 93,
-      "priced": 0
+      "total": 170,
+      "priced": 162
+    },
+    "td": {
+      "total": 51,
+      "priced": 49
     },
     "q1pts": {
       "total": 12,
-      "priced": 0
-    },
-    "td": {
-      "total": 11,
       "priced": 0
     },
     "q1reb": {
@@ -77,11 +78,17 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Best Double Up: Jrue Holiday: not a starter (24+ min, 4/5 ESPN starts)"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-23T07:36:01.851Z",
-    "passCount": 4,
-    "failCount": 4,
+    "ranAt": "2026-12-23T08:11:44.844Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -92,12 +99,12 @@
         "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.1 fc=35"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Darius Garland Δ=6.5"
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=18.6"
+        "why": "NYK Hart out=false; guard Mikal Bridges Δ=5.9"
       },
       "grimes_reaves": {
         "pass": false,
@@ -113,11 +120,17 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "10 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "27 Nurkic leg(s) on feed (want missed-angle only)"
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-23T08:07:41.668Z",
+    "publishedAt": "2026-12-23T08:07:41.668Z",
+    "slateDate": "2026-12-24",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:07pm",
   "injuriesAtTip": []
 }
