@@ -2693,7 +2693,7 @@
       "method": "sum",
       "combinedBoost": 2.1,
       "appliedBoost": 2.1,
-      "loggedAt": "2026-12-22T23:56:20.916Z",
+      "loggedAt": "2026-12-23T05:06:02.520Z",
       "actualStat": 12
     },
     {
@@ -2794,8 +2794,48 @@
       "jointN": 3,
       "combinedBoost": 2,
       "appliedBoost": 2,
-      "loggedAt": "2026-12-22T23:56:27.367Z",
-      "actualStat": 31
+      "loggedAt": "2026-12-23T05:06:10.986Z",
+      "actualStat": 18
+    },
+    {
+      "slateDate": "2026-12-24",
+      "playerId": "4897262",
+      "playerName": "Will Richard",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 6,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.8,
+      "appliedBoost": 0.8,
+      "loggedAt": "2026-12-23T05:06:02.520Z",
+      "actualStat": 12
+    },
+    {
+      "slateDate": "2026-12-24",
+      "playerId": "4397040",
+      "playerName": "Brandon Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-23T05:06:02.520Z",
+      "actualStat": 12
     }
   ]
 }
