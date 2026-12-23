@@ -10,7 +10,69 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4278039",
+        "playerName": "Nickeil Alexander-Walker",
+        "stat": "pts",
+        "delta": 2.5
+      },
+      {
+        "playerId": "4701230",
+        "playerName": "Jalen Johnson",
+        "stat": "pts",
+        "delta": 2.3
+      },
+      {
+        "playerId": "4431680",
+        "playerName": "Onyeka Okongwu",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "2490149",
+        "playerName": "CJ McCollum",
+        "stat": "pts",
+        "delta": 1.5
+      },
+      {
+        "playerId": "5149077",
+        "playerName": "Kingston Flemings",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "4397020",
+        "playerName": "Luguentz Dort",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4280151",
+        "playerName": "Corey Kispert",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4869342",
+        "playerName": "Dyson Daniels",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "5106262",
+        "playerName": "Zuby Ejiofor",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "3146557",
+        "playerName": "Jock Landale",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "4712863",
@@ -26,16 +88,19 @@
     "firstObservedAt": "2026-12-22T22:00:00.000Z"
   },
   {
+    "playerId": "2490149",
     "playerName": "CJ McCollum",
     "teamId": "1",
     "teamName": "Atlanta Hawks",
     "gameId": "401910172",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-15T18:49Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-15T18:49:00.000Z",
+    "statusChangedAt": "2026-12-15T18:49:00.000Z"
   },
   {
     "playerId": "4701230",
@@ -126,7 +191,27 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4396971",
+        "playerName": "Naz Reid",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "5211176",
+        "playerName": "Tidjane Salaun",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4602025",
+        "playerName": "Sion James",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "5061575",
@@ -178,7 +263,15 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T19:45:00.000Z",
-    "firstObservedAt": "2026-12-22T15:48:00.000Z"
+    "firstObservedAt": "2026-12-22T15:48:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431687",
+        "playerName": "Patrick Williams",
+        "stat": "pts",
+        "delta": 1.7
+      }
+    ]
   },
   {
     "playerId": "4576087",
@@ -220,64 +313,79 @@
     "firstObservedAt": "2026-12-22T22:00:00.000Z"
   },
   {
+    "playerId": "5148538",
     "playerName": "Tarik Biberovic",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910185",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T20:43Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T20:43:00.000Z",
+    "statusChangedAt": "2026-12-22T20:43:00.000Z"
   },
   {
+    "playerId": "5105806",
     "playerName": "Jett Howard",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910185",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T00:36Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-22T00:36:00.000Z",
+    "statusChangedAt": "2026-12-22T00:36:00.000Z"
   },
   {
+    "playerId": "6442",
     "playerName": "Kyrie Irving",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910185",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-21T17:13Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-21T17:13:00.000Z",
+    "statusChangedAt": "2026-12-21T17:13:00.000Z"
   },
   {
+    "playerId": "4683688",
     "playerName": "Dereck Lively II",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910185",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-21T15:08Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-21T15:08:00.000Z",
+    "statusChangedAt": "2026-12-21T15:08:00.000Z"
   },
   {
+    "playerId": "4278078",
     "playerName": "P.J. Washington",
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910185",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-16T23:07Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-16T23:07:00.000Z",
+    "statusChangedAt": "2026-12-16T23:07:00.000Z"
   },
   {
     "playerId": "4698719",
@@ -290,127 +398,249 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-23T01:00:00.000Z",
-    "firstObservedAt": "2026-12-23T01:00:00.000Z"
+    "firstObservedAt": "2026-12-23T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3936299",
+        "playerName": "Jamal Murray",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3112335",
+        "playerName": "Nikola Jokic",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4431767",
+        "playerName": "Christian Braun",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "3138196",
+        "playerName": "Cameron Johnson",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "3978",
+        "playerName": "DeMar DeRozan",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ]
   },
   {
+    "playerId": "4433621",
     "playerName": "Jalen Duren",
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910172",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-21T23:09Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-21T23:09:00.000Z",
+    "statusChangedAt": "2026-12-21T23:09:00.000Z"
   },
   {
+    "playerId": "4432166",
     "playerName": "Cade Cunningham",
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910172",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-10T20:24Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-10T20:24:00.000Z",
+    "statusChangedAt": "2026-12-10T20:24:00.000Z"
   },
   {
+    "playerId": "2990962",
     "playerName": "Taurean Prince",
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910172",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-24T18:33Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-24T18:33:00.000Z",
+    "statusChangedAt": "2026-11-24T18:33:00.000Z"
   },
   {
+    "playerId": "4066436",
     "playerName": "De'Anthony Melton",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-23T02:39Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-23T02:39:00.000Z",
+    "statusChangedAt": "2026-12-23T02:39:00.000Z"
   },
   {
+    "playerId": "3213",
     "playerName": "Al Horford",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T20:24Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4397886",
+        "playerName": "Charles Bassey",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "2990969",
+        "playerName": "Georges Niang",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "6589",
+        "playerName": "Draymond Green",
+        "stat": "pts",
+        "delta": 0.5
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ],
+    "firstObservedAt": "2026-12-22T20:24:00.000Z",
+    "statusChangedAt": "2026-12-22T20:24:00.000Z"
   },
   {
+    "playerId": "6589",
     "playerName": "Draymond Green",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T20:23Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "stat": "pts",
+        "delta": 2.4
+      }
+    ],
+    "firstObservedAt": "2026-12-22T20:23:00.000Z",
+    "statusChangedAt": "2026-12-22T20:23:00.000Z"
   },
   {
+    "playerId": "3975",
     "playerName": "Stephen Curry",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T20:21Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "stat": "pts",
+        "delta": 2.4
+      },
+      {
+        "playerId": "4997536",
+        "playerName": "Gui Santos",
+        "stat": "pts",
+        "delta": 2.1
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4897262",
+        "playerName": "Will Richard",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ],
+    "firstObservedAt": "2026-12-22T20:21:00.000Z",
+    "statusChangedAt": "2026-12-22T20:21:00.000Z"
   },
   {
+    "playerId": "4432171",
     "playerName": "Moses Moody",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-11T01:09Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-11T01:09:00.000Z",
+    "statusChangedAt": "2026-12-11T01:09:00.000Z"
   },
   {
+    "playerId": "6430",
     "playerName": "Jimmy Butler III",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-11T01:02Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-11T01:02:00.000Z",
+    "statusChangedAt": "2026-12-11T01:02:00.000Z"
   },
   {
+    "playerId": "3102531",
     "playerName": "Kristaps Porzingis",
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910186",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-06T21:26Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-06T21:26:00.000Z",
+    "statusChangedAt": "2026-11-06T21:26:00.000Z"
   },
   {
     "playerId": "2990992",
@@ -439,28 +669,90 @@
     "firstObservedAt": "2026-12-22T20:30:00.000Z"
   },
   {
+    "playerId": "4432639",
     "playerName": "Jabari Smith Jr.",
     "teamId": "10",
     "teamName": "Houston Rockets",
     "gameId": "401910179",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T17:27Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "3202",
+        "playerName": "Kevin Durant",
+        "stat": "pts",
+        "delta": 2.8
+      },
+      {
+        "playerId": "4871144",
+        "playerName": "Alperen Sengun",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4684740",
+        "playerName": "Amen Thompson",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4433192",
+        "playerName": "Tari Eason",
+        "stat": "pts",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4871144",
+        "playerName": "Alperen Sengun",
+        "stat": "reb",
+        "delta": 1.3
+      },
+      {
+        "playerId": "2991230",
+        "playerName": "Fred VanVleet",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "4711272",
+        "playerName": "Reed Sheppard",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "2990992",
+        "playerName": "Marcus Smart",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "2991235",
+        "playerName": "Steven Adams",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ],
+    "firstObservedAt": "2026-12-22T17:27:00.000Z",
+    "statusChangedAt": "2026-12-22T17:27:00.000Z"
   },
   {
+    "playerId": "2530530",
     "playerName": "T.J. McConnell",
     "teamId": "11",
     "teamName": "Indiana Pacers",
     "gameId": "401910183",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-23T00:13Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-23T00:13:00.000Z",
+    "statusChangedAt": "2026-12-23T00:13:00.000Z"
   },
   {
     "playerId": "5157066",
@@ -551,7 +843,33 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-23T01:00:00.000Z",
-    "firstObservedAt": "2026-12-23T01:00:00.000Z"
+    "firstObservedAt": "2026-12-23T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4396907",
+        "playerName": "Darius Garland",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "3913176",
+        "playerName": "Brandon Ingram",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "5254165",
@@ -564,7 +882,63 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-23T01:00:00.000Z",
-    "firstObservedAt": "2026-12-23T01:00:00.000Z"
+    "firstObservedAt": "2026-12-23T01:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4396907",
+        "playerName": "Darius Garland",
+        "stat": "pts",
+        "delta": 2.4
+      },
+      {
+        "playerId": "3913176",
+        "playerName": "Brandon Ingram",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5075626",
+        "playerName": "Baba Miller",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "4702352",
+        "playerName": "Kobe Sanders",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "5106258",
+        "playerName": "Gradey Dick",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4065778",
+        "playerName": "Max Strus",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4432170",
+        "playerName": "Isaiah Jackson",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "5108024",
+        "playerName": "Yanic Konan Niederhauser",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "6580",
@@ -616,7 +990,51 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T23:15:00.000Z",
-    "firstObservedAt": "2026-12-22T23:15:00.000Z"
+    "firstObservedAt": "2026-12-22T23:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4903027",
+        "playerName": "Cedric Coward",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4065733",
+        "playerName": "Ty Jerome",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4433083",
+        "playerName": "Cam Spencer",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "5041935",
+        "playerName": "Cameron Boozer",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "4600663",
+        "playerName": "Zach Edey",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "2991070",
+        "playerName": "Jerami Grant",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "4432810",
+        "playerName": "Isaiah Stewart",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "4593016",
@@ -658,16 +1076,19 @@
     "firstObservedAt": "2026-12-22T23:15:00.000Z"
   },
   {
+    "playerId": "4596528",
     "playerName": "Lawson Lovering",
     "teamId": "29",
     "teamName": "Memphis Grizzlies",
     "gameId": "401910180",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-15T15:22Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-15T15:22:00.000Z",
+    "statusChangedAt": "2026-12-15T15:22:00.000Z"
   },
   {
     "playerId": "4065733",
@@ -722,28 +1143,48 @@
     "firstObservedAt": "2026-12-22T22:45:00.000Z"
   },
   {
+    "playerId": "2991043",
     "playerName": "Caris LeVert",
     "teamId": "15",
     "teamName": "Milwaukee Bucks",
     "gameId": "401910181",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T22:51Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4432848",
+        "playerName": "Jaime Jaquez Jr.",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "5164559",
+        "playerName": "Nate Ament",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ],
+    "firstObservedAt": "2026-12-22T22:51:00.000Z",
+    "statusChangedAt": "2026-12-22T22:51:00.000Z"
   },
   {
+    "playerId": "4432848",
     "playerName": "Jaime Jaquez Jr.",
     "teamId": "15",
     "teamName": "Milwaukee Bucks",
     "gameId": "401910181",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T22:51Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T22:51:00.000Z",
+    "statusChangedAt": "2026-12-22T22:51:00.000Z"
   },
   {
     "playerId": "5164559",
@@ -772,16 +1213,19 @@
     "firstObservedAt": "2026-12-22T22:45:00.000Z"
   },
   {
+    "playerId": "4432847",
     "playerName": "Terrence Shannon Jr.",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910181",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T23:06Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T23:06:00.000Z",
+    "statusChangedAt": "2026-12-22T23:06:00.000Z"
   },
   {
     "playerId": "4592492",
@@ -810,16 +1254,19 @@
     "firstObservedAt": "2026-12-22T23:00:00.000Z"
   },
   {
+    "playerId": "3934673",
     "playerName": "Donte DiVincenzo",
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910181",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-20T18:24Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-20T18:24:00.000Z",
+    "statusChangedAt": "2026-12-20T18:24:00.000Z"
   },
   {
     "playerId": "5279133",
@@ -861,16 +1308,19 @@
     "firstObservedAt": "2026-12-22T22:30:00.000Z"
   },
   {
+    "playerId": "4431823",
     "playerName": "Miles McBride",
     "teamId": "18",
     "teamName": "New York Knicks",
     "gameId": "401910178",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T22:23Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T22:23:00.000Z",
+    "statusChangedAt": "2026-12-22T22:23:00.000Z"
   },
   {
     "playerId": "3914044",
@@ -883,7 +1333,57 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3934672",
+        "playerName": "Jalen Brunson",
+        "stat": "pts",
+        "delta": 2.9
+      },
+      {
+        "playerId": "3136195",
+        "playerName": "Karl-Anthony Towns",
+        "stat": "pts",
+        "delta": 2.3
+      },
+      {
+        "playerId": "3934719",
+        "playerName": "OG Anunoby",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "3147657",
+        "playerName": "Mikal Bridges",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "3062679",
+        "playerName": "Josh Hart",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "4431823",
+        "playerName": "Miles McBride",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "4277869",
+        "playerName": "Jose Alvarado",
+        "stat": "pts",
+        "delta": 0.6
+      },
+      {
+        "playerId": "4433225",
+        "playerName": "Tyler Kolek",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ]
   },
   {
     "playerId": "3934672",
@@ -909,7 +1409,15 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3934672",
+        "playerName": "Jalen Brunson",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "2528426",
@@ -925,88 +1433,205 @@
     "firstObservedAt": "2026-12-22T22:00:00.000Z"
   },
   {
+    "playerId": "4432823",
     "playerName": "Jaylin Williams",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T23:17Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4278073",
+        "playerName": "Shai Gilgeous-Alexander",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "4683778",
+        "playerName": "Jared McCain",
+        "stat": "pts",
+        "delta": 2.5
+      },
+      {
+        "playerId": "5174983",
+        "playerName": "Aday Mara",
+        "stat": "pts",
+        "delta": 2.4
+      },
+      {
+        "playerId": "4900671",
+        "playerName": "Ajay Mitchell",
+        "stat": "pts",
+        "delta": 2.1
+      },
+      {
+        "playerId": "3133626",
+        "playerName": "Kenrich Williams",
+        "stat": "pts",
+        "delta": 1.2
+      }
+    ],
+    "firstObservedAt": "2026-12-22T23:17:00.000Z",
+    "statusChangedAt": "2026-12-22T23:17:00.000Z"
   },
   {
+    "playerId": "2991350",
     "playerName": "Alex Caruso",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-21T23:08Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4432185",
+        "playerName": "Micah Peavy",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ],
+    "firstObservedAt": "2026-12-21T23:08:00.000Z",
+    "statusChangedAt": "2026-12-21T23:08:00.000Z"
   },
   {
+    "playerId": "4900671",
     "playerName": "Ajay Mitchell",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-19T19:23Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4278073",
+        "playerName": "Shai Gilgeous-Alexander",
+        "stat": "pts",
+        "delta": 3.7
+      },
+      {
+        "playerId": "4683778",
+        "playerName": "Jared McCain",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "5174983",
+        "playerName": "Aday Mara",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "2991350",
+        "playerName": "Alex Caruso",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "4222252",
+        "playerName": "Isaiah Hartenstein",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "5241364",
+        "playerName": "Bennett Stirtz",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "3133626",
+        "playerName": "Kenrich Williams",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4702384",
+        "playerName": "Nique Clifford",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "5159925",
+        "playerName": "Nikola Topic",
+        "stat": "pts",
+        "delta": 0.5
+      }
+    ],
+    "firstObservedAt": "2026-12-19T19:23:00.000Z",
+    "statusChangedAt": "2026-12-19T19:23:00.000Z"
   },
   {
+    "playerId": "4593803",
     "playerName": "Jalen Williams",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-23T18:43Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-23T18:43:00.000Z",
+    "statusChangedAt": "2026-11-23T18:43:00.000Z"
   },
   {
+    "playerId": "5061603",
     "playerName": "Thomas Sorber",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-11-18T00:01Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-11-18T00:01:00.000Z",
+    "statusChangedAt": "2026-11-18T00:01:00.000Z"
   },
   {
+    "playerId": "4683692",
     "playerName": "Cason Wallace",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-10-31T01:16Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-10-31T01:16:00.000Z",
+    "statusChangedAt": "2026-10-31T01:16:00.000Z"
   },
   {
+    "playerId": "4433255",
     "playerName": "Chet Holmgren",
     "teamId": "25",
     "teamName": "Oklahoma City Thunder",
     "gameId": "401910182",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-10-31T01:02Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-10-31T01:02:00.000Z",
+    "statusChangedAt": "2026-10-31T01:02:00.000Z"
   },
   {
     "playerId": "4432573",
@@ -1045,7 +1670,21 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T20:15:00.000Z",
-    "firstObservedAt": "2026-12-22T20:15:00.000Z"
+    "firstObservedAt": "2026-12-22T20:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4712849",
+        "playerName": "Anthony Black",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ]
   },
   {
     "playerId": "5214637",
@@ -1097,7 +1736,81 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431678",
+        "playerName": "Tyrese Maxey",
+        "stat": "pts",
+        "delta": 3.5
+      },
+      {
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
+        "stat": "pts",
+        "delta": 3.3
+      },
+      {
+        "playerId": "3059318",
+        "playerName": "Joel Embiid",
+        "stat": "pts",
+        "delta": 3.2
+      },
+      {
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
+        "stat": "ast",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3059318",
+        "playerName": "Joel Embiid",
+        "stat": "reb",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4351851",
+        "playerName": "Anfernee Simons",
+        "stat": "pts",
+        "delta": 1.2
+      },
+      {
+        "playerId": "4870562",
+        "playerName": "Dominick Barlow",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "3059318",
+        "playerName": "Joel Embiid",
+        "stat": "ast",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4431678",
+        "playerName": "Tyrese Maxey",
+        "stat": "ast",
+        "delta": 1.1
+      },
+      {
+        "playerId": "2581018",
+        "playerName": "Kentavious Caldwell-Pope",
+        "stat": "pts",
+        "delta": 0.9
+      },
+      {
+        "playerId": "3912848",
+        "playerName": "Dean Wade",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ]
   },
   {
     "playerId": "5099752",
@@ -1123,7 +1836,15 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431678",
+        "playerName": "Tyrese Maxey",
+        "stat": "pts",
+        "delta": 2.2
+      }
+    ]
   },
   {
     "playerId": "4871141",
@@ -1149,7 +1870,63 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-23T00:15:00.000Z",
-    "firstObservedAt": "2026-12-23T00:15:00.000Z"
+    "firstObservedAt": "2026-12-23T00:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "3136193",
+        "playerName": "Devin Booker",
+        "stat": "pts",
+        "delta": 5.8
+      },
+      {
+        "playerId": "4066383",
+        "playerName": "Miles Bridges",
+        "stat": "pts",
+        "delta": 3.4
+      },
+      {
+        "playerId": "3907497",
+        "playerName": "Dejounte Murray",
+        "stat": "pts",
+        "delta": 2.1
+      },
+      {
+        "playerId": "4278585",
+        "playerName": "Collin Gillespie",
+        "stat": "pts",
+        "delta": 2
+      },
+      {
+        "playerId": "5203685",
+        "playerName": "Khaman Maluach",
+        "stat": "pts",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4278402",
+        "playerName": "Jordan Goodwin",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "3913174",
+        "playerName": "Luke Kennard",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4601023",
+        "playerName": "Oso Ighodaro",
+        "stat": "pts",
+        "delta": 0.8
+      },
+      {
+        "playerId": "4888725",
+        "playerName": "Ryan Dunn",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ]
   },
   {
     "playerId": "5041953",
@@ -1191,16 +1968,19 @@
     "firstObservedAt": "2026-12-23T00:15:00.000Z"
   },
   {
+    "playerId": "4066211",
     "playerName": "Robert Williams III",
     "teamId": "22",
     "teamName": "Portland Trail Blazers",
     "gameId": "401910175",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T22:10Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T22:10:00.000Z",
+    "statusChangedAt": "2026-12-22T22:10:00.000Z"
   },
   {
     "playerId": "4279888",
@@ -1213,7 +1993,51 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-22T22:00:00.000Z",
-    "firstObservedAt": "2026-12-22T22:00:00.000Z"
+    "firstObservedAt": "2026-12-22T22:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4703889",
+        "playerName": "Jayson Kent",
+        "stat": "pts",
+        "delta": 1.8
+      },
+      {
+        "playerId": "5105565",
+        "playerName": "Donovan Clingan",
+        "stat": "reb",
+        "delta": 1.5
+      },
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4431736",
+        "playerName": "Toumani Camara",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4683678",
+        "playerName": "Scoot Henderson",
+        "stat": "pts",
+        "delta": 1.1
+      },
+      {
+        "playerId": "5105565",
+        "playerName": "Donovan Clingan",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "3995",
+        "playerName": "Jrue Holiday",
+        "stat": "pts",
+        "delta": 0.7
+      }
+    ]
   },
   {
     "playerId": "6606",
@@ -1265,7 +2089,21 @@
     "updatedAt": "2026-12-23T06:00:00.000Z",
     "reportTime": "2026-12-23T06:00:00.000Z",
     "statusChangedAt": "2026-12-23T01:15:00.000Z",
-    "firstObservedAt": "2026-12-23T01:15:00.000Z"
+    "firstObservedAt": "2026-12-23T01:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5142620",
+        "playerName": "Darius Acuff Jr.",
+        "stat": "pts",
+        "delta": 1.9
+      },
+      {
+        "playerId": "4431679",
+        "playerName": "Precious Achiuwa",
+        "stat": "pts",
+        "delta": 1
+      }
+    ]
   },
   {
     "playerId": "3155942",
@@ -1320,16 +2158,19 @@
     "firstObservedAt": "2026-12-23T01:15:00.000Z"
   },
   {
+    "playerId": "5105337",
     "playerName": "Maliq Brown",
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910176",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T16:11Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "firstObservedAt": "2026-12-22T16:11:00.000Z",
+    "statusChangedAt": "2026-12-22T16:11:00.000Z"
   },
   {
     "playerId": "5101845",
@@ -1371,52 +2212,140 @@
     "firstObservedAt": "2026-12-22T20:15:00.000Z"
   },
   {
+    "playerId": "3134908",
     "playerName": "Jakob Poeltl",
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910180",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T22:42Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4433134",
+        "playerName": "Scottie Barnes",
+        "stat": "pts",
+        "delta": 3
+      },
+      {
+        "playerId": "4395625",
+        "playerName": "RJ Barrett",
+        "stat": "pts",
+        "delta": 1.7
+      },
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "stat": "pts",
+        "delta": 1.7
+      },
+      {
+        "playerId": "4433134",
+        "playerName": "Scottie Barnes",
+        "stat": "reb",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5093267",
+        "playerName": "Collin Murray-Boyles",
+        "stat": "pts",
+        "delta": 1.3
+      },
+      {
+        "playerId": "5093267",
+        "playerName": "Collin Murray-Boyles",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
+        "playerId": "4395625",
+        "playerName": "RJ Barrett",
+        "stat": "reb",
+        "delta": 1
+      },
+      {
+        "playerId": "4431893",
+        "playerName": "Jamison Battle",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "4684272",
+        "playerName": "Ja'Kobe Walter",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "4432241",
+        "playerName": "Jamal Shead",
+        "stat": "pts",
+        "delta": 0.7
+      },
+      {
+        "playerId": "5149115",
+        "playerName": "Allen Graves",
+        "stat": "pts",
+        "delta": 0.6
+      }
+    ],
+    "firstObservedAt": "2026-12-22T22:42:00.000Z",
+    "statusChangedAt": "2026-12-22T22:42:00.000Z"
   },
   {
+    "playerId": "4431684",
     "playerName": "Trayce Jackson-Davis",
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910180",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-21T21:33Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-21T21:33:00.000Z",
+    "statusChangedAt": "2026-12-21T21:33:00.000Z"
   },
   {
+    "playerId": "4433134",
     "playerName": "Scottie Barnes",
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910180",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-20T19:05Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "3134908",
+        "playerName": "Jakob Poeltl",
+        "stat": "pts",
+        "delta": 1.1
+      }
+    ],
+    "firstObservedAt": "2026-12-20T19:05:00.000Z",
+    "statusChangedAt": "2026-12-20T19:05:00.000Z"
   },
   {
+    "playerId": "6450",
     "playerName": "Kawhi Leonard",
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910180",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-17T19:26Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-17T19:26:00.000Z",
+    "statusChangedAt": "2026-12-17T19:26:00.000Z"
   },
   {
     "playerId": "4432811",
@@ -1445,40 +2374,49 @@
     "firstObservedAt": "2026-12-22T22:00:00.000Z"
   },
   {
+    "playerId": "4997537",
     "playerName": "Tristan Vukcevic",
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910174",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-02T20:48Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-12-02T20:48:00.000Z",
+    "statusChangedAt": "2026-12-02T20:48:00.000Z"
   },
   {
+    "playerId": "4432907",
     "playerName": "Justin Champagnie",
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910174",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-10-28T18:38Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-10-28T18:38:00.000Z",
+    "statusChangedAt": "2026-10-28T18:38:00.000Z"
   },
   {
+    "playerId": "4606840",
     "playerName": "Jamir Watkins",
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910174",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-23T06:00:00.000Z",
-    "reportTime": "2026-12-23T06:00:00.000Z",
-    "firstObservedAt": "2026-12-23T06:00:00.000Z",
-    "statusChangedAt": "2026-12-23T06:00:00.000Z"
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-07-30T20:11Z",
+    "adminFlags": [
+      "Not on parsed official report"
+    ],
+    "firstObservedAt": "2026-07-30T20:11:00.000Z",
+    "statusChangedAt": "2026-07-30T20:11:00.000Z"
   },
   {
     "playerId": "4702099",
