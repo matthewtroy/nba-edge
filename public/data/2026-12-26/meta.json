@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T13:05:28.686Z",
+  "lastUpdated": "2026-12-23T19:07:15.430Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,11 @@
   "slateSize": 5,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs"
+    "Amari Williams (Boston Celtics): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 100,
-  "modelSanityFailures": 34,
-  "formGuardExcludedCount": 363,
+  "modelSanityChecked": 102,
+  "modelSanityFailures": 35,
+  "formGuardExcludedCount": 347,
   "gameOddsPriceAge": {
     "401909097": "Prices from 4:33 pm",
     "401909098": "Prices from 4:33 pm",
@@ -22,54 +22,54 @@
   },
   "slateTipDate": "2026-12-26",
   "whatChanged": [
+    "Jalen Williams out → Shai Gilgeous-Alexander +5.0 pts",
     "Landry Shamet out → Jose Alvarado +3.6 pts",
-    "Stephen Curry out → Gui Santos +2.4 pts",
     "Joel Embiid out → Tyrese Maxey +2.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_08_00AM.pdf",
-    "reportTime": "2026-12-23T13:00:00.000Z",
-    "rowsParsed": 105,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_02_00PM.pdf",
+    "reportTime": "2026-12-23T19:00:00.000Z",
+    "rowsParsed": 124,
     "rowsMatchedToSlate": 27
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 372,
-      "priced": 0
-    },
-    "ast": {
-      "total": 197,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 294,
+      "total": 364,
       "priced": 0
     },
     "reb": {
-      "total": 244,
+      "total": 241,
+      "priced": 0
+    },
+    "ast": {
+      "total": 199,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 300,
       "priced": 0
     },
     "dd": {
-      "total": 34,
+      "total": 35,
       "priced": 0
     },
     "td": {
-      "total": 7,
+      "total": 6,
       "priced": 0
     },
     "q1pts": {
-      "total": 8,
+      "total": 4,
       "priced": 0
     },
     "q1reb": {
-      "total": 10,
+      "total": 6,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-23T13:05:28.789Z",
+    "ranAt": "2026-12-23T19:07:15.560Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
