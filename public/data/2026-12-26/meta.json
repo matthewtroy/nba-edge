@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-23T23:47:02.261Z",
+  "lastUpdated": "2026-12-24T05:05:58.301Z",
   "sources": {
     "espn": "ok",
-    "nbaOfficial": "ok",
+    "nbaOfficial": "stale",
     "odds": "ok"
   },
   "slateSize": 5,
@@ -10,11 +10,14 @@
   "injuryImpactLog": [
     "Amari Williams (Boston Celtics): no redistribution reasons on slate legs",
     "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs"
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
+    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
+    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 102,
-  "modelSanityFailures": 33,
-  "formGuardExcludedCount": 336,
+  "modelSanityChecked": 104,
+  "modelSanityFailures": 32,
+  "formGuardExcludedCount": 441,
   "gameOddsPriceAge": {
     "401909097": "Prices from 4:33 pm",
     "401909098": "Prices from 4:33 pm",
@@ -24,32 +27,26 @@
   },
   "slateTipDate": "2026-12-26",
   "whatChanged": [
-    "Landry Shamet out → Jose Alvarado +3.6 pts",
-    "Joel Embiid out → Tyrese Maxey +2.2 pts",
-    "De'Anthony Melton out → Gui Santos boards"
+    "Joel Embiid out → Tyrese Maxey +2.4 pts",
+    "De'Anthony Melton out → Gui Santos boards",
+    "Terrence Shannon Jr. out → Trey Lyles boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_06_45PM.pdf",
-  "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_06_45PM.pdf",
-    "reportTime": "2026-12-23T23:45:00.000Z",
-    "rowsParsed": 148,
-    "rowsMatchedToSlate": 40
-  },
+  "nbaOfficialLastTriedUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_11_30PM.pdf",
   "pricedLegCounts": {
     "pts": {
-      "total": 362,
-      "priced": 0
-    },
-    "3pm": {
-      "total": 302,
+      "total": 439,
       "priced": 0
     },
     "reb": {
-      "total": 241,
+      "total": 304,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 329,
       "priced": 0
     },
     "ast": {
-      "total": 199,
+      "total": 208,
       "priced": 0
     },
     "dd": {
@@ -57,7 +54,7 @@
       "priced": 0
     },
     "td": {
-      "total": 5,
+      "total": 7,
       "priced": 0
     },
     "q1pts": {
@@ -71,9 +68,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-23T23:47:02.369Z",
-    "passCount": 1,
-    "failCount": 7,
+    "ranAt": "2026-12-24T05:05:58.401Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -89,11 +86,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=18.6"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=15.8"
       },
       "grimes_reaves": {
-        "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=0.0, angles=none"
+        "pass": true,
+        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-4.1"
       },
       "coward_edey_boozer": {
         "pass": false,
