@@ -30,5 +30,56 @@
         "evidence": "Doncic out → Williams 2.0 3pm in 4 games without him (vs 1.6 avg), 23 min"
       }
     ]
+  },
+  {
+    "playerId": "1966",
+    "playerName": "LeBron James",
+    "teamId": "20",
+    "teamName": "Philadelphia 76ers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5105637",
+        "playerName": "Adem Bona",
+        "rung": "pts",
+        "evidence": "James out → Bona 1.8 ast in 5 games without him (vs 0.3 avg), 21 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4432847",
+    "playerName": "Terrence Shannon Jr.",
+    "teamId": "16",
+    "teamName": "Minnesota Timberwolves",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4397002",
+        "playerName": "Ayo Dosunmu",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Shannon out: Dosunmu 3PA 3.1 (season 1.0), 37 min in 8 games without him"
+      },
+      {
+        "playerId": "4432816",
+        "playerName": "LaMelo Ball",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Shannon out → Ball 4.0 3pm in 7 games without him (vs 3.3 avg), 33 min"
+      },
+      {
+        "playerId": "4431671",
+        "playerName": "Jaden McDaniels",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Shannon out: McDaniels 3PA 2.8 (season 0.6), 36 min in 8 games without him"
+      }
+    ]
   }
 ]
