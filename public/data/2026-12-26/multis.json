@@ -1,30 +1,110 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4222252-pts-10",
+        "3147657-pts-10",
+        "3936299-3pm-3"
+      ],
+      "combinedProbability": 0.258784372,
+      "combinedFairPrice": 3.86,
+      "combinedTakeAt": 4.17,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 4.43,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 4.43,
+      "bookieTotals": {
+        "Sportsbet": 4.43,
+        "TABtouch": 4.64,
+        "Ladbrokes": 4.57,
+        "Neds": 4.57,
+        "PointsBet": 4.34,
+        "Unibet": 4.51,
+        "Betr": 4.15,
+        "Picklebet": 4.33,
+        "Bet Right": 4.27
+      },
+      "summary": "3 angle legs @ Sportsbet"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "legs": [
+        "4709138-pts-17"
+      ],
+      "combinedProbability": 0.569,
+      "combinedFairPrice": 1.76,
+      "combinedTakeAt": 1.9,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.1,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.1,
+      "bookieTotals": {
+        "Sportsbet": 2.1,
+        "PointsBet": 2.05
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 5 games, 0 built)"
+      "legs": [
+        "3032976-pts-10",
+        "5174983-pts-14"
+      ],
+      "combinedProbability": 0.466604,
+      "combinedFairPrice": 2.14,
+      "combinedTakeAt": 2.31,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 2.84,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 2.84,
+      "bookieTotals": {
+        "Sportsbet": 2.84,
+        "TABtouch": 2.84,
+        "Ladbrokes": 2.68,
+        "Neds": 2.68,
+        "PointsBet": 2.84,
+        "Unibet": 2.78
+      },
+      "cardTier": "diamond",
+      "summary": "Thunder @ Timberwolves · Value · bookie total $1.5–4 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+      "legs": [
+        "3147657-pts-24"
+      ],
+      "combinedProbability": 0.185,
+      "combinedFairPrice": 5.41,
+      "combinedTakeAt": 5.84,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 12.5,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 12.5,
+      "bookieTotals": {
+        "Ladbrokes": 12.5,
+        "Neds": 12.5,
+        "PointsBet": 12
+      },
+      "summary": "1 leg · Mikal Bridges pts @ Ladbrokes $12.50"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "reason": "Gate: Jared McCain: not a starter (24+ min, 4/5 ESPN starts) (legs: Jared McCain Over 3.5 3PM, Isaiah Hartenstein Over 9.5 pts, Jamal Murray Over 3.5 3PM)",
+      "players": [
+        "Jared McCain",
+        "Isaiah Hartenstein",
+        "Jamal Murray"
+      ]
     },
     {
       "type": "q1Multi",

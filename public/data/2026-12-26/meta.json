@@ -1,25 +1,26 @@
 {
-  "lastUpdated": "2026-12-25T07:35:56.789Z",
+  "lastUpdated": "2026-12-25T08:09:08.844Z",
+  "oddsLastPulled": "2026-12-25T08:07:36.658Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 5,
   "smallSlate": false,
   "injuryImpactLog": [
     "Amari Williams (Boston Celtics): no redistribution reasons on slate legs",
-    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs"
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 102,
   "modelSanityFailures": 33,
-  "formGuardExcludedCount": 404,
+  "formGuardExcludedCount": 784,
   "gameOddsPriceAge": {
-    "401909097": "Prices from 4:33 pm",
-    "401909098": "Prices from 4:33 pm",
-    "401909099": "Prices from 4:33 pm",
-    "401909100": "Prices from 4:33 pm",
-    "401909101": "Prices from 4:33 pm"
+    "401909097": "Prices from 7:07 pm",
+    "401909098": "Prices from 7:07 pm",
+    "401909099": "Prices from 7:07 pm",
+    "401909100": "Prices from 7:07 pm",
+    "401909101": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-26",
   "whatChanged": [
@@ -27,37 +28,37 @@
     "Luka Doncic out → Austin Reaves +2.1 pts",
     "Spencer Jones out → Jamal Murray boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_30AM.pdf",
-    "reportTime": "2026-12-25T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_00AM.pdf",
+    "reportTime": "2026-12-25T08:00:00.000Z",
     "rowsParsed": 37,
     "rowsMatchedToSlate": 32
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 431,
-      "priced": 0
+      "total": 1335,
+      "priced": 1172
     },
     "3pm": {
-      "total": 297,
-      "priced": 0
+      "total": 339,
+      "priced": 243
     },
     "reb": {
-      "total": 273,
-      "priced": 0
-    },
-    "dd": {
-      "total": 36,
-      "priced": 0
+      "total": 549,
+      "priced": 437
     },
     "ast": {
-      "total": 174,
-      "priced": 0
+      "total": 398,
+      "priced": 324
+    },
+    "dd": {
+      "total": 58,
+      "priced": 55
     },
     "td": {
-      "total": 8,
-      "priced": 0
+      "total": 21,
+      "priced": 21
     },
     "q1pts": {
       "total": 12,
@@ -68,9 +69,15 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Booster (slateAngle): Jared McCain: not a starter (24+ min, 4/5 ESPN starts)"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-25T07:35:56.909Z",
+    "ranAt": "2026-12-25T08:09:09.033Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -108,7 +115,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-25T08:07:36.658Z",
+    "publishedAt": "2026-12-25T08:07:36.658Z",
+    "slateDate": "2026-12-26",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:07pm",
   "injuriesAtTip": []
 }
