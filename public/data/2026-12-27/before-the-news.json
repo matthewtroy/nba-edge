@@ -19,6 +19,39 @@
     ]
   },
   {
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6583",
+        "playerName": "Anthony Davis",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: Anthony Davis 24.3 pts/game, 35 min"
+      },
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: Trae Young 17.3 pts/game, 34 min"
+      },
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: AJ Dybantsa 17.1 pts/game, 34 min"
+      }
+    ]
+  },
+  {
     "playerId": "4279888",
     "playerName": "Ja Morant",
     "teamId": "22",
@@ -65,60 +98,8 @@
         "playerId": "2583632",
         "playerName": "Royce O'Neale",
         "rung": "pts 5+",
-        "fair": 1.74,
+        "fair": 1.59,
         "evidence": "Allen out → O'Neale 1.8 3pm in 4 games without him (vs 1.2 avg), 23 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4433249",
-    "playerName": "Moussa Diabate",
-    "teamId": "30",
-    "teamName": "Charlotte Hornets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5060701",
-        "playerName": "Christian Anderson",
-        "rung": "pts 5+",
-        "fair": 1.66,
-        "evidence": "Diabate out → Anderson 5.0 ast in 4 games without him (vs 2.0 avg), 20 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395651",
-    "playerName": "Coby White",
-    "teamId": "30",
-    "teamName": "Charlotte Hornets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4433287",
-        "playerName": "Brandon Miller",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If White sits: Brandon Miller 19.5 pts/game, 32 min"
-      },
-      {
-        "playerId": "4396971",
-        "playerName": "Naz Reid",
-        "rung": "pts 5+",
-        "fair": 1.07,
-        "evidence": "If White sits: Naz Reid 17.2 pts/game, 33 min"
-      },
-      {
-        "playerId": "3135045",
-        "playerName": "Grayson Allen",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If White sits: Grayson Allen 14.0 pts/game, 28 min"
       }
     ]
   },
@@ -202,7 +183,7 @@
         "playerId": "4684272",
         "playerName": "Ja'Kobe Walter",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.15,
         "evidence": "Battle out → Walter 3.0 3pm in 5 games without him (vs 1.9 avg), 31 min"
       },
       {
@@ -211,6 +192,32 @@
         "rung": "pts 5+",
         "fair": 1.09,
         "evidence": "Battle out: Quickley 3PA 4.0 (season 2.3), 32 min in 5 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "3134908",
+    "playerName": "Jakob Poeltl",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Poeltl out → Quickley 3.0 3pm in 6 games without him (vs 2.4 avg), 31 min"
+      },
+      {
+        "playerId": "4431893",
+        "playerName": "Jamison Battle",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "Poeltl out → Battle 2.8 3pm in 5 games without him (vs 2.0 avg), 21 min"
       }
     ]
   },
@@ -225,25 +232,44 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "2595516",
-        "playerName": "Norman Powell",
+        "playerId": "5095151",
+        "playerName": "Caleb Wilson",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Williams sits: Norman Powell 21.3 pts/game, 29 min"
+        "fair": 1.1,
+        "evidence": "Williams out → Wilson 2.7 ast in 7 games without him (vs 0.0 avg), 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5095151",
+    "playerName": "Caleb Wilson",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "2990984",
+        "playerName": "Buddy Hield",
+        "rung": "pts 5+",
+        "fair": 1.27,
+        "evidence": "Wilson out → Hield 3.2 3pm in 20 games without him (vs 1.0 avg), 22 min"
       },
       {
-        "playerId": "4711294",
-        "playerName": "Matas Buzelis",
+        "playerId": "4432822",
+        "playerName": "Isaac Okoro",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Williams sits: Matas Buzelis 15.6 pts/game, 28 min"
+        "fair": 1.34,
+        "evidence": "Wilson out → Okoro 1.4 3pm in 21 games without him (vs 0.3 avg), 28 min"
       },
       {
         "playerId": "4395626",
         "playerName": "Tre Jones",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Williams sits: Tre Jones 12.5 pts/game, 20 min"
+        "evidence": "Wilson out → Jones 5.3 ast in 21 games without him (vs 2.9 avg), 21 min"
       }
     ]
   },
@@ -275,8 +301,74 @@
         "playerId": "5211175",
         "playerName": "Zaccharie Risacher",
         "rung": "pts 5+",
-        "fair": 1.17,
+        "fair": 1.19,
         "evidence": "If Marshall sits: Zaccharie Risacher 9.8 pts/game, 25 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Martin sits: Cooper Flagg 27.1 pts/game, 35 min"
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "If Martin sits: Daniel Gafford 10.5 pts/game, 25 min"
+      },
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "If Martin sits: Naji Marshall 10.2 pts/game, 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278585",
+    "playerName": "Collin Gillespie",
+    "teamId": "21",
+    "teamName": "Phoenix Suns",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066383",
+        "playerName": "Miles Bridges",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Gillespie out → Bridges 2.2 3pm in 5 games without him (vs 1.6 avg), 32 min"
+      },
+      {
+        "playerId": "4278402",
+        "playerName": "Jordan Goodwin",
+        "rung": "pts 5+",
+        "fair": 1.24,
+        "evidence": "Gillespie out → Goodwin 2.0 3pm in 5 games without him (vs 1.6 avg), 24 min"
+      },
+      {
+        "playerId": "3136193",
+        "playerName": "Devin Booker",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Gillespie out → Booker 35.0 pts in 5 games without him (vs 24.8 avg), 35 min"
       }
     ]
   },
