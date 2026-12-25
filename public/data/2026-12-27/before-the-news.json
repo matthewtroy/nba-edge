@@ -1,5 +1,57 @@
 [
   {
+    "playerId": "6583",
+    "playerName": "Anthony Davis",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5238230",
+        "playerName": "Tre Johnson",
+        "rung": "pts 5+",
+        "fair": 1.35,
+        "evidence": "Davis out → Johnson 2.4 ast in 5 games without him (vs 0.6 avg), 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4279888",
+    "playerName": "Ja Morant",
+    "teamId": "22",
+    "teamName": "Portland Trail Blazers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Morant sits: Deni Avdija 23.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "4431736",
+        "playerName": "Toumani Camara",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Morant sits: Toumani Camara 13.7 pts/game, 32 min"
+      },
+      {
+        "playerId": "3995",
+        "playerName": "Jrue Holiday",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Morant sits: Jrue Holiday 13.7 pts/game, 29 min"
+      }
+    ]
+  },
+  {
     "playerId": "3135045",
     "playerName": "Grayson Allen",
     "teamId": "30",
@@ -15,6 +67,25 @@
         "rung": "pts 5+",
         "fair": 1.73,
         "evidence": "Allen out → O'Neale 1.8 3pm in 4 games without him (vs 1.2 avg), 23 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433249",
+    "playerName": "Moussa Diabate",
+    "teamId": "30",
+    "teamName": "Charlotte Hornets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5060701",
+        "playerName": "Christian Anderson",
+        "rung": "pts 5+",
+        "fair": 1.65,
+        "evidence": "Diabate out → Anderson 5.0 ast in 4 games without him (vs 2.0 avg), 20 min"
       }
     ]
   },
@@ -52,6 +123,164 @@
     ]
   },
   {
+    "playerId": "4395628",
+    "playerName": "Zion Williamson",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Williamson sits: Michael Porter Jr. 19.3 pts/game, 33 min"
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williamson sits: Jeremiah Fears 15.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williamson sits: Saddiq Bey 14.1 pts/game, 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5239561",
+    "playerName": "Jase Richardson",
+    "teamId": "19",
+    "teamName": "Orlando Magic",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6478",
+        "playerName": "Nikola Vucevic",
+        "rung": "pts 5+",
+        "fair": 1.42,
+        "evidence": "Richardson out → Vucevic 0.8 3pm in 14 games without him (vs 0.5 avg), 18 min"
+      },
+      {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Richardson out → Bane 4.4 3pm in 17 games without him (vs 4.2 avg), 34 min"
+      },
+      {
+        "playerId": "4702382",
+        "playerName": "Tristan da Silva",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Richardson out: Silva 3PA 4.0 (season 0.8), 30 min in 17 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4431893",
+    "playerName": "Jamison Battle",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4684272",
+        "playerName": "Ja'Kobe Walter",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Battle out → Walter 3.0 3pm in 5 games without him (vs 1.9 avg), 31 min"
+      },
+      {
+        "playerId": "4395724",
+        "playerName": "Immanuel Quickley",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Battle out: Quickley 3PA 4.0 (season 2.3), 32 min in 5 games without him"
+      }
+    ]
+  },
+  {
+    "playerId": "4431687",
+    "playerName": "Patrick Williams",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "2595516",
+        "playerName": "Norman Powell",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Williams sits: Norman Powell 21.3 pts/game, 29 min"
+      },
+      {
+        "playerId": "4711294",
+        "playerName": "Matas Buzelis",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Williams sits: Matas Buzelis 15.6 pts/game, 28 min"
+      },
+      {
+        "playerId": "4395626",
+        "playerName": "Tre Jones",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williams sits: Tre Jones 12.5 pts/game, 20 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278594",
+    "playerName": "Naji Marshall",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5041939",
+        "playerName": "Cooper Flagg",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Marshall sits: Cooper Flagg 27.1 pts/game, 35 min"
+      },
+      {
+        "playerId": "4278049",
+        "playerName": "Daniel Gafford",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "If Marshall sits: Daniel Gafford 10.5 pts/game, 25 min"
+      },
+      {
+        "playerId": "5211175",
+        "playerName": "Zaccharie Risacher",
+        "rung": "pts 5+",
+        "fair": 1.17,
+        "evidence": "If Marshall sits: Zaccharie Risacher 9.8 pts/game, 25 min"
+      }
+    ]
+  },
+  {
     "playerId": "4396907",
     "playerName": "Darius Garland",
     "teamId": "12",
@@ -76,11 +305,77 @@
         "evidence": "If Garland sits: Brook Lopez 13.2 pts/game, 24 min"
       },
       {
-        "playerId": "3064290",
-        "playerName": "Aaron Gordon",
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
         "rung": "pts 5+",
-        "fair": 1.27,
-        "evidence": "If Garland sits: Aaron Gordon 10.5 pts/game, 28 min"
+        "fair": 1.14,
+        "evidence": "If Garland sits: Keaton Wagler 11.2 pts/game, 22 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4432170",
+    "playerName": "Isaiah Jackson",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5254165",
+        "playerName": "Keaton Wagler",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "Jackson out: Wagler 3PA 3.3 (season 0.9), 24 min in 6 games without him"
+      },
+      {
+        "playerId": "5075626",
+        "playerName": "Baba Miller",
+        "rung": "pts 5+",
+        "fair": 1.34,
+        "evidence": "Jackson out → Miller 2.7 ast in 7 games without him (vs 0.6 avg), 19 min"
+      },
+      {
+        "playerId": "4065778",
+        "playerName": "Max Strus",
+        "rung": "pts 5+",
+        "fair": 1.37,
+        "evidence": "Jackson out → Strus 2.3 3pm in 7 games without him (vs 2.0 avg), 27 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5254165",
+    "playerName": "Keaton Wagler",
+    "teamId": "12",
+    "teamName": "LA Clippers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4396907",
+        "playerName": "Darius Garland",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Wagler sits: Darius Garland 18.9 pts/game, 31 min"
+      },
+      {
+        "playerId": "3913176",
+        "playerName": "Brandon Ingram",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Wagler sits: Brandon Ingram 15.8 pts/game, 30 min"
+      },
+      {
+        "playerId": "3448",
+        "playerName": "Brook Lopez",
+        "rung": "pts 5+",
+        "fair": 1.17,
+        "evidence": "If Wagler sits: Brook Lopez 13.2 pts/game, 24 min"
       }
     ]
   }

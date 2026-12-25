@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T14:48:10.072Z",
+  "lastUpdated": "2026-12-25T19:05:40.679Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,10 @@
   "slateSize": 8,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Jase Richardson (Orlando Magic): injured player not meaningful rotation",
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 164,
-  "modelSanityFailures": 74,
+  "modelSanityChecked": 176,
+  "modelSanityFailures": 68,
   "formGuardExcludedCount": 615,
   "gameOddsPriceAge": {
     "401910187": "Prices from 4:33 pm",
@@ -26,40 +25,37 @@
   },
   "slateTipDate": "2026-12-27",
   "whatChanged": [
-    "Moussa Diabate out → Dennis Schroder +4.1 pts",
-    "Keaton Wagler out → Max Strus +3.8 pts",
-    "Jordan Miller out → Baba Miller +2.4 pts"
+    "Jalen Smith out → Jaylin Sellers +5.3 pts",
+    "Jordan Miller out → Baba Miller +5.0 pts",
+    "Aaron Wiggins out → Luguentz Dort boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_45AM.pdf",
-    "reportTime": "2026-12-25T14:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_00PM.pdf",
+    "reportTime": "2026-12-25T19:00:00.000Z",
     "rowsParsed": 37,
     "rowsMatchedToSlate": 0
   },
+  "officialReportUnapplied": "Official injury report not applied: parsed 37 rows, matched 0",
   "pricedLegCounts": {
     "pts": {
-      "total": 585,
+      "total": 593,
       "priced": 0
     },
     "reb": {
-      "total": 414,
+      "total": 440,
       "priced": 0
     },
     "ast": {
-      "total": 236,
+      "total": 250,
       "priced": 0
     },
     "3pm": {
-      "total": 479,
-      "priced": 0
-    },
-    "q1pts": {
-      "total": 19,
+      "total": 509,
       "priced": 0
     },
     "dd": {
-      "total": 52,
+      "total": 56,
       "priced": 0
     },
     "td": {
@@ -67,23 +63,19 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 8,
-      "priced": 0
-    },
-    "q1ast": {
-      "total": 3,
+      "total": 4,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-25T14:48:10.254Z",
+    "ranAt": "2026-12-25T19:05:40.810Z",
     "passCount": 4,
     "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 19→31 min (Δ+11.9)"
+        "why": "Derik Queen (Zion out) minutes Δup: 19→27 min (Δ+7.6)"
       },
       "det_orl_duren": {
         "pass": true,
@@ -91,7 +83,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=1.1 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.6 < 2 min"
       },
       "nyk_hart": {
         "pass": false,

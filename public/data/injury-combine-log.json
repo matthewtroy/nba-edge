@@ -3017,6 +3017,27 @@
       "appliedBoost": 1.4,
       "loggedAt": "2026-12-25T14:47:48.237Z",
       "actualStat": 4
+    },
+    {
+      "slateDate": "2026-12-27",
+      "playerId": "4431687",
+      "playerName": "Patrick Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4397189",
+          "playerName": "Jalen Smith",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.7
+        }
+      ],
+      "method": "joint",
+      "jointN": 5,
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-25T19:05:26.818Z",
+      "actualStat": 9
     }
   ]
 }
