@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T23:30:05.812Z",
+  "lastUpdated": "2026-12-25T03:25:56.604Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -9,20 +9,11 @@
   "smallSlate": false,
   "injuryImpactLog": [
     "Amari Williams (Boston Celtics): no redistribution reasons on slate legs",
-    "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs",
-    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
-    "Terrence Shannon Jr. (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Bones Hyland (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Joan Beringer (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Donte DiVincenzo (Minnesota Timberwolves): no redistribution reasons on slate legs",
-    "Mohamed Diawara (New York Knicks): no redistribution reasons on slate legs"
+    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 105,
-  "modelSanityFailures": 31,
-  "formGuardExcludedCount": 401,
+  "modelSanityChecked": 102,
+  "modelSanityFailures": 33,
+  "formGuardExcludedCount": 404,
   "gameOddsPriceAge": {
     "401909097": "Prices from 4:33 pm",
     "401909098": "Prices from 4:33 pm",
@@ -33,15 +24,15 @@
   "slateTipDate": "2026-12-26",
   "whatChanged": [
     "Joel Embiid out → Tyrese Maxey +2.4 pts",
-    "Anthony Edwards out → LaMelo Ball boards",
-    "Miles McBride out → Mikal Bridges boards"
+    "Luka Doncic out → Austin Reaves +2.1 pts",
+    "Spencer Jones out → Jamal Murray boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_06_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_10_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_06_15PM.pdf",
-    "reportTime": "2026-12-24T23:15:00.000Z",
-    "rowsParsed": 21,
-    "rowsMatchedToSlate": 18
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_10_15PM.pdf",
+    "reportTime": "2026-12-25T03:15:00.000Z",
+    "rowsParsed": 37,
+    "rowsMatchedToSlate": 32
   },
   "pricedLegCounts": {
     "pts": {
@@ -49,37 +40,37 @@
       "priced": 0
     },
     "3pm": {
-      "total": 309,
+      "total": 297,
       "priced": 0
     },
     "reb": {
-      "total": 278,
+      "total": 273,
+      "priced": 0
+    },
+    "ast": {
+      "total": 174,
       "priced": 0
     },
     "dd": {
       "total": 36,
       "priced": 0
     },
-    "ast": {
-      "total": 177,
+    "td": {
+      "total": 8,
       "priced": 0
     },
-    "td": {
-      "total": 9,
+    "q1pts": {
+      "total": 12,
       "priced": 0
     },
     "q1reb": {
       "total": 6,
       "priced": 0
-    },
-    "q1pts": {
-      "total": 4,
-      "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-24T23:30:05.927Z",
+    "ranAt": "2026-12-25T03:25:56.761Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
@@ -101,7 +92,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=8.8, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=1.1, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,

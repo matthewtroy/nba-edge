@@ -33,8 +33,8 @@
     ]
   },
   {
-    "playerId": "3945274",
-    "playerName": "Luka Doncic",
+    "playerId": "4397014",
+    "playerName": "Quentin Grimes",
     "teamId": "13",
     "teamName": "Los Angeles Lakers",
     "reasons": [
@@ -43,42 +43,25 @@
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4397014",
-        "playerName": "Quentin Grimes",
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
         "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "Doncic out → Grimes 2.2 3pm in 5 games without him (vs 1.8 avg), 37 min"
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Austin Reaves 25.1 pts/game, 36 min"
       },
       {
-        "playerId": "3907498",
-        "playerName": "Matisse Thybulle",
-        "rung": "pts",
-        "evidence": "Doncic out → Thybulle 1.5 3pm in 4 games without him (vs 1.3 avg), 27 min"
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Walker Kessler 12.4 pts/game, 32 min"
       },
       {
         "playerId": "4433137",
         "playerName": "Ziaire Williams",
         "rung": "pts 5+",
-        "fair": 1.2,
-        "evidence": "Doncic out → Williams 2.0 3pm in 4 games without him (vs 1.6 avg), 23 min"
-      }
-    ]
-  },
-  {
-    "playerId": "1966",
-    "playerName": "LeBron James",
-    "teamId": "20",
-    "teamName": "Philadelphia 76ers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5105637",
-        "playerName": "Adem Bona",
-        "rung": "pts",
-        "evidence": "James out → Bona 1.8 ast in 5 games without him (vs 0.3 avg), 21 min"
+        "fair": 1.05,
+        "evidence": "If Grimes sits: Ziaire Williams 8.7 pts/game, 22 min"
       }
     ]
   },
@@ -112,6 +95,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Kuminga sits: Jaden McDaniels 17.0 pts/game, 34 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3975",
+    "playerName": "Stephen Curry",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5175737",
+        "playerName": "Yaxel Lendeborg",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Curry sits: Yaxel Lendeborg 18.3 pts/game, 32 min"
+      },
+      {
+        "playerId": "4709138",
+        "playerName": "Brandin Podziemski",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Curry sits: Brandin Podziemski 17.3 pts/game, 33 min"
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "If Curry sits: Brandon Williams 11.0 pts/game, 16 min"
       }
     ]
   }
