@@ -1,20 +1,17 @@
 {
-  "lastUpdated": "2026-12-25T08:50:53.886Z",
-  "oddsLastPulled": "2026-12-25T08:07:36.658Z",
+  "lastUpdated": "2026-12-25T09:34:39.224Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 5,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Amari Williams (Boston Celtics): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs"
+  "whatChanged": [
+    "Joel Embiid out → Tyrese Maxey +2.4 pts",
+    "Luka Doncic out → Austin Reaves +2.1 pts",
+    "Spencer Jones out → Jamal Murray boards"
   ],
-  "modelSanityChecked": 102,
-  "modelSanityFailures": 33,
-  "formGuardExcludedCount": 784,
+  "oddsLastPulled": "2026-12-25T08:07:36.658Z",
+  "slateSize": 5,
   "gameOddsPriceAge": {
     "401909097": "Prices from 7:07 pm",
     "401909098": "Prices from 7:07 pm",
@@ -23,15 +20,10 @@
     "401909101": "Prices from 7:07 pm"
   },
   "slateTipDate": "2026-12-26",
-  "whatChanged": [
-    "Joel Embiid out → Tyrese Maxey +2.4 pts",
-    "Luka Doncic out → Austin Reaves +2.1 pts",
-    "Spencer Jones out → Jamal Murray boards"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_45AM.pdf",
-    "reportTime": "2026-12-25T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_04_30AM.pdf",
+    "reportTime": "2026-12-25T09:30:00.000Z",
     "rowsParsed": 37,
     "rowsMatchedToSlate": 32
   },
@@ -69,12 +61,9 @@
       "priced": 0
     }
   },
-  "gateViolations": [
-    "Booster (slateAngle): Jared McCain: not a starter (24+ min, 4/5 ESPN starts)"
-  ],
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-25T08:50:54.139Z",
+    "ranAt": "2026-12-25T09:35:28.454Z",
     "passCount": 1,
     "failCount": 7,
     "checks": {
