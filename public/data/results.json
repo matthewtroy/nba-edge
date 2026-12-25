@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:05:50.711Z",
+  "updatedAt": "2026-12-25T21:06:35.398Z",
   "graderVersion": "2026-12-15-q1-untrusted-void",
   "notBuiltBySlate": [
     {
@@ -850552,8 +850552,8 @@
       "legs": 4071,
       "hitRate": 0.34788466720560496,
       "avgPrice": 4.294244657332343,
-      "beatClosePct": 0.5187343880099917,
-      "avgLegClv": 0.07486823619982093
+      "beatClosePct": 0.5174611973392461,
+      "avgLegClv": 0.07509458482313865
     },
     "byAngleKind": {
       "Angle": {
@@ -899560,8 +899560,8 @@
     "exactLineProfit": 33.08
   },
   "closingLine": {
-    "legsBeatClosePct": 0.46699446834665026,
-    "avgLegClv": 0.04692565341697204,
+    "legsBeatClosePct": 0.4621368664154613,
+    "avgLegClv": 0.046630910794216655,
     "byBetType": [
       {
         "betType": "Main Play",
@@ -899609,39 +899609,39 @@
     "byMarket": [
       {
         "market": "pts",
-        "legs": 3993,
-        "beatClosePct": 0.4538781502324443,
-        "avgClv": 0.035015811202575034
+        "legs": 4045,
+        "beatClosePct": 0.4469111969111969,
+        "avgClv": 0.03399945739574423
       },
       {
         "market": "reb",
-        "legs": 1652,
-        "beatClosePct": 0.4426713947990544,
-        "avgClv": 0.033875148421601026
+        "legs": 1682,
+        "beatClosePct": 0.4419279907084785,
+        "avgClv": 0.03455498349585124
       },
       {
         "market": "ast",
-        "legs": 1191,
-        "beatClosePct": 0.4668820678513732,
-        "avgClv": 0.04446627307021848
+        "legs": 1198,
+        "beatClosePct": 0.46147672552166935,
+        "avgClv": 0.04573161491867725
       },
       {
         "market": "3pm",
-        "legs": 996,
-        "beatClosePct": 0.45481049562682213,
-        "avgClv": 0.09591378797330097
+        "legs": 997,
+        "beatClosePct": 0.4533980582524272,
+        "avgClv": 0.09589820170733855
       },
       {
         "market": "dd",
-        "legs": 193,
-        "beatClosePct": 0.5145631067961165,
-        "avgClv": 0.16277527459624527
+        "legs": 194,
+        "beatClosePct": 0.5024154589371981,
+        "avgClv": 0.1615102832157425
       },
       {
         "market": "td",
-        "legs": 56,
-        "beatClosePct": 0.3387096774193548,
-        "avgClv": 0.10642179528540634
+        "legs": 57,
+        "beatClosePct": 0.3333333333333333,
+        "avgClv": 0.10802877785899918
       },
       {
         "market": "q1pts",
@@ -899653,39 +899653,39 @@
     "adminByMarket": [
       {
         "market": "pts",
-        "legs": 3993,
-        "beatClosePct": 0.4538781502324443,
-        "avgClv": 0.035015811202575034
+        "legs": 4045,
+        "beatClosePct": 0.4469111969111969,
+        "avgClv": 0.03399945739574423
       },
       {
         "market": "reb",
-        "legs": 1652,
-        "beatClosePct": 0.4426713947990544,
-        "avgClv": 0.033875148421601026
+        "legs": 1682,
+        "beatClosePct": 0.4419279907084785,
+        "avgClv": 0.03455498349585124
       },
       {
         "market": "ast",
-        "legs": 1191,
-        "beatClosePct": 0.4668820678513732,
-        "avgClv": 0.04446627307021848
+        "legs": 1198,
+        "beatClosePct": 0.46147672552166935,
+        "avgClv": 0.04573161491867725
       },
       {
         "market": "3pm",
-        "legs": 996,
-        "beatClosePct": 0.45481049562682213,
-        "avgClv": 0.09591378797330097
+        "legs": 997,
+        "beatClosePct": 0.4533980582524272,
+        "avgClv": 0.09589820170733855
       },
       {
         "market": "dd",
-        "legs": 193,
-        "beatClosePct": 0.5145631067961165,
-        "avgClv": 0.16277527459624527
+        "legs": 194,
+        "beatClosePct": 0.5024154589371981,
+        "avgClv": 0.1615102832157425
       },
       {
         "market": "td",
-        "legs": 56,
-        "beatClosePct": 0.3387096774193548,
-        "avgClv": 0.10642179528540634
+        "legs": 57,
+        "beatClosePct": 0.3333333333333333,
+        "avgClv": 0.10802877785899918
       },
       {
         "market": "q1pts",
@@ -899696,26 +899696,26 @@
     ],
     "allPriced": {
       "label": "All priced legs",
-      "legs": 8135,
-      "beatClosePct": 0.46699446834665026,
-      "avgLegClv": 0.04692565341697204,
-      "avgBestLineClv": 0.007413811048926074,
+      "legs": 8227,
+      "beatClosePct": 0.4621368664154613,
+      "avgLegClv": 0.046630910794216655,
+      "avgBestLineClv": 0.007668940944937932,
       "tooSmallToJudge": false
     },
     "valueLegs": {
       "label": "Value",
-      "legs": 1139,
-      "beatClosePct": 0.597892888498683,
-      "avgLegClv": 0.08186673693438988,
-      "avgBestLineClv": 0.03340138000928833,
+      "legs": 1147,
+      "beatClosePct": 0.5945945945945946,
+      "avgLegClv": 0.08199357215597651,
+      "avgBestLineClv": 0.03368765352232426,
       "tooSmallToJudge": false
     },
     "highProbability": {
       "label": "High probability",
-      "legs": 1784,
-      "beatClosePct": 0.4327354260089686,
-      "avgLegClv": 0.014009451902287222,
-      "avgBestLineClv": 0.004654101413298502,
+      "legs": 1796,
+      "beatClosePct": 0.4354120267260579,
+      "avgLegClv": 0.013909266844192294,
+      "avgBestLineClv": 0.004620780719431882,
       "tooSmallToJudge": false
     },
     "officialBetLegs": {
@@ -899729,27 +899729,27 @@
     "byAngle": [
       {
         "market": "Other",
-        "legs": 4783,
-        "beatClosePct": 0.4534810788208237,
-        "avgClv": 0.03693060433822389
+        "legs": 4825,
+        "beatClosePct": 0.44455958549222796,
+        "avgClv": 0.036807001188409856
       },
       {
         "market": "Before the news",
-        "legs": 1793,
-        "beatClosePct": 0.5047406581148912,
-        "avgClv": 0.048906894520957915
+        "legs": 1806,
+        "beatClosePct": 0.5227021040974529,
+        "avgClv": 0.05055397316186351
       },
       {
         "market": "R2",
-        "legs": 44,
-        "beatClosePct": 0.2727272727272727,
-        "avgClv": 0.016304764678469925
+        "legs": 46,
+        "beatClosePct": 0.2391304347826087,
+        "avgClv": 0.015526812884270078
       },
       {
         "market": "R3",
-        "legs": 331,
-        "beatClosePct": 0.5619335347432024,
-        "avgClv": 0.07862296725738227
+        "legs": 362,
+        "beatClosePct": 0.5165745856353591,
+        "avgClv": 0.06532500561608746
       },
       {
         "market": "Breaking angle",
@@ -899771,9 +899771,9 @@
       },
       {
         "market": "R1 ramp",
-        "legs": 97,
-        "beatClosePct": 0.44329896907216493,
-        "avgClv": 0.0008724793279533848
+        "legs": 101,
+        "beatClosePct": 0.3069306930693069,
+        "avgClv": -0.002063805985050091
       },
       {
         "market": "R7",
@@ -899803,36 +899803,36 @@
     "byPriceBand": [
       {
         "market": "$1.50–2",
-        "legs": 3321,
-        "beatClosePct": 0.4510689551339958,
-        "avgClv": 0.021678492797600576
+        "legs": 3345,
+        "beatClosePct": 0.4508221225710015,
+        "avgClv": 0.021556300149000892
       },
       {
         "market": "$2–3",
-        "legs": 1152,
-        "beatClosePct": 0.5026041666666666,
-        "avgClv": 0.04291322439167195
+        "legs": 1159,
+        "beatClosePct": 0.4987057808455565,
+        "avgClv": 0.04316931546866446
       },
       {
         "market": "$3–5",
-        "legs": 1108,
-        "beatClosePct": 0.490072202166065,
-        "avgClv": 0.06000046363979016
+        "legs": 1122,
+        "beatClosePct": 0.47771836007130125,
+        "avgClv": 0.059096390187181255
       },
       {
         "market": "$5+",
-        "legs": 2554,
-        "beatClosePct": 0.46162881754111196,
-        "avgClv": 0.07589246975495192
+        "legs": 2601,
+        "beatClosePct": 0.45367166474432913,
+        "avgClv": 0.0750431728902029
       }
     ],
     "byGroup": [
       {
         "label": "All picks",
-        "legs": 8135,
-        "beatClosePct": 0.46699446834665026,
-        "avgLegClv": 0.04692565341697204,
-        "avgBestLineClv": 0.007413811048926074,
+        "legs": 8227,
+        "beatClosePct": 0.4621368664154613,
+        "avgLegClv": 0.046630910794216655,
+        "avgBestLineClv": 0.007668940944937932,
         "tooSmallToJudge": false
       },
       {
@@ -899845,18 +899845,18 @@
       },
       {
         "label": "Value",
-        "legs": 1139,
-        "beatClosePct": 0.597892888498683,
-        "avgLegClv": 0.08186673693438988,
-        "avgBestLineClv": 0.03340138000928833,
+        "legs": 1147,
+        "beatClosePct": 0.5945945945945946,
+        "avgLegClv": 0.08199357215597651,
+        "avgBestLineClv": 0.03368765352232426,
         "tooSmallToJudge": false
       },
       {
         "label": "High probability",
-        "legs": 1784,
-        "beatClosePct": 0.4327354260089686,
-        "avgLegClv": 0.014009451902287222,
-        "avgBestLineClv": 0.004654101413298502,
+        "legs": 1796,
+        "beatClosePct": 0.4354120267260579,
+        "avgLegClv": 0.013909266844192294,
+        "avgBestLineClv": 0.004620780719431882,
         "tooSmallToJudge": false
       },
       {
@@ -899869,10 +899869,10 @@
       },
       {
         "label": "Playbook",
-        "legs": 1012,
-        "beatClosePct": 0.5760869565217391,
-        "avgLegClv": 0.084462613197553,
-        "avgBestLineClv": 0.04159035337797511,
+        "legs": 1045,
+        "beatClosePct": 0.5578947368421052,
+        "avgLegClv": 0.07951812265414114,
+        "avgBestLineClv": 0.03776356295113982,
         "tooSmallToJudge": false
       }
     ]
