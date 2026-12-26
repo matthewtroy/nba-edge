@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-26T07:35:36.680Z",
+  "lastUpdated": "2026-12-26T08:08:53.791Z",
+  "oddsLastPulled": "2026-12-26T08:06:55.482Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 8,
   "smallSlate": false,
@@ -12,16 +13,16 @@
   ],
   "modelSanityChecked": 176,
   "modelSanityFailures": 53,
-  "formGuardExcludedCount": 630,
+  "formGuardExcludedCount": 1039,
   "gameOddsPriceAge": {
-    "401910187": "Prices from 4:33 pm",
-    "401910188": "Prices from 4:33 pm",
-    "401910189": "Prices from 4:33 pm",
-    "401910190": "Prices from 4:33 pm",
-    "401910191": "Prices from 4:33 pm",
-    "401910192": "Prices from 4:33 pm",
-    "401910193": "Prices from 4:33 pm",
-    "401910194": "Prices from 4:33 pm"
+    "401910187": "Prices from 7:06 pm",
+    "401910188": "Prices from 7:06 pm",
+    "401910189": "Prices from 7:06 pm",
+    "401910190": "Prices from 7:06 pm",
+    "401910191": "Prices from 7:06 pm",
+    "401910192": "Prices from 7:06 pm",
+    "401910193": "Prices from 7:06 pm",
+    "401910194": "Prices from 7:06 pm"
   },
   "slateTipDate": "2026-12-27",
   "whatChanged": [
@@ -29,37 +30,37 @@
     "Darius Garland out → Brandon Ingram +3.5 pts",
     "Coby White out → Brandon Miller +2.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_02_30AM.pdf",
-    "reportTime": "2026-12-26T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_00AM.pdf",
+    "reportTime": "2026-12-26T08:00:00.000Z",
     "rowsParsed": 83,
     "rowsMatchedToSlate": 80
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 628,
-      "priced": 0
+      "total": 1529,
+      "priced": 1233
     },
     "reb": {
-      "total": 447,
-      "priced": 0
+      "total": 792,
+      "priced": 506
     },
     "ast": {
-      "total": 250,
-      "priced": 0
+      "total": 514,
+      "priced": 371
     },
     "3pm": {
-      "total": 515,
-      "priced": 0
+      "total": 563,
+      "priced": 344
     },
     "dd": {
-      "total": 57,
-      "priced": 0
+      "total": 97,
+      "priced": 86
     },
     "td": {
-      "total": 5,
-      "priced": 0
+      "total": 22,
+      "priced": 20
     },
     "q1pts": {
       "total": 18,
@@ -70,9 +71,15 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Best Multi: Kyshawn George edge miss at PointsBet"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T07:35:36.970Z",
+    "ranAt": "2026-12-26T08:08:54.011Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -102,7 +109,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=7.2 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -110,7 +117,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-26T08:06:55.482Z",
+    "publishedAt": "2026-12-26T08:06:55.482Z",
+    "slateDate": "2026-12-27",
+    "bookie": "PointsBet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:06pm",
   "injuriesAtTip": []
 }
