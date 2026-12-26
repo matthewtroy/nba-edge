@@ -1,0 +1,120 @@
+{
+  "lastUpdated": "2026-12-26T13:07:33.338Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 12,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 252,
+  "modelSanityFailures": 71,
+  "formGuardExcludedCount": 920,
+  "gameOddsPriceAge": {
+    "401910195": "Prices from 4:33 pm",
+    "401910196": "Prices from 4:33 pm",
+    "401910197": "Prices from 4:33 pm",
+    "401910198": "Prices from 4:33 pm",
+    "401910199": "Prices from 4:33 pm",
+    "401910200": "Prices from 4:33 pm",
+    "401910201": "Prices from 4:33 pm",
+    "401910202": "Prices from 4:33 pm",
+    "401910203": "Prices from 4:33 pm",
+    "401910204": "Prices from 4:33 pm",
+    "401910205": "Prices from 4:33 pm",
+    "401910206": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-28",
+  "whatChanged": [
+    "Rui Hachimura out → Nikola Jokic +4.1 pts",
+    "DeMar DeRozan out → Nikola Jokic +4.1 pts",
+    "Darius Garland out → Brandon Ingram +3.5 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00AM.pdf",
+    "reportTime": "2026-12-26T13:00:00.000Z",
+    "rowsParsed": 83,
+    "rowsMatchedToSlate": 55
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 885,
+      "priced": 0
+    },
+    "reb": {
+      "total": 650,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 780,
+      "priced": 0
+    },
+    "ast": {
+      "total": 463,
+      "priced": 0
+    },
+    "dd": {
+      "total": 73,
+      "priced": 0
+    },
+    "td": {
+      "total": 10,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 34,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 20,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-26T13:07:33.625Z",
+    "passCount": 3,
+    "failCount": 5,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.2 fc=35"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=14.9"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=9.6, angles=ABSENCE"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "pool=false Δ=3.2 p=0.92 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "Δ=7.2 min, guard absence backing=true"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "10 Nurkic leg(s) on feed (want missed-angle only)"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

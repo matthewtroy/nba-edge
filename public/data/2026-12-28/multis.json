@@ -1,0 +1,45 @@
+{
+  "bets": [
+    {
+      "type": "q1Multi",
+      "label": "Best Q1 Play",
+      "legs": [
+        "4397014-q1pts-3",
+        "3112335-q1pts-5",
+        "3032979-q1pts-3"
+      ],
+      "combinedProbability": 0.15909696,
+      "combinedFairPrice": 6.29,
+      "combinedTakeAt": 6.79,
+      "bookieTotals": {},
+      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+    },
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "reason": "No Double Up legs at builder strength (best =0)"
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Needs a Main Play first"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best Multi",
+      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 12 games, 0 built)"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+    }
+  ]
+}
