@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:37:20.963Z",
+  "updatedAt": "2026-12-26T21:08:28.876Z",
   "graderVersion": "2026-12-15-q1-untrusted-void",
   "notBuiltBySlate": [
     {
@@ -988,11 +988,11 @@
         "count": 35
       }
     ],
-    "brierLive": 0.18653095300261105,
-    "brierShadow": 0.18978918276762405,
+    "brierLive": 0.188844268929504,
+    "brierShadow": 0.19210249869451704,
     "tagHitRates": {
       "Projected starter": {
-        "hits": 150,
+        "hits": 151,
         "total": 273
       },
       "High probability": {
@@ -1008,11 +1008,11 @@
         "total": 135
       },
       "boards shared": {
-        "hits": 36,
+        "hits": 37,
         "total": 66
       },
       "Check price": {
-        "hits": 2,
+        "hits": 3,
         "total": 27
       },
       "playbook:R3": {
@@ -1040,7 +1040,7 @@
         "total": 22
       },
       "Check news": {
-        "hits": 39,
+        "hits": 40,
         "total": 45
       }
     },
@@ -3608,7 +3608,7 @@
       "market": "reb",
       "line": 3,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.95,
       "probabilityMatchupShadow": 0.927,
       "fairPrice": 1.05,
@@ -3629,7 +3629,7 @@
       "market": "reb",
       "line": 4,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.95,
       "probabilityMatchupShadow": 0.878,
       "fairPrice": 1.05,
@@ -3651,7 +3651,7 @@
       "market": "reb",
       "line": 5,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.866,
       "probabilityMatchupShadow": 0.69,
       "fairPrice": 1.15,
@@ -3672,7 +3672,7 @@
       "market": "reb",
       "line": 6,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.5,
       "probabilityMatchupShadow": 0.453,
       "fairPrice": 2,
@@ -3692,7 +3692,7 @@
       "market": "reb",
       "line": 7,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.4,
       "probabilityMatchupShadow": 0.34,
       "fairPrice": 2.5,
@@ -3712,7 +3712,7 @@
       "market": "reb",
       "line": 8,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.344,
       "probabilityMatchupShadow": 0.274,
       "fairPrice": 2.91,
@@ -3732,7 +3732,7 @@
       "market": "reb",
       "line": 9,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.228,
       "probabilityMatchupShadow": 0.182,
       "fairPrice": 4.39,
@@ -3752,7 +3752,7 @@
       "market": "reb",
       "line": 10,
       "result": "won",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.105,
       "probabilityMatchupShadow": 0.101,
       "fairPrice": 9.52,
@@ -3773,7 +3773,7 @@
       "market": "reb",
       "line": 12,
       "result": "lost",
-      "actualValue": 11,
+      "actualValue": 10,
       "probability": 0.059,
       "probabilityMatchupShadow": 0.057,
       "fairPrice": 16.95,
@@ -9949,7 +9949,7 @@
       "market": "reb",
       "line": 2,
       "result": "won",
-      "actualValue": 7,
+      "actualValue": 8,
       "probability": 0.661,
       "probabilityMatchupShadow": 0.661,
       "fairPrice": 1.51,
@@ -9971,7 +9971,7 @@
       "market": "reb",
       "line": 3,
       "result": "won",
-      "actualValue": 7,
+      "actualValue": 8,
       "probability": 0.551,
       "probabilityMatchupShadow": 0.551,
       "fairPrice": 1.81,
@@ -9992,7 +9992,7 @@
       "market": "reb",
       "line": 4,
       "result": "won",
-      "actualValue": 7,
+      "actualValue": 8,
       "probability": 0.327,
       "probabilityMatchupShadow": 0.327,
       "fairPrice": 3.06,
@@ -10013,7 +10013,7 @@
       "market": "reb",
       "line": 5,
       "result": "won",
-      "actualValue": 7,
+      "actualValue": 8,
       "probability": 0.229,
       "probabilityMatchupShadow": 0.229,
       "fairPrice": 4.37,
@@ -10034,7 +10034,7 @@
       "market": "reb",
       "line": 6,
       "result": "won",
-      "actualValue": 7,
+      "actualValue": 8,
       "probability": 0.142,
       "probabilityMatchupShadow": 0.148,
       "fairPrice": 7.04,
@@ -10054,8 +10054,8 @@
       "gameId": "401910187",
       "market": "reb",
       "line": 8,
-      "result": "lost",
-      "actualValue": 7,
+      "result": "won",
+      "actualValue": 8,
       "probability": 0.057,
       "probabilityMatchupShadow": 0.057,
       "fairPrice": 17.54,
