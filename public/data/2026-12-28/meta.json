@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T20:07:20.388Z",
+  "lastUpdated": "2026-12-26T20:36:33.538Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,8 +15,8 @@
     "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%"
   ],
   "modelSanityChecked": 253,
-  "modelSanityFailures": 73,
-  "formGuardExcludedCount": 927,
+  "modelSanityFailures": 72,
+  "formGuardExcludedCount": 917,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -37,16 +37,16 @@
     "Coby White out → Brandon Miller +4.9 pts",
     "Grayson Allen out → Brandon Miller +4.9 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_00PM.pdf",
-    "reportTime": "2026-12-26T20:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_30PM.pdf",
+    "reportTime": "2026-12-26T20:30:00.000Z",
     "rowsParsed": 89,
     "rowsMatchedToSlate": 61
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 897,
+      "total": 890,
       "priced": 0
     },
     "reb": {
@@ -54,15 +54,11 @@
       "priced": 0
     },
     "3pm": {
-      "total": 780,
+      "total": 779,
       "priced": 0
     },
     "ast": {
       "total": 460,
-      "priced": 0
-    },
-    "q1pts": {
-      "total": 25,
       "priced": 0
     },
     "dd": {
@@ -76,11 +72,15 @@
     "q1reb": {
       "total": 21,
       "priced": 0
+    },
+    "q1pts": {
+      "total": 22,
+      "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T20:07:20.763Z",
+    "ranAt": "2026-12-26T20:36:33.924Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {

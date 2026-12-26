@@ -13,8 +13,8 @@
         "playerId": "5238230",
         "playerName": "Tre Johnson",
         "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "Davis out → Johnson 2.4 ast in 5 games without him (vs 0.6 avg), 23 min"
+        "fair": 1.24,
+        "evidence": "Davis out → Johnson 2.3 ast in 6 games without him (vs 0.6 avg), 23 min"
       }
     ]
   },
@@ -33,7 +33,7 @@
         "playerName": "Trae Young",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Dybantsa sits: Trae Young 17.3 pts/game, 34 min"
+        "evidence": "If Dybantsa sits: Trae Young 17.2 pts/game, 34 min"
       },
       {
         "playerId": "5160992",
@@ -46,8 +46,41 @@
         "playerId": "5238230",
         "playerName": "Tre Johnson",
         "rung": "pts 5+",
-        "fair": 1.25,
-        "evidence": "If Dybantsa sits: Tre Johnson 8.2 pts/game, 19 min"
+        "fair": 1.24,
+        "evidence": "If Dybantsa sits: Tre Johnson 8.3 pts/game, 19 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: Trae Young 17.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: AJ Dybantsa 17.1 pts/game, 34 min"
+      },
+      {
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If George sits: Alex Sarr 10.4 pts/game, 27 min"
       }
     ]
   },
@@ -81,6 +114,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Avdija sits: Jrue Holiday 13.7 pts/game, 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4431736",
+    "playerName": "Toumani Camara",
+    "teamId": "22",
+    "teamName": "Portland Trail Blazers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4683021",
+        "playerName": "Deni Avdija",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Camara sits: Deni Avdija 23.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "4279888",
+        "playerName": "Ja Morant",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Camara sits: Ja Morant 18.2 pts/game, 30 min"
+      },
+      {
+        "playerId": "3995",
+        "playerName": "Jrue Holiday",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Camara sits: Jrue Holiday 13.7 pts/game, 29 min"
       }
     ]
   },
