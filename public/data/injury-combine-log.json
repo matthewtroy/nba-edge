@@ -3255,7 +3255,7 @@
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-12-26T21:06:45.917Z",
+      "loggedAt": "2026-12-26T21:36:48.625Z",
       "actualStat": 4
     },
     {
@@ -3282,7 +3282,7 @@
       "method": "sum",
       "combinedBoost": 4.9,
       "appliedBoost": 4.8,
-      "loggedAt": "2026-12-26T21:06:45.918Z",
+      "loggedAt": "2026-12-26T21:36:48.627Z",
       "actualStat": 14
     },
     {
@@ -3302,7 +3302,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-26T21:06:45.919Z",
+      "loggedAt": "2026-12-26T21:36:48.628Z",
       "actualStat": 5
     },
     {
@@ -3322,7 +3322,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-26T21:06:45.919Z"
+      "loggedAt": "2026-12-26T21:36:48.628Z"
     },
     {
       "slateDate": "2026-12-28",
@@ -3341,7 +3341,7 @@
       "method": "sum",
       "combinedBoost": 1.9,
       "appliedBoost": 1.9,
-      "loggedAt": "2026-12-26T21:06:45.919Z",
+      "loggedAt": "2026-12-26T21:36:48.628Z",
       "actualStat": 17
     },
     {
@@ -3361,7 +3361,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-12-26T21:06:45.919Z",
+      "loggedAt": "2026-12-26T21:36:48.629Z",
       "actualStat": 16
     },
     {
@@ -3381,7 +3381,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-26T21:06:45.920Z",
+      "loggedAt": "2026-12-26T21:36:48.629Z",
       "actualStat": 10
     },
     {
@@ -3401,7 +3401,7 @@
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-12-26T21:06:45.921Z",
+      "loggedAt": "2026-12-26T21:36:48.630Z",
       "actualStat": 6
     },
     {
@@ -3558,8 +3558,146 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-26T21:06:45.916Z",
+      "loggedAt": "2026-12-26T21:36:48.625Z",
       "actualStat": 7
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4873138",
+      "playerName": "Ace Bailey",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "reb",
+          "n": 19,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-26T21:36:49.192Z",
+      "actualStat": 3
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 7,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-26T21:36:49.193Z"
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "reb",
+          "n": 7,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-26T21:36:49.193Z"
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "ast",
+          "n": 18,
+          "individualEffect": 1.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.9,
+      "appliedBoost": 1.9,
+      "loggedAt": "2026-12-26T21:36:49.193Z",
+      "actualStat": 17
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4397077",
+      "playerName": "Jaxson Hayes",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 15,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-26T21:36:49.193Z",
+      "actualStat": 11
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "4065663",
+      "playerName": "Josh Okogie",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 18,
+          "individualEffect": 0.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-12-26T21:36:49.194Z",
+      "actualStat": 3
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "5105839",
+      "playerName": "Brice Sensabaugh",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 19,
+          "individualEffect": 1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-12-26T21:36:49.194Z",
+      "actualStat": 8
     }
   ]
 }

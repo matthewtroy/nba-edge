@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T21:07:41.286Z",
+  "lastUpdated": "2026-12-26T21:37:40.930Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,8 +15,8 @@
     "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%"
   ],
   "modelSanityChecked": 251,
-  "modelSanityFailures": 70,
-  "formGuardExcludedCount": 916,
+  "modelSanityFailures": 71,
+  "formGuardExcludedCount": 914,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -37,12 +37,12 @@
     "Coby White out → Brandon Miller +4.9 pts",
     "Grayson Allen out → Brandon Miller +4.9 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf",
-    "reportTime": "2026-12-26T21:00:00.000Z",
-    "rowsParsed": 91,
-    "rowsMatchedToSlate": 63
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_30PM.pdf",
+    "reportTime": "2026-12-26T21:30:00.000Z",
+    "rowsParsed": 94,
+    "rowsMatchedToSlate": 65
   },
   "pricedLegCounts": {
     "pts": {
@@ -50,37 +50,41 @@
       "priced": 0
     },
     "reb": {
-      "total": 650,
+      "total": 647,
       "priced": 0
     },
     "3pm": {
-      "total": 777,
+      "total": 779,
       "priced": 0
     },
     "ast": {
-      "total": 459,
+      "total": 460,
       "priced": 0
     },
     "dd": {
-      "total": 72,
+      "total": 71,
       "priced": 0
     },
     "td": {
-      "total": 11,
+      "total": 10,
       "priced": 0
     },
     "q1reb": {
-      "total": 21,
+      "total": 23,
       "priced": 0
     },
     "q1pts": {
-      "total": 22,
+      "total": 23,
+      "priced": 0
+    },
+    "q1ast": {
+      "total": 3,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T21:07:41.686Z",
+    "ranAt": "2026-12-26T21:37:41.301Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -98,7 +102,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=14.9"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=6.9"
       },
       "grimes_reaves": {
         "pass": false,
@@ -114,7 +118,7 @@
       },
       "nurkic_not_in_feed": {
         "pass": false,
-        "why": "10 Nurkic leg(s) on feed (want missed-angle only)"
+        "why": "not in feed and no missed-angles entry"
       }
     }
   },
