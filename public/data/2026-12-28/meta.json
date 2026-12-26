@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T21:37:40.930Z",
+  "lastUpdated": "2026-12-26T22:47:47.456Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,10 +12,12 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%"
+    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%",
+    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%",
+    "Luke Kornet q1reb 3+: last-10 Q1 0% vs model 28%"
   ],
-  "modelSanityChecked": 251,
-  "modelSanityFailures": 71,
+  "modelSanityChecked": 248,
+  "modelSanityFailures": 78,
   "formGuardExcludedCount": 914,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
@@ -34,47 +36,47 @@
   "slateTipDate": "2026-12-28",
   "whatChanged": [
     "Spencer Jones out → Derrick Jones Jr. +7.0 pts",
-    "Coby White out → Brandon Miller +4.9 pts",
-    "Grayson Allen out → Brandon Miller +4.9 pts"
+    "Victor Wembanyama out → Dylan Harper +5.7 pts",
+    "Coby White out → Brandon Miller +4.9 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_05_45PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_30PM.pdf",
-    "reportTime": "2026-12-26T21:30:00.000Z",
-    "rowsParsed": 94,
-    "rowsMatchedToSlate": 65
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_05_45PM.pdf",
+    "reportTime": "2026-12-26T22:45:00.000Z",
+    "rowsParsed": 109,
+    "rowsMatchedToSlate": 79
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 894,
+      "total": 891,
       "priced": 0
     },
     "reb": {
-      "total": 647,
+      "total": 637,
       "priced": 0
     },
     "3pm": {
-      "total": 779,
+      "total": 772,
       "priced": 0
     },
     "ast": {
-      "total": 460,
+      "total": 457,
       "priced": 0
     },
     "dd": {
-      "total": 71,
+      "total": 69,
       "priced": 0
     },
     "td": {
-      "total": 10,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 23,
+      "total": 9,
       "priced": 0
     },
     "q1pts": {
-      "total": 23,
+      "total": 31,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 24,
       "priced": 0
     },
     "q1ast": {
@@ -84,7 +86,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T21:37:41.301Z",
+    "ranAt": "2026-12-26T22:47:47.848Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
