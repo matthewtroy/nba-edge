@@ -151,30 +151,6 @@
     "statusChangedAt": "2026-12-24T23:30:00.000Z"
   },
   {
-    "playerId": "6589",
-    "playerName": "Draymond Green",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "gameId": "401909101",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-26T06:15:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ],
-    "teammateEffects": [
-      {
-        "playerId": "4066436",
-        "playerName": "De'Anthony Melton",
-        "stat": "pts",
-        "delta": 2.4
-      }
-    ],
-    "reportTime": "2026-12-26T06:15:00.000Z",
-    "firstObservedAt": "2026-12-26T06:15:00.000Z",
-    "statusChangedAt": "2026-12-26T06:15:00.000Z"
-  },
-  {
     "playerId": "4066436",
     "playerName": "De'Anthony Melton",
     "teamId": "9",
@@ -613,5 +589,29 @@
     ],
     "firstObservedAt": "2026-12-10T16:22:00.000Z",
     "statusChangedAt": "2026-12-10T16:22:00.000Z"
+  },
+  {
+    "playerId": "6589",
+    "playerName": "Draymond Green",
+    "teamId": "9",
+    "teamName": "Golden State Warriors",
+    "gameId": "401909101",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-26T06:15:00.000Z",
+    "adminFlags": [
+      "Awaiting official report"
+    ],
+    "teammateEffects": [
+      {
+        "playerId": "4066436",
+        "playerName": "De'Anthony Melton",
+        "stat": "pts",
+        "delta": 2.4
+      }
+    ],
+    "reportTime": "2026-12-26T06:15:00.000Z",
+    "firstObservedAt": "2026-12-26T06:15:00.000Z",
+    "statusChangedAt": "2026-12-26T06:15:00.000Z"
   }
 ]
