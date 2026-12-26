@@ -1,20 +1,5 @@
 {
-  "bets": [
-    {
-      "type": "q1Multi",
-      "label": "Best Q1 Play",
-      "legs": [
-        "4397014-q1pts-3",
-        "3112335-q1pts-5",
-        "3032979-q1pts-3"
-      ],
-      "combinedProbability": 0.15909696,
-      "combinedFairPrice": 6.29,
-      "combinedTakeAt": 6.79,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
-    }
-  ],
+  "bets": [],
   "notBuilt": [
     {
       "type": "mainPlay",
@@ -40,6 +25,11 @@
       "type": "longshot",
       "label": "Longshot",
       "reason": "Longshot not built: no angle leg at $4–$15 with 15%+ calibrated edge."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Best Q1 Play",
+      "reason": "Only 2 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6) · 1 Q1 leg(s) dropped (last-10 hit rate ≥20pp below model)"
     }
   ]
 }

@@ -3255,7 +3255,7 @@
       "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-12-26T13:06:39.683Z",
+      "loggedAt": "2026-12-26T19:05:25.988Z",
       "actualStat": 4
     },
     {
@@ -3270,12 +3270,19 @@
           "stat": "pts",
           "n": 7,
           "individualEffect": 2.6
+        },
+        {
+          "playerId": "3135045",
+          "playerName": "Grayson Allen",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.3
         }
       ],
       "method": "sum",
-      "combinedBoost": 2.6,
-      "appliedBoost": 2.6,
-      "loggedAt": "2026-12-26T13:06:39.684Z",
+      "combinedBoost": 4.9,
+      "appliedBoost": 4.8,
+      "loggedAt": "2026-12-26T19:05:25.990Z",
       "actualStat": 14
     },
     {
@@ -3295,7 +3302,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-26T13:06:39.684Z",
+      "loggedAt": "2026-12-26T19:05:25.990Z",
       "actualStat": 5
     },
     {
@@ -3315,7 +3322,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-26T13:06:39.685Z"
+      "loggedAt": "2026-12-26T19:05:25.990Z"
     },
     {
       "slateDate": "2026-12-28",
@@ -3334,7 +3341,7 @@
       "method": "sum",
       "combinedBoost": 1.9,
       "appliedBoost": 1.9,
-      "loggedAt": "2026-12-26T13:06:39.685Z",
+      "loggedAt": "2026-12-26T19:05:25.990Z",
       "actualStat": 17
     },
     {
@@ -3354,7 +3361,7 @@
       "method": "sum",
       "combinedBoost": 1.2,
       "appliedBoost": 1.2,
-      "loggedAt": "2026-12-26T13:06:39.685Z",
+      "loggedAt": "2026-12-26T19:05:25.990Z",
       "actualStat": 16
     },
     {
@@ -3374,7 +3381,7 @@
       "method": "sum",
       "combinedBoost": 1.5,
       "appliedBoost": 1.5,
-      "loggedAt": "2026-12-26T13:06:39.685Z",
+      "loggedAt": "2026-12-26T19:05:25.991Z",
       "actualStat": 10
     },
     {
@@ -3394,7 +3401,7 @@
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-12-26T13:06:39.686Z",
+      "loggedAt": "2026-12-26T19:05:25.991Z",
       "actualStat": 6
     },
     {
@@ -3493,6 +3500,66 @@
       "appliedBoost": 1.5,
       "loggedAt": "2026-12-26T13:06:49.994Z",
       "actualStat": 9
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "5238230",
+      "playerName": "Tre Johnson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6583",
+          "playerName": "Anthony Davis",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-12-26T19:05:23.659Z",
+      "actualStat": 3
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "5104155",
+      "playerName": "Bilal Coulibaly",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6583",
+          "playerName": "Anthony Davis",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-26T19:05:23.659Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-28",
+      "playerId": "5060701",
+      "playerName": "Christian Anderson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3135045",
+          "playerName": "Grayson Allen",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 1.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-26T19:05:25.988Z",
+      "actualStat": 7
     }
   ]
 }

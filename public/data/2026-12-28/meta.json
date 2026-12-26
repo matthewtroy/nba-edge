@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T13:07:33.338Z",
+  "lastUpdated": "2026-12-26T19:06:05.713Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,15 @@
   "slateSize": 12,
   "smallSlate": false,
   "injuryImpactLog": [
+    "Jase Richardson (Orlando Magic): injured player not meaningful rotation",
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 252,
-  "modelSanityFailures": 71,
-  "formGuardExcludedCount": 920,
+  "q1ExclusionLog": [
+    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%"
+  ],
+  "modelSanityChecked": 253,
+  "modelSanityFailures": 73,
+  "formGuardExcludedCount": 927,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -29,24 +33,24 @@
   },
   "slateTipDate": "2026-12-28",
   "whatChanged": [
-    "Rui Hachimura out → Nikola Jokic +4.1 pts",
-    "DeMar DeRozan out → Nikola Jokic +4.1 pts",
-    "Darius Garland out → Brandon Ingram +3.5 pts"
+    "Spencer Jones out → Derrick Jones Jr. +7.0 pts",
+    "Coby White out → Brandon Miller +4.9 pts",
+    "Grayson Allen out → Brandon Miller +4.9 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00AM.pdf",
-    "reportTime": "2026-12-26T13:00:00.000Z",
-    "rowsParsed": 83,
-    "rowsMatchedToSlate": 55
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_02_00PM.pdf",
+    "reportTime": "2026-12-26T19:00:00.000Z",
+    "rowsParsed": 85,
+    "rowsMatchedToSlate": 57
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 885,
+      "total": 897,
       "priced": 0
     },
     "reb": {
-      "total": 650,
+      "total": 656,
       "priced": 0
     },
     "3pm": {
@@ -54,29 +58,29 @@
       "priced": 0
     },
     "ast": {
-      "total": 463,
-      "priced": 0
-    },
-    "dd": {
-      "total": 73,
-      "priced": 0
-    },
-    "td": {
-      "total": 10,
+      "total": 460,
       "priced": 0
     },
     "q1pts": {
-      "total": 34,
+      "total": 25,
+      "priced": 0
+    },
+    "dd": {
+      "total": 72,
+      "priced": 0
+    },
+    "td": {
+      "total": 11,
       "priced": 0
     },
     "q1reb": {
-      "total": 20,
+      "total": 21,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T13:07:33.625Z",
+    "ranAt": "2026-12-26T19:06:06.011Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -98,7 +102,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=9.6, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=8.6, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
