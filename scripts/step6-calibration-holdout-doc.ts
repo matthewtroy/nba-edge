@@ -1,49 +1,55 @@
 /**
- * Offline: fit settled-leg calibration on pre-holdout slates; report holdout hit rates.
- * Reads settled legs from origin/data only (no Odds API).
+ * Fit settled-leg calibration on slates before 2026-12-15 using the full pick-derived pool
+ * (public/data picks + game-log-cache on origin/data). No Odds API. Does not write public/data on main.
  */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { fromDataBranch } from "../lib/model-calibration-offline.js";
-import { readSettledLegsJsonl } from "../lib/settled-legs-store.js";
-import type { SettledLegRecord } from "../lib/settled-leg-record.js";
 import {
   evaluateSettledCalibrationHoldout,
   formatCalibrationHoldoutTable,
 } from "../lib/settled-leg-calibration-holdout.js";
+import { loadSettledLegsForCalibration } from "../lib/settled-legs-load-calibration.js";
+import { distinctSettledSlateDates } from "../lib/settled-leg-calibration.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STORE =
   "/cursor/stores/bc-f3b3ce37-9818-4106-8d90-a19aab7a539d";
 
-function readSettledFromDataBranch(): SettledLegRecord[] {
-  const months = ["2026-11.jsonl", "2026-12.jsonl"];
-  const out: SettledLegRecord[] = [];
-  for (const m of months) {
-    const raw = fromDataBranch(`public/data/settled-legs/${m}`);
-    const tmp = path.join(ROOT, ".tmp-settled-" + m);
-    fs.writeFileSync(tmp, raw);
-    out.push(...readSettledLegsJsonl(tmp));
-    fs.unlinkSync(tmp);
-  }
-  return out;
-}
-
 function main() {
-  const legs = readSettledFromDataBranch();
+  const { legs, slateDates, storedLegCount, holdoutExtensionCount } =
+    loadSettledLegsForCalibration(ROOT);
+  const preHoldout = legs.filter(
+    (l) => l.slateDate < "2026-12-15" && l.result !== "void"
+  );
+  const fitSlates = distinctSettledSlateDates(preHoldout);
   const { holdoutFirst, fitFile, rows } = evaluateSettledCalibrationHoldout(legs);
   const table = formatCalibrationHoldoutTable(rows);
+  const holdoutGroups = rows.filter((r) => r.split === "holdout");
   const doc = [
-    "# Step 6 — settled-leg calibration holdout",
+    "# Step 6 — settled-leg calibration holdout (full pick-derived pool)",
     "",
-    `Holdout slates: **${holdoutFirst}** and later (fit on earlier only).`,
+    `Stored settled-legs **${storedLegCount}** through 2026-12-12` +
+      (holdoutExtensionCount
+        ? ` · holdout extension **${holdoutExtensionCount}** (slates ≥ 2026-12-15) · **${legs.length}** total`
+        : ` · **${legs.length}** total (no holdout slates on data branch)`) +
+      `.`,
     "",
-    `Fit pool: ${fitFile.legCount} legs · ${fitFile.slateDateCount ?? "?"} slate dates · cells ${fitFile.cells.length}${fitFile.disabledReason ? ` · **${fitFile.disabledReason}**` : ""}`,
+    `**Fit pool:** ${preHoldout.length} legs · **${fitSlates}** slate dates (all before ${holdoutFirst}).`,
+    `**Holdout:** slates **${holdoutFirst}** and later.`,
+    "",
+    fitFile.disabledReason
+      ? `**Calibration fit:** noop — ${fitFile.disabledReason}`
+      : `**Calibration fit:** **${fitFile.cells.length}** cells · ${fitFile.legCount} legs in fit · publish \`calibration-latest.json\` on **data** branch only (run \`scripts/backfill-settled-legs.ts\` there).`,
     "",
     table,
     "",
-    "Groups: `pts_angle` (points injury-angle legs), `reb_near_line` (rebounds at or below season line), `rung_2plus` (2+ rungs above line). Holdout **Gap (cal)** uses `applySettledLegCellCalibration` from the fit file — not tuned on holdout.",
+    "### Holdout after cell calibration (not tuned on holdout)",
+    "",
+    ...holdoutGroups.map(
+      (r) =>
+        `- **${r.group}** n=${r.n} hit ${(r.hitRate * 100).toFixed(1)}% · model ${(r.meanModelP * 100).toFixed(1)}% (gap ${r.gapModelPp >= 0 ? "+" : ""}${r.gapModelPp.toFixed(1)} pp) · calibrated ${(r.meanCalibratedP * 100).toFixed(1)}% (gap ${r.gapCalibratedPp >= 0 ? "+" : ""}${r.gapCalibratedPp.toFixed(1)} pp)`
+    ),
     "",
   ].join("\n");
   const internalDir = path.join(STORE, "internal");
