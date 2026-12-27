@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T21:02:34.813Z",
+  "lastUpdated": "2026-12-27T21:33:02.305Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -27,12 +27,12 @@
     "401910206": "Prices from 7:10 pm"
   },
   "slateTipDate": "2026-12-28",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_00PM.pdf",
-    "reportTime": "2026-12-27T21:00:00.000Z",
-    "rowsParsed": 120,
-    "rowsMatchedToSlate": 105
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_30PM.pdf",
+    "reportTime": "2026-12-27T21:30:00.000Z",
+    "rowsParsed": 131,
+    "rowsMatchedToSlate": 111
   },
   "pricedLegCounts": {
     "pts": {
@@ -74,9 +74,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-27T21:03:28.153Z",
-    "passCount": 3,
-    "failCount": 5,
+    "ranAt": "2026-12-27T21:34:02.576Z",
+    "passCount": 2,
+    "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -87,8 +87,8 @@
         "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+4.8 fc=35"
       },
       "lac_beal": {
-        "pass": true,
-        "why": "LAC rotation (Brandon Ingram) Beal out baked-in: |Δ|=1.9 < 2 min"
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Brandon Ingram Δ=-29.2"
       },
       "nyk_hart": {
         "pass": false,
