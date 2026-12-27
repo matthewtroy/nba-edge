@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { buildAngleFirstContext } from "../lib/angle-first-official";
 import { buildMultis } from "../lib/multis";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg, PlayerGameLog } from "../lib/types";
@@ -79,6 +80,7 @@ describe("Main Play rung gates — 2026-12-07", () => {
     ],
     withoutSampleGames: 4,
     projectedMinutes: 27,
+    seasonAvg: { pts: 20, reb: 3, ast: 5 },
     bookiePrices: { Sportsbet: 3.32, Ladbrokes: 3.25, Neds: 3.25 },
     bestPrice: 3.25,
     bestBookie: "Ladbrokes",
@@ -102,6 +104,7 @@ describe("Main Play rung gates — 2026-12-07", () => {
       },
     ],
     withoutSampleGames: 19,
+    seasonAvg: { pts: 12, reb: 3, ast: 4 },
     bookiePrices: { Ladbrokes: 3.25 },
     bestPrice: 3.25,
     bestBookie: "Ladbrokes",
@@ -158,8 +161,37 @@ describe("Main Play rung gates — 2026-12-07", () => {
       bestPrice: 2.2,
       bestBookie: "Ladbrokes",
     });
-    const picks = [hyland, ayo, peterson, sharp];
-    const { bets } = buildMultis(picks, 7);
+    const picks = [hyland, peterson, sharp];
+    const injuries = [
+      {
+        playerId: "lamelo-ball",
+        playerName: "LaMelo Ball",
+        status: "Out",
+        team: "Minnesota Timberwolves",
+      },
+      {
+        playerId: "ant-edwards",
+        playerName: "Anthony Edwards",
+        status: "Out",
+        team: "Minnesota Timberwolves",
+      },
+      {
+        playerId: "svi-mykhailiuk",
+        playerName: "Svi Mykhailiuk",
+        status: "Out",
+        team: "Utah Jazz",
+      },
+      {
+        playerId: "steven-adams",
+        playerName: "Steven Adams",
+        status: "Out",
+        team: "Houston Rockets",
+      },
+    ] as import("../lib/types").InjuryEntry[];
+    // qualifiesMainPlaySlateLeg pool filter: points legs need a high-usage teammate Out on the card context.
+    const angleCtx = buildAngleFirstContext({ picks, injuries });
+    const { bets } = buildMultis(picks, 7, 300, undefined, [], undefined, [], angleCtx);
+    expect(passesBuilderRungGates(ayo, "Ladbrokes", {})).toBe(false);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
     const legs = main!.legs.map((id) => picks.find((p) => p.id === id)!);

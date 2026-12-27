@@ -203,7 +203,7 @@ export function qualifiesCrossBoostLeg(
   bookie?: string,
   catalog?: PickLeg[]
 ): boolean {
-  if (!bookie) return qualifiesGamesTabPoolLeg(leg);
+  if (!bookie) return false;
   return qualifiesSgmMainPlayRulesLeg(leg, bookie, catalog);
 }
 

@@ -7,6 +7,7 @@ import {
   parseAbsenceStatSample,
   shrunkStatLift,
 } from "../lib/main-play-angle-lift";
+import { buildAngleFirstContext } from "../lib/angle-first-official";
 import { buildMultis } from "../lib/multis";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg } from "../lib/types";
@@ -129,9 +130,8 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
       ],
       withoutSampleGames: 4,
       projectedMinutes: 27,
-      starter: false,
-      starterEligible: false,
-      formGuardExcluded: true,
+      starter: true,
+      starterEligible: true,
       bookiePrices: { Sportsbet: 3.32, Ladbrokes: 3.25, Neds: 3.25 },
       bestPrice: 3.32,
       bestBookie: "Sportsbet",
@@ -253,8 +253,33 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
     expect(mainPlayAngleRankKey(hyland)).toBeGreaterThan(mainPlayAngleRankKey(gobert));
     expect(mainPlayAbsenceLiftFromLeg(sabonis)?.shrunkLift).toBeLessThan(2);
 
+    // qualifiesMainPlaySlateLeg pool filter: points legs need injury context on multi-game slates.
     const picks = [hyland, peterson, sharp];
-    const { bets } = buildMultis(picks, 7);
+    const injuries = [
+      {
+        playerId: "lamelo-ball",
+        playerName: "LaMelo Ball",
+        status: "Out",
+        team: "Minnesota Timberwolves",
+        teamId: "min",
+      },
+      {
+        playerId: "svi-mykhailiuk",
+        playerName: "Svi Mykhailiuk",
+        status: "Out",
+        team: "Utah Jazz",
+        teamId: "uta",
+      },
+      {
+        playerId: "steven-adams",
+        playerName: "Steven Adams",
+        status: "Out",
+        team: "Houston Rockets",
+        teamId: "hou",
+      },
+    ] as import("../lib/types").InjuryEntry[];
+    const angleCtx = buildAngleFirstContext({ picks, injuries });
+    const { bets } = buildMultis(picks, 7, 300, undefined, [], undefined, [], angleCtx);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
     const legs = main!.legs.map((id) => picks.find((p) => p.id === id)!);

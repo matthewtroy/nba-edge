@@ -10,7 +10,6 @@ import { legMeetsBookieEdge, asBookieLeg } from "./bookie-edge-pool.js";
 import {
   isSgmMainLine,
   qualifiesCrossBoostLeg,
-  qualifiesGamesTabPoolLeg,
 } from "./main-play-eligibility.js";
 import { legPassesNearLineCardRungLimit } from "./playbook/near-line-card-rung-limits.js";
 import { passesFormGuard } from "./form-guard.js";
@@ -163,7 +162,7 @@ export function qualifiesGamesTabStructure(
       rules.minLegPrice
     );
   }
-  return qualifiesGamesTabPoolLeg(leg, bookie);
+  return qualifiesCrossBoostLeg(leg, bookie);
 }
 
 export function qualifiesGamesTabSgmLeg(
