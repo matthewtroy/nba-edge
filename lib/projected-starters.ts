@@ -193,7 +193,18 @@ export function projectTeamStarters(input: {
   const box = latestBoxscoreStarters(input.players);
   const latestPlayed = teamLatestPlayedGameDate(input.players);
   const boxDay = box?.date?.slice(0, 10) ?? "";
-  if (box && latestPlayed && boxDay && boxDay < latestPlayed) {
+  const latestDay = latestPlayed?.slice(0, 10) ?? "";
+  const latestDayHasExplicitBench =
+    latestDay &&
+    input.players.some((p) =>
+      p.logs.some(
+        (g) =>
+          g.minutes >= 1 &&
+          (g.date ?? "").slice(0, 10) === latestDay &&
+          g.started === false
+      )
+    );
+  if (box && latestDay && boxDay && boxDay < latestDay && latestDayHasExplicitBench) {
     return { teamId: input.teamId, playerIds: [], source: "unknown" };
   }
   if (!box) {

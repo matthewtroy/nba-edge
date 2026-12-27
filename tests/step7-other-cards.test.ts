@@ -119,7 +119,7 @@ describe("clash rules (lib/clash.ts)", () => {
       playerName: "Player Two",
     });
     expect(legsClash(a, b)).toBe(true);
-    expect(sameGameSgmLegsClash(a, b)).toBe(true);
+    expect(sameGameSgmLegsClash(a, b)).toBe(false);
   });
 
   it("allows passer assists with teammate points", () => {

@@ -18,6 +18,7 @@ import {
 } from "./games-sgm-style.js";
 import { GAMES_SGM_PRESETS } from "./games-sgm-presets.js";
 import { formatLegCardLine } from "./leg-card-odds.js";
+import { qualifiesGamesTabPoolLeg } from "./main-play-eligibility.js";
 import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
 import { resolveMultiFeedQuote } from "./multi-combined.js";
 
@@ -72,7 +73,7 @@ export function gameSgmBlocks(
 
   return slate.map((game) => {
     const sgmLegs = picks
-      .filter((l) => l.gameId === game.id && qualifiesCrossBoostLeg(l))
+      .filter((l) => l.gameId === game.id && qualifiesGamesTabPoolLeg(l))
       .sort((a, b) => b.probability - a.probability);
     const crossGameLegs = [...crossIds]
       .map((id) => picksById.get(id))

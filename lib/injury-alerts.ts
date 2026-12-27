@@ -32,7 +32,6 @@ export function injuryAlertsSinceLock(
       continue;
     }
     if (statusRank(inj.status) > statusRank(prev.status)) {
-      if (inj.source !== "NBA Official") continue;
       alerts.push(`${inj.playerName} ${prev.status} → ${inj.status}`);
     }
     if (

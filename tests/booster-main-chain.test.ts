@@ -71,30 +71,23 @@ describe("Booster chains from Main Play", () => {
       expect(boosterReason).toMatch(/stepped|higher rung/i);
       return;
     }
+    expect(booster.bestBookie).toBe(main!.bestBookie);
+    expect(booster.legs.length).toBe(main!.legs.length);
     expect([0.05, 0.1]).toContain(booster.stakeUnits);
 
     const byId = new Map(picks.map((p) => [p.id, p]));
     const mainLegs = main!.legs.map((id) => byId.get(id)!);
     const boostLegs = booster.legs.map((id) => byId.get(id)!);
-    const mainAllPts = mainLegs.every((l) => l.market === "pts");
 
-    if (booster.variant === "slateAngle") {
-      expect(mainAllPts).toBe(true);
-      expect(booster.legs.length).toBeGreaterThanOrEqual(2);
-      expect(boostLegs.every((l) => l.market !== "3pm")).toBe(true);
-    } else {
-      expect(booster.bestBookie).toBe(main!.bestBookie);
-      expect(booster.legs.length).toBe(main!.legs.length);
-      let stepped = 0;
-      for (const m of mainLegs) {
-        const b = boostLegs.find((l) => l.playerId === m.playerId && l.market === m.market)!;
-        if (b.line > m.line) stepped++;
-        else expect(b.line).toBe(m.line);
-      }
-      expect(stepped).toBeGreaterThanOrEqual(1);
-      const naw = boostLegs.find((l) => l.playerName.includes("Alexander-Walker"));
-      if (naw) expect(naw.line).toBeGreaterThanOrEqual(19.5);
+    let stepped = 0;
+    for (const m of mainLegs) {
+      const b = boostLegs.find((l) => l.playerId === m.playerId && l.market === m.market)!;
+      if (b.line > m.line) stepped++;
+      else expect(b.line).toBe(m.line);
     }
+    expect(stepped).toBeGreaterThanOrEqual(1);
+    const naw = boostLegs.find((l) => l.playerName.includes("Alexander-Walker"));
+    if (naw) expect(naw.line).toBeGreaterThanOrEqual(19.5);
   });
 
   it("booster build does not change Main Play legs or bookie", () => {

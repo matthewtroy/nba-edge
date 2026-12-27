@@ -26,7 +26,7 @@ import {
   sortValueSgmComboPool,
   type GamesSgmStyle,
 } from "./games-sgm-style.js";
-import { qualifiesCrossBoostLeg } from "./main-play-eligibility.js";
+import { qualifiesGamesTabPoolLeg } from "./main-play-eligibility.js";
 import { bestEdgeMultiQuote } from "./best-multi-bookie.js";
 
 export const MIN_GAME_SGM_LEG_PRICE = GAMES_TAB_MIN_LEG_PRICE;
@@ -112,7 +112,7 @@ export function pickGameSgmLegsWithReason(
       if (l.gameId !== gameId) return false;
       if (rules.roughie) return qualifiesGamesTabStructure(l, "", true);
       if (rules.style === "value") return qualifiesValueSgmGamePoolLeg(l);
-      return qualifiesCrossBoostLeg(l);
+      return qualifiesGamesTabPoolLeg(l);
     })
     .sort((a, b) => b.probability - a.probability);
 

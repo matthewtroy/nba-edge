@@ -109,7 +109,7 @@ const FAIL_COPY: Record<LongshotFailCode, string> = {
   l10: "no angle leg hit this rung at least twice in the last 10",
   fair: "no leg priced above corrected fair",
   price_band: `no leg in the $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} band`,
-  edge: `none with ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ edge over corrected fair`,
+  edge: `none with ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ calibrated edge over corrected fair`,
 };
 
 /** User-facing reason when no longshot is published. */

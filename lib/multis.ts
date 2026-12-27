@@ -647,7 +647,17 @@ export function buildMultis(
         .map((l) => `${l.playerName} ${bookieMarketLabel(l.market, l.line)}`)
         .join(", ");
       const detail = formatGateRejectionSummary(rejections) || "rule gate";
-      pushDrop(sample, `Gate: ${detail} (legs: ${legSummary})`);
+      const longshotSummary =
+        type === "longshot"
+          ? summarizeLongshotNotBuilt(
+              [...picksById.values()],
+              slateGames
+            )
+          : null;
+      pushDrop(
+        sample,
+        longshotSummary ?? `Gate: ${detail} (legs: ${legSummary})`
+      );
     }
     return null;
   };
@@ -1640,7 +1650,6 @@ function pickBoosterAtBookie(
       const stepped = steppedFlags.filter(Boolean).length;
       if (stepped < minStepped) return;
       if (multiHasClash(chosen)) return;
-      if (!boosterComboAllowed(chosen)) return;
       const totalProbe = comboProduct(chosen, bookie);
       if (totalProbe > BOOSTER_COMBINED_MAX + 1e-9) return;
       if (!boosterLegsMeetEdge(chosen, bookie, contingentIndex)) return;
@@ -1718,6 +1727,7 @@ function buildBoosterSlateAngleFallback(
     const dfs = (start: number, chosen: PickLeg[]) => {
       if (chosen.length === target) {
         if (multiHasClash(chosen)) return;
+        if (!boosterComboAllowed(chosen)) return;
         if (
           chosen.some((leg, i) =>
             chosen.some((other, j) => j > i && sameGameLegsCompete(leg, other))
