@@ -45,7 +45,9 @@ describe("competing teammate reb legs (2026-12-14)", () => {
   });
 
   it("SGM subset search never returns both competing rebounders", () => {
-    const pool = [hart, mara, rebLeg("other-reb-8", "guy", "Wing Reb", 8, 4)];
+    const ast = rebLeg("wing-ast-5", "guy", "Wing Ast", 5, 4);
+    ast.market = "ast";
+    const pool = [hart, mara, ast];
     const chosen = pickSameGameLegSubsetResolved(pool, 2, 3, 1.3);
     expect(chosen).not.toBeNull();
     const ids = chosen!.map((l) => l.playerId);

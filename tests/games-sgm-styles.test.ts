@@ -34,24 +34,28 @@ function leg(
   id: string,
   price: number,
   p: number,
-  tags: string[] = []
+  tags: string[] = [],
+  market: PickLeg["market"] = "pts",
+  line = 15,
+  playerId = id,
+  team = "BOS"
 ): PickLeg {
   const fair = 1 / p;
   return {
     id,
     gameId: "g1",
-    playerId: id,
+    playerId,
     playerName: id,
-    market: "pts",
-    line: 15,
+    market,
+    line,
     probability: p,
     fairPrice: fair,
     takeAt: fair * 1.08,
     starterEligible: true,
     starter: true,
     tags,
-    team: "BOS",
-    opponent: "BKN",
+    team,
+    opponent: team === "BOS" ? "BKN" : "BOS",
     headshotUrl: "",
     reasons: [{ type: "form", text: "7/10 at this line" }],
     recentTenVsLine: Array(10).fill("hit"),
@@ -86,10 +90,11 @@ describe("Games SGM styles", () => {
   });
 
   it("Value style combo respects under-$2 cap", () => {
+    // Step 7: legsClash blocks cross-team reb vs opp pts/ast in same-game SGM.
     const pool = [
-      leg("a", 1.55, 0.74, ["High probability"]),
-      leg("b", 2.25, 0.62, ["Value"]),
-      leg("c", 2.3, 0.61, ["Value"]),
+      leg("a", 1.55, 0.74, ["High probability"], "pts", 15, "pa"),
+      leg("b", 2.25, 0.62, ["Value"], "reb", 6, "pb"),
+      leg("c", 2.3, 0.61, ["Value"], "ast", 5, "pc"),
     ];
     pool[1].fairPrice = 1.95;
     pool[1].takeAt = 2.1;
@@ -108,9 +113,9 @@ describe("Games SGM styles", () => {
 
   it("freeze and settle carry style separately", () => {
     const picks = [
-      leg("a", 1.55, 0.74, ["High probability"]),
-      leg("b", 1.6, 0.73, ["High probability"]),
-      leg("c", 2.05, 0.66, ["Value"]),
+      leg("a", 1.55, 0.74, ["High probability"], "pts", 15, "pa"),
+      leg("b", 1.6, 0.73, ["High probability"], "reb", 6, "pb"),
+      leg("c", 2.05, 0.66, ["Value"], "ast", 5, "pc"),
     ];
     picks[2].fairPrice = 1.85;
     picks[2].takeAt = 2;

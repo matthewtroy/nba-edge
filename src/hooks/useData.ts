@@ -227,7 +227,7 @@ export function useData(
           slateRows: SlateGame[],
           injuryRows: InjuryEntry[],
           metaRow: MetaJson & { whatChanged?: string[] },
-          officialCard: OfficialCardFile | null
+          official: OfficialCardFile | null
         ): InjuryEntry[] => {
           let injuriesOut = dedupeInjurySlateRows(
             mergeInjuriesReportTime(attachInjuriesToSlate(injuryRows, slateRows))
@@ -235,7 +235,7 @@ export function useData(
           const prev = lastBundleRef.current;
           const atTipSeed = metaRow.injuriesAtTip?.length
             ? metaRow.injuriesAtTip
-            : officialCard?.injuries;
+            : official?.injuries;
           const injuryHistory =
             prev && prev.date === date
               ? [...prev.injuries, ...injuryRows]

@@ -24,16 +24,19 @@ const leg = (
   id: string,
   price: number,
   p = 0.65,
-    reasons: PickLeg["reasons"] = [{ type: "form", text: "7/10 at this line" }],
-    hits: ("hit" | "miss")[] = Array(10).fill("hit")
+  reasons: PickLeg["reasons"] = [{ type: "form", text: "7/10 at this line" }],
+  hits: ("hit" | "miss")[] = Array(10).fill("hit"),
+  market: PickLeg["market"] = "pts",
+  line = 15,
+  playerId = id
 ): PickLeg =>
   ({
     id,
     gameId: "g1",
-    playerId: id,
+    playerId,
     playerName: id,
-    market: "pts",
-    line: 15,
+    market,
+    line,
     probability: p,
     fairPrice: 1 / p,
     takeAt: (1 / p) * 0.95,
@@ -116,11 +119,11 @@ describe("Games tab Roughie rules", () => {
 
   it("picks mixed combo with at most two roughie legs", () => {
     const pool = [
-      leg("r1", 3.5),
-      leg("r2", 4.2),
-      leg("r3", 2.9),
-      leg("n1", 1.6),
-      leg("n2", 1.45),
+      leg("r1", 3.5, 0.65, undefined, undefined, "pts", 15, "p1"),
+      leg("r2", 4.2, 0.65, undefined, undefined, "reb", 6, "p2"),
+      leg("r3", 2.9, 0.65, undefined, undefined, "ast", 5, "p3"),
+      leg("n1", 1.6, 0.65, undefined, undefined, "pts", 10, "p4"),
+      leg("n2", 1.45, 0.65, undefined, undefined, "reb", 5, "p5"),
     ];
     const combo = pickBestGamesTabSgmCombo(
       pool,

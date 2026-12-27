@@ -2,18 +2,6 @@ import type { PickLeg } from "./types.js";
 import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import { qualifiesMainPlayEvValueFill } from "./main-play-ev-value-fill.js";
 import { cappedStarterProductionOk } from "./capped-starter-minutes.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
-
-const PREF_REB_ANGLE_PLAYS = new Set(["R1", "R2", "R4"]);
-
-function preferenceRebAngle(leg: PickLeg): boolean {
-  if (isQualifyingMainPlayAngleLeg(leg)) return leg.market === "reb";
-  if (leg.market !== "reb") return false;
-  const play = playbookPlayFromLeg(leg);
-  if (!play || !PREF_REB_ANGLE_PLAYS.has(play)) return false;
-  if (Number(leg.signals?.context?.angleStrength ?? 0) > 0) return true;
-  return (leg.reasons ?? []).some((r) => r.type === "injury");
-}
 
 export const MAIN_PLAY_STARTER_MINUTES = 28;
 
@@ -24,7 +12,7 @@ export function mainPlayPreferenceTier(leg: PickLeg, bookie?: string): number {
     leg.starterEligible === true &&
     (mins >= MAIN_PLAY_STARTER_MINUTES || cappedStarterProductionOk(leg));
   const angle = isQualifyingMainPlayAngleLeg(leg);
-  const rebAngle = preferenceRebAngle(leg);
+  const rebAngle = angle && leg.market === "reb";
   const astAngle = angle && leg.market === "ast";
   if (rebAngle && starterStar) return 50;
   if (astAngle && starterStar) return 45;

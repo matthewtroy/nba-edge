@@ -1,21 +1,12 @@
 import type { InjuryEntry, PickLeg } from "./types.js";
-import {
-  isMainPlayValueFillLeg,
-  isQualifyingMainPlayAngleLeg,
-} from "./main-play-angle-lift.js";
-import { qualifiesMainPlayEvValueFill } from "./main-play-ev-value-fill.js";
-import { playbookPlayFromLeg } from "./playbook/apply.js";
+import { isQualifyingMainPlayAngleLeg } from "./main-play-angle-lift.js";
 import {
   mainPlayAbsenceException,
   mainPlayStructuralOk,
 } from "./main-play-eligibility.js";
 import { legPriceAtBookie } from "./single-bookie.js";
 import { isOutOrDoubtful } from "./injury-match.js";
-import {
-  PLAYBOOK_OFFICIAL_PRICE_MAX,
-  qualifiesPlaybookMainStarterSlot,
-} from "./playbook-official-eligibility.js";
-import { legHasNegativeRoleRisk } from "./role-risk.js";
+import { PLAYBOOK_OFFICIAL_PRICE_MAX } from "./playbook-official-eligibility.js";
 
 export const MAIN_PLAY_SLATE_LEG_MIN = 1.5;
 export const MAIN_PLAY_SLATE_FILL_MAX = 4;
@@ -27,28 +18,15 @@ export type MainPlaySlateContext = {
   slateSize: number;
 };
 
-const SLATE_REB_ANGLE_PLAYS = new Set(["R1", "R2", "R4"]);
-
-function mainPlaySlateRebAngle(leg: PickLeg): boolean {
-  if (isQualifyingMainPlayAngleLeg(leg)) return true;
-  if (leg.market !== "reb") return false;
-  const play = playbookPlayFromLeg(leg);
-  if (!play || !SLATE_REB_ANGLE_PLAYS.has(play)) return false;
-  const strength = Number(leg.signals?.context?.angleStrength ?? 0);
-  if (strength > 0) return true;
-  return (leg.reasons ?? []).some((r) => r.type === "injury");
-}
-
 export function mainPlaySlateRank(leg: PickLeg): number {
   const angle = isQualifyingMainPlayAngleLeg(leg);
-  const rebAngle = mainPlaySlateRebAngle(leg);
   const starter =
     leg.starter === true &&
     leg.starterEligible === true &&
     leg.market !== "3pm";
-  if (rebAngle && leg.market === "reb" && starter) return 50;
+  if (angle && leg.market === "reb" && starter) return 50;
   if (angle && leg.market === "ast" && starter) return 45;
-  if (rebAngle && leg.market === "reb") return 40;
+  if (angle && leg.market === "reb") return 40;
   if (leg.market === "reb" && starter) return 28;
   if (angle && leg.market === "ast") return 26;
   if (leg.market === "reb") return 22;
@@ -96,37 +74,17 @@ export function qualifiesMainPlaySlateLeg(
   bookie: string,
   ctx: MainPlaySlateContext
 ): boolean {
+  if (!mainPlayStructuralOk(leg)) return false;
   if (leg.market === "3pm") return false;
-  const angle = isQualifyingMainPlayAngleLeg(leg);
-  const valueFill =
-    !angle &&
-    (qualifiesMainPlayEvValueFill(leg, bookie) || isMainPlayValueFillLeg(leg));
-  if (angle) {
-    if (!qualifiesPlaybookMainStarterSlot(leg)) return false;
-    if (leg.tags.includes("Check news")) return false;
-    if (legHasNegativeRoleRisk(leg)) return false;
-    if (leg.questionableUsageBlocked === true) return false;
-  } else if (valueFill) {
-    if (
-      !mainPlayStructuralOk(leg) &&
-      !qualifiesPlaybookMainStarterSlot(leg) &&
-      !mainPlayAbsenceException(leg)
-    ) {
-      return false;
-    }
-  } else {
-    if (!mainPlayStructuralOk(leg)) return false;
-    const starterOk =
-      (leg.starter === true && leg.starterEligible === true) ||
-      mainPlayAbsenceException(leg);
-    if (!starterOk) return false;
-  }
+  const starterOk =
+    (leg.starter === true && leg.starterEligible === true) || mainPlayAbsenceException(leg);
+  if (!starterOk) return false;
   const price = legPriceAtBookie(leg, bookie);
   if (price == null || price + 1e-9 < MAIN_PLAY_SLATE_LEG_MIN) return false;
-  if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9 && !angle) {
+  if (price > PLAYBOOK_OFFICIAL_PRICE_MAX + 1e-9 && !isQualifyingMainPlayAngleLeg(leg)) {
     return false;
   }
-  if (!angle && !valueFill && !qualifiesMainPlayPointsLeg(leg, ctx)) return false;
+  if (!qualifiesMainPlayPointsLeg(leg, ctx)) return false;
   return true;
 }
 

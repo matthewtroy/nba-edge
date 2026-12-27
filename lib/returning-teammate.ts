@@ -42,7 +42,7 @@ export interface PlayerReturnContext {
   returningPlayedGameIds: Set<string>[];
 }
 
-const NEGATIVE_BACK = /back:\s*fewer .+ expected/i;
+const NEGATIVE_BACK = /back(?: \(\d+ games missed\))?:\s*fewer .+ expected/i;
 
 function gamesThisSeason(logs: PlayerGameLog[]): number {
   return logsForModelRates(logs).length;
@@ -153,9 +153,13 @@ function pushNegativeBack(
   playerId: string,
   lastName: string,
   detail = "shots/minutes",
-  _gamesMissed?: number
+  gamesMissed?: number
 ): void {
-  const line = `${lastName} back: fewer ${detail} expected`;
+  const miss =
+    gamesMissed != null && gamesMissed >= 3
+      ? ` (${gamesMissed} games missed)`
+      : "";
+  const line = `${lastName} back${miss}: fewer ${detail} expected`;
   const arr = map.get(playerId) ?? [];
   if (arr.length < 3 && !arr.some((r) => NEGATIVE_BACK.test(r))) arr.push(line);
   map.set(playerId, arr);

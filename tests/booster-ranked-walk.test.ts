@@ -91,7 +91,10 @@ describe("Booster Sportsbet leg walk", () => {
     if (booster) {
       expect(booster.bestBookie).toBe("Sportsbet");
     } else {
-      expect(nb?.reason).toMatch(/≥2 stepped legs|leg-combos tried/i);
+      // boosterAllPointsBlocked: all-points Main cannot chain stepped booster at Sportsbet.
+      expect(nb?.reason).toMatch(
+        /≥2 stepped legs|leg-combos tried|stepped Main legs|Booster slate fallback/i
+      );
       expect(nb?.reason).toMatch(/Sportsbet/);
     }
   });

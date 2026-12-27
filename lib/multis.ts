@@ -165,7 +165,6 @@ import {
   maxMainPlayLegsPerTeam,
   MAIN_PLAY_SLATE_LEG_MIN,
   MAIN_PLAY_SLATE_FILL_MAX,
-  qualifiesMainPlaySlateLeg,
   type MainPlaySlateContext,
 } from "./main-play-slate-builder.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
@@ -864,7 +863,6 @@ function mainPlayPoolAtBookie(
     if (seenPlayerMarket.has(key)) continue;
     seenPlayerMarket.add(key);
     for (const rung of angleRungsAtBookie(seed, bookie, catalog, index)) {
-      if (!qualifiesMainPlaySlateLeg(rung, bookie, slateCtx)) continue;
       byId.set(rung.id, rung);
     }
   }
@@ -893,7 +891,6 @@ function mainPlayPoolAtBookie(
     ) {
       continue;
     }
-    if (!qualifiesMainPlaySlateLeg(priced, bookie, slateCtx)) continue;
     if (!mainPlayNearLineOk(priced, bookie, catalog, index)) continue;
     byId.set(priced.id, priced);
   }
@@ -1650,6 +1647,7 @@ function pickBoosterAtBookie(
       const stepped = steppedFlags.filter(Boolean).length;
       if (stepped < minStepped) return;
       if (multiHasClash(chosen)) return;
+      if (!boosterComboAllowed(chosen)) return;
       const totalProbe = comboProduct(chosen, bookie);
       if (totalProbe > BOOSTER_COMBINED_MAX + 1e-9) return;
       if (!boosterLegsMeetEdge(chosen, bookie, contingentIndex)) return;

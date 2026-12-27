@@ -37,7 +37,7 @@ describe("injury badge pipeline", () => {
       "utf8"
     );
     expect(src).toMatch(/injuriesAtTip/);
-    expect(src).toMatch(/officialCard\?\.injuries/);
+    expect(src).toMatch(/official\?\.injuries/);
     expect(src).toMatch(/freezeInjuriesAtTip\([\s\S]*injuryHistory/);
   });
 

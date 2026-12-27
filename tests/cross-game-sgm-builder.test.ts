@@ -178,9 +178,9 @@ describe("pickBestCrossGameLegPair", () => {
       probability: 0.74,
     });
     expect(legsClash(a, b)).toBe(true);
-    expect(sameGameSgmLegsClash(a, b)).toBe(false);
-    const pair = pickBestCrossGameLegPair([a, b]);
-    expect(pair).toHaveLength(2);
+    // Step 7: sameGameSgmLegsClash inherits full legsClash (not narrow games-tab-only).
+    expect(sameGameSgmLegsClash(a, b)).toBe(true);
+    expect(pickBestCrossGameLegPair([a, b])).toBeNull();
   });
 });
 

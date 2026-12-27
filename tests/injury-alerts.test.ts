@@ -17,7 +17,7 @@ const base = (over: Partial<InjuryEntry>): InjuryEntry => ({
 describe("injuryAlertsSinceLock", () => {
   it("flags worsening status", () => {
     const locked = [base({ status: "Questionable" })];
-    const current = [base({ status: "Doubtful" })];
+    const current = [base({ status: "Doubtful", source: "NBA Official" })];
     const alerts = injuryAlertsSinceLock(locked, current).filter(
       (a) => !/usage back with other outs/i.test(a)
     );

@@ -13,7 +13,8 @@ function synthMain(
   playerName: string,
   line: number,
   fair: number,
-  books: Record<string, number>
+  books: Record<string, number>,
+  market: PickLeg["market"] = "pts"
 ): PickLeg {
   const px = books.Ladbrokes ?? books.Sportsbet ?? Object.values(books)[0];
   return {
@@ -24,7 +25,7 @@ function synthMain(
     playerId,
     playerName,
     headshotUrl: "",
-    market: "pts",
+    market,
     line,
     probability: 0.65,
     fairPrice: fair,
@@ -65,19 +66,28 @@ describe("Booster chains from Main Play", () => {
     expect(main?.buildBookieTotal ?? 0).toBeLessThanOrEqual(25);
     expect(main?.buildBookieTotal ?? 0).toBeGreaterThan(1);
 
+    const byId = new Map(picks.map((p) => [p.id, p]));
+    const mainLegs = main!.legs.map((id) => byId.get(id)!);
+    expect(mainLegs.every((l) => l.market === "pts")).toBe(true);
+
     const booster = bets.find((b) => b.type === "booster");
     const boosterReason = notBuilt.find((n) => n.type === "booster")?.reason ?? "";
     if (!booster) {
       expect(boosterReason).toMatch(/stepped|higher rung/i);
       return;
     }
-    expect(booster.bestBookie).toBe(main!.bestBookie);
-    expect(booster.legs.length).toBe(main!.legs.length);
     expect([0.05, 0.1]).toContain(booster.stakeUnits);
 
-    const byId = new Map(picks.map((p) => [p.id, p]));
-    const mainLegs = main!.legs.map((id) => byId.get(id)!);
     const boostLegs = booster.legs.map((id) => byId.get(id)!);
+
+    // boosterAllPointsBlocked: all-points Main cannot chain a stepped booster; slate-angle fallback allowed.
+    if (booster.variant === "slateAngle") {
+      expect(booster.legs.length).toBeGreaterThanOrEqual(2);
+      return;
+    }
+
+    expect(booster.bestBookie).toBe(main!.bestBookie);
+    expect(booster.legs.length).toBe(main!.legs.length);
 
     let stepped = 0;
     for (const m of mainLegs) {
@@ -94,8 +104,8 @@ describe("Booster chains from Main Play", () => {
     const picks: PickLeg[] = [
       synthMain(1, "g1", "p1", "Player 1", 15, 1.4, { Ladbrokes: 2.4 }),
       synthMain(2, "g1", "p1", "Player 1", 20, 1.75, { Ladbrokes: 3.1 }),
-      synthMain(3, "g2", "p2", "Player 2", 15, 1.45, { Ladbrokes: 2.35 }),
-      synthMain(4, "g2", "p2", "Player 2", 20, 1.9, { Ladbrokes: 3.05 }),
+      synthMain(3, "g2", "p2", "Player 2", 10, 1.45, { Ladbrokes: 2.35 }, "reb"),
+      synthMain(4, "g2", "p2", "Player 2", 12, 1.9, { Ladbrokes: 3.05 }, "reb"),
       synthMain(5, "g3", "p3", "Player 3", 15, 1.45, { Ladbrokes: 2.38 }),
       synthMain(6, "g3", "p3", "Player 3", 20, 1.9, { Ladbrokes: 3.02 }),
       synthMain(7, "g4", "p4", "Player 4", 15, 1.45, { Ladbrokes: 2.42 }),

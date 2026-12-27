@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { InjuryEntry, PickLeg } from "../lib/types.js";
+import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply.js";
 import {
   compareMainPlaySlateLegs,
   qualifiesMainPlayPointsLeg,
@@ -33,9 +34,14 @@ describe("main-play-slate-builder", () => {
       id: "a-reb",
       market: "reb",
       playerId: "p1",
-      tags: ["playbook:R2"],
-      signals: { context: { angleStrength: 0.8 } },
-      reasons: [{ type: "injury", text: "Teammate out" }],
+      tags: [`${PLAYBOOK_TAG_PREFIX}R2`],
+      reasons: [
+        {
+          type: "injury",
+          text: "With Partner out, Big averages 12.0 reb and 30 min over 4 games (season 6.0)",
+        },
+      ],
+      withoutSampleGames: 4,
     });
     const rebPlain = leg({ id: "b-reb", market: "reb", playerId: "p2" });
     expect(mainPlaySlateRank(rebAngle)).toBeGreaterThan(mainPlaySlateRank(rebPlain));

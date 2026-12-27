@@ -35,7 +35,7 @@ describe("injuryAlertsForCard", () => {
   it("only alerts for players on the card", () => {
     const locked = [base("on-card", "Probable")];
     const current = [
-      base("on-card", "Out"),
+      { ...base("on-card", "Out"), source: "NBA Official" as const },
       base("bench", "Out"),
     ];
     const alerts = injuryAlertsForCard(locked, current, new Set(["on-card"]));

@@ -50,11 +50,16 @@ describe("clash rules", () => {
 });
 
 describe("same-game SGM clash", () => {
-  it("allows two pts same team under narrow same-game SGM rules", () => {
+  it("blocks two pts same team (same rules as card multis)", () => {
     const a = leg({ id: "1", gameId: "g", team: "A", playerId: "p1", market: "pts" });
     const b = leg({ id: "2", gameId: "g", team: "A", playerId: "p2", market: "pts" });
-    expect(sameGameSgmLegsClash(a, b)).toBe(false);
-    expect(legsClash(a, b)).toBe(true);
+    expect(sameGameSgmLegsClash(a, b)).toBe(true);
+  });
+
+  it("blocks opposing reb vs ast on same-game SGM", () => {
+    const reb = leg({ id: "1", gameId: "g", team: "A", playerId: "p1", market: "reb" });
+    const ast = leg({ id: "2", gameId: "g", team: "B", playerId: "p2", market: "ast" });
+    expect(sameGameSgmLegsClash(reb, ast)).toBe(true);
   });
 
   it("blocks same player same market", () => {
