@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T06:20:49.198Z",
+  "lastUpdated": "2026-12-27T06:35:34.035Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -11,12 +11,11 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%",
-    "Luke Kornet q1reb 3+: last-10 Q1 0% vs model 28%"
+    "Adem Bona q1reb 1+: last-10 Q1 25% vs model 63%"
   ],
   "modelSanityChecked": 252,
-  "modelSanityFailures": 82,
-  "formGuardExcludedCount": 929,
+  "modelSanityFailures": 84,
+  "formGuardExcludedCount": 946,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -37,16 +36,16 @@
     "Shai Gilgeous-Alexander out → Aday Mara +4.2 pts",
     "Jaylin Williams out → Kenrich Williams +3.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15AM.pdf",
-    "reportTime": "2026-12-27T06:15:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_30AM.pdf",
+    "reportTime": "2026-12-27T06:30:00.000Z",
     "rowsParsed": 56,
     "rowsMatchedToSlate": 49
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 931,
+      "total": 944,
       "priced": 0
     },
     "reb": {
@@ -58,7 +57,7 @@
       "priced": 0
     },
     "ast": {
-      "total": 477,
+      "total": 478,
       "priced": 0
     },
     "dd": {
@@ -74,17 +73,17 @@
       "priced": 0
     },
     "q1pts": {
-      "total": 13,
+      "total": 17,
       "priced": 0
     },
     "q1reb": {
-      "total": 15,
+      "total": 16,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-27T06:20:49.493Z",
+    "ranAt": "2026-12-27T06:35:34.321Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -106,7 +105,7 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=1.4, angles=none"
+        "why": "Grimes want ROLE Δdown; got Δ=9.6, angles=ABSENCE"
       },
       "coward_edey_boozer": {
         "pass": false,
