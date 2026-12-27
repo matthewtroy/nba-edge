@@ -32,6 +32,26 @@ export function injuryBoostScaleForMarket(market: Market, repoRoot?: string): nu
   return injuryAngleBoostScale(market, settledLegCalibrationForModel(repoRoot));
 }
 
+function nearLineRebCalibrationBump(
+  modelP: number,
+  market: Market,
+  bucket: ReturnType<typeof rungBucketForLeg>,
+  file: CalibrationLatestFile | null
+): number {
+  if (market !== "reb" || bucket !== "<=0" || !file?.table?.length) return modelP;
+  const row = file.table.find(
+    (r) =>
+      r.market === "reb" &&
+      r.rungBucket === "<=0" &&
+      r.angle === "plain" &&
+      r.n >= 150 &&
+      r.gapPp > 0.5
+  );
+  if (!row) return modelP;
+  const bump = Math.min(0.08, (row.gapPp / 100) * 0.45);
+  return Math.min(1 - 1e-6, modelP + bump);
+}
+
 export function applySettledLegModelCalibration(
   modelP: number,
   market: Market,
@@ -42,5 +62,11 @@ export function applySettledLegModelCalibration(
   const bucket = rungBucketForLeg(legCtx as PickLeg);
   const angle: SettledLegAngleKey = settledLegAngleKey(legCtx as PickLeg);
   const file = settledLegCalibrationForModel(repoRoot);
-  return applySettledLegCellCalibration(modelP, market, bucket, angle, file);
+  let p = applySettledLegCellCalibration(modelP, market, bucket, angle, file);
+  if (market === "pts" && angle === "angle") {
+    const scale = injuryBoostScaleForMarket(market, repoRoot);
+    p = Math.min(1 - 1e-6, Math.max(1e-6, (p - modelP) * scale + modelP));
+  }
+  p = nearLineRebCalibrationBump(p, market, bucket, file);
+  return p;
 }

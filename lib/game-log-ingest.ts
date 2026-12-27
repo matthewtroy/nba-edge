@@ -20,6 +20,7 @@ import {
   stampLegacyLogSources,
 } from "./game-log-normalize.js";
 import { Q1_PER_QUARTER_GAME_LOGS_TRUSTED } from "./q1-game-log-data.js";
+import { repairPtsFromShotVolume } from "./game-log-pts-repair.js";
 
 export function gameLogSuspectPath(outDir: string): string {
   return path.join(outDir, "game-log-suspect.json");
@@ -150,6 +151,10 @@ export async function validateAndRepairPlayerLogs(
   const repaired: PlayerGameLog[] = [];
   for (const log of rows) {
     let next = log;
+    if (detectSuspectStats(next).includes("pts")) {
+      const repaired = repairPtsFromShotVolume(next);
+      if (repaired) next = repaired;
+    }
     if (detectSuspectStats(next).includes("pts")) {
       next = await tryResolveFromEspnPlayerLog(
         playerId,

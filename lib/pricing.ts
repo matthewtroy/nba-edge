@@ -70,6 +70,10 @@ import {
   h2hSheetLineFromSummary,
   type H2hLineupContext,
 } from "./h2h-leg.js";
+import {
+  milestoneBlendedProbability,
+  milestoneFairAndTake,
+} from "./milestone-fair-price.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -463,7 +467,24 @@ export function buildLegsForPlayer(
     if (!milestone && finalP < 0.05 && !book) return;
     if (milestone && finalP < 0.01 && !book) return;
 
-    const { fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge);
+    let fair: number;
+    let takeAt: number;
+    let fairUnavailable = false;
+    if (milestone) {
+      const blended = milestoneBlendedProbability(
+        finalP,
+        displayLogs,
+        market as "dd" | "td"
+      );
+      finalP = blended.p;
+      const mf = milestoneFairAndTake(blended.p, blended.sufficient, ctx.minEdge);
+      fair = mf.fair;
+      takeAt = mf.takeAt;
+      fairUnavailable = mf.fairUnavailable;
+      if (fairUnavailable && !book) return;
+    } else {
+      ({ fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge));
+    }
     const id = `${ctx.playerId}-${market}-${line}`;
     const tags: string[] = [...(ctx.tags ?? [])];
     let h2hVsOpp: PickLeg["h2hVsOpp"];
@@ -510,6 +531,7 @@ export function buildLegsForPlayer(
       tags.push("former_team");
     }
     if (ctx.flags.boardsShared && market === "reb") tags.push("boards shared");
+    if (fairUnavailable) tags.push("Fair N/A");
     if (book && !l10BandClampDriven) {
       // Check price (outlier vs bookie median / lone high rung) applied later in runModel.
       if (book.price >= takeAt) {
@@ -546,8 +568,8 @@ export function buildLegsForPlayer(
       matchupDeltaPp: delta !== 0 ? Math.round(delta * 1000) / 10 : undefined,
       marketProbability:
         marketP != null ? Math.round(marketP * 1000) / 1000 : undefined,
-      fairPrice: fair,
-      takeAt,
+      fairPrice: fairUnavailable ? 0 : fair,
+      takeAt: fairUnavailable ? 0 : takeAt,
       bestPrice: book?.price,
       bestBookie: book?.bookie,
       bookiePrices,
