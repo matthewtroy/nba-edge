@@ -45,11 +45,17 @@ export function longshotCalibratedEdgeFraction(
 
 export function longshotHitLineTwiceInLast10(leg: PickLeg): boolean {
   const vals = leg.lastTenStatValues ?? [];
-  if (vals.length < 4) return false;
-  const hits = vals.filter(
-    (v) => v != null && Number.isFinite(v) && v >= leg.line
-  ).length;
-  return hits >= 2;
+  if (vals.length >= 4) {
+    const hits = vals.filter(
+      (v) => v != null && Number.isFinite(v) && v >= leg.line
+    ).length;
+    if (hits >= 2) return true;
+  }
+  const marks = leg.recentTenVsLine ?? [];
+  if (marks.length >= 4) {
+    return marks.filter((m) => m === "hit").length >= 2;
+  }
+  return false;
 }
 
 export type LongshotFailCode =

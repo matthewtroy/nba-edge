@@ -147,7 +147,11 @@ describe("role risk EV", () => {
     const reasons = new Map<string, string[]>();
     applyTeammateReturnRoleRisk(team, baseStats, rates, adjusted, reasons);
     const wingReasons = reasons.get("wing") ?? [];
-    expect(wingReasons.some((r) => /Harper back: fewer .+ expected/i.test(r))).toBe(true);
+    expect(
+      wingReasons.some((r) =>
+        /Harper back(?: \(\d+ games missed\))?: fewer .+ expected/i.test(r)
+      )
+    ).toBe(true);
     expect(wingReasons.some((r) => /questionable → \+/i.test(r))).toBe(false);
   });
 
