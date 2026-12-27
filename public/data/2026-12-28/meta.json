@@ -1,22 +1,17 @@
 {
-  "lastUpdated": "2026-12-27T08:53:26.309Z",
-  "oddsLastPulled": "2026-12-27T08:10:05.294Z",
+  "lastUpdated": "2026-12-27T09:23:54.276Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
+  "whatChanged": [
+    "Victor Wembanyama out → Dylan Harper +5.7 pts",
+    "Jordan Miller out → Baba Miller +5 reb",
+    "Shai Gilgeous-Alexander out → Aday Mara +4.2 pts"
+  ],
+  "oddsLastPulled": "2026-12-27T08:10:05.294Z",
   "slateSize": 12,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
-  ],
-  "q1ExclusionLog": [
-    "Adem Bona q1reb 1+: last-10 Q1 25% vs model 61%"
-  ],
-  "modelSanityChecked": 252,
-  "modelSanityFailures": 83,
-  "formGuardExcludedCount": 1914,
   "gameOddsPriceAge": {
     "401910195": "Prices from 7:10 pm",
     "401910196": "Prices from 7:10 pm",
@@ -32,15 +27,10 @@
     "401910206": "Prices from 7:10 pm"
   },
   "slateTipDate": "2026-12-28",
-  "whatChanged": [
-    "Victor Wembanyama out → Dylan Harper +5.7 pts",
-    "Jordan Miller out → Baba Miller +5 reb",
-    "Shai Gilgeous-Alexander out → Aday Mara +4.2 pts"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_15AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_03_45AM.pdf",
-    "reportTime": "2026-12-27T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_15AM.pdf",
+    "reportTime": "2026-12-27T09:15:00.000Z",
     "rowsParsed": 56,
     "rowsMatchedToSlate": 49
   },
@@ -84,7 +74,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-27T08:53:26.800Z",
+    "ranAt": "2026-12-27T09:25:10.479Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
