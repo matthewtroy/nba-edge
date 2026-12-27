@@ -784,6 +784,39 @@
     ]
   },
   {
+    "playerId": "3908845",
+    "playerName": "John Collins",
+    "teamId": "8",
+    "teamName": "Detroit Pistons",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5107199",
+        "playerName": "Daniss Jenkins",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Daniss Jenkins 15.7 pts/game, 32 min"
+      },
+      {
+        "playerId": "3157465",
+        "playerName": "Duncan Robinson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Duncan Robinson 15.1 pts/game, 30 min"
+      },
+      {
+        "playerId": "4395702",
+        "playerName": "Isaiah Joe",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Collins sits: Isaiah Joe 14.2 pts/game, 27 min"
+      }
+    ]
+  },
+  {
     "playerId": "4432166",
     "playerName": "Cade Cunningham",
     "teamId": "8",
@@ -801,18 +834,18 @@
         "evidence": "Cunningham out → Joe 3.8 ast in 14 games without him (vs 1.0 avg), 30 min"
       },
       {
+        "playerId": "3908845",
+        "playerName": "John Collins",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "Cunningham out → Collins 2.2 3pm in 15 games without him (vs 1.4 avg), 27 min"
+      },
+      {
         "playerId": "5107199",
         "playerName": "Daniss Jenkins",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "Cunningham out → Jenkins 2.9 3pm in 15 games without him (vs 2.1 avg), 33 min"
-      },
-      {
-        "playerId": "4066372",
-        "playerName": "Kevin Huerter",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Cunningham out → Huerter 4.3 ast in 14 games without him (vs 2.4 avg), 28 min"
       }
     ]
   },
@@ -822,30 +855,17 @@
     "teamId": "12",
     "teamName": "LA Clippers",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "3913176",
-        "playerName": "Brandon Ingram",
+        "playerId": "4065778",
+        "playerName": "Max Strus",
         "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Garland sits: Brandon Ingram 15.8 pts/game, 30 min"
-      },
-      {
-        "playerId": "3448",
-        "playerName": "Brook Lopez",
-        "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "If Garland sits: Brook Lopez 13.2 pts/game, 24 min"
-      },
-      {
-        "playerId": "5254165",
-        "playerName": "Keaton Wagler",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Garland sits: Keaton Wagler 11.2 pts/game, 22 min"
+        "fair": 1.35,
+        "evidence": "Garland out: Strus 3PA 6.0 (season 2.0), 26 min in 3 games without him"
       }
     ]
   },
