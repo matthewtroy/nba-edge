@@ -1,4 +1,5 @@
 import type { ProjectedStats } from "./baseline.js";
+import { spreadBlowoutRisk } from "./game-lines-consensus.js";
 
 export function applyContextAdjustments(
   stats: ProjectedStats,
@@ -27,7 +28,7 @@ export function applyContextAdjustments(
   } else if (opts.spread !== undefined && spreadAbs >= 10) {
     out.minutes *= 0.94;
   }
-  if (spreadAbs >= 10) {
+  if (spreadBlowoutRisk(opts.spread)) {
     blowoutRisk = true;
   }
 

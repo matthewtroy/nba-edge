@@ -79,5 +79,5 @@ export function mergeConsensusLinesOntoSlate(
 
 export function spreadBlowoutRisk(spread: number | undefined): boolean {
   if (spread == null || !Number.isFinite(spread)) return false;
-  return Math.abs(spread) >= 10;
+  return Math.abs(spread) >= 9;
 }

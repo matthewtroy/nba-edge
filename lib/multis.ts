@@ -1515,7 +1515,9 @@ function boosterLegChoices(
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const stepped = pricedNextRungAtBookie(mainLeg, bookie, catalog, index);
   if (stepped) {
-    choices.push({ leg: stepped, stepped: true });
+    const threesTooHigh =
+      mainLeg.market === "3pm" && stepped.line > mainLeg.line + 1;
+    if (!threesTooHigh) choices.push({ leg: stepped, stepped: true });
   }
 
   const pricedCount = higher.filter((p) => {
@@ -1774,6 +1776,9 @@ function buildBooster(
   }
   if (mainLegs.some(hasCheckNews)) {
     return { bet: null, reason: "Booster: Main Play leg has Check news" };
+  }
+  if (mainLegs.length > 0 && mainLegs.every((l) => l.market === "pts")) {
+    return { bet: null, reason: "Booster: all-points Main Play not boosted" };
   }
 
   const stepFloors = slateSize <= 4 ? [2, 1] : [2];
@@ -2508,6 +2513,13 @@ function longshotStarterOrMinutesRiser(leg: PickLeg): boolean {
   return cappedStarterProductionOk(leg);
 }
 
+function longshotHitLineTwiceInLast10(leg: PickLeg): boolean {
+  const vals = leg.lastTenStatValues ?? [];
+  if (vals.length < 4) return false;
+  const hits = vals.filter((v) => v != null && Number.isFinite(v) && v >= leg.line).length;
+  return hits >= 2;
+}
+
 function qualifiesLongshotSingleLegAt(
   leg: PickLeg,
   bookie: string,
@@ -2521,6 +2533,7 @@ function qualifiesLongshotSingleLegAt(
   if (leg.market === "3pm" || leg.market.startsWith("q1")) return false;
   if (!isQualifyingMainPlayAngleLeg(leg)) return false;
   if (!longshotStarterOrMinutesRiser(leg)) return false;
+  if (!longshotHitLineTwiceInLast10(leg)) return false;
   if (hasCheckNews(leg) || leg.tags.includes("Price only")) return false;
   if (!passesFormGuard(leg)) return false;
   if (leg.questionable || leg.questionableUsageBlocked === true) return false;
@@ -2627,7 +2640,7 @@ function buildLongshot(
 
   ranked.sort(compareLongshotSingleCandidates);
 
-  const notBuiltReason = `Longshot not built: no angle leg at $${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX} with ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ calibrated edge.`;
+  const notBuiltReason = `Longshot not built: need confirmed/projected starter, 2+ hits at line in last 10, current angle, and price above corrected fair ($${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX}, ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ edge).`;
 
   if (!ranked.length) {
     pushMultiBuildTrace({
