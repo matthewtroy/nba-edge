@@ -24,6 +24,8 @@ export interface ReturningTeammateEffect {
   pPlay: number;
   /** Share of beneficiary's last 10 team games where returner did not play (0–1). */
   shareWithout: number;
+  /** Games returner missed in beneficiary's recent team window (for copy). */
+  gamesMissed?: number;
 }
 
 export interface PlayerReturnContext {
@@ -147,15 +149,25 @@ function pushNegativeBack(
   map.set(playerId, arr);
 }
 
+export function returningTeammateSampleNote(gamesMissed: number): string | null {
+  if (gamesMissed < 3) return "Thin sample with/without teammate";
+  if (gamesMissed === 1) return "1 game teammate missed";
+  return `${gamesMissed} games teammate missed`;
+}
+
 function pushPositiveRoleNote(
   map: Map<string, string[]>,
   playerId: string,
   lastName: string,
   status: InjuryStatus,
   stat: "pts" | "reb" | "ast",
-  delta: number
+  delta: number,
+  gamesMissed?: number
 ): void {
-  const line = `${lastName} ${status.toLowerCase()} → +${delta.toFixed(1)} ${stat}`;
+  const sample = gamesMissed != null ? returningTeammateSampleNote(gamesMissed) : null;
+  const line = sample
+    ? `${lastName} ${status.toLowerCase()} → +${delta.toFixed(1)} ${stat} (${sample})`
+    : `${lastName} ${status.toLowerCase()} → +${delta.toFixed(1)} ${stat}`;
   const arr = map.get(playerId) ?? [];
   if (arr.length < 3 && !arr.some((r) => r === line)) arr.push(line);
   map.set(playerId, arr);
@@ -214,11 +226,13 @@ export function applyReturningTeammateWithHistory(
       if (!withGames.length || !withoutGames.length) continue;
 
       const shareWithout = withoutGames.length / (withGames.length + withoutGames.length);
+      const gamesMissed = missedInLast10(injLogs);
       const ctx: ReturningTeammateEffect = {
         returningId: injured.id,
         returningName: injured.name,
         pPlay,
         shareWithout,
+        gamesMissed,
       };
       const bag = returnContext.get(tm.id) ?? {
         effects: [],
@@ -257,12 +271,19 @@ export function applyReturningTeammateWithHistory(
         if (rebAdj <= -0.5 && parts.length < 2) parts.push("rebounds");
         pushNegativeBack(reasons, tm.id, last, parts.length ? parts.join("/") : "shots/minutes");
       } else {
-        if (ptsAdj >= 0.3) {
-          pushPositiveRoleNote(reasons, tm.id, last, status, "pts", ptsAdj);
-        } else if (rebAdj >= 0.5) {
-          pushPositiveRoleNote(reasons, tm.id, last, status, "reb", rebAdj);
-        } else if (astAdj >= 0.5) {
-          pushPositiveRoleNote(reasons, tm.id, last, status, "ast", astAdj);
+        const gm = gamesMissed;
+        const withoutPts = avgGameStat(withoutGames, "pts");
+        const withPts = avgGameStat(withGames, "pts");
+        const withoutReb = avgGameStat(withoutGames, "reb");
+        const withReb = avgGameStat(withGames, "reb");
+        const withoutAst = avgGameStat(withoutGames, "ast");
+        const withAst = avgGameStat(withGames, "ast");
+        if (ptsAdj >= 0.3 && withoutPts > withPts + 0.2) {
+          pushPositiveRoleNote(reasons, tm.id, last, status, "pts", ptsAdj, gm);
+        } else if (rebAdj >= 0.5 && withoutReb > withReb + 0.2) {
+          pushPositiveRoleNote(reasons, tm.id, last, status, "reb", rebAdj, gm);
+        } else if (astAdj >= 0.5 && withoutAst > withAst + 0.2) {
+          pushPositiveRoleNote(reasons, tm.id, last, status, "ast", astAdj, gm);
         }
       }
     }

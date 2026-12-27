@@ -8,6 +8,7 @@ import {
   consecutiveMissedStreak,
   isNoHistoryReturnCandidate,
   missedInLast10,
+  returningTeammateSampleNote,
 } from "../lib/returning-teammate";
 import { applyTeammateReturnRoleRisk, legHasNegativeRoleRisk } from "../lib/role-risk";
 
@@ -265,5 +266,12 @@ describe("no-history returner", () => {
     expect(
       (reasons.get("3448") ?? []).some((r) => /Role risk: Niederhauser may return/i.test(r))
     ).toBe(true);
+  });
+});
+
+describe("returningTeammateSampleNote", () => {
+  it("flags thin samples and counts missed games", () => {
+    expect(returningTeammateSampleNote(2)).toMatch(/Thin sample/i);
+    expect(returningTeammateSampleNote(5)).toBe("5 games teammate missed");
   });
 });
