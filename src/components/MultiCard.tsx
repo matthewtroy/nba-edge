@@ -553,7 +553,8 @@ function CrossLegGroups({
           ? slateMatchupAbbrev(game)
           : rows[0]?.leg.team ?? "Game";
         const time = game ? gameStartTimeSydney(game) : "";
-        const blowout = game?.spread != null && Math.abs(game.spread) >= 14.5;
+        const blowout =
+          game?.spread != null && Math.abs(game.spread) >= 9;
         const board = gameId ? liveBoardByGame.get(gameId) : undefined;
         const block = (
           <MotionBlock

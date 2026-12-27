@@ -28,6 +28,19 @@ describe("SGM main lines", () => {
     expect(gateLineViolation({ ...base, line: 1 }, false)).toBeNull();
     expect(gateLineViolation({ ...base, line: 2 }, false)).toBeNull();
     expect(gateLineViolation({ ...base, line: 0 }, false)).toMatch(/need 1\+/);
-    expect(qualifiesCrossBoostLeg({ ...base, line: 1, fairPrice: 1.5, takeAt: 1.62 })).toBe(true);
+    expect(
+      qualifiesCrossBoostLeg(
+        {
+          ...base,
+          line: 1,
+          fairPrice: 1.5,
+          takeAt: 1.62,
+          bestPrice: 1.75,
+          bookiePrices: { Sportsbet: 1.75 },
+          probability: 0.6,
+        },
+        "Sportsbet"
+      )
+    ).toBe(true);
   });
 });

@@ -17,6 +17,7 @@ import { publishedLegMeetsMinFair } from "./card-published-price-floor.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import { cappedStarterProductionOk, clearsMinutesFloor } from "./capped-starter-minutes.js";
 import { qualifiesPlaybookMainStarterSlot } from "./playbook-official-eligibility.js";
+import { qualifiesSgmMainPlayRulesLeg } from "./sgm-builder-eligibility.js";
 
 const ABSENCE_MAIN_PLAYS = new Set(["R1", "R4", "R2"]);
 
@@ -37,6 +38,11 @@ function mainPlayStarterOrAbsence(leg: PickLeg): boolean {
   if (cappedStarterProductionOk(leg)) return true;
   if (qualifiesPlaybookMainStarterSlot(leg)) return true;
   return mainPlayAbsenceException(leg);
+}
+
+/** Confirmed starter or likely minutes/starter production (Longshot, display copy). */
+export function mainPlayStarterOrLikely(leg: PickLeg): boolean {
+  return mainPlayStarterOrAbsence(leg);
 }
 
 export function isMainPlayCoreMarket(market: string): boolean {
@@ -181,14 +187,13 @@ export function qualifiesMainPlayLegRelaxed(leg: PickLeg, bookie?: string): bool
   return qualifiesMainPlayLeg(leg, bookie);
 }
 
-export function qualifiesCrossBoostLeg(leg: PickLeg, bookie?: string): boolean {
-  return (
-    (leg.starterEligible === true || cappedStarterProductionOk(leg)) &&
-    isSgmMainLine(leg.market, leg.line) &&
-    !isQ1Market(leg.market) &&
-    legBookiePriceInBand(leg, bookie, 1.35, 2.5) &&
-    passesFormGuard(leg)
-  );
+export function qualifiesCrossBoostLeg(
+  leg: PickLeg,
+  bookie?: string,
+  catalog?: PickLeg[]
+): boolean {
+  if (!bookie) return false;
+  return qualifiesSgmMainPlayRulesLeg(leg, bookie, catalog);
 }
 
 /** Official Best SGM / tab Value cards: structural + band (no leg-tier gate). */

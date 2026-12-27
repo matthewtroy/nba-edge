@@ -23,8 +23,9 @@ describe("game lines consensus", () => {
     expect(imp.away).toBeCloseTo(105, 1);
   });
 
-  it("blowout at |spread| ≥ 10", () => {
+  it("blowout at |spread| ≥ 9", () => {
     expect(spreadBlowoutRisk(-10)).toBe(true);
-    expect(spreadBlowoutRisk(9.5)).toBe(false);
+    expect(spreadBlowoutRisk(-9)).toBe(true);
+    expect(spreadBlowoutRisk(8.5)).toBe(false);
   });
 });

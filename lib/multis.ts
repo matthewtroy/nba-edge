@@ -157,6 +157,7 @@ import {
 import { playbookGuardrailOk } from "./playbook/guardrails.js";
 import {
   gateLineViolation,
+  mainPlayL10Within10pp,
   mainPlayStructuralOk,
 } from "./main-play-eligibility.js";
 import {
@@ -198,6 +199,16 @@ import {
 } from "./playbook/builder-rung-gates.js";
 import { legPassesNearLineCardRungLimit } from "./playbook/near-line-card-rung-limits.js";
 import { compareStrongestBuildBookie } from "./build-bookie-selection.js";
+import {
+  booster3pmStepWithinOneRung,
+  boosterAllPointsBlocked,
+} from "./booster-card-rules.js";
+import {
+  longshotCalibratedEdgeFraction,
+  longshotLegMeetsPublishRules,
+  longshotPriceBeatsCorrectedFair,
+  summarizeLongshotNotBuilt,
+} from "./longshot-card.js";
 
 function mainPlayNearLineOk(
   leg: PickLeg,
@@ -965,13 +976,21 @@ function buildDoubleUp(
           nearLinePolicy: "mainPlayDoubleUp",
         });
         if (!picked) continue;
+        if (!mainPlayStructuralOk(picked) || !mainPlayL10Within10pp(picked)) continue;
         seenDuPlayerMarket.add(key);
         pool.push(picked);
         continue;
       }
       if (qualifiesDoubleUpEvValueFill(seed, bookie)) {
         const priced = asBookieLeg(seed, bookie, catalog, index);
-        if (priced && mainPlayNearLineOk(priced, bookie, catalog, index)) pool.push(priced);
+        if (
+          priced &&
+          mainPlayStructuralOk(priced) &&
+          mainPlayL10Within10pp(priced) &&
+          mainPlayNearLineOk(priced, bookie, catalog, index)
+        ) {
+          pool.push(priced);
+        }
         continue;
       }
       if (
@@ -981,7 +1000,14 @@ function buildDoubleUp(
         continue;
       }
       const priced = asBookieLeg(seed, bookie, catalog, index);
-      if (priced && mainPlayNearLineOk(priced, bookie, catalog, index)) pool.push(priced);
+      if (
+        priced &&
+        mainPlayStructuralOk(priced) &&
+        mainPlayL10Within10pp(priced) &&
+        mainPlayNearLineOk(priced, bookie, catalog, index)
+      ) {
+        pool.push(priced);
+      }
     }
     pool.sort(sortLegs);
     const limited = pool.slice(0, 24);
@@ -1514,10 +1540,8 @@ function boosterLegChoices(
   const higher = ladder.filter((p) => p.line > mainLeg.line && meetsFloor(p));
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const stepped = pricedNextRungAtBookie(mainLeg, bookie, catalog, index);
-  if (stepped) {
-    const threesTooHigh =
-      mainLeg.market === "3pm" && stepped.line > mainLeg.line + 1;
-    if (!threesTooHigh) choices.push({ leg: stepped, stepped: true });
+  if (stepped && booster3pmStepWithinOneRung(mainLeg, stepped)) {
+    choices.push({ leg: stepped, stepped: true });
   }
 
   const pricedCount = higher.filter((p) => {
@@ -1565,7 +1589,17 @@ function boosterLegsMeetEdge(
   bookie: string,
   contingentIndex: Map<string, ContingentLegMeta>
 ): boolean {
-  return boosted.every((l) => qualifiesBuilderLegWithContingent(l, bookie, contingentIndex));
+  return boosted.every(
+    (l) =>
+      mainPlayStructuralOk(l) &&
+      passesFormGuard(l) &&
+      mainPlayL10Within10pp(l) &&
+      qualifiesBuilderLegWithContingent(l, bookie, contingentIndex)
+  );
+}
+
+function boosterComboAllowed(legs: PickLeg[]): boolean {
+  return !boosterAllPointsBlocked(legs);
 }
 
 function betterBoosterCandidate(
@@ -1606,6 +1640,7 @@ function pickBoosterAtBookie(
       const stepped = steppedFlags.filter(Boolean).length;
       if (stepped < minStepped) return;
       if (multiHasClash(chosen)) return;
+      if (!boosterComboAllowed(chosen)) return;
       const totalProbe = comboProduct(chosen, bookie);
       if (totalProbe > BOOSTER_COMBINED_MAX + 1e-9) return;
       if (!boosterLegsMeetEdge(chosen, bookie, contingentIndex)) return;
@@ -1776,9 +1811,6 @@ function buildBooster(
   }
   if (mainLegs.some(hasCheckNews)) {
     return { bet: null, reason: "Booster: Main Play leg has Check news" };
-  }
-  if (mainLegs.length > 0 && mainLegs.every((l) => l.market === "pts")) {
-    return { bet: null, reason: "Booster: all-points Main Play not boosted" };
   }
 
   const stepFloors = slateSize <= 4 ? [2, 1] : [2];
@@ -2489,35 +2521,10 @@ const LONGSHOT_MARKET_RANK: Record<string, number> = {
   pts: 1,
 };
 
-function longshotCalibratedFair(leg: PickLeg): number {
-  const p = leg.probability;
-  if (!(p > 0)) return 0;
-  return Math.round((1 / p) * 100) / 100;
-}
-
-function longshotCalibratedEdgeFraction(leg: PickLeg, bookie: string): number {
-  const price = legPriceAtBookie(leg, bookie);
-  const fair = longshotCalibratedFair(leg);
-  if (price == null || price <= 1 || fair <= 1) return -1;
-  return price / fair - 1;
-}
-
 function longshotCalibratedEv(leg: PickLeg, bookie: string): number {
   const price = legPriceAtBookie(leg, bookie);
   if (price == null || price <= 1) return -1;
   return leg.probability * price - 1;
-}
-
-function longshotStarterOrMinutesRiser(leg: PickLeg): boolean {
-  if (leg.starterEligible === true) return true;
-  return cappedStarterProductionOk(leg);
-}
-
-function longshotHitLineTwiceInLast10(leg: PickLeg): boolean {
-  const vals = leg.lastTenStatValues ?? [];
-  if (vals.length < 4) return false;
-  const hits = vals.filter((v) => v != null && Number.isFinite(v) && v >= leg.line).length;
-  return hits >= 2;
 }
 
 function qualifiesLongshotSingleLegAt(
@@ -2531,13 +2538,8 @@ function qualifiesLongshotSingleLegAt(
   pecking?: import("./angle-first-official.js").AngleFirstContext
 ): boolean {
   if (leg.market === "3pm" || leg.market.startsWith("q1")) return false;
-  if (!isQualifyingMainPlayAngleLeg(leg)) return false;
-  if (!longshotStarterOrMinutesRiser(leg)) return false;
-  if (!longshotHitLineTwiceInLast10(leg)) return false;
-  if (hasCheckNews(leg) || leg.tags.includes("Price only")) return false;
-  if (!passesFormGuard(leg)) return false;
-  if (leg.questionable || leg.questionableUsageBlocked === true) return false;
-  if (gateLineViolation(leg, false)) return false;
+  const publish = longshotLegMeetsPublishRules(leg, bookie);
+  if (!publish.ok) return false;
   const guard = playbookGuardrailOk({
     leg,
     injuries,
@@ -2554,14 +2556,7 @@ function qualifiesLongshotSingleLegAt(
   }
   const priced = asBookieLeg(leg, bookie, catalog, index);
   if (!priced) return false;
-  const price = legPriceAtBookie(priced, bookie);
-  if (
-    price == null ||
-    price + 1e-9 < LONGSHOT_LEG_PRICE_MIN ||
-    price > LONGSHOT_LEG_PRICE_MAX + 1e-9
-  ) {
-    return false;
-  }
+  if (!longshotPriceBeatsCorrectedFair(priced, bookie)) return false;
   if (
     longshotCalibratedEdgeFraction(priced, bookie) + 1e-9 <
     LONGSHOT_MIN_CALIBRATED_EDGE
@@ -2640,7 +2635,7 @@ function buildLongshot(
 
   ranked.sort(compareLongshotSingleCandidates);
 
-  const notBuiltReason = `Longshot not built: need confirmed/projected starter, 2+ hits at line in last 10, current angle, and price above corrected fair ($${LONGSHOT_LEG_PRICE_MIN}–$${LONGSHOT_LEG_PRICE_MAX}, ${Math.round(LONGSHOT_MIN_CALIBRATED_EDGE * 100)}%+ edge).`;
+  const notBuiltReason = summarizeLongshotNotBuilt(picks, slateGames);
 
   if (!ranked.length) {
     pushMultiBuildTrace({

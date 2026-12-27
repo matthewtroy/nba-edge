@@ -5,6 +5,7 @@ import { liveMultiKey } from "@lib/live-tracking";
 import type { MultiType, PickLeg } from "@lib/types";
 import type { LegTapHandler } from "@lib/leg-sheet-open";
 import { MultiCard } from "../components/MultiCard";
+import { LongshotNotBuiltCard } from "../components/LongshotNotBuiltCard";
 import { BestSgmHomeCard } from "../components/BestSgmHomeCard";
 import { DateSwitcher } from "../components/DateSwitcher";
 import { TomorrowSlateTease } from "../components/TomorrowSlateTease";
@@ -111,6 +112,13 @@ export function TodayScreen({
   const legSnapshots = useOfficial && official?.legSnapshots ? official.legSnapshots : undefined;
   const clvStore = data.clvStore;
 
+  const longshotNotBuiltReason = useMemo(() => {
+    if (!showLongshots) return null;
+    if (displayMultis.some((m) => m.type === "longshot")) return null;
+    const fromJson = data.multisNotBuilt?.find((n) => n.type === "longshot");
+    return fromJson?.reason ?? null;
+  }, [showLongshots, displayMultis, data.multisNotBuilt]);
+
   const multis = useMemo(
     () =>
       [...displayMultis]
@@ -190,7 +198,12 @@ export function TodayScreen({
         />
       ) : (
         (building && adminDraftPreview) || !building
-          ? multis.map((m) => {
+          ? (
+            <>
+            {longshotNotBuiltReason ? (
+              <LongshotNotBuiltCard reason={longshotNotBuiltReason} />
+            ) : null}
+            {multis.map((m) => {
               const multiType = m.type as MultiType | string;
               const cardFairOnly =
                 multiType === "q1Multi" || (slateFairOnly && multiType !== "q1Multi");
@@ -263,7 +276,9 @@ export function TodayScreen({
                   clvStore={clvStore}
                 />
               );
-            })
+            })}
+            </>
+          )
           : null
       )}
     </div>

@@ -113,29 +113,17 @@ export function sameGameLegsCompete(
   return false;
 }
 
-/** Same-game SGM (Games tab + Best SGM): narrow rules only — no full multi clash set. */
+/** Same-game SGM and shared-game cards: full multi clash set plus teammate usage competition. */
 export function sameGameSgmLegsClash(
   a: PickLeg,
   b: PickLeg,
   ctx?: CompetingLegsContext
 ): boolean {
-  if (a.id === b.id) return true;
+  if (legsClash(a, b)) return true;
   if (a.gameId !== b.gameId) return false;
-
-  if (a.playerId === b.playerId && a.market === b.market) return true;
-
-  if (
-    a.playerId === b.playerId &&
-    ((a.market === "q1pts" && b.market === "q1ast") ||
-      (a.market === "q1ast" && b.market === "q1pts"))
-  ) {
-    return true;
-  }
-
   if (teammateRebLegsCompete(a, b, ctx) || teammateAstLegsCompete(a, b, ctx)) {
     return true;
   }
-
   return false;
 }
 

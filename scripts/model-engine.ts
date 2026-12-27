@@ -22,6 +22,7 @@ import { logInjuryAngleLegs } from "../lib/injury-angle-log.js";
 import { logSlatePickReport } from "../lib/slate-pick-report.js";
 import { applyContextAdjustments } from "../lib/context.js";
 import { spreadBlowoutRisk } from "../lib/game-lines-consensus.js";
+import { blowoutLegReason } from "../lib/blowout-leg-note.js";
 import { buildLegsForPlayer, fairAndTakeAt } from "../lib/pricing.js";
 import {
   applyModelToLastTenSanityBand,
@@ -783,7 +784,11 @@ export function runModel(input: ModelRunInput): {
           enforceMonotonicModelProbabilities(r1Touched, { minEdge, syncFair: true });
         }
       }
+      const spreadBlowoutNote = blowoutLegReason(spread);
       for (const leg of newLegs) {
+        if (spreadBlowoutNote && !leg.reasons.some((r) => r.text.includes("Blowout note"))) {
+          leg.reasons.push(spreadBlowoutNote);
+        }
         if (retCtx?.minutesDropPct != null) leg.roleMinutesDropPct = retCtx.minutesDropPct;
         if (retCtx?.effects?.length && retCtx.towardWithBlend > 0.3) {
           leg.returningMostlyWithout = retCtx.effects.some((e) => e.shareWithout >= 0.55);
