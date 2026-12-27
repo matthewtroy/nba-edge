@@ -115,27 +115,12 @@ function blobIndexOnDataRef(rootDir: string, dataRef: string): Map<string, strin
   return out;
 }
 
-/** One `git cat-file --batch` read for many blobs. */
-function readGitBlobsBatch(
-  rootDir: string,
-  shas: string[]
-): Map<string, Buffer> {
-  const unique = [...new Set(shas)];
+const GIT_CAT_FILE_BATCH_CHUNK = 200;
+
+function parseCatFileBatchResponse(raw: Buffer, expectedShas: string[]): Map<string, Buffer> {
   const result = new Map<string, Buffer>();
-  if (!unique.length) return result;
-  const stdin = unique.map((s) => s.trim()).filter(Boolean).join("\n") + "\n";
-  let raw: Buffer;
-  try {
-    raw = execFileSync("git", ["cat-file", "--batch"], {
-      cwd: rootDir,
-      input: stdin,
-      maxBuffer: 128 * 1024 * 1024,
-    });
-  } catch {
-    return result;
-  }
   let offset = 0;
-  for (const sha of unique) {
+  for (const sha of expectedShas) {
     let lineEnd = raw.indexOf(10, offset);
     if (lineEnd < 0) break;
     const header = raw.subarray(offset, lineEnd).toString("utf8");
@@ -146,6 +131,30 @@ function readGitBlobsBatch(
     if (!Number.isFinite(size) || size < 0) continue;
     result.set(sha, raw.subarray(offset, offset + size));
     offset += size + 1;
+  }
+  return result;
+}
+
+/** `git cat-file --batch` in chunks (one ls-tree indexes paths; avoids per-file git show). */
+function readGitBlobsBatch(rootDir: string, shas: string[]): Map<string, Buffer> {
+  const unique = [...new Set(shas.map((s) => s.trim()).filter(Boolean))];
+  const result = new Map<string, Buffer>();
+  for (let i = 0; i < unique.length; i += GIT_CAT_FILE_BATCH_CHUNK) {
+    const chunk = unique.slice(i, i + GIT_CAT_FILE_BATCH_CHUNK);
+    const stdin = chunk.join("\n") + "\n";
+    let raw: Buffer;
+    try {
+      raw = execFileSync("git", ["cat-file", "--batch"], {
+        cwd: rootDir,
+        input: stdin,
+        maxBuffer: 256 * 1024 * 1024,
+      });
+    } catch {
+      continue;
+    }
+    for (const [sha, buf] of parseCatFileBatchResponse(raw, chunk)) {
+      result.set(sha, buf);
+    }
   }
   return result;
 }
