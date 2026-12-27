@@ -2,6 +2,7 @@ import type { InjuryEntry, SlateGame } from "./types.js";
 import { normalizePlayerName } from "./player-names.js";
 import { buildRosterIndex, type RosterIndex } from "./injury-match.js";
 import { injuryEntryRecencyMs, newerInjuryEntry } from "./injury-report-time.js";
+import { clampUnconfirmedInjuryUpgrade } from "./injury-status-clamp.js";
 export function injurySlateMergeKey(
   entry: Pick<InjuryEntry, "teamId" | "playerName" | "playerId">
 ): string {
@@ -60,13 +61,14 @@ function pickMergedRow(a: InjuryEntry, b: InjuryEntry): InjuryEntry {
   const adminFlags = [
     ...new Set([...(pick.adminFlags ?? []), ...(other.adminFlags ?? [])]),
   ];
-  return {
+  const merged = {
     ...pick,
     playerId,
     statusChangedAt,
     firstObservedAt,
     ...(adminFlags.length ? { adminFlags } : {}),
   };
+  return clampUnconfirmedInjuryUpgrade(merged, other);
 }
 
 export function dedupeInjurySlateRows(

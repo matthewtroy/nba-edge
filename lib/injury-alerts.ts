@@ -1,4 +1,5 @@
 import type { InjuryEntry } from "./types.js";
+import { isUnconfirmedInjuryUpgrade } from "./injury-status-carry-forward.js";
 
 const WATCH = new Set(["Out", "Doubtful", "Questionable"]);
 
@@ -23,6 +24,7 @@ export function injuryAlertsSinceLock(
   const alerts: string[] = [];
 
   for (const inj of current) {
+    if (isUnconfirmedInjuryUpgrade(inj)) continue;
     if (!WATCH.has(inj.status)) continue;
     const prev = byKey.get(key(inj));
     if (!prev) {
@@ -30,6 +32,7 @@ export function injuryAlertsSinceLock(
       continue;
     }
     if (statusRank(inj.status) > statusRank(prev.status)) {
+      if (inj.source !== "NBA Official") continue;
       alerts.push(`${inj.playerName} ${prev.status} → ${inj.status}`);
     }
     if (

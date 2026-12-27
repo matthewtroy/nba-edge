@@ -14,6 +14,7 @@ import {
   writeInjuryStatusHistoryFile,
 } from "./injury-status-history.js";
 import { dedupeInjurySlateRows } from "./injury-slate-merge.js";
+import { applyInjuryStatusCarryForward } from "./injury-status-carry-forward.js";
 import { readRostersFile, rosterIndexFromFile } from "./rosters-file.js";
 
 export function prepareInjuriesForPersist(
@@ -29,7 +30,8 @@ export function prepareInjuriesForPersist(
   ctx.sweepIso = sweepIso;
   const rosterIndex = rosterIndexFromFile(readRostersFile(rootOutDir));
   const dedupedIncoming = dedupeInjurySlateRows(incoming, rosterIndex);
-  const withMeta = applyInjuryStatusMeta(previous, dedupedIncoming, ctx);
+  const carried = applyInjuryStatusCarryForward(previous, dedupedIncoming, sweepIso);
+  const withMeta = applyInjuryStatusMeta(previous, carried, ctx);
   const injuries = dedupeInjurySlateRows(withMeta, rosterIndex);
   const historyPath = path.join(rootOutDir, INJURY_STATUS_HISTORY_FILE);
   let statusHistory = loadInjuryStatusHistoryFile(historyPath);

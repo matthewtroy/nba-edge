@@ -15,6 +15,7 @@ const STATUS_MAP: Record<string, InjuryStatus> = {
   doubtful: "Doubtful",
   questionable: "Questionable",
   probable: "Probable",
+  available: "Available",
   day: "Questionable",
 };
 
@@ -201,6 +202,7 @@ export function parseEspnLeagueInjuries(
 function mapStatus(s: string): InjuryStatus {
   const key = s.toLowerCase().split("-")[0].trim();
   if (key.includes("out")) return "Out";
+  if (key.includes("available")) return "Available";
   return STATUS_MAP[key] ?? "Questionable";
 }
 
