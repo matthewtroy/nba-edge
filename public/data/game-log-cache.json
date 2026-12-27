@@ -5940,7 +5940,7 @@
     "logs": []
   },
   "6430": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6430.png",
     "logs": [],
     "version": 6,
@@ -6567,7 +6567,7 @@
     "position": "G"
   },
   "6450": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
     "logs": [
       {
@@ -8533,7 +8533,7 @@
     "position": "F"
   },
   "6580": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/6580.png",
     "logs": [],
     "version": 6,
@@ -15086,6 +15086,24 @@
     "fetchedAt": "2026-12-27T02:29:23.212Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/2596112.png",
     "logs": [
+      {
+        "gameId": "401910192",
+        "minutes": 7,
+        "pts": 3,
+        "reb": 0,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "8",
+        "opponent": "Chicago Bulls",
+        "opponentTeamId": "4",
+        "isHome": false,
+        "fga": 3,
+        "fg3a": 2,
+        "fta": 1,
+        "turnovers": 0,
+        "source": "espn"
+      },
       {
         "gameId": "401910172",
         "minutes": 21,
@@ -29724,7 +29742,7 @@
     "position": "C"
   },
   "3102531": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3102531.png",
     "logs": [],
     "version": 6,
@@ -39457,6 +39475,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png",
     "logs": [
       {
+        "gameId": "401910193",
+        "minutes": 34,
+        "pts": 13,
+        "reb": 4,
+        "ast": 3,
+        "threes": 2,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "6",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": true,
+        "fga": 7,
+        "fg3a": 4,
+        "fta": 3,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910185",
         "minutes": 28,
         "pts": 26,
@@ -45402,7 +45443,7 @@
     "logs": []
   },
   "3907387": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3907387.png",
     "logs": [],
     "version": 6,
@@ -51201,7 +51242,7 @@
     "position": "G"
   },
   "3934673": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934673.png",
     "logs": [
       {
@@ -55452,7 +55493,7 @@
     "position": "F"
   },
   "4065654": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4065654.png",
     "logs": [],
     "version": 6,
@@ -83082,6 +83123,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278402.png",
     "logs": [
       {
+        "gameId": "401910193",
+        "minutes": 26,
+        "pts": 16,
+        "reb": 3,
+        "ast": 2,
+        "threes": 3,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Dallas Mavericks",
+        "opponentTeamId": "6",
+        "isHome": false,
+        "fga": 10,
+        "fg3a": 7,
+        "fta": 2,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910183",
         "minutes": 24,
         "pts": 6,
@@ -85409,6 +85473,29 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278585.png",
     "logs": [
       {
+        "gameId": "401910193",
+        "minutes": 27,
+        "pts": 14,
+        "reb": 3,
+        "ast": 5,
+        "threes": 4,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "21",
+        "opponent": "Dallas Mavericks",
+        "opponentTeamId": "6",
+        "isHome": false,
+        "fga": 12,
+        "fg3a": 10,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
+      {
         "gameId": "401910112",
         "minutes": 32,
         "pts": 25,
@@ -86572,7 +86659,7 @@
     "logs": []
   },
   "4279143": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4279143.png",
     "logs": [
       {
@@ -96561,7 +96648,7 @@
     "position": "G"
   },
   "4396818": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4396818.png",
     "logs": [],
     "version": 6,
@@ -107463,7 +107550,7 @@
     "position": "F"
   },
   "4397689": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397689.png",
     "logs": [
       {
@@ -109609,7 +109696,7 @@
     "position": "G"
   },
   "4411057": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4411057.png",
     "logs": [],
     "version": 6,
@@ -113738,7 +113825,7 @@
     "position": "F"
   },
   "4431695": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431695.png",
     "logs": [
       {
@@ -113766,7 +113853,7 @@
     "position": "F"
   },
   "4431714": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431714.png",
     "logs": [
       {
@@ -116348,7 +116435,7 @@
     "position": "G"
   },
   "4431786": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4431786.png",
     "logs": [
       {
@@ -119983,7 +120070,7 @@
     "position": "F"
   },
   "4432171": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
     "logs": [],
     "version": 6,
@@ -123395,7 +123482,7 @@
     "position": "F"
   },
   "4432573": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432573.png",
     "logs": [
       {
@@ -129877,7 +129964,7 @@
     "position": "F"
   },
   "4433076": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433076.png",
     "logs": [
       {
@@ -137029,7 +137116,7 @@
     "position": "F"
   },
   "4433599": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433599.png",
     "logs": [],
     "version": 6,
@@ -137192,7 +137279,7 @@
     "position": "F"
   },
   "4433618": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433618.png",
     "logs": [
       {
@@ -137223,7 +137310,7 @@
     "position": "F"
   },
   "4433621": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
     "logs": [
       {
@@ -153015,7 +153102,7 @@
     "position": "G"
   },
   "4606840": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4606840.png",
     "logs": [],
     "version": 6,
@@ -154731,7 +154818,7 @@
     "logs": []
   },
   "4683688": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683688.png",
     "logs": [],
     "version": 6,
@@ -155462,7 +155549,7 @@
     "position": "G"
   },
   "4683730": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683730.png",
     "logs": [
       {
@@ -155511,7 +155598,7 @@
     "position": "G"
   },
   "4683736": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683736.png",
     "logs": [
       {
@@ -158420,7 +158507,7 @@
     "logs": []
   },
   "4683860": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683860.png",
     "logs": [
       {
@@ -159334,7 +159421,7 @@
     "position": "F"
   },
   "4684269": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684269.png",
     "logs": [],
     "version": 6,
@@ -160071,7 +160158,7 @@
     "logs": []
   },
   "4684443": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684443.png",
     "logs": [],
     "version": 6,
@@ -160080,7 +160167,7 @@
     "position": "F"
   },
   "4684682": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4684682.png",
     "logs": [
       {
@@ -162778,7 +162865,7 @@
     "logs": []
   },
   "4697268": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4697268.png",
     "logs": [
       {
@@ -163375,7 +163462,7 @@
     "position": "F"
   },
   "4700818": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4700818.png",
     "logs": [],
     "version": 6,
@@ -164102,7 +164189,7 @@
     "position": "C"
   },
   "4701225": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701225.png",
     "logs": [
       {
@@ -164642,7 +164729,7 @@
     "position": "F"
   },
   "4701232": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4701232.png",
     "logs": [],
     "version": 6,
@@ -168046,6 +168133,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702656.png",
     "logs": [
       {
+        "gameId": "401910191",
+        "minutes": 15,
+        "pts": 0,
+        "reb": 1,
+        "ast": 1,
+        "threes": 0,
+        "date": "2026-12-27T00:00:00.000+00:00",
+        "teamId": "28",
+        "opponent": "Orlando Magic",
+        "opponentTeamId": "19",
+        "isHome": false,
+        "fga": 1,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn"
+      },
+      {
         "gameId": "401910180",
         "minutes": 22,
         "pts": 11,
@@ -169034,7 +169139,7 @@
     "logs": []
   },
   "4702972": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4702972.png",
     "logs": [
       {
@@ -170316,7 +170421,7 @@
     "position": "G"
   },
   "4709131": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4709131.png",
     "logs": [],
     "version": 6,
@@ -173250,7 +173355,7 @@
     "position": "G"
   },
   "4712862": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
     "logs": [
       {
@@ -173302,7 +173407,7 @@
     "position": "F"
   },
   "4712863": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4712863.png",
     "logs": [],
     "version": 6,
@@ -174746,7 +174851,7 @@
     "position": "G"
   },
   "4837356": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4837356.png",
     "logs": [
       {
@@ -174837,7 +174942,7 @@
     "position": "G"
   },
   "4838721": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4838721.png",
     "logs": [
       {
@@ -178778,7 +178883,7 @@
     "position": "F"
   },
   "4871141": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4871141.png",
     "logs": [],
     "version": 6,
@@ -182986,6 +183091,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4896372.png",
     "logs": [
       {
+        "gameId": "401910193",
+        "minutes": 8,
+        "pts": 0,
+        "reb": 0,
+        "ast": 2,
+        "threes": 0,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "6",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": true,
+        "fga": 1,
+        "fg3a": 0,
+        "fta": 0,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
         "gameId": "401910185",
         "minutes": 10,
         "pts": 0,
@@ -186433,7 +186556,7 @@
     "logs": []
   },
   "4914336": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4914336.png",
     "logs": [],
     "version": 6,
@@ -187659,7 +187782,7 @@
     "position": "F"
   },
   "4997530": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997530.png",
     "logs": [
       {
@@ -188357,7 +188480,7 @@
     "position": "F"
   },
   "4997537": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997537.png",
     "logs": [],
     "version": 6,
@@ -190136,7 +190259,7 @@
     "position": "G"
   },
   "5037878": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5037878.png",
     "logs": [],
     "version": 6,
@@ -194823,7 +194946,7 @@
     "position": "F"
   },
   "5061575": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
     "logs": [
       {
@@ -195540,7 +195663,7 @@
     "position": "C"
   },
   "5061603": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5061603.png",
     "logs": [],
     "version": 6,
@@ -199076,7 +199199,7 @@
     "position": "G"
   },
   "5101845": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
     "logs": [],
     "version": 6,
@@ -200496,7 +200619,7 @@
     "position": "F"
   },
   "5105337": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105337.png",
     "logs": [
       {
@@ -200545,7 +200668,7 @@
     "position": "F"
   },
   "5105462": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105462.png",
     "logs": [],
     "version": 6,
@@ -200832,7 +200955,7 @@
     "position": "F"
   },
   "5105553": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105553.png",
     "logs": [
       {
@@ -201695,7 +201818,7 @@
     "position": "C"
   },
   "5105571": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5105571.png",
     "logs": [],
     "version": 6,
@@ -208017,7 +208140,7 @@
     "position": "G"
   },
   "5106261": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106261.png",
     "logs": [
       {
@@ -208594,7 +208717,7 @@
     "position": "F"
   },
   "5106268": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106268.png",
     "logs": [],
     "version": 6,
@@ -208714,7 +208837,7 @@
     "position": "F"
   },
   "5106708": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5106708.png",
     "logs": [
       {
@@ -210723,7 +210846,7 @@
     "position": "G"
   },
   "5107251": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107251.png",
     "logs": [],
     "version": 6,
@@ -212417,7 +212540,7 @@
     "position": "G"
   },
   "5114350": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5114350.png",
     "logs": [],
     "version": 6,
@@ -216092,7 +216215,7 @@
     "position": "G"
   },
   "5148538": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
     "logs": [],
     "version": 6,
@@ -217467,7 +217590,7 @@
     "position": "G"
   },
   "5157587": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5157587.png",
     "logs": [
       {
@@ -222857,7 +222980,7 @@
     "position": "F"
   },
   "5176517": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5176517.png",
     "logs": [],
     "version": 6,
@@ -223646,6 +223769,29 @@
     "fetchedAt": "2026-12-27T02:29:23.212Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5211175.png",
     "logs": [
+      {
+        "gameId": "401910193",
+        "minutes": 20,
+        "pts": 3,
+        "reb": 2,
+        "ast": 1,
+        "threes": 1,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "6",
+        "opponent": "Phoenix Suns",
+        "opponentTeamId": "21",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 2,
+        "fta": 0,
+        "turnovers": 0,
+        "source": "espn",
+        "suspectStats": [
+          "q1pts",
+          "q1reb",
+          "q1ast"
+        ]
+      },
       {
         "gameId": "401910185",
         "minutes": 35,
@@ -225228,7 +225374,7 @@
     "position": "F"
   },
   "5214637": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5214637.png",
     "logs": [],
     "version": 6,
@@ -228265,6 +228411,24 @@
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5242496.png",
     "logs": [
       {
+        "gameId": "401910192",
+        "minutes": 12,
+        "pts": 7,
+        "reb": 2,
+        "ast": 0,
+        "threes": 0,
+        "date": "2026-12-27T01:00:00.000+00:00",
+        "teamId": "4",
+        "opponent": "Detroit Pistons",
+        "opponentTeamId": "8",
+        "isHome": true,
+        "fga": 5,
+        "fg3a": 2,
+        "fta": 1,
+        "turnovers": 1,
+        "source": "espn"
+      },
+      {
         "gameId": "401910163",
         "minutes": 14,
         "pts": 9,
@@ -228834,7 +228998,7 @@
     "position": "F"
   },
   "5242502": {
-    "fetchedAt": "2026-12-27T02:29:23.212Z",
+    "fetchedAt": "2026-12-27T05:05:18.803Z",
     "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5242502.png",
     "logs": [
       {

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T02:30:56.848Z",
+  "lastUpdated": "2026-12-27T05:06:40.717Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,13 +12,12 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
-    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 25%",
     "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%",
     "Luke Kornet q1reb 3+: last-10 Q1 0% vs model 28%"
   ],
-  "modelSanityChecked": 239,
-  "modelSanityFailures": 89,
-  "formGuardExcludedCount": 871,
+  "modelSanityChecked": 248,
+  "modelSanityFailures": 87,
+  "formGuardExcludedCount": 900,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -35,58 +34,58 @@
   },
   "slateTipDate": "2026-12-28",
   "whatChanged": [
-    "Kyshawn George out → Will Riley +7.1 pts",
-    "Grayson Allen out → Brandon Miller +6.1 pts",
-    "Coby White out → Brandon Miller +6.1 pts"
+    "Victor Wembanyama out → Dylan Harper +5.7 pts",
+    "Shai Gilgeous-Alexander out → Aday Mara +4.2 pts",
+    "Jaylin Williams out → Kenrich Williams +3.6 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_09_15PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_12_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_09_15PM.pdf",
-    "reportTime": "2026-12-27T02:15:00.000Z",
-    "rowsParsed": 145,
-    "rowsMatchedToSlate": 108
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_12_00AM.pdf",
+    "reportTime": "2026-12-27T05:00:00.000Z",
+    "rowsParsed": 56,
+    "rowsMatchedToSlate": 49
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 850,
+      "total": 903,
       "priced": 0
     },
     "reb": {
-      "total": 602,
+      "total": 626,
       "priced": 0
     },
     "3pm": {
-      "total": 737,
+      "total": 749,
       "priced": 0
     },
     "ast": {
-      "total": 444,
+      "total": 467,
       "priced": 0
     },
     "dd": {
-      "total": 61,
+      "total": 63,
       "priced": 0
     },
     "td": {
       "total": 10,
       "priced": 0
     },
+    "q1ast": {
+      "total": 3,
+      "priced": 0
+    },
     "q1pts": {
-      "total": 24,
+      "total": 13,
       "priced": 0
     },
     "q1reb": {
-      "total": 22,
-      "priced": 0
-    },
-    "q1ast": {
-      "total": 3,
+      "total": 15,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-27T02:30:57.099Z",
+    "ranAt": "2026-12-27T05:06:40.986Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -96,7 +95,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+10.1 fc=40"
+        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+5.4 fc=35"
       },
       "lac_beal": {
         "pass": true,
