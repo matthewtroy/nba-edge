@@ -72,7 +72,11 @@ export function gameSgmBlocks(
 
   return slate.map((game) => {
     const sgmLegs = picks
-      .filter((l) => l.gameId === game.id && qualifiesCrossBoostLeg(l))
+      .filter(
+        (l) =>
+          l.gameId === game.id &&
+          qualifiesCrossBoostLeg(l, l.bestBookie ?? "Sportsbet")
+      )
       .sort((a, b) => b.probability - a.probability);
     const crossGameLegs = [...crossIds]
       .map((id) => picksById.get(id))

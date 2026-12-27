@@ -76,11 +76,14 @@ const leg = (id: string, name: string): PickLeg =>
     fairPrice: 1.8,
     probability: 0.55,
     starterEligible: true,
-    tags: [],
+    tags: ["Playbook: R1"],
     headshotUrl: "",
     team: "Boston Celtics",
     opponent: "Detroit Pistons",
     reasons: [{ type: "form", text: "7/10 at this line" }],
+    bookiePrices: { Sportsbet: 1.85 },
+    bestBookie: "Sportsbet",
+    bestPrice: 1.85,
   }) as PickLeg;
 
 describe("6 Dec publish fixes", () => {
@@ -212,7 +215,7 @@ describe("6 Dec publish fixes", () => {
     expect(officialCard.multis.length).toBeGreaterThan(0);
   });
 
-  it("keeps a double-double in the same-game pool", () => {
+  it("qualifiesCrossBoostLeg (002e1ca): dd/td are main lines, not cross-boost sidebar legs", () => {
     expect(isSgmMainLine("dd", 1)).toBe(true);
     expect(isSgmMainLine("td", 1)).toBe(true);
     const game = slate[0]!;
@@ -238,7 +241,8 @@ describe("6 Dec publish fixes", () => {
       },
     ];
     const blocks = gameSgmBlocks([game], picks, [], new Map(picks.map((p) => [p.id, p])));
-    expect(blocks[0]?.sgmLegs.some((l) => l.market === "dd")).toBe(true);
+    expect(blocks[0]?.sgmLegs.some((l) => l.market === "dd")).toBe(false);
+    expect(blocks[0]?.sgmLegs.some((l) => l.market === "pts")).toBe(true);
   });
 
   it("publish_now pulls odds; scheduled 7pm / missed-guard stay cache-only", () => {

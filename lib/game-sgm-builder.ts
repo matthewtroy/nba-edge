@@ -112,7 +112,7 @@ export function pickGameSgmLegsWithReason(
       if (l.gameId !== gameId) return false;
       if (rules.roughie) return qualifiesGamesTabStructure(l, "", true);
       if (rules.style === "value") return qualifiesValueSgmGamePoolLeg(l);
-      return qualifiesCrossBoostLeg(l);
+      return qualifiesCrossBoostLeg(l, l.bestBookie ?? "Sportsbet");
     })
     .sort((a, b) => b.probability - a.probability);
 

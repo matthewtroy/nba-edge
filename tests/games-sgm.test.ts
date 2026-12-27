@@ -38,7 +38,13 @@ const leg = (id: string, overrides: Partial<PickLeg> = {}): PickLeg =>
 describe("games SGM", () => {
   it("groups SGM pool per game", () => {
     const picks = [
-      leg("l1", { fairPrice: 1.9 }),
+      leg("l1", {
+        fairPrice: 1.9,
+        tags: ["Playbook: R1"],
+        bookiePrices: { Sportsbet: 1.9 },
+        bestBookie: "Sportsbet",
+        bestPrice: 1.9,
+      }),
       leg("l2", { market: "3pm", line: 2, fairPrice: 1.5, starterEligible: false }),
     ];
     const blocks = gameSgmBlocks([game], picks, [], new Map(picks.map((p) => [p.id, p])));
