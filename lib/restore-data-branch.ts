@@ -86,16 +86,96 @@ export function resolveDataGitRef(rootDir: string): string | null {
   return null;
 }
 
-function gitShow(rootDir: string, dataRef: string, relPath: string): Buffer | null {
+/** Map repo-relative path → blob sha for everything under `public/data` on one ls-tree call. */
+function blobIndexOnDataRef(rootDir: string, dataRef: string): Map<string, string> {
+  const out = new Map<string, string>();
   try {
-    return execFileSync("git", ["show", `${dataRef}:${relPath}`], {
+    const raw = execFileSync(
+      "git",
+      ["ls-tree", "-r", "-z", dataRef, "--", "public/data"],
+      { cwd: rootDir, maxBuffer: 64 * 1024 * 1024 }
+    );
+    let i = 0;
+    while (i < raw.length) {
+      let end = raw.indexOf(0, i);
+      if (end < 0) end = raw.length;
+      const line = raw.subarray(i, end).toString("utf8");
+      i = end + 1;
+      const tab = line.indexOf("\t");
+      if (tab < 0) continue;
+      const meta = line.slice(0, tab);
+      const relPath = line.slice(tab + 1);
+      const parts = meta.split(/\s+/);
+      const sha = parts[2];
+      if (sha && relPath) out.set(relPath, sha);
+    }
+  } catch {
+    /* missing tree */
+  }
+  return out;
+}
+
+/** One `git cat-file --batch` read for many blobs. */
+function readGitBlobsBatch(
+  rootDir: string,
+  shas: string[]
+): Map<string, Buffer> {
+  const unique = [...new Set(shas)];
+  const result = new Map<string, Buffer>();
+  if (!unique.length) return result;
+  const stdin = unique.map((s) => s.trim()).filter(Boolean).join("\n") + "\n";
+  let raw: Buffer;
+  try {
+    raw = execFileSync("git", ["cat-file", "--batch"], {
       cwd: rootDir,
-      stdio: ["ignore", "pipe", "ignore"],
-      maxBuffer: 64 * 1024 * 1024,
+      input: stdin,
+      maxBuffer: 128 * 1024 * 1024,
     });
   } catch {
-    return null;
+    return result;
   }
+  let offset = 0;
+  for (const sha of unique) {
+    let lineEnd = raw.indexOf(10, offset);
+    if (lineEnd < 0) break;
+    const header = raw.subarray(offset, lineEnd).toString("utf8");
+    offset = lineEnd + 1;
+    const [hdrSha, typ, sizeStr] = header.split(" ");
+    if (hdrSha !== sha || typ !== "blob") continue;
+    const size = Number(sizeStr);
+    if (!Number.isFinite(size) || size < 0) continue;
+    result.set(sha, raw.subarray(offset, offset + size));
+    offset += size + 1;
+  }
+  return result;
+}
+
+function readPathsFromDataRef(
+  rootDir: string,
+  dataRef: string,
+  relPaths: string[]
+): Map<string, Buffer> {
+  const index = blobIndexOnDataRef(rootDir, dataRef);
+  const shaForPath = new Map<string, string>();
+  const shas: string[] = [];
+  for (const p of relPaths) {
+    const sha = index.get(p);
+    if (!sha) continue;
+    shaForPath.set(p, sha);
+    shas.push(sha);
+  }
+  const blobs = readGitBlobsBatch(rootDir, shas);
+  const out = new Map<string, Buffer>();
+  for (const [p, sha] of shaForPath) {
+    const buf = blobs.get(sha);
+    if (buf != null) out.set(p, buf);
+  }
+  return out;
+}
+
+function gitShow(rootDir: string, dataRef: string, relPath: string): Buffer | null {
+  const got = readPathsFromDataRef(rootDir, dataRef, [relPath]);
+  return got.get(relPath) ?? null;
 }
 
 /** Read a single file from origin/data without writing disk (for settle regrade on archived slates). */
@@ -106,17 +186,9 @@ export function readFileFromDataBranch(rootDir: string, relPath: string): string
   return blob != null ? blob.toString("utf8") : null;
 }
 
-function restoreOne(
-  rootDir: string,
-  dataRef: string,
-  relPath: string,
-  outPath: string
-): boolean {
-  const blob = gitShow(rootDir, dataRef, relPath);
-  if (blob == null) return false;
+function restoreFromBlob(outPath: string, blob: Buffer): void {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, blob);
-  return true;
 }
 
 export class DataBranchRestoreError extends Error {}
@@ -150,10 +222,6 @@ export function listSlateFoldersOnDataRef(
   return listAllSlateFoldersOnDataRef(rootDir, dataRef).filter((name) => name >= min);
 }
 
-function dataBranchExists(rootDir: string): boolean {
-  return resolveDataGitRef(rootDir) != null;
-}
-
 /** Restore must-persist JSON from origin/data into public/data (no-op if data branch missing). */
 export function restorePersistedDataFromBranch(
   rootDir: string,
@@ -180,19 +248,54 @@ export function restorePersistedDataFromBranch(
   }
 
   const dataRoot = path.join(rootDir, "public/data");
-  const restored: string[] = [];
+  const restoreNow = new Date();
+  const allSlateFolders = listAllSlateFoldersOnDataRef(rootDir, dataRef);
+  const retainedFolders = listSlateFoldersOnDataRef(rootDir, dataRef, restoreNow);
 
+  const relPaths: string[] = [];
   for (const name of DATA_BRANCH_ROOT_FILES) {
-    const rel = `public/data/${name}`;
-    if (restoreOne(rootDir, dataRef, rel, path.join(dataRoot, name))) {
-      restored.push(rel);
-    }
+    relPaths.push(`public/data/${name}`);
   }
   for (const name of DATA_BRANCH_CONFIG_FILES) {
-    const rel = `public/data/${name}`;
-    if (restoreOne(rootDir, dataRef, rel, path.join(dataRoot, name))) {
-      restored.push(rel);
+    relPaths.push(`public/data/${name}`);
+  }
+
+  const blobIndex = blobIndexOnDataRef(rootDir, dataRef);
+  for (const [rel] of blobIndex) {
+    if (rel.startsWith("public/data/headshots/")) relPaths.push(rel);
+  }
+  for (const prefix of ["public/data/history", "public/data/evidence", "public/data/odds-archive"]) {
+    for (const rel of blobIndex.keys()) {
+      if (rel.startsWith(`${prefix}/`)) relPaths.push(rel);
     }
+  }
+  for (const ymd of allSlateFolders) {
+    for (const name of DATA_BRANCH_CUMULATIVE_SLATE_FILES) {
+      relPaths.push(`public/data/${ymd}/${name}`);
+    }
+  }
+  for (const ymd of retainedFolders) {
+    for (const name of DATA_BRANCH_SLATE_DIR_FILES) {
+      relPaths.push(`public/data/${ymd}/${name}`);
+    }
+  }
+
+  let pathsToRead = [...new Set(relPaths)];
+  let blobsByPath = readPathsFromDataRef(rootDir, dataRef, pathsToRead);
+  const hasSlateJson = [...blobsByPath.keys()].some((r) => r.endsWith("/slate.json"));
+  if (!hasSlateJson) {
+    for (const rel of blobIndex.keys()) {
+      if (/\/official-card\.json$/.test(rel)) pathsToRead.push(rel);
+    }
+    pathsToRead = [...new Set(pathsToRead)];
+    blobsByPath = readPathsFromDataRef(rootDir, dataRef, pathsToRead);
+  }
+
+  const restored: string[] = [];
+  for (const [rel, blob] of blobsByPath) {
+    const out = path.join(rootDir, rel);
+    restoreFromBlob(out, blob);
+    restored.push(rel);
   }
 
   if (require && hasData) {
@@ -207,9 +310,6 @@ export function restorePersistedDataFromBranch(
     }
   }
 
-  const restoreNow = new Date();
-  const allSlateFolders = listAllSlateFoldersOnDataRef(rootDir, dataRef);
-  const retainedFolders = listSlateFoldersOnDataRef(rootDir, dataRef, restoreNow);
   if (allSlateFolders.length) {
     console.log(
       `restore: all slate folders on data branch (${allSlateFolders.join(", ")})`
@@ -217,70 +317,6 @@ export function restorePersistedDataFromBranch(
   }
   if (retainedFolders.length) {
     console.log(`restore: retained for display (${retainedFolders.join(", ")})`);
-  }
-  try {
-    const headshotList = execFileSync(
-      "git",
-      ["ls-tree", "-r", "--name-only", dataRef, "public/data/headshots"],
-      { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-    );
-    for (const rel of headshotList.split("\n").map((l) => l.trim()).filter(Boolean)) {
-      const out = path.join(rootDir, rel);
-      if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
-    }
-  } catch {
-    /* optional headshots folder */
-  }
-
-  for (const prefix of ["public/data/history", "public/data/evidence", "public/data/odds-archive"]) {
-    try {
-      const list = execFileSync(
-        "git",
-        ["ls-tree", "-r", "--name-only", dataRef, prefix],
-        { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-      );
-      for (const rel of list.split("\n").map((l) => l.trim()).filter(Boolean)) {
-        const out = path.join(rootDir, rel);
-        if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
-      }
-    } catch {
-      /* optional */
-    }
-  }
-
-  for (const ymd of allSlateFolders) {
-    for (const name of DATA_BRANCH_CUMULATIVE_SLATE_FILES) {
-      const rel = `public/data/${ymd}/${name}`;
-      const out = path.join(dataRoot, ymd, name);
-      if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
-    }
-  }
-
-  for (const ymd of retainedFolders) {
-    for (const name of DATA_BRANCH_SLATE_DIR_FILES) {
-      const rel = `public/data/${ymd}/${name}`;
-      const out = path.join(dataRoot, ymd, name);
-      if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
-    }
-  }
-
-  if (!restored.some((r) => r.includes("/slate.json"))) {
-    try {
-      const raw = execFileSync(
-        "git",
-        ["ls-tree", "-r", "--name-only", dataRef, "public/data"],
-        { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-      );
-      const slateOfficial = raw
-        .split("\n")
-        .filter((p) => /\/official-card\.json$/.test(p));
-      for (const rel of slateOfficial) {
-        const out = path.join(rootDir, rel);
-        if (restoreOne(rootDir, dataRef, rel, out)) restored.push(rel);
-      }
-    } catch {
-      /* ls-tree failed */
-    }
   }
 
   let oddsMapKeys = 0;

@@ -187,17 +187,6 @@ export function qualifiesMainPlayLegRelaxed(leg: PickLeg, bookie?: string): bool
   return qualifiesMainPlayLeg(leg, bookie);
 }
 
-/** Games tab SGM pool: starter + main line + form (df74046 band when bookie given). */
-export function qualifiesGamesTabPoolLeg(leg: PickLeg, bookie?: string): boolean {
-  return (
-    (leg.starterEligible === true || cappedStarterProductionOk(leg)) &&
-    isSgmMainLine(leg.market, leg.line) &&
-    !isQ1Market(leg.market) &&
-    passesFormGuard(leg) &&
-    (!bookie || legBookiePriceInBand(leg, bookie, 1.35, 2.5))
-  );
-}
-
 export function qualifiesCrossBoostLeg(
   leg: PickLeg,
   bookie?: string,
