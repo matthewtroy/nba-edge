@@ -194,6 +194,7 @@ export function projectTeamStarters(input: {
   const latestPlayed = teamLatestPlayedGameDate(input.players);
   const boxDay = box?.date?.slice(0, 10) ?? "";
   const latestDay = latestPlayed?.slice(0, 10) ?? "";
+  // absence-rotation-4dec: only treat boxscore stale when latest team game has an explicit bench row.
   const latestDayHasExplicitBench =
     latestDay &&
     input.players.some((p) =>

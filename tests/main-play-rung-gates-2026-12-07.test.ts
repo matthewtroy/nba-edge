@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildAngleFirstContext } from "../lib/angle-first-official";
 import { buildMultis } from "../lib/multis";
+import { qualifiesMainPlaySlateLeg } from "../lib/main-play-slate-builder";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg, PlayerGameLog } from "../lib/types";
 import {
@@ -161,11 +162,17 @@ describe("Main Play rung gates — 2026-12-07", () => {
       bestPrice: 2.2,
       bestBookie: "Ladbrokes",
     });
-    const picks = [hyland, peterson, sharp];
+    const picks = [hyland, ayo, peterson, sharp];
     const injuries = [
       {
         playerId: "lamelo-ball",
         playerName: "LaMelo Ball",
+        status: "Out",
+        team: "Minnesota Timberwolves",
+      },
+      {
+        playerId: "4397002",
+        playerName: "Ayo Dosunmu",
         status: "Out",
         team: "Minnesota Timberwolves",
       },
@@ -188,9 +195,19 @@ describe("Main Play rung gates — 2026-12-07", () => {
         team: "Houston Rockets",
       },
     ] as import("../lib/types").InjuryEntry[];
-    // qualifiesMainPlaySlateLeg pool filter: points legs need a high-usage teammate Out on the card context.
+    const slateCtx = { picks, injuries, slateSize: 7 };
+    expect(qualifiesMainPlaySlateLeg(hyland, "Ladbrokes", slateCtx)).toBe(true);
     const angleCtx = buildAngleFirstContext({ picks, injuries });
-    const { bets } = buildMultis(picks, 7, 300, undefined, [], undefined, [], angleCtx);
+    const { bets, notBuilt } = buildMultis(
+      structuredClone(picks),
+      7,
+      300,
+      undefined,
+      [],
+      undefined,
+      [],
+      angleCtx
+    );
     expect(passesBuilderRungGates(ayo, "Ladbrokes", {})).toBe(false);
     const main = bets.find((b) => b.type === "mainPlay");
     expect(main).toBeDefined();
@@ -199,6 +216,7 @@ describe("Main Play rung gates — 2026-12-07", () => {
     expect(legs.some((l) => l.playerName === "Bones Hyland")).toBe(true);
     const minLeg = legs.find((l) => l.team === "Minnesota Timberwolves");
     expect(minLeg?.playerName).toBe("Bones Hyland");
+    expect(notBuilt.find((n) => n.type === "mainPlay")).toBeUndefined();
   });
 
   it("Peterson per-minute support line after angle", () => {

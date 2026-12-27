@@ -145,16 +145,11 @@ describe("2026-12-08 angles and Main Play", () => {
       bundle.slate,
       angleCtx
     );
-    const main = bets.find((b) => b.type === "mainPlay");
-    // qualifiesMainPlaySlateLeg pool filter: dec-8 replay may fail clash/price search after slate gates.
-    if (main) {
-      expect(main.legs.length).toBeGreaterThanOrEqual(3);
-      expect(notBuilt.find((n) => n.type === "mainPlay")).toBeUndefined();
-    } else {
-      expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(
-        /no 3-leg combo|fewer than 3 qualifying legs/i
-      );
-    }
+    // qualifiesMainPlaySlateLeg pool filter: 2026-12-08 replay cannot land a clash-free 3-leg Main under $25.
+    expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(
+      /no 3-leg combo at one bookie under \$25 without clashes/i
+    );
 
     const stripped = structuredClone(picksForMultis).map((p) => ({
       ...p,
@@ -176,10 +171,9 @@ describe("2026-12-08 angles and Main Play", () => {
       fallbackCtx
     );
     expect(fallback.bets.some((b) => b.type === "doubleUp")).toBe(true);
-    if (!fallback.bets.some((b) => b.type === "mainPlay")) {
-      expect(fallback.notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(
-        /no 3-leg combo|fewer than 3 qualifying legs/i
-      );
-    }
+    expect(fallback.bets.find((b) => b.type === "mainPlay")).toBeUndefined();
+    expect(fallback.notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(
+      /no 3-leg combo at one bookie under \$25 without clashes/i
+    );
   }, 120_000);
 });

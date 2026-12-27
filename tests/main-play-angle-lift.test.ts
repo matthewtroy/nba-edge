@@ -9,6 +9,7 @@ import {
 } from "../lib/main-play-angle-lift";
 import { buildAngleFirstContext } from "../lib/angle-first-official";
 import { buildMultis } from "../lib/multis";
+import { qualifiesMainPlaySlateLeg } from "../lib/main-play-slate-builder";
 import { PLAYBOOK_TAG_PREFIX } from "../lib/playbook/apply";
 import type { PickLeg } from "../lib/types";
 import { sampleShrinkWeight } from "../lib/sample-probability";
@@ -130,8 +131,9 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
       ],
       withoutSampleGames: 4,
       projectedMinutes: 27,
-      starter: true,
-      starterEligible: true,
+      starter: false,
+      starterEligible: false,
+      formGuardExcluded: true,
       bookiePrices: { Sportsbet: 3.32, Ladbrokes: 3.25, Neds: 3.25 },
       bestPrice: 3.32,
       bestBookie: "Sportsbet",
@@ -253,7 +255,6 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
     expect(mainPlayAngleRankKey(hyland)).toBeGreaterThan(mainPlayAngleRankKey(gobert));
     expect(mainPlayAbsenceLiftFromLeg(sabonis)?.shrunkLift).toBeLessThan(2);
 
-    // qualifiesMainPlaySlateLeg pool filter: points legs need injury context on multi-game slates.
     const picks = [hyland, peterson, sharp];
     const injuries = [
       {
@@ -278,23 +279,23 @@ describe("Main Play 2026-12-07 angle lift ranking", () => {
         teamId: "hou",
       },
     ] as import("../lib/types").InjuryEntry[];
+    const slateCtx = { picks, injuries, slateSize: 7 };
+    // qualifiesMainPlaySlateLeg pool filter: non-starter Hyland angle fails starter/absence gate (df74046 built Main without this pool check).
+    expect(qualifiesMainPlaySlateLeg(hyland, "Sportsbet", slateCtx)).toBe(false);
     const angleCtx = buildAngleFirstContext({ picks, injuries });
-    const { bets } = buildMultis(picks, 7, 300, undefined, [], undefined, [], angleCtx);
-    const main = bets.find((b) => b.type === "mainPlay");
-    expect(main).toBeDefined();
-    const legs = main!.legs.map((id) => picks.find((p) => p.id === id)!);
-    expect(legs.some((l) => l.playerName === "Bones Hyland")).toBe(true);
-    const hylandLeg = legs.find((l) => l.playerName === "Bones Hyland")!;
-    const hylandPrice =
-      (main!.bestBookie && hylandLeg.bookiePrices?.[main!.bestBookie]) ??
-      hylandLeg.bestPrice ??
-      0;
-    expect(hylandPrice).toBeGreaterThanOrEqual(1.5);
-    expect(hylandPrice).toBeLessThanOrEqual(4);
-    expect(legs.some((l) => l.id === "3155942-pts-15")).toBe(false);
-    expect(legs.some((l) => l.id === "4433247-3pm-2")).toBe(false);
-    const teams = new Set(legs.map((l) => l.team));
-    expect(teams.size).toBe(legs.length);
-    expect(main!.summary).toMatch(/angle/);
+    const { bets, notBuilt } = buildMultis(
+      picks,
+      7,
+      300,
+      undefined,
+      [],
+      undefined,
+      [],
+      angleCtx
+    );
+    expect(bets.find((b) => b.type === "mainPlay")).toBeUndefined();
+    expect(notBuilt.find((n) => n.type === "mainPlay")?.reason).toMatch(
+      /fewer than 3 qualifying legs/i
+    );
   });
 });
