@@ -10,7 +10,7 @@ import { injuriesForBadges } from "@lib/injury-display";
 import { ui } from "../lib/card-type-scale";
 import type { ReasonAtTipSnapshot } from "@lib/types";
 import { enrichLegStrengthOnPicks } from "@lib/leg-strength";
-import { legRowReasonInjuryOpts } from "@lib/game-log-cache-ui";
+import { cachedLegRowReasonInjuryOpts } from "../lib/leg-reason-opts-cache";
 
 type Props = {
   data: DataBundle;
@@ -69,12 +69,13 @@ export function AngleBoard({
   });
   const legReasonInjuryOpts = useMemo(
     () =>
-      legRowReasonInjuryOpts(
+      cachedLegRowReasonInjuryOpts(
         badgeInjuries,
         data.meta.injuriesAtTip,
-        data.gameLogCache
+        data.gameLogCache,
+        data.meta.lastUpdated
       ),
-    [badgeInjuries, data.meta.injuriesAtTip, data.gameLogCache]
+    [badgeInjuries, data.meta.injuriesAtTip, data.gameLogCache, data.meta.lastUpdated]
   );
 
   const legsById = useMemo(() => {
