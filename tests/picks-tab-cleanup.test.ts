@@ -14,9 +14,14 @@ import {
 import { filterAndSortPicks } from "../src/lib/picks-list";
 import { shouldShowSlateBuildingScreen } from "../lib/slate-building-mode";
 
+const PICKS_TAB_REPAIR_FIXTURE = path.join(
+  import.meta.dirname,
+  "fixtures/picks-tab-repair-2026-12-06"
+);
+
 describe("picks tab cleanup — negative exclusions", () => {
   it("opponent size marks exclusion and does not add reason copy", () => {
-    const bundle = loadSlateRepairBundle(process.cwd(), "2026-12-06");
+    const bundle = loadSlateRepairBundle(PICKS_TAB_REPAIR_FIXTURE, "2026-12-06");
     const picks = picksForPicksTabFreeze(bundle);
     const leg = picks.find((p) => p.id === "3078576-reb-3")!;
     expect(leg.negativeRuleExcluded).toBe(true);

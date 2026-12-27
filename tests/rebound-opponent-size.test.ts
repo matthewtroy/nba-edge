@@ -26,10 +26,14 @@ import {
 } from "../lib/picks-tab-repair-context";
 import type { PickLeg, SlateGame } from "../lib/types";
 
+const PICKS_TAB_REPAIR_FIXTURE = path.join(
+  import.meta.dirname,
+  "fixtures/picks-tab-repair-2026-12-06"
+);
+
 describe("opponent size — evidence-based exclusion", () => {
   it("excludes only when all three gates pass (2026-12-06 Derrick White @ DET)", () => {
-    const root = process.cwd();
-    const bundle = loadSlateRepairBundle(root, "2026-12-06");
+    const bundle = loadSlateRepairBundle(PICKS_TAB_REPAIR_FIXTURE, "2026-12-06");
     const picks = picksForPicksTabFreeze(bundle);
     const leg = picks.find((p) => p.id === "3078576-reb-3")!;
     expect(leg.tags).toContain(OPPONENT_SIZE_TAG);
@@ -41,7 +45,7 @@ describe("opponent size — evidence-based exclusion", () => {
   });
 
   it("2026-12-06: Deni Avdija 7+ reb not opponent-size excluded", () => {
-    const bundle = loadSlateRepairBundle(process.cwd(), "2026-12-06");
+    const bundle = loadSlateRepairBundle(PICKS_TAB_REPAIR_FIXTURE, "2026-12-06");
     const picks = picksForPicksTabFreeze(bundle);
     const leg = picks.find(
       (p) => p.playerName === "Deni Avdija" && p.market === "reb" && p.line === 7
@@ -53,7 +57,7 @@ describe("opponent size — evidence-based exclusion", () => {
   });
 
   it("2026-12-06: Donovan Clingan reb legs not opponent-size excluded", () => {
-    const bundle = loadSlateRepairBundle(process.cwd(), "2026-12-06");
+    const bundle = loadSlateRepairBundle(PICKS_TAB_REPAIR_FIXTURE, "2026-12-06");
     const picks = picksForPicksTabFreeze(bundle);
     const clinganReb = picks.filter(
       (p) => p.playerName === "Donovan Clingan" && p.market === "reb"
@@ -69,7 +73,7 @@ describe("opponent size — evidence-based exclusion", () => {
   });
 
   it("angle-tagged reb legs are never excluded by opponent-size", () => {
-    const bundle = loadSlateRepairBundle(process.cwd(), "2026-12-06");
+    const bundle = loadSlateRepairBundle(PICKS_TAB_REPAIR_FIXTURE, "2026-12-06");
     const picks = picksForPicksTabFreeze(bundle);
     const angleReb = picks.filter(
       (p) =>

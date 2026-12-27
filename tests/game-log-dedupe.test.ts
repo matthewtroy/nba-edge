@@ -1,4 +1,4 @@
-import { execFileSync } from "child_process";
+import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import { buildLegsForPlayer } from "../lib/pricing";
@@ -12,18 +12,13 @@ import { compactLastTenBoxScores } from "../lib/leg-sheet-stats";
 import type { PlayerGameLog, SlateGame } from "../lib/types";
 import { reweightedLogsForPlayer, type PlayerReturnContext } from "../lib/returning-teammate";
 
-const REPO = path.resolve(import.meta.dirname, "..");
 const SLATE_DATE = "2026-12-08";
 const FEARS_ID = "5144091";
 const QUEEN_ID = "4869780";
-
-function loadFromDataBranch(rel: string): string {
-  return execFileSync("git", ["show", `origin/data:public/data/${rel}`], {
-    cwd: REPO,
-    encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024,
-  });
-}
+const GAME_LOG_DEDUPE_FIXTURE = path.join(
+  import.meta.dirname,
+  "fixtures/game-log-dedupe-2026-12-08"
+);
 
 function uniqueBoxDatesFromLegs(
   legs: ReturnType<typeof buildLegsForPlayer>
@@ -147,9 +142,11 @@ describe("pre-publish audit game_log_dedupe", () => {
   });
 });
 
-describe("2026-12-08 Pelicans leg sheet (origin/data cache)", () => {
+describe("2026-12-08 Pelicans leg sheet (frozen cache)", () => {
   it("Fears and Queen last-ten box rows are unique games from data-branch cache", () => {
-    const cache = JSON.parse(loadFromDataBranch("game-log-cache.json")) as GameLogCacheFile;
+    const cache = JSON.parse(
+      fs.readFileSync(path.join(GAME_LOG_DEDUPE_FIXTURE, "game-log-cache.json"), "utf8")
+    ) as GameLogCacheFile;
     const fearsLogs = normalizeLogsForPlayer(cache[FEARS_ID]?.logs ?? []);
     const queenLogs = normalizeLogsForPlayer(cache[QUEEN_ID]?.logs ?? []);
     expect(playersWithDuplicateGameLogIds(new Map([[FEARS_ID, fearsLogs]])).players).toBe(0);

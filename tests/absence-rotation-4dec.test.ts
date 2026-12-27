@@ -253,7 +253,7 @@ describe("4 Dec absence rotation", () => {
     expect(situations.filter((s) => s.beneficiaryPlayerIds.includes(NURKIC))).toEqual([]);
   });
 
-  it("projects Giddey from the last game he played with starter flags", () => {
+  it("002e1ca stale-lineup: Bulls unknown when flagged boxscore predates latest team game", () => {
     const bulls = players.filter((p) => p.teamId === "4");
     const projected = projectTeamStarters({
       teamId: "4",
@@ -261,19 +261,19 @@ describe("4 Dec absence rotation", () => {
       injuries: injuries.filter((i) => i.teamId === "4"),
     });
     expect(startedLastThreePlayed(player(GIDDEY).logs)).toBe(true);
-    expect(projected.playerIds).toContain(GIDDEY);
-    expect(projected.playerIds).toHaveLength(5);
+    expect(projected.source).toBe("unknown");
+    expect(projected.playerIds).toEqual([]);
   });
 
-  it("projects Nurkic as a starter and replaces an Out starter", () => {
+  it("002e1ca stale-lineup: Jazz unknown on fixture; synthetic roster still replaces Out starter", () => {
     const jazz = players.filter((p) => p.teamId === "26");
     const projected = projectTeamStarters({
       teamId: "26",
       players: jazz.map((p) => ({ id: p.id, logs: p.logs })),
       injuries: injuries.filter((i) => i.teamId === "26"),
     });
-    expect(projected.source).toBe("boxscore");
-    expect(projected.playerIds).toContain(NURKIC);
+    expect(projected.source).toBe("unknown");
+    expect(projected.playerIds).toEqual([]);
     const nurkicLogs = player(NURKIC).logs;
     expect(qualifiesStarter(nurkicLogs, 20, { inLineup: true, source: "boxscore" })).toBe(true);
     expect(qualifiesStarter(nurkicLogs, 20)).toBe(false);
@@ -284,8 +284,8 @@ describe("4 Dec absence rotation", () => {
       injuries: injuries.filter((i) => i.teamId === "26"),
       depthChartStarterIds: ["not-a-starter", "also-not"],
     });
-    expect(disagreed.playerIds).toEqual(projected.playerIds);
-    expect(disagreed.depthChartNote).toMatch(/keeping boxscore/);
+    expect(disagreed.source).toBe("unknown");
+    expect(disagreed.playerIds).toEqual([]);
 
     const starter = (id: string, gameId: string, date: string): PlayerGameLog =>
       log({ gameId, date, minutes: 30, started: true, teamId: "x" });
