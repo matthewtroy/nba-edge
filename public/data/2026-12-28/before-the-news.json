@@ -13,8 +13,15 @@
         "playerId": "5238230",
         "playerName": "Tre Johnson",
         "rung": "pts 5+",
-        "fair": 1.24,
+        "fair": 1.26,
         "evidence": "Davis out → Johnson 2.3 ast in 6 games without him (vs 0.6 avg), 23 min"
+      },
+      {
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Davis out → Sarr 2.2 3pm in 6 games without him (vs 1.2 avg), 30 min"
       }
     ]
   },
@@ -29,58 +36,11 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Dybantsa sits: Trae Young 17.2 pts/game, 34 min"
-      },
-      {
         "playerId": "5160992",
         "playerName": "Alex Sarr",
         "rung": "pts 5+",
         "fair": 1.05,
-        "evidence": "If Dybantsa sits: Alex Sarr 10.4 pts/game, 27 min"
-      },
-      {
-        "playerId": "5238230",
-        "playerName": "Tre Johnson",
-        "rung": "pts 5+",
-        "fair": 1.24,
-        "evidence": "If Dybantsa sits: Tre Johnson 8.3 pts/game, 19 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If George sits: Trae Young 17.2 pts/game, 34 min"
-      },
-      {
-        "playerId": "5142718",
-        "playerName": "AJ Dybantsa",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If George sits: AJ Dybantsa 17.1 pts/game, 34 min"
-      },
-      {
-        "playerId": "5160992",
-        "playerName": "Alex Sarr",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If George sits: Alex Sarr 10.4 pts/game, 27 min"
+        "evidence": "Dybantsa out → Sarr 2.8 ast in 4 games without him (vs 1.4 avg), 25 min"
       }
     ]
   },
@@ -99,14 +59,14 @@
         "playerName": "Ja Morant",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Avdija sits: Ja Morant 18.2 pts/game, 30 min"
+        "evidence": "If Avdija sits: Ja Morant 19.3 pts/game, 30 min"
       },
       {
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Avdija sits: Toumani Camara 13.7 pts/game, 32 min"
+        "fair": 1.1,
+        "evidence": "If Avdija sits: Toumani Camara 13.8 pts/game, 32 min"
       },
       {
         "playerId": "3995",
@@ -131,15 +91,15 @@
         "playerId": "4683021",
         "playerName": "Deni Avdija",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Camara sits: Deni Avdija 23.4 pts/game, 34 min"
+        "fair": 1.05,
+        "evidence": "If Camara sits: Deni Avdija 22.9 pts/game, 34 min"
       },
       {
         "playerId": "4279888",
         "playerName": "Ja Morant",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Camara sits: Ja Morant 18.2 pts/game, 30 min"
+        "evidence": "If Camara sits: Ja Morant 19.3 pts/game, 30 min"
       },
       {
         "playerId": "3995",
@@ -147,6 +107,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Camara sits: Jrue Holiday 13.7 pts/game, 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: AJ Dybantsa 17.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: Trae Young 17.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If George sits: Alex Sarr 10.9 pts/game, 27 min"
       }
     ]
   },
@@ -165,21 +158,21 @@
         "playerName": "Scoot Henderson",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "Lillard out → Henderson 2.3 3pm in 12 games without him (vs 1.2 avg), 30 min"
+        "evidence": "Lillard out → Henderson 2.2 3pm in 13 games without him (vs 1.2 avg), 29 min"
       },
       {
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "Lillard out → Camara 4.0 3pm in 12 games without him (vs 2.4 avg), 35 min"
+        "fair": 1.1,
+        "evidence": "Lillard out → Camara 3.8 3pm in 13 games without him (vs 2.4 avg), 35 min"
       },
       {
         "playerId": "4683021",
         "playerName": "Deni Avdija",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Lillard out: Avdija 3PA 5.9 (season 0.0), 35 min in 12 games without him"
+        "fair": 1.05,
+        "evidence": "Lillard out: Avdija 3PA 5.7 (season 0.0), 35 min in 13 games without him"
       }
     ]
   },
@@ -198,15 +191,15 @@
         "playerId": "4683021",
         "playerName": "Deni Avdija",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Morant sits: Deni Avdija 23.4 pts/game, 34 min"
+        "fair": 1.05,
+        "evidence": "If Morant sits: Deni Avdija 22.9 pts/game, 34 min"
       },
       {
         "playerId": "4431736",
         "playerName": "Toumani Camara",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Morant sits: Toumani Camara 13.7 pts/game, 32 min"
+        "fair": 1.1,
+        "evidence": "If Morant sits: Toumani Camara 13.8 pts/game, 32 min"
       },
       {
         "playerId": "3995",
@@ -232,21 +225,21 @@
         "playerName": "Luguentz Dort",
         "rung": "pts 5+",
         "fair": 1.12,
-        "evidence": "Johnson out → Dort 2.6 3pm in 8 games without him (vs 1.3 avg), 31 min"
+        "evidence": "Johnson out → Dort 2.8 3pm in 9 games without him (vs 1.3 avg), 31 min"
       },
       {
         "playerId": "4280151",
         "playerName": "Corey Kispert",
         "rung": "pts 5+",
         "fair": 1.05,
-        "evidence": "Johnson out → Kispert 2.0 3pm in 9 games without him (vs 1.8 avg), 21 min"
+        "evidence": "Johnson out: Kispert 3PA 4.5 (season 1.5), 21 min in 10 games without him"
       },
       {
-        "playerId": "4278039",
-        "playerName": "Nickeil Alexander-Walker",
+        "playerId": "5106262",
+        "playerName": "Zuby Ejiofor",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Johnson out → Alexander-Walker 4.1 3pm in 9 games without him (vs 2.6 avg), 33 min"
+        "fair": 1.14,
+        "evidence": "Johnson out → Ejiofor 1.1 3pm in 10 games without him (vs 0.4 avg), 19 min"
       }
     ]
   },
@@ -264,15 +257,22 @@
         "playerId": "2583632",
         "playerName": "Royce O'Neale",
         "rung": "pts 5+",
-        "fair": 1.51,
-        "evidence": "Miller out → O'Neale 2.0 3pm in 3 games without him (vs 1.2 avg), 24 min"
+        "fair": 1.44,
+        "evidence": "Miller out → O'Neale 2.0 3pm in 3 games without him (vs 1.3 avg), 24 min"
+      },
+      {
+        "playerId": "4576060",
+        "playerName": "Ryan Kalkbrenner",
+        "rung": "pts 5+",
+        "fair": 1.59,
+        "evidence": "Miller out → Kalkbrenner 8.7 reb in 3 games without him (vs 5.1 avg), 24 min"
       },
       {
         "playerId": "4396971",
         "playerName": "Naz Reid",
         "rung": "pts 5+",
         "fair": 1.07,
-        "evidence": "Miller out → Reid 18.3 pts in 3 games without him (vs 17.1 avg), 31 min"
+        "evidence": "Miller out → Reid 18.3 pts in 3 games without him (vs 17.6 avg), 31 min"
       }
     ]
   },
@@ -298,14 +298,14 @@
         "playerName": "Naz Reid",
         "rung": "pts 5+",
         "fair": 1.07,
-        "evidence": "If White sits: Naz Reid 17.2 pts/game, 33 min"
+        "evidence": "If White sits: Naz Reid 17.7 pts/game, 33 min"
       },
       {
         "playerId": "3032979",
         "playerName": "Dennis Schroder",
         "rung": "pts 5+",
-        "fair": 1.36,
-        "evidence": "If White sits: Dennis Schroder 8.5 pts/game, 24 min"
+        "fair": 1.32,
+        "evidence": "If White sits: Dennis Schroder 9.1 pts/game, 25 min"
       }
     ]
   },
@@ -324,21 +324,21 @@
         "playerName": "Lauri Markkanen",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If George sits: Lauri Markkanen 18.0 pts/game, 31 min"
+        "evidence": "If George sits: Lauri Markkanen 18.1 pts/game, 31 min"
       },
       {
         "playerId": "4873138",
         "playerName": "Ace Bailey",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If George sits: Ace Bailey 14.8 pts/game, 31 min"
+        "evidence": "If George sits: Ace Bailey 14.7 pts/game, 31 min"
       },
       {
         "playerId": "4277961",
         "playerName": "Jaren Jackson Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If George sits: Jaren Jackson Jr. 13.9 pts/game, 22 min"
+        "evidence": "If George sits: Jaren Jackson Jr. 14.0 pts/game, 22 min"
       }
     ]
   },
@@ -377,21 +377,21 @@
         "playerName": "Lauri Markkanen",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Peterson out → Markkanen 4.0 3pm in 5 games without him (vs 3.2 avg), 33 min"
+        "evidence": "Peterson out → Markkanen 3.8 3pm in 6 games without him (vs 3.2 avg), 33 min"
       },
       {
         "playerId": "4873138",
         "playerName": "Ace Bailey",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Peterson out → Bailey 2.8 3pm in 5 games without him (vs 1.6 avg), 32 min"
+        "evidence": "Peterson out → Bailey 2.5 3pm in 6 games without him (vs 1.6 avg), 32 min"
       },
       {
         "playerId": "4433627",
         "playerName": "Keyonte George",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "Peterson out → George 8.8 ast in 5 games without him (vs 6.7 avg), 33 min"
+        "evidence": "Peterson out → George 8.7 ast in 6 games without him (vs 6.7 avg), 34 min"
       }
     ]
   },
@@ -410,7 +410,7 @@
         "playerName": "Andrew Nembhard",
         "rung": "pts 5+",
         "fair": 1.12,
-        "evidence": "Haliburton out → Nembhard 8.4 ast in 19 games without him (vs 5.4 avg), 34 min"
+        "evidence": "Haliburton out → Nembhard 8.3 ast in 20 games without him (vs 5.4 avg), 33 min"
       }
     ]
   },
@@ -429,21 +429,21 @@
         "playerName": "Pascal Siakam",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Pascal Siakam 21.9 pts/game, 31 min"
+        "evidence": "If Nembhard sits: Pascal Siakam 21.9 pts/game, 32 min"
       },
       {
         "playerId": "4396909",
         "playerName": "Aaron Nesmith",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Aaron Nesmith 13.5 pts/game, 29 min"
+        "evidence": "If Nembhard sits: Aaron Nesmith 13.6 pts/game, 29 min"
       },
       {
         "playerId": "3133603",
         "playerName": "Kelly Oubre Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Nembhard sits: Kelly Oubre Jr. 13.0 pts/game, 26 min"
+        "evidence": "If Nembhard sits: Kelly Oubre Jr. 13.2 pts/game, 26 min"
       }
     ]
   },
@@ -462,21 +462,21 @@
         "playerName": "Aaron Nesmith",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Siakam sits: Aaron Nesmith 13.5 pts/game, 29 min"
-      },
-      {
-        "playerId": "4395712",
-        "playerName": "Andrew Nembhard",
-        "rung": "pts 5+",
-        "fair": 1.12,
-        "evidence": "If Siakam sits: Andrew Nembhard 13.0 pts/game, 33 min"
+        "evidence": "If Siakam sits: Aaron Nesmith 13.6 pts/game, 29 min"
       },
       {
         "playerId": "3133603",
         "playerName": "Kelly Oubre Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Siakam sits: Kelly Oubre Jr. 13.0 pts/game, 26 min"
+        "evidence": "If Siakam sits: Kelly Oubre Jr. 13.2 pts/game, 26 min"
+      },
+      {
+        "playerId": "4395712",
+        "playerName": "Andrew Nembhard",
+        "rung": "pts 5+",
+        "fair": 1.12,
+        "evidence": "If Siakam sits: Andrew Nembhard 12.9 pts/game, 32 min"
       }
     ]
   },
@@ -495,21 +495,21 @@
         "playerName": "Julius Randle",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If III sits: Julius Randle 22.1 pts/game, 34 min"
+        "evidence": "If III sits: Julius Randle 22.5 pts/game, 34 min"
       },
       {
         "playerId": "5101761",
         "playerName": "Mikel Brown Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If III sits: Mikel Brown Jr. 14.9 pts/game, 27 min"
+        "evidence": "If III sits: Mikel Brown Jr. 15.2 pts/game, 27 min"
       },
       {
         "playerId": "5175643",
         "playerName": "Egor Demin",
         "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If III sits: Egor Demin 11.5 pts/game, 23 min"
+        "fair": 1.2,
+        "evidence": "If III sits: Egor Demin 11.4 pts/game, 22 min"
       }
     ]
   },
@@ -528,21 +528,21 @@
         "playerName": "Trey Murphy III",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Randle sits: Trey Murphy III 16.9 pts/game, 33 min"
+        "evidence": "If Randle sits: Trey Murphy III 17.4 pts/game, 33 min"
       },
       {
         "playerId": "5101761",
         "playerName": "Mikel Brown Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Randle sits: Mikel Brown Jr. 14.9 pts/game, 27 min"
+        "evidence": "If Randle sits: Mikel Brown Jr. 15.2 pts/game, 27 min"
       },
       {
         "playerId": "5175643",
         "playerName": "Egor Demin",
         "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Randle sits: Egor Demin 11.5 pts/game, 23 min"
+        "fair": 1.2,
+        "evidence": "If Randle sits: Egor Demin 11.4 pts/game, 22 min"
       }
     ]
   },
@@ -560,15 +560,8 @@
         "playerId": "4702382",
         "playerName": "Tristan da Silva",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Bane sits: Tristan da Silva 14.0 pts/game, 30 min"
-      },
-      {
-        "playerId": "4432165",
-        "playerName": "Jalen Suggs",
-        "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "If Bane sits: Jalen Suggs 13.4 pts/game, 29 min"
+        "fair": 1.1,
+        "evidence": "If Bane sits: Tristan da Silva 14.1 pts/game, 31 min"
       },
       {
         "playerId": "4712849",
@@ -576,6 +569,13 @@
         "rung": "pts 5+",
         "fair": 1.13,
         "evidence": "If Bane sits: Anthony Black 13.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4432165",
+        "playerName": "Jalen Suggs",
+        "rung": "pts 5+",
+        "fair": 1.19,
+        "evidence": "If Bane sits: Jalen Suggs 13.2 pts/game, 29 min"
       }
     ]
   },
@@ -590,11 +590,25 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Black sits: Desmond Bane 19.5 pts/game, 34 min"
+      },
+      {
+        "playerId": "4702382",
+        "playerName": "Tristan da Silva",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Black sits: Tristan da Silva 14.1 pts/game, 31 min"
+      },
+      {
         "playerId": "4432165",
         "playerName": "Jalen Suggs",
         "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 4.9 avg), 31 min"
+        "fair": 1.19,
+        "evidence": "If Black sits: Jalen Suggs 13.2 pts/game, 29 min"
       }
     ]
   },
@@ -619,15 +633,15 @@
         "playerId": "4702382",
         "playerName": "Tristan da Silva",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Jr. sits: Tristan da Silva 14.0 pts/game, 30 min"
+        "fair": 1.1,
+        "evidence": "If Jr. sits: Tristan da Silva 14.1 pts/game, 31 min"
       },
       {
-        "playerId": "4432165",
-        "playerName": "Jalen Suggs",
+        "playerId": "4712849",
+        "playerName": "Anthony Black",
         "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "If Jr. sits: Jalen Suggs 13.4 pts/game, 29 min"
+        "fair": 1.13,
+        "evidence": "If Jr. sits: Anthony Black 13.2 pts/game, 31 min"
       }
     ]
   },
@@ -649,18 +663,18 @@
         "evidence": "If Silva sits: Desmond Bane 19.5 pts/game, 34 min"
       },
       {
-        "playerId": "4432165",
-        "playerName": "Jalen Suggs",
-        "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "If Silva sits: Jalen Suggs 13.4 pts/game, 29 min"
-      },
-      {
         "playerId": "4712849",
         "playerName": "Anthony Black",
         "rung": "pts 5+",
         "fair": 1.13,
         "evidence": "If Silva sits: Anthony Black 13.2 pts/game, 31 min"
+      },
+      {
+        "playerId": "4432165",
+        "playerName": "Jalen Suggs",
+        "rung": "pts 5+",
+        "fair": 1.19,
+        "evidence": "If Silva sits: Jalen Suggs 13.2 pts/game, 29 min"
       }
     ]
   },
@@ -678,22 +692,22 @@
         "playerId": "6478",
         "playerName": "Nikola Vucevic",
         "rung": "pts 5+",
-        "fair": 1.42,
-        "evidence": "Wagner out → Vucevic 1.2 3pm in 6 games without him (vs 0.5 avg), 23 min"
+        "fair": 1.57,
+        "evidence": "Wagner out → Vucevic 1.1 3pm in 7 games without him (vs 0.5 avg), 24 min"
       },
       {
         "playerId": "4432165",
         "playerName": "Jalen Suggs",
         "rung": "pts 5+",
-        "fair": 1.18,
-        "evidence": "Wagner out → Suggs 23.3 pts in 6 games without him (vs 9.5 avg), 31 min"
+        "fair": 1.19,
+        "evidence": "Wagner out → Suggs 21.1 pts in 7 games without him (vs 9.5 avg), 31 min"
       },
       {
         "playerId": "4702382",
         "playerName": "Tristan da Silva",
         "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "Wagner out: Silva 3PA 7.8 (season 1.4), 33 min in 6 games without him"
+        "fair": 1.1,
+        "evidence": "Wagner out: Silva 3PA 7.9 (season 1.4), 33 min in 7 games without him"
       }
     ]
   },
@@ -715,18 +729,18 @@
         "evidence": "Cunningham out → Joe 3.8 ast in 14 games without him (vs 1.0 avg), 30 min"
       },
       {
-        "playerId": "3908845",
-        "playerName": "John Collins",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "Cunningham out → Collins 2.2 3pm in 15 games without him (vs 1.4 avg), 27 min"
-      },
-      {
         "playerId": "5107199",
         "playerName": "Daniss Jenkins",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "Cunningham out → Jenkins 2.9 3pm in 15 games without him (vs 2.1 avg), 33 min"
+      },
+      {
+        "playerId": "4066372",
+        "playerName": "Kevin Huerter",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Cunningham out → Huerter 4.3 ast in 14 games without him (vs 2.4 avg), 28 min"
       }
     ]
   },
@@ -810,7 +824,7 @@
         "playerId": "4684740",
         "playerName": "Amen Thompson",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.11,
         "evidence": "Smith out → Thompson 1.0 3pm in 3 games without him (vs 0.6 avg), 21 min"
       }
     ]
@@ -829,7 +843,7 @@
         "playerId": "3147657",
         "playerName": "Mikal Bridges",
         "rung": "pts 5+",
-        "fair": 1.22,
+        "fair": 1.23,
         "evidence": "Shamet out → Bridges 3.3 3pm in 4 games without him (vs 1.6 avg), 37 min"
       },
       {
@@ -913,9 +927,9 @@
     "teamId": "7",
     "teamName": "Denver Nuggets",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "3112335",
@@ -967,35 +981,21 @@
     ]
   },
   {
-    "playerId": "4432847",
-    "playerName": "Terrence Shannon Jr.",
-    "teamId": "16",
-    "teamName": "Minnesota Timberwolves",
+    "playerId": "3059318",
+    "playerName": "Joel Embiid",
+    "teamId": "20",
+    "teamName": "Philadelphia 76ers",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
-        "playerId": "4397002",
-        "playerName": "Ayo Dosunmu",
+        "playerId": "5105637",
+        "playerName": "Adem Bona",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Shannon out: Dosunmu 3PA 3.2 (season 1.0), 37 min in 9 games without him"
-      },
-      {
-        "playerId": "4432816",
-        "playerName": "LaMelo Ball",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Shannon out → Ball 3.9 3pm in 8 games without him (vs 3.3 avg), 33 min"
-      },
-      {
-        "playerId": "4431671",
-        "playerName": "Jaden McDaniels",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Shannon out: McDaniels 3PA 2.8 (season 0.6), 36 min in 9 games without him"
+        "fair": 1.91,
+        "evidence": "Embiid out → Bona 6.4 reb in 9 games without him (vs 2.7 avg), 20 min"
       }
     ]
   },
@@ -1005,30 +1005,63 @@
     "teamId": "13",
     "teamName": "Los Angeles Lakers",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "4397014",
         "playerName": "Quentin Grimes",
         "rung": "pts 5+",
-        "fair": 1.25,
+        "fair": 1.2,
         "evidence": "Doncic out → Grimes 2.3 3pm in 6 games without him (vs 1.8 avg), 36 min"
       },
       {
         "playerId": "4277811",
         "playerName": "Collin Sexton",
         "rung": "pts 5+",
-        "fair": 1.13,
+        "fair": 1.14,
         "evidence": "Doncic out → Sexton 1.7 3pm in 6 games without him (vs 0.8 avg), 21 min"
       },
       {
         "playerId": "3907498",
         "playerName": "Matisse Thybulle",
         "rung": "pts 5+",
-        "fair": 1.94,
+        "fair": 1.7,
         "evidence": "Doncic out → Thybulle 1.8 3pm in 5 games without him (vs 1.3 avg), 27 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4397014",
+    "playerName": "Quentin Grimes",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Austin Reaves 25.1 pts/game, 36 min"
+      },
+      {
+        "playerId": "4433136",
+        "playerName": "Walker Kessler",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Grimes sits: Walker Kessler 12.3 pts/game, 32 min"
+      },
+      {
+        "playerId": "4277811",
+        "playerName": "Collin Sexton",
+        "rung": "pts 5+",
+        "fair": 1.14,
+        "evidence": "If Grimes sits: Collin Sexton 10.2 pts/game, 17 min"
       }
     ]
   }

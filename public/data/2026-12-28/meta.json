@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T22:47:47.456Z",
+  "lastUpdated": "2026-12-27T02:30:56.848Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,13 +12,13 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "q1ExclusionLog": [
+    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 25%",
     "Nate Ament q1reb 1+: last-10 Q1 0% vs model 37%",
-    "Ryan Kalkbrenner q1reb 3+: last-10 Q1 0% vs model 27%",
     "Luke Kornet q1reb 3+: last-10 Q1 0% vs model 28%"
   ],
-  "modelSanityChecked": 248,
-  "modelSanityFailures": 78,
-  "formGuardExcludedCount": 914,
+  "modelSanityChecked": 239,
+  "modelSanityFailures": 89,
+  "formGuardExcludedCount": 871,
   "gameOddsPriceAge": {
     "401910195": "Prices from 4:33 pm",
     "401910196": "Prices from 4:33 pm",
@@ -35,48 +35,48 @@
   },
   "slateTipDate": "2026-12-28",
   "whatChanged": [
-    "Spencer Jones out → Derrick Jones Jr. +7.0 pts",
-    "Victor Wembanyama out → Dylan Harper +5.7 pts",
-    "Coby White out → Brandon Miller +4.9 pts"
+    "Kyshawn George out → Will Riley +7.1 pts",
+    "Grayson Allen out → Brandon Miller +6.1 pts",
+    "Coby White out → Brandon Miller +6.1 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_05_45PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_09_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_05_45PM.pdf",
-    "reportTime": "2026-12-26T22:45:00.000Z",
-    "rowsParsed": 109,
-    "rowsMatchedToSlate": 79
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_09_15PM.pdf",
+    "reportTime": "2026-12-27T02:15:00.000Z",
+    "rowsParsed": 145,
+    "rowsMatchedToSlate": 108
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 891,
+      "total": 850,
       "priced": 0
     },
     "reb": {
-      "total": 637,
+      "total": 602,
       "priced": 0
     },
     "3pm": {
-      "total": 772,
+      "total": 737,
       "priced": 0
     },
     "ast": {
-      "total": 457,
+      "total": 444,
       "priced": 0
     },
     "dd": {
-      "total": 69,
+      "total": 61,
       "priced": 0
     },
     "td": {
-      "total": 9,
+      "total": 10,
       "priced": 0
     },
     "q1pts": {
-      "total": 31,
+      "total": 24,
       "priced": 0
     },
     "q1reb": {
-      "total": 24,
+      "total": 22,
       "priced": 0
     },
     "q1ast": {
@@ -86,7 +86,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-26T22:47:47.848Z",
+    "ranAt": "2026-12-27T02:30:57.099Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -96,7 +96,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.2 fc=35"
+        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+10.1 fc=40"
       },
       "lac_beal": {
         "pass": true,
@@ -104,11 +104,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=6.9"
+        "why": "NYK Hart out=false; big Andre Drummond Δ=1.0"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=8.6, angles=ABSENCE"
+        "why": "Grimes want ROLE Δdown; got Δ=1.4, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,
@@ -116,7 +116,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "Δ=7.2 min, guard absence backing=true"
+        "why": "Δ=6.5 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
