@@ -1,0 +1,114 @@
+{
+  "lastUpdated": "2026-12-27T13:05:42.340Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 4,
+  "smallSlate": true,
+  "injuryImpactLog": [
+    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs",
+    "Trevon Brazile (Denver Nuggets): no redistribution reasons on slate legs",
+    "Spencer Jones (Denver Nuggets): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 84,
+  "modelSanityFailures": 15,
+  "formGuardExcludedCount": 276,
+  "gameOddsPriceAge": {
+    "401910207": "Prices from 4:33 pm",
+    "401910208": "Prices from 4:33 pm",
+    "401910209": "Prices from 4:33 pm",
+    "401910210": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-29",
+  "whatChanged": [
+    "DeMar DeRozan out → Nikola Jokic +2.8 pts",
+    "Jaylon Tyson out → Mario Hezonja boards",
+    "Rui Hachimura out → Christian Braun boards"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_08_00AM.pdf",
+    "reportTime": "2026-12-27T13:00:00.000Z",
+    "rowsParsed": 56,
+    "rowsMatchedToSlate": 16
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 293,
+      "priced": 0
+    },
+    "reb": {
+      "total": 215,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 244,
+      "priced": 0
+    },
+    "dd": {
+      "total": 27,
+      "priced": 0
+    },
+    "ast": {
+      "total": 145,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 7,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 5,
+      "priced": 0
+    },
+    "td": {
+      "total": 3,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-27T13:05:42.401Z",
+    "passCount": 1,
+    "failCount": 7,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "Derik Queen want ABSENCE Δup; got Δ=0.0, angles=none"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

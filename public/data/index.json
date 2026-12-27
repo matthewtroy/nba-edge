@@ -1,19 +1,9 @@
 {
-  "updatedAt": "2026-12-27T11:36:00.586Z",
-  "todayDate": "2026-12-27",
-  "tomorrowDate": "2026-12-28",
+  "updatedAt": "2026-12-27T13:04:20.339Z",
+  "todayDate": "2026-12-28",
+  "tomorrowDate": "2026-12-29",
   "defaultDate": "2026-12-28",
   "dates": [
-    {
-      "date": "2026-12-26",
-      "status": "locked_at_tip",
-      "statusLabel": "Locked at tip",
-      "gameCount": 5,
-      "legCount": 2718,
-      "multiCount": 4,
-      "lastUpdated": "2026-12-26T11:34:31.490Z",
-      "firstTipIso": "2026-12-25T17:00:00.000Z"
-    },
     {
       "date": "2026-12-27",
       "status": "locked_at_tip",
@@ -31,96 +21,50 @@
       "gameCount": 12,
       "legCount": 5618,
       "multiCount": 5,
-      "lastUpdated": "2026-12-27T11:36:00.586Z",
+      "lastUpdated": "2026-12-27T13:04:20.339Z",
       "firstTipIso": "2026-12-27T20:30:00.000Z"
+    },
+    {
+      "date": "2026-12-29",
+      "status": "draft",
+      "statusLabel": "Draft · updates until 7:00pm",
+      "gameCount": 4,
+      "legCount": 939,
+      "multiCount": 0,
+      "lastUpdated": "2026-12-27T13:05:42.340Z",
+      "firstTipIso": "2026-12-29T00:30:00.000Z"
     }
   ],
-  "nextPublishAt": "2026-12-27T08:00:00.000Z",
-  "nextSlateDate": "2026-12-28",
-  "firstTipAt": "2026-12-27T20:30:00.000Z",
+  "nextPublishAt": "2026-12-28T08:00:00.000Z",
+  "nextSlateDate": "2026-12-29",
+  "firstTipAt": "2026-12-29T00:30:00.000Z",
   "games": [
     {
-      "id": "401910195",
-      "away": "Oklahoma City Thunder",
-      "home": "Houston Rockets",
-      "tipIso": "2026-12-27T20:30Z",
+      "id": "401910207",
+      "away": "New Orleans Pelicans",
+      "home": "Toronto Raptors",
+      "tipIso": "2026-12-29T00:30Z",
       "status": "scheduled"
     },
     {
-      "id": "401910196",
-      "away": "Washington Wizards",
-      "home": "Cleveland Cavaliers",
-      "tipIso": "2026-12-27T23:00Z",
+      "id": "401910208",
+      "away": "Cleveland Cavaliers",
+      "home": "Boston Celtics",
+      "tipIso": "2026-12-29T01:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910197",
-      "away": "Charlotte Hornets",
-      "home": "Miami Heat",
-      "tipIso": "2026-12-27T23:00Z",
+      "id": "401910209",
+      "away": "Golden State Warriors",
+      "home": "Phoenix Suns",
+      "tipIso": "2026-12-29T02:00Z",
       "status": "scheduled"
     },
     {
-      "id": "401910198",
-      "away": "Brooklyn Nets",
-      "home": "New York Knicks",
-      "tipIso": "2026-12-27T23:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910199",
-      "away": "Milwaukee Bucks",
-      "home": "Orlando Magic",
-      "tipIso": "2026-12-27T23:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910200",
-      "away": "Utah Jazz",
-      "home": "Sacramento Kings",
-      "tipIso": "2026-12-27T23:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910201",
-      "away": "Portland Trail Blazers",
-      "home": "Detroit Pistons",
-      "tipIso": "2026-12-28T00:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910202",
-      "away": "Atlanta Hawks",
-      "home": "San Antonio Spurs",
-      "tipIso": "2026-12-28T00:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910203",
-      "away": "Indiana Pacers",
-      "home": "Denver Nuggets",
-      "tipIso": "2026-12-28T01:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910204",
+      "id": "401910210",
       "away": "Minnesota Timberwolves",
-      "home": "Golden State Warriors",
-      "tipIso": "2026-12-28T01:30Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910205",
-      "away": "Philadelphia 76ers",
-      "home": "LA Clippers",
-      "tipIso": "2026-12-28T02:00Z",
-      "status": "scheduled"
-    },
-    {
-      "id": "401910206",
-      "away": "Memphis Grizzlies",
-      "home": "Los Angeles Lakers",
-      "tipIso": "2026-12-28T02:00Z",
+      "home": "Denver Nuggets",
+      "tipIso": "2026-12-29T03:30Z",
       "status": "scheduled"
     }
   ]
