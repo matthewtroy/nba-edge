@@ -65,7 +65,9 @@ import {
 } from "../lib/likely-absences.js";
 import {
   CONFIRMED_STARTER_TAG,
+  NOT_STARTING_TAG,
   PROJECTED_STARTER_TAG,
+  applyConfirmedBenchLegTags,
   confirmedLineupDue,
   confirmedLineupMisses,
   loadStoredConfirmedLineups,
@@ -688,12 +690,16 @@ export function runModel(input: ModelRunInput): {
           ? { inLineup: inConfirmed, source: "confirmed" }
           : starterProjection.source === "boxscore"
             ? { inLineup: inProjected, source: "boxscore" }
-            : { inLineup: false, source: "minutes-proxy" }
+            : starterProjection.source === "unknown"
+              ? { inLineup: false, source: "minutes-proxy" }
+              : { inLineup: false, source: "minutes-proxy" }
       );
       const starterTag = confirmedStarterIds
         ? inConfirmed
           ? CONFIRMED_STARTER_TAG
-          : null
+          : inProjected
+            ? NOT_STARTING_TAG
+            : null
         : starterProjection.source === "boxscore" && inProjected
           ? PROJECTED_STARTER_TAG
           : null;
@@ -802,6 +808,11 @@ export function runModel(input: ModelRunInput): {
   }
 
   console.log(`starters: ${starterFlagCount} of ${slatePlayerCount} players flagged`);
+  if (starterFlagCount === 0 && slatePlayerCount >= 12) {
+    console.warn(
+      "::warning::starters: completed slate model run flagged zero starters — check game-log-cache started from boxscores"
+    );
+  }
 
   const modelSanity = checkModelSanity(sanityInputs);
   logModelSanity(modelSanity);
@@ -991,6 +1002,7 @@ export function runModel(input: ModelRunInput): {
   if (confirmedByTeam.size) {
     const alerts = confirmedLineupMisses(eligiblePicks, confirmedByTeam, teamIdByPlayer);
     for (const line of alerts) console.log(`::warning::${line}`);
+    applyConfirmedBenchLegTags(eligiblePicks, confirmedByTeam, teamIdByPlayer);
   }
   const formGuardPicks = eligiblePicks.filter(passesFormGuard);
   const smallSlateForCards = input.smallSlate ?? input.slate.length <= 4;

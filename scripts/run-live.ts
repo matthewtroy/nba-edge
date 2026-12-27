@@ -109,6 +109,7 @@ import {
   runLeagueSeasonBackfill,
   type LeagueBackfillReport,
 } from "../lib/league-season-backfill.js";
+import { repairStartedFlagsFromRecentFinals } from "../lib/game-log-started-repair.js";
 import { matchupGateLogLine, matchupSignalsReady } from "../lib/matchup-gate.js";
 import { MATCHUP_ENABLED } from "../lib/pricing-config.js";
 import { backfillRosterLogsOnce } from "../lib/season-log-backfill.js";
@@ -767,6 +768,14 @@ export async function runLivePipeline(
         concurrency: 2,
         until: now,
       });
+      const startedRepair = await repairStartedFlagsFromRecentFinals(gameLogCache, {
+        until: now,
+      });
+      if (startedRepair.rowsTouched > 0) {
+        console.log(
+          `game-log started repair: ${startedRepair.rowsTouched} row(s) from ${startedRepair.gamesChecked} recent finals`
+        );
+      }
       for (const p of players) {
         const cached = gameLogCache[p.id]?.logs;
         if (cached?.length) {

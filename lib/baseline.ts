@@ -46,6 +46,7 @@ function enrichEspnWithBoxscore(espn: PlayerGameLog, box: PlayerGameLog): Player
   if (next.fga == null && box.fga != null) next.fga = box.fga;
   if (next.fta == null && box.fta != null) next.fta = box.fta;
   if (next.fg3a == null && box.fg3a != null) next.fg3a = box.fg3a;
+  if (box.started === true || box.started === false) next.started = box.started;
   return next;
 }
 

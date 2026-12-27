@@ -8,7 +8,9 @@ export const CONFIRMED_STARTER_TAG = "Confirmed starter";
 /** Confirmed NBA.com lineups apply from 30 minutes before tip. */
 export const CONFIRMED_LINEUP_WINDOW_MS = 30 * 60 * 1000;
 
-export type StarterSource = "boxscore" | "minutes-proxy";
+export type StarterSource = "boxscore" | "minutes-proxy" | "unknown";
+
+export const NOT_STARTING_TAG = "Not starting";
 
 export type TeamStarterProjection = {
   teamId: string;
@@ -19,6 +21,19 @@ export type TeamStarterProjection = {
 };
 
 type RosterPlayer = { id: string; logs: PlayerGameLog[] };
+
+/** Latest date any teammate logged minutes this season (completed game proxy). */
+export function teamLatestPlayedGameDate(players: RosterPlayer[]): string {
+  let best = "";
+  for (const p of players) {
+    for (const g of p.logs) {
+      if (g.minutes < 1) continue;
+      const d = (g.date ?? "").slice(0, 10);
+      if (d > best) best = d;
+    }
+  }
+  return best;
+}
 
 function averageMinutes(logs: PlayerGameLog[]): number {
   const played = logs.filter((g) => g.minutes >= 1);
@@ -176,6 +191,11 @@ export function projectTeamStarters(input: {
 }): TeamStarterProjection {
   const flagged = flaggedTeamGames(input.players);
   const box = latestBoxscoreStarters(input.players);
+  const latestPlayed = teamLatestPlayedGameDate(input.players);
+  const boxDay = box?.date?.slice(0, 10) ?? "";
+  if (box && latestPlayed && boxDay && boxDay < latestPlayed) {
+    return { teamId: input.teamId, playerIds: [], source: "unknown" };
+  }
   if (!box) {
     return {
       teamId: input.teamId,
@@ -384,7 +404,34 @@ export function confirmedLineupMisses(
   return alerts;
 }
 
-export function stampStarterTag(leg: PickLeg, label: typeof PROJECTED_STARTER_TAG | typeof CONFIRMED_STARTER_TAG | null): void {
-  leg.tags = leg.tags.filter((t) => t !== PROJECTED_STARTER_TAG && t !== CONFIRMED_STARTER_TAG);
+export function stampStarterTag(
+  leg: PickLeg,
+  label: typeof PROJECTED_STARTER_TAG | typeof CONFIRMED_STARTER_TAG | typeof NOT_STARTING_TAG | null
+): void {
+  leg.tags = leg.tags.filter(
+    (t) =>
+      t !== PROJECTED_STARTER_TAG && t !== CONFIRMED_STARTER_TAG && t !== NOT_STARTING_TAG
+  );
   if (label) leg.tags.push(label);
+}
+
+/** Confirmed NBA.com five: bench players on published starter legs get Not starting. */
+export function applyConfirmedBenchLegTags(
+  legs: PickLeg[],
+  confirmedByTeam: Map<string, Set<string>>,
+  teamIdByPlayer: Map<string, string>
+): void {
+  for (const leg of legs) {
+    const teamId = teamIdByPlayer.get(leg.playerId);
+    if (!teamId) continue;
+    const confirmed = confirmedByTeam.get(teamId);
+    if (!confirmed?.size) continue;
+    if (confirmed.has(leg.playerId)) continue;
+    const starterLeg =
+      leg.starter === true ||
+      leg.tags.includes(PROJECTED_STARTER_TAG) ||
+      leg.tags.includes(CONFIRMED_STARTER_TAG);
+    if (!starterLeg) continue;
+    stampStarterTag(leg, NOT_STARTING_TAG);
+  }
 }

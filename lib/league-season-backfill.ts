@@ -164,6 +164,9 @@ export async function runLeagueSeasonBackfill(
           if (!existing.opponentTeamId && row.opponentTeamId) {
             existing.opponentTeamId = row.opponentTeamId;
           }
+          if (row.started === true || row.started === false) {
+            existing.started = row.started;
+          }
         }
         entry.logs = dedupePlayerGameLogsByGameId(entry.logs);
         logCache[playerId] = entry;

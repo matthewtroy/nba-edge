@@ -50,6 +50,7 @@ function mergeEspnRowIntoLog(log: PlayerGameLog, espn: PlayerGameLog): PlayerGam
   if (espn.fga != null) next.fga = espn.fga;
   if (espn.fta != null) next.fta = espn.fta;
   if (espn.fg3a != null) next.fg3a = espn.fg3a;
+  if (espn.started === true || espn.started === false) next.started = espn.started;
   if (!next.suspectStats?.length) delete next.suspectStats;
   return stampSuspectStatsOnLog(next);
 }
