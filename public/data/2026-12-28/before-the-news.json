@@ -1,26 +1,5 @@
 [
   {
-    "playerId": "5142718",
-    "playerName": "AJ Dybantsa",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5160992",
-        "playerName": "Alex Sarr",
-        "rung": "pts 5+",
-        "bookie": "TAB",
-        "price": 1.05,
-        "fair": 1.05,
-        "evidence": "Dybantsa out → Sarr 2.8 ast in 4 games without him (vs 1.4 avg), 25 min"
-      }
-    ]
-  },
-  {
     "playerId": "6583",
     "playerName": "Anthony Davis",
     "teamId": "27",
@@ -46,6 +25,61 @@
         "price": 1.05,
         "fair": 1.05,
         "evidence": "Davis out → Sarr 2.2 3pm in 6 games without him (vs 1.2 avg), 30 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5142718",
+    "playerName": "AJ Dybantsa",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "rung": "pts 5+",
+        "bookie": "TAB",
+        "price": 1.05,
+        "fair": 1.05,
+        "evidence": "Dybantsa out → Sarr 2.8 ast in 4 games without him (vs 1.4 avg), 25 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "questionable",
+      "b2b-rest"
+    ],
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "6583",
+        "playerName": "Anthony Davis",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If George sits: Anthony Davis 24.3 pts/game, 35 min"
+      },
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If George sits: AJ Dybantsa 17.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If George sits: Trae Young 17.2 pts/game, 34 min"
       }
     ]
   },
@@ -116,40 +150,6 @@
         "price": 1.02,
         "fair": 1.13,
         "evidence": "If Camara sits: Jrue Holiday 13.7 pts/game, 29 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "questionable",
-      "b2b-rest"
-    ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "6583",
-        "playerName": "Anthony Davis",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If George sits: Anthony Davis 24.3 pts/game, 35 min"
-      },
-      {
-        "playerId": "5142718",
-        "playerName": "AJ Dybantsa",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If George sits: AJ Dybantsa 17.4 pts/game, 34 min"
-      },
-      {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If George sits: Trae Young 17.2 pts/game, 34 min"
       }
     ]
   },

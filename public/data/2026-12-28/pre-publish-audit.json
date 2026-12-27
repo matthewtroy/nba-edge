@@ -1,6 +1,6 @@
 {
   "slateDate": "2026-12-28",
-  "generatedAt": "2026-12-27T08:37:04.173Z",
+  "generatedAt": "2026-12-27T08:50:32.971Z",
   "checks": [
     {
       "id": "slate",
@@ -42,7 +42,7 @@
       "id": "game_log_suspect",
       "label": "Game log suspect",
       "severity": "warn",
-      "detail": "Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)"
+      "detail": "Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)"
     },
     {
       "id": "card_leg_price_vs_fair",
@@ -84,7 +84,7 @@
       "id": "injuries_branch_vs_official",
       "label": "Injuries branch vs NBA report",
       "severity": "ok",
-      "detail": "persist 2026-12-27T08:30:00.000Z · NBA report 2026-12-27T08:30:00.000Z"
+      "detail": "persist 2026-12-27T08:45:00.000Z · NBA report 2026-12-27T08:45:00.000Z"
     },
     {
       "id": "beneficiary_reason_mismatch",
@@ -172,7 +172,7 @@
     }
   ],
   "ciLines": [
-    "::warning::2026-12-28 pre-publish audit game_log_suspect: Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)",
+    "::warning::2026-12-28 pre-publish audit game_log_suspect: Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)",
     "::warning::2026-12-28 pre-publish audit beneficiary_reason_mismatch: Zuby Ejiofor on Injuries (Aaron Wiggins) but 7 priced leg(s) lack injury reason; Onyeka Okongwu on Injuries (Aaron Wiggins) but 8 priced leg(s) lack injury reason; Cam Spencer on Injuries (Mouhamed Gueye) but 46 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Mouhamed Gueye) but 13 priced leg(s) lack injury reason"
   ]
 }
