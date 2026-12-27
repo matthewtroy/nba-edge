@@ -13,12 +13,19 @@ export function mainPlayPreferenceTier(leg: PickLeg, bookie?: string): number {
     (mins >= MAIN_PLAY_STARTER_MINUTES || cappedStarterProductionOk(leg));
   const angle = isQualifyingMainPlayAngleLeg(leg);
   const rebAngle = angle && leg.market === "reb";
+  const astAngle = angle && leg.market === "ast";
   if (rebAngle && starterStar) return 50;
-  if (angle && starterStar) return 40;
-  if (angle) return 30;
-  if (qualifiesMainPlayEvValueFill(leg, bookie)) return 20;
-  if (leg.market === "pts" || leg.market === "3pm") return 5;
-  return 15;
+  if (astAngle && starterStar) return 45;
+  if (rebAngle) return 40;
+  if (leg.market === "reb" && starterStar) return 28;
+  if (astAngle) return 26;
+  if (leg.market === "reb") return 22;
+  if (leg.market === "ast") return 20;
+  if (angle) return 18;
+  if (qualifiesMainPlayEvValueFill(leg, bookie)) return 16;
+  if (leg.market === "pts") return 8;
+  if (leg.market === "3pm") return 0;
+  return 12;
 }
 
 export function compareMainPlayPreference(

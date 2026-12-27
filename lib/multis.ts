@@ -1,4 +1,11 @@
-import type { PickLeg, MultiBet, MultiType, MultiNotBuilt, PlayerGameLog } from "./types.js";
+import type {
+  PickLeg,
+  MultiBet,
+  MultiType,
+  MultiNotBuilt,
+  PlayerGameLog,
+  InjuryEntry,
+} from "./types.js";
 import { priorityAngleCount } from "./priority-angles.js";
 import { q1MultiBlendP } from "./q1-multi-probability.js";
 import {
@@ -148,7 +155,18 @@ import {
   LONGSHOT_MIN_CALIBRATED_EDGE,
 } from "./playbook-official-eligibility.js";
 import { playbookGuardrailOk } from "./playbook/guardrails.js";
-import { gateLineViolation } from "./main-play-eligibility.js";
+import {
+  gateLineViolation,
+  mainPlayStructuralOk,
+} from "./main-play-eligibility.js";
+import {
+  compareMainPlaySlateLegs,
+  maxMainPlayLegsPerTeam,
+  MAIN_PLAY_SLATE_LEG_MIN,
+  MAIN_PLAY_SLATE_FILL_MAX,
+  qualifiesMainPlaySlateLeg,
+  type MainPlaySlateContext,
+} from "./main-play-slate-builder.js";
 import { playbookPlayFromLeg } from "./playbook/apply.js";
 import {
   isMainPlayValueFillLeg,
@@ -772,8 +790,12 @@ function canAddMainPlayLeg(
   }
   if (slateSize === 2) {
     if (mates.length >= 2) return false;
+    const teamCount = chosen.filter((p) => p.team === leg.team).length;
+    if (teamCount >= maxMainPlayLegsPerTeam(slateSize)) return false;
     return true;
   }
+  const teamCount = chosen.filter((p) => p.team === leg.team).length;
+  if (teamCount >= maxMainPlayLegsPerTeam(slateSize)) return false;
   return true;
 }
 
@@ -808,8 +830,9 @@ function mainPlayPoolAtBookie(
   _minEdgeFraction: number,
   catalog: PickLeg[],
   index: CatalogMarketIndex,
-  slateSize: number
+  slateCtx: MainPlaySlateContext
 ): PickLeg[] {
+  const { slateSize } = slateCtx;
   const ctx = builderRungContextFromAngleFirst(getAngleFirstContext());
   const byId = new Map<string, PickLeg>();
 
@@ -820,11 +843,13 @@ function mainPlayPoolAtBookie(
     if (seenPlayerMarket.has(key)) continue;
     seenPlayerMarket.add(key);
     for (const rung of angleRungsAtBookie(seed, bookie, catalog, index)) {
+      if (!qualifiesMainPlaySlateLeg(rung, bookie, slateCtx)) continue;
       byId.set(rung.id, rung);
     }
   }
 
   for (const leg of eligible) {
+    if (leg.market === "3pm") continue;
     if (isQualifyingMainPlayAngleLeg(leg)) continue;
     const valueFill = qualifiesMainPlayValueFillLeg(leg, bookie);
     if (!valueFill && !legPassesBuilderRungPickGates(leg, bookie, ctx, { mutateColdNote: true })) {
@@ -832,17 +857,35 @@ function mainPlayPoolAtBookie(
     }
     const priced = asBookieLeg(leg, bookie, catalog, index);
     if (!priced) continue;
+    const legPrice = legPriceAtBookie(priced, bookie);
+    if (legPrice == null || legPrice + 1e-9 < MAIN_PLAY_SLATE_LEG_MIN) continue;
+    if (
+      valueFill &&
+      legPrice > MAIN_PLAY_SLATE_FILL_MAX + 1e-9 &&
+      !isQualifyingMainPlayAngleLeg(priced)
+    ) {
+      continue;
+    }
     if (
       !qualifiesMainPlayValueFillLeg(priced, bookie) &&
       !legPassesBuilderRungPickGates(priced, bookie, ctx, { mutateColdNote: true })
     ) {
       continue;
     }
+    if (!qualifiesMainPlaySlateLeg(priced, bookie, slateCtx)) continue;
     if (!mainPlayNearLineOk(priced, bookie, catalog, index)) continue;
     byId.set(priced.id, priced);
   }
 
-  return pruneOneLegPerTeam([...byId.values()].sort(sortMainPlayPoolLegs), slateSize, bookie);
+  return pruneOneLegPerTeam(
+    [...byId.values()].sort((a, b) => {
+      const slateRank = compareMainPlaySlateLegs(a, b);
+      if (slateRank !== 0) return slateRank;
+      return sortMainPlayPoolLegs(a, b);
+    }),
+    slateSize,
+    bookie
+  );
 }
 
 function qualifiesDoubleUpStructural(leg: PickLeg): boolean {
@@ -1115,6 +1158,12 @@ function buildMainPlay(
   let maxClash = 0;
   let bestShortfall: string | null = null;
 
+  const slateCtx: MainPlaySlateContext = {
+    picks: catalog,
+    injuries: getAngleFirstContext()?.injuries ?? [],
+    slateSize,
+  };
+
   for (const bookie of bookiesByCoverage(eligible, CARD_FEED_BOOKIES)) {
     const pool = mainPlayPoolAtBookie(
       eligible,
@@ -1122,7 +1171,7 @@ function buildMainPlay(
       minEdgeFraction,
       catalog,
       index,
-      slateSize
+      slateCtx
     );
     if (pool.length > maxEdgePool) {
       maxEdgePool = pool.length;
@@ -1204,19 +1253,22 @@ function buildMainPlay(
   };
   };
 
-  const structural = picks.filter(
-    (l) =>
+  const structural = picks.filter((l) => {
+    if (l.market === "3pm") return false;
+    return (
       qualifiesPlaybookMainStructural(l) ||
       qualifiesMainPlayValueFillLeg(l) ||
-      isMainPlayValueFillLeg(l)
-  );
+      isMainPlayValueFillLeg(l) ||
+      mainPlayStructuralOk(l)
+    );
+  });
   const angleStructural = structural.filter((l) => isQualifyingMainPlayAngleLeg(l));
   const valueStructural = structural.filter((l) => !isQualifyingMainPlayAngleLeg(l));
   const angleIds = new Set(angleStructural.map((l) => l.id));
-  /** Angles first in rank order; value legs fill when angles cannot complete a 3-leg card. */
   const eligible = [
-    ...angleStructural,
-    ...valueStructural.filter((l) => !angleIds.has(l.id)),
+    ...[...angleStructural, ...valueStructural.filter((l) => !angleIds.has(l.id))].sort(
+      compareMainPlaySlateLegs
+    ),
   ];
   const legNeed = mainPlayLegNeed();
   const playbookSearch = {
