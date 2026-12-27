@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlayerGameLog } from "../lib/types";
-import {
-  MILESTONE_FAIR_PRICE_CAP,
-  milestoneBlendedProbability,
-  milestoneFairAndTake,
-} from "../lib/milestone-fair-price";
+import { milestoneBlendedProbability, milestoneLegPricing } from "../lib/milestone-fair-price";
 
 const row = (over: Partial<PlayerGameLog>): PlayerGameLog => ({
   date: "2026-12-01",
@@ -18,15 +14,14 @@ const row = (over: Partial<PlayerGameLog>): PlayerGameLog => ({
 });
 
 describe("milestone fair price", () => {
-  it("caps extreme fair prices below bookie range", () => {
-    const mf = milestoneFairAndTake(0.002, true, 1.08);
-    expect(mf.fairUnavailable).toBe(true);
-    const ok = milestoneFairAndTake(0.12, true, 1.08);
-    expect(ok.fair).toBeLessThanOrEqual(MILESTONE_FAIR_PRICE_CAP);
-    expect(ok.fair).toBeGreaterThan(5);
+  it("insufficient sample: no fair price, explicit reason", () => {
+    const mp = milestoneLegPricing(0.15, [row({})], "dd", 1.08);
+    expect(mp.sufficient).toBe(false);
+    expect(mp.fair).toBe(0);
+    expect(mp.insufficientReason).toBe("Not enough data");
   });
 
-  it("blends model p with empirical DD rate when enough logs", () => {
+  it("blends season projection with log DD rate when enough games", () => {
     const logs = Array.from({ length: 10 }, (_, i) =>
       row({
         gameId: `g${i}`,
@@ -35,9 +30,13 @@ describe("milestone fair price", () => {
         ast: 3,
       })
     );
-    const { p, sufficient } = milestoneBlendedProbability(0.04, logs, "dd");
+    const season = 0.04;
+    const { p, sufficient } = milestoneBlendedProbability(season, logs, "dd");
     expect(sufficient).toBe(true);
-    expect(p).toBeGreaterThan(0.04);
-    expect(p).toBeLessThan(0.35);
+    expect(p).toBeGreaterThan(season);
+    const mp = milestoneLegPricing(season, logs, "dd", 1.08);
+    expect(mp.sufficient).toBe(true);
+    expect(mp.fair).toBeGreaterThan(2);
+    expect(mp.fair).toBeLessThan(50);
   });
 });

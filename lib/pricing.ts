@@ -70,10 +70,7 @@ import {
   h2hSheetLineFromSummary,
   type H2hLineupContext,
 } from "./h2h-leg.js";
-import {
-  milestoneBlendedProbability,
-  milestoneFairAndTake,
-} from "./milestone-fair-price.js";
+import { milestoneLegPricing } from "./milestone-fair-price.js";
 
 export const Q1_HIT_RATE_GAP_PP = 0.2;
 
@@ -470,18 +467,25 @@ export function buildLegsForPlayer(
     let fair: number;
     let takeAt: number;
     let fairUnavailable = false;
+    let milestoneInsufficientReason: string | null = null;
     if (milestone) {
-      const blended = milestoneBlendedProbability(
+      const mp = milestoneLegPricing(
         finalP,
         displayLogs,
-        market as "dd" | "td"
+        market as "dd" | "td",
+        ctx.minEdge
       );
-      finalP = blended.p;
-      const mf = milestoneFairAndTake(blended.p, blended.sufficient, ctx.minEdge);
-      fair = mf.fair;
-      takeAt = mf.takeAt;
-      fairUnavailable = mf.fairUnavailable;
-      if (fairUnavailable && !book) return;
+      fairUnavailable = !mp.sufficient;
+      milestoneInsufficientReason = mp.insufficientReason;
+      if (!mp.sufficient && !book) return;
+      if (mp.sufficient) {
+        finalP = mp.probability;
+        fair = mp.fair;
+        takeAt = mp.takeAt;
+      } else {
+        fair = 0;
+        takeAt = 0;
+      }
     } else {
       ({ fair, takeAt } = fairAndTakeAt(finalP, ctx.minEdge));
     }
@@ -629,6 +633,12 @@ export function buildLegsForPlayer(
       teamSeasonPpg: ctx.teamSeasonPpg,
     });
     leg.reasons = gateLegReasons(leg.reasons, leg.market, 3, leg.line);
+    if (milestoneInsufficientReason) {
+      leg.reasons = [
+        { type: "form" as const, text: milestoneInsufficientReason },
+        ...leg.reasons,
+      ].slice(0, 5);
+    }
     leg.reasonLine = topReasonLines(leg.reasons, 3);
     legs.push(leg);
   };
