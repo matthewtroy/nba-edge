@@ -1,6 +1,6 @@
 {
   "slateDate": "2026-12-28",
-  "generatedAt": "2026-12-27T08:24:51.322Z",
+  "generatedAt": "2026-12-27T08:37:04.173Z",
   "checks": [
     {
       "id": "slate",
@@ -12,7 +12,7 @@
       "id": "odds_coverage",
       "label": "Odds coverage",
       "severity": "ok",
-      "detail": "pricedLegCounts 4113 · probed 0 events"
+      "detail": "pricedLegCounts 4044 · probed 0 events"
     },
     {
       "id": "pricing_ladder_monotonic",
@@ -36,13 +36,13 @@
       "id": "angles",
       "label": "Angles",
       "severity": "ok",
-      "detail": "919 playbook-tagged legs"
+      "detail": "865 playbook-tagged legs"
     },
     {
       "id": "game_log_suspect",
       "label": "Game log suspect",
       "severity": "warn",
-      "detail": "Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)"
+      "detail": "Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)"
     },
     {
       "id": "card_leg_price_vs_fair",
@@ -60,7 +60,7 @@
       "id": "cards_main_play",
       "label": "Main Play",
       "severity": "ok",
-      "detail": "3 legs @ Sportsbet $7.16"
+      "detail": "3 legs @ Ladbrokes $5.11"
     },
     {
       "id": "publish_window",
@@ -84,39 +84,39 @@
       "id": "injuries_branch_vs_official",
       "label": "Injuries branch vs NBA report",
       "severity": "ok",
-      "detail": "persist 2026-12-27T08:15:00.000Z · NBA report 2026-12-27T08:15:00.000Z"
+      "detail": "persist 2026-12-27T08:30:00.000Z · NBA report 2026-12-27T08:30:00.000Z"
     },
     {
       "id": "beneficiary_reason_mismatch",
       "label": "Beneficiary reason parity",
       "severity": "warn",
-      "detail": "Zuby Ejiofor on Injuries (Aaron Wiggins) but 7 priced leg(s) lack injury reason; Onyeka Okongwu on Injuries (Aaron Wiggins) but 8 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Mouhamed Gueye) but 13 priced leg(s) lack injury reason; Julian Champagnie on Injuries (Mouhamed Gueye) but 43 priced leg(s) lack injury reason"
+      "detail": "Zuby Ejiofor on Injuries (Aaron Wiggins) but 7 priced leg(s) lack injury reason; Onyeka Okongwu on Injuries (Aaron Wiggins) but 8 priced leg(s) lack injury reason; Cam Spencer on Injuries (Mouhamed Gueye) but 46 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Mouhamed Gueye) but 13 priced leg(s) lack injury reason"
     }
   ],
   "coverageTable": [
     {
       "market": "3pm",
-      "legsBefore": 938,
-      "legsAfter": 938,
+      "legsBefore": 943,
+      "legsAfter": 943,
       "pricedAfter": 623
     },
     {
       "market": "ast",
-      "legsBefore": 1003,
-      "legsAfter": 1003,
-      "pricedAfter": 680
+      "legsBefore": 985,
+      "legsAfter": 985,
+      "pricedAfter": 672
     },
     {
       "market": "dd",
-      "legsBefore": 133,
-      "legsAfter": 133,
+      "legsBefore": 132,
+      "legsAfter": 132,
       "pricedAfter": 123
     },
     {
       "market": "pts",
-      "legsBefore": 2313,
-      "legsAfter": 2313,
-      "pricedAfter": 1868
+      "legsBefore": 2257,
+      "legsAfter": 2257,
+      "pricedAfter": 1810
     },
     {
       "market": "q1ast",
@@ -126,8 +126,8 @@
     },
     {
       "market": "q1pts",
-      "legsBefore": 17,
-      "legsAfter": 17,
+      "legsBefore": 13,
+      "legsAfter": 13,
       "pricedAfter": 0
     },
     {
@@ -138,9 +138,9 @@
     },
     {
       "market": "reb",
-      "legsBefore": 1249,
-      "legsAfter": 1249,
-      "pricedAfter": 784
+      "legsBefore": 1231,
+      "legsAfter": 1231,
+      "pricedAfter": 781
     },
     {
       "market": "td",
@@ -152,17 +152,17 @@
   "genericVsLast5": [
     {
       "metric": "legCount",
-      "current": 5710,
+      "current": 5618,
       "medianLast5": 0
     },
     {
       "metric": "pricedLegs",
-      "current": 4113,
+      "current": 4044,
       "medianLast5": 0
     },
     {
       "metric": "angleLegs",
-      "current": 919,
+      "current": 865,
       "medianLast5": 0
     },
     {
@@ -172,7 +172,7 @@
     }
   ],
   "ciLines": [
-    "::warning::2026-12-28 pre-publish audit game_log_suspect: Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)",
-    "::warning::2026-12-28 pre-publish audit beneficiary_reason_mismatch: Zuby Ejiofor on Injuries (Aaron Wiggins) but 7 priced leg(s) lack injury reason; Onyeka Okongwu on Injuries (Aaron Wiggins) but 8 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Mouhamed Gueye) but 13 priced leg(s) lack injury reason; Julian Champagnie on Injuries (Mouhamed Gueye) but 43 priced leg(s) lack injury reason"
+    "::warning::2026-12-28 pre-publish audit game_log_suspect: Tre Johnson pts L10 includes suspect 2026-12-06T23:00:00.000+00:00 (pts); Bilal Coulibaly pts L10 includes suspect 2026-12-26T18:00:00.000+00:00 (pts); Jayson Kent pts L10 includes suspect 2026-12-24T00:30:00.000+00:00 (pts); Robert Williams III pts L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts); Robert Williams III dd L10 includes suspect 2026-12-16T04:00:00.000+00:00 (pts)",
+    "::warning::2026-12-28 pre-publish audit beneficiary_reason_mismatch: Zuby Ejiofor on Injuries (Aaron Wiggins) but 7 priced leg(s) lack injury reason; Onyeka Okongwu on Injuries (Aaron Wiggins) but 8 priced leg(s) lack injury reason; Cam Spencer on Injuries (Mouhamed Gueye) but 46 priced leg(s) lack injury reason; Jaylen Wells on Injuries (Mouhamed Gueye) but 13 priced leg(s) lack injury reason"
   ]
 }

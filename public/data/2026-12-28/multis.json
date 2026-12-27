@@ -5,44 +5,45 @@
       "label": "Main Play",
       "legs": [
         "4395712-ast-8",
-        "4903027-reb-8",
-        "5175737-ast-5"
+        "4433083-ast-7",
+        "4869342-reb-8"
       ],
-      "combinedProbability": 0.24401133599999994,
-      "combinedFairPrice": 4.1,
-      "combinedTakeAt": 4.43,
-      "buildBookie": "Sportsbet",
-      "buildBookieTotal": 7.16,
-      "bestBookie": "Sportsbet",
-      "bestBookieTotal": 7.16,
+      "combinedProbability": 0.20884036799999997,
+      "combinedFairPrice": 4.79,
+      "combinedTakeAt": 5.17,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 5.11,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 5.11,
       "bookieTotals": {
-        "Sportsbet": 7.16,
-        "TABtouch": 7.14,
-        "Ladbrokes": 7.08,
-        "Neds": 7.08,
-        "PointsBet": 6.76,
-        "Unibet": 6.88
+        "TABtouch": 5.45,
+        "Ladbrokes": 5.11,
+        "Neds": 5.11,
+        "Unibet": 5.21
       },
-      "summary": "1 angle + 2 value @ Sportsbet",
-      "cardTier": "diamond"
+      "summary": "2 angle + 1 value @ Ladbrokes"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "4684742-reb-8"
+        "3112335-ast-10"
       ],
-      "combinedProbability": 0.63,
-      "combinedFairPrice": 1.59,
-      "combinedTakeAt": 1.72,
-      "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 1.88,
-      "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 1.88,
+      "combinedProbability": 0.569,
+      "combinedFairPrice": 1.76,
+      "combinedTakeAt": 1.9,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.05,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.05,
       "bookieTotals": {
-        "TAB": 1.72,
-        "Ladbrokes": 1.88,
-        "Neds": 1.88
+        "Sportsbet": 1.94,
+        "TAB": 1.8,
+        "TABtouch": 2.16,
+        "Ladbrokes": 1.95,
+        "Neds": 1.95,
+        "PointsBet": 2.05,
+        "Unibet": 2.14
       },
       "summary": "1 leg · aim ~$2 @ one bookie",
       "cardTier": "radiant"
@@ -52,27 +53,26 @@
       "label": "Booster",
       "variant": "slateAngle",
       "legs": [
-        "4903027-3pm-4",
+        "4903027-3pm-3",
         "4395712-ast-9",
         "3936299-3pm-4"
       ],
-      "combinedProbability": 0.114192,
-      "combinedFairPrice": 8.76,
-      "combinedTakeAt": 9.46,
+      "combinedProbability": 0.147888,
+      "combinedFairPrice": 6.76,
+      "combinedTakeAt": 7.3,
       "buildBookie": "Ladbrokes",
-      "buildBookieTotal": 14.71,
+      "buildBookieTotal": 8.74,
       "bestBookie": "Ladbrokes",
-      "bestBookieTotal": 14.71,
+      "bestBookieTotal": 8.74,
       "bookieTotals": {
-        "TABtouch": 16.49,
-        "Ladbrokes": 14.71,
-        "Neds": 14.71,
-        "PointsBet": 14.47,
-        "Unibet": 16.12
+        "TABtouch": 9.8,
+        "Ladbrokes": 8.74,
+        "Neds": 8.74,
+        "PointsBet": 8.33,
+        "Unibet": 9.62
       },
       "stakeUnits": 0.1,
-      "summary": "3 higher-rung angle legs slate-wide @ Ladbrokes · includes SGM - bookie price may be lower",
-      "cardTier": "bronze"
+      "summary": "3 higher-rung angle legs slate-wide @ Ladbrokes · includes SGM - bookie price may be lower"
     },
     {
       "type": "boostSgm",
