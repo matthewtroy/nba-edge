@@ -14,7 +14,7 @@
         "playerName": "Donovan Mitchell",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "If Harden sits: Donovan Mitchell 25.0 pts/game, 34 min"
+        "evidence": "If Harden sits: Donovan Mitchell 25.3 pts/game, 34 min"
       },
       {
         "playerId": "4432158",
@@ -28,40 +28,7 @@
         "playerName": "Jarrett Allen",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "If Harden sits: Jarrett Allen 12.9 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3908809",
-    "playerName": "Donovan Mitchell",
-    "teamId": "5",
-    "teamName": "Cleveland Cavaliers",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "3992",
-        "playerName": "James Harden",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Mitchell sits: James Harden 19.2 pts/game, 34 min"
-      },
-      {
-        "playerId": "4432158",
-        "playerName": "Evan Mobley",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Mitchell sits: Evan Mobley 16.4 pts/game, 33 min"
-      },
-      {
-        "playerId": "4066328",
-        "playerName": "Jarrett Allen",
-        "rung": "pts 5+",
-        "fair": 1.13,
-        "evidence": "If Mitchell sits: Jarrett Allen 12.9 pts/game, 28 min"
+        "evidence": "If Harden sits: Jarrett Allen 13.0 pts/game, 28 min"
       }
     ]
   },
@@ -80,21 +47,54 @@
         "playerName": "Donovan Mitchell",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "If Mobley sits: Donovan Mitchell 25.0 pts/game, 34 min"
+        "evidence": "If Mobley sits: Donovan Mitchell 25.3 pts/game, 34 min"
       },
       {
         "playerId": "3992",
         "playerName": "James Harden",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "If Mobley sits: James Harden 19.2 pts/game, 34 min"
+        "evidence": "If Mobley sits: James Harden 19.6 pts/game, 34 min"
       },
       {
         "playerId": "4066328",
         "playerName": "Jarrett Allen",
         "rung": "pts 5+",
         "fair": 1.13,
-        "evidence": "If Mobley sits: Jarrett Allen 12.9 pts/game, 28 min"
+        "evidence": "If Mobley sits: Jarrett Allen 13.0 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3908809",
+    "playerName": "Donovan Mitchell",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "3992",
+        "playerName": "James Harden",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If Mitchell sits: James Harden 19.6 pts/game, 34 min"
+      },
+      {
+        "playerId": "4432158",
+        "playerName": "Evan Mobley",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If Mitchell sits: Evan Mobley 16.4 pts/game, 33 min"
+      },
+      {
+        "playerId": "4066328",
+        "playerName": "Jarrett Allen",
+        "rung": "pts 5+",
+        "fair": 1.13,
+        "evidence": "If Mitchell sits: Jarrett Allen 13.0 pts/game, 28 min"
       }
     ]
   },
@@ -128,32 +128,6 @@
         "rung": "pts 5+",
         "fair": 1.13,
         "evidence": "If Braun sits: Cameron Johnson 12.2 pts/game, 28 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4066648",
-    "playerName": "Rui Hachimura",
-    "teamId": "7",
-    "teamName": "Denver Nuggets",
-    "reasons": [
-      "doubtful"
-    ],
-    "detail": "doubtful",
-    "beneficiaries": [
-      {
-        "playerId": "3112335",
-        "playerName": "Nikola Jokic",
-        "rung": "pts 5+",
-        "fair": 1.06,
-        "evidence": "Hachimura out → Jokic 10.6 reb in 26 games without him (vs 6.0 avg), 36 min"
-      },
-      {
-        "playerId": "3936099",
-        "playerName": "Derrick Jones Jr.",
-        "rung": "pts 5+",
-        "fair": 1.17,
-        "evidence": "Hachimura out → Jones 2.7 3pm in 3 games without him (vs 1.3 avg), 31 min"
       }
     ]
   },
@@ -336,7 +310,7 @@
         "playerId": "4432816",
         "playerName": "LaMelo Ball",
         "rung": "pts 5+",
-        "fair": 1.09,
+        "fair": 1.13,
         "evidence": "If Gobert sits: LaMelo Ball 19.2 pts/game, 30 min"
       },
       {
@@ -361,16 +335,15 @@
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4432816",
         "playerName": "LaMelo Ball",
         "rung": "pts 5+",
-        "fair": 1.09,
+        "fair": 1.13,
         "evidence": "If Kuminga sits: LaMelo Ball 19.2 pts/game, 30 min"
       },
       {

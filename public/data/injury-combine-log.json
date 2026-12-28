@@ -3783,6 +3783,69 @@
       "appliedBoost": 0.6,
       "loggedAt": "2026-12-27T08:25:51.615Z",
       "actualStat": 19
+    },
+    {
+      "slateDate": "2026-12-29",
+      "playerId": "3112335",
+      "playerName": "Nikola Jokic",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4066648",
+          "playerName": "Rui Hachimura",
+          "stat": "pts",
+          "n": 19,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 2.3,
+      "appliedBoost": 2.3,
+      "loggedAt": "2026-12-28T02:48:17.152Z",
+      "actualStat": 14
+    },
+    {
+      "slateDate": "2026-12-29",
+      "playerId": "3112335",
+      "playerName": "Nikola Jokic",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4066648",
+          "playerName": "Rui Hachimura",
+          "stat": "reb",
+          "n": 19,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 2,
+      "appliedBoost": 2,
+      "loggedAt": "2026-12-28T02:48:17.152Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-29",
+      "playerId": "3936099",
+      "playerName": "Derrick Jones Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4066648",
+          "playerName": "Rui Hachimura",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.7
+        }
+      ],
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.5,
+      "appliedBoost": 1.5,
+      "loggedAt": "2026-12-28T02:48:17.153Z",
+      "actualStat": 12
     }
   ]
 }
