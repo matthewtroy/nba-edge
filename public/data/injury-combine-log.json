@@ -3881,11 +3881,10 @@
           "individualEffect": 0.7
         }
       ],
-      "method": "joint",
-      "jointN": 2,
+      "method": "sum",
       "combinedBoost": 0.7,
       "appliedBoost": 0.7,
-      "loggedAt": "2026-12-28T05:04:41.863Z",
+      "loggedAt": "2026-12-28T05:18:20.111Z",
       "actualStat": 0
     },
     {
@@ -3902,11 +3901,10 @@
           "individualEffect": 2.5
         }
       ],
-      "method": "joint",
-      "jointN": 2,
-      "combinedBoost": 1.9,
-      "appliedBoost": 1.9,
-      "loggedAt": "2026-12-28T05:04:41.863Z",
+      "method": "sum",
+      "combinedBoost": 2.5,
+      "appliedBoost": 2.5,
+      "loggedAt": "2026-12-28T05:18:20.112Z",
       "actualStat": 2
     },
     {
@@ -3926,7 +3924,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-28T05:04:41.863Z",
+      "loggedAt": "2026-12-28T05:18:20.112Z",
       "actualStat": 17
     }
   ]
