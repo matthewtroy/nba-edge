@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T08:34:28.246Z",
+  "lastUpdated": "2026-12-28T08:49:31.219Z",
   "oddsLastPulled": "2026-12-28T08:04:30.014Z",
   "sources": {
     "espn": "ok",
@@ -11,9 +11,9 @@
   "injuryImpactLog": [
     "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 81,
-  "modelSanityFailures": 21,
-  "formGuardExcludedCount": 503,
+  "modelSanityChecked": 80,
+  "modelSanityFailures": 20,
+  "formGuardExcludedCount": 495,
   "gameOddsPriceAge": {
     "401910207": "Prices from 7:04 pm",
     "401910208": "Prices from 7:04 pm",
@@ -22,33 +22,33 @@
   },
   "slateTipDate": "2026-12-29",
   "whatChanged": [
-    "Stephen Curry out → Gui Santos +2.5 pts",
-    "Rui Hachimura out → Christian Braun +1.9 pts",
-    "Scottie Barnes out → Jakob Poeltl +0.8 pts"
+    "Stephen Curry out → Gui Santos +2.4 pts",
+    "Draymond Green out → Yaxel Lendeborg +1.8 pts",
+    "Rui Hachimura out → Nikola Jokic +1 reb"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_45AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_30AM.pdf",
-    "reportTime": "2026-12-28T08:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_45AM.pdf",
+    "reportTime": "2026-12-28T08:45:00.000Z",
     "rowsParsed": 13,
     "rowsMatchedToSlate": 12
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 957,
-      "priced": 852
+      "total": 912,
+      "priced": 828
     },
     "reb": {
       "total": 400,
       "priced": 328
     },
-    "ast": {
-      "total": 310,
-      "priced": 266
-    },
     "3pm": {
-      "total": 256,
+      "total": 257,
       "priced": 201
+    },
+    "ast": {
+      "total": 328,
+      "priced": 278
     },
     "dd": {
       "total": 34,
@@ -59,7 +59,7 @@
       "priced": 8
     },
     "q1pts": {
-      "total": 12,
+      "total": 18,
       "priced": 0
     },
     "q1reb": {
@@ -69,7 +69,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-28T08:34:28.394Z",
+    "ranAt": "2026-12-28T08:49:31.374Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {

@@ -3898,13 +3898,13 @@
           "playerName": "Stephen Curry",
           "stat": "pts",
           "n": 11,
-          "individualEffect": 2.5
+          "individualEffect": 2.4
         }
       ],
       "method": "sum",
-      "combinedBoost": 2.5,
-      "appliedBoost": 2.5,
-      "loggedAt": "2026-12-28T08:34:05.424Z",
+      "combinedBoost": 2.4,
+      "appliedBoost": 2.4,
+      "loggedAt": "2026-12-28T08:49:09.115Z",
       "actualStat": 2
     },
     {
@@ -3918,14 +3918,34 @@
           "playerName": "Stephen Curry",
           "stat": "pts",
           "n": 6,
-          "individualEffect": 1.6
+          "individualEffect": 1.2
         }
       ],
       "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-12-28T08:34:05.425Z",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-28T08:49:09.114Z",
       "actualStat": 17
+    },
+    {
+      "slateDate": "2026-12-29",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "6589",
+          "playerName": "Draymond Green",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 1.8
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.8,
+      "appliedBoost": 1.8,
+      "loggedAt": "2026-12-28T08:49:09.112Z",
+      "actualStat": 9
     }
   ]
 }

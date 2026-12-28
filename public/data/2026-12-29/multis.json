@@ -1,28 +1,49 @@
 {
   "bets": [
     {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "legs": [
+        "5175737-ast-5",
+        "3134908-reb-8",
+        "3112335-ast-9"
+      ],
+      "combinedProbability": 0.22898932000000002,
+      "combinedFairPrice": 4.37,
+      "combinedTakeAt": 4.72,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 6.85,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 6.85,
+      "bookieTotals": {
+        "Ladbrokes": 5.52,
+        "Neds": 5.52,
+        "PointsBet": 6.85
+      },
+      "summary": "1 angle + 2 value @ PointsBet",
+      "cardTier": "bronze"
+    },
+    {
       "type": "doubleUp",
       "label": "Best Double Up",
       "legs": [
-        "3134908-reb-8"
+        "3112335-ast-10"
       ],
-      "combinedProbability": 0.68,
-      "combinedFairPrice": 1.47,
-      "combinedTakeAt": 1.59,
+      "combinedProbability": 0.57,
+      "combinedFairPrice": 1.75,
+      "combinedTakeAt": 1.89,
       "buildBookie": "PointsBet",
-      "buildBookieTotal": 2.15,
+      "buildBookieTotal": 2.2,
       "bestBookie": "PointsBet",
-      "bestBookieTotal": 2.15,
+      "bestBookieTotal": 2.2,
       "bookieTotals": {
-        "Sportsbet": 2.12,
-        "TAB": 1.9,
-        "TABtouch": 2.04,
-        "Ladbrokes": 2.05,
-        "Neds": 2.05,
-        "PointsBet": 2.15,
-        "Unibet": 2.02
+        "Sportsbet": 2.13,
+        "Ladbrokes": 2.1,
+        "Neds": 2.1,
+        "PointsBet": 2.2
       },
-      "summary": "1 leg · aim ~$2 @ one bookie"
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "boostSgm",
@@ -77,14 +98,9 @@
   ],
   "notBuilt": [
     {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at Ladbrokes: 2)."
-    },
-    {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "reason": "Booster not built: no bookie with 1+ stepped Main legs (0 combos @ Ladbrokes, Neds, PointsBet, Sportsbet, TAB, Dabble, Betr). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
     },
     {
       "type": "q1Multi",
