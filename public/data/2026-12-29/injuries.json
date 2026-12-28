@@ -33,7 +33,7 @@
     "gameId": "401910203",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-28T00:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -49,7 +49,7 @@
     "gameId": "401910203",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -65,7 +65,7 @@
     "gameId": "401910203",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -79,58 +79,16 @@
     "teamId": "7",
     "teamName": "Denver Nuggets",
     "gameId": "401910210",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-24T23:30Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-28T02:45:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "3936299",
-        "playerName": "Jamal Murray",
-        "stat": "pts",
-        "delta": 1.8
-      },
-      {
-        "playerId": "3112335",
-        "playerName": "Nikola Jokic",
-        "stat": "pts",
-        "delta": 1.5
-      },
-      {
-        "playerId": "4066648",
-        "playerName": "Rui Hachimura",
-        "stat": "pts",
-        "delta": 0.9
-      },
-      {
-        "playerId": "3138196",
-        "playerName": "Cameron Johnson",
-        "stat": "pts",
-        "delta": 0.8
-      },
-      {
-        "playerId": "4432181",
-        "playerName": "Julian Strawther",
-        "stat": "pts",
-        "delta": 0.8
-      },
-      {
-        "playerId": "4431767",
-        "playerName": "Christian Braun",
-        "stat": "pts",
-        "delta": 0.7
-      },
-      {
-        "playerId": "3936099",
-        "playerName": "Derrick Jones Jr.",
-        "stat": "pts",
-        "delta": 0.6
-      }
-    ],
+    "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-24T23:30:00.000Z",
-    "statusChangedAt": "2026-12-24T23:30:00.000Z"
+    "statusChangedAt": "2026-12-28T02:45:00.000Z"
   },
   {
     "playerId": "4066436",
@@ -140,7 +98,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -156,7 +114,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -170,14 +128,16 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910209",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-11T01:02Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-28T02:45:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-11T01:02:00.000Z",
-    "statusChangedAt": "2026-12-11T01:02:00.000Z"
+    "statusChangedAt": "2026-12-28T02:45:00.000Z"
   },
   {
     "playerId": "3102531",
@@ -187,7 +147,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -201,14 +161,16 @@
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910210",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T01:54Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-28T02:45:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-27T01:54:00.000Z",
-    "statusChangedAt": "2026-12-27T01:54:00.000Z"
+    "statusChangedAt": "2026-12-28T02:45:00.000Z"
   },
   {
     "playerId": "4592492",
@@ -218,7 +180,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -232,14 +194,16 @@
     "teamId": "16",
     "teamName": "Minnesota Timberwolves",
     "gameId": "401910210",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T01:34Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-28T02:45:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-27T01:34:00.000Z",
-    "statusChangedAt": "2026-12-27T01:34:00.000Z"
+    "statusChangedAt": "2026-12-28T02:45:00.000Z"
   },
   {
     "playerId": "4432247",
@@ -249,7 +213,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -265,7 +229,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -281,7 +245,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-27T13:00:00.000Z",
     "firstObservedAt": "2026-12-27T13:00:00.000Z",
@@ -347,14 +311,15 @@
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910207",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T21:19Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-28T02:45:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-27T21:19:00.000Z",
-    "statusChangedAt": "2026-12-27T21:19:00.000Z"
+    "statusChangedAt": "2026-12-28T02:45:00.000Z"
   },
   {
     "playerId": "4433134",
@@ -367,15 +332,7 @@
     "updatedAt": "2026-12-28T02:45:00.000Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "statusChangedAt": "2026-12-20T19:05:00.000Z",
-    "firstObservedAt": "2026-12-20T19:05:00.000Z",
-    "teammateEffects": [
-      {
-        "playerId": "3134908",
-        "playerName": "Jakob Poeltl",
-        "stat": "pts",
-        "delta": 0.8
-      }
-    ]
+    "firstObservedAt": "2026-12-20T19:05:00.000Z"
   },
   {
     "playerId": "6450",
@@ -437,7 +394,7 @@
     "gameId": "401910204",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-28T02:47:18.959Z",
+    "updatedAt": "2026-12-28T02:53:46.981Z",
     "reportTime": "2026-12-28T02:45:00.000Z",
     "firstObservedAt": "2026-12-27T17:30:00.000Z",
     "statusChangedAt": "2026-12-27T17:30:00.000Z",
