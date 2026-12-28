@@ -1,30 +1,90 @@
 {
-  "bets": [],
+  "bets": [
+    {
+      "type": "doubleUp",
+      "label": "Best Double Up",
+      "legs": [
+        "3134908-reb-8"
+      ],
+      "combinedProbability": 0.68,
+      "combinedFairPrice": 1.47,
+      "combinedTakeAt": 1.59,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.15,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.15,
+      "bookieTotals": {
+        "Sportsbet": 2.12,
+        "TAB": 1.9,
+        "TABtouch": 2.04,
+        "Ladbrokes": 2.05,
+        "Neds": 2.05,
+        "PointsBet": 2.15,
+        "Unibet": 2.02
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie"
+    },
+    {
+      "type": "boostSgm",
+      "label": "Best Multi",
+      "legs": [
+        "3134908-reb-8",
+        "4395724-pts-30"
+      ],
+      "combinedProbability": 0.1564,
+      "combinedFairPrice": 6.39,
+      "combinedTakeAt": 6.9,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 11.22,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 11.22,
+      "bookieTotals": {
+        "Sportsbet": 10.88,
+        "TAB": 8.27,
+        "TABtouch": 9.76,
+        "Ladbrokes": 11.14,
+        "Neds": 11.14,
+        "PointsBet": 11.22,
+        "Unibet": 9.67
+      },
+      "summary": "Pelicans @ Raptors · angle legs · bookie total $7–15 · includes SGM - bookie price may be lower"
+    },
+    {
+      "type": "longshot",
+      "label": "Longshot",
+      "legs": [
+        "4395724-pts-30"
+      ],
+      "combinedProbability": 0.23,
+      "combinedFairPrice": 4.35,
+      "combinedTakeAt": 4.7,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6.25,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.25,
+      "bookieTotals": {
+        "Sportsbet": 5.9,
+        "TAB": 5,
+        "TABtouch": 5.5,
+        "Ladbrokes": 6.25,
+        "Neds": 6.25,
+        "PointsBet": 6,
+        "Unibet": 5.5
+      },
+      "summary": "1 leg · Immanuel Quickley pts @ Ladbrokes $6.25",
+      "cardTier": "bronze"
+    }
+  ],
   "notBuilt": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
-    },
-    {
-      "type": "doubleUp",
-      "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at Ladbrokes: 2)."
     },
     {
       "type": "booster",
       "label": "Booster",
       "reason": "Needs a Main Play first"
-    },
-    {
-      "type": "boostSgm",
-      "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 4 games, 0 built)"
-    },
-    {
-      "type": "longshot",
-      "label": "Longshot",
-      "reason": "No longshot today: none with 15%+ calibrated edge over corrected fair."
     },
     {
       "type": "q1Multi",
