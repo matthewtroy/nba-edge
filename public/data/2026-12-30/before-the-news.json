@@ -364,18 +364,51 @@
         "evidence": "If Dieng sits: Tyler Herro 20.6 pts/game, 32 min"
       },
       {
+        "playerId": "3134907",
+        "playerName": "Kyle Kuzma",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Dieng sits: Kyle Kuzma 13.1 pts/game, 28 min"
+      },
+      {
         "playerId": "4591725",
         "playerName": "Ryan Rollins",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Dieng sits: Ryan Rollins 12.7 pts/game, 26 min"
+      }
+    ]
+  },
+  {
+    "playerId": "3134907",
+    "playerName": "Kyle Kuzma",
+    "teamId": "15",
+    "teamName": "Milwaukee Bucks",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5105623",
+        "playerName": "Kel'el Ware",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "Kuzma out → Ware 1.1 3pm in 7 games without him (vs 0.8 avg), 29 min"
       },
       {
         "playerId": "5082206",
         "playerName": "Brayden Burries",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Dieng sits: Brayden Burries 12.5 pts/game, 25 min"
+        "evidence": "Kuzma out → Burries 2.0 3pm in 7 games without him (vs 1.0 avg), 28 min"
+      },
+      {
+        "playerId": "5164559",
+        "playerName": "Nate Ament",
+        "rung": "pts 5+",
+        "fair": 2.33,
+        "evidence": "Kuzma out → Ament 1.0 3pm in 6 games without him (vs 0.8 avg), 25 min"
       }
     ]
   },
