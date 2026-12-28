@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T13:04:51.063Z",
+  "lastUpdated": "2026-12-28T17:42:50.322Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -9,11 +9,11 @@
   "smallSlate": false,
   "injuryImpactLog": [
     "Jase Richardson (Orlando Magic): injured player not meaningful rotation",
-    "Corey Kispert (Atlanta Hawks): top modeled delta +1.9 pts on RayJ Dennis (below display threshold)"
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 186,
-  "modelSanityFailures": 85,
-  "formGuardExcludedCount": 833,
+  "modelSanityChecked": 201,
+  "modelSanityFailures": 78,
+  "formGuardExcludedCount": 826,
   "gameOddsPriceAge": {
     "401910211": "Prices from 4:33 pm",
     "401910212": "Prices from 4:33 pm",
@@ -27,60 +27,56 @@
   },
   "slateTipDate": "2026-12-30",
   "whatChanged": [
-    "Victor Wembanyama out → Dylan Harper +7.0 pts",
-    "Naz Reid out → Brandon Miller +6.9 pts",
-    "Jalen Smith out → Jaylin Sellers +5.2 pts"
+    "Jalen Smith out → Jaylin Sellers +5.2 pts",
+    "Jordan Miller out → Brandon Ingram +5.0 pts",
+    "Kyle Kuzma out → Kasparas Jakucionis +3.8 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_08_00AM.pdf",
-    "reportTime": "2026-12-28T13:00:00.000Z",
-    "rowsParsed": 13,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_30PM.pdf",
+    "reportTime": "2026-12-28T17:30:00.000Z",
+    "rowsParsed": 14,
     "rowsMatchedToSlate": 0
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 752,
+      "total": 772,
       "priced": 0
     },
     "reb": {
-      "total": 474,
+      "total": 517,
       "priced": 0
     },
     "ast": {
-      "total": 325,
+      "total": 355,
       "priced": 0
     },
     "3pm": {
-      "total": 585,
+      "total": 637,
       "priced": 0
     },
     "dd": {
-      "total": 61,
+      "total": 68,
       "priced": 0
     },
     "td": {
-      "total": 10,
-      "priced": 0
-    },
-    "q1pts": {
-      "total": 49,
+      "total": 12,
       "priced": 0
     },
     "q1reb": {
-      "total": 28,
+      "total": 16,
       "priced": 0
     },
-    "q1ast": {
-      "total": 3,
+    "q1pts": {
+      "total": 12,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-28T13:04:51.280Z",
-    "passCount": 2,
-    "failCount": 6,
+    "ranAt": "2026-12-28T17:42:50.686Z",
+    "passCount": 3,
+    "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": false,
@@ -91,8 +87,8 @@
         "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+6.0 fc=40"
       },
       "lac_beal": {
-        "pass": false,
-        "why": "LAC want |Δ|<2 with Beal long-term out; Aaron Gordon Δ=11.7"
+        "pass": true,
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -100,11 +96,11 @@
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=8.8, angles=ABSENCE,ROLE"
+        "why": "Grimes want ROLE Δdown; got Δ=8.5, angles=ABSENCE,ROLE"
       },
       "coward_edey_boozer": {
         "pass": false,
-        "why": "pool=false Δ=7.4 p=0.92 reb line 3"
+        "why": "pool=false Δ=4.7 p=0.92 reb line 3"
       },
       "daniels_no_spurious": {
         "pass": true,

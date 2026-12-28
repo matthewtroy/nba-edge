@@ -1,21 +1,5 @@
 {
-  "bets": [
-    {
-      "type": "q1Multi",
-      "label": "Best Q1 Play",
-      "legs": [
-        "5112087-q1pts-3",
-        "3448-q1pts-3",
-        "3032979-q1ast-1",
-        "5105623-q1pts-5"
-      ],
-      "combinedProbability": 0.17584323749999997,
-      "combinedFairPrice": 5.69,
-      "combinedTakeAt": 6.15,
-      "bookieTotals": {},
-      "summary": "Q1 Multi: 0.3 model + 0.4 L10 + 0.3 L5 Q1; Take fair×1.08"
-    }
-  ],
+  "bets": [],
   "notBuilt": [
     {
       "type": "mainPlay",
@@ -41,6 +25,11 @@
       "type": "longshot",
       "label": "Longshot",
       "reason": "No longshot today: none with 15%+ calibrated edge over corrected fair."
+    },
+    {
+      "type": "q1Multi",
+      "label": "Best Q1 Play",
+      "reason": "Only 0 games with Q1 fair ≥1.30 (24+ min, −20pp, need 3–6)"
     }
   ]
 }
