@@ -1,19 +1,17 @@
 {
-  "lastUpdated": "2026-12-28T08:49:31.219Z",
-  "oddsLastPulled": "2026-12-28T08:04:30.014Z",
+  "lastUpdated": "2026-12-28T09:33:03.797Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 4,
-  "smallSlate": true,
-  "injuryImpactLog": [
-    "Nae'Qwan Tomlin (Cleveland Cavaliers): no redistribution reasons on slate legs"
+  "whatChanged": [
+    "Stephen Curry out → Gui Santos +2.4 pts",
+    "Draymond Green out → Yaxel Lendeborg +1.8 pts",
+    "Rui Hachimura out → Nikola Jokic +1 reb"
   ],
-  "modelSanityChecked": 80,
-  "modelSanityFailures": 20,
-  "formGuardExcludedCount": 495,
+  "oddsLastPulled": "2026-12-28T08:04:30.014Z",
+  "slateSize": 4,
   "gameOddsPriceAge": {
     "401910207": "Prices from 7:04 pm",
     "401910208": "Prices from 7:04 pm",
@@ -21,15 +19,10 @@
     "401910210": "Prices from 7:04 pm"
   },
   "slateTipDate": "2026-12-29",
-  "whatChanged": [
-    "Stephen Curry out → Gui Santos +2.4 pts",
-    "Draymond Green out → Yaxel Lendeborg +1.8 pts",
-    "Rui Hachimura out → Nikola Jokic +1 reb"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_45AM.pdf",
-    "reportTime": "2026-12-28T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_30AM.pdf",
+    "reportTime": "2026-12-28T09:30:00.000Z",
     "rowsParsed": 13,
     "rowsMatchedToSlate": 12
   },
@@ -69,7 +62,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-28T08:49:31.374Z",
+    "ranAt": "2026-12-28T09:34:38.560Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
