@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T19:35:32.597Z",
+  "lastUpdated": "2026-12-28T20:04:57.840Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,9 +10,9 @@
   "injuryImpactLog": [
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 203,
+  "modelSanityChecked": 202,
   "modelSanityFailures": 77,
-  "formGuardExcludedCount": 818,
+  "formGuardExcludedCount": 808,
   "gameOddsPriceAge": {
     "401910211": "Prices from 4:33 pm",
     "401910212": "Prices from 4:33 pm",
@@ -26,16 +26,16 @@
   },
   "slateTipDate": "2026-12-30",
   "whatChanged": [
-    "Jalen Smith out → Jaylin Sellers +5.2 pts",
     "Jordan Miller out → Brandon Ingram +5.0 pts",
-    "Moussa Diabate out → Naz Reid +2.1 pts"
+    "Moussa Diabate out → Naz Reid +2.1 pts",
+    "Jalen Smith out → Patrick Williams +1.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_02_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_02_30PM.pdf",
-    "reportTime": "2026-12-28T19:30:00.000Z",
-    "rowsParsed": 25,
-    "rowsMatchedToSlate": 7
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_00PM.pdf",
+    "reportTime": "2026-12-28T20:00:00.000Z",
+    "rowsParsed": 46,
+    "rowsMatchedToSlate": 11
   },
   "pricedLegCounts": {
     "pts": {
@@ -43,7 +43,7 @@
       "priced": 0
     },
     "reb": {
-      "total": 521,
+      "total": 507,
       "priced": 0
     },
     "ast": {
@@ -51,11 +51,11 @@
       "priced": 0
     },
     "3pm": {
-      "total": 642,
+      "total": 637,
       "priced": 0
     },
     "dd": {
-      "total": 68,
+      "total": 67,
       "priced": 0
     },
     "td": {
@@ -73,7 +73,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-28T19:35:32.929Z",
+    "ranAt": "2026-12-28T20:04:58.057Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
