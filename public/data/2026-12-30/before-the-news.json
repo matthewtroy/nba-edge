@@ -1,24 +1,5 @@
 [
   {
-    "playerId": "4431687",
-    "playerName": "Patrick Williams",
-    "teamId": "4",
-    "teamName": "Chicago Bulls",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5095151",
-        "playerName": "Caleb Wilson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Williams out → Wilson 2.6 ast in 8 games without him (vs 0.0 avg), 33 min"
-      }
-    ]
-  },
-  {
     "playerId": "4396971",
     "playerName": "Naz Reid",
     "teamId": "30",
@@ -67,6 +48,39 @@
         "rung": "pts 5+",
         "fair": 1.18,
         "evidence": "White out → Williams 2.7 3pm in 3 games without him (vs 1.6 avg), 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5239561",
+    "playerName": "Jase Richardson",
+    "teamId": "19",
+    "teamName": "Orlando Magic",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "6478",
+        "playerName": "Nikola Vucevic",
+        "rung": "pts 5+",
+        "fair": 1.39,
+        "evidence": "Richardson out → Vucevic 0.8 3pm in 16 games without him (vs 0.5 avg), 19 min"
+      },
+      {
+        "playerId": "4066320",
+        "playerName": "Desmond Bane",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Richardson out: Bane 3PA 5.6 (season 0.8), 34 min in 19 games without him"
+      },
+      {
+        "playerId": "4712849",
+        "playerName": "Anthony Black",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Richardson out: Black 3PA 2.6 (season 0.3), 32 min in 18 games without him"
       }
     ]
   },
@@ -133,6 +147,25 @@
         "rung": "pts 5+",
         "fair": 1.26,
         "evidence": "If Siakam sits: Andrew Nembhard 12.5 pts/game, 32 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4431687",
+    "playerName": "Patrick Williams",
+    "teamId": "4",
+    "teamName": "Chicago Bulls",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5095151",
+        "playerName": "Caleb Wilson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Williams out → Wilson 2.6 ast in 8 games without him (vs 0.0 avg), 33 min"
       }
     ]
   },
