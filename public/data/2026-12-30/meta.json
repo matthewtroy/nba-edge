@@ -1,0 +1,122 @@
+{
+  "lastUpdated": "2026-12-28T13:04:51.063Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 9,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Jase Richardson (Orlando Magic): injured player not meaningful rotation",
+    "Corey Kispert (Atlanta Hawks): top modeled delta +1.9 pts on RayJ Dennis (below display threshold)"
+  ],
+  "modelSanityChecked": 186,
+  "modelSanityFailures": 85,
+  "formGuardExcludedCount": 833,
+  "gameOddsPriceAge": {
+    "401910211": "Prices from 4:33 pm",
+    "401910212": "Prices from 4:33 pm",
+    "401910213": "Prices from 4:33 pm",
+    "401910214": "Prices from 4:33 pm",
+    "401910215": "Prices from 4:33 pm",
+    "401910216": "Prices from 4:33 pm",
+    "401910217": "Prices from 4:33 pm",
+    "401910218": "Prices from 4:33 pm",
+    "401910219": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-30",
+  "whatChanged": [
+    "Victor Wembanyama out → Dylan Harper +7.0 pts",
+    "Naz Reid out → Brandon Miller +6.9 pts",
+    "Jalen Smith out → Jaylin Sellers +5.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_08_00AM.pdf",
+    "reportTime": "2026-12-28T13:00:00.000Z",
+    "rowsParsed": 13,
+    "rowsMatchedToSlate": 0
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 752,
+      "priced": 0
+    },
+    "reb": {
+      "total": 474,
+      "priced": 0
+    },
+    "ast": {
+      "total": 325,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 585,
+      "priced": 0
+    },
+    "dd": {
+      "total": 61,
+      "priced": 0
+    },
+    "td": {
+      "total": 10,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 49,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 28,
+      "priced": 0
+    },
+    "q1ast": {
+      "total": 3,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-28T13:04:51.280Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "ORL big reb (Wendell Carter Jr.) minutes Δup + ABSENCE within ceiling: Δ+6.0 fc=40"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "LAC want |Δ|<2 with Beal long-term out; Aaron Gordon Δ=11.7"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK big leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=8.8, angles=ABSENCE,ROLE"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "pool=false Δ=7.4 p=0.92 reb line 3"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
