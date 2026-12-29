@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T21:35:09.115Z",
+  "lastUpdated": "2026-12-29T02:22:04.779Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -11,7 +11,7 @@
     "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
   ],
   "modelSanityChecked": 201,
-  "modelSanityFailures": 78,
+  "modelSanityFailures": 84,
   "formGuardExcludedCount": 816,
   "gameOddsPriceAge": {
     "401910211": "Prices from 4:33 pm",
@@ -28,30 +28,30 @@
   "whatChanged": [
     "Jordan Miller out → Brandon Ingram +5.0 pts",
     "Kyle Kuzma out → Kasparas Jakucionis +3.8 pts",
-    "Moussa Diabate out → Naz Reid +2.1 pts"
+    "Coby White out → Brandon Miller +3.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_09_15PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_30PM.pdf",
-    "reportTime": "2026-12-28T21:30:00.000Z",
-    "rowsParsed": 51,
-    "rowsMatchedToSlate": 16
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_09_15PM.pdf",
+    "reportTime": "2026-12-29T02:15:00.000Z",
+    "rowsParsed": 125,
+    "rowsMatchedToSlate": 84
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 772,
+      "total": 789,
       "priced": 0
     },
     "reb": {
-      "total": 503,
+      "total": 504,
       "priced": 0
     },
     "ast": {
-      "total": 355,
+      "total": 356,
       "priced": 0
     },
     "3pm": {
-      "total": 632,
+      "total": 624,
       "priced": 0
     },
     "dd": {
@@ -59,21 +59,21 @@
       "priced": 0
     },
     "td": {
-      "total": 12,
-      "priced": 0
-    },
-    "q1reb": {
-      "total": 16,
+      "total": 13,
       "priced": 0
     },
     "q1pts": {
-      "total": 12,
+      "total": 16,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 19,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-28T21:35:09.384Z",
+    "ranAt": "2026-12-29T02:22:04.949Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -91,11 +91,11 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "no NYK big leg (excl Hart)"
+        "why": "no NYK guard leg (excl Hart)"
       },
       "grimes_reaves": {
         "pass": false,
-        "why": "Grimes want ROLE Δdown; got Δ=8.5, angles=ABSENCE,ROLE"
+        "why": "Grimes want ROLE Δdown; got Δ=8.8, angles=ABSENCE,ROLE"
       },
       "coward_edey_boozer": {
         "pass": false,
