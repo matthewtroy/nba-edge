@@ -1,30 +1,100 @@
 {
-  "bets": [],
-  "notBuilt": [
-    {
-      "type": "mainPlay",
-      "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
-    },
+  "bets": [
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "legs": [
+        "4869342-reb-8"
+      ],
+      "combinedProbability": 0.6,
+      "combinedFairPrice": 1.67,
+      "combinedTakeAt": 1.8,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 1.8,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 1.8,
+      "bookieTotals": {
+        "Sportsbet": 1.68,
+        "TAB": 1.45,
+        "TABtouch": 1.7,
+        "Ladbrokes": 1.8,
+        "Neds": 1.8,
+        "PointsBet": 1.67,
+        "Unibet": 1.68
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 9 games, 0 built)"
+      "legs": [
+        "4871144-3pm-1",
+        "4066457-pts-26"
+      ],
+      "combinedProbability": 0.309765,
+      "combinedFairPrice": 3.23,
+      "combinedTakeAt": 3.49,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 3.38,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 3.38,
+      "bookieTotals": {
+        "Sportsbet": 3.38,
+        "TABtouch": 3.38,
+        "Ladbrokes": 3.24,
+        "Neds": 3.24,
+        "PointsBet": 3.25,
+        "Unibet": 3.31
+      },
+      "cardTier": "radiant",
+      "summary": "Rockets @ Lakers · Value · bookie total $1.5–4 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot today: none with 15%+ calibrated edge over corrected fair."
+      "legs": [
+        "4431680-pts-25"
+      ],
+      "combinedProbability": 0.33,
+      "combinedFairPrice": 3.03,
+      "combinedTakeAt": 3.27,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 6.4,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 6.4,
+      "bookieTotals": {
+        "Sportsbet": 6,
+        "TAB": 6,
+        "Ladbrokes": 6.4,
+        "Neds": 6.4,
+        "PointsBet": 5.75
+      },
+      "summary": "1 leg · Onyeka Okongwu pts @ Ladbrokes $6.40",
+      "cardTier": "bronze"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "mainPlay",
+      "label": "Main Play",
+      "reason": "Gate: leg fails Main Play gate (angle, $1.50+, strength then price vs fair) (legs: Isaiah Hartenstein Over 11.5 reb, De'Andre Hunter Over 4.5 reb, Cooper Flagg Over 9.5 ast)",
+      "players": [
+        "Isaiah Hartenstein",
+        "De'Andre Hunter",
+        "Cooper Flagg"
+      ]
+    },
+    {
+      "type": "booster",
+      "label": "Booster",
+      "variant": "slateAngle",
+      "reason": "Booster: Main Play not built or removed",
+      "players": [
+        "Nikola Vucevic",
+        "Ryan Rollins",
+        "Caleb Martin"
+      ]
     },
     {
       "type": "q1Multi",

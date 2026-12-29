@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-29T07:34:23.619Z",
+  "lastUpdated": "2026-12-29T08:07:07.442Z",
+  "oddsLastPulled": "2026-12-29T08:04:29.152Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 9,
   "smallSlate": false,
@@ -12,17 +13,17 @@
   ],
   "modelSanityChecked": 201,
   "modelSanityFailures": 84,
-  "formGuardExcludedCount": 847,
+  "formGuardExcludedCount": 1450,
   "gameOddsPriceAge": {
-    "401910211": "Prices from 4:33 pm",
-    "401910212": "Prices from 4:33 pm",
-    "401910213": "Prices from 4:33 pm",
-    "401910214": "Prices from 4:33 pm",
-    "401910215": "Prices from 4:33 pm",
-    "401910216": "Prices from 4:33 pm",
-    "401910217": "Prices from 4:33 pm",
-    "401910218": "Prices from 4:33 pm",
-    "401910219": "Prices from 4:33 pm"
+    "401910211": "Prices from 7:04 pm",
+    "401910212": "Prices from 7:04 pm",
+    "401910213": "Prices from 7:04 pm",
+    "401910214": "Prices from 7:04 pm",
+    "401910215": "Prices from 7:04 pm",
+    "401910216": "Prices from 7:04 pm",
+    "401910217": "Prices from 7:04 pm",
+    "401910218": "Prices from 7:04 pm",
+    "401910219": "Prices from 7:04 pm"
   },
   "slateTipDate": "2026-12-30",
   "whatChanged": [
@@ -30,37 +31,37 @@
     "Kyle Kuzma out → Kasparas Jakucionis +3.8 pts",
     "Coby White out → Brandon Miller +3.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_02_30AM.pdf",
-    "reportTime": "2026-12-29T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_00AM.pdf",
+    "reportTime": "2026-12-29T08:00:00.000Z",
     "rowsParsed": 88,
     "rowsMatchedToSlate": 84
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 829,
-      "priced": 0
+      "total": 2338,
+      "priced": 1968
     },
     "reb": {
-      "total": 505,
-      "priced": 0
+      "total": 988,
+      "priced": 729
     },
     "ast": {
-      "total": 362,
-      "priced": 0
+      "total": 749,
+      "priced": 567
     },
     "3pm": {
-      "total": 624,
-      "priced": 0
+      "total": 705,
+      "priced": 460
     },
     "dd": {
-      "total": 67,
-      "priced": 0
+      "total": 102,
+      "priced": 97
     },
     "td": {
-      "total": 13,
-      "priced": 0
+      "total": 33,
+      "priced": 29
     },
     "q1pts": {
       "total": 16,
@@ -71,9 +72,15 @@
       "priced": 0
     }
   },
+  "gateViolations": [
+    "Main Play: leg fails Main Play gate (angle, $1.50+, strength then price vs fair)"
+  ],
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-29T07:34:23.861Z",
+    "ranAt": "2026-12-29T08:07:07.734Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -103,7 +110,7 @@
       },
       "daniels_no_spurious": {
         "pass": true,
-        "why": "no Daniels 10+ reb leg"
+        "why": "Δ=7.2 min, guard absence backing=true"
       },
       "nurkic_not_in_feed": {
         "pass": false,
@@ -111,7 +118,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-29T08:04:29.152Z",
+    "publishedAt": "2026-12-29T08:04:29.152Z",
+    "slateDate": "2026-12-30",
+    "bookie": "Ladbrokes"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:04pm",
   "injuriesAtTip": []
 }
