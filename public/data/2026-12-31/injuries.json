@@ -7,20 +7,17 @@
     "gameId": "401910211",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T16:15:00.000Z",
-    "firstObservedAt": "2026-12-29T16:15:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T16:15:00.000Z"
   },
   {
     "playerId": "4278067",
     "playerName": "Nic Claxton",
     "teamId": "4",
     "teamName": "Chicago Bulls",
-    "gameId": "401910222",
+    "gameId": "401910211",
     "status": "Probable",
     "source": "NBA Official",
     "updatedAt": "2026-12-29T19:00:00.000Z",
@@ -36,13 +33,10 @@
     "gameId": "401910211",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "3908845",
@@ -50,82 +44,15 @@
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910220",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T18:12Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "4432166",
-        "playerName": "Cade Cunningham",
-        "stat": "pts",
-        "delta": 2.7
-      },
-      {
-        "playerId": "5107199",
-        "playerName": "Daniss Jenkins",
-        "stat": "pts",
-        "delta": 1.7
-      },
-      {
-        "playerId": "4395702",
-        "playerName": "Isaiah Joe",
-        "stat": "pts",
-        "delta": 1.6
-      },
-      {
-        "playerId": "3157465",
-        "playerName": "Duncan Robinson",
-        "stat": "pts",
-        "delta": 1.6
-      },
-      {
-        "playerId": "4066372",
-        "playerName": "Kevin Huerter",
-        "stat": "pts",
-        "delta": 1.3
-      },
-      {
-        "playerId": "4684742",
-        "playerName": "Ausar Thompson",
-        "stat": "reb",
-        "delta": 1.3
-      },
-      {
-        "playerId": "4684742",
-        "playerName": "Ausar Thompson",
-        "stat": "pts",
-        "delta": 1.2
-      },
-      {
-        "playerId": "4278562",
-        "playerName": "Paul Reed",
-        "stat": "pts",
-        "delta": 1.1
-      },
-      {
-        "playerId": "4683771",
-        "playerName": "Ronald Holland II",
-        "stat": "pts",
-        "delta": 1
-      },
-      {
-        "playerId": "4278562",
-        "playerName": "Paul Reed",
-        "stat": "reb",
-        "delta": 1
-      },
-      {
-        "playerId": "5258459",
-        "playerName": "Ebuka Okorie",
-        "stat": "pts",
-        "delta": 0.9
-      }
-    ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T18:12:00.000Z",
-    "statusChangedAt": "2026-12-29T18:12:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4397882",
@@ -133,14 +60,16 @@
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910220",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T15:26Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T15:26:00.000Z",
-    "statusChangedAt": "2026-12-28T15:26:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "2990962",
@@ -148,14 +77,16 @@
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910220",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T18:43Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-27T18:43:00.000Z",
-    "statusChangedAt": "2026-12-27T18:43:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4433621",
@@ -163,14 +94,16 @@
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910220",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T18:33Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-27T18:33:00.000Z",
-    "statusChangedAt": "2026-12-27T18:33:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4432166",
@@ -178,14 +111,16 @@
     "teamId": "8",
     "teamName": "Detroit Pistons",
     "gameId": "401910220",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-26T22:11Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-26T22:11:00.000Z",
-    "statusChangedAt": "2026-12-26T22:11:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "6583",
@@ -193,14 +128,15 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T18:41Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T18:41:00.000Z",
-    "statusChangedAt": "2026-12-29T18:41:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "3213",
@@ -208,14 +144,15 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T15:23Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T15:23:00.000Z",
-    "statusChangedAt": "2026-12-29T15:23:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "3975",
@@ -223,14 +160,15 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T15:23Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T15:23:00.000Z",
-    "statusChangedAt": "2026-12-29T15:23:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4897262",
@@ -238,14 +176,15 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T15:08Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T15:08:00.000Z",
-    "statusChangedAt": "2026-12-29T15:08:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4066436",
@@ -253,14 +192,16 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T04:40Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T04:40:00.000Z",
-    "statusChangedAt": "2026-12-28T04:40:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "6430",
@@ -268,14 +209,16 @@
     "teamId": "9",
     "teamName": "Golden State Warriors",
     "gameId": "401910225",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-11T01:02Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-11T01:02:00.000Z",
-    "statusChangedAt": "2026-12-11T01:02:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4838721",
@@ -283,14 +226,16 @@
     "teamId": "18",
     "teamName": "New York Knicks",
     "gameId": "401910224",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T16:36Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T16:36:00.000Z",
-    "statusChangedAt": "2026-12-28T16:36:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5289900",
@@ -298,14 +243,16 @@
     "teamId": "18",
     "teamName": "New York Knicks",
     "gameId": "401910224",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-26T21:39Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-26T21:39:00.000Z",
-    "statusChangedAt": "2026-12-26T21:39:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4431823",
@@ -313,14 +260,16 @@
     "teamId": "18",
     "teamName": "New York Knicks",
     "gameId": "401910224",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-26T21:36Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-26T21:36:00.000Z",
-    "statusChangedAt": "2026-12-26T21:36:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "3917376",
@@ -330,13 +279,10 @@
     "gameId": "401910218",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T18:00:00.000Z",
-    "firstObservedAt": "2026-12-29T18:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T18:00:00.000Z"
   },
   {
     "playerId": "3059318",
@@ -346,13 +292,10 @@
     "gameId": "401910218",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "1966",
@@ -362,13 +305,10 @@
     "gameId": "401910218",
     "status": "Questionable",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "4871141",
@@ -378,13 +318,10 @@
     "gameId": "401910218",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "firstObservedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "3155526",
@@ -392,14 +329,16 @@
     "teamId": "21",
     "teamName": "Phoenix Suns",
     "gameId": "401910223",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-24T00:34Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-24T00:34:00.000Z",
-    "statusChangedAt": "2026-12-24T00:34:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5041953",
@@ -407,14 +346,16 @@
     "teamId": "21",
     "teamName": "Phoenix Suns",
     "gameId": "401910223",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-24T00:29Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-24T00:29:00.000Z",
-    "statusChangedAt": "2026-12-24T00:29:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4701232",
@@ -422,14 +363,16 @@
     "teamId": "21",
     "teamName": "Phoenix Suns",
     "gameId": "401910223",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-09-11T16:03Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-09-11T16:03:00.000Z",
-    "statusChangedAt": "2026-09-11T16:03:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4433134",
@@ -437,14 +380,15 @@
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T19:09Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T19:09:00.000Z",
-    "statusChangedAt": "2026-12-28T19:09:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4431684",
@@ -452,14 +396,16 @@
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T21:19Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-27T21:19:00.000Z",
-    "statusChangedAt": "2026-12-27T21:19:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "6450",
@@ -467,14 +413,16 @@
     "teamId": "28",
     "teamName": "Toronto Raptors",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-17T19:26Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-17T19:26:00.000Z",
-    "statusChangedAt": "2026-12-17T19:26:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "3102530",
@@ -482,14 +430,16 @@
     "teamId": "26",
     "teamName": "Utah Jazz",
     "gameId": "401910224",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T15:24Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T15:24:00.000Z",
-    "statusChangedAt": "2026-12-28T15:24:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4065663",
@@ -497,14 +447,16 @@
     "teamId": "26",
     "teamName": "Utah Jazz",
     "gameId": "401910224",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T00:34Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T00:34:00.000Z",
-    "statusChangedAt": "2026-12-28T00:34:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4432811",
@@ -512,14 +464,16 @@
     "teamId": "26",
     "teamName": "Utah Jazz",
     "gameId": "401910224",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-26T20:08Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-26T20:08:00.000Z",
-    "statusChangedAt": "2026-12-26T20:08:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5041955",
@@ -527,14 +481,16 @@
     "teamId": "26",
     "teamName": "Utah Jazz",
     "gameId": "401910224",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-26T20:06Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-26T20:06:00.000Z",
-    "statusChangedAt": "2026-12-26T20:06:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "3102531",
@@ -542,14 +498,15 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T18:50Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T18:50:00.000Z",
-    "statusChangedAt": "2026-12-29T18:50:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4432171",
@@ -557,14 +514,15 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T18:35Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T18:35:00.000Z",
-    "statusChangedAt": "2026-12-29T18:35:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "6589",
@@ -572,14 +530,15 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-29T18:30Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
       "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T18:30:00.000Z",
-    "statusChangedAt": "2026-12-29T18:30:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5174563",
@@ -587,14 +546,16 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T15:18Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T15:18:00.000Z",
-    "statusChangedAt": "2026-12-28T15:18:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5144126",
@@ -602,14 +563,16 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Questionable",
-    "source": "ESPN",
-    "updatedAt": "2026-12-28T01:02Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-28T01:02:00.000Z",
-    "statusChangedAt": "2026-12-28T01:02:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4997537",
@@ -617,14 +580,16 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-12-27T17:43Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-27T17:43:00.000Z",
-    "statusChangedAt": "2026-12-27T17:43:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4432907",
@@ -632,14 +597,16 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-10-28T18:38Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-10-28T18:38:00.000Z",
-    "statusChangedAt": "2026-10-28T18:38:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "4606840",
@@ -647,14 +614,16 @@
     "teamId": "27",
     "teamName": "Washington Wizards",
     "gameId": "401910221",
-    "status": "Out",
-    "source": "ESPN",
-    "updatedAt": "2026-07-30T20:11Z",
+    "status": "Available",
+    "source": "NBA Official",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "adminFlags": [
-      "Not on parsed official report"
+      "Not on parsed official report",
+      "Awaiting official report"
     ],
+    "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-07-30T20:11:00.000Z",
-    "statusChangedAt": "2026-07-30T20:11:00.000Z"
+    "statusChangedAt": "2026-12-29T19:00:00.000Z"
   },
   {
     "playerId": "5105555",
@@ -664,13 +633,10 @@
     "gameId": "401910211",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "4898010",
@@ -680,13 +646,10 @@
     "gameId": "401910211",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "4848625",
@@ -696,13 +659,10 @@
     "gameId": "401910211",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T16:15:00.000Z",
-    "statusChangedAt": "2026-12-29T16:15:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T16:15:00.000Z"
   },
   {
     "playerId": "4683860",
@@ -712,13 +672,10 @@
     "gameId": "401910219",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "5105553",
@@ -728,13 +685,10 @@
     "gameId": "401910219",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T13:00:00.000Z"
   },
   {
     "playerId": "5105837",
@@ -744,12 +698,9 @@
     "gameId": "401910219",
     "status": "Out",
     "source": "NBA Official",
-    "updatedAt": "2026-12-29T19:03:19.588Z",
+    "updatedAt": "2026-12-29T19:00:00.000Z",
     "reportTime": "2026-12-29T19:00:00.000Z",
     "firstObservedAt": "2026-12-29T13:00:00.000Z",
-    "statusChangedAt": "2026-12-29T13:00:00.000Z",
-    "adminFlags": [
-      "Awaiting official report"
-    ]
+    "statusChangedAt": "2026-12-29T13:00:00.000Z"
   }
 ]
