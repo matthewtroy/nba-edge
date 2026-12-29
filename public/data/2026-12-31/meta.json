@@ -1,0 +1,118 @@
+{
+  "lastUpdated": "2026-12-29T13:03:55.196Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 6,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 130,
+  "modelSanityFailures": 22,
+  "formGuardExcludedCount": 418,
+  "gameOddsPriceAge": {
+    "401910220": "Prices from 4:33 pm",
+    "401910221": "Prices from 4:33 pm",
+    "401910222": "Prices from 4:33 pm",
+    "401910223": "Prices from 4:33 pm",
+    "401910224": "Prices from 4:33 pm",
+    "401910225": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2026-12-31",
+  "whatChanged": [
+    "Will Richard out → Yaxel Lendeborg +3.7 pts",
+    "Draymond Green out → Yaxel Lendeborg +3.7 pts",
+    "Stephen Curry out → Brandon Williams +3.6 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_08_00AM.pdf",
+    "reportTime": "2026-12-29T13:00:00.000Z",
+    "rowsParsed": 88,
+    "rowsMatchedToSlate": 10
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 437,
+      "priced": 0
+    },
+    "reb": {
+      "total": 324,
+      "priced": 0
+    },
+    "ast": {
+      "total": 207,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 406,
+      "priced": 0
+    },
+    "dd": {
+      "total": 40,
+      "priced": 0
+    },
+    "td": {
+      "total": 4,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 4,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 9,
+      "priced": 0
+    },
+    "q1ast": {
+      "total": 3,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-29T13:03:55.267Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "Derik Queen want ABSENCE Δup; got Δ=0.0, angles=none"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.2 fc=35"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=4.4"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "9 Nurkic leg(s) on feed (want missed-angle only)"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}

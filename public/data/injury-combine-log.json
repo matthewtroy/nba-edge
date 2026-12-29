@@ -4448,6 +4448,127 @@
       "appliedBoost": 1.9,
       "loggedAt": "2026-12-29T08:49:21.878Z",
       "actualStat": 16
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4897262",
+          "playerName": "Will Richard",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 1.4
+        },
+        {
+          "playerId": "6589",
+          "playerName": "Draymond Green",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.7,
+      "appliedBoost": 3.7,
+      "loggedAt": "2026-12-29T13:03:48.237Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "5175737",
+      "playerName": "Yaxel Lendeborg",
+      "stat": "ast",
+      "outSplits": [
+        {
+          "playerId": "6589",
+          "playerName": "Draymond Green",
+          "stat": "ast",
+          "n": 4,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-29T13:03:48.238Z",
+      "actualStat": 8
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4709138",
+      "playerName": "Brandin Podziemski",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4897262",
+          "playerName": "Will Richard",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 2.7
+        },
+        {
+          "playerId": "6589",
+          "playerName": "Draymond Green",
+          "stat": "pts",
+          "n": 3,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.3,
+      "appliedBoost": 3.3,
+      "loggedAt": "2026-12-29T13:03:48.238Z",
+      "actualStat": 16
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4997536",
+      "playerName": "Gui Santos",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 11,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-29T13:03:48.239Z",
+      "actualStat": 17
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4397040",
+      "playerName": "Brandon Williams",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4897262",
+          "playerName": "Will Richard",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 2.5
+        },
+        {
+          "playerId": "3975",
+          "playerName": "Stephen Curry",
+          "stat": "pts",
+          "n": 6,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 3.6,
+      "appliedBoost": 2.5,
+      "loggedAt": "2026-12-29T13:03:48.239Z",
+      "actualStat": 9
     }
   ]
 }
