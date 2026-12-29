@@ -57,15 +57,14 @@
     "teamId": "1",
     "teamName": "Atlanta Hawks",
     "gameId": "401910211",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-28T22:17Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-28T22:17:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-28T22:17:00.000Z"
   },
   {
     "playerId": "4873201",
@@ -130,7 +129,51 @@
     "updatedAt": "2026-12-29T08:45:00.000Z",
     "reportTime": "2026-12-29T08:45:00.000Z",
     "statusChangedAt": "2026-12-28T22:15:00.000Z",
-    "firstObservedAt": "2026-12-28T22:15:00.000Z"
+    "firstObservedAt": "2026-12-28T22:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4433287",
+        "playerName": "Brandon Miller",
+        "stat": "pts",
+        "delta": 3.2
+      },
+      {
+        "playerId": "4396971",
+        "playerName": "Naz Reid",
+        "stat": "reb",
+        "delta": 1.4
+      },
+      {
+        "playerId": "4433287",
+        "playerName": "Brandon Miller",
+        "stat": "reb",
+        "delta": 1.2
+      },
+      {
+        "playerId": "3032979",
+        "playerName": "Dennis Schroder",
+        "stat": "ast",
+        "delta": 1.1
+      },
+      {
+        "playerId": "3135045",
+        "playerName": "Grayson Allen",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "2583632",
+        "playerName": "Royce O'Neale",
+        "stat": "pts",
+        "delta": 1
+      },
+      {
+        "playerId": "3032979",
+        "playerName": "Dennis Schroder",
+        "stat": "pts",
+        "delta": 0.8
+      }
+    ]
   },
   {
     "playerId": "4396971",
@@ -182,7 +225,15 @@
     "updatedAt": "2026-12-29T08:45:00.000Z",
     "reportTime": "2026-12-29T08:45:00.000Z",
     "statusChangedAt": "2026-12-28T20:00:00.000Z",
-    "firstObservedAt": "2026-12-28T20:00:00.000Z"
+    "firstObservedAt": "2026-12-28T20:00:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4431687",
+        "playerName": "Patrick Williams",
+        "stat": "pts",
+        "delta": 1.7
+      }
+    ]
   },
   {
     "playerId": "5106040",
@@ -229,15 +280,14 @@
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "gameId": "401910214",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-28T16:06Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-28T16:06:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-28T16:06:00.000Z"
   },
   {
     "playerId": "5105806",
@@ -453,16 +503,14 @@
     "teamId": "29",
     "teamName": "Memphis Grizzlies",
     "gameId": "401910215",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-15T15:22Z",
     "adminFlags": [
-      "Not on parsed official report",
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-15T15:22:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-15T15:22:00.000Z"
   },
   {
     "playerId": "4065733",
@@ -509,15 +557,14 @@
     "teamId": "15",
     "teamName": "Milwaukee Bucks",
     "gameId": "401910216",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Out",
+    "source": "ESPN",
+    "updatedAt": "2026-12-28T20:51Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-28T20:51:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-28T20:51:00.000Z"
   },
   {
     "playerId": "3134907",
@@ -530,7 +577,21 @@
     "updatedAt": "2026-12-29T08:45:00.000Z",
     "reportTime": "2026-12-29T08:45:00.000Z",
     "statusChangedAt": "2026-12-28T20:45:00.000Z",
-    "firstObservedAt": "2026-12-28T18:36:00.000Z"
+    "firstObservedAt": "2026-12-28T18:36:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4591725",
+        "playerName": "Ryan Rollins",
+        "stat": "pts",
+        "delta": 2.7
+      },
+      {
+        "playerId": "5105623",
+        "playerName": "Kel'el Ware",
+        "stat": "pts",
+        "delta": 1.9
+      }
+    ]
   },
   {
     "playerId": "3133628",
@@ -556,7 +617,15 @@
     "updatedAt": "2026-12-29T08:45:00.000Z",
     "reportTime": "2026-12-29T08:45:00.000Z",
     "statusChangedAt": "2026-12-28T23:15:00.000Z",
-    "firstObservedAt": "2026-12-28T23:15:00.000Z"
+    "firstObservedAt": "2026-12-28T23:15:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "4900671",
+        "playerName": "Ajay Mitchell",
+        "stat": "pts",
+        "delta": 2.1
+      }
+    ]
   },
   {
     "playerId": "4900671",
@@ -816,7 +885,21 @@
     "updatedAt": "2026-12-29T08:45:00.000Z",
     "reportTime": "2026-12-29T08:45:00.000Z",
     "statusChangedAt": "2026-12-29T00:45:00.000Z",
-    "firstObservedAt": "2026-12-29T00:45:00.000Z"
+    "firstObservedAt": "2026-12-29T00:45:00.000Z",
+    "teammateEffects": [
+      {
+        "playerId": "5142620",
+        "playerName": "Darius Acuff Jr.",
+        "stat": "pts",
+        "delta": 1.6
+      },
+      {
+        "playerId": "3064440",
+        "playerName": "Zach LaVine",
+        "stat": "pts",
+        "delta": 1.2
+      }
+    ]
   },
   {
     "playerId": "4594327",
@@ -850,15 +933,14 @@
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910215",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-28T23:05Z",
     "adminFlags": [
       "Awaiting official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-28T23:05:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-28T23:05:00.000Z"
   },
   {
     "playerId": "5104157",
@@ -879,16 +961,14 @@
     "teamId": "24",
     "teamName": "San Antonio Spurs",
     "gameId": "401910215",
-    "status": "Available",
-    "source": "NBA Official",
-    "updatedAt": "2026-12-29T08:45:00.000Z",
+    "status": "Questionable",
+    "source": "ESPN",
+    "updatedAt": "2026-12-22T16:11Z",
     "adminFlags": [
-      "Not on parsed official report",
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
-    "reportTime": "2026-12-29T08:45:00.000Z",
     "firstObservedAt": "2026-12-22T16:11:00.000Z",
-    "statusChangedAt": "2026-12-29T08:45:00.000Z"
+    "statusChangedAt": "2026-12-22T16:11:00.000Z"
   },
   {
     "playerId": "5101845",
