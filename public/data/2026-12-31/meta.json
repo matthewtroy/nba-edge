@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T13:03:55.196Z",
+  "lastUpdated": "2026-12-29T15:46:26.437Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,11 +8,18 @@
   "slateSize": 6,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs"
+    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
+    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
+    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs",
+    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
+    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
+    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
+    "Mohamed Diawara (New York Knicks): no redistribution reasons on slate legs",
+    "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 130,
-  "modelSanityFailures": 22,
-  "formGuardExcludedCount": 418,
+  "modelSanityChecked": 134,
+  "modelSanityFailures": 15,
+  "formGuardExcludedCount": 395,
   "gameOddsPriceAge": {
     "401910220": "Prices from 4:33 pm",
     "401910221": "Prices from 4:33 pm",
@@ -23,36 +30,36 @@
   },
   "slateTipDate": "2026-12-31",
   "whatChanged": [
-    "Will Richard out → Yaxel Lendeborg +3.7 pts",
-    "Draymond Green out → Yaxel Lendeborg +3.7 pts",
-    "Stephen Curry out → Brandon Williams +3.6 pts"
+    "Jalen Smith out → Patrick Williams +1.7 pts",
+    "Cade Cunningham out → John Collins boards",
+    "Miles McBride out → Mikal Bridges boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_08_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_08_00AM.pdf",
-    "reportTime": "2026-12-29T13:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_30AM.pdf",
+    "reportTime": "2026-12-29T15:30:00.000Z",
     "rowsParsed": 88,
     "rowsMatchedToSlate": 10
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 437,
+      "total": 430,
       "priced": 0
     },
     "reb": {
-      "total": 324,
+      "total": 326,
       "priced": 0
     },
     "ast": {
-      "total": 207,
+      "total": 209,
       "priced": 0
     },
     "3pm": {
-      "total": 406,
+      "total": 419,
       "priced": 0
     },
     "dd": {
-      "total": 40,
+      "total": 41,
       "priced": 0
     },
     "td": {
@@ -60,21 +67,13 @@
       "priced": 0
     },
     "q1reb": {
-      "total": 4,
-      "priced": 0
-    },
-    "q1pts": {
-      "total": 9,
-      "priced": 0
-    },
-    "q1ast": {
-      "total": 3,
+      "total": 1,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-29T13:03:55.267Z",
+    "ranAt": "2026-12-29T15:46:26.603Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
