@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T15:46:26.437Z",
+  "lastUpdated": "2026-12-29T19:05:09.301Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -10,16 +10,15 @@
   "injuryImpactLog": [
     "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
     "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
+    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
     "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs",
-    "Moses Moody (Golden State Warriors): no redistribution reasons on slate legs",
     "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Kristaps Porzingis (Golden State Warriors): no redistribution reasons on slate legs",
     "Mohamed Diawara (New York Knicks): no redistribution reasons on slate legs",
     "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 134,
-  "modelSanityFailures": 15,
-  "formGuardExcludedCount": 395,
+  "modelSanityChecked": 133,
+  "modelSanityFailures": 22,
+  "formGuardExcludedCount": 419,
   "gameOddsPriceAge": {
     "401910220": "Prices from 4:33 pm",
     "401910221": "Prices from 4:33 pm",
@@ -30,32 +29,32 @@
   },
   "slateTipDate": "2026-12-31",
   "whatChanged": [
+    "John Collins out → Ronald Holland II +3.5 pts",
     "Jalen Smith out → Patrick Williams +1.7 pts",
-    "Cade Cunningham out → John Collins boards",
     "Miles McBride out → Mikal Bridges boards"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_30AM.pdf",
-    "reportTime": "2026-12-29T15:30:00.000Z",
-    "rowsParsed": 88,
-    "rowsMatchedToSlate": 10
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_02_00PM.pdf",
+    "reportTime": "2026-12-29T19:00:00.000Z",
+    "rowsParsed": 92,
+    "rowsMatchedToSlate": 13
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 430,
+      "total": 438,
       "priced": 0
     },
     "reb": {
-      "total": 326,
+      "total": 321,
       "priced": 0
     },
     "ast": {
-      "total": 209,
+      "total": 208,
       "priced": 0
     },
     "3pm": {
-      "total": 419,
+      "total": 416,
       "priced": 0
     },
     "dd": {
@@ -63,7 +62,7 @@
       "priced": 0
     },
     "td": {
-      "total": 4,
+      "total": 5,
       "priced": 0
     },
     "q1reb": {
@@ -73,7 +72,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-29T15:46:26.603Z",
+    "ranAt": "2026-12-29T19:05:09.497Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
@@ -83,7 +82,7 @@
       },
       "det_orl_duren": {
         "pass": true,
-        "why": "Pistons big (John Collins) minutes Δup + ABSENCE within ceiling: Δ+6.2 fc=35"
+        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+6.9 fc=37"
       },
       "lac_beal": {
         "pass": false,

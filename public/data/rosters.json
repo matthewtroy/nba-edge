@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:44:41.513Z",
+  "updatedAt": "2026-12-29T19:03:19.588Z",
   "slateDate": "2026-12-30",
   "players": [
     {
@@ -16,7 +16,7 @@
       "teamId": "1",
       "teamName": "Atlanta Hawks",
       "position": "F",
-      "status": "Questionable"
+      "status": "Doubtful"
     },
     {
       "playerId": "4869342",
@@ -168,7 +168,7 @@
       "teamId": "4",
       "teamName": "Chicago Bulls",
       "position": "C",
-      "status": "Questionable"
+      "status": "Probable"
     },
     {
       "playerId": "4066650",
@@ -176,7 +176,7 @@
       "teamId": "4",
       "teamName": "Chicago Bulls",
       "position": "F",
-      "status": "Active"
+      "status": "Questionable"
     },
     {
       "playerId": "5242496",
@@ -272,7 +272,7 @@
       "teamId": "4",
       "teamName": "Chicago Bulls",
       "position": "G",
-      "status": "Active"
+      "status": "Out"
     },
     {
       "playerId": "4431687",
@@ -552,7 +552,7 @@
       "teamId": "19",
       "teamName": "Orlando Magic",
       "position": "G",
-      "status": "Questionable"
+      "status": "Available"
     },
     {
       "playerId": "4432165",
@@ -752,7 +752,7 @@
       "teamId": "12",
       "teamName": "LA Clippers",
       "position": "G",
-      "status": "Questionable"
+      "status": "Doubtful"
     },
     {
       "playerId": "3064290",
@@ -776,7 +776,7 @@
       "teamId": "12",
       "teamName": "LA Clippers",
       "position": "F",
-      "status": "Questionable"
+      "status": "Probable"
     },
     {
       "playerId": "3448",
@@ -800,7 +800,7 @@
       "teamId": "12",
       "teamName": "LA Clippers",
       "position": "F",
-      "status": "Questionable"
+      "status": "Probable"
     },
     {
       "playerId": "4396818",
@@ -1672,7 +1672,7 @@
       "teamId": "15",
       "teamName": "Milwaukee Bucks",
       "position": "G",
-      "status": "Active"
+      "status": "Out"
     },
     {
       "playerId": "4397114",
@@ -2152,7 +2152,7 @@
       "teamId": "20",
       "teamName": "Philadelphia 76ers",
       "position": "G",
-      "status": "Active"
+      "status": "Questionable"
     },
     {
       "playerId": "2581018",
@@ -3019,14 +3019,6 @@
       "status": "Active"
     },
     {
-      "playerId": "6583",
-      "name": "Anthony Davis",
-      "teamId": "27",
-      "teamName": "Washington Wizards",
-      "position": "F",
-      "status": "Active"
-    },
-    {
       "playerId": "5142718",
       "name": "AJ Dybantsa",
       "teamId": "27",
@@ -3048,6 +3040,14 @@
       "teamId": "27",
       "teamName": "Washington Wizards",
       "position": "F",
+      "status": "Active"
+    },
+    {
+      "playerId": "6589",
+      "name": "Draymond Green",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "position": "PF",
       "status": "Active"
     },
     {
@@ -3075,11 +3075,27 @@
       "status": "Active"
     },
     {
+      "playerId": "4432171",
+      "name": "Moses Moody",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "position": "G",
+      "status": "Active"
+    },
+    {
       "playerId": "5105841",
       "name": "Felix Okpara",
       "teamId": "27",
       "teamName": "Washington Wizards",
       "position": "F",
+      "status": "Active"
+    },
+    {
+      "playerId": "3102531",
+      "name": "Kristaps Porzingis",
+      "teamId": "27",
+      "teamName": "Washington Wizards",
+      "position": "C",
       "status": "Active"
     },
     {
@@ -3715,8 +3731,8 @@
       "status": "Active"
     },
     {
-      "playerId": "6589",
-      "name": "Draymond Green",
+      "playerId": "6583",
+      "name": "Anthony Davis",
       "teamId": "9",
       "teamName": "Golden State Warriors",
       "position": "F",
@@ -3763,14 +3779,6 @@
       "status": "Active"
     },
     {
-      "playerId": "4432171",
-      "name": "Moses Moody",
-      "teamId": "9",
-      "teamName": "Golden State Warriors",
-      "position": "G",
-      "status": "Active"
-    },
-    {
       "playerId": "2990969",
       "name": "Georges Niang",
       "teamId": "9",
@@ -3792,14 +3800,6 @@
       "teamId": "9",
       "teamName": "Golden State Warriors",
       "position": "G",
-      "status": "Active"
-    },
-    {
-      "playerId": "3102531",
-      "name": "Kristaps Porzingis",
-      "teamId": "9",
-      "teamName": "Golden State Warriors",
-      "position": "C",
       "status": "Active"
     },
     {
