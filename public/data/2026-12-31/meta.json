@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T20:34:31.737Z",
+  "lastUpdated": "2026-12-29T21:04:11.452Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -8,17 +8,11 @@
   "slateSize": 6,
   "smallSlate": false,
   "injuryImpactLog": [
-    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs",
-    "Jalen Duren (Detroit Pistons): no redistribution reasons on slate legs",
-    "Cade Cunningham (Detroit Pistons): no redistribution reasons on slate legs",
-    "De'Anthony Melton (Golden State Warriors): no redistribution reasons on slate legs",
-    "Jimmy Butler III (Golden State Warriors): no redistribution reasons on slate legs",
-    "Mohamed Diawara (New York Knicks): no redistribution reasons on slate legs",
-    "Ariel Hukporti (Philadelphia 76ers): no redistribution reasons on slate legs"
+    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs"
   ],
-  "modelSanityChecked": 133,
+  "modelSanityChecked": 132,
   "modelSanityFailures": 22,
-  "formGuardExcludedCount": 419,
+  "formGuardExcludedCount": 418,
   "gameOddsPriceAge": {
     "401910220": "Prices from 4:33 pm",
     "401910221": "Prices from 4:33 pm",
@@ -30,39 +24,43 @@
   "slateTipDate": "2026-12-31",
   "whatChanged": [
     "John Collins out → Ronald Holland II +3.5 pts",
-    "Jalen Smith out → Patrick Williams +1.7 pts",
-    "Miles McBride out → Mikal Bridges boards"
+    "Jaylen Brown out → LeBron James +1.8 pts",
+    "Jalen Smith out → Patrick Williams +1.7 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf",
-    "reportTime": "2026-12-29T20:30:00.000Z",
-    "rowsParsed": 93,
-    "rowsMatchedToSlate": 14
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_00PM.pdf",
+    "reportTime": "2026-12-29T21:00:00.000Z",
+    "rowsParsed": 101,
+    "rowsMatchedToSlate": 20
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 438,
+      "total": 435,
       "priced": 0
     },
     "reb": {
-      "total": 321,
+      "total": 319,
       "priced": 0
     },
     "ast": {
-      "total": 208,
+      "total": 205,
       "priced": 0
     },
     "3pm": {
-      "total": 416,
+      "total": 411,
       "priced": 0
     },
     "dd": {
-      "total": 41,
+      "total": 40,
       "priced": 0
     },
     "td": {
       "total": 5,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 4,
       "priced": 0
     },
     "q1reb": {
@@ -72,7 +70,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-29T20:34:31.929Z",
+    "ranAt": "2026-12-29T21:04:11.598Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {

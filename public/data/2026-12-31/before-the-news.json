@@ -24,10 +24,9 @@
     "teamId": "20",
     "teamName": "Philadelphia 76ers",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "3059318",
@@ -63,11 +62,11 @@
         "evidence": "If Edgecombe sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
+        "playerId": "1966",
+        "playerName": "LeBron James",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Edgecombe sits: Jaylen Brown 19.9 pts/game, 32 min"
+        "evidence": "If Edgecombe sits: LeBron James 18.3 pts/game, 33 min"
       }
     ]
   },
@@ -90,18 +89,18 @@
         "evidence": "If Embiid sits: Tyrese Maxey 24.6 pts/game, 35 min"
       },
       {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Embiid sits: Jaylen Brown 19.9 pts/game, 32 min"
-      },
-      {
         "playerId": "1966",
         "playerName": "LeBron James",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Embiid sits: LeBron James 18.3 pts/game, 33 min"
+      },
+      {
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Embiid sits: VJ Edgecombe 13.5 pts/game, 34 min"
       }
     ]
   },
@@ -131,11 +130,11 @@
         "evidence": "If James sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If James sits: Jaylen Brown 19.9 pts/game, 32 min"
+        "evidence": "If James sits: VJ Edgecombe 13.5 pts/game, 34 min"
       }
     ]
   },
@@ -157,18 +156,18 @@
         "evidence": "If Maxey sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Maxey sits: Jaylen Brown 19.9 pts/game, 32 min"
-      },
-      {
         "playerId": "1966",
         "playerName": "LeBron James",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Maxey sits: LeBron James 18.3 pts/game, 33 min"
+      },
+      {
+        "playerId": "5124612",
+        "playerName": "VJ Edgecombe",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Maxey sits: VJ Edgecombe 13.5 pts/game, 34 min"
       }
     ]
   },
