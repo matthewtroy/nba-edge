@@ -1,19 +1,17 @@
 {
-  "lastUpdated": "2026-12-30T08:49:29.658Z",
-  "oddsLastPulled": "2026-12-30T08:04:17.373Z",
+  "lastUpdated": "2026-12-30T09:33:27.650Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 6,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Taurean Prince (Detroit Pistons): no redistribution reasons on slate legs"
+  "whatChanged": [
+    "Jusuf Nurkic out → Cam Thomas +5.6 pts",
+    "Jalen Smith out → Jaylin Sellers +5.2 pts",
+    "John Collins out → Ronald Holland II +3.5 pts"
   ],
-  "modelSanityChecked": 130,
-  "modelSanityFailures": 26,
-  "formGuardExcludedCount": 828,
+  "oddsLastPulled": "2026-12-30T08:04:17.373Z",
+  "slateSize": 6,
   "gameOddsPriceAge": {
     "401910220": "Prices from 7:04 pm",
     "401910221": "Prices from 7:04 pm",
@@ -23,15 +21,10 @@
     "401910225": "Prices from 7:04 pm"
   },
   "slateTipDate": "2026-12-31",
-  "whatChanged": [
-    "Jusuf Nurkic out → Cam Thomas +5.6 pts",
-    "Jalen Smith out → Jaylin Sellers +5.2 pts",
-    "John Collins out → Ronald Holland II +3.5 pts"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_45AM.pdf",
-    "reportTime": "2026-12-30T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30AM.pdf",
+    "reportTime": "2026-12-30T09:30:00.000Z",
     "rowsParsed": 41,
     "rowsMatchedToSlate": 38
   },
@@ -71,7 +64,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-30T08:49:29.955Z",
+    "ranAt": "2026-12-30T09:34:30.704Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
