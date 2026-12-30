@@ -1,25 +1,5 @@
 [
   {
-    "playerId": "4278104",
-    "playerName": "Michael Porter Jr.",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "questionable",
-      "b2b-rest"
-    ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5061589",
-        "playerName": "Yves Missi",
-        "rung": "pts 5+",
-        "fair": 1.5,
-        "evidence": "Porter out → Missi 8.6 reb in 12 games without him (vs 5.7 avg), 21 min"
-      }
-    ]
-  },
-  {
     "playerId": "5144091",
     "playerName": "Jeremiah Fears",
     "teamId": "3",
@@ -49,6 +29,26 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Fears sits: Jalen Green 14.0 pts/game, 28 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278104",
+    "playerName": "Michael Porter Jr.",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
+    "reasons": [
+      "questionable",
+      "b2b-rest"
+    ],
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5061589",
+        "playerName": "Yves Missi",
+        "rung": "pts 5+",
+        "fair": 1.5,
+        "evidence": "Porter out → Missi 8.6 reb in 12 games without him (vs 5.7 avg), 21 min"
       }
     ]
   },
@@ -304,39 +304,6 @@
         "rung": "pts 5+",
         "fair": 1.91,
         "evidence": "Rollins out → Ament 1.3 3pm in 3 games without him (vs 0.8 avg), 20 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3936099",
-    "playerName": "Derrick Jones Jr.",
-    "teamId": "7",
-    "teamName": "Denver Nuggets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3936299",
-        "playerName": "Jamal Murray",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Jr. sits: Jamal Murray 26.3 pts/game, 36 min"
-      },
-      {
-        "playerId": "3112335",
-        "playerName": "Nikola Jokic",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Jr. sits: Nikola Jokic 23.5 pts/game, 36 min"
-      },
-      {
-        "playerId": "4431767",
-        "playerName": "Christian Braun",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Jr. sits: Christian Braun 12.3 pts/game, 32 min"
       }
     ]
   }

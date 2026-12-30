@@ -4680,8 +4680,70 @@
       "method": "sum",
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-30T19:34:42.442Z",
+      "loggedAt": "2026-12-30T20:03:50.949Z",
       "actualStat": 18
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "2991139",
+      "playerName": "Kris Dunn",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3936099",
+          "playerName": "Derrick Jones Jr.",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.6,
+      "appliedBoost": 0.6,
+      "loggedAt": "2026-12-30T20:03:51.364Z",
+      "actualStat": 0
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "3138196",
+      "playerName": "Cameron Johnson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3936099",
+          "playerName": "Derrick Jones Jr.",
+          "stat": "pts",
+          "n": 18,
+          "individualEffect": 0.6
+        }
+      ],
+      "method": "joint",
+      "jointN": 22,
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-30T20:03:51.364Z",
+      "actualStat": 15
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "3112335",
+      "playerName": "Nikola Jokic",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "3936099",
+          "playerName": "Derrick Jones Jr.",
+          "stat": "reb",
+          "n": 21,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "joint",
+      "jointN": 25,
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-30T20:03:51.365Z",
+      "actualStat": 14
     }
   ]
 }
