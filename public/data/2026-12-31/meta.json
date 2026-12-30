@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T15:00:15.096Z",
+  "lastUpdated": "2026-12-30T19:02:41.933Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -21,12 +21,12 @@
     "401910225": "Prices from 7:04 pm"
   },
   "slateTipDate": "2026-12-31",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_10_00AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_00PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_10_00AM.pdf",
-    "reportTime": "2026-12-30T15:00:00.000Z",
-    "rowsParsed": 41,
-    "rowsMatchedToSlate": 38
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_00PM.pdf",
+    "reportTime": "2026-12-30T19:00:00.000Z",
+    "rowsParsed": 50,
+    "rowsMatchedToSlate": 47
   },
   "pricedLegCounts": {
     "pts": {
@@ -64,13 +64,13 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-30T15:01:27.832Z",
+    "ranAt": "2026-12-30T19:03:30.224Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 20→22 min (Δ+1.5)"
+        "why": "Derik Queen (Zion out) minutes Δup: 20→24 min (Δ+3.8)"
       },
       "det_orl_duren": {
         "pass": true,
@@ -82,7 +82,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=6.9"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=4.4"
       },
       "grimes_reaves": {
         "pass": false,

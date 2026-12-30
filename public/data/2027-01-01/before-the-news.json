@@ -1,38 +1,5 @@
 [
   {
-    "playerId": "4397136",
-    "playerName": "Saddiq Bey",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4395628",
-        "playerName": "Zion Williamson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Bey sits: Zion Williamson 22.3 pts/game, 34 min"
-      },
-      {
-        "playerId": "4278104",
-        "playerName": "Michael Porter Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Bey sits: Michael Porter Jr. 19.0 pts/game, 33 min"
-      },
-      {
-        "playerId": "5144091",
-        "playerName": "Jeremiah Fears",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Bey sits: Jeremiah Fears 15.1 pts/game, 31 min"
-      }
-    ]
-  },
-  {
     "playerId": "5144091",
     "playerName": "Jeremiah Fears",
     "teamId": "3",
@@ -57,11 +24,11 @@
         "evidence": "If Fears sits: Michael Porter Jr. 19.0 pts/game, 33 min"
       },
       {
-        "playerId": "4397136",
-        "playerName": "Saddiq Bey",
+        "playerId": "4437244",
+        "playerName": "Jalen Green",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 28 min"
+        "evidence": "If Fears sits: Jalen Green 14.0 pts/game, 28 min"
       }
     ]
   },
@@ -71,9 +38,10 @@
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "5061589",
@@ -109,11 +77,11 @@
         "evidence": "If Williamson sits: Jeremiah Fears 15.1 pts/game, 31 min"
       },
       {
-        "playerId": "4397136",
-        "playerName": "Saddiq Bey",
+        "playerId": "4437244",
+        "playerName": "Jalen Green",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Williamson sits: Saddiq Bey 14.3 pts/game, 28 min"
+        "evidence": "If Williamson sits: Jalen Green 14.0 pts/game, 28 min"
       }
     ]
   },
@@ -197,7 +165,7 @@
         "playerId": "3062679",
         "playerName": "Josh Hart",
         "rung": "pts 5+",
-        "fair": 1.35,
+        "fair": 1.37,
         "evidence": "Anunoby out → Hart 7.3 ast in 6 games without him (vs 4.1 avg), 34 min"
       }
     ]
