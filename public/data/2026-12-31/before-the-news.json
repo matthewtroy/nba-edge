@@ -342,6 +342,39 @@
     ]
   },
   {
+    "playerId": "5174563",
+    "playerName": "Kyshawn George",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: Trae Young 17.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If George sits: AJ Dybantsa 17.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "5160992",
+        "playerName": "Alex Sarr",
+        "rung": "pts 5+",
+        "fair": 1.11,
+        "evidence": "If George sits: Alex Sarr 10.7 pts/game, 27 min"
+      }
+    ]
+  },
+  {
     "playerId": "4395724",
     "playerName": "Immanuel Quickley",
     "teamId": "28",
@@ -357,39 +390,6 @@
         "rung": "pts 5+",
         "fair": 1.46,
         "evidence": "Quickley out → Shead 12.0 ast in 3 games without him (vs 5.1 avg), 36 min"
-      }
-    ]
-  },
-  {
-    "playerId": "5174563",
-    "playerName": "Kyshawn George",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "6583",
-        "playerName": "Anthony Davis",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If George sits: Anthony Davis 24.2 pts/game, 35 min"
-      },
-      {
-        "playerId": "4277905",
-        "playerName": "Trae Young",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If George sits: Trae Young 17.4 pts/game, 34 min"
-      },
-      {
-        "playerId": "5142718",
-        "playerName": "AJ Dybantsa",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If George sits: AJ Dybantsa 17.2 pts/game, 34 min"
       }
     ]
   },
@@ -426,25 +426,6 @@
     ]
   },
   {
-    "playerId": "3102530",
-    "playerName": "Jusuf Nurkic",
-    "teamId": "26",
-    "teamName": "Utah Jazz",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4277919",
-        "playerName": "Mo Bamba",
-        "rung": "pts 5+",
-        "fair": 1.64,
-        "evidence": "Nurkic out → Bamba 6.9 reb in 15 games without him (vs 0.8 avg), 22 min"
-      }
-    ]
-  },
-  {
     "playerId": "3975",
     "playerName": "Stephen Curry",
     "teamId": "9",
@@ -474,25 +455,6 @@
         "rung": "pts 5+",
         "fair": 1.15,
         "evidence": "If Curry sits: Brandon Williams 11.6 pts/game, 16 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6583",
-    "playerName": "Anthony Davis",
-    "teamId": "27",
-    "teamName": "Washington Wizards",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5238230",
-        "playerName": "Tre Johnson",
-        "rung": "pts 5+",
-        "fair": 1.36,
-        "evidence": "Davis out → Johnson 2.3 ast in 6 games without him (vs 0.6 avg), 23 min"
       }
     ]
   },

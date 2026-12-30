@@ -4569,6 +4569,104 @@
       "appliedBoost": 2.5,
       "loggedAt": "2026-12-29T13:03:48.239Z",
       "actualStat": 9
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 7,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-30T00:25:01.983Z"
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4277919",
+      "playerName": "Mo Bamba",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "reb",
+          "n": 7,
+          "individualEffect": 1.4
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.4,
+      "appliedBoost": 1.4,
+      "loggedAt": "2026-12-30T00:25:01.983Z"
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "4433627",
+      "playerName": "Keyonte George",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 18,
+          "individualEffect": 0.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 0.5,
+      "appliedBoost": 0.5,
+      "loggedAt": "2026-12-30T00:25:01.984Z",
+      "actualStat": 17
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "3133602",
+      "playerName": "Svi Mykhailiuk",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 18,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-30T00:25:01.985Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2026-12-31",
+      "playerId": "5105839",
+      "playerName": "Brice Sensabaugh",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3102530",
+          "playerName": "Jusuf Nurkic",
+          "stat": "pts",
+          "n": 19,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-30T00:25:01.986Z",
+      "actualStat": 7
     }
   ]
 }
