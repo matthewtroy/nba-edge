@@ -118,46 +118,22 @@
     ],
     "teammateEffects": [
       {
-        "playerId": "4433287",
-        "playerName": "Brandon Miller",
-        "stat": "pts",
-        "delta": 3.2
-      },
-      {
-        "playerId": "4396971",
-        "playerName": "Naz Reid",
-        "stat": "reb",
-        "delta": 1.4
-      },
-      {
         "playerId": "3135045",
         "playerName": "Grayson Allen",
         "stat": "pts",
         "delta": 1.3
       },
       {
-        "playerId": "4433287",
-        "playerName": "Brandon Miller",
+        "playerId": "4396971",
+        "playerName": "Naz Reid",
         "stat": "reb",
         "delta": 1.2
-      },
-      {
-        "playerId": "3032979",
-        "playerName": "Dennis Schroder",
-        "stat": "ast",
-        "delta": 1.1
       },
       {
         "playerId": "2583632",
         "playerName": "Royce O'Neale",
         "stat": "pts",
         "delta": 1
-      },
-      {
-        "playerId": "3032979",
-        "playerName": "Dennis Schroder",
-        "stat": "pts",
-        "delta": 0.8
       }
     ],
     "firstObservedAt": "2026-12-28T22:15:00.000Z",
@@ -270,7 +246,7 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "stat": "pts",
-        "delta": 2.5
+        "delta": 2.6
       },
       {
         "playerId": "3202",
@@ -294,19 +270,19 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "stat": "reb",
-        "delta": 1.2
-      },
-      {
-        "playerId": "4711272",
-        "playerName": "Reed Sheppard",
-        "stat": "pts",
-        "delta": 1
+        "delta": 1.3
       },
       {
         "playerId": "2991230",
         "playerName": "Fred VanVleet",
         "stat": "pts",
         "delta": 1
+      },
+      {
+        "playerId": "4711272",
+        "playerName": "Reed Sheppard",
+        "stat": "pts",
+        "delta": 0.9
       },
       {
         "playerId": "2990992",
@@ -449,16 +425,16 @@
         "delta": 1.5
       },
       {
+        "playerId": "4903027",
+        "playerName": "Cedric Coward",
+        "stat": "reb",
+        "delta": 1.1
+      },
+      {
         "playerId": "5105550",
         "playerName": "GG Jackson",
         "stat": "pts",
         "delta": 1.1
-      },
-      {
-        "playerId": "4903027",
-        "playerName": "Cedric Coward",
-        "stat": "reb",
-        "delta": 1
       },
       {
         "playerId": "4065733",
@@ -471,6 +447,12 @@
         "playerName": "Jerami Grant",
         "stat": "pts",
         "delta": 0.6
+      },
+      {
+        "playerId": "4433083",
+        "playerName": "Cam Spencer",
+        "stat": "pts",
+        "delta": 0.5
       }
     ],
     "firstObservedAt": "2026-12-28T23:15:00.000Z",
@@ -903,20 +885,6 @@
     "adminFlags": [
       "Not on parsed official report"
     ],
-    "teammateEffects": [
-      {
-        "playerId": "5142620",
-        "playerName": "Darius Acuff Jr.",
-        "stat": "pts",
-        "delta": 1.6
-      },
-      {
-        "playerId": "3064440",
-        "playerName": "Zach LaVine",
-        "stat": "pts",
-        "delta": 1.2
-      }
-    ],
     "firstObservedAt": "2026-12-29T00:45:00.000Z",
     "statusChangedAt": "2026-12-29T00:58:00.000Z"
   },
@@ -960,8 +928,7 @@
     "source": "ESPN",
     "updatedAt": "2026-12-22T16:11Z",
     "adminFlags": [
-      "Not on parsed official report",
-      "Awaiting official report"
+      "Not on parsed official report"
     ],
     "firstObservedAt": "2026-12-30T00:15:00.000Z",
     "statusChangedAt": "2026-12-30T00:15:00.000Z"
