@@ -24,15 +24,16 @@
     "teamId": "20",
     "teamName": "Philadelphia 76ers",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4351851",
         "playerName": "Anfernee Simons",
         "rung": "pts 5+",
-        "fair": 1.27,
+        "fair": 1.38,
         "evidence": "Brown out → Simons 2.4 3pm in 12 games without him (vs 1.9 avg), 25 min"
       },
       {
@@ -69,11 +70,11 @@
         "evidence": "If Edgecombe sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
-        "playerId": "1966",
-        "playerName": "LeBron James",
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Edgecombe sits: LeBron James 18.3 pts/game, 33 min"
+        "evidence": "If Edgecombe sits: Jaylen Brown 19.9 pts/game, 32 min"
       }
     ]
   },
@@ -95,18 +96,18 @@
         "evidence": "If Embiid sits: Tyrese Maxey 24.6 pts/game, 35 min"
       },
       {
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Embiid sits: Jaylen Brown 19.9 pts/game, 32 min"
+      },
+      {
         "playerId": "1966",
         "playerName": "LeBron James",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Embiid sits: LeBron James 18.3 pts/game, 33 min"
-      },
-      {
-        "playerId": "5124612",
-        "playerName": "VJ Edgecombe",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Embiid sits: VJ Edgecombe 13.5 pts/game, 34 min"
       }
     ]
   },
@@ -135,11 +136,11 @@
         "evidence": "If James sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
-        "playerId": "5124612",
-        "playerName": "VJ Edgecombe",
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If James sits: VJ Edgecombe 13.5 pts/game, 34 min"
+        "evidence": "If James sits: Jaylen Brown 19.9 pts/game, 32 min"
       }
     ]
   },
@@ -161,18 +162,18 @@
         "evidence": "If Maxey sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Maxey sits: Jaylen Brown 19.9 pts/game, 32 min"
+      },
+      {
         "playerId": "1966",
         "playerName": "LeBron James",
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Maxey sits: LeBron James 18.3 pts/game, 33 min"
-      },
-      {
-        "playerId": "5124612",
-        "playerName": "VJ Edgecombe",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Maxey sits: VJ Edgecombe 13.5 pts/game, 34 min"
       }
     ]
   },
@@ -220,11 +221,25 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
+        "playerId": "4711272",
+        "playerName": "Reed Sheppard",
+        "rung": "pts 5+",
+        "fair": 1.42,
+        "evidence": "Sengun out → Sheppard 3.5 3pm in 4 games without him (vs 1.9 avg), 23 min"
+      },
+      {
         "playerId": "2991230",
         "playerName": "Fred VanVleet",
         "rung": "pts 5+",
         "fair": 1.16,
         "evidence": "Sengun out → VanVleet 18.3 pts in 3 games without him (vs 11.3 avg), 30 min"
+      },
+      {
+        "playerId": "2990992",
+        "playerName": "Marcus Smart",
+        "rung": "pts 5+",
+        "fair": 1.57,
+        "evidence": "Sengun out: Smart 3PA 3.0 (season 1.6), 21 min in 4 games without him"
       }
     ]
   },
@@ -238,6 +253,20 @@
     ],
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
+      {
+        "playerId": "4711272",
+        "playerName": "Reed Sheppard",
+        "rung": "pts 5+",
+        "fair": 1.42,
+        "evidence": "Smith out → Sheppard 3.3 3pm in 3 games without him (vs 2.0 avg), 20 min"
+      },
+      {
+        "playerId": "2990992",
+        "playerName": "Marcus Smart",
+        "rung": "pts 5+",
+        "fair": 1.57,
+        "evidence": "Smith out → Smart 2.0 3pm in 3 games without him (vs 1.2 avg), 22 min"
+      },
       {
         "playerId": "4684740",
         "playerName": "Amen Thompson",
