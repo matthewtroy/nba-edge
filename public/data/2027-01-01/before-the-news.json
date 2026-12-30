@@ -1,38 +1,5 @@
 [
   {
-    "playerId": "5144091",
-    "playerName": "Jeremiah Fears",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4395628",
-        "playerName": "Zion Williamson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Fears sits: Zion Williamson 22.3 pts/game, 34 min"
-      },
-      {
-        "playerId": "4278104",
-        "playerName": "Michael Porter Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Fears sits: Michael Porter Jr. 19.0 pts/game, 33 min"
-      },
-      {
-        "playerId": "4397136",
-        "playerName": "Saddiq Bey",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 28 min"
-      }
-    ]
-  },
-  {
     "playerId": "4397136",
     "playerName": "Saddiq Bey",
     "teamId": "3",
@@ -62,6 +29,39 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Bey sits: Jeremiah Fears 15.1 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "5144091",
+    "playerName": "Jeremiah Fears",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4395628",
+        "playerName": "Zion Williamson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Fears sits: Zion Williamson 22.3 pts/game, 34 min"
+      },
+      {
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Fears sits: Michael Porter Jr. 19.0 pts/game, 33 min"
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 28 min"
       }
     ]
   },
