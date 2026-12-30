@@ -198,14 +198,14 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "rung": "pts 5+",
-        "fair": 1.07,
+        "fair": 1.1,
         "evidence": "If Durant sits: Alperen Sengun 23.2 pts/game, 34 min"
       },
       {
         "playerId": "4684740",
         "playerName": "Amen Thompson",
         "rung": "pts 5+",
-        "fair": 1.11,
+        "fair": 1.1,
         "evidence": "If Durant sits: Amen Thompson 16.0 pts/game, 32 min"
       },
       {
@@ -214,6 +214,25 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Durant sits: Jabari Smith Jr. 14.9 pts/game, 32 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4433192",
+    "playerName": "Tari Eason",
+    "teamId": "10",
+    "teamName": "Houston Rockets",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4684740",
+        "playerName": "Amen Thompson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Eason out → Thompson 4.0 ast in 3 games without him (vs 3.1 avg), 24 min"
       }
     ]
   },
@@ -250,7 +269,7 @@
         "playerId": "4684740",
         "playerName": "Amen Thompson",
         "rung": "pts 5+",
-        "fair": 1.11,
+        "fair": 1.1,
         "evidence": "Smith out → Thompson 1.0 3pm in 3 games without him (vs 0.5 avg), 21 min"
       }
     ]
@@ -269,7 +288,7 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "rung": "pts 5+",
-        "fair": 1.07,
+        "fair": 1.1,
         "evidence": "If Thompson sits: Alperen Sengun 23.2 pts/game, 34 min"
       },
       {
@@ -322,6 +341,25 @@
     ]
   },
   {
+    "playerId": "4395724",
+    "playerName": "Immanuel Quickley",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4432241",
+        "playerName": "Jamal Shead",
+        "rung": "pts 5+",
+        "fair": 1.47,
+        "evidence": "Quickley out → Shead 12.0 ast in 3 games without him (vs 5.1 avg), 36 min"
+      }
+    ]
+  },
+  {
     "playerId": "5174563",
     "playerName": "Kyshawn George",
     "teamId": "27",
@@ -351,25 +389,6 @@
         "rung": "pts 5+",
         "fair": 1.11,
         "evidence": "If George sits: Alex Sarr 10.7 pts/game, 27 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395724",
-    "playerName": "Immanuel Quickley",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4432241",
-        "playerName": "Jamal Shead",
-        "rung": "pts 5+",
-        "fair": 1.47,
-        "evidence": "Quickley out → Shead 12.0 ast in 3 games without him (vs 5.1 avg), 36 min"
       }
     ]
   },
