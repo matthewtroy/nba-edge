@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-30T07:34:11.034Z",
+  "lastUpdated": "2026-12-30T08:06:19.879Z",
+  "oddsLastPulled": "2026-12-30T08:04:17.373Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 6,
   "smallSlate": false,
@@ -12,14 +13,14 @@
   ],
   "modelSanityChecked": 130,
   "modelSanityFailures": 26,
-  "formGuardExcludedCount": 376,
+  "formGuardExcludedCount": 944,
   "gameOddsPriceAge": {
-    "401910220": "Prices from 4:33 pm",
-    "401910221": "Prices from 4:33 pm",
-    "401910222": "Prices from 4:33 pm",
-    "401910223": "Prices from 4:33 pm",
-    "401910224": "Prices from 4:33 pm",
-    "401910225": "Prices from 4:33 pm"
+    "401910220": "Prices from 7:04 pm",
+    "401910221": "Prices from 7:04 pm",
+    "401910222": "Prices from 7:04 pm",
+    "401910223": "Prices from 7:04 pm",
+    "401910224": "Prices from 7:04 pm",
+    "401910225": "Prices from 7:04 pm"
   },
   "slateTipDate": "2026-12-31",
   "whatChanged": [
@@ -27,37 +28,37 @@
     "Jalen Smith out → Jaylin Sellers +5.2 pts",
     "John Collins out → Ronald Holland II +3.5 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_30AM.pdf",
-    "reportTime": "2026-12-30T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_00AM.pdf",
+    "reportTime": "2026-12-30T08:00:00.000Z",
     "rowsParsed": 41,
     "rowsMatchedToSlate": 38
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 430,
-      "priced": 0
+      "total": 1546,
+      "priced": 1412
     },
     "reb": {
-      "total": 302,
-      "priced": 0
+      "total": 653,
+      "priced": 522
     },
     "ast": {
-      "total": 189,
-      "priced": 0
+      "total": 515,
+      "priced": 446
     },
     "3pm": {
-      "total": 377,
-      "priced": 0
+      "total": 463,
+      "priced": 344
     },
     "dd": {
-      "total": 34,
-      "priced": 0
+      "total": 71,
+      "priced": 71
     },
     "td": {
-      "total": 2,
-      "priced": 0
+      "total": 17,
+      "priced": 17
     },
     "q1pts": {
       "total": 5,
@@ -68,9 +69,12 @@
       "priced": 0
     }
   },
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-30T07:34:11.229Z",
+    "ranAt": "2026-12-30T08:06:20.156Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -108,7 +112,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-30T08:04:17.373Z",
+    "publishedAt": "2026-12-30T08:04:17.373Z",
+    "slateDate": "2026-12-31",
+    "bookie": "Sportsbet"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:04pm",
   "injuriesAtTip": []
 }

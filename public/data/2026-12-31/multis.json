@@ -1,30 +1,97 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "4433627-ast-8",
+        "4684742-ast-6",
+        "5175737-ast-5"
+      ],
+      "combinedProbability": 0.17994252400000002,
+      "combinedFairPrice": 5.56,
+      "combinedTakeAt": 6,
+      "buildBookie": "Sportsbet",
+      "buildBookieTotal": 5.96,
+      "bestBookie": "Sportsbet",
+      "bestBookieTotal": 5.96,
+      "bookieTotals": {
+        "Sportsbet": 5.96,
+        "Ladbrokes": 5.51,
+        "Neds": 5.51,
+        "PointsBet": 5.76
+      },
+      "summary": "1 angle + 2 value @ Sportsbet"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
-    },
-    {
-      "type": "booster",
-      "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "legs": [
+        "4709138-pts-16"
+      ],
+      "combinedProbability": 0.562,
+      "combinedFairPrice": 1.78,
+      "combinedTakeAt": 1.92,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 1.8,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 1.8,
+      "bookieTotals": {
+        "Ladbrokes": 1.68,
+        "Neds": 1.68,
+        "PointsBet": 1.8
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 6 games, 0 built)"
+      "legs": [
+        "4433627-ast-12",
+        "3147657-pts-16"
+      ],
+      "combinedProbability": 0.10554200000000001,
+      "combinedFairPrice": 9.47,
+      "combinedTakeAt": 10.23,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 9.82,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 9.82,
+      "bookieTotals": {
+        "TABtouch": 9.63,
+        "Ladbrokes": 7.31,
+        "Neds": 7.31,
+        "PointsBet": 9.82,
+        "Unibet": 9.54
+      },
+      "summary": "Knicks @ Jazz · angle legs · bookie total $7–15 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot today: none with 15%+ calibrated edge over corrected fair."
+      "legs": [
+        "3147657-pts-26"
+      ],
+      "combinedProbability": 0.133,
+      "combinedFairPrice": 7.52,
+      "combinedTakeAt": 8.12,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 14,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 14,
+      "bookieTotals": {
+        "Ladbrokes": 14,
+        "Neds": 14,
+        "PointsBet": 11
+      },
+      "summary": "1 leg · Mikal Bridges pts @ Ladbrokes $14.00"
+    }
+  ],
+  "notBuilt": [
+    {
+      "type": "booster",
+      "label": "Booster",
+      "reason": "Booster not built: no bookie with 2+ stepped Main legs (0 combos @ Sportsbet, Ladbrokes, Neds, PointsBet, TAB, Dabble, Betr). Booster slate fallback: no 3 higher-rung angle legs @ one bookie."
     },
     {
       "type": "q1Multi",
