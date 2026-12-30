@@ -13,7 +13,7 @@
         "playerId": "4871145",
         "playerName": "Josh Giddey",
         "rung": "pts 5+",
-        "fair": 1.2,
+        "fair": 1.25,
         "evidence": "Powell out → Giddey 11.3 ast in 8 games without him (vs 8.0 avg), 30 min"
       }
     ]
@@ -32,7 +32,7 @@
         "playerId": "3059318",
         "playerName": "Joel Embiid",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "Brown out → Embiid 6.1 ast in 9 games without him (vs 2.8 avg), 32 min"
       }
     ]
@@ -58,7 +58,7 @@
         "playerId": "3059318",
         "playerName": "Joel Embiid",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "If Edgecombe sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
@@ -76,10 +76,9 @@
     "teamId": "20",
     "teamName": "Philadelphia 76ers",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4431678",
@@ -110,10 +109,9 @@
     "teamId": "20",
     "teamName": "Philadelphia 76ers",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4431678",
@@ -126,7 +124,7 @@
         "playerId": "3059318",
         "playerName": "Joel Embiid",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "If James sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
@@ -152,7 +150,7 @@
         "playerId": "3059318",
         "playerName": "Joel Embiid",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "If Maxey sits: Joel Embiid 20.2 pts/game, 32 min"
       },
       {
@@ -185,7 +183,7 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.06,
         "evidence": "If Durant sits: Alperen Sengun 23.0 pts/game, 33 min"
       },
       {
@@ -201,39 +199,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Durant sits: Jabari Smith Jr. 15.0 pts/game, 31 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4433192",
-    "playerName": "Tari Eason",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4871144",
-        "playerName": "Alperen Sengun",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Eason sits: Alperen Sengun 23.0 pts/game, 33 min"
-      },
-      {
-        "playerId": "3202",
-        "playerName": "Kevin Durant",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Eason sits: Kevin Durant 21.5 pts/game, 33 min"
-      },
-      {
-        "playerId": "4684740",
-        "playerName": "Amen Thompson",
-        "rung": "pts 5+",
-        "fair": 1.11,
-        "evidence": "If Eason sits: Amen Thompson 16.0 pts/game, 31 min"
       }
     ]
   },
@@ -289,7 +254,7 @@
         "playerId": "4871144",
         "playerName": "Alperen Sengun",
         "rung": "pts 5+",
-        "fair": 1.1,
+        "fair": 1.06,
         "evidence": "If Thompson sits: Alperen Sengun 23.0 pts/game, 33 min"
       },
       {
@@ -342,6 +307,25 @@
     ]
   },
   {
+    "playerId": "4395724",
+    "playerName": "Immanuel Quickley",
+    "teamId": "28",
+    "teamName": "Toronto Raptors",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4432241",
+        "playerName": "Jamal Shead",
+        "rung": "pts 5+",
+        "fair": 1.46,
+        "evidence": "Quickley out → Shead 12.0 ast in 3 games without him (vs 5.1 avg), 36 min"
+      }
+    ]
+  },
+  {
     "playerId": "5174563",
     "playerName": "Kyshawn George",
     "teamId": "27",
@@ -375,90 +359,6 @@
     ]
   },
   {
-    "playerId": "4395724",
-    "playerName": "Immanuel Quickley",
-    "teamId": "28",
-    "teamName": "Toronto Raptors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4432241",
-        "playerName": "Jamal Shead",
-        "rung": "pts 5+",
-        "fair": 1.46,
-        "evidence": "Quickley out → Shead 12.0 ast in 3 games without him (vs 5.1 avg), 36 min"
-      }
-    ]
-  },
-  {
-    "playerId": "6589",
-    "playerName": "Draymond Green",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Green out → Lendeborg 6.1 ast in 9 games without him (vs 3.7 avg), 33 min"
-      },
-      {
-        "playerId": "4897262",
-        "playerName": "Will Richard",
-        "rung": "pts 5+",
-        "fair": 2.44,
-        "evidence": "Green out → Richard 1.4 3pm in 8 games without him (vs 0.6 avg), 21 min"
-      },
-      {
-        "playerId": "3213",
-        "playerName": "Al Horford",
-        "rung": "pts",
-        "evidence": "Green out → Horford 1.8 3pm in 6 games without him (vs 0.7 avg), 20 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3975",
-    "playerName": "Stephen Curry",
-    "teamId": "9",
-    "teamName": "Golden State Warriors",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "5175737",
-        "playerName": "Yaxel Lendeborg",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Curry sits: Yaxel Lendeborg 18.4 pts/game, 32 min"
-      },
-      {
-        "playerId": "4709138",
-        "playerName": "Brandin Podziemski",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Curry sits: Brandin Podziemski 17.0 pts/game, 33 min"
-      },
-      {
-        "playerId": "4397040",
-        "playerName": "Brandon Williams",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Curry sits: Brandon Williams 11.6 pts/game, 16 min"
-      }
-    ]
-  },
-  {
     "playerId": "4897262",
     "playerName": "Will Richard",
     "teamId": "9",
@@ -468,13 +368,6 @@
     ],
     "detail": "questionable",
     "beneficiaries": [
-      {
-        "playerId": "3975",
-        "playerName": "Stephen Curry",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Richard sits: Stephen Curry 28.4 pts/game, 29 min"
-      },
       {
         "playerId": "5175737",
         "playerName": "Yaxel Lendeborg",
@@ -488,6 +381,13 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If Richard sits: Brandin Podziemski 17.0 pts/game, 33 min"
+      },
+      {
+        "playerId": "4397040",
+        "playerName": "Brandon Williams",
+        "rung": "pts 5+",
+        "fair": 1.15,
+        "evidence": "If Richard sits: Brandon Williams 11.6 pts/game, 16 min"
       }
     ]
   }

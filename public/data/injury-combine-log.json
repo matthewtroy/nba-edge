@@ -4537,10 +4537,11 @@
           "individualEffect": 1.6
         }
       ],
-      "method": "sum",
-      "combinedBoost": 1.6,
-      "appliedBoost": 1.6,
-      "loggedAt": "2026-12-29T13:03:48.239Z",
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 0.9,
+      "appliedBoost": 0.9,
+      "loggedAt": "2026-12-30T05:04:15.143Z",
       "actualStat": 17
     },
     {
@@ -4550,13 +4551,6 @@
       "stat": "pts",
       "outSplits": [
         {
-          "playerId": "4897262",
-          "playerName": "Will Richard",
-          "stat": "pts",
-          "n": 1,
-          "individualEffect": 2.5
-        },
-        {
           "playerId": "3975",
           "playerName": "Stephen Curry",
           "stat": "pts",
@@ -4564,10 +4558,11 @@
           "individualEffect": 1.1
         }
       ],
-      "method": "sum",
-      "combinedBoost": 3.6,
-      "appliedBoost": 2.5,
-      "loggedAt": "2026-12-29T13:03:48.239Z",
+      "method": "joint",
+      "jointN": 3,
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-30T05:04:15.143Z",
       "actualStat": 9
     },
     {
@@ -4587,7 +4582,7 @@
       "method": "sum",
       "combinedBoost": 1.6,
       "appliedBoost": 1.6,
-      "loggedAt": "2026-12-30T00:25:01.983Z"
+      "loggedAt": "2026-12-30T05:04:17.516Z"
     },
     {
       "slateDate": "2026-12-31",
@@ -4606,7 +4601,7 @@
       "method": "sum",
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-30T00:25:01.983Z"
+      "loggedAt": "2026-12-30T05:04:17.516Z"
     },
     {
       "slateDate": "2026-12-31",
@@ -4625,7 +4620,7 @@
       "method": "sum",
       "combinedBoost": 0.5,
       "appliedBoost": 0.5,
-      "loggedAt": "2026-12-30T00:25:01.984Z",
+      "loggedAt": "2026-12-30T05:04:17.516Z",
       "actualStat": 17
     },
     {
@@ -4645,7 +4640,7 @@
       "method": "sum",
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-30T00:25:01.985Z",
+      "loggedAt": "2026-12-30T05:04:17.517Z",
       "actualStat": 6
     },
     {
@@ -4665,7 +4660,7 @@
       "method": "sum",
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-30T00:25:01.986Z",
+      "loggedAt": "2026-12-30T05:04:17.518Z",
       "actualStat": 7
     }
   ]
