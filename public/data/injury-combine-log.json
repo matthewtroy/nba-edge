@@ -4680,7 +4680,7 @@
       "method": "sum",
       "combinedBoost": 1.3,
       "appliedBoost": 1.3,
-      "loggedAt": "2026-12-30T21:34:19.480Z",
+      "loggedAt": "2026-12-31T00:28:37.794Z",
       "actualStat": 18
     },
     {
@@ -4700,7 +4700,7 @@
       "method": "sum",
       "combinedBoost": 0.6,
       "appliedBoost": 0.6,
-      "loggedAt": "2026-12-30T21:34:19.971Z",
+      "loggedAt": "2026-12-31T00:28:38.288Z",
       "actualStat": 0
     },
     {
@@ -4721,7 +4721,7 @@
       "jointN": 22,
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-30T21:34:19.971Z",
+      "loggedAt": "2026-12-31T00:28:38.288Z",
       "actualStat": 15
     },
     {
@@ -4742,8 +4742,148 @@
       "jointN": 25,
       "combinedBoost": 1.4,
       "appliedBoost": 1.4,
-      "loggedAt": "2026-12-30T21:34:19.972Z",
+      "loggedAt": "2026-12-31T00:28:38.288Z",
       "actualStat": 14
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "4277813",
+      "playerName": "Herbert Jones",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4278104",
+          "playerName": "Michael Porter Jr.",
+          "stat": "pts",
+          "n": 21,
+          "individualEffect": 1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1,
+      "appliedBoost": 1,
+      "loggedAt": "2026-12-31T00:28:30.815Z",
+      "actualStat": 3
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "4869780",
+      "playerName": "Derik Queen",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4278104",
+          "playerName": "Michael Porter Jr.",
+          "stat": "reb",
+          "n": 23,
+          "individualEffect": 1.6
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2026-12-31T00:28:30.816Z",
+      "actualStat": 5
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "4431675",
+      "playerName": "Trendon Watford",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4278104",
+          "playerName": "Michael Porter Jr.",
+          "stat": "pts",
+          "n": 9,
+          "individualEffect": 1.3
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.3,
+      "appliedBoost": 1.3,
+      "loggedAt": "2026-12-31T00:28:30.816Z",
+      "actualStat": 0
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "4395628",
+      "playerName": "Zion Williamson",
+      "stat": "reb",
+      "outSplits": [
+        {
+          "playerId": "4278104",
+          "playerName": "Michael Porter Jr.",
+          "stat": "reb",
+          "n": 19,
+          "individualEffect": 1.2
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.2,
+      "appliedBoost": 1.2,
+      "loggedAt": "2026-12-31T00:28:30.816Z",
+      "actualStat": 4
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "5082206",
+      "playerName": "Brayden Burries",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-31T00:28:34.604Z",
+      "actualStat": 16
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "4397475",
+      "playerName": "AJ Green",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-31T00:28:34.604Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2027-01-01",
+      "playerId": "5214640",
+      "playerName": "Kasparas Jakucionis",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 1.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.7,
+      "loggedAt": "2026-12-31T00:28:34.605Z",
+      "actualStat": 16
     }
   ]
 }
