@@ -4886,6 +4886,66 @@
       "appliedBoost": 1.7,
       "loggedAt": "2026-12-31T08:48:35.235Z",
       "actualStat": 16
+    },
+    {
+      "slateDate": "2027-01-02",
+      "playerId": "5082206",
+      "playerName": "Brayden Burries",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-31T13:04:36.076Z",
+      "actualStat": 16
+    },
+    {
+      "slateDate": "2027-01-02",
+      "playerId": "4397475",
+      "playerName": "AJ Green",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.1
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.1,
+      "appliedBoost": 1.1,
+      "loggedAt": "2026-12-31T13:04:36.077Z",
+      "actualStat": 6
+    },
+    {
+      "slateDate": "2027-01-02",
+      "playerId": "5214640",
+      "playerName": "Kasparas Jakucionis",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4591725",
+          "playerName": "Ryan Rollins",
+          "stat": "pts",
+          "n": 1,
+          "individualEffect": 1.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.7,
+      "loggedAt": "2026-12-31T13:04:36.078Z",
+      "actualStat": 16
     }
   ]
 }

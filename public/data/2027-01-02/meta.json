@@ -1,0 +1,114 @@
+{
+  "lastUpdated": "2026-12-31T13:05:01.414Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 6,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Dereck Lively II (Dallas Mavericks): no redistribution reasons on slate legs"
+  ],
+  "modelSanityChecked": 125,
+  "modelSanityFailures": 56,
+  "formGuardExcludedCount": 502,
+  "gameOddsPriceAge": {
+    "401910235": "Prices from 4:33 pm",
+    "401910236": "Prices from 4:33 pm",
+    "401910237": "Prices from 4:33 pm",
+    "401910238": "Prices from 4:33 pm",
+    "401910239": "Prices from 4:33 pm",
+    "401910240": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2027-01-02",
+  "whatChanged": [
+    "Kyshawn George out → Will Riley +7.2 pts",
+    "Jordan Miller out → Baba Miller +7.0 pts",
+    "Ryan Rollins out → Kasparas Jakucionis +1.7 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_08_00AM.pdf",
+    "reportTime": "2026-12-31T13:00:00.000Z",
+    "rowsParsed": 69,
+    "rowsMatchedToSlate": 19
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 481,
+      "priced": 0
+    },
+    "ast": {
+      "total": 229,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 412,
+      "priced": 0
+    },
+    "reb": {
+      "total": 335,
+      "priced": 0
+    },
+    "dd": {
+      "total": 39,
+      "priced": 0
+    },
+    "td": {
+      "total": 6,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 6,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 6,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2026-12-31T13:05:01.553Z",
+    "passCount": 3,
+    "failCount": 5,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": false,
+        "why": "no Derik Queen reb leg"
+      },
+      "det_orl_duren": {
+        "pass": true,
+        "why": "Pistons big (Ausar Thompson) minutes Δup + ABSENCE within ceiling: Δ+6.4 fc=32"
+      },
+      "lac_beal": {
+        "pass": true,
+        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "no NYK guard leg (excl Hart)"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "no Quentin Grimes ast leg"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
