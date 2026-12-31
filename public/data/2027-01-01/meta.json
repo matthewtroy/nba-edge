@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-31T07:34:30.439Z",
+  "lastUpdated": "2026-12-31T08:08:59.110Z",
+  "oddsLastPulled": "2026-12-31T08:05:21.590Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
   "slateSize": 9,
   "smallSlate": false,
@@ -12,17 +13,17 @@
   ],
   "modelSanityChecked": 191,
   "modelSanityFailures": 69,
-  "formGuardExcludedCount": 728,
+  "formGuardExcludedCount": 1476,
   "gameOddsPriceAge": {
-    "401910226": "Prices from 4:33 pm",
-    "401910227": "Prices from 4:33 pm",
-    "401910228": "Prices from 4:33 pm",
-    "401910229": "Prices from 4:33 pm",
-    "401910230": "Prices from 4:33 pm",
-    "401910231": "Prices from 4:33 pm",
-    "401910232": "Prices from 4:33 pm",
-    "401910233": "Prices from 4:33 pm",
-    "401910234": "Prices from 4:33 pm"
+    "401910226": "Prices from 7:05 pm",
+    "401910227": "Prices from 7:05 pm",
+    "401910228": "Prices from 7:05 pm",
+    "401910229": "Prices from 7:05 pm",
+    "401910230": "Prices from 7:05 pm",
+    "401910231": "Prices from 7:05 pm",
+    "401910232": "Prices from 7:05 pm",
+    "401910233": "Prices from 7:05 pm",
+    "401910234": "Prices from 7:05 pm"
   },
   "slateTipDate": "2027-01-01",
   "whatChanged": [
@@ -30,33 +31,37 @@
     "Ryan Rollins out → Kasparas Jakucionis +1.7 pts",
     "Spencer Jones out → Nikola Jokic +1 reb"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_30AM.pdf",
-    "reportTime": "2026-12-31T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_00AM.pdf",
+    "reportTime": "2026-12-31T08:00:00.000Z",
     "rowsParsed": 69,
     "rowsMatchedToSlate": 67
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 741,
-      "priced": 0
+      "total": 2314,
+      "priced": 2009
     },
     "reb": {
-      "total": 499,
-      "priced": 0
+      "total": 993,
+      "priced": 765
     },
     "ast": {
-      "total": 355,
-      "priced": 0
+      "total": 763,
+      "priced": 604
     },
     "3pm": {
-      "total": 550,
-      "priced": 0
+      "total": 649,
+      "priced": 463
     },
     "dd": {
-      "total": 51,
-      "priced": 0
+      "total": 106,
+      "priced": 101
+    },
+    "td": {
+      "total": 39,
+      "priced": 36
     },
     "q1reb": {
       "total": 14,
@@ -65,15 +70,14 @@
     "q1pts": {
       "total": 19,
       "priced": 0
-    },
-    "td": {
-      "total": 9,
-      "priced": 0
     }
   },
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-31T07:34:30.740Z",
+    "ranAt": "2026-12-31T08:08:59.391Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
@@ -87,7 +91,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.5 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -111,7 +115,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2026-12-31T08:05:21.590Z",
+    "publishedAt": "2026-12-31T08:05:21.590Z",
+    "slateDate": "2027-01-01",
+    "bookie": "Ladbrokes"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:05pm",
   "injuriesAtTip": []
 }

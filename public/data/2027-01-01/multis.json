@@ -1,31 +1,119 @@
 {
-  "bets": [],
-  "notBuilt": [
+  "bets": [
     {
       "type": "mainPlay",
       "label": "Main Play",
-      "reason": "Main Play not built: fewer than 3 qualifying legs on slate after team/game and rung gates (most at : 0)."
+      "legs": [
+        "6478-reb-7",
+        "4869342-reb-9",
+        "4222252-reb-12"
+      ],
+      "combinedProbability": 0.20563341000000002,
+      "combinedFairPrice": 4.86,
+      "combinedTakeAt": 5.25,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 5.22,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 5.22,
+      "bookieTotals": {
+        "Ladbrokes": 5.22,
+        "Neds": 5.22
+      },
+      "summary": "2 angle + 1 value @ Ladbrokes",
+      "cardTier": "bronze"
     },
     {
       "type": "doubleUp",
       "label": "Best Double Up",
-      "reason": "No Double Up legs at builder strength (best =0)"
+      "legs": [
+        "4431671-pts-21"
+      ],
+      "combinedProbability": 0.573,
+      "combinedFairPrice": 1.75,
+      "combinedTakeAt": 1.89,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 2.2,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 2.2,
+      "bookieTotals": {
+        "PointsBet": 2.2
+      },
+      "summary": "1 leg · aim ~$2 @ one bookie",
+      "cardTier": "radiant"
     },
     {
       "type": "booster",
       "label": "Booster",
-      "reason": "Needs a Main Play first"
+      "variant": "slateAngle",
+      "legs": [
+        "4066383-pts-18",
+        "4222252-pts-10",
+        "3136193-3pm-3"
+      ],
+      "combinedProbability": 0.17562194700000003,
+      "combinedFairPrice": 5.69,
+      "combinedTakeAt": 6.15,
+      "buildBookie": "PointsBet",
+      "buildBookieTotal": 7.27,
+      "bestBookie": "PointsBet",
+      "bestBookieTotal": 7.27,
+      "bookieTotals": {
+        "TABtouch": 7.7,
+        "Ladbrokes": 6.76,
+        "Neds": 6.76,
+        "PointsBet": 7.27,
+        "Unibet": 7.54
+      },
+      "stakeUnits": 0.1,
+      "summary": "3 higher-rung angle legs slate-wide @ PointsBet · includes SGM - bookie price may be lower",
+      "cardTier": "bronze"
     },
     {
       "type": "boostSgm",
       "label": "Best Multi",
-      "reason": "No tab SGM candidate at 1.5–4 (Value + High probability; 9 games, 0 built)"
+      "legs": [
+        "5104157-reb-12",
+        "4845367-pts-16"
+      ],
+      "combinedProbability": 0.36905,
+      "combinedFairPrice": 2.71,
+      "combinedTakeAt": 2.93,
+      "buildBookie": "TABtouch",
+      "buildBookieTotal": 3.04,
+      "bestBookie": "TABtouch",
+      "bestBookieTotal": 3.04,
+      "bookieTotals": {
+        "TABtouch": 3.04,
+        "Ladbrokes": 2.95,
+        "Neds": 2.95,
+        "PointsBet": 2.98,
+        "Unibet": 2.96
+      },
+      "cardTier": "radiant",
+      "summary": "Spurs @ Hornets · Value · bookie total $1.5–4 · includes SGM - bookie price may be lower"
     },
     {
       "type": "longshot",
       "label": "Longshot",
-      "reason": "No longshot today: none with 15%+ calibrated edge over corrected fair."
-    },
+      "legs": [
+        "6478-pts-16"
+      ],
+      "combinedProbability": 0.287,
+      "combinedFairPrice": 3.48,
+      "combinedTakeAt": 3.76,
+      "buildBookie": "Ladbrokes",
+      "buildBookieTotal": 8.25,
+      "bestBookie": "Ladbrokes",
+      "bestBookieTotal": 8.25,
+      "bookieTotals": {
+        "Ladbrokes": 8.25,
+        "Neds": 8.25,
+        "PointsBet": 6.5
+      },
+      "summary": "1 leg · Nikola Vucevic pts @ Ladbrokes $8.25"
+    }
+  ],
+  "notBuilt": [
     {
       "type": "q1Multi",
       "label": "Best Q1 Play",
