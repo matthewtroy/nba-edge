@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T19:03:05.138Z",
+  "lastUpdated": "2026-12-31T19:33:22.221Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -24,12 +24,12 @@
     "401910234": "Prices from 7:05 pm"
   },
   "slateTipDate": "2027-01-01",
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_00PM.pdf",
-    "reportTime": "2026-12-31T19:00:00.000Z",
-    "rowsParsed": 79,
-    "rowsMatchedToSlate": 76
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_02_30PM.pdf",
+    "reportTime": "2026-12-31T19:30:00.000Z",
+    "rowsParsed": 80,
+    "rowsMatchedToSlate": 77
   },
   "pricedLegCounts": {
     "pts": {
@@ -67,9 +67,9 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-31T19:04:09.219Z",
-    "passCount": 5,
-    "failCount": 3,
+    "ranAt": "2026-12-31T19:34:24.380Z",
+    "passCount": 4,
+    "failCount": 4,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
@@ -88,8 +88,8 @@
         "why": "NYK Hart out=false; guard Jose Alvarado Δ=4.5"
       },
       "grimes_reaves": {
-        "pass": true,
-        "why": "Quentin Grimes ast ROLE/min Δdown vs Reaves return: Δ-3.1"
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=0.0, angles=none"
       },
       "coward_edey_boozer": {
         "pass": false,
