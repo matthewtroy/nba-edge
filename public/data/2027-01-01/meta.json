@@ -1,19 +1,17 @@
 {
-  "lastUpdated": "2026-12-31T08:49:52.281Z",
-  "oddsLastPulled": "2026-12-31T08:05:21.590Z",
+  "lastUpdated": "2026-12-31T09:33:09.283Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
-    "odds": "stale"
+    "odds": "ok"
   },
-  "slateSize": 9,
-  "smallSlate": false,
-  "injuryImpactLog": [
-    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  "whatChanged": [
+    "Jordan Miller out → Baba Miller +7.0 pts",
+    "Ryan Rollins out → Kasparas Jakucionis +1.7 pts",
+    "Spencer Jones out → Nikola Jokic +1 reb"
   ],
-  "modelSanityChecked": 191,
-  "modelSanityFailures": 69,
-  "formGuardExcludedCount": 1476,
+  "oddsLastPulled": "2026-12-31T08:05:21.590Z",
+  "slateSize": 9,
   "gameOddsPriceAge": {
     "401910226": "Prices from 7:05 pm",
     "401910227": "Prices from 7:05 pm",
@@ -26,15 +24,10 @@
     "401910234": "Prices from 7:05 pm"
   },
   "slateTipDate": "2027-01-01",
-  "whatChanged": [
-    "Jordan Miller out → Baba Miller +7.0 pts",
-    "Ryan Rollins out → Kasparas Jakucionis +1.7 pts",
-    "Spencer Jones out → Nikola Jokic +1 reb"
-  ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_45AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_04_30AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_45AM.pdf",
-    "reportTime": "2026-12-31T08:45:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_04_30AM.pdf",
+    "reportTime": "2026-12-31T09:30:00.000Z",
     "rowsParsed": 69,
     "rowsMatchedToSlate": 67
   },
@@ -74,7 +67,7 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2026-12-31T08:49:52.643Z",
+    "ranAt": "2026-12-31T09:34:03.439Z",
     "passCount": 5,
     "failCount": 3,
     "checks": {
