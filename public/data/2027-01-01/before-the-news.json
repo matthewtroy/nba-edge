@@ -1,5 +1,38 @@
 [
   {
+    "playerId": "4397136",
+    "playerName": "Saddiq Bey",
+    "teamId": "3",
+    "teamName": "New Orleans Pelicans",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4395628",
+        "playerName": "Zion Williamson",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Bey sits: Zion Williamson 22.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Bey sits: Michael Porter Jr. 19.0 pts/game, 33 min"
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Bey sits: Jeremiah Fears 14.9 pts/game, 31 min"
+      }
+    ]
+  },
+  {
     "playerId": "5144091",
     "playerName": "Jeremiah Fears",
     "teamId": "3",
@@ -14,21 +47,21 @@
         "playerName": "Zion Williamson",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Fears sits: Zion Williamson 22.3 pts/game, 34 min"
+        "evidence": "If Fears sits: Zion Williamson 22.2 pts/game, 34 min"
       },
       {
-        "playerId": "4437244",
-        "playerName": "Jalen Green",
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Fears sits: Jalen Green 14.0 pts/game, 28 min"
+        "evidence": "If Fears sits: Michael Porter Jr. 19.0 pts/game, 33 min"
       },
       {
-        "playerId": "4869780",
-        "playerName": "Derik Queen",
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
         "rung": "pts 5+",
         "fair": 1.05,
-        "evidence": "If Fears sits: Derik Queen 10.9 pts/game, 22 min"
+        "evidence": "If Fears sits: Saddiq Bey 14.3 pts/game, 28 min"
       }
     ]
   },
@@ -38,16 +71,31 @@
     "teamId": "3",
     "teamName": "New Orleans Pelicans",
     "reasons": [
+      "questionable",
       "b2b-rest"
     ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
+    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "5061589",
-        "playerName": "Yves Missi",
+        "playerId": "4395628",
+        "playerName": "Zion Williamson",
         "rung": "pts 5+",
-        "fair": 1.32,
-        "evidence": "Porter out → Missi 8.6 reb in 12 games without him (vs 5.7 avg), 21 min"
+        "fair": 1.1,
+        "evidence": "If Jr. sits: Zion Williamson 22.2 pts/game, 34 min"
+      },
+      {
+        "playerId": "5144091",
+        "playerName": "Jeremiah Fears",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Jr. sits: Jeremiah Fears 14.9 pts/game, 31 min"
+      },
+      {
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Jr. sits: Saddiq Bey 14.3 pts/game, 28 min"
       }
     ]
   },
@@ -62,25 +110,25 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
+        "playerId": "4278104",
+        "playerName": "Michael Porter Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Williamson sits: Michael Porter Jr. 19.0 pts/game, 33 min"
+      },
+      {
         "playerId": "5144091",
         "playerName": "Jeremiah Fears",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Williamson sits: Jeremiah Fears 15.1 pts/game, 31 min"
+        "evidence": "If Williamson sits: Jeremiah Fears 14.9 pts/game, 31 min"
       },
       {
-        "playerId": "4437244",
-        "playerName": "Jalen Green",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Jalen Green 14.0 pts/game, 28 min"
-      },
-      {
-        "playerId": "4869780",
-        "playerName": "Derik Queen",
+        "playerId": "4397136",
+        "playerName": "Saddiq Bey",
         "rung": "pts 5+",
         "fair": 1.05,
-        "evidence": "If Williamson sits: Derik Queen 10.9 pts/game, 22 min"
+        "evidence": "If Williamson sits: Saddiq Bey 14.3 pts/game, 28 min"
       }
     ]
   },
@@ -99,21 +147,21 @@
         "playerName": "Miles Bridges",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Booker sits: Miles Bridges 15.3 pts/game, 30 min"
+        "evidence": "If Booker sits: Miles Bridges 15.8 pts/game, 30 min"
       },
       {
         "playerId": "3907497",
         "playerName": "Dejounte Murray",
         "rung": "pts 5+",
         "fair": 1.11,
-        "evidence": "If Booker sits: Dejounte Murray 12.4 pts/game, 28 min"
+        "evidence": "If Booker sits: Dejounte Murray 12.3 pts/game, 27 min"
       },
       {
         "playerId": "4278585",
         "playerName": "Collin Gillespie",
         "rung": "pts 5+",
-        "fair": 1.21,
-        "evidence": "If Booker sits: Collin Gillespie 10.6 pts/game, 25 min"
+        "fair": 1.15,
+        "evidence": "If Booker sits: Collin Gillespie 10.9 pts/game, 25 min"
       }
     ]
   },
@@ -131,22 +179,22 @@
         "playerId": "3136193",
         "playerName": "Devin Booker",
         "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If Bridges sits: Devin Booker 26.8 pts/game, 35 min"
+        "fair": 1.1,
+        "evidence": "If Bridges sits: Devin Booker 27.1 pts/game, 35 min"
       },
       {
         "playerId": "3907497",
         "playerName": "Dejounte Murray",
         "rung": "pts 5+",
         "fair": 1.11,
-        "evidence": "If Bridges sits: Dejounte Murray 12.4 pts/game, 28 min"
+        "evidence": "If Bridges sits: Dejounte Murray 12.3 pts/game, 27 min"
       },
       {
         "playerId": "4278585",
         "playerName": "Collin Gillespie",
         "rung": "pts 5+",
-        "fair": 1.21,
-        "evidence": "If Bridges sits: Collin Gillespie 10.6 pts/game, 25 min"
+        "fair": 1.15,
+        "evidence": "If Bridges sits: Collin Gillespie 10.9 pts/game, 25 min"
       }
     ]
   },
@@ -164,8 +212,8 @@
         "playerId": "3062679",
         "playerName": "Josh Hart",
         "rung": "pts 5+",
-        "fair": 1.37,
-        "evidence": "Anunoby out → Hart 7.3 ast in 6 games without him (vs 4.1 avg), 34 min"
+        "fair": 1.35,
+        "evidence": "Anunoby out → Hart 7.3 ast in 6 games without him (vs 4.2 avg), 34 min"
       }
     ]
   },
@@ -184,21 +232,21 @@
         "playerName": "Karl-Anthony Towns",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Brunson sits: Karl-Anthony Towns 21.3 pts/game, 33 min"
+        "evidence": "If Brunson sits: Karl-Anthony Towns 21.3 pts/game, 34 min"
       },
       {
         "playerId": "3934719",
         "playerName": "OG Anunoby",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Brunson sits: OG Anunoby 15.9 pts/game, 33 min"
+        "evidence": "If Brunson sits: OG Anunoby 16.3 pts/game, 34 min"
       },
       {
         "playerId": "3147657",
         "playerName": "Mikal Bridges",
         "rung": "pts 5+",
         "fair": 1.21,
-        "evidence": "If Brunson sits: Mikal Bridges 12.1 pts/game, 31 min"
+        "evidence": "If Brunson sits: Mikal Bridges 12.2 pts/game, 31 min"
       }
     ]
   },
@@ -217,7 +265,7 @@
         "playerName": "Mikal Bridges",
         "rung": "pts 5+",
         "fair": 1.21,
-        "evidence": "Hart out → Bridges 4.2 ast in 5 games without him (vs 2.8 avg), 27 min"
+        "evidence": "Hart out → Bridges 4.2 ast in 5 games without him (vs 2.7 avg), 27 min"
       }
     ]
   },
@@ -236,21 +284,21 @@
         "playerName": "Jalen Brunson",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Towns sits: Jalen Brunson 25.9 pts/game, 35 min"
+        "evidence": "If Towns sits: Jalen Brunson 25.8 pts/game, 36 min"
       },
       {
         "playerId": "3934719",
         "playerName": "OG Anunoby",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Towns sits: OG Anunoby 15.9 pts/game, 33 min"
+        "evidence": "If Towns sits: OG Anunoby 16.3 pts/game, 34 min"
       },
       {
         "playerId": "3147657",
         "playerName": "Mikal Bridges",
         "rung": "pts 5+",
         "fair": 1.21,
-        "evidence": "If Towns sits: Mikal Bridges 12.1 pts/game, 31 min"
+        "evidence": "If Towns sits: Mikal Bridges 12.2 pts/game, 31 min"
       }
     ]
   },
@@ -317,6 +365,58 @@
         "rung": "pts 5+",
         "fair": 1.19,
         "evidence": "If Wagler sits: Brook Lopez 13.2 pts/game, 24 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4065732",
+    "playerName": "De'Andre Hunter",
+    "teamId": "23",
+    "teamName": "Sacramento Kings",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5142620",
+        "playerName": "Darius Acuff Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Hunter sits: Darius Acuff Jr. 24.6 pts/game, 36 min"
+      },
+      {
+        "playerId": "3064440",
+        "playerName": "Zach LaVine",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Hunter sits: Zach LaVine 19.2 pts/game, 32 min"
+      },
+      {
+        "playerId": "3155942",
+        "playerName": "Domantas Sabonis",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Hunter sits: Domantas Sabonis 14.2 pts/game, 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4594327",
+    "playerName": "Keegan Murray",
+    "teamId": "23",
+    "teamName": "Sacramento Kings",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "5142620",
+        "playerName": "Darius Acuff Jr.",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Murray out → Acuff 3.3 3pm in 15 games without him (vs 2.6 avg), 36 min"
       }
     ]
   }
