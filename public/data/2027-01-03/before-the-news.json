@@ -261,13 +261,6 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If George sits: Jayson Tatum 27.5 pts/game, 35 min"
-      },
-      {
         "playerId": "4066354",
         "playerName": "Payton Pritchard",
         "rung": "pts 5+",
@@ -280,25 +273,13 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If George sits: Derrick White 13.6 pts/game, 30 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4351852",
-    "playerName": "Mitchell Robinson",
-    "teamId": "2",
-    "teamName": "Boston Celtics",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
+      },
       {
-        "playerId": "4251",
-        "playerName": "Paul George",
+        "playerId": "4397424",
+        "playerName": "Neemias Queta",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Robinson out → George 5.5 ast in 6 games without him (vs 3.2 avg), 31 min"
+        "fair": 1.05,
+        "evidence": "If George sits: Neemias Queta 11.4 pts/game, 24 min"
       }
     ]
   },
@@ -308,16 +289,15 @@
     "teamId": "2",
     "teamName": "Boston Celtics",
     "reasons": [
-      "questionable",
       "b2b-rest"
     ],
-    "detail": "questionable; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4593841",
         "playerName": "Baylor Scheierman",
         "rung": "pts 5+",
-        "fair": 1.55,
+        "fair": 1.39,
         "evidence": "Tatum out → Scheierman 9.3 reb in 3 games without him (vs 4.2 avg), 24 min"
       }
     ]
@@ -333,13 +313,6 @@
     "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
-        "playerId": "4065648",
-        "playerName": "Jayson Tatum",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "If White sits: Jayson Tatum 27.5 pts/game, 35 min"
-      },
-      {
         "playerId": "4251",
         "playerName": "Paul George",
         "rung": "pts 5+",
@@ -352,6 +325,13 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "If White sits: Payton Pritchard 14.4 pts/game, 29 min"
+      },
+      {
+        "playerId": "4397424",
+        "playerName": "Neemias Queta",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If White sits: Neemias Queta 11.4 pts/game, 24 min"
       }
     ]
   },

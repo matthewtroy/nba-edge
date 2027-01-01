@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T19:05:10.523Z",
+  "lastUpdated": "2027-01-01T19:35:07.671Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -14,9 +14,9 @@
     "Cody Williams q1pts 3+: last-10 Q1 0% vs model 32%",
     "Cody Williams q1reb 1+: last-10 Q1 14% vs model 40%"
   ],
-  "modelSanityChecked": 218,
-  "modelSanityFailures": 69,
-  "formGuardExcludedCount": 766,
+  "modelSanityChecked": 216,
+  "modelSanityFailures": 71,
+  "formGuardExcludedCount": 764,
   "gameOddsPriceAge": {
     "401910241": "Prices from 4:33 pm",
     "401910242": "Prices from 4:33 pm",
@@ -35,46 +35,50 @@
     "Spencer Jones out → Nikola Jokic +6.0 pts",
     "Jalen Smith out → Jaylin Sellers +5.2 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf",
-    "reportTime": "2027-01-01T19:00:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_30PM.pdf",
+    "reportTime": "2027-01-01T19:30:00.000Z",
     "rowsParsed": 67,
     "rowsMatchedToSlate": 18
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 791,
+      "total": 783,
       "priced": 0
     },
     "reb": {
-      "total": 531,
+      "total": 524,
       "priced": 0
     },
     "ast": {
-      "total": 349,
+      "total": 345,
       "priced": 0
     },
     "3pm": {
-      "total": 623,
+      "total": 616,
       "priced": 0
     },
     "dd": {
-      "total": 70,
+      "total": 69,
       "priced": 0
     },
     "q1reb": {
-      "total": 14,
+      "total": 17,
+      "priced": 0
+    },
+    "q1pts": {
+      "total": 4,
       "priced": 0
     },
     "td": {
-      "total": 10,
+      "total": 9,
       "priced": 0
     }
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2027-01-01T19:05:10.849Z",
+    "ranAt": "2027-01-01T19:35:07.926Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
