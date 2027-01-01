@@ -1,0 +1,118 @@
+{
+  "lastUpdated": "2027-01-01T13:04:29.073Z",
+  "sources": {
+    "espn": "ok",
+    "nbaOfficial": "ok",
+    "odds": "ok"
+  },
+  "slateSize": 10,
+  "smallSlate": false,
+  "injuryImpactLog": [
+    "Mouhamed Gueye (Atlanta Hawks): no redistribution reasons on slate legs"
+  ],
+  "q1ExclusionLog": [
+    "Cody Williams q1pts 3+: last-10 Q1 0% vs model 32%",
+    "Cody Williams q1reb 1+: last-10 Q1 14% vs model 40%"
+  ],
+  "modelSanityChecked": 218,
+  "modelSanityFailures": 69,
+  "formGuardExcludedCount": 766,
+  "gameOddsPriceAge": {
+    "401910241": "Prices from 4:33 pm",
+    "401910242": "Prices from 4:33 pm",
+    "401910243": "Prices from 4:33 pm",
+    "401910244": "Prices from 4:33 pm",
+    "401910245": "Prices from 4:33 pm",
+    "401910246": "Prices from 4:33 pm",
+    "401910247": "Prices from 4:33 pm",
+    "401910248": "Prices from 4:33 pm",
+    "401910249": "Prices from 4:33 pm",
+    "401910250": "Prices from 4:33 pm"
+  },
+  "slateTipDate": "2027-01-03",
+  "whatChanged": [
+    "Walker Kessler out → Quentin Grimes +6.5 pts",
+    "Spencer Jones out → Nikola Jokic +6.0 pts",
+    "Jalen Smith out → Jaylin Sellers +5.2 pts"
+  ],
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00AM.pdf",
+  "officialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00AM.pdf",
+    "reportTime": "2027-01-01T13:00:00.000Z",
+    "rowsParsed": 41,
+    "rowsMatchedToSlate": 19
+  },
+  "pricedLegCounts": {
+    "pts": {
+      "total": 791,
+      "priced": 0
+    },
+    "reb": {
+      "total": 531,
+      "priced": 0
+    },
+    "ast": {
+      "total": 349,
+      "priced": 0
+    },
+    "3pm": {
+      "total": 623,
+      "priced": 0
+    },
+    "dd": {
+      "total": 70,
+      "priced": 0
+    },
+    "q1reb": {
+      "total": 14,
+      "priced": 0
+    },
+    "td": {
+      "total": 10,
+      "priced": 0
+    }
+  },
+  "q1GameLogDataNote": "Q1 data source unavailable",
+  "spotCheck": {
+    "ranAt": "2027-01-01T13:04:29.228Z",
+    "passCount": 2,
+    "failCount": 6,
+    "checks": {
+      "queen_reb_zion": {
+        "pass": true,
+        "why": "Derik Queen (Zion out) minutes Δup: 21→31 min (Δ+9.6)"
+      },
+      "det_orl_duren": {
+        "pass": false,
+        "why": "no Pistons/ORL big reb legs"
+      },
+      "lac_beal": {
+        "pass": false,
+        "why": "no LAC ast leg (excl Beal)"
+      },
+      "nyk_hart": {
+        "pass": false,
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=7.5"
+      },
+      "grimes_reaves": {
+        "pass": false,
+        "why": "Grimes want ROLE Δdown; got Δ=0.0, angles=none"
+      },
+      "coward_edey_boozer": {
+        "pass": false,
+        "why": "no Coward reb leg"
+      },
+      "daniels_no_spurious": {
+        "pass": true,
+        "why": "no Daniels 10+ reb leg"
+      },
+      "nurkic_not_in_feed": {
+        "pass": false,
+        "why": "not in feed and no missed-angles entry"
+      }
+    }
+  },
+  "slatePublicationStatus": "draft",
+  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "injuriesAtTip": []
+}
