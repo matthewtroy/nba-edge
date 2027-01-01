@@ -52,6 +52,32 @@
     ]
   },
   {
+    "playerId": "4395630",
+    "playerName": "Devin Vassell",
+    "teamId": "24",
+    "teamName": "San Antonio Spurs",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "5037871",
+        "playerName": "Dylan Harper",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Vassell out → Harper 7.0 ast in 3 games without him (vs 4.7 avg), 31 min"
+      },
+      {
+        "playerId": "4845367",
+        "playerName": "Stephon Castle",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "Vassell out: Castle 3PA 4.0 (season 2.4), 30 min in 3 games without him"
+      }
+    ]
+  },
+  {
     "playerId": "5104157",
     "playerName": "Victor Wembanyama",
     "teamId": "24",
@@ -81,32 +107,6 @@
         "rung": "pts 5+",
         "fair": 1.1,
         "evidence": "Wembanyama out → Vassell 5.3 ast in 3 games without him (vs 2.9 avg), 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4395630",
-    "playerName": "Devin Vassell",
-    "teamId": "24",
-    "teamName": "San Antonio Spurs",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "5037871",
-        "playerName": "Dylan Harper",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "Vassell out → Harper 7.0 ast in 3 games without him (vs 4.7 avg), 31 min"
-      },
-      {
-        "playerId": "4845367",
-        "playerName": "Stephon Castle",
-        "rung": "pts 5+",
-        "fair": 1.09,
-        "evidence": "Vassell out: Castle 3PA 4.0 (season 2.4), 30 min in 3 games without him"
       }
     ]
   },
@@ -210,25 +210,6 @@
     ]
   },
   {
-    "playerId": "4712849",
-    "playerName": "Anthony Black",
-    "teamId": "19",
-    "teamName": "Orlando Magic",
-    "reasons": [
-      "b2b-rest"
-    ],
-    "detail": "second night of a back-to-back, rested one earlier this season",
-    "beneficiaries": [
-      {
-        "playerId": "4432165",
-        "playerName": "Jalen Suggs",
-        "rung": "pts 5+",
-        "fair": 1.2,
-        "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 5.0 avg), 31 min"
-      }
-    ]
-  },
-  {
     "playerId": "4066320",
     "playerName": "Desmond Bane",
     "teamId": "19",
@@ -258,6 +239,25 @@
         "rung": "pts 5+",
         "fair": 1.2,
         "evidence": "If Bane sits: Jalen Suggs 12.7 pts/game, 29 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4712849",
+    "playerName": "Anthony Black",
+    "teamId": "19",
+    "teamName": "Orlando Magic",
+    "reasons": [
+      "b2b-rest"
+    ],
+    "detail": "second night of a back-to-back, rested one earlier this season",
+    "beneficiaries": [
+      {
+        "playerId": "4432165",
+        "playerName": "Jalen Suggs",
+        "rung": "pts 5+",
+        "fair": 1.2,
+        "evidence": "Black out → Suggs 7.3 ast in 3 games without him (vs 5.0 avg), 31 min"
       }
     ]
   },
