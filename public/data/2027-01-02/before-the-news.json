@@ -164,7 +164,7 @@
         "playerId": "4702352",
         "playerName": "Kobe Sanders",
         "rung": "pts 5+",
-        "fair": 1.33,
+        "fair": 1.31,
         "evidence": "Garland out → Sanders 2.4 3pm in 5 games without him (vs 1.2 avg), 24 min"
       },
       {
@@ -178,8 +178,8 @@
         "playerId": "4065778",
         "playerName": "Max Strus",
         "rung": "pts 5+",
-        "fair": 1.29,
-        "evidence": "Garland out: Strus 3PA 6.0 (season 2.0), 28 min in 5 games without him"
+        "fair": 1.26,
+        "evidence": "Garland out → Strus 2.2 3pm in 6 games without him (vs 2.0 avg), 27 min"
       }
     ]
   },
@@ -368,6 +368,39 @@
     ]
   },
   {
+    "playerId": "5160992",
+    "playerName": "Alex Sarr",
+    "teamId": "27",
+    "teamName": "Washington Wizards",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4277905",
+        "playerName": "Trae Young",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Sarr sits: Trae Young 17.4 pts/game, 34 min"
+      },
+      {
+        "playerId": "5142718",
+        "playerName": "AJ Dybantsa",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Sarr sits: AJ Dybantsa 17.3 pts/game, 34 min"
+      },
+      {
+        "playerId": "5238230",
+        "playerName": "Tre Johnson",
+        "rung": "pts 5+",
+        "fair": 1.27,
+        "evidence": "If Sarr sits: Tre Johnson 8.4 pts/game, 19 min"
+      }
+    ]
+  },
+  {
     "playerId": "3134908",
     "playerName": "Jakob Poeltl",
     "teamId": "28",
@@ -420,6 +453,39 @@
     ]
   },
   {
+    "playerId": "2581018",
+    "playerName": "Kentavious Caldwell-Pope",
+    "teamId": "20",
+    "teamName": "Philadelphia 76ers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "4431678",
+        "playerName": "Tyrese Maxey",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Caldwell-Pope sits: Tyrese Maxey 24.7 pts/game, 35 min"
+      },
+      {
+        "playerId": "3917376",
+        "playerName": "Jaylen Brown",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Caldwell-Pope sits: Jaylen Brown 20.7 pts/game, 32 min"
+      },
+      {
+        "playerId": "3059318",
+        "playerName": "Joel Embiid",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Caldwell-Pope sits: Joel Embiid 20.1 pts/game, 32 min"
+      }
+    ]
+  },
+  {
     "playerId": "5124612",
     "playerName": "VJ Edgecombe",
     "teamId": "20",
@@ -447,107 +513,8 @@
         "playerId": "3059318",
         "playerName": "Joel Embiid",
         "rung": "pts 5+",
-        "fair": 1.05,
+        "fair": 1.1,
         "evidence": "If Edgecombe sits: Joel Embiid 20.1 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3059318",
-    "playerName": "Joel Embiid",
-    "teamId": "20",
-    "teamName": "Philadelphia 76ers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4431678",
-        "playerName": "Tyrese Maxey",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Embiid sits: Tyrese Maxey 24.7 pts/game, 35 min"
-      },
-      {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Embiid sits: Jaylen Brown 20.7 pts/game, 32 min"
-      },
-      {
-        "playerId": "1966",
-        "playerName": "LeBron James",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Embiid sits: LeBron James 18.2 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "1966",
-    "playerName": "LeBron James",
-    "teamId": "20",
-    "teamName": "Philadelphia 76ers",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4431678",
-        "playerName": "Tyrese Maxey",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If James sits: Tyrese Maxey 24.7 pts/game, 35 min"
-      },
-      {
-        "playerId": "3917376",
-        "playerName": "Jaylen Brown",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If James sits: Jaylen Brown 20.7 pts/game, 32 min"
-      },
-      {
-        "playerId": "3059318",
-        "playerName": "Joel Embiid",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If James sits: Joel Embiid 20.1 pts/game, 32 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3202",
-    "playerName": "Kevin Durant",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4871144",
-        "playerName": "Alperen Sengun",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Durant sits: Alperen Sengun 23.0 pts/game, 34 min"
-      },
-      {
-        "playerId": "4684740",
-        "playerName": "Amen Thompson",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Durant sits: Amen Thompson 16.0 pts/game, 32 min"
-      },
-      {
-        "playerId": "4432639",
-        "playerName": "Jabari Smith Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Durant sits: Jabari Smith Jr. 15.3 pts/game, 32 min"
       }
     ]
   },
@@ -572,41 +539,15 @@
         "playerId": "4711272",
         "playerName": "Reed Sheppard",
         "rung": "pts 5+",
-        "fair": 1.41,
+        "fair": 1.38,
         "evidence": "Eason out → Sheppard 3.7 3pm in 3 games without him (vs 2.0 avg), 23 min"
       },
       {
         "playerId": "2990992",
         "playerName": "Marcus Smart",
         "rung": "pts 5+",
-        "fair": 1.53,
+        "fair": 1.61,
         "evidence": "Eason out → Smart 2.0 3pm in 3 games without him (vs 1.3 avg), 25 min"
-      }
-    ]
-  },
-  {
-    "playerId": "2991230",
-    "playerName": "Fred VanVleet",
-    "teamId": "10",
-    "teamName": "Houston Rockets",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "2990992",
-        "playerName": "Marcus Smart",
-        "rung": "pts 5+",
-        "fair": 1.53,
-        "evidence": "VanVleet out → Smart 2.5 3pm in 4 games without him (vs 1.1 avg), 33 min"
-      },
-      {
-        "playerId": "4432639",
-        "playerName": "Jabari Smith Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "VanVleet out → Smith 2.7 3pm in 6 games without him (vs 2.0 avg), 32 min"
       }
     ]
   },
@@ -616,9 +557,9 @@
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "4278594",
@@ -628,51 +569,122 @@
         "evidence": "If Flagg sits: Naji Marshall 10.3 pts/game, 22 min"
       },
       {
-        "playerId": "4278049",
-        "playerName": "Daniel Gafford",
+        "playerId": "5211175",
+        "playerName": "Zaccharie Risacher",
+        "rung": "pts 5+",
+        "fair": 1.17,
+        "evidence": "If Flagg sits: Zaccharie Risacher 9.7 pts/game, 25 min"
+      },
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
         "rung": "pts 5+",
         "fair": 1.05,
-        "evidence": "If Flagg sits: Daniel Gafford 10.3 pts/game, 25 min"
+        "evidence": "If Flagg sits: Santi Aldama 8.3 pts/game, 18 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4278049",
+    "playerName": "Daniel Gafford",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.26,
+        "evidence": "If Gafford sits: Naji Marshall 10.3 pts/game, 22 min"
       },
       {
         "playerId": "5211175",
         "playerName": "Zaccharie Risacher",
         "rung": "pts 5+",
         "fair": 1.17,
-        "evidence": "If Flagg sits: Zaccharie Risacher 9.7 pts/game, 25 min"
+        "evidence": "If Gafford sits: Zaccharie Risacher 9.7 pts/game, 25 min"
+      },
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Gafford sits: Santi Aldama 8.3 pts/game, 18 min"
       }
     ]
   },
   {
-    "playerId": "4397077",
-    "playerName": "Jaxson Hayes",
-    "teamId": "26",
-    "teamName": "Utah Jazz",
+    "playerId": "3138160",
+    "playerName": "Caleb Martin",
+    "teamId": "6",
+    "teamName": "Dallas Mavericks",
+    "reasons": [
+      "doubtful"
+    ],
+    "detail": "doubtful",
+    "beneficiaries": [
+      {
+        "playerId": "4278594",
+        "playerName": "Naji Marshall",
+        "rung": "pts 5+",
+        "fair": 1.26,
+        "evidence": "If Martin sits: Naji Marshall 10.3 pts/game, 22 min"
+      },
+      {
+        "playerId": "5211175",
+        "playerName": "Zaccharie Risacher",
+        "rung": "pts 5+",
+        "fair": 1.17,
+        "evidence": "If Martin sits: Zaccharie Risacher 9.7 pts/game, 25 min"
+      },
+      {
+        "playerId": "4593125",
+        "playerName": "Santi Aldama",
+        "rung": "pts 5+",
+        "fair": 1.05,
+        "evidence": "If Martin sits: Santi Aldama 8.3 pts/game, 18 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4351852",
+    "playerName": "Mitchell Robinson",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "4433627",
-        "playerName": "Keyonte George",
+        "playerId": "4251",
+        "playerName": "Paul George",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Hayes sits: Keyonte George 20.2 pts/game, 34 min"
-      },
+        "evidence": "Robinson out → George 5.5 ast in 6 games without him (vs 3.2 avg), 31 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4065648",
+    "playerName": "Jayson Tatum",
+    "teamId": "2",
+    "teamName": "Boston Celtics",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
       {
-        "playerId": "4066336",
-        "playerName": "Lauri Markkanen",
+        "playerId": "4593841",
+        "playerName": "Baylor Scheierman",
         "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Hayes sits: Lauri Markkanen 18.8 pts/game, 32 min"
-      },
-      {
-        "playerId": "4873138",
-        "playerName": "Ace Bailey",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Hayes sits: Ace Bailey 14.8 pts/game, 31 min"
+        "fair": 1.54,
+        "evidence": "Tatum out → Scheierman 9.3 reb in 3 games without him (vs 4.2 avg), 24 min"
       }
     ]
   }

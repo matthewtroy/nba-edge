@@ -4904,7 +4904,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-31T21:34:42.090Z",
+      "loggedAt": "2027-01-01T00:17:26.266Z",
       "actualStat": 16
     },
     {
@@ -4924,7 +4924,7 @@
       "method": "sum",
       "combinedBoost": 1.1,
       "appliedBoost": 1.1,
-      "loggedAt": "2026-12-31T21:34:42.091Z",
+      "loggedAt": "2027-01-01T00:17:26.266Z",
       "actualStat": 6
     },
     {
@@ -4944,8 +4944,28 @@
       "method": "sum",
       "combinedBoost": 1.7,
       "appliedBoost": 1.7,
-      "loggedAt": "2026-12-31T21:34:42.091Z",
+      "loggedAt": "2027-01-01T00:17:26.267Z",
       "actualStat": 16
+    },
+    {
+      "slateDate": "2027-01-02",
+      "playerId": "5105839",
+      "playerName": "Brice Sensabaugh",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "4397077",
+          "playerName": "Jaxson Hayes",
+          "stat": "pts",
+          "n": 4,
+          "individualEffect": 2.5
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 2.5,
+      "appliedBoost": 2.5,
+      "loggedAt": "2027-01-01T00:17:29.677Z",
+      "actualStat": 7
     }
   ]
 }
