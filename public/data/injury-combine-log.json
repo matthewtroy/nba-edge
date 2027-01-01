@@ -4964,8 +4964,29 @@
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2027-01-01T00:17:29.677Z",
-      "actualStat": 7
+      "loggedAt": "2027-01-01T05:04:19.353Z",
+      "actualStat": 0
+    },
+    {
+      "slateDate": "2027-01-02",
+      "playerId": "4591725",
+      "playerName": "Ryan Rollins",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3134907",
+          "playerName": "Kyle Kuzma",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 2.7
+        }
+      ],
+      "method": "joint",
+      "jointN": 4,
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2027-01-01T05:04:15.505Z",
+      "actualStat": 6
     }
   ]
 }
