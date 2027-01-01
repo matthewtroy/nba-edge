@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "2027-01-01T07:41:14.367Z",
+  "lastUpdated": "2027-01-01T08:08:22.793Z",
+  "oddsLastPulled": "2027-01-01T08:05:29.560Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -12,14 +13,14 @@
   ],
   "modelSanityChecked": 121,
   "modelSanityFailures": 57,
-  "formGuardExcludedCount": 478,
+  "formGuardExcludedCount": 1013,
   "gameOddsPriceAge": {
-    "401910235": "Prices from 4:33 pm",
-    "401910236": "Prices from 4:33 pm",
-    "401910237": "Prices from 4:33 pm",
-    "401910238": "Prices from 4:33 pm",
-    "401910239": "Prices from 4:33 pm",
-    "401910240": "Prices from 4:33 pm"
+    "401910235": "Prices from 7:05 pm",
+    "401910236": "Prices from 7:05 pm",
+    "401910237": "Prices from 7:05 pm",
+    "401910238": "Prices from 7:05 pm",
+    "401910239": "Prices from 7:05 pm",
+    "401910240": "Prices from 7:05 pm"
   },
   "slateTipDate": "2027-01-02",
   "whatChanged": [
@@ -27,37 +28,37 @@
     "Cooper Flagg out → Naji Marshall +4.3 pts",
     "Jordan Miller out → Darius Garland +4.0 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_30AM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00AM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_30AM.pdf",
-    "reportTime": "2027-01-01T07:30:00.000Z",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00AM.pdf",
+    "reportTime": "2027-01-01T08:00:00.000Z",
     "rowsParsed": 41,
     "rowsMatchedToSlate": 37
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 464,
-      "priced": 0
+      "total": 1489,
+      "priced": 1301
     },
     "ast": {
-      "total": 215,
-      "priced": 0
+      "total": 476,
+      "priced": 377
     },
     "3pm": {
-      "total": 402,
-      "priced": 0
+      "total": 481,
+      "priced": 346
     },
     "reb": {
-      "total": 323,
-      "priced": 0
+      "total": 644,
+      "priced": 498
     },
     "dd": {
-      "total": 36,
-      "priced": 0
+      "total": 69,
+      "priced": 68
     },
     "td": {
-      "total": 4,
-      "priced": 0
+      "total": 22,
+      "priced": 21
     },
     "q1pts": {
       "total": 4,
@@ -68,9 +69,12 @@
       "priced": 0
     }
   },
+  "q1MarketsEnabled": false,
+  "q1MarketsBookies": [],
+  "q1MarketsNote": "Q1 data source unavailable",
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2027-01-01T07:41:14.558Z",
+    "ranAt": "2027-01-01T08:08:23.093Z",
     "passCount": 3,
     "failCount": 5,
     "checks": {
@@ -84,7 +88,7 @@
       },
       "lac_beal": {
         "pass": true,
-        "why": "LAC rotation (Gradey Dick) Beal out baked-in: |Δ|=0.0 < 2 min"
+        "why": "LAC rotation (Darius Garland) Beal out baked-in: |Δ|=0.0 < 2 min"
       },
       "nyk_hart": {
         "pass": false,
@@ -108,7 +112,13 @@
       }
     }
   },
-  "slatePublicationStatus": "draft",
-  "slateStatusLabel": "Draft · updates until 7:00pm",
+  "officialCard": {
+    "lockedAt": "2027-01-01T08:05:29.560Z",
+    "publishedAt": "2027-01-01T08:05:29.560Z",
+    "slateDate": "2027-01-02",
+    "bookie": "Ladbrokes"
+  },
+  "slatePublicationStatus": "official",
+  "slateStatusLabel": "Official · published 7:05pm",
   "injuriesAtTip": []
 }
