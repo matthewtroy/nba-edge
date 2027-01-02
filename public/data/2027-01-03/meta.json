@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T21:35:21.669Z",
+  "lastUpdated": "2027-01-02T00:38:45.587Z",
   "sources": {
     "espn": "ok",
     "nbaOfficial": "ok",
@@ -15,8 +15,8 @@
     "Cody Williams q1reb 1+: last-10 Q1 14% vs model 40%"
   ],
   "modelSanityChecked": 215,
-  "modelSanityFailures": 71,
-  "formGuardExcludedCount": 758,
+  "modelSanityFailures": 69,
+  "formGuardExcludedCount": 781,
   "gameOddsPriceAge": {
     "401910241": "Prices from 4:33 pm",
     "401910242": "Prices from 4:33 pm",
@@ -31,44 +31,44 @@
   },
   "slateTipDate": "2027-01-03",
   "whatChanged": [
-    "Walker Kessler out → Quentin Grimes +6.5 pts",
-    "Spencer Jones out → Nikola Jokic +6.0 pts",
-    "Cooper Flagg out → Naji Marshall +4.7 pts"
+    "Cooper Flagg out → Naji Marshall +4.7 pts",
+    "Jayson Tatum out → Payton Pritchard +3.9 pts",
+    "Brandin Podziemski out → Stephen Curry +3.1 pts"
   ],
-  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_30PM.pdf",
+  "nbaOfficialUrl": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_30PM.pdf",
   "officialReport": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_30PM.pdf",
-    "reportTime": "2027-01-01T21:30:00.000Z",
-    "rowsParsed": 72,
-    "rowsMatchedToSlate": 23
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_30PM.pdf",
+    "reportTime": "2027-01-02T00:30:00.000Z",
+    "rowsParsed": 130,
+    "rowsMatchedToSlate": 79
   },
   "pricedLegCounts": {
     "pts": {
-      "total": 778,
+      "total": 784,
       "priced": 0
     },
     "reb": {
-      "total": 524,
+      "total": 526,
       "priced": 0
     },
     "ast": {
-      "total": 342,
+      "total": 363,
       "priced": 0
     },
     "3pm": {
-      "total": 615,
+      "total": 625,
       "priced": 0
     },
     "dd": {
       "total": 69,
       "priced": 0
     },
-    "q1reb": {
-      "total": 17,
+    "q1pts": {
+      "total": 10,
       "priced": 0
     },
-    "q1pts": {
-      "total": 4,
+    "q1reb": {
+      "total": 14,
       "priced": 0
     },
     "td": {
@@ -78,13 +78,13 @@
   },
   "q1GameLogDataNote": "Q1 data source unavailable",
   "spotCheck": {
-    "ranAt": "2027-01-01T21:35:22.036Z",
+    "ranAt": "2027-01-02T00:38:45.849Z",
     "passCount": 2,
     "failCount": 6,
     "checks": {
       "queen_reb_zion": {
         "pass": true,
-        "why": "Derik Queen (Zion out) minutes Δup: 21→31 min (Δ+9.6)"
+        "why": "Derik Queen (Zion out) minutes Δup: 21→28 min (Δ+7.0)"
       },
       "det_orl_duren": {
         "pass": false,
@@ -96,7 +96,7 @@
       },
       "nyk_hart": {
         "pass": false,
-        "why": "NYK Hart out=false; guard Jose Alvarado Δ=7.5"
+        "why": "NYK Hart out=false; guard Jose Alvarado Δ=15.5"
       },
       "grimes_reaves": {
         "pass": false,

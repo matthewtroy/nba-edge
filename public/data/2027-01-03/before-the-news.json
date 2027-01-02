@@ -5,10 +5,9 @@
     "teamId": "6",
     "teamName": "Dallas Mavericks",
     "reasons": [
-      "doubtful",
       "b2b-rest"
     ],
-    "detail": "doubtful; second night of a back-to-back, rested one earlier this season",
+    "detail": "second night of a back-to-back, rested one earlier this season",
     "beneficiaries": [
       {
         "playerId": "4278594",
@@ -30,39 +29,6 @@
         "rung": "pts 5+",
         "fair": 1.05,
         "evidence": "If Flagg sits: Santi Aldama 8.3 pts/game, 18 min"
-      }
-    ]
-  },
-  {
-    "playerId": "4278049",
-    "playerName": "Daniel Gafford",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
-    "reasons": [
-      "doubtful"
-    ],
-    "detail": "doubtful",
-    "beneficiaries": [
-      {
-        "playerId": "4278594",
-        "playerName": "Naji Marshall",
-        "rung": "pts 5+",
-        "fair": 1.26,
-        "evidence": "If Gafford sits: Naji Marshall 10.3 pts/game, 22 min"
-      },
-      {
-        "playerId": "5211175",
-        "playerName": "Zaccharie Risacher",
-        "rung": "pts 5+",
-        "fair": 1.17,
-        "evidence": "If Gafford sits: Zaccharie Risacher 9.7 pts/game, 25 min"
-      },
-      {
-        "playerId": "4593125",
-        "playerName": "Santi Aldama",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Gafford sits: Santi Aldama 8.3 pts/game, 18 min"
       }
     ]
   },
@@ -96,39 +62,6 @@
         "rung": "pts 5+",
         "fair": 1.66,
         "evidence": "Irving out → Christie 1.9 3pm in 10 games without him (vs 1.3 avg), 18 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3138160",
-    "playerName": "Caleb Martin",
-    "teamId": "6",
-    "teamName": "Dallas Mavericks",
-    "reasons": [
-      "doubtful"
-    ],
-    "detail": "doubtful",
-    "beneficiaries": [
-      {
-        "playerId": "4278594",
-        "playerName": "Naji Marshall",
-        "rung": "pts 5+",
-        "fair": 1.26,
-        "evidence": "If Martin sits: Naji Marshall 10.3 pts/game, 22 min"
-      },
-      {
-        "playerId": "5211175",
-        "playerName": "Zaccharie Risacher",
-        "rung": "pts 5+",
-        "fair": 1.17,
-        "evidence": "If Martin sits: Zaccharie Risacher 9.7 pts/game, 25 min"
-      },
-      {
-        "playerId": "4593125",
-        "playerName": "Santi Aldama",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Martin sits: Santi Aldama 8.3 pts/game, 18 min"
       }
     ]
   },
@@ -369,35 +302,47 @@
     ]
   },
   {
-    "playerId": "3936099",
-    "playerName": "Derrick Jones Jr.",
-    "teamId": "7",
-    "teamName": "Denver Nuggets",
+    "playerId": "4066328",
+    "playerName": "Jarrett Allen",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
     "reasons": [
       "questionable"
     ],
     "detail": "questionable",
     "beneficiaries": [
       {
-        "playerId": "3936299",
-        "playerName": "Jamal Murray",
+        "playerId": "4432158",
+        "playerName": "Evan Mobley",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Jr. sits: Jamal Murray 26.5 pts/game, 36 min"
-      },
+        "evidence": "Allen out → Mobley 1.7 3pm in 3 games without him (vs 1.6 avg), 33 min"
+      }
+    ]
+  },
+  {
+    "playerId": "4683747",
+    "playerName": "Jaylon Tyson",
+    "teamId": "5",
+    "teamName": "Cleveland Cavaliers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
       {
-        "playerId": "3112335",
-        "playerName": "Nikola Jokic",
-        "rung": "pts 5+",
-        "fair": 1.05,
-        "evidence": "If Jr. sits: Nikola Jokic 23.4 pts/game, 36 min"
-      },
-      {
-        "playerId": "4431767",
-        "playerName": "Christian Braun",
+        "playerId": "4432158",
+        "playerName": "Evan Mobley",
         "rung": "pts 5+",
         "fair": 1.1,
-        "evidence": "If Jr. sits: Christian Braun 12.5 pts/game, 32 min"
+        "evidence": "Tyson out: Mobley 3PA 3.7 (season 0.6), 32 min in 15 games without him"
+      },
+      {
+        "playerId": "3908809",
+        "playerName": "Donovan Mitchell",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "Tyson out → Mitchell 2.9 3pm in 19 games without him (vs 2.4 avg), 34 min"
       }
     ]
   },
@@ -415,7 +360,7 @@
         "playerId": "3062679",
         "playerName": "Josh Hart",
         "rung": "pts 5+",
-        "fair": 1.32,
+        "fair": 1.3,
         "evidence": "Anunoby out → Hart 6.7 ast in 7 games without him (vs 4.2 avg), 34 min"
       }
     ]
@@ -426,22 +371,22 @@
     "teamId": "18",
     "teamName": "New York Knicks",
     "reasons": [
-      "questionable"
+      "doubtful"
     ],
-    "detail": "questionable",
+    "detail": "doubtful",
     "beneficiaries": [
       {
         "playerId": "3147657",
         "playerName": "Mikal Bridges",
         "rung": "pts 5+",
-        "fair": 1.18,
+        "fair": 1.14,
         "evidence": "Shamet out → Bridges 3.6 3pm in 5 games without him (vs 1.6 avg), 37 min"
       },
       {
         "playerId": "4277869",
         "playerName": "Jose Alvarado",
         "rung": "pts 5+",
-        "fair": 1.66,
+        "fair": 1.44,
         "evidence": "Shamet out → Alvarado 1.4 3pm in 5 games without him (vs 0.8 avg), 21 min"
       },
       {
@@ -506,39 +451,6 @@
     ]
   },
   {
-    "playerId": "4395628",
-    "playerName": "Zion Williamson",
-    "teamId": "3",
-    "teamName": "New Orleans Pelicans",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "4278104",
-        "playerName": "Michael Porter Jr.",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Michael Porter Jr. 19.0 pts/game, 33 min"
-      },
-      {
-        "playerId": "5144091",
-        "playerName": "Jeremiah Fears",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Jeremiah Fears 15.3 pts/game, 31 min"
-      },
-      {
-        "playerId": "4437244",
-        "playerName": "Jalen Green",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Williamson sits: Jalen Green 14.4 pts/game, 28 min"
-      }
-    ]
-  },
-  {
     "playerId": "4871145",
     "playerName": "Josh Giddey",
     "teamId": "4",
@@ -572,6 +484,39 @@
     ]
   },
   {
+    "playerId": "4433136",
+    "playerName": "Walker Kessler",
+    "teamId": "13",
+    "teamName": "Los Angeles Lakers",
+    "reasons": [
+      "questionable"
+    ],
+    "detail": "questionable",
+    "beneficiaries": [
+      {
+        "playerId": "3945274",
+        "playerName": "Luka Doncic",
+        "rung": "pts 5+",
+        "fair": 1.09,
+        "evidence": "If Kessler sits: Luka Doncic 36.1 pts/game, 36 min"
+      },
+      {
+        "playerId": "4066457",
+        "playerName": "Austin Reaves",
+        "rung": "pts 5+",
+        "fair": 1.1,
+        "evidence": "If Kessler sits: Austin Reaves 25.7 pts/game, 36 min"
+      },
+      {
+        "playerId": "4397014",
+        "playerName": "Quentin Grimes",
+        "rung": "pts 5+",
+        "fair": 1.25,
+        "evidence": "If Kessler sits: Quentin Grimes 13.2 pts/game, 29 min"
+      }
+    ]
+  },
+  {
     "playerId": "3975",
     "playerName": "Stephen Curry",
     "teamId": "9",
@@ -601,39 +546,6 @@
         "rung": "pts 5+",
         "fair": 1.29,
         "evidence": "If Curry sits: Charles Bassey 9.0 pts/game, 18 min"
-      }
-    ]
-  },
-  {
-    "playerId": "3907497",
-    "playerName": "Dejounte Murray",
-    "teamId": "21",
-    "teamName": "Phoenix Suns",
-    "reasons": [
-      "questionable"
-    ],
-    "detail": "questionable",
-    "beneficiaries": [
-      {
-        "playerId": "3136193",
-        "playerName": "Devin Booker",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Murray sits: Devin Booker 27.4 pts/game, 35 min"
-      },
-      {
-        "playerId": "4066383",
-        "playerName": "Miles Bridges",
-        "rung": "pts 5+",
-        "fair": 1.1,
-        "evidence": "If Murray sits: Miles Bridges 15.7 pts/game, 31 min"
-      },
-      {
-        "playerId": "4278585",
-        "playerName": "Collin Gillespie",
-        "rung": "pts 5+",
-        "fair": 1.15,
-        "evidence": "If Murray sits: Collin Gillespie 10.8 pts/game, 26 min"
       }
     ]
   },

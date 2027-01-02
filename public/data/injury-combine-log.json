@@ -5005,8 +5005,69 @@
       "method": "sum",
       "combinedBoost": 2.5,
       "appliedBoost": 2.5,
-      "loggedAt": "2027-01-01T21:34:37.152Z",
+      "loggedAt": "2027-01-02T00:38:08.542Z",
       "actualStat": 0
+    },
+    {
+      "slateDate": "2027-01-03",
+      "playerId": "4593125",
+      "playerName": "Santi Aldama",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3138160",
+          "playerName": "Caleb Martin",
+          "stat": "pts",
+          "n": 2,
+          "individualEffect": 1.7
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.7,
+      "appliedBoost": 1.7,
+      "loggedAt": "2027-01-02T00:38:08.111Z",
+      "actualStat": 24
+    },
+    {
+      "slateDate": "2027-01-03",
+      "playerId": "4873153",
+      "playerName": "Morez Johnson Jr.",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3138160",
+          "playerName": "Caleb Martin",
+          "stat": "pts",
+          "n": 6,
+          "individualEffect": 1.9
+        }
+      ],
+      "method": "sum",
+      "combinedBoost": 1.9,
+      "appliedBoost": 1.9,
+      "loggedAt": "2027-01-02T00:38:08.111Z",
+      "actualStat": 9
+    },
+    {
+      "slateDate": "2027-01-03",
+      "playerId": "3138196",
+      "playerName": "Cameron Johnson",
+      "stat": "pts",
+      "outSplits": [
+        {
+          "playerId": "3936099",
+          "playerName": "Derrick Jones Jr.",
+          "stat": "pts",
+          "n": 19,
+          "individualEffect": 0.8
+        }
+      ],
+      "method": "joint",
+      "jointN": 23,
+      "combinedBoost": 1.6,
+      "appliedBoost": 1.6,
+      "loggedAt": "2027-01-02T00:38:10.416Z",
+      "actualStat": 6
     }
   ]
 }
